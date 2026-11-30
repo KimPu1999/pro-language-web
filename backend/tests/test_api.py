@@ -813,8 +813,8 @@ def test_data_structures_curriculum_is_published_and_idempotent(client):
     assert len(response.json()["modules"]) == 36
 
 def test_algorithms_curriculum_is_published_and_idempotent(client):
-    from app.algorithms_course_content import MODULES, MODULE_ONE, seed_algorithms_course
-    from app.models import CodeExample, Course, CourseCategory, CourseModule, Lesson, LessonQuiz, ProgrammingLanguage, QuizQuestion
+    from app.algorithms_course_content import MODULES, MODULE_ONE, import_algorithms_module_one_reviewable_content, seed_algorithms_course
+    from app.models import CodeExample, Course, CourseCategory, CourseModule, Lesson, LessonContentDraft, LessonQuiz, ProgrammingLanguage, QuizQuestion
     import json
 
     with client.session_factory() as db:
@@ -829,24 +829,25 @@ def test_algorithms_curriculum_is_published_and_idempotent(client):
         db.flush()
         course = Course(language_id=language.id, category_id=category.id, title="Algorithms", slug="algorithms", description="Algorithms", level="beginner", duration_minutes=0, published=True, status="draft")
         db.add(course); db.flush(); seed_algorithms_course(db, course); db.commit()
-        seed_algorithms_course(db, course); db.commit()
+        import_algorithms_module_one_reviewable_content(db, course); db.commit()
+        import_algorithms_module_one_reviewable_content(db, course); db.commit()
         modules = db.query(CourseModule).filter_by(course_id=course.id).order_by(CourseModule.order_index).all()
         lessons = db.query(Lesson).join(CourseModule).filter(CourseModule.course_id == course.id).order_by(CourseModule.order_index, Lesson.order_index).all()
         assert [module.title for module in modules] == MODULES
         assert len(modules) == 40
         assert len(lessons) == 46
         assert len(db.query(Lesson).filter_by(module_id=modules[0].id).all()) == len(MODULE_ONE)
-        assert all(lesson.published and "Correctness explanation" in lesson.content_en and "Time complexity" in lesson.content_en for lesson in lessons)
-        assert all(lesson.content_mm for lesson in lessons)
-        assert db.query(LessonQuiz).join(Lesson).join(CourseModule).filter(CourseModule.course_id == course.id).count() == 46
-        assert db.query(CodeExample).join(Lesson).join(CourseModule).filter(CourseModule.course_id == course.id).count() == 184
+        assert all(not lesson.published for lesson in lessons)
+        assert db.query(LessonContentDraft).join(Lesson).join(CourseModule).filter(CourseModule.course_id == course.id).count() == len(MODULE_ONE)
+        assert db.query(LessonQuiz).join(Lesson).join(CourseModule).filter(CourseModule.course_id == course.id).count() == len(MODULE_ONE)
+        assert db.query(CodeExample).join(Lesson).join(CourseModule).filter(CourseModule.course_id == course.id).count() == len(MODULE_ONE) * 4
         for question in db.query(QuizQuestion).join(LessonQuiz).join(Lesson).join(CourseModule).filter(CourseModule.course_id == course.id).all():
             assert question.correct_answer in json.loads(question.options_json)
-        assert course.title == "Algorithms — From Zero to Advanced"
+        assert course.title == "Algorithms"
 
     response = client.get("/api/v1/courses/algorithms")
     assert response.status_code == 200
-    assert response.json()["title"] == "Algorithms — From Zero to Advanced"
+    assert response.json()["title"] == "Algorithms"
     assert len(response.json()["modules"]) == 40
 
 def test_aws_curriculum_is_published_and_idempotent(client):

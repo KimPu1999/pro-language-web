@@ -84,6 +84,7 @@ TOPIC_EXPECTATIONS = {
     "git": ("commit", "branch", "merge", "rebase", "recovery", "workflow"),
     "linux": ("shell", "files", "processes", "permissions", "networking", "diagnostics"),
     "operating-systems": ("processes", "memory", "filesystems", "scheduling", "concurrency", "security"),
+    "algorithms": ("pseudocode", "complexity", "search", "sort", "recursion", "correctness", "testing", "invariant"),
 }
 
 

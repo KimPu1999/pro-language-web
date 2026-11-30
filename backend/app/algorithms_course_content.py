@@ -8,7 +8,11 @@ import re
 
 from sqlalchemy import select
 
-from .models import CodeExample, CourseModule, Lesson, LessonQuiz, QuizQuestion
+from .models import (CodeExample, CodingExercise, CourseModule, Lesson,
+                     LessonContentDraft, LessonQuiz, LessonSyntaxReference,
+                     ModuleQuizDraft, QuizQuestion, SyntaxReference,
+                     SyntaxReferenceExample, SyntaxReferenceTranslation,
+                     SyntaxExampleTranslation)
 
 MODULES = [
     "Introduction to Algorithms", "Pseudocode & Flowcharts", "Time & Space Complexity", "Algorithm Analysis & Recurrences",
@@ -163,18 +167,21 @@ def _questions(topic):
 
 
 def seed_algorithms_course(db, course):
-    course.title = "Algorithms — From Zero to Advanced"
-    course.short_description = "A free algorithm pathway covering search, sorting, recursion, graphs, dynamic programming, strings, geometry, and projects."
-    course.description = "Learn algorithmic problem solving with pseudocode, correctness proofs, deterministic visualizers, complexity analysis, and equivalent C, C++, Python, and Java examples."
-    course.level, course.status, course.published = "advanced", "published", True
-    course.outcomes = "Formalize algorithmic problems|Analyze time and space complexity|Implement core algorithms safely|Prove correctness with invariants|Compare C C++ Python and Java solutions"
-    course.requirements = "Basic programming and Data Structures fundamentals recommended. Examples are read-only unless an isolated execution runner is verified."
-    authored = []
+    """Create only missing catalog structure; never alter authored/progress data."""
+    if not course.short_description:
+        course.short_description = "A reviewable pathway through search, sorting, graphs, dynamic programming, and algorithmic projects."
+    if not course.description:
+        course.description = "Learn algorithmic problem solving with pseudocode, correctness proofs, visual traces, and complexity analysis."
+    if not course.level:
+        course.level = "advanced"
+    if not course.outcomes:
+        course.outcomes = "Formalize problems|Analyze time and space complexity|Implement algorithms|Prove correctness|Compare implementation tradeoffs"
+    if not course.requirements:
+        course.requirements = "Basic programming and Data Structures fundamentals recommended."
     for module_index, module_title in enumerate(MODULES, 1):
         module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == module_index))
         if not module:
-            module = CourseModule(course_id=course.id, title=module_title, order_index=module_index); db.add(module); db.flush()
-        module.title = module_title
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_index, description="", learning_objectives=""); db.add(module); db.flush()
         if module_index == 1:
             specs = [{"title": a, "topic": b, "code": c, "theory": d, "mm": e} for a, b, c, d, _syntax, e in MODULE_ONE]
         else:
@@ -185,31 +192,62 @@ def seed_algorithms_course(db, course):
             slug = f"{module_index:02d}-{_slug(title)}"
             lesson = db.scalar(select(Lesson).where(Lesson.module_id == module.id, Lesson.order_index == lesson_index))
             if not lesson:
-                lesson = Lesson(module_id=module.id, title=title, slug=slug, order_index=lesson_index, content_en="", content_mm=""); db.add(lesson); db.flush()
-            previous = "Basic programming and Data Structures fundamentals." if module_index == 1 else f"Complete the earlier lessons in Module {module_index - 1}."
-            next_title = "Continue to the next lesson." if module_index < 40 else "Continue to the final capstone review."
-            lesson.title, lesson.slug = title, slug
-            lesson.content_en = _content(title, topic, spec["theory"], spec["code"], spec["mm"], previous, next_title)
-            lesson.content_mm = f"{title} ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\n{spec['mm']}"
-            lesson.description, lesson.duration_minutes = spec["theory"], 45
-            lesson.status, lesson.published = "published", True; authored.append(lesson)
-            examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.created_at, CodeExample.id)).all())
-            for duplicate in examples[4:]: db.delete(duplicate)
-            existing = {example.language: example for example in examples[:4]}
-            for position, (language, code) in enumerate(LANGUAGE_EXAMPLES.items(), 1):
-                example = existing.get(language)
-                if not example:
-                    db.add(CodeExample(lesson_id=lesson.id, title=f"{title} — {language}", language=language, filename=f"main.{language}", code=code, description="Read-only algorithm example. Use local run instructions; hosted arbitrary execution is disabled.", position=position))
-                else:
-                    example.title, example.language, example.filename, example.code, example.description, example.position = f"{title} — {language}", language, f"main.{language}", code, "Read-only algorithm example. Use local run instructions; hosted arbitrary execution is disabled.", position
-            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
-            if not quiz:
-                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review the invariant, correctness, and complexity notes, then retry missed concepts.", status="published"); db.add(quiz); db.flush()
-            for position, (prompt, options, answer, explanation) in enumerate(_questions(topic), 1):
-                values = dict(prompt=prompt, question_type="multiple_choice", options_json=json.dumps(options), correct_answer=answer, explanation=explanation)
-                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == position))
-                if not question: db.add(QuizQuestion(quiz_id=quiz.id, position=position, **values))
-                else:
-                    for key, value in values.items(): setattr(question, key, value)
-    course.duration_minutes = sum(lesson.duration_minutes or 45 for lesson in authored)
+                lesson = Lesson(module_id=module.id, title=title, slug=slug, order_index=lesson_index, content_en="", content_mm="", description="", duration_minutes=45, status="draft", published=False); db.add(lesson); db.flush()
     db.flush()
+
+
+def import_algorithms_module_one_reviewable_content(db, course):
+    """Author Module 01 into private drafts without mutating public lessons."""
+    module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == 1))
+    if not module:
+        seed_algorithms_course(db, course)
+        module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == 1))
+    if not module.description:
+        module.description = "Build a precise algorithm vocabulary, write pseudocode, trace search and sorting algorithms, and justify correctness and complexity."
+    if not module.learning_objectives:
+        module.learning_objectives = "Formalize input/output contracts|Write pseudocode|Trace linear and binary search|Explain stable swaps|Use invariants and edge-case tests"
+    created = {"drafts": 0, "examples": 0, "exercises": 0, "quizzes": 0, "questions": 0, "references": 0, "module_quiz": 0}
+    lessons = {x.order_index: x for x in db.scalars(select(Lesson).where(Lesson.module_id == module.id).order_by(Lesson.order_index)).all()}
+    for index, spec_tuple in enumerate(MODULE_ONE, 1):
+        title, topic, code, theory, _syntax, mm = spec_tuple
+        lesson = lessons.get(index)
+        if not lesson:
+            lesson = Lesson(module_id=module.id, title=title, slug=f"01-{_slug(title)}", order_index=index, content_en="", content_mm="", description="", duration_minutes=75, status="draft", published=False); db.add(lesson); db.flush()
+        previous = "Basic programming and Data Structures fundamentals." if index == 1 else MODULE_ONE[index - 2][0]
+        next_title = MODULE_ONE[index][0] if index < len(MODULE_ONE) else "Module 02: Pseudocode and Flowcharts"
+        en = _content(title, topic, theory, code, mm, previous, next_title)
+        draft = db.scalar(select(LessonContentDraft).where(LessonContentDraft.lesson_id == lesson.id))
+        if not draft:
+            db.add(LessonContentDraft(lesson_id=lesson.id, base_content_version=lesson.content_version, draft_version=1, title=lesson.title, slug=lesson.slug, description=theory, content_en=en, content_mm=f"{title} ကို {topic} နှင့်အတူ လေ့လာပါမည်။\n\n{mm}", duration_minutes=75, status="draft", change_summary="Algorithms Module 01 authored review draft")); created["drafts"] += 1
+        if not db.scalar(select(CodeExample.id).where(CodeExample.lesson_id == lesson.id)):
+            for position, (language, source) in enumerate(LANGUAGE_EXAMPLES.items(), 1):
+                db.add(CodeExample(lesson_id=lesson.id, title=f"{title} — {language}", language=language, filename=f"main.{language}", code=source, description="Read-only example; run locally with the documented toolchain.", position=position)); created["examples"] += 1
+        if not db.scalar(select(CodingExercise.id).where(CodingExercise.lesson_id == lesson.id, CodingExercise.status != "archived")):
+            db.add(CodingExercise(lesson_id=lesson.id, title=f"{title} lab", slug=f"algorithms-m01-{index}-{_slug(title)}", description_en=f"Implement {topic}; state input/output, add empty, duplicate, missing-target, and maximum-size tests, then explain the invariant and complexity.", description_mm=f"{topic} ကို implement လုပ်ပြီး empty၊ duplicate၊ missing target နှင့် maximum-size test များ ထည့်ကာ invariant နှင့် complexity ကို ရှင်းပြပါ။", difficulty="beginner", language="python", starter_code=code, status="draft")); created["exercises"] += 1
+        quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+        if not quiz:
+            quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review the contract, invariant, edge cases, and complexity before retrying missed questions.", status="draft"); db.add(quiz); db.flush(); created["quizzes"] += 1
+            for position, (prompt, options, answer, explanation) in enumerate(_questions(topic), 1):
+                db.add(QuizQuestion(quiz_id=quiz.id, position=position, prompt=prompt, question_type="multiple_choice", options_json=json.dumps(options), correct_answer=answer, explanation=explanation)); created["questions"] += 1
+        ref_slug = f"algorithms-m01-{index}-{_slug(title)}-reference"
+        ref = db.scalar(select(SyntaxReference).where(SyntaxReference.course_id == course.id, SyntaxReference.slug == ref_slug))
+        if not ref:
+            ref = SyntaxReference(course_id=course.id, title=f"{title} reference", slug=ref_slug, category="Algorithms", description=topic, basic_syntax="Define the contract, maintain the invariant, and stop when the remaining search/work space is empty.", when_to_use=f"Use this reference when implementing {topic}.", important_notes="Record sortedness, duplicates, mutation, termination, and complexity assumptions.", reference_type="algorithm", difficulty="beginner", purpose=topic, syntax_format="See the linked lesson pseudocode and examples.", parameters="Input values and the stated constraints.", return_value="The result defined by the problem contract.", version_compatibility="Python 3.11+; equivalent C, C++, and Java examples are provided.", input_output="Run the sample locally and compare observed output.", common_mistakes="Skipping constraints or claiming a complexity bound without an assumption.", best_practices="Separate contract, invariant, implementation, tests, and proof.", practice_exercises=f"Complete the {title} lab.", further_reading="https://cp-algorithms.com/", minimum_examples=4, review_notes="Algorithms Module 01 review draft", status="draft", display_order=index); db.add(ref); db.flush(); created["references"] += 1
+            for position, (language, source) in enumerate(LANGUAGE_EXAMPLES.items(), 1):
+                ex = SyntaxReferenceExample(reference_id=ref.id, example_number=position, title=f"{title} — {language}", code=source, language=language, difficulty="beginner", description=topic, expected_output="A deterministic result for the sample values.", explanation="Trace the state transition and compare the postcondition.", verification_steps="Run locally using the language toolchain and record actual output."); db.add(ex); db.flush()
+                db.add(SyntaxExampleTranslation(example_id=ex.id, locale="my", title=ex.title, description=f"{mm}", setup="သက်ဆိုင်ရာ language toolchain ဖြင့် run ပါ။", sample_input="Sample code ထဲတွင် သတ်မှတ်ထားသည်။", expected_output=ex.expected_output, explanation="State transition နှင့် output ကို နှိုင်းယှဉ်ပါ။", common_mistakes="Constraint နှင့် invariant ကို မမေ့ပါနှင့်။", verification_steps="Local run output ကို မှတ်တမ်းတင်ပါ။", status="draft"))
+        if not db.scalar(select(SyntaxReferenceTranslation.id).where(SyntaxReferenceTranslation.reference_id == ref.id, SyntaxReferenceTranslation.locale == "my")):
+            db.add(SyntaxReferenceTranslation(reference_id=ref.id, locale="my", title=f"{title} reference", description=mm, purpose=f"{topic} lab တွင် အသုံးပြုရန်။", syntax_format="Lesson pseudocode ကို ကြည့်ပါ။", parameters="Input နှင့် constraints ကို စစ်ပါ။", return_value="Problem contract အတိုင်း result ပြန်ပါ။", version_compatibility="Python၊ C၊ C++၊ Java toolchain များကို သုံးနိုင်သည်။", input_output="Local run output ကို နှိုင်းယှဉ်ပါ။", common_mistakes="Sortedness နှင့် boundary ကို လျစ်လျူမရှုပါနှင့်။", best_practices="Invariant နှင့် test case များကို ရေးပါ။", practice_exercises=f"{title} lab ကို ပြီးအောင်လုပ်ပါ။", further_reading="https://cp-algorithms.com/", status="draft"))
+        if not db.scalar(select(LessonSyntaxReference.lesson_id).where(LessonSyntaxReference.lesson_id == lesson.id, LessonSyntaxReference.reference_id == ref.id)):
+            db.add(LessonSyntaxReference(lesson_id=lesson.id, reference_id=ref.id, position=1))
+    payload = []
+    for spec in MODULE_ONE:
+        for prompt, options, answer, explanation in _questions(spec[1]):
+            payload.append({"lesson_title": spec[0], "prompt": prompt, "options": options, "correct_answer": answer, "explanation": explanation})
+    module_quiz = db.scalar(select(ModuleQuizDraft).where(ModuleQuizDraft.module_id == module.id))
+    if not module_quiz:
+        db.add(ModuleQuizDraft(module_id=module.id, title_en="Algorithms Module 01 Foundations Assessment", title_mm="Algorithms Module 01 အခြေခံ စစ်ဆေးမှု", questions_json=json.dumps(payload, ensure_ascii=False), pass_percent=70, status="draft")); created["module_quiz"] = 1
+    elif module_quiz.status == "draft" and len(json.loads(module_quiz.questions_json or "[]")) < 20:
+        module_quiz.questions_json = json.dumps(payload, ensure_ascii=False); module_quiz.draft_version += 1
+    db.flush()
+    return created

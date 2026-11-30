@@ -41,7 +41,7 @@ from .csharp_course_content import seed_csharp_course
 from .dart_course_content import seed_dart_course
 from .data_analysis_course_content import seed_data_analysis_course
 from .data_structures_course_content import seed_data_structures_course
-from .algorithms_course_content import seed_algorithms_course
+from .algorithms_course_content import import_algorithms_module_one_reviewable_content, seed_algorithms_course
 from .aws_course_content import seed_aws_course
 from .ci_cd_course_content import seed_ci_cd_course
 from .cybersecurity_fundamentals_course_content import seed_cybersecurity_fundamentals_course
@@ -530,6 +530,7 @@ def main():
         if algorithms_course:
             algorithms_course.category_id = categories["computer-science"].id
             seed_algorithms_course(db, algorithms_course)
+            import_algorithms_module_one_reviewable_content(db, algorithms_course)
         aws_course = db.scalar(select(Course).where(Course.slug == "aws"))
         if aws_course:
             aws_course.category_id = categories["cloud-computing"].id
