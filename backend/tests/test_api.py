@@ -850,6 +850,35 @@ def test_algorithms_curriculum_is_published_and_idempotent(client):
     assert response.json()["title"] == "Algorithms"
     assert len(response.json()["modules"]) == 40
 
+def test_algorithms_module_two_expands_safely_and_preserves_canonical_lesson(client):
+    from app.algorithms_course_content import import_algorithms_module_two_reviewable_content, seed_algorithms_course
+    from app.models import Course, CourseCategory, CourseModule, Lesson, LessonContentDraft, ProgrammingLanguage, CodingExercise, LessonQuiz, ProjectCourseLink
+
+    with client.session_factory() as db:
+        language = db.query(ProgrammingLanguage).filter_by(slug="python").one_or_none()
+        category = db.query(CourseCategory).filter_by(slug="computer-science").one_or_none()
+        if language is None:
+            language = ProgrammingLanguage(name="Python", slug="python", color="#3776AB"); db.add(language)
+        if category is None:
+            category = CourseCategory(name="Computer Science", slug="computer-science"); db.add(category)
+        db.flush()
+        course = Course(language_id=language.id, category_id=category.id, title="Algorithms", slug="algorithms-module-two-test", description="Algorithms", level="beginner", duration_minutes=0, published=True, status="draft")
+        db.add(course); db.flush(); seed_algorithms_course(db, course)
+        module = db.query(CourseModule).filter_by(course_id=course.id, order_index=2).one()
+        canonical = db.query(Lesson).filter_by(module_id=module.id, order_index=1).one()
+        canonical.title, canonical.slug, canonical.content_en, canonical.content_mm, canonical.status, canonical.published = "Flowchart Decisions", "02-flowchart-decisions", "published body", "ရှိပြီးသား", "published", True
+        db.flush(); canonical_id = canonical.id
+        import_algorithms_module_two_reviewable_content(db, course); db.commit()
+        import_algorithms_module_two_reviewable_content(db, course); db.commit()
+        lessons = db.query(Lesson).filter_by(module_id=module.id).order_by(Lesson.order_index).all()
+        assert len(lessons) == 10
+        assert lessons[4].id == canonical_id and lessons[4].slug == "02-flowchart-decisions"
+        assert canonical.content_en == "published body" and canonical.published is True
+        assert db.query(LessonContentDraft).join(Lesson).filter(Lesson.module_id == module.id).count() == 10
+        assert db.query(CodingExercise).join(Lesson).filter(Lesson.module_id == module.id).count() == 10
+        assert db.query(LessonQuiz).join(Lesson).filter(Lesson.module_id == module.id).count() == 10
+        assert db.query(ProjectCourseLink).filter_by(course_id=course.id, module_id=module.id).count() == 1
+
 def test_aws_curriculum_is_published_and_idempotent(client):
     from app.aws_course_content import MODULES, MODULE_ONE, seed_aws_course
     from app.models import CodeExample, Course, CourseCategory, CourseModule, Lesson, LessonQuiz, ProgrammingLanguage, QuizQuestion

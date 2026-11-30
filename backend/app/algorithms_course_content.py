@@ -12,7 +12,9 @@ from .models import (CodeExample, CodingExercise, CourseModule, Lesson,
                      LessonContentDraft, LessonQuiz, LessonSyntaxReference,
                      ModuleQuizDraft, QuizQuestion, SyntaxReference,
                      SyntaxReferenceExample, SyntaxReferenceTranslation,
-                     SyntaxExampleTranslation)
+                     SyntaxExampleTranslation, ProjectTemplate,
+                     ProjectCourseLink, ProjectMilestone, ProjectRequirement,
+                     ProjectRubricCriterion)
 
 MODULES = [
     "Introduction to Algorithms", "Pseudocode & Flowcharts", "Time & Space Complexity", "Algorithm Analysis & Recurrences",
@@ -35,6 +37,19 @@ MODULE_ONE = [
     ("Binary Search", "halving an ordered search space", "def binary_search(values, target):\n    lo, hi = 0, len(values) - 1\n    while lo <= hi:\n        mid = lo + (hi - lo) // 2\n        if values[mid] == target:\n            return mid\n        if values[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n\nprint(binary_search([1, 3, 5, 8, 13], 8))", "Binary search requires a sorted, indexable search space. Each comparison discards half of the remaining candidates, giving O(log n) time and O(1) iterative space. The most common bugs are incorrect bounds, overflow-prone midpoint arithmetic in lower-level languages, and using it on unsorted data.", "mid = lo + (hi - lo) // 2\nif a[mid] < target: lo = mid + 1", "Binary search သည် sorted data ကို တစ်ဝက်စီ ခွဲစစ်ပြီး O(log n) အချိန်ရသည်။"),
     ("Bubble Sort and Stable Swaps", "using adjacent comparisons to expose ordering", "def bubble_sort(values):\n    values = values[:]\n    for end in range(len(values) - 1, 0, -1):\n        changed = False\n        for index in range(end):\n            if values[index] > values[index + 1]:\n                values[index], values[index + 1] = values[index + 1], values[index]\n                changed = True\n        if not changed:\n            break\n    return values\n\nprint(bubble_sort([5, 1, 4, 2]))", "Bubble sort repeatedly swaps adjacent out-of-order values. With the early-stop flag it is best-case O(n) on already sorted input, worst-case O(n²), and O(1) auxiliary space. It is useful for teaching invariants, not usually for production-scale sorting.", "compare a[i] and a[i+1]; swap if out of order", "Bubble sort သည် adjacent values များကို နှိုင်းယှဉ်ပြီး out-of-order ဖြစ်လျှင် swap လုပ်သည်။"),
     ("Module 1 Review and Assessment", "choosing and explaining a search or sort", "values = [1, 3, 5, 8, 13]\ntarget = 8\nprint(target in values)", "Review the algorithm workflow: formalize the problem, state constraints, write pseudocode, implement an invariant-preserving loop, test edge cases, and justify correctness and complexity. A working output without an explanation is not a complete algorithm analysis.", "problem -> constraints -> pseudocode -> implementation -> proof -> complexity", "Module 1 တွင် algorithm၊ constraints၊ pseudocode၊ linear search၊ binary search နှင့် sorting ကို ပြန်လည်လေ့လာပါမည်။"),
+]
+
+MODULE_TWO = [
+    {"title": "Introduction to Pseudocode and Flowcharts", "topic": "algorithm representation", "focus": "Representing a problem before choosing a programming language", "code": "a, b = 12, 8\nprint(a + b)", "output": "20", "flow": "flowchart TD\n  A([Start]) --> B[/Read a and b/] --> C[sum = a + b] --> D[/Output sum/] --> E([End])", "mm": "Algorithm design ကို code မရေးမီ အဆင့်များအဖြစ် စီစဉ်ဖော်ပြခြင်း ဖြစ်သည်။ Pseudocode သည် language-independent ဖြစ်ပြီး flowchart သည် အဆင့်များနှင့် branch များကို diagram ဖြင့် ပြသည်။"},
+    {"title": "Pseudocode Syntax, Statements and Operators", "topic": "consistent pseudocode notation", "focus": "Writing unambiguous statements, assignments, expressions, and outputs", "code": "principal, rate, years = 1000, 0.05, 2\ninterest = principal * rate * years\nprint(interest)", "output": "100.0", "flow": "flowchart TD\n  A([BEGIN]) --> B[/INPUT principal, rate, years/] --> C[interest <- principal * rate * years] --> D[/OUTPUT interest/] --> E([END])", "mm": "Pseudocode notation ကို တစ်သမတ်တည်း သုံးခြင်းဖြင့် assignment၊ comparison၊ input နှင့် output တို့ကို မရှုပ်ထွေးဘဲ ဖတ်နိုင်သည်။ Pseudocode သည် executable code မဟုတ်ပါ။"},
+    {"title": "Flowchart Symbols, Connections and Diagram Design", "topic": "standard flowchart symbols", "focus": "Using terminals, processes, input/output, decisions, arrows, and connectors", "code": "name = 'Mya'\nprint(f'Hello, {name}!')", "output": "Hello, Mya!", "flow": "flowchart TD\n  A([Start]) --> B[/Input name/] --> C[message = 'Hello, ' + name] --> D[/Output message/] --> E([End])", "mm": "Terminal၊ process၊ input/output၊ decision နှင့် arrow များကို standard symbol အဖြစ် သုံးရသည်။ Diagram သည် start မှ end သို့ လမ်းကြောင်းရှင်းလင်းရမည်။"},
+    {"title": "Sequence, IF/ELSE and Nested Conditional Algorithms", "topic": "sequence and conditional control flow", "focus": "Designing branches, truth conditions, boundary checks, and nested decisions", "code": "score = 78\nif score >= 80:\n    result = 'A'\nelif score >= 60:\n    result = 'Pass'\nelse:\n    result = 'Retry'\nprint(result)", "output": "Pass", "flow": "flowchart TD\n  A([Start]) --> B[/Input score/] --> C{score >= 80?}\n  C -- Yes --> D[grade = A]\n  C -- No --> E{score >= 60?}\n  E -- Yes --> F[grade = Pass]\n  E -- No --> G[grade = Retry]\n  D --> H[/Output grade/]\n  F --> H\n  G --> H --> I([End])", "mm": "Sequence သည် အပေါ်မှအောက်သို့ လုပ်ဆောင်ပြီး conditional သည် condition အပေါ်မူတည်၍ လမ်းခွဲသည်။ Boundary value များကို သီးခြားစစ်ဆေးရသည်။"},
+    {"title": "Flowchart Decisions, Branching and Control Flow", "topic": "decision diamonds and branch coverage", "focus": "The canonical existing Flowchart Decisions lesson expanded with explicit paths, guards, and convergence", "code": "credits, attendance = 18, 0.9\neligible = credits >= 12 and attendance >= 0.8\nprint('Eligible' if eligible else 'Review')", "output": "Eligible", "flow": "flowchart TD\n  A([Start]) --> B[/Input credits, attendance/] --> C{credits >= 12 AND attendance >= 0.8?}\n  C -- True --> D[status = Eligible]\n  C -- False --> E[status = Review]\n  D --> F[/Output status/]\n  E --> F --> G([End])", "mm": "ဤ canonical Flowchart Decisions lesson တွင် decision diamond၊ True/False branch၊ guard condition၊ branch convergence နှင့် termination ကို လေ့လာမည်။ ရှိပြီးသား lesson ID နှင့် slug ကို မပြောင်းပါ။"},
+    {"title": "Loop Flowcharts and Iterative Pseudocode", "topic": "iteration, counters, accumulators, and termination", "focus": "Designing while/for loops with initialization, progress, invariants, and termination", "code": "n = 5\ntotal = 0\nfor value in range(1, n + 1):\n    total += value\nprint(total)", "output": "15", "flow": "flowchart TD\n  A([Start]) --> B[/Input n/] --> C[i = 1; total = 0] --> D{i <= n?}\n  D -- Yes --> E[total = total + i; i = i + 1] --> D\n  D -- No --> F[/Output total/] --> G([End])", "mm": "Loop သည် condition ကို ပြန်စစ်ပြီး state ကို update လုပ်သည့် iteration ဖြစ်သည်။ Counter တိုးခြင်းနှင့် termination condition မရှိလျှင် infinite loop ဖြစ်နိုင်သည်။"},
+    {"title": "Arrays, Lists and Search Algorithm Representation", "topic": "list traversal and linear search", "focus": "Representing indexing, traversal, empty input, duplicates, and found/not-found results", "code": "values = [4, 9, 2, 9]\ntarget = 9\nanswer = -1\nfor index, value in enumerate(values):\n    if value == target:\n        answer = index\n        break\nprint(answer)", "output": "1", "flow": "flowchart TD\n  A([Start]) --> B[/Input list, target/] --> C[i = 0; answer = -1] --> D{i < length?}\n  D -- No --> H[/Output answer/] --> I([End])\n  D -- Yes --> E{list[i] == target?}\n  E -- Yes --> F[answer = i] --> H\n  E -- No --> G[i = i + 1] --> D", "mm": "List ကို index ဖြင့် traverse လုပ်နိုင်သည်။ Linear search သည် အစမှစ၍ စစ်ဆေးပြီး ပထမဆုံးတွေ့သော index ကို ပြန်ပေးသည်။ Empty list နှင့် duplicate များကို သတ်မှတ်ရမည်။"},
+    {"title": "Modular Pseudocode, Functions and Procedures", "topic": "functions, procedures, parameters, and contracts", "focus": "Decomposing a large algorithm into reusable, testable subroutines", "code": "def average(scores):\n    if not scores:\n        return 0.0\n    return sum(scores) / len(scores)\n\nprint(average([70, 80, 90]))", "output": "80.0", "flow": "flowchart TD\n  A([Start]) --> B[/Input scores/] --> C[Call average(scores)] --> D{scores empty?}\n  D -- Yes --> E[return 0.0]\n  D -- No --> F[return sum / length]\n  E --> G[/Output result/]\n  F --> G --> H([End])", "mm": "Function သည် input parameter များကို လက်ခံပြီး return value ပြန်နိုင်သော reusable unit ဖြစ်သည်။ Scope၊ precondition၊ postcondition နှင့် unit test များကို သတ်မှတ်ရမည်။"},
+    {"title": "Dry Runs, Trace Tables, Debugging and Correctness", "topic": "trace tables, invariants, debugging, and correctness", "focus": "Comparing actual state transitions with expected behavior and repairing logic errors", "code": "values = [3, 1, 4]\ntotal = 0\nfor value in values:\n    total += value\nprint(total)", "output": "8", "flow": "flowchart TD\n  A([Start]) --> B[total = 0; index = 0] --> C{index < length?}\n  C -- Yes --> D[total += values[index]; index += 1] --> C\n  C -- No --> E[/Output total/] --> F([End])", "mm": "Dry run သည် code ကို တကယ် run မလုပ်မီ variable state များကို အဆင့်လိုက် ခြေရာခံခြင်းဖြစ်သည်။ Invariant နှင့် pre/postcondition များက correctness reasoning ကို ကူညီသည်။"},
+    {"title": "Converting Pseudocode and Flowcharts into Python", "topic": "design-to-code translation", "focus": "Preserving behavior while translating input, output, branches, loops, and functions", "code": "amount = 125\nif amount >= 100:\n    discount = amount * 0.10\nelse:\n    discount = 0\nprint(amount - discount)", "output": "112.5", "flow": "flowchart TD\n  A([Start]) --> B[/Input amount/] --> C{amount >= 100?}\n  C -- Yes --> D[discount = amount * 0.10]\n  C -- No --> E[discount = 0]\n  D --> F[final = amount - discount]\n  E --> F --> G[/Output final/] --> H([End])", "mm": "Pseudocode နှင့် flowchart ကို Python သို့ ပြောင်းသောအခါ input၊ assignment၊ condition၊ loop နှင့် return behavior မပြောင်းရ။ Output ကို sample ဖြင့် verify လုပ်ရသည်။"},
 ]
 
 GENERAL = [
@@ -166,6 +181,246 @@ def _questions(topic):
     ]
 
 
+def _module_two_content(spec, index):
+    """Topic-specific Module 02 lesson content kept in a reviewable draft."""
+    title, topic, focus = spec["title"], spec["topic"], spec["focus"]
+    return f"""# {title}
+
+## Description
+This lesson teaches {focus}. The representation is deliberately separated from Python syntax so that a learner can inspect the contract, state changes, and termination before implementation.
+
+## Prerequisites
+Complete Algorithms Module 01. You should be able to name an input, output, constraint, and correctness condition.
+
+## Learning objectives
+- Define and represent {topic} precisely.
+- Write unambiguous pseudocode using the course notation.
+- Read the flowchart and predict every reachable path.
+- Translate the design into Python and verify the expected result.
+- Explain the invariant, termination argument, edge cases, and complexity.
+
+## Introduction and theory
+An algorithm design is a contract plus a sequence of state transitions. Pseudocode communicates those transitions without committing to Python, C++, Java, or another language. A flowchart makes the same transitions visible: terminals mark lifecycle boundaries, rectangles perform work, parallelograms transfer data, diamonds select a branch, and arrows define control flow. For {topic}, the important design question is not the appearance of the diagram but whether every valid input reaches the correct postcondition.
+
+Use the following notation consistently: `BEGIN` and `END` delimit execution; `INPUT` reads a value; `OUTPUT` displays a result; `<-` assigns a value; `IF / ELSE / END IF` selects a path; and `WHILE / END WHILE` repeats while a condition is true. A condition must be testable, every loop must make progress, and every branch must converge or terminate intentionally.
+
+## Problem statement
+Apply {topic} to the sample contract represented by this lesson. The implementation must return the stated result, preserve the input unless mutation is explicitly allowed, and terminate for every valid sample.
+
+## Input, output, and constraints
+- Input: the values shown in the worked Python example.
+- Output: `{spec['output']}` for the sample.
+- Constraints: values are finite and valid for the stated operation; empty collections and boundary conditions must be tested separately.
+- The expected output is exact; do not change executable code or output formatting when translating the design.
+
+## Pseudocode
+```text
+BEGIN
+  INPUT the values required by the contract
+  INITIALIZE the state used by {topic}
+  APPLY each transition in the documented order
+  CHECK the branch or loop condition before continuing
+  OUTPUT the result
+END
+```
+
+The pseudocode is a design artifact, not a directly executable program. Replace vague verbs such as “handle it” with a concrete assignment, comparison, procedure call, or output action.
+
+## Flowchart
+```mermaid
+{spec['flow']}
+```
+
+Read arrows from `Start` to `End`. A diamond must label all outgoing paths. In a loop, identify the update that eventually makes the condition false. The diagram above is maintainable Mermaid source, not a screenshot; the visualizer can expose the same state transitions step by step.
+
+## Working Python example
+```python
+{spec['code']}
+```
+
+Expected output:
+```text
+{spec['output']}
+```
+
+## Step-by-step trace
+1. Establish the input values and the precondition.
+2. Initialize the state named in the pseudocode.
+3. Evaluate the first process or decision exactly once.
+4. Follow the arrow selected by the condition; record each changed variable.
+5. Continue until the loop condition is false or the final output is reached.
+6. Compare the observed result with `{spec['output']}` and the postcondition.
+
+For a real trace, record `step`, variable values, condition result, action, and output. Never record a state that the Python program cannot produce.
+
+## Correctness reasoning
+The input contract establishes the precondition. Each process preserves the meaning of the state, and each decision chooses a path whose condition is explicit. For iterative designs, the invariant is that the processed prefix/state already satisfies the intended partial result; the update enlarges that processed state. The loop terminates because its counter, index, or remaining work moves toward a finite bound. At termination, the invariant plus the exit condition establishes the postcondition and therefore the reported result.
+
+## Complexity
+This sample performs a constant number of arithmetic and branch operations, so it is O(1) time and O(1) auxiliary space. When you generalize the design to a list or repeated input, recount the transitions: a traversal is O(n), a nested traversal can be O(n²), and a helper call contributes its own cost. Do not copy the sample bound into a generalized algorithm without analyzing the changed input size.
+
+## Edge cases and validation
+Test the smallest valid input, empty input where the contract permits it, boundary values around every decision, duplicate values for collection operations, invalid input, and the largest stated size. For loops, test zero iterations and one iteration. For functions, test missing or empty arguments and verify that the return contract remains clear.
+
+## Common mistakes
+- Treating pseudocode as if it had one universal executable syntax.
+- Drawing a decision without labeling True and False paths.
+- Updating a loop variable after the wrong branch or not updating it at all.
+- Changing the meaning of `<-` assignment into an equality comparison.
+- Claiming an output without running the exact Python sample.
+- Hiding an input assumption, such as sortedness, inside the diagram.
+
+## Best practices
+Name states after their meaning, keep one action per process box, write the postcondition before the implementation, use a trace table for non-trivial paths, and keep the diagram, pseudocode, code, and expected output synchronized. Prefer small functions and tests that cover every branch.
+
+## Guided exercises
+1. Mark the input, output, process, decision, and terminal in the diagram.
+2. Rewrite the pseudocode using explicit `INPUT`, `OUTPUT`, and assignment statements.
+3. Add one boundary test and predict its trace before running Python.
+4. Explain the invariant in one sentence and identify the termination measure.
+
+## Independent exercises
+- Easy: complete the missing pseudocode action for {topic}.
+- Medium: create a second valid input and a five-row trace table.
+- Hard: change one constraint, update the flowchart and Python code, and justify the new complexity.
+
+## Homework
+Build a small {topic} worksheet with a problem statement, one Mermaid flowchart, language-independent pseudocode, a Python implementation, three test cases, expected outputs, and a paragraph explaining correctness and termination.
+
+## Quiz
+Use the topic-specific knowledge check attached to this lesson. Answer keys remain private to the reviewable assessment records.
+
+## Summary
+You can now represent {topic} with a contract, pseudocode, a labeled flowchart, a deterministic Python implementation, a trace, and a correctness/complexity explanation.
+
+## Further reading
+- CP-Algorithms, algorithmic techniques: https://cp-algorithms.com/
+- Python control flow documentation: https://docs.python.org/3/tutorial/controlflow.html
+""", f"""# {title}
+
+## အကြောင်းအရာအကျဉ်း
+ဤ lesson သည် {focus} ကို problem contract၊ state transition နှင့် termination တို့ဖြင့် လေ့လာစေသည်။ Python syntax မရွေးချယ်မီ algorithm ကို စီစဉ်ဖော်ပြရမည်။
+
+## လိုအပ်သောအခြေခံ
+Algorithms Module 01 ကို ပြီးထားရမည်။ Input၊ output၊ constraint နှင့် correctness condition တို့ကို သတ်မှတ်နိုင်ရမည်။
+
+## သင်ယူရမည့်ရလဒ်များ
+- {topic} ကို တိကျစွာ သတ်မှတ်နိုင်မည်။
+- Course notation ဖြင့် မရှုပ်ထွေးသော pseudocode ရေးနိုင်မည်။
+- Flowchart မှ လမ်းကြောင်းများကို ခြေရာခံနိုင်မည်။
+- Design ကို Python သို့ ပြောင်းပြီး output ကို စစ်နိုင်မည်။
+- Invariant၊ termination၊ edge case နှင့် complexity ကို ရှင်းပြနိုင်မည်။
+
+## Theory နှင့် notation
+Algorithm design သည် contract နှင့် state ပြောင်းလဲမှုများ၏ အစီအစဉ်ဖြစ်သည်။ Pseudocode သည် language-independent ဖြစ်ပြီး flowchart သည် terminal၊ process၊ input/output၊ decision နှင့် arrow များဖြင့် လမ်းကြောင်းကို ပြသည်။ `BEGIN/END` သည် စတင်/ပြီးဆုံးမှု၊ `INPUT/OUTPUT` သည် data ပြောင်းရွှေ့မှု၊ `<-` သည် assignment၊ `IF/ELSE` သည် branch နှင့် `WHILE` သည် iteration ကို ဖော်ပြသည်။
+
+Decision တိုင်းတွင် လမ်းခွဲအခြေအနေကို label တပ်ရမည်။ Loop တိုင်းတွင် state update နှင့် အဆုံးသတ်နိုင်မည့် measure ရှိရမည်။ Pseudocode သည် executable code မဟုတ်သော design artifact ဖြစ်သည်။
+
+## Problem၊ input၊ output နှင့် constraints
+{topic} ကို သတ်မှတ်ထားသော contract အတိုင်း လုပ်ဆောင်ပါ။ Sample output သည် `{spec['output']}` ဖြစ်ရမည်။ Empty input၊ boundary value၊ invalid input နှင့် maximum input များကို သီးခြားစမ်းသပ်ပါ။
+
+## Pseudocode
+```text
+BEGIN
+  လိုအပ်သော input များကို ဖတ်ပါ
+  {topic} အတွက် state ကို initialize လုပ်ပါ
+  သတ်မှတ်ထားသည့် transition များကို အစဉ်လိုက်လုပ်ပါ
+  branch သို့မဟုတ် loop condition ကို စစ်ပါ
+  result ကို output ပြပါ
+END
+```
+
+## Flowchart
+```mermaid
+{spec['flow']}
+```
+
+Arrow များကို Start မှ End သို့ ဖတ်ပါ။ Decision မှထွက်သောလမ်းတိုင်းတွင် True/False အဓိပ္ပါယ် ရှင်းရမည်။ Loop ရှိလျှင် condition false ဖြစ်စေမည့် update ကို ရှာပါ။
+
+## Python example နှင့် expected output
+```python
+{spec['code']}
+```
+Expected output:
+```text
+{spec['output']}
+```
+
+## Step-by-step trace
+Input contract ကို အရင်သတ်မှတ်ပြီး state ကို initialize လုပ်ပါ။ Process သို့မဟုတ် decision တစ်ခုချင်းစီကို စစ်ကာ ရွေးချယ်သော arrow အတိုင်း ဆက်သွားပါ။ Variable ပြောင်းလဲမှု၊ condition result နှင့် output ကို trace table ထဲတွင် မှတ်တမ်းတင်ပါ။ Python မထုတ်နိုင်သော state ကို trace ထဲမထည့်ပါနှင့်။
+
+## Correctness နှင့် complexity
+Precondition မှ စတင်ပြီး process တစ်ခုချင်းစီသည် state ၏အဓိပ္ပါယ်ကို ထိန်းသိမ်းသည်။ Iteration တွင် processed state သည် invariant ကို ထိန်းပြီး counter/index သည် finite bound သို့ ရွေ့သဖြင့် loop ရပ်တန့်သည်။ Exit condition နှင့် invariant ပေါင်းစပ်ခြင်းဖြင့် postcondition နှင့် output မှန်ကန်ကြောင်း သက်သေပြနိုင်သည်။ Sample သည် constant operations ဖြစ်၍ O(1) time နှင့် O(1) auxiliary space ဖြစ်သည်။ Generalized list traversal ဖြစ်လျှင် transition အရေအတွက်ကို ပြန်တွက်ပါ။
+
+## Edge cases၊ common mistakes နှင့် best practices
+Smallest input၊ empty input၊ boundary value၊ duplicate၊ invalid input၊ zero iteration နှင့် one iteration တို့ကို စမ်းပါ။ Pseudocode ကို executable syntax ဟု မယူဆပါနှင့်၊ decision label မပျောက်စေပါနှင့်၊ loop update မလွတ်စေပါနှင့်။ Diagram၊ pseudocode၊ code နှင့် output တို့ကို တစ်ခုနှင့်တစ်ခု တိကျစွာ ကိုက်ညီစေပါ။
+
+## Exercises
+Easy တွင် missing step ဖြည့်ပါ။ Medium တွင် input အသစ်နှင့် trace table ရေးပါ။ Hard တွင် constraint တစ်ခု ပြောင်းပြီး flowchart၊ code နှင့် complexity ကို ပြန်ရှင်းပါ။
+
+## Homework
+{topic} worksheet တစ်ခုရေးပါ။ Problem statement၊ Mermaid flowchart၊ pseudocode၊ Python code၊ test case သုံးခု၊ expected output နှင့် correctness/termination ရှင်းလင်းချက် ပါရမည်။
+
+## Quiz၊ summary နှင့် further reading
+ဤ lesson နှင့်သက်ဆိုင်သော quiz ကို ဖြေပါ။ Answer key သည် private review record တွင်သာ ရှိသည်။ ယခု lesson အပြီးတွင် {topic} ကို contract၊ pseudocode၊ flowchart၊ Python trace နှင့် complexity ဖြင့် ရှင်းပြနိုင်ရမည်။ CP-Algorithms နှင့် Python control-flow documentation ကို ဆက်လေ့လာပါ။
+"""
+
+
+def _module_two_questions(spec):
+    topic = spec["topic"]
+    return [
+        (f"What is the primary purpose of pseudocode for {topic}?", ["Communicate logic before language syntax", "Execute directly in Python", "Replace all tests"], "Communicate logic before language syntax", "Pseudocode is a language-independent design artifact."),
+        ("Which flowchart shape represents a decision?", ["Diamond", "Rectangle", "Parallelogram"], "Diamond", "A diamond represents a branch condition."),
+        ("What must every terminating loop have?", ["A progress update toward an exit", "A decorative arrow", "A hidden answer"], "A progress update toward an exit", "Without progress, a valid input can loop forever."),
+        ("Which item belongs in a trace table?", ["State, condition, action, and output", "Only the final color", "A random expected value"], "State, condition, action, and output", "A trace records the actual execution state."),
+        ("What does a precondition describe?", ["What must be true before execution", "The final printed line only", "A diagram color"], "What must be true before execution", "Preconditions define valid starting assumptions."),
+        ("Why label both decision branches?", ["To make every reachable path explicit", "To make code executable as-is", "To avoid writing tests"], "To make every reachable path explicit", "True and False paths must be unambiguous."),
+        ("What establishes correctness at loop termination?", ["The invariant plus the exit condition", "A screenshot", "The number of comments"], "The invariant plus the exit condition", "Together they establish the postcondition."),
+        (f"Which test is especially important for {topic}?", ["Boundary and empty cases when allowed", "Only one typical case", "No input at all"], "Boundary and empty cases when allowed", "Boundary cases expose incorrect conditions and assumptions."),
+    ]
+
+
+def _ensure_module_two_project(db, course, module):
+    slug = "algorithm-flowchart-pseudocode-learning-toolkit"
+    project = db.scalar(select(ProjectTemplate).where(ProjectTemplate.slug == slug))
+    if not project:
+        project = ProjectTemplate(
+            title="Algorithm Flowchart & Pseudocode Learning Toolkit", slug=slug,
+            description_en="Build an educational toolkit with eight documented algorithms, maintainable Mermaid flowcharts, Python implementations, deterministic trace data, tests, and accessible step controls.",
+            description_mm="Algorithm ရှစ်မျိုးအတွက် pseudocode၊ Mermaid flowchart၊ Python implementation၊ deterministic trace data၊ test နှင့် accessible step control များပါသော learning toolkit ကို တည်ဆောက်ပါ။",
+            difficulty="intermediate", estimated_hours=18,
+            requirements="Complete Algorithms Modules 01–02. Use Python 3.11+, a browser, and Git. Do not execute untrusted code in the FastAPI worker.",
+            learning_outcomes="Represent algorithms; preserve pseudocode/code behavior; generate trace tables; test boundary cases; build accessible deterministic controls.",
+            technology_stack="Python 3.11+ | Mermaid source | TypeScript/React optional for the interactive viewer | Git",
+            prerequisites="Algorithms Module 01 and Module 02; basic functions, lists, conditions, and loops.",
+            architecture_overview="Keep algorithm specifications separate from execution traces. Each specification owns problem, pseudocode, Mermaid flow, Python reference, expected output, and tests. The viewer consumes deterministic trace records and never runs arbitrary student code.",
+            folder_structure="README.md\nalgorithms/\n  specifications.py\n  traces.py\n  reference.py\nweb/\n  viewer.tsx\ntests/\n  test_algorithms.py",
+            testing_guide="Run each reference implementation with empty, small, boundary, valid, invalid, and termination cases. Compare trace records and exact expected output. Run Python unit tests and keyboard-accessibility checks.",
+            deployment_guide="Learning project only. Keep the reference runner isolated from the web request process; do not upload secrets or execute arbitrary submitted source.",
+            tags_json=json.dumps(["algorithms", "pseudocode", "flowcharts", "python", "tracing", "accessibility"], ensure_ascii=False),
+            languages_json=json.dumps(["Python", "Mermaid", "TypeScript"], ensure_ascii=False),
+            brief_json=json.dumps({"algorithms": ["addition", "even-odd", "grade-classification", "sum-to-n", "find-maximum", "linear-search", "average", "student-grade-analyzer"], "required_tests": ["empty", "small", "boundary", "invalid", "termination"], "deliverables": ["source files", "setup instructions", "trace examples", "evaluation rubric"]}, ensure_ascii=False),
+            status="draft", published=False)
+        db.add(project); db.flush()
+    if not db.scalar(select(ProjectCourseLink.id).where(ProjectCourseLink.project_id == project.id, ProjectCourseLink.course_id == course.id, ProjectCourseLink.module_id == module.id)):
+        db.add(ProjectCourseLink(project_id=project.id, course_id=course.id, module_id=module.id, position=1))
+    milestones = [
+        ("Algorithm specification library", "Implement eight algorithm specifications with contracts, pseudocode, Mermaid flowcharts, Python reference code, expected output, and test cases."),
+        ("Trace engine", "Generate deterministic step records containing active node, variables, condition, action, and output without decorative-only animation."),
+        ("Accessible viewer", "Add start, pause, next, previous, reset, speed, readable text, keyboard access, and a static trace alternative."),
+        ("Verification and documentation", "Run the reference examples, compare exact outputs, test edge cases and termination, and document setup plus rubric."),
+    ]
+    for position, (title, description) in enumerate(milestones, 1):
+        if not db.scalar(select(ProjectMilestone.id).where(ProjectMilestone.project_id == project.id, ProjectMilestone.position == position)):
+            db.add(ProjectMilestone(project_id=project.id, position=position, title=title, slug=f"algorithm-toolkit-{position}", description_en=description, description_mm=f"{title} ကို တည်ဆောက်ပြီး {description} ကို စစ်ဆေးပါ။", content_en=description, content_mm=f"{description} ကို မြန်မာဘာသာဖြင့်လည်း မှတ်တမ်းတင်ပါ။", code="", filename="", expected_output="All required tests pass.", line_explanation="Trace the contract, state, transition, and postcondition.", completion_criteria="Source, tests, output evidence, and documentation are committed.", required=True))
+    if not db.scalar(select(ProjectRequirement.id).where(ProjectRequirement.project_id == project.id, ProjectRequirement.position == 1)):
+        db.add(ProjectRequirement(project_id=project.id, position=1, title="Deliver the learning toolkit", description="Complete the eight algorithm library entries, deterministic viewer, tests, setup instructions, and rubric evidence.", acceptance_criteria="All eight algorithms have synchronized problem/pseudocode/flow/code/trace/output; empty, boundary, invalid, and termination tests are recorded; the viewer is keyboard accessible; no arbitrary code runs in the API process.", required=True))
+    if not db.scalar(select(ProjectRubricCriterion.id).where(ProjectRubricCriterion.project_id == project.id, ProjectRubricCriterion.position == 1)):
+        for position, (name, description, weight) in enumerate([("Algorithm correctness", "Reference code and trace satisfy each stated contract.", 30), ("Representations", "Pseudocode and Mermaid diagrams are unambiguous and synchronized.", 20), ("Testing", "Boundary, invalid, and termination cases are executed and recorded.", 20), ("Interactive accessibility", "Controls, active state, variables, output, and static alternative are usable.", 15), ("Documentation", "Setup, expected output, tradeoffs, and rubric evidence are reproducible.", 15)], 1):
+            db.add(ProjectRubricCriterion(project_id=project.id, position=position, name=name, description=description, weight=weight))
+    return project
+
+
 def seed_algorithms_course(db, course):
     """Create only missing catalog structure; never alter authored/progress data."""
     if not course.short_description:
@@ -249,5 +504,87 @@ def import_algorithms_module_one_reviewable_content(db, course):
         db.add(ModuleQuizDraft(module_id=module.id, title_en="Algorithms Module 01 Foundations Assessment", title_mm="Algorithms Module 01 အခြေခံ စစ်ဆေးမှု", questions_json=json.dumps(payload, ensure_ascii=False), pass_percent=70, status="draft")); created["module_quiz"] = 1
     elif module_quiz.status == "draft" and len(json.loads(module_quiz.questions_json or "[]")) < 20:
         module_quiz.questions_json = json.dumps(payload, ensure_ascii=False); module_quiz.draft_version += 1
+    db.flush()
+    return created
+
+
+def import_algorithms_module_two_reviewable_content(db, course):
+    """Expand Module 02 to ten ordered lessons using private review drafts."""
+    module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == 2))
+    if not module:
+        seed_algorithms_course(db, course)
+        module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == 2))
+    if not module.description:
+        module.description = "Learn how to plan and represent algorithms using pseudocode, standard flowchart conventions, conditional logic, iteration, modular procedures, trace tables, and systematic debugging."
+    if not module.learning_objectives:
+        module.learning_objectives = "Explain pseudocode and flowcharts|Write clear pseudocode|Design conditions and loops|Trace algorithm state|Represent arrays and functions|Detect logic errors|Convert designs into verified Python"
+    created = {"lessons": 0, "drafts": 0, "examples": 0, "exercises": 0, "quizzes": 0, "questions": 0, "module_quiz": 0, "project": 0}
+    canonical = db.scalar(select(Lesson).where(Lesson.module_id == module.id, Lesson.slug == "02-flowchart-decisions"))
+    if canonical and canonical.order_index != 5:
+        old_lesson_five = db.scalar(select(Lesson).where(Lesson.module_id == module.id, Lesson.order_index == 5, Lesson.id != canonical.id))
+        if old_lesson_five:
+            old_lesson_five.order_index = -1
+            canonical.order_index = 1000
+            db.flush()
+            canonical.order_index = 5
+            old_lesson_five.order_index = 1
+            old_lesson_five.title = MODULE_TWO[0]["title"]
+            old_lesson_five.slug = "02-introduction-to-pseudocode-and-flowcharts"
+            old_lesson_five.description = MODULE_TWO[0]["focus"]
+            draft = db.scalar(select(LessonContentDraft).where(LessonContentDraft.lesson_id == old_lesson_five.id))
+            if draft and draft.status == "draft" and draft.title == "Flowchart Decisions, Branching and Control Flow":
+                en, mm = _module_two_content(MODULE_TWO[0], 1)
+                draft.title, draft.slug, draft.description, draft.content_en, draft.content_mm = old_lesson_five.title, old_lesson_five.slug, MODULE_TWO[0]["focus"], en, mm
+                draft.draft_version += 1
+            canonical_exercise = db.scalar(select(CodingExercise).where(CodingExercise.lesson_id == canonical.id, CodingExercise.status == "draft", CodingExercise.slug == "algorithms-m02-1-introduction-to-pseudocode-and-flowcharts"))
+            if canonical_exercise:
+                canonical_exercise.slug = "algorithms-m02-5-flowchart-decisions"
+                canonical_exercise.title = "Flowchart Decisions practice lab"
+            example = db.scalar(select(CodeExample).where(CodeExample.lesson_id == old_lesson_five.id).order_by(CodeExample.position, CodeExample.id))
+            if example and example.description.startswith("Verified primary example"):
+                example.title = f"{old_lesson_five.title} — Python"; example.code = MODULE_TWO[0]["code"]; example.description = f"Verified primary example for {MODULE_TWO[0]['topic']}. Expected output: {MODULE_TWO[0]['output']}"
+            exercise = db.scalar(select(CodingExercise).where(CodingExercise.lesson_id == old_lesson_five.id, CodingExercise.status == "draft"))
+            if exercise and exercise.title == "Flowchart Decisions, Branching and Control Flow practice lab":
+                exercise.title = f"{old_lesson_five.title} practice lab"; exercise.slug = "algorithms-m02-1-introduction-to-pseudocode-and-flowcharts"; exercise.description_en = f"Design and implement {MODULE_TWO[0]['topic']}. Include a problem contract, pseudocode, Mermaid flowchart, three tests, a trace table, and a correctness explanation."; exercise.description_mm = f"{MODULE_TWO[0]['topic']} ကို problem contract၊ pseudocode၊ Mermaid flowchart၊ test သုံးခု၊ trace table နှင့် correctness explanation ပါအောင် implement လုပ်ပါ။"; exercise.starter_code = MODULE_TWO[0]["code"]
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == old_lesson_five.id))
+            if quiz and quiz.status == "draft":
+                quiz.title = f"{old_lesson_five.title} knowledge check"
+                for position, (prompt, options, answer, explanation) in enumerate(_module_two_questions(MODULE_TWO[0]), 1):
+                    question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == position))
+                    if question:
+                        question.prompt, question.options_json, question.correct_answer, question.explanation = prompt, json.dumps(options), answer, explanation
+    existing = {lesson.order_index: lesson for lesson in db.scalars(select(Lesson).where(Lesson.module_id == module.id).order_by(Lesson.order_index)).all()}
+    for index, spec in enumerate(MODULE_TWO, 1):
+        lesson = existing.get(index)
+        if not lesson:
+            lesson = Lesson(module_id=module.id, title=spec["title"], slug=f"02-{_slug(spec['title'])}", order_index=index, description=spec["focus"], content_en="", content_mm="", duration_minutes=90, status="draft", published=False)
+            db.add(lesson); db.flush(); existing[index] = lesson; created["lessons"] += 1
+        en, mm = _module_two_content(spec, index)
+        draft = db.scalar(select(LessonContentDraft).where(LessonContentDraft.lesson_id == lesson.id))
+        if not draft:
+            db.add(LessonContentDraft(lesson_id=lesson.id, base_content_version=lesson.content_version, draft_version=1, title=lesson.title, slug=lesson.slug, description=spec["focus"], content_en=en, content_mm=mm, duration_minutes=90, status="draft", change_summary="Algorithms Module 02 authored review draft")); created["drafts"] += 1
+        elif draft.status == "draft" and draft.change_summary == "Algorithms Module 02 authored review draft" and draft.content_en != en:
+            draft.title, draft.slug, draft.description, draft.content_en, draft.content_mm = lesson.title, lesson.slug, spec["focus"], en, mm
+            draft.draft_version += 1
+        if not db.scalar(select(CodeExample.id).where(CodeExample.lesson_id == lesson.id)):
+            db.add(CodeExample(lesson_id=lesson.id, title=f"{lesson.title} — Python", language="python", filename="main.py", code=spec["code"], description=f"Verified primary example for {spec['topic']}. Expected output: {spec['output']}", position=1)); created["examples"] += 1
+        if not db.scalar(select(CodingExercise.id).where(CodingExercise.lesson_id == lesson.id, CodingExercise.status != "archived")):
+            db.add(CodingExercise(lesson_id=lesson.id, title=f"{lesson.title} practice lab", slug=f"algorithms-m02-{index}-{_slug(spec['title'])}", description_en=f"Design and implement {spec['topic']}. Include a problem contract, pseudocode, Mermaid flowchart, three tests, a trace table, and a correctness explanation.", description_mm=f"{spec['topic']} ကို problem contract၊ pseudocode၊ Mermaid flowchart၊ test သုံးခု၊ trace table နှင့် correctness explanation ပါအောင် implement လုပ်ပါ။", difficulty="intermediate" if index >= 4 else "beginner", language="python", starter_code=spec["code"], status="draft")); created["exercises"] += 1
+        quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+        if not quiz:
+            quiz = LessonQuiz(lesson_id=lesson.id, title=f"{lesson.title} knowledge check", explanation="Review the representation, trace, branch/loop behavior, and correctness argument before retrying missed questions.", status="draft"); db.add(quiz); db.flush(); created["quizzes"] += 1
+            for position, (prompt, options, answer, explanation) in enumerate(_module_two_questions(spec), 1):
+                db.add(QuizQuestion(quiz_id=quiz.id, position=position, prompt=prompt, question_type="multiple_choice", options_json=json.dumps(options), correct_answer=answer, explanation=explanation)); created["questions"] += 1
+    payload = []
+    for spec in MODULE_TWO:
+        for prompt, options, answer, explanation in _module_two_questions(spec)[:2]:
+            payload.append({"lesson_title": spec["title"], "prompt": prompt, "options": options, "correct_answer": answer, "explanation": explanation})
+    module_quiz = db.scalar(select(ModuleQuizDraft).where(ModuleQuizDraft.module_id == module.id))
+    if not module_quiz:
+        db.add(ModuleQuizDraft(module_id=module.id, title_en="Algorithms Module 02 Pseudocode and Flowcharts Assessment", title_mm="Algorithms Module 02 Pseudocode နှင့် Flowchart စစ်ဆေးမှု", questions_json=json.dumps(payload, ensure_ascii=False), pass_percent=70, status="draft")); created["module_quiz"] = 1
+    elif module_quiz.status == "draft" and len(json.loads(module_quiz.questions_json or "[]")) < 20:
+        module_quiz.questions_json = json.dumps(payload, ensure_ascii=False); module_quiz.draft_version += 1
+    if not db.scalar(select(ProjectCourseLink.id).where(ProjectCourseLink.course_id == course.id, ProjectCourseLink.module_id == module.id)):
+        _ensure_module_two_project(db, course, module); created["project"] = 1
     db.flush()
     return created
