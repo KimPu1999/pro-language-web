@@ -257,6 +257,24 @@ def public_modules(modules, summaries=False):
         lessons=[lesson for lesson in module.lessons if lesson.published and lesson.status != "archived"]
         result.append({"id":module.id,"title":module.title,"order_index":module.order_index,"lessons":[{"id":lesson.id,"title":lesson.title,"slug":lesson.slug,"order_index":lesson.order_index,"duration_minutes":lesson.duration_minutes} for lesson in lessons] if summaries else lessons})
     return result
+
+def published_lesson_counts(db: Session, course_id: UUID):
+    """Return database-backed curriculum counts for public course payloads.
+
+    The public lesson list is intentionally published-only, but exposing the
+    full count separately prevents draft records from being mistaken for
+    missing records by admin tooling and diagnostics.
+    """
+    total, published, draft, archived = db.execute(
+        select(
+            func.count(Lesson.id),
+            func.count(Lesson.id).filter(Lesson.published.is_(True), Lesson.status != "archived"),
+            func.count(Lesson.id).filter(Lesson.published.is_(False), Lesson.status != "archived"),
+            func.count(Lesson.id).filter(Lesson.status == "archived"),
+        ).select_from(Lesson).join(CourseModule, Lesson.module_id == CourseModule.id)
+        .where(CourseModule.course_id == course_id)
+    ).one()
+    return {"total_lessons": total or 0, "published_lessons": published or 0, "draft_lessons": draft or 0, "archived_lessons": archived or 0}
 @app.get("/api/v1/courses",response_model=PageOut)
 def courses(search: str|None=None, language: str|None=None, technology: str|None=None, level: str|None=None, difficulty: str|None=None, category: str|None=None, sort: str=Query("title_asc", pattern=r"^(title_asc|title_desc|newest|duration_asc|duration_desc)$"), page: int=Query(1,ge=1), page_size: int=Query(10,ge=1,le=50), db: Session=Depends(get_db)):
     if level and difficulty and level.lower() != difficulty.lower():
@@ -297,14 +315,18 @@ def course(slug: str, db: Session=Depends(get_db)):
     instructor_rows=db.execute(select(User,UserProfile).join(CourseInstructor,CourseInstructor.user_id==User.id).outerjoin(UserProfile,UserProfile.user_id==User.id).where(CourseInstructor.course_id==row.id,User.role=="instructor",User.account_status=="active").order_by(User.display_name)).all()
     instructors=[{"id":user.id,"name":user.display_name,"avatar_url":profile.avatar_url if profile else None,"bio":profile.bio if profile else None} for user,profile in instructor_rows]
     asset_ids={asset_id for asset_id in (row.card_logo_asset_id,row.card_cover_asset_id) if asset_id}; assets={asset.id:asset for asset in db.scalars(select(MediaAsset).where(MediaAsset.id.in_(asset_ids))).all()} if asset_ids else {}
-    return course_payload(row, len(modules), sum(len(module["lessons"]) for module in modules), modules, instructors, [], assets)
+    payload = course_payload(row, len(modules), sum(len(module["lessons"]) for module in modules), modules, instructors, [], assets)
+    payload.update(published_lesson_counts(db, row.id))
+    return payload
 @app.get("/api/v1/courses/{slug}/learning",response_model=CourseLearningOut)
 def course_learning(slug: str, db: Session=Depends(get_db)):
     """Return course structure without downloading all lesson bodies."""
     row=db.scalar(course_query().options(selectinload(Course.modules).selectinload(CourseModule.lessons)).where(Course.slug==slug))
     if not row: raise HTTPException(404,"Published course not found")
     modules=public_modules(row.modules, summaries=True)
-    return course_payload(row, len(modules), sum(len(module["lessons"]) for module in modules), modules)
+    payload = course_payload(row, len(modules), sum(len(module["lessons"]) for module in modules), modules)
+    payload.update(published_lesson_counts(db, row.id))
+    return payload
 @app.get("/api/v1/courses/{slug}/lessons/{lesson_slug}",response_model=LessonOut)
 def course_lesson(slug: str, lesson_slug: str, locale: str = Query("en", pattern=r"^(en|my)$"), db: Session=Depends(get_db)):
     # Accept old links that encoded the punctuation from pre-sanitized lesson

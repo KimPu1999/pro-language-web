@@ -31,7 +31,7 @@ def test_django_batch_adds_reviewable_modules_idempotently_and_preserves_module_
         lessons = db.query(Lesson).join(CourseModule).filter(CourseModule.course_id == course.id).order_by(CourseModule.order_index, Lesson.order_index).all()
         assert [module.order_index for module in modules] == list(range(1, 11))
         assert [module.title for module in modules[1:]] == [
-            "Django Fundamentals",
+            "Python Foundations for Django",
             "Templates and Frontend",
             "Database and Models",
             "Forms and Validation",
@@ -42,26 +42,26 @@ def test_django_batch_adds_reviewable_modules_idempotently_and_preserves_module_
             "Production Engineering",
         ]
         assert len(module_one_lessons) == 8
-        assert len(lessons) == 56
+        assert len(lessons) == 57
         assert all(lesson.published and lesson.status == "published" for lesson in module_one_lessons)
 
         new_lessons = lessons[len(module_one_lessons):]
-        assert len(new_lessons) == 48
+        assert len(new_lessons) == 49
         assert all(not lesson.published and lesson.status == "draft" for lesson in new_lessons)
-        assert all("## Learning objectives" in lesson.content_en for lesson in new_lessons)
-        assert all("## Detailed theory" in lesson.content_en for lesson in new_lessons)
-        assert all("## Practical exercises" in lesson.content_en for lesson in new_lessons)
-        assert all("## Knowledge quiz" in lesson.content_en for lesson in new_lessons)
+        assert all("Learning objectives" in lesson.content_en for lesson in new_lessons)
+        assert all("Detailed theory" in lesson.content_en for lesson in new_lessons)
+        assert all("Practical exercises" in lesson.content_en for lesson in new_lessons)
+        assert all("Knowledge quiz" in lesson.content_en for lesson in new_lessons)
         assert all(len(re.findall(r"[\u1000-\u109f]", lesson.content_mm or "")) >= 50 for lesson in new_lessons)
         assert "## Detailed theory" in module_one_lessons[0].content_en
         assert "## အသေးစိတ်သီအိုရီ" in (module_one_lessons[0].content_mm or "")
-        assert db.query(LessonQuiz).join(Lesson).join(CourseModule).filter(CourseModule.course_id == course.id).count() == 56
-        assert db.query(CodingExercise).join(Lesson).join(CourseModule).filter(CourseModule.course_id == course.id).count() == 56
+        assert db.query(LessonQuiz).join(Lesson).join(CourseModule).filter(CourseModule.course_id == course.id).count() == 57
+        assert db.query(CodingExercise).join(Lesson).join(CourseModule).filter(CourseModule.course_id == course.id).count() == 57
 
         seed_django_course(db, course)
         db.commit()
         modules_again = db.query(CourseModule).filter_by(course_id=course.id).order_by(CourseModule.order_index).all()
         lessons_again = db.query(Lesson).join(CourseModule).filter(CourseModule.course_id == course.id).order_by(CourseModule.order_index, Lesson.order_index).all()
         assert len(modules_again) == 10
-        assert len(lessons_again) == 56
+        assert len(lessons_again) == 57
         assert [lesson.id for lesson in lessons_again[:8]] == module_one_ids

@@ -101,9 +101,9 @@ class CourseOut(BaseModel):
     @classmethod
     def split_requirements(cls, value): return value.split("|") if isinstance(value, str) else value
 class CourseDetailOut(CourseOut):
-    target_audience: str = ""; technologies: list[str]=Field(default_factory=list); instructors: list[dict]=Field(default_factory=list); faqs: list[dict]=Field(default_factory=list); related_courses: list[dict]=Field(default_factory=list); modules: list[ModuleOut]=Field(default_factory=list)
+    target_audience: str = ""; technologies: list[str]=Field(default_factory=list); instructors: list[dict]=Field(default_factory=list); faqs: list[dict]=Field(default_factory=list); related_courses: list[dict]=Field(default_factory=list); modules: list[ModuleOut]=Field(default_factory=list); total_lessons: int = 0; published_lessons: int = 0; draft_lessons: int = 0; archived_lessons: int = 0
 class CourseLearningOut(CourseOut):
-    modules: list[LearningModuleOut]=Field(default_factory=list)
+    modules: list[LearningModuleOut]=Field(default_factory=list); total_lessons: int = 0; published_lessons: int = 0; draft_lessons: int = 0; archived_lessons: int = 0
 class PageOut(BaseModel):
     items: list[CourseOut]; page: int; page_size: int; total: int; pages: int
 
