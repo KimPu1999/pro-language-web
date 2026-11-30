@@ -333,9 +333,11 @@ def test_java_curriculum_is_published_and_idempotent(client):
     assert response.json()["title"] == "Java Programming — From Zero to Advanced"
     assert len(response.json()["modules"]) == 32
 
-def test_advanced_java_curriculum_is_published_and_idempotent(client):
-    from app.advanced_java_course_content import MODULES, MODULE_ONE, seed_advanced_java_course
-    from app.models import CodeExample, Course, CourseCategory, CourseModule, Lesson, LessonQuiz, ProgrammingLanguage, QuizQuestion
+def test_advanced_java_seed_is_non_destructive_and_modules_one_two_are_reviewable(client):
+    from app.advanced_java_course_content import MODULES, MODULE_ONE, MODULE_TWO, import_module_one_reviewable_drafts, import_module_two_reviewable_content, seed_advanced_java_course
+    from app.models import (CodeExample, CodingExercise, Course, CourseCategory, CourseModule,
+                            Lesson, LessonContentDraft, LessonQuiz, LessonSyntaxReference,
+                            ModuleQuizDraft, ProgrammingLanguage, ProjectCourseLink, ProjectTemplate, QuizQuestion)
     import json
 
     with client.session_factory() as db:
@@ -349,24 +351,64 @@ def test_advanced_java_curriculum_is_published_and_idempotent(client):
             db.add(category); db.flush()
         course = Course(language_id=language.id, category_id=category.id, title="Advanced Java", slug="advanced-java", description="Advanced Java", level="advanced", duration_minutes=0, published=True, status="draft")
         db.add(course); db.flush(); seed_advanced_java_course(db, course); db.commit()
-        seed_advanced_java_course(db, course); db.commit()
         modules = db.query(CourseModule).filter_by(course_id=course.id).order_by(CourseModule.order_index).all()
         lessons = db.query(Lesson).join(CourseModule).filter(CourseModule.course_id == course.id).order_by(CourseModule.order_index, Lesson.order_index).all()
         assert [module.title for module in modules] == MODULES
         assert len(modules) == 36
         assert len([lesson for lesson in lessons if lesson.module.order_index == 1]) == len(MODULE_ONE)
         assert len(lessons) == 42
-        assert all(lesson.published and "Architecture explanation" in lesson.content_en and "Security considerations" in lesson.content_en for lesson in lessons)
-        assert all(lesson.content_mm for lesson in lessons)
+        assert all(not lesson.published for lesson in lessons)
+        assert all(not lesson.content_en and not lesson.content_mm for lesson in lessons)
         assert db.query(LessonQuiz).join(Lesson).join(CourseModule).filter(CourseModule.course_id == course.id).count() == len(lessons)
         assert db.query(CodeExample).join(Lesson).join(CourseModule).filter(CourseModule.course_id == course.id, CodeExample.language == "java").count() == len(lessons)
         for question in db.query(QuizQuestion).join(LessonQuiz).join(Lesson).join(CourseModule).filter(CourseModule.course_id == course.id).all():
             assert question.correct_answer in json.loads(question.options_json)
-        assert course.title == "Advanced Java — Enterprise Backend Engineering"
+        assert course.title == "Advanced Java"
+
+        first = lessons[0]
+        first.content_en = "MANUAL EDIT"
+        first.published = True
+        first.status = "published"
+        extra = CodeExample(lesson_id=first.id, title="Manual example", language="java", code="class Manual {}", position=9)
+        db.add(extra); db.flush()
+        original_example_ids = {row.id for row in db.query(CodeExample).filter_by(lesson_id=first.id).all()}
+        seed_advanced_java_course(db, course)
+        db.commit()
+        db.refresh(first)
+        assert first.content_en == "MANUAL EDIT"
+        assert first.published is True and first.status == "published"
+        assert {row.id for row in db.query(CodeExample).filter_by(lesson_id=first.id).all()} == original_example_ids
+
+        import_module_one_reviewable_drafts(db, course)
+        db.commit()
+        drafts = db.query(LessonContentDraft).join(Lesson).join(CourseModule).filter(CourseModule.course_id == course.id, CourseModule.order_index == 1).all()
+        assert len(drafts) == len(MODULE_ONE)
+        assert all(draft.status == "draft" and draft.content_en and draft.content_mm for draft in drafts)
+        assert db.query(CodingExercise).join(Lesson).join(CourseModule).filter(CourseModule.course_id == course.id, CodingExercise.status == "draft").count() == len(MODULE_ONE)
+        assert db.query(LessonSyntaxReference).join(Lesson).join(CourseModule).filter(CourseModule.course_id == course.id).count() == len(MODULE_ONE)
+        assert db.query(ModuleQuizDraft).join(CourseModule).filter(CourseModule.course_id == course.id).count() == 1
+        assert first.content_en == "MANUAL EDIT" and first.published is True
+
+        seeded_module_two = db.query(Lesson).join(CourseModule).filter(CourseModule.course_id == course.id, CourseModule.order_index == 2, Lesson.order_index == 1).one()
+        seeded_module_two.content_en = "PUBLISHED MODULE TWO SOURCE"
+        seeded_module_two.published = True
+        seeded_module_two.status = "published"
+        import_module_two_reviewable_content(db, course)
+        db.commit()
+        module_two_lessons = db.query(Lesson).join(CourseModule).filter(CourseModule.course_id == course.id, CourseModule.order_index == 2).order_by(Lesson.order_index).all()
+        assert len(module_two_lessons) == len(MODULE_TWO)
+        assert module_two_lessons[0].id != module_two_lessons[1].id
+        assert module_two_lessons[0].published is True and module_two_lessons[0].content_en == "PUBLISHED MODULE TWO SOURCE"  # published source remains untouched
+        module_two_drafts = db.query(LessonContentDraft).join(Lesson).join(CourseModule).filter(CourseModule.course_id == course.id, CourseModule.order_index == 2).all()
+        assert len(module_two_drafts) == len(MODULE_TWO) and all(len(draft.content_en) > 5000 and len(draft.content_mm) > 2500 for draft in module_two_drafts)
+        assert db.query(CodingExercise).join(Lesson).join(CourseModule).filter(CourseModule.course_id == course.id, CourseModule.order_index == 2).count() == len(MODULE_TWO)
+        assert db.query(LessonQuiz).join(Lesson).join(CourseModule).filter(CourseModule.course_id == course.id, CourseModule.order_index == 2).count() == len(MODULE_TWO)
+        assert db.query(ProjectTemplate).filter(ProjectTemplate.slug == "enterprise-student-enrollment-tuition-engine").count() == 1
+        assert db.query(ProjectCourseLink).join(ProjectTemplate).filter(ProjectTemplate.slug == "enterprise-student-enrollment-tuition-engine", ProjectCourseLink.module_id == module_two_lessons[0].module_id).count() == 1
 
     response = client.get("/api/v1/courses/advanced-java")
     assert response.status_code == 200
-    assert response.json()["title"] == "Advanced Java — Enterprise Backend Engineering"
+    assert response.json()["title"] == "Advanced Java"
     assert len(response.json()["modules"]) == 36
 
 def test_jquery_curriculum_is_published_and_idempotent(client):

@@ -19,7 +19,10 @@ from .models import (
     ContentReviewItem,
     Course,
     CourseModule,
+    CodeExample,
     Lesson,
+    LessonContentDraft,
+    LessonSyntaxReference,
     LessonQuiz,
     ProjectTemplate,
     QuizQuestion,
@@ -146,9 +149,35 @@ def _contains(text: str, options: tuple[str, ...]) -> bool:
     return any(re.search(rf"(?<![a-z]){re.escape(option)}(?![a-z])", text, re.I) for option in options)
 
 
-def _lesson_sections(lesson: Lesson) -> dict[str, bool]:
-    text = (lesson.content_en or "").casefold()
+def _lesson_sections(lesson: Lesson, source_text: str | None = None) -> dict[str, bool]:
+    text = (source_text if source_text is not None else lesson.content_en or "").casefold()
     return {key: bool(lesson.code_examples) if key == "code_examples" else _contains(text, options) for key, options in LESSON_REQUIREMENTS}
+
+
+def _lesson_evidence(db: Session, lesson: Lesson, quiz_count: int, exercise_count: int) -> dict:
+    draft = db.scalar(select(LessonContentDraft).where(LessonContentDraft.lesson_id == lesson.id))
+    using_draft = bool(draft and not lesson.published and (draft.content_en or "").strip())
+    text = (draft.content_en if using_draft else lesson.content_en) or ""
+    paragraphs = [part.strip() for part in re.split(r"\n\s*\n", text) if part.strip()]
+    normalized = [re.sub(r"\s+", " ", part.casefold()) for part in paragraphs]
+    repeated = sorted({item for item in normalized if normalized.count(item) > 1 and len(item) > 80})
+    generic_markers = ("reproduce the example", "small example first", "boundary ready", "choose the framework and dependency versions")
+    headings = re.findall(r"(?m)^([A-Z][A-Za-z &/-]{2,60})$", text)
+    has_output = _contains(text, ("expected output", "expected behavior")) and bool(re.search(r"```(?:text|output)?\s*\S", text, re.I))
+    return {
+        "content_source": "draft" if using_draft else "published",
+        "heading_count": len(headings),
+        "paragraph_count": len(paragraphs),
+        "repeated_paragraphs": len(repeated),
+        "generic_filler_markers": sum(1 for marker in generic_markers if marker in text.casefold()),
+        "expected_output_evidence": has_output,
+        "translation_state": _translation_state(lesson.content_mm, text),
+        "translation_burmese_characters": len(BURMESE_TEXT.findall(lesson.content_mm or "")),
+        "quiz_is_topic_specific": quiz_count >= 4 and lesson.title.casefold().split()[0] in text.casefold(),
+        "exercise_evidence": exercise_count > 0 and _contains(text, ("lab", "exercise", "homework", "assignment")),
+        "draft_status": draft.status if draft else None,
+        "answer_key_exposure": bool(re.search(r"(?i)(correct answer|the answer is|true\.|false\.)", text)),
+    }
 
 
 def _latest_review(db: Session, course: Course, review_cache: dict[str, dict] | None = None) -> dict | None:
@@ -170,6 +199,7 @@ def _course_audit(db: Session, course: Course, detail: bool = False, context: di
     exercise_counts = context["exercise_counts"] if context is not None else {}
     if lesson_ids and context is None:
         exercise_counts = {lesson_id: count for lesson_id, count in db.execute(select(CodingExercise.lesson_id, func.count(CodingExercise.id)).where(CodingExercise.lesson_id.in_(lesson_ids), CodingExercise.status != "archived").group_by(CodingExercise.lesson_id)).all()}
+    syntax_link_counts = {lesson_id: count for lesson_id, count in db.execute(select(LessonSyntaxReference.lesson_id, func.count(LessonSyntaxReference.reference_id)).where(LessonSyntaxReference.lesson_id.in_(lesson_ids)).group_by(LessonSyntaxReference.lesson_id)).all()} if lesson_ids else {}
     missing_modules = [] if modules and [module.order_index for module in modules] == list(range(1, len(modules) + 1)) else ["Module ordering is missing or non-contiguous"]
     missing_lessons = []
     duplicate_slugs = []
@@ -189,8 +219,11 @@ def _course_audit(db: Session, course: Course, detail: bool = False, context: di
     no_examples = []
     no_quizzes = []
     no_exercises = []
+    quality_warnings = []
     for lesson in lessons:
-        sections = _lesson_sections(lesson)
+        draft = db.scalar(select(LessonContentDraft).where(LessonContentDraft.lesson_id == lesson.id))
+        draft_source = draft.content_en if draft and not lesson.published else None
+        sections = _lesson_sections(lesson, draft_source)
         missing = [key for key, present in sections.items() if not present]
         if missing:
             missing_lesson_sections.append({"lesson_id": lesson.id, "title": lesson.title, "missing": missing})
@@ -200,8 +233,12 @@ def _course_audit(db: Session, course: Course, detail: bool = False, context: di
             no_quizzes.append(lesson.title)
         if not exercise_counts.get(lesson.id):
             no_exercises.append(lesson.title)
+        evidence = _lesson_evidence(db, lesson, quiz_counts.get(lesson.id, 0), exercise_counts.get(lesson.id, 0))
+        evidence["syntax_references"] = syntax_link_counts.get(lesson.id, 0)
+        if evidence["repeated_paragraphs"] or evidence["generic_filler_markers"] or not evidence["expected_output_evidence"] or evidence["answer_key_exposure"]:
+            quality_warnings.append({"lesson_id": lesson.id, "title": lesson.title, "warnings": [key for key, value in (("repeated_paragraphs", evidence["repeated_paragraphs"]), ("generic_filler_markers", evidence["generic_filler_markers"]), ("missing_expected_output_evidence", not evidence["expected_output_evidence"]), ("answer_key_exposure", evidence["answer_key_exposure"])) if value]})
         if detail:
-            lesson_reports.append({"id": lesson.id, "title": lesson.title, "slug": lesson.slug, "order_index": lesson.order_index, "published": lesson.published, "status": lesson.status, "content_length": len(lesson.content_en or ""), "code_examples": len(lesson.code_examples), "quiz_questions": quiz_counts.get(lesson.id, 0), "exercises": exercise_counts.get(lesson.id, 0), "missing_sections": missing})
+            lesson_reports.append({"id": lesson.id, "title": lesson.title, "slug": lesson.slug, "order_index": lesson.order_index, "published": lesson.published, "status": lesson.status, "content_length": len(lesson.content_en or ""), "draft_content_length": len(draft.content_en or "") if draft else 0, "code_examples": len(lesson.code_examples), "quiz_questions": quiz_counts.get(lesson.id, 0), "exercises": exercise_counts.get(lesson.id, 0), "missing_sections": missing, "evidence": evidence})
     syntax = list(course.syntax_references)
     syntax_gaps = [{"id": item.id, "title": item.title, "status": item.status, "example_count": len(item.examples), "missing_examples": max(0, 5 - len(item.examples))} for item in syntax if item.status == "published" and len(item.examples) != 5]
     published_syntax = [item for item in syntax if item.status == "published"]
@@ -227,6 +264,7 @@ def _course_audit(db: Session, course: Course, detail: bool = False, context: di
     if no_examples: gaps.append("missing_code_examples")
     if no_quizzes: gaps.append("missing_quizzes")
     if no_exercises: gaps.append("missing_exercises")
+    if quality_warnings: gaps.append("quality_evidence_warnings")
     if syntax_gaps: gaps.append("incomplete_published_syntax")
     if missing_topics: gaps.append("missing_expected_topics")
     review = _latest_review(db, course, context["reviews"] if context is not None else None)
@@ -241,7 +279,7 @@ def _course_audit(db: Session, course: Course, detail: bool = False, context: di
         "module_count": len(modules), "lesson_count": len(lessons), "published_lesson_count": sum(1 for lesson in lessons if lesson.published), "missing_modules": missing_modules, "missing_lessons": missing_lessons, "duplicate_lesson_slugs": duplicate_slugs,
         "missing_lesson_sections": missing_lesson_sections, "missing_code_examples": no_examples, "missing_quizzes": no_quizzes, "missing_exercises": no_exercises, "syntax_reference_count": len(syntax), "published_syntax_reference_count": len(published_syntax), "syntax_gaps": syntax_gaps,
         "level_coverage": level_coverage, "missing_topics": missing_topics, "matching_published_projects": [{"id": project.id, "title": project.title, "slug": project.slug} for project in matching_projects], "project_linkage_note": "ProjectTemplate has no course_id, so matching projects are evidence only and are not treated as course completion.", "review": review,
-        "gaps": gaps, "data_source": "live course, module, lesson, syntax, quiz, exercise, project, and review records",
+        "gaps": gaps, "quality_warnings": quality_warnings, "data_source": "live course, module, lesson, syntax, quiz, exercise, project, and review records",
     }
     if detail:
         result["lessons"] = lesson_reports
