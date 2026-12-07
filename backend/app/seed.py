@@ -15,7 +15,7 @@ from .models import (Challenge, ChallengeCategory, ChallengeHint, ChallengeLangu
 from .c_course_content import seed_c_curriculum
 from .django_course_content import import_django_remaining_content, seed_django_course
 from .docker_course_content import import_docker_remaining_content, seed_docker_course
-from .express_course_content import seed_express_course
+from .express_course_content import import_express_remaining_content, seed_express_course
 from .fastapi_course_content import seed_fastapi_course
 from .flutter_course_content import seed_flutter_course
 from .git_course_content import seed_git_course
@@ -459,6 +459,7 @@ def main():
         if express_course:
             express_course.category_id = categories["backend-development"].id
             seed_express_course(db, express_course)
+            import_express_remaining_content(db, express_course)
         fastapi_course = db.scalar(select(Course).where(Course.slug == "fastapi"))
         if fastapi_course:
             fastapi_course.category_id = categories["backend-development"].id

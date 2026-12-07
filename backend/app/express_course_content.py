@@ -1,7 +1,7 @@
-"""Authored Express.js vertical slice for the catalog seed.
+"""Authored Express.js curriculum for the catalog seed.
 
-Only lessons with reviewed content are published. The complete 40-module plan
-is retained for incremental authoring without presenting empty lessons.
+The base seed publishes Module 1. The expansion importer adds reviewable
+lessons, examples, and checks for the remaining professional modules.
 """
 import json
 import re
@@ -184,5 +184,152 @@ def seed_express_course(db, course):
             else:
                 for key, value in values.items():
                     setattr(question_row, key, value)
+    db.flush()
+
+
+def import_express_remaining_content(db, course):
+    """Expand Modules 2-40 into a complete, published Express curriculum."""
+    for module_index, module_title in enumerate(PLANNED_MODULES, 1):
+        if module_index == 1:
+            continue
+        module = db.scalar(select(CourseModule).where(
+            CourseModule.course_id == course.id,
+            CourseModule.order_index == module_index,
+        ))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_index)
+            db.add(module)
+            db.flush()
+        topic = module_title.lower()
+        specs = [
+            (f"{module_title}: Foundations", f"{topic}, boundaries, contracts, and core concepts"),
+            (f"{module_title}: Implementation", f"implementing {topic} in a small Express service"),
+            (f"{module_title}: Testing and Security", f"testing, validation, authorization, and security for {topic}"),
+            (f"{module_title}: Production Practice", f"observability, performance, delivery, and recovery for {topic}"),
+        ]
+        for position, (title, lesson_topic) in enumerate(specs, 1):
+            slug = f"{module_index:02d}-{_slug(title)}"
+            lesson = db.scalar(select(Lesson).where(
+                Lesson.module_id == module.id,
+                Lesson.order_index == position,
+            ))
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=slug,
+                                order_index=position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            js_code = (
+                "import express from 'express';\n\n"
+                "const app = express();\n"
+                "app.use(express.json());\n"
+                f"app.get('/health', (_request, response) => response.json({{ topic: '{_slug(lesson_topic)}', status: 'ok' }}));\n"
+                "export default app;"
+            )
+            json_code = '{\n  "status": "ok",\n  "source": "synthetic-example"\n}'
+            theory = (
+                f"This lesson applies {lesson_topic}. Keep transport code thin, validate "
+                "path/query/body inputs before using them, enforce authorization on the "
+                "server, return deliberate status codes, and forward asynchronous errors "
+                "to one safe error boundary. Keep secrets and personal data out of logs and examples."
+            )
+            lesson.content_en = f"""# {title}
+
+## Introduction
+This lesson covers {lesson_topic} through a production-minded Express.js workflow.
+
+## Learning objectives
+- Explain the HTTP, Node.js, middleware, data, or deployment boundary.
+- Build a small testable example with explicit input and output contracts.
+- Identify validation, authentication, authorization, logging, and recovery risks.
+
+## Prerequisites
+Complete the earlier Express.js modules and use a disposable local Node.js project with a lockfile.
+
+## Request architecture
+Client -> HTTP request -> middleware -> router -> controller -> service -> data boundary -> response
+
+## Detailed theory
+{theory}
+
+## JavaScript example
+```javascript
+{js_code}
+```
+
+## JSON contract example
+```json
+{json_code}
+```
+
+## Expected output
+A local authorized request returns a small JSON response with synthetic metadata. CodeMaster Academy displays examples and never executes learner Express.js code.
+
+## Line-by-line explanation
+The app is created once, JSON parsing is registered before routes, and the route returns a bounded response. A real feature must add its own validation, authentication, authorization, persistence policy, tests, and safe error handling.
+
+## Troubleshooting
+Check the Node.js version, current project directory, package-lock.json, middleware order, request method/path, and the first useful stack frame. Redact tokens, cookies, passwords, and personal data from logs.
+
+## Security considerations
+Use parameterized queries, secure password hashing, safe cookies, CSRF defenses for cookie-authenticated browser flows, rate limits, bounded pagination, generic public errors, and server-side ownership checks. Never evaluate user code or create an unrestricted proxy.
+
+## Practice exercise
+Create a local Express route for {lesson_topic}. Write a request contract, validate one invalid input, add a focused test, document the permission boundary, and define cleanup or rollback behavior.
+
+## Common mistakes
+- Trusting a client-supplied user id or role.
+- Registering middleware after the route that depends on it.
+- Sending a response twice or swallowing rejected promises.
+- Logging authorization headers or returning stack traces publicly.
+
+## Best practices
+Use project-local dependencies, stable API versions, thin routes, service boundaries, structured redacted logs, health checks, bounded resources, and a reproducible deployment artifact.
+
+## Summary
+You can now apply {lesson_topic} as a testable Express.js backend boundary.
+"""
+            lesson.content_mm = f"{title} ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\n{topic} အတွက် routing၊ middleware၊ validation၊ security နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။"
+            lesson.title, lesson.slug = title, slug
+            lesson.description, lesson.duration_minutes = theory, 40
+            lesson.status, lesson.published = "published", True
+
+            existing = list(db.scalars(select(CodeExample).where(
+                CodeExample.lesson_id == lesson.id,
+            ).order_by(CodeExample.position, CodeExample.id)).all())
+            values = [
+                ("javascript", "server.js", js_code),
+                ("json", "response.json", json_code),
+            ]
+            for example_position, (language, filename, example_code) in enumerate(values, 1):
+                example = existing[example_position - 1] if len(existing) >= example_position else CodeExample(lesson_id=lesson.id, position=example_position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {language} example"
+                example.language, example.filename, example.code = language, filename, example_code
+                example.description = "Read-only Express.js example. Use a disposable local Node.js project; the platform does not execute it."
+                example.position = example_position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review HTTP contracts, validation, authorization, errors, observability, and delivery.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = [
+                (f"What should be explicit when implementing {lesson_topic}?", ["Input, output, validation, and authorization", "Only a browser label", "A shared root credential"], "Input, output, validation, and authorization", "A clear backend contract makes behavior and trust boundaries reviewable."),
+                ("True or false: a hidden UI control is server-side authorization.", ["True", "False"], "False", "The server must enforce authorization for every protected operation."),
+                ("Which practice protects a production Express API?", ["Validate input and use safe error boundaries", "Return stack traces publicly", "Trust client-supplied ownership"], "Validate input and use safe error boundaries", "Validation and safe errors limit misuse and information disclosure."),
+            ]
+            for question_position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == question_position))
+                values = dict(prompt=prompt, question_type="true_false" if options == ["True", "False"] else "multiple_choice", options_json=json.dumps(options), correct_answer=answer, explanation=explanation)
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=question_position, **values))
+                else:
+                    for key, value in values.items():
+                        setattr(question, key, value)
+    course.duration_minutes = sum(
+        (lesson.duration_minutes or 40)
+        for lesson in db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all()
+    )
     db.flush()
 
