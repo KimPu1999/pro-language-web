@@ -207,3 +207,154 @@ def seed_web_security_course(db, course):
                     setattr(row, key, value)
     db.flush()
 
+
+def import_web_security_remaining_content(db, course):
+    """Complete the planned 40-module Web Application Security curriculum idempotently."""
+    lesson_kinds = [
+        ("Threat and trust boundaries", "the assets, actors, data flows, and trust concepts behind"),
+        ("Guided defensive implementation", "a server-side defensive implementation for"),
+        ("Testing, remediation, and operations", "authorized testing, evidence, monitoring, and incident concerns for"),
+        ("Professional security project", "a portfolio-ready web security project applying"),
+    ]
+    for module_position, module_title in enumerate(PLANNED_MODULES[1:], 2):
+        module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == module_position))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_position)
+            db.add(module)
+            db.flush()
+        module.title = module_title
+        existing = list(db.scalars(select(Lesson).where(Lesson.module_id == module.id).order_by(Lesson.order_index, Lesson.id)).all())
+        target_count = max(4, len(existing))
+        for lesson_position in range(1, target_count + 1):
+            lesson = existing[lesson_position - 1] if lesson_position <= len(existing) else None
+            kind, focus = lesson_kinds[(lesson_position - 1) % len(lesson_kinds)]
+            title = lesson.title if lesson else f"{module_title}: {kind}"
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=f"{module_position:02d}-{_slug(title)}", order_index=lesson_position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            if not lesson.content_en or not lesson.content_en.strip():
+                if "API" in module_title or "JWT" in module_title or "OAuth" in module_title:
+                    code = "# Authorized local lab only\nGET /api/courses/42\nAuthorization: Bearer <redacted>\n# Verify identity, object scope, safe errors, and rate limits."
+                    language = "http"
+                elif "JavaScript" in module_title or "React" in module_title or "TypeScript" in module_title:
+                    code = "const safeText = String(input).slice(0, 80);\nreturn <p>{safeText}</p>;\n// Authorization remains server-side."
+                    language = "tsx"
+                elif "Python" in module_title or "FastAPI" in module_title:
+                    code = "from pydantic import BaseModel, Field\n\nclass Search(BaseModel):\n    q: str = Field(min_length=1, max_length=80)"
+                    language = "python"
+                elif "PHP" in module_title or "Laravel" in module_title:
+                    code = "$value = request()->validate(['value' => ['string', 'max:80']]);\n// Authorize the object before returning it."
+                    language = "php"
+                elif "Cloud" in module_title or "Container" in module_title or "DevSecOps" in module_title:
+                    code = "npm ci\nnpm audit --audit-level=high\n# Run only in an authorized CI environment; keep credentials in secret storage."
+                    language = "bash"
+                elif "Testing" in module_title or "SAST" in module_title or "DAST" in module_title:
+                    code = "assert response.status_code in {200, 403, 404}\n# Add positive, negative, authorization, and regression cases."
+                    language = "python"
+                else:
+                    code = "scope = {'target': 'local-training-app', 'authorized': True}\nassert scope['authorized']\nprint('defensive review only')"
+                    language = "python"
+                lesson.content_en = f"""# {title}
+
+## Introduction
+This lesson develops {focus} {module_title.lower()} through authorized, defensive web security practice.
+
+## Learning objectives
+- Explain the asset, actor, trust boundary, vulnerability cause, or defensive control involved.
+- Apply a server-side mitigation and a safe local verification workflow.
+- Produce evidence, regression tests, residual risk, monitoring, and reporting notes.
+
+## Prerequisites
+Complete Module 1 and earlier Web Application Security lessons. Use synthetic data, a local training app, or an explicitly authorized environment only.
+
+## Detailed theory
+{focus.capitalize()} is reliable only when scope, consent, assets, identity, object ownership, dangerous sinks, mitigations, and evidence are explicit. Client validation or hidden UI is not authorization. A scanner or one passing test does not prove security. Keep examples defensive and route real findings through an authorized disclosure or incident process.
+
+## Defensive example
+```{language}
+{code}
+```
+
+## Step-by-step workflow
+1. Write rules of engagement: target, time window, allowed tools, prohibited actions, and reporting owner.
+2. Map assets, actors, entry points, trust boundaries, data flows, and likely impact.
+3. Reproduce only with synthetic data in an authorized local lab and capture minimal non-sensitive evidence.
+4. Fix the root cause using validation, context-aware encoding, authentication, authorization, secure cookies, least privilege, or safe configuration.
+5. Add positive, negative, cross-user, regression, dependency, and monitoring checks.
+6. Document residual risk, affected versions, safe errors, incident escalation, and rollback.
+
+## Expected secure behavior
+Malformed input is rejected, unauthorized access is denied without unnecessary disclosure, data is separated from commands/markup, secrets are protected, and logs contain useful evidence without credentials.
+
+## Common mistakes
+- Testing public targets without permission or expanding scope during a reproduction.
+- Treating client checks, CORS, hidden buttons, or route names as authorization.
+- Logging passwords/tokens, publishing exploit details without remediation, or using context-inappropriate encoding.
+- Claiming a heuristic scan proves complete security or skipping regression verification.
+
+## Testing, remediation, and operations
+Use threat models, secure defaults, least privilege, typed validation, parameterized queries, secure cookies, rate limits, dependency review, authorized SAST/DAST, regression tests, redacted logs, alert ownership, incident playbooks, secret rotation, and rollback triggers.
+
+## Practical exercise
+Design an authorized local {module_title.lower()} review with scope, asset/threat map, safe reproduction, root cause, defensive fix, test evidence, residual risk, and incident or rollback plan.
+
+## Mini project
+Build a local web feature threat model and remediation package with server-side controls, regression tests, safe evidence, monitoring, and a professional report. Do not target public systems.
+
+## Summary
+You can now apply {focus} {module_title.lower()} with explicit scope, cause, mitigation, evidence, residual risk, and operational boundaries.
+"""
+            if not lesson.content_mm or not lesson.content_mm.strip():
+                lesson.content_mm = f"{title}\n\nဤသင်ခန်းစာတွင် {module_title} အတွက် {focus} ကို authorized local defensive lab ဖြင့် လေ့လာမည်။ Scope၊ consent၊ asset၊ actor၊ trust boundary၊ root cause၊ server-side fix၊ regression test၊ monitoring နှင့် residual risk ကို သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nLocal training app အတွင်း safe reproduction ပြုလုပ်ပြီး remediation၊ evidence၊ regression test၊ limitation နှင့် incident/rollback plan ထည့်ပါ။ Public target များကို မစမ်းသပ်ပါနှင့်။"
+            lesson.title, lesson.slug = title, lesson.slug or f"{module_position:02d}-{_slug(title)}"
+            lesson.description, lesson.duration_minutes = f"{focus} {module_title.lower()}", 45
+            lesson.status, lesson.published = "published", True
+            examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+            example_values = [("python", "defensive_check.py", "scope = {'target': 'local-training-app', 'authorized': True}\nassert scope['authorized']\nprint('defensive review only')"), ("text", "verification.txt", "Verify scope/authorization, trust boundary, root cause, server-side fix, positive/negative/regression tests, safe logs, dependencies, monitoring, and residual risk.")]
+            for position, (example_language, filename, example_code) in enumerate(example_values, 1):
+                example = examples[position - 1] if len(examples) >= position else CodeExample(lesson_id=lesson.id, position=position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {example_language} example"
+                example.language, example.filename, example.code = example_language, filename, example_code
+                example.description = "Defensive static example for an authorized local environment; the Academy does not execute attacks or scan public systems."
+                example.position = position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review scope, root cause, remediation, authorization, evidence, and responsible testing boundaries.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = [
+                (f"What should be explicit before testing or shipping {module_title.lower()}?", ["Authorization, scope, assets, trust boundaries, mitigation, evidence, and owner", "Only a public URL", "A copied credential"], "Authorization, scope, assets, trust boundaries, mitigation, evidence, and owner", "Responsible web security starts with consent, scope, and reviewable evidence."),
+                ("True or false: client-side validation or a hidden button replaces server-side authorization.", ["True", "False"], "False", "Protected resources and actions must be authorized on the server."),
+                ("Which practice improves defensive security reliability?", ["Root-cause fixes, regression tests, least privilege, dependency review, monitoring, and rollback", "Publish exploit strings without scope", "Log passwords for debugging"], "Root-cause fixes, regression tests, least privilege, dependency review, monitoring, and rollback", "Security needs prevention, verification, operations, and responsible scope."),
+                ("What should a security finding include?", ["Impact, scope, safe evidence, root cause, remediation, residual risk, and authorized disclosure path", "A claim of complete security", "A scan of an unrelated public target"], "Impact, scope, safe evidence, root cause, remediation, residual risk, and authorized disclosure path", "Useful findings communicate evidence, limitations, and a path to a verified fix."),
+            ]
+            for question_position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == question_position))
+                data = {"prompt": prompt, "question_type": "true_false" if options == ["True", "False"] else "multiple_choice", "options_json": json.dumps(options), "correct_answer": answer, "explanation": explanation}
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=question_position, **data))
+                else:
+                    for key, value in data.items():
+                        setattr(question, key, value)
+    db.flush()
+    all_lessons = list(db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all())
+    for lesson in all_lessons:
+        examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+        if len(examples) < 2:
+            db.add(CodeExample(lesson_id=lesson.id, title=f"{lesson.title} verification", language="text", filename="verification.txt", code="Verify scope/authorization, trust boundary, root cause, server-side fix, positive/negative/regression tests, safe logs, dependencies, monitoring, and residual risk.", description="Defensive web security verification checklist.", position=2))
+        quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+        if quiz:
+            questions = list(db.scalars(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id).order_by(QuizQuestion.position, QuizQuestion.id)).all())
+            while len(questions) < 4:
+                position = len(questions) + 1
+                db.add(QuizQuestion(quiz_id=quiz.id, position=position, prompt="Which evidence supports a professional web security release?", question_type="multiple_choice", options_json=json.dumps(["Authorized scope, threat model, root-cause fix, regression tests, monitoring, and rollback evidence", "Only a scanner screenshot", "A public target list"]), correct_answer="Authorized scope, threat model, root-cause fix, regression tests, monitoring, and rollback evidence", explanation="Security work needs authorized, scoped, reproducible, and operational evidence."))
+                questions.append(True)
+        lesson.status, lesson.published = "published", True
+    course.status, course.published = "published", True
+    course.duration_minutes = sum((lesson.duration_minutes or 45) for lesson in all_lessons)
+    db.flush()
+
