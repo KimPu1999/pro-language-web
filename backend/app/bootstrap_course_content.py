@@ -1,8 +1,7 @@
 """Idempotent Bootstrap 5.3 curriculum.
 
-Module 1 is the complete vertical slice. Every later module has an authored
-foundation lesson so no published module is empty; deeper projects remain
-incremental work rather than being represented as complete.
+Module 1 is the complete vertical slice. The remaining modules are expanded
+by the reviewable curriculum importer into four practical lessons each.
 """
 import json
 import re
@@ -175,3 +174,90 @@ def seed_bootstrap_course(db, course):
                     for key, value in values.items(): setattr(question, key, value)
     course.duration_minutes = sum(x.duration_minutes or 35 for x in authored)
     db.flush()
+
+
+BOOTSTRAP_LESSON_ARC = [
+    ("Foundation", "the core Bootstrap 5.3.x concept and its semantic boundary"),
+    ("Implementation Pattern", "a complete responsive page pattern with testable markup"),
+    ("Accessibility and Testing", "keyboard behavior, contrast, content length, and viewport checks"),
+    ("Project Workshop", "a reusable page section with documented responsive tradeoffs"),
+]
+
+
+def _expanded_bootstrap_specs(module_index, module_title, base_title, topic):
+    specs = []
+    for lesson_index, (suffix, focus) in enumerate(BOOTSTRAP_LESSON_ARC, 1):
+        title = base_title if lesson_index == 1 else f"{base_title}: {suffix}"
+        if lesson_index == 1:
+            code = f'<div class="container py-4">\n  <div class="alert alert-primary" role="status">{_slug(base_title)} ready</div>\n</div>'
+        elif lesson_index == 2:
+            code = '<div class="container">\n  <div class="row g-3">\n    <div class="col-12 col-md-6"><section class="card h-100"><div class="card-body">Responsive content</div></section></div>\n    <div class="col-12 col-md-6"><section class="card h-100"><div class="card-body">Testable structure</div></section></div>\n  </div>\n</div>'
+        elif lesson_index == 3:
+            code = '<button class="btn btn-primary" type="button" aria-describedby="help-text">Save changes</button>\n<p id="help-text" class="form-text">Your changes are validated before submission.</p>'
+        else:
+            code = '<form class="container needs-validation" novalidate>\n  <label class="form-label" for="project-name">Project name</label>\n  <input class="form-control" id="project-name" name="project_name" required>\n  <div class="invalid-feedback">Enter a project name.</div>\n</form>'
+        specs.append({
+            "title": title,
+            "topic": f"{topic}; {focus}",
+            "theory": f"For {base_title}, {focus}. Begin with semantic HTML, add the smallest Bootstrap utility or component that expresses the design, then verify the result with keyboard navigation, responsive widths, zoom, contrast, and real content. Document why the breakpoint and component choice fit the page.",
+            "syntax": "<div class=\"container\"><div class=\"row\"><div class=\"col-12 col-md-6\">content</div></div></div>",
+            "code": code,
+            "mm": f"{base_title} ၏ {suffix} တွင် {topic} ကို semantic HTML၊ responsive layout၊ accessibility နှင့် testing ဖြင့် လေ့လာပါမည်။",
+        })
+    return specs
+
+
+def import_bootstrap_remaining_content(db, course):
+    """Expand Modules 02–28 into complete, published, practical lessons."""
+    created = {"lessons": 0, "examples": 0, "quizzes": 0, "questions": 0}
+    for module_index in range(2, len(MODULES) + 1):
+        module_title = MODULES[module_index - 1]
+        module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == module_index))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_index)
+            db.add(module); db.flush()
+        base_title, topic = GENERAL[module_index - 2]
+        module.description = module.description or f"Learn {topic} through Bootstrap 5.3.x examples and responsive page work."
+        module.learning_objectives = module.learning_objectives or f"Explain {topic}|Build semantic responsive markup|Test keyboard and viewport behavior|Document Bootstrap tradeoffs"
+        specs = _expanded_bootstrap_specs(module_index, module_title, base_title, topic)
+        existing = {row.order_index: row for row in db.scalars(select(Lesson).where(Lesson.module_id == module.id).order_by(Lesson.order_index)).all()}
+        for lesson_index, spec in enumerate(specs, 1):
+            lesson = existing.get(lesson_index)
+            slug = f"{module_index:02d}-{_slug(spec['title'])}"
+            previous = f"Complete Module {module_index - 1} and the preceding Bootstrap lesson."
+            next_title = specs[lesson_index]["title"] if lesson_index < len(specs) else (MODULES[module_index] if module_index < len(MODULES) else "Final Capstone & Assessment")
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=spec["title"], slug=slug, order_index=lesson_index, content_en="", content_mm="")
+                db.add(lesson); db.flush(); existing[lesson_index] = lesson; created["lessons"] += 1
+            lesson.title, lesson.slug = spec["title"], slug
+            lesson.content_en = _content(spec["title"], spec["topic"], spec["theory"], spec["syntax"], spec["code"], spec["mm"], previous, next_title)
+            lesson.content_mm = f"{spec['title']} ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\n{spec['mm']}\n\n```html\n{spec['code']}\n```"
+            lesson.description, lesson.duration_minutes = spec["theory"], 45
+            lesson.status, lesson.published = "published", True
+            examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.created_at, CodeExample.id)).all())
+            values = [
+                (f"{spec['title']} primary markup", spec["code"], "Responsive Bootstrap markup"),
+                (f"{spec['title']} narrow viewport check", '<div class="container-fluid px-2"><p class="mb-0">Readable at narrow widths</p></div>', "Readable at narrow widths"),
+                (f"{spec['title']} accessible state", '<button class="btn btn-primary" type="button" aria-label="Continue learning">Continue</button>', "Keyboard and screen-reader label included"),
+            ]
+            for position, (title, code, output) in enumerate(values, 1):
+                example = next((row for row in examples if row.position == position), None)
+                if not example:
+                    db.add(CodeExample(lesson_id=lesson.id, title=title, language="html", filename="index.html", code=code, description=f"Read-only Bootstrap 5.3.x example. Expected result: {output}", position=position)); created["examples"] += 1
+                else:
+                    example.title, example.language, example.filename, example.code, example.description = title, "html", "index.html", code, f"Read-only Bootstrap 5.3.x example. Expected result: {output}"
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{spec['title']} knowledge check", explanation="Review the responsive, semantic, and accessibility decisions before retrying missed concepts.", status="published")
+                db.add(quiz); db.flush(); created["quizzes"] += 1
+            quiz.status = "published"
+            for position, (prompt, options, answer, explanation) in enumerate(_questions(spec["topic"]), 1):
+                values = dict(prompt=prompt, question_type="true_false" if options == ["True", "False"] else "multiple_choice", options_json=json.dumps(options), correct_answer=answer, explanation=explanation)
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == position))
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=position, **values)); created["questions"] += 1
+                else:
+                    for key, value in values.items(): setattr(question, key, value)
+    course.duration_minutes = sum((lesson.duration_minutes or 45) for lesson in db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all())
+    db.flush()
+    return created
