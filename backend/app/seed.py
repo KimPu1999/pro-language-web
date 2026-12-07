@@ -20,7 +20,7 @@ from .fastapi_course_content import import_fastapi_remaining_content, seed_fasta
 from .flutter_course_content import import_flutter_remaining_content, seed_flutter_course
 from .git_course_content import import_git_remaining_content, seed_git_course
 from .github_course_content import import_github_remaining_content, seed_github_course
-from .go_course_content import seed_go_course
+from .go_course_content import import_go_remaining_content, seed_go_course
 from .kotlin_course_content import seed_kotlin_course
 from .laravel_course_content import seed_laravel_course
 from .linux_course_content import seed_linux_course
@@ -517,6 +517,7 @@ def main():
         if go_course:
             go_course.category_id = categories["programming-languages"].id
             seed_go_course(db, go_course)
+            import_go_remaining_content(db, go_course)
         kotlin_course = db.scalar(select(Course).where(Course.slug == "kotlin"))
         if kotlin_course:
             kotlin_course.category_id = categories["mobile-development"].id

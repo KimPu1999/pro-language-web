@@ -161,3 +161,136 @@ def seed_go_course(db, course):
                 for key, value in values.items():
                     setattr(row, key, value)
     db.flush()
+
+
+def import_go_remaining_content(db, course):
+    """Import authored Modules 2-40 without duplicating existing rows."""
+    for module_position, module_title in enumerate(PLANNED_MODULES[1:], 2):
+        module = db.scalar(select(CourseModule).where(
+            CourseModule.course_id == course.id,
+            CourseModule.order_index == module_position,
+        ))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_position)
+            db.add(module)
+            db.flush()
+        module.title = module_title
+        lesson_topics = [
+            ("Concepts and boundaries", f"the Go concepts, types, package boundaries, and runtime behavior behind {module_title.lower()}"),
+            ("Guided implementation", f"a small, testable implementation using {module_title.lower()}"),
+            ("Reliability and security", f"errors, validation, concurrency safety, dependencies, and security in {module_title.lower()}"),
+            ("Professional project", f"a portfolio-ready Go service or library applying {module_title.lower()}"),
+        ]
+        for lesson_position, (lesson_kind, topic) in enumerate(lesson_topics, 1):
+            title = f"{module_title}: {lesson_kind}"
+            slug = f"{module_position:02d}-{_slug(module_title)}-{_slug(lesson_kind)}"
+            lesson = db.scalar(select(Lesson).where(Lesson.module_id == module.id, Lesson.order_index == lesson_position))
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=slug, order_index=lesson_position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            commands = "go version\ngo fmt ./...\ngo test ./...\ngo vet ./..."
+            if "HTTP" in module_title or "REST" in module_title or "Web" in module_title:
+                commands = "go mod init example.com/service\ngo run ./cmd/server\n# Verify routes with a local, isolated client\ngo test ./..."
+            elif "Concurrency" in module_title or "Goroutine" in module_title or "Channels" in module_title or "Mutex" in module_title or "Race" in module_title:
+                commands = "go test -race ./...\ngo test -run TestName -count=1 ./...\n# Bound goroutines and cancellation in a disposable test"
+            elif "Testing" in module_title or "Quality" in module_title or "Profiling" in module_title:
+                commands = "go test ./...\ngo test -cover ./...\ngo test -bench=. ./...\ngo vet ./..."
+            elif "Docker" in module_title or "CI/CD" in module_title or "Deployment" in module_title:
+                commands = "go test ./...\ngo build -trimpath -o bin/service ./cmd/service\n# Review the container or deployment identity before release"
+            elif "PostgreSQL" in module_title or "Authentication" in module_title:
+                commands = "go test ./...\n# Load connection details from environment or a secret manager\n# Never print credentials or commit them"
+            config = "[go]\n\tmodule = example.com/service\n\tpolicy = format-test-review"
+            lesson.content_en = f"""Introduction
+{title} develops {topic} through small, reviewable Go examples.
+
+Learning objectives
+- Explain the Go language, package, build, and runtime boundaries involved.
+- Implement a focused change with explicit errors, tests, and documented assumptions.
+- Identify performance, dependency, input-validation, concurrency, and secret-handling risks.
+
+Prerequisites
+Complete Module 1 and the preceding Go lessons. Use a disposable module and placeholder configuration.
+
+Go workflow
+source -> package -> module dependencies -> gofmt/test/vet -> build -> isolated verification -> release evidence
+
+Detailed theory
+Go's standard library and toolchain reward small packages, explicit data flow, and visible failure handling. Treat module versions, compiler behavior, goroutine lifetimes, network boundaries, database connections, configuration, and build artifacts as part of the application contract. A passing test covers only its assertions and environment.
+
+Step-by-step workflow
+1. Confirm the module root, Go version, package names, and dependency policy.
+2. Read the smallest relevant implementation and test before changing it.
+3. Implement one focused change with explicit error paths and bounded resource use.
+4. Run formatting, focused tests, the full test suite, vet, and race checks where applicable.
+5. Record assumptions, security impact, observability, rollback, and deployment evidence.
+
+Command example
+```bash
+{commands}
+```
+
+Configuration example
+```ini
+{config}
+```
+
+Expected result
+You should be able to explain the package boundary, inputs, outputs, failure behavior, test evidence, and recovery path. The Academy displays Go examples and does not execute untrusted code on its application host.
+
+Troubleshooting
+Check `go version`, `go env`, `go list -m all`, compiler output, package names, test isolation, goroutine cancellation, and the smallest failing test. Preserve the original error and logs before changing multiple variables.
+
+Security considerations
+Never hardcode credentials, execute untrusted input, expose stack traces or filesystem paths, or trust unvalidated network data. Use context deadlines, parameterized queries, least-privilege identities, dependency review, and redacted logs.
+
+Practice exercise
+Design a small {module_title.lower()} project with a README, package boundary, focused API, test plan, failure cases, observability notes, and rollback procedure. Use placeholder data only.
+
+Common mistakes
+- Running commands outside the module root or mixing package names.
+- Ignoring returned errors, leaking goroutines, or sharing mutable state without a contract.
+- Treating a passing build as proof of correctness, security, or production readiness.
+- Committing credentials, generated private data, or unreviewed dependencies.
+
+Best practices
+Keep packages cohesive, format and test every change, use explicit errors and context cancellation, validate external input, pin and review dependencies, and document operational ownership.
+
+Summary
+You can now apply {lesson_kind.lower()} to {module_title.lower()} as a typed, testable, observable Go workflow.
+"""
+            lesson.content_mm = f"{title} ကို လေ့လာရာတွင် {topic} ကို package boundary၊ error handling၊ testing၊ security နှင့် deployment evidence များဖြင့် နားလည်ပါမည်။\n\nGo version၊ dependency၊ input validation၊ resource lifecycle နှင့် recovery path များကို စစ်ဆေးပြီးမှ ပြင်ဆင်ပါ။ Platform သည် untrusted Go code ကို မ run ပါ။"
+            lesson.title, lesson.slug = title, slug
+            lesson.description, lesson.duration_minutes = topic, 40
+            lesson.status, lesson.published = "published", True
+            existing = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+            examples = [("go", "main.go", commands), ("ini", "go-course.ini", config)]
+            for example_position, (language, filename, code) in enumerate(examples, 1):
+                example = existing[example_position - 1] if len(existing) >= example_position else CodeExample(lesson_id=lesson.id, position=example_position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {language} example"
+                example.language, example.filename, example.code = language, filename, code
+                example.description = "Read-only Go example with placeholders. The Academy does not execute code on its host."
+                example.position = example_position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review Go package boundaries, errors, tests, security, and recovery.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = [
+                (f"What should be verified before implementing {lesson_kind.lower()}?", ["Module scope, inputs, errors, tests, and recovery", "Only whether it compiles", "A credential copied into source"], "Module scope, inputs, errors, tests, and recovery", "Professional Go work makes behavior and operational boundaries visible."),
+                ("True or false: a successful go build proves that a service is secure and production-ready.", ["True", "False"], "False", "A build proves compilation; tests, review, security, and operations need separate evidence."),
+                ("Which practice improves Go service reliability?", ["Format, test, validate input, bound resources, and handle errors", "Ignore errors and leak goroutines", "Commit secrets for convenience"], "Format, test, validate input, bound resources, and handle errors", "Explicit failure handling and bounded resources reduce operational risk."),
+            ]
+            for question_position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == question_position))
+                values = dict(prompt=prompt, question_type="true_false" if options == ["True", "False"] else "multiple_choice", options_json=json.dumps(options), correct_answer=answer, explanation=explanation)
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=question_position, **values))
+                else:
+                    for key, value in values.items():
+                        setattr(question, key, value)
+    course.duration_minutes = sum((lesson.duration_minutes or 40) for lesson in db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all())
+    db.flush()
