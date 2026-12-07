@@ -69,7 +69,7 @@ from .secure_coding_course_content import seed_secure_coding_course
 from .spring_boot_course_content import seed_spring_boot_course
 from .sql_course_content import import_sql_remaining_content, seed_sql_course
 from .tailwind_course_content import seed_tailwind_course
-from .sqlite_course_content import seed_sqlite_course
+from .sqlite_course_content import import_sqlite_remaining_content, seed_sqlite_course
 
 CATEGORIES = [
     ("Frontend Development", "frontend-development"),
@@ -667,6 +667,7 @@ def main():
         if sqlite_course:
             sqlite_course.category_id = categories["database-development"].id
             seed_sqlite_course(db, sqlite_course)
+            import_sqlite_remaining_content(db, sqlite_course)
         seed_challenges(db)
         seed_projects(db)
 

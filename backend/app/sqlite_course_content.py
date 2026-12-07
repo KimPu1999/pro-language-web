@@ -165,3 +165,148 @@ def seed_sqlite_course(db, course):
                 for key, value in values.items():
                     setattr(row, key, value)
     db.flush()
+
+
+def import_sqlite_remaining_content(db, course):
+    """Complete the planned 40-module SQLite curriculum idempotently."""
+    lesson_kinds = [
+        ("Concepts and file boundaries", "the embedded database, schema, and file concepts behind"),
+        ("Guided query workflow", "a parameterized and verifiable SQLite workflow for"),
+        ("Transactions, performance, and security", "integrity, locking, backup, security, and optimization concerns for"),
+        ("Professional embedded database project", "a production-minded SQLite project applying"),
+    ]
+    for module_position, module_title in enumerate(PLANNED_MODULES[1:], 2):
+        module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == module_position))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_position)
+            db.add(module)
+            db.flush()
+        module.title = module_title
+        existing = list(db.scalars(select(Lesson).where(Lesson.module_id == module.id).order_by(Lesson.order_index, Lesson.id)).all())
+        target_count = max(4, len(existing))
+        for lesson_position in range(1, target_count + 1):
+            lesson = existing[lesson_position - 1] if lesson_position <= len(existing) else None
+            kind, focus = lesson_kinds[(lesson_position - 1) % len(lesson_kinds)]
+            title = lesson.title if lesson else f"{module_title}: {kind}"
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=f"{module_position:02d}-{_slug(title)}", order_index=lesson_position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            if not lesson.content_en or not lesson.content_en.strip():
+                if "WAL" in module_title or "Concurrency" in module_title or "Transaction" in module_title:
+                    code = "PRAGMA journal_mode = WAL;\nBEGIN IMMEDIATE;\nUPDATE inventory SET available = available - :quantity\nWHERE id = :item_id AND available >= :quantity;\nCOMMIT;"
+                elif "Python" in module_title or "FastAPI" in module_title:
+                    code = "import sqlite3\n\nwith sqlite3.connect('academy.db') as connection:\n    row = connection.execute('SELECT id, title FROM courses WHERE id = ?', (course_id,)).fetchone()"
+                elif "Node" in module_title or "Flutter" in module_title:
+                    code = "const row = await db.get('SELECT id, title FROM courses WHERE id = ?', [courseId]);\nconsole.log(row);"
+                elif "JSON" in module_title or "FTS" in module_title:
+                    code = "SELECT id, json_extract(metadata, '$.level') AS level\nFROM courses_fts\nWHERE courses_fts MATCH :query;"
+                elif "Index" in module_title or "Optimization" in module_title:
+                    code = "EXPLAIN QUERY PLAN\nSELECT id, title FROM courses\nWHERE published = 1 ORDER BY title LIMIT 20;"
+                elif "Backup" in module_title or "Production" in module_title or "Deployment" in module_title:
+                    code = "PRAGMA integrity_check;\n.backup main academy-backup.db\n# Store files with controlled permissions and tested restore steps."
+                else:
+                    code = "PRAGMA foreign_keys = ON;\nSELECT id, title\nFROM courses\nWHERE published = :published\nORDER BY id\nLIMIT :limit;"
+                language = "sql" if not ("Python" in module_title or "FastAPI" in module_title or "Node" in module_title or "Flutter" in module_title) else ("python" if "Python" in module_title or "FastAPI" in module_title else "javascript")
+                lesson.content_en = f"""# {title}
+
+## Introduction
+This lesson develops {focus} {module_title.lower()} through safe, disposable SQLite practice.
+
+## Learning objectives
+- Explain the embedded database, schema, query, file, or operational boundary involved.
+- Build a parameterized SQLite example with explicit affinity, constraints, transactions, or cleanup.
+- Verify integrity, locking, performance, backup, security, and restore evidence.
+
+## Prerequisites
+Complete Module 1 and earlier SQLite lessons. Use an `:memory:` database or a disposable local file with synthetic data only.
+
+## Detailed theory
+{focus.capitalize()} is reliable only when schema constraints, foreign keys, type affinity or STRICT choices, file permissions, connection pragmas, transaction state, lock behavior, backup strategy, and migration ownership are explicit. SQLite file access is not automatically authorization, and local database convenience does not remove the need for validation and secure boundaries.
+
+## SQLite example
+```{language}
+{code}
+```
+
+## Step-by-step workflow
+1. Define the SQLite version, file or memory target, schema contract, and connection settings.
+2. Enable required pragmas such as foreign keys deliberately and use parameters and precise predicates.
+3. Test empty, duplicate, invalid, rollback, lock, restore, and migration cases.
+4. Use transactions for related writes and verify affected rows, integrity, and journal state.
+5. Measure query plans, indexes, WAL behavior, memory, file size, and busy timeouts before optimizing.
+6. Review file permissions, backup/restore, migrations, redacted logs, monitoring, and rollback before release.
+
+## Expected result
+The example should return an inspectable row, plan, pragma value, affected count, or integrity result in an approved disposable environment. Verify schema, values, transaction state, and assumptions rather than copying output blindly.
+
+## Common SQLite mistakes
+- Forgetting `PRAGMA foreign_keys = ON`, confusing type affinity, or relying on unsupported dialect syntax.
+- Updating or deleting without a precise predicate, unbounded results, or ignoring `database is locked`.
+- Treating a filename or client-side check as authorization or exposing the database file and secrets.
+- Backing up without a restore test, changing schema without migrations, or enabling WAL without a recovery plan.
+
+## Integrity, security, and operations
+Use parameters, constraints, foreign keys, STRICT tables where appropriate, least file permissions, WAL with tested backup/restore, busy timeouts, migrations, integrity checks, bounded queries, redacted logs, and documented rollback triggers. Keep protected platform data and credentials outside course files.
+
+## Practical exercise
+Design an isolated {module_title.lower()} experiment with schema/pragma contract, expected output, transaction and lock behavior, security control, file/performance budget, restore test, and reset plan.
+
+## Mini project
+Build a course catalog with keys, foreign keys, documented affinity or STRICT choices, JOIN report, transaction, index plan, integrity check, backup note, tests, and migration/recovery checklist.
+
+## Summary
+You can now apply {focus} {module_title.lower()} with explicit file, schema, query, transaction, security, performance, and recovery boundaries.
+"""
+            if not lesson.content_mm or not lesson.content_mm.strip():
+                lesson.content_mm = f"{title}\n\nဤသင်ခန်းစာတွင် {module_title} အတွက် {focus} ကို disposable SQLite `:memory:` database သို့မဟုတ် local file ဖြင့် လေ့လာမည်။ Schema၊ foreign key၊ affinity/STRICT၊ pragma၊ transaction၊ lock၊ backup၊ restore နှင့် security ကို သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic data ဖြင့် feature တစ်ခုရေးပြီး expected output၊ lock/transaction behavior၊ file permission၊ performance budget၊ restore test နှင့် reset plan ထည့်ပါ။"
+            lesson.title, lesson.slug = title, lesson.slug or f"{module_position:02d}-{_slug(title)}"
+            lesson.description, lesson.duration_minutes = f"{focus} {module_title.lower()}", 55
+            lesson.status, lesson.published = "published", True
+            examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+            example_values = [("sql", "query.sql", "PRAGMA foreign_keys = ON;\nSELECT id, title\nFROM courses\nWHERE published = :published\nORDER BY id\nLIMIT :limit;"), ("text", "verification.txt", "Verify SQLite version, pragmas, schema/foreign keys, parameters, results, affected rows, lock behavior, integrity, backup/restore, and permissions.")]
+            for position, (example_language, filename, example_code) in enumerate(example_values, 1):
+                example = examples[position - 1] if len(examples) >= position else CodeExample(lesson_id=lesson.id, position=position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {example_language} example"
+                example.language, example.filename, example.code = example_language, filename, example_code
+                example.description = "Safe SQLite example with parameters and synthetic data; the Academy does not execute student queries against production databases."
+                example.position = position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review SQLite files, pragmas, affinity, schema, joins, transactions, WAL, security, backup, and cleanup boundaries.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = [
+                (f"What should be explicit before shipping {module_title.lower()}?", ["Schema/pragma contract, file boundary, parameters, integrity, owner, and restore plan", "Only a successful local query", "A database file with no permissions"], "Schema/pragma contract, file boundary, parameters, integrity, owner, and restore plan", "Professional SQLite work makes file, data, access, and recovery boundaries visible."),
+                ("True or false: a SQLite filename or foreign key pragma replaces authorization.", ["True", "False"], "False", "File and integrity controls are different from authentication and authorization."),
+                ("Which practice improves SQLite reliability?", ["Constraints, foreign keys, transactions, integrity checks, WAL testing, backups, and restore drills", "Ignoring locks and copying the database file once", "Concatenating user input into SQL"], "Constraints, foreign keys, transactions, integrity checks, WAL testing, backups, and restore drills", "Embedded databases need integrity, concurrency, security, and recovery evidence."),
+                ("What should a SQLite application boundary include?", ["Parameters, validation, scoped file access, bounded queries, safe errors, and metrics", "Trust every local path and log secrets", "A public database file URL"], "Parameters, validation, scoped file access, bounded queries, safe errors, and metrics", "The application must protect queries, files, data, and operational behavior."),
+            ]
+            for question_position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == question_position))
+                data = {"prompt": prompt, "question_type": "true_false" if options == ["True", "False"] else "multiple_choice", "options_json": json.dumps(options), "correct_answer": answer, "explanation": explanation}
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=question_position, **data))
+                else:
+                    for key, value in data.items():
+                        setattr(question, key, value)
+    db.flush()
+    all_lessons = list(db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all())
+    for lesson in all_lessons:
+        examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+        if len(examples) < 2:
+            db.add(CodeExample(lesson_id=lesson.id, title=f"{lesson.title} verification", language="text", filename="verification.txt", code="Verify SQLite version, pragmas, schema/foreign keys, parameters, results, affected rows, lock behavior, integrity, backup/restore, and permissions.", description="Safe SQLite verification checklist.", position=2))
+        quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+        if quiz:
+            questions = list(db.scalars(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id).order_by(QuizQuestion.position, QuizQuestion.id)).all())
+            while len(questions) < 4:
+                position = len(questions) + 1
+                db.add(QuizQuestion(quiz_id=quiz.id, position=position, prompt="Which evidence supports a professional SQLite workflow?", question_type="multiple_choice", options_json=json.dumps(["Schema/pragma checks, tests, integrity, backup/restore, secure files, and recovery evidence", "Only a copied query", "A database file committed with secrets"]), correct_answer="Schema/pragma checks, tests, integrity, backup/restore, secure files, and recovery evidence", explanation="SQLite systems need reproducible, secure, correct, and recoverable evidence."))
+                questions.append(True)
+        lesson.status, lesson.published = "published", True
+    course.status, course.published = "published", True
+    course.duration_minutes = sum((lesson.duration_minutes or 55) for lesson in all_lessons)
+    db.flush()
