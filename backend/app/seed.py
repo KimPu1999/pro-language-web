@@ -60,7 +60,7 @@ from .nodejs_course_content import import_nodejs_remaining_content, seed_nodejs_
 from .operating_systems_curriculum import publish_operating_systems_curriculum, seed_operating_systems_curriculum
 from .owasp_top_10_course_content import import_owasp_remaining_content, seed_owasp_top_10_course
 from .postgresql_course_content import import_postgresql_remaining_content, seed_postgresql_course
-from .python_ai_course_content import seed_python_ai_course
+from .python_ai_course_content import import_python_ai_remaining_content, seed_python_ai_course
 from .react_course_content import seed_react_course
 from .react_native_course_content import seed_react_native_course
 from .redis_course_content import seed_redis_course
@@ -625,6 +625,7 @@ def main():
         if python_ai_course:
             python_ai_course.category_id = categories["ai-data-science"].id
             seed_python_ai_course(db, python_ai_course)
+            import_python_ai_remaining_content(db, python_ai_course)
         react_course = db.scalar(select(Course).where(Course.slug == "react"))
         if react_course:
             react_course.category_id = categories["frontend-development"].id

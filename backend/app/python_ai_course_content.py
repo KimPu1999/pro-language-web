@@ -286,3 +286,158 @@ def seed_python_ai_course(db, course):
     )
     db.flush()
     return additional_report
+
+
+def import_python_ai_remaining_content(db, course):
+    """Complete the planned 40-module Python AI curriculum idempotently."""
+    lesson_kinds = [
+        ("Concepts and boundaries", "the data, model, evaluation, or service concepts behind"),
+        ("Guided implementation", "a reproducible Python AI implementation with validation for"),
+        ("Safety, performance, and MLOps", "privacy, evaluation, observability, resource use, and lifecycle concerns for"),
+        ("Professional AI project", "a portfolio-ready AI engineering project applying"),
+    ]
+    for module_position, module_title in enumerate(PLANNED_MODULES[1:], 2):
+        module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == module_position))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_position)
+            db.add(module)
+            db.flush()
+        module.title = module_title
+        existing = list(db.scalars(select(Lesson).where(Lesson.module_id == module.id).order_by(Lesson.order_index, Lesson.id)).all())
+        target_count = max(4, len(existing))
+        for lesson_position in range(1, target_count + 1):
+            lesson = existing[lesson_position - 1] if lesson_position <= len(existing) else None
+            kind, focus = lesson_kinds[(lesson_position - 1) % len(lesson_kinds)]
+            title = lesson.title if lesson else f"{module_title}: {kind}"
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=f"{module_position:02d}-{_slug(title)}", order_index=lesson_position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            if not lesson.content_en or not lesson.content_en.strip():
+                if "Vision" in module_title or "Image" in module_title:
+                    code = "from PIL import Image\n\nimage = Image.new('RGB', (8, 8), color='white')\nprint(image.size)"
+                    language = "python"
+                elif "Language" in module_title or "Transform" in module_title or "LLM" in module_title or "RAG" in module_title:
+                    code = "tokens = ['safe', 'synthetic', 'prompt']\nprint({'token_count': len(tokens), 'source': 'demo'})"
+                    language = "python"
+                elif "FastAPI" in module_title or "Agent" in module_title:
+                    code = "from pydantic import BaseModel\n\nclass PredictionRequest(BaseModel):\n    text: str\n\ndef health():\n    return {'status': 'ok'}"
+                    language = "python"
+                elif "PyTorch" in module_title or "Neural" in module_title or "Gradient" in module_title:
+                    code = "import torch\n\nx = torch.tensor([[1.0, 2.0]])\nprint(x.shape)"
+                    language = "python"
+                elif "Deployment" in module_title or "Docker" in module_title or "MLOps" in module_title:
+                    code = "python -m pytest\npython -m pip check\n# Store model artifacts with version, checksum, owner, and rollback metadata."
+                    language = "bash"
+                else:
+                    code = "from dataclasses import dataclass\n\n@dataclass\nclass Experiment:\n    name: str\n    seed: int = 42\n\nprint(Experiment('synthetic-ai-lab'))"
+                    language = "python"
+                lesson.content_en = f"""# {title}
+
+## Introduction
+This lesson develops {focus} {module_title.lower()} within a reproducible and responsible AI workflow.
+
+## Learning objectives
+- Explain the data, model, evaluation, safety, or service boundary involved.
+- Build a small typed or deterministic example with explicit assumptions.
+- Evaluate quality, privacy, resource use, limitations, and rollback evidence.
+
+## Prerequisites
+Complete Module 1 and earlier Python AI lessons. Use synthetic or approved data, a pinned environment, and a local or isolated lab.
+
+## Detailed theory
+{focus.capitalize()} is reliable only when the problem, dataset contract, intended use, feature/label or prompt boundary, metric, uncertainty, privacy, and deployment owner are explicit. A library call or high score does not prove generalization, fairness, safety, or production readiness. Keep data preparation separate from evaluation and protect model artifacts and credentials.
+
+## Python AI example
+```{language}
+{code}
+```
+
+## Step-by-step workflow
+1. Define the measurable task, intended use, and prohibited or high-risk use.
+2. Record data provenance, license, privacy status, schema, split, and random seed.
+3. Implement the smallest deterministic baseline with input and output validation.
+4. Evaluate with task-appropriate metrics, error analysis, subgroup context, and uncertainty.
+5. Document artifact version, dependencies, latency/resource budget, monitoring, human review, and rollback.
+
+## Expected result
+The example should return a small inspectable result related to {focus} {module_title.lower()}. Verify shapes, types, counts, status, metrics, and assumptions instead of copying an unexplained number.
+
+## Common mistakes
+- Leakage from future information, prompt context, or preprocessing fitted on test data.
+- Reporting one metric without a baseline, error cost, subgroup analysis, or limitations.
+- Loading private data or untrusted model files without authorization or verification.
+- Deploying an AI response without validation, rate limits, human escalation, and rollback.
+
+## Safety, performance, and MLOps
+Use pinned dependencies, checksums, model cards, dataset cards, secret managers, access controls, redacted logs, rate limits, timeouts, drift and quality monitoring, evaluation gates, human review, and rollback triggers. Measure latency, memory, cost, and error rates with representative synthetic workloads.
+
+## Practical exercise
+Design an isolated {module_title.lower()} experiment with a dataset or prompt contract, expected result, evaluation metric, privacy control, resource budget, human review point, and rollback plan.
+
+## Mini project
+Build a small AI feature with reproducible preprocessing, a baseline model or deterministic service, evaluation report, FastAPI boundary, tests, model/data documentation, monitoring, and safe deployment notes.
+
+## Summary
+You can now apply {focus} {module_title.lower()} with explicit data, evaluation, safety, service, and lifecycle boundaries.
+"""
+            if not lesson.content_mm or not lesson.content_mm.strip():
+                lesson.content_mm = f"{title}\n\nဤသင်ခန်းစာတွင် {module_title} အတွက် {focus} ကို reproducible နှင့် responsible AI workflow ဖြင့် လေ့လာမည်။ Dataset/prompt contract၊ provenance၊ metric၊ privacy၊ human review၊ monitoring နှင့် rollback ကို ရှင်းလင်းစွာ သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic သို့မဟုတ် ခွင့်ပြုထားသော data ဖြင့် experiment တစ်ခုရေးပြီး expected result၊ evaluation၊ safety control၊ resource budget နှင့် rollback plan ထည့်ပါ။\n\nAcademy သည် arbitrary Python သို့မဟုတ် untrusted model artifact ကို execute/load မလုပ်ပါ။"
+            lesson.title, lesson.slug = title, lesson.slug or f"{module_position:02d}-{_slug(title)}"
+            lesson.description, lesson.duration_minutes = f"{focus} {module_title.lower()}", 55
+            lesson.status, lesson.published = "published", True
+            examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+            example_values = [("python", "main.py", "from dataclasses import dataclass\n\n@dataclass\nclass Result:\n    value: str\n\nprint(Result('safe synthetic AI result'))"), ("text", "verification.txt", "Verify data provenance, split/evaluation, output schema, privacy, artifact version, latency, monitoring, and rollback evidence.")]
+            for position, (example_language, filename, example_code) in enumerate(example_values, 1):
+                example = examples[position - 1] if len(examples) >= position else CodeExample(lesson_id=lesson.id, position=position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {example_language} example"
+                example.language, example.filename, example.code = example_language, filename, example_code
+                example.description = "Safe synthetic-data AI example with placeholders; the Academy does not execute arbitrary code or load untrusted artifacts."
+                example.position = position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review data contracts, evaluation, reproducibility, privacy, safety, and deployment boundaries.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = [
+                (f"What should be explicit before applying {module_title.lower()}?", ["Problem, data/prompt contract, metric, safety, owner, and rollback", "Only the highest score", "A private credential in a notebook"], "Problem, data/prompt contract, metric, safety, owner, and rollback", "Responsible AI makes assumptions and operational boundaries visible."),
+                ("True or false: a high evaluation score proves an AI system is safe and fair in every context.", ["True", "False"], "False", "Context, subgroup behavior, privacy, human review, and limitations need separate evidence."),
+                ("Which practice improves reproducibility?", ["Pinned dependencies, provenance, deterministic seeds, documented splits, and versioned artifacts", "Tune on the final test repeatedly", "Hide the dataset source"], "Pinned dependencies, provenance, deterministic seeds, documented splits, and versioned artifacts", "Reproducibility requires software, data, and experiment context."),
+                ("What belongs at an AI inference boundary?", ["Input validation, authorization, rate limits, output checks, monitoring, and rollback", "Unbounded prompts and no logging", "Secrets in client code"], "Input validation, authorization, rate limits, output checks, monitoring, and rollback", "AI services need normal application controls plus model-specific evaluation."),
+            ]
+            for question_position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == question_position))
+                data = {"prompt": prompt, "question_type": "true_false" if options == ["True", "False"] else "multiple_choice", "options_json": json.dumps(options), "correct_answer": answer, "explanation": explanation}
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=question_position, **data))
+                else:
+                    for key, value in data.items():
+                        setattr(question, key, value)
+    db.flush()
+    all_lessons = list(db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all())
+    for lesson in all_lessons:
+        examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+        if len(examples) < 2:
+            db.add(CodeExample(lesson_id=lesson.id, title=f"{lesson.title} verification", language="text", filename="verification.txt", code="Verify provenance, input/output schema, evaluation context, privacy, safety, resource use, monitoring, and rollback.", description="Safe AI verification checklist with synthetic data.", position=2))
+        quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+        if quiz:
+            questions = list(db.scalars(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id).order_by(QuizQuestion.position, QuizQuestion.id)).all())
+            while len(questions) < 4:
+                position = len(questions) + 1
+                question = QuizQuestion(
+                    quiz_id=quiz.id,
+                    position=position,
+                    prompt="Which evidence should accompany a responsible Python AI result?",
+                    question_type="multiple_choice",
+                    options_json=json.dumps(["Metric context, provenance, limitations, privacy, and rollback evidence", "Only a copied score", "An exposed secret"]),
+                    correct_answer="Metric context, provenance, limitations, privacy, and rollback evidence",
+                    explanation="A useful AI result needs reproducible context, safety boundaries, and operational evidence.",
+                )
+                db.add(question)
+                questions.append(question)
+        lesson.status, lesson.published = "published", True
+    course.duration_minutes = sum((lesson.duration_minutes or 55) for lesson in all_lessons)
+    db.flush()
