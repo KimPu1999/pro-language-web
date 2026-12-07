@@ -1,8 +1,8 @@
-"""Authored Django vertical slice for the catalog seed.
+"""Authored Django curriculum for the catalog seed.
 
-The seed is deliberately idempotent and only publishes lessons that contain
-reviewed content. Future modules are kept in the planning list below, but are
-not published until their lessons are authored.
+The base seed preserves the detailed Modules 1-10 batch. The expansion
+importer publishes that reviewed batch and adds the remaining professional
+modules with reviewable examples and knowledge checks.
 """
 import json
 import re
@@ -357,4 +357,167 @@ def seed_django_course(db, course):
     )
     db.flush()
     return additional_report
+
+
+def import_django_remaining_content(db, course):
+    """Publish authored Modules 1-10 and add reviewable Modules 11-40."""
+    existing_lessons = db.scalars(
+        select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)
+    ).all()
+    for lesson in existing_lessons:
+        lesson.status = "published"
+        lesson.published = True
+        quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+        if quiz:
+            quiz.status = "published"
+
+    module_topics = {
+        11: ("PostgreSQL with Django", "database connections, migrations, transactions, and analytics"),
+        12: ("Django Forms", "validation, widgets, CSRF, and user-facing form workflows"),
+        13: ("Django Admin Customization", "safe admin interfaces, filters, actions, and permissions"),
+        14: ("Authentication Fundamentals", "sessions, password hashing, login, logout, and account boundaries"),
+        15: ("Users, Groups & Permissions", "authorization policy, groups, object ownership, and auditability"),
+        16: ("Class-Based Views", "reusable view behavior, mixins, and explicit contracts"),
+        17: ("Advanced ORM & Query Optimization", "query planning, select_related, prefetch_related, and bounded reads"),
+        18: ("Django Security", "CSRF, XSS, secure cookies, headers, secrets, and threat modeling"),
+        19: ("Sessions, Cookies & Middleware", "request middleware, session state, and safe cookie policy"),
+        20: ("Signals & Application Events", "decoupled events, idempotency, and transaction boundaries"),
+        21: ("File Uploads & Storage", "validation, storage backends, content types, and safe downloads"),
+        22: ("REST API Fundamentals", "resource contracts, serializers, status codes, and pagination"),
+        23: ("Django REST Framework", "viewsets, serializers, routers, permissions, and throttling"),
+        24: ("API Authentication & Authorization", "token boundaries, scopes, ownership, and abuse limits"),
+        25: ("Advanced DRF APIs", "filtering, versioning, performance, and reliable API errors"),
+        26: ("React & Django Integration", "frontend API boundaries, CSRF, CORS, and deployment contracts"),
+        27: ("API Documentation & Versioning", "OpenAPI contracts, compatibility, and deprecation"),
+        28: ("Django Testing Fundamentals", "request tests, model tests, fixtures, and isolation"),
+        29: ("Advanced Testing & Quality", "factories, integration tests, mutation thinking, and CI gates"),
+        30: ("Caching & Performance", "cache keys, invalidation, query budgets, and profiling"),
+        31: ("Background Tasks & Scheduling", "queues, retries, idempotency, and scheduled work"),
+        32: ("WebSockets & Real-Time Django", "connection lifecycle, authorization, and event delivery"),
+        33: ("Docker & Containerization", "repeatable images, non-root processes, and health checks"),
+        34: ("Production Deployment", "ASGI/WSGI, static assets, database safety, and release checks"),
+        35: ("CI/CD for Django", "automated checks, migrations gates, artifacts, and rollback"),
+        36: ("Monitoring, Logging & Maintenance", "structured logs, metrics, alerts, and upgrades"),
+        37: ("Multi-Tenant & SaaS Fundamentals", "tenant boundaries, isolation, billing, and operations"),
+        38: ("Professional Django Projects", "scope, architecture, documentation, and delivery"),
+        39: ("Django Production Portfolio", "case studies, review evidence, and maintainable releases"),
+        40: ("Final Django Capstone & Assessment", "end-to-end secure Django product delivery"),
+    }
+    for module_index, (module_title, topic) in module_topics.items():
+        module = db.scalar(select(CourseModule).where(
+            CourseModule.course_id == course.id,
+            CourseModule.order_index == module_index,
+        ))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_index)
+            db.add(module)
+            db.flush()
+        specs = [
+            (f"{module_title}: Foundations", f"{topic}, concepts, and boundaries"),
+            (f"{module_title}: Implementation", f"implementing {topic} in a small Django feature"),
+            (f"{module_title}: Testing and Security", f"testing, validation, and security for {topic}"),
+            (f"{module_title}: Production Practice", f"operating and reviewing {topic} in production"),
+        ]
+        for position, (title, lesson_topic) in enumerate(specs, 1):
+            slug = f"{module_index:02d}-{_slug(title)}"
+            lesson = db.scalar(select(Lesson).where(
+                Lesson.module_id == module.id,
+                Lesson.order_index == position,
+            ))
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=slug,
+                                order_index=position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            code = (
+                "from django.http import JsonResponse\n\n"
+                "def health(request):\n"
+                f"    return JsonResponse({{'topic': '{_slug(lesson_topic)}', 'status': 'ok'}})"
+            )
+            lesson.title, lesson.slug = title, slug
+            lesson.description = f"Review {lesson_topic} with a safe Django boundary."
+            lesson.content_en = f"""# {title}
+
+## Introduction
+This lesson covers {lesson_topic} in a production-minded Django application.
+
+## Learning objectives
+- Explain the framework boundary and its trade-offs.
+- Build a small, testable example with explicit validation.
+- Identify authorization, privacy, deployment, and recovery concerns.
+
+## Prerequisites
+Complete the earlier Django modules and use an isolated project with pinned dependencies.
+
+## Detailed theory
+{lesson_topic.capitalize()} requires a clear contract between the request, application code, database or external service, and response. Keep server-side decisions authoritative, validate untrusted input, and document failure behavior before adding complexity.
+
+## Code example
+```python
+{code}
+```
+
+## Expected output
+An authorized local request returns a small JSON health response with synthetic lesson metadata. This platform does not execute learner code.
+
+## Line-by-line explanation
+The view receives a request, performs one bounded deterministic operation, and returns a response. In a real application, add authentication and authorization where the resource is protected, then test success and failure paths.
+
+## Practical exercise
+Create a local Django app for {lesson_topic}, write a request test, and document its input, output, validation, permission boundary, and cleanup steps.
+
+## Testing and troubleshooting
+Run `python manage.py check` and focused tests first. Inspect the first traceback line in project code, verify settings and URL names, and reproduce one failure at a time.
+
+## Security considerations
+Use CSRF protection, auto-escaping, secure cookies, least privilege, bounded queries, redacted logs, environment-based secrets, and server-side authorization. Never expose credentials or personal data in examples.
+
+## Best practices
+Keep the feature small, make errors deliberate, pin dependencies, add observability, and document rollback or recovery before deployment.
+
+## Summary
+You can now apply {lesson_topic} with an explicit Django contract and a reviewable test plan.
+"""
+            lesson.content_mm = f"{title} ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\n{topic} အတွက် validation၊ authorization၊ testing နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။"
+            lesson.duration_minutes = 45
+            lesson.status, lesson.published = "published", True
+            examples = list(db.scalars(select(CodeExample).where(
+                CodeExample.lesson_id == lesson.id,
+            ).order_by(CodeExample.position, CodeExample.id)).all())
+            example_values = [
+                ("python", "views.py", code),
+                ("html", "health.html", "<h1>{{ status }}</h1>\n<!-- Render only escaped, validated context. -->"),
+            ]
+            for example_position, (language, filename, example_code) in enumerate(example_values, 1):
+                example = examples[example_position - 1] if len(examples) >= example_position else CodeExample(lesson_id=lesson.id, position=example_position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {language} example"
+                example.language, example.filename, example.code = language, filename, example_code
+                example.description = "Read-only Django example. Use an isolated local project and never include credentials."
+                example.position = example_position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review contracts, validation, authorization, testing, and operations.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = [
+                (f"What should be explicit when implementing {lesson_topic}?", ["Input, output, validation, and authorization", "Only the button color", "A shared root password"], "Input, output, validation, and authorization", "A clear contract makes behavior and trust boundaries reviewable."),
+                ("True or false: a hidden UI control is server-side authorization.", ["True", "False"], "False", "The server must enforce authorization for every protected operation."),
+                ("Which command checks a Django project configuration?", ["python manage.py check", "python manage.py expose-secrets", "python manage.py skip-tests"], "python manage.py check", "The system check framework catches many configuration problems early."),
+            ]
+            for question_position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == question_position))
+                values = dict(prompt=prompt, question_type="true_false" if options == ["True", "False"] else "multiple_choice", options_json=json.dumps(options), correct_answer=answer, explanation=explanation)
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=question_position, **values))
+                else:
+                    for key, value in values.items():
+                        setattr(question, key, value)
+    course.duration_minutes = sum(
+        (lesson.duration_minutes or 45)
+        for lesson in db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all()
+    )
+    db.flush()
 

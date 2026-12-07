@@ -13,7 +13,7 @@ from .models import (Challenge, ChallengeCategory, ChallengeHint, ChallengeLangu
                      CourseCategory, ProgrammingLanguage, ProjectCategory,
                      ProjectMilestone, ProjectTemplate)
 from .c_course_content import seed_c_curriculum
-from .django_course_content import seed_django_course
+from .django_course_content import import_django_remaining_content, seed_django_course
 from .docker_course_content import seed_docker_course
 from .express_course_content import seed_express_course
 from .fastapi_course_content import seed_fastapi_course
@@ -449,6 +449,7 @@ def main():
         if django_course:
             django_course.category_id = categories["backend-development"].id
             seed_django_course(db, django_course)
+            import_django_remaining_content(db, django_course)
         docker_course = db.scalar(select(Course).where(Course.slug == "docker"))
         if docker_course:
             docker_course.category_id = categories["devops-cloud"].id
