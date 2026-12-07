@@ -173,3 +173,73 @@ def seed_python_course(db, course):
                 else:
                     for key, value in values.items(): setattr(q, key, value)
     course.duration_minutes = sum(x.duration_minutes or 30 for x in authored); db.flush()
+
+
+def import_python_remaining_content(db, course):
+    """Complete the Python modules with four core lessons and two examples each."""
+    lesson_kinds = [
+        ("Concepts and boundaries", "the core concepts, data flow, and failure boundaries behind"),
+        ("Guided implementation", "a readable implementation with validation and tests for"),
+        ("Security, performance, and operations", "safe inputs, resource use, observability, and deployment concerns for"),
+        ("Professional project", "a portfolio-ready Python feature applying"),
+    ]
+    for module_position, module_title in enumerate(MODULES[1:], 2):
+        module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == module_position))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_position)
+            db.add(module)
+            db.flush()
+        module.title = module_title
+        existing = list(db.scalars(select(Lesson).where(Lesson.module_id == module.id).order_by(Lesson.order_index, Lesson.id)).all())
+        target_count = len(existing) if module_position == 31 else 4
+        if module_position == 32:
+            target_count = 4
+        for lesson_position in range(1, target_count + 1):
+            lesson = existing[lesson_position - 1] if lesson_position <= len(existing) else None
+            kind, focus = lesson_kinds[(lesson_position - 1) % len(lesson_kinds)]
+            title = lesson.title if lesson else f"{module_title}: {kind}"
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=f"{module_position:02d}-{_slug(title)}", order_index=lesson_position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            if not lesson.content_en or not lesson.content_en.strip():
+                code = "from dataclasses import dataclass\n\n@dataclass\nclass Result:\n    value: str\n\nprint(Result('validated Python result'))"
+                theory = f"{focus} {module_title.lower()} requires explicit inputs, types, failure handling, tests, and safe resource boundaries. Use the standard library first, isolate dependencies, and keep secrets out of source code."
+                lesson.content_en = _content(title, f"{focus} {module_title.lower()}", code, theory, "from typing import TypeVar\nT = TypeVar('T')", "Python feature ကို validation၊ testing၊ security နှင့် maintainability အမြင်ဖြင့် လေ့လာပါမည်။", f"Complete the earlier Python lesson in Module {module_position - 1}.", "Continue to the next Python lesson.")
+            if not lesson.content_mm or not lesson.content_mm.strip():
+                lesson.content_mm = f"{title}\n\n{module_title} အတွက် {focus} ကို Python 3 ဖြင့် လေ့လာပါမည်။ Input validation၊ type hints၊ exception handling၊ test နှင့် security boundary များကို ထည့်သွင်းပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic data ဖြင့် function သို့မဟုတ် component တစ်ခုရေးပြီး normal/error path နှစ်မျိုးကို စစ်ဆေးပါ။"
+            lesson.title, lesson.slug = title, lesson.slug or f"{module_position:02d}-{_slug(title)}"
+            lesson.description, lesson.duration_minutes = f"{focus} {module_title.lower()}", 40 if module_position == 31 else 30
+            lesson.status, lesson.published = "published", True
+            examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+            example_values = [("python", "main.py", "from dataclasses import dataclass\n\n@dataclass\nclass Result:\n    value: str\n\nprint(Result('safe Python example'))"), ("text", "verification.txt", "Verify inputs, return types, normal and error paths, tests, logs, resource limits, and cleanup.")]
+            for position, (language, filename, code) in enumerate(example_values, 1):
+                example = examples[position - 1] if len(examples) >= position else CodeExample(lesson_id=lesson.id, position=position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {language} example"
+                example.language, example.filename, example.code = language, filename, code
+                example.description = "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code."
+                example.position = position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review Python syntax, validation, testing, security, and operational boundaries.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = _questions(title, module_title)
+            for position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == position))
+                data = {"prompt": prompt, "question_type": "true_false" if options == ["True", "False"] else "multiple_choice", "options_json": json.dumps(options), "correct_answer": answer, "explanation": explanation}
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=position, **data))
+                else:
+                    for key, value in data.items():
+                        setattr(question, key, value)
+    all_lessons = list(db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all())
+    for lesson in all_lessons:
+        examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+        if len(examples) < 2:
+            db.add(CodeExample(lesson_id=lesson.id, title=f"{lesson.title} verification", language="text", filename="verification.txt", code="Verify inputs, output, error paths, tests, logs, resource limits, and cleanup.", description="Safe Python verification checklist with synthetic data.", position=2))
+    course.duration_minutes = sum((lesson.duration_minutes or 30) for lesson in all_lessons)
+    db.flush()
