@@ -61,7 +61,7 @@ from .operating_systems_curriculum import publish_operating_systems_curriculum, 
 from .owasp_top_10_course_content import import_owasp_remaining_content, seed_owasp_top_10_course
 from .postgresql_course_content import import_postgresql_remaining_content, seed_postgresql_course
 from .python_ai_course_content import import_python_ai_remaining_content, seed_python_ai_course
-from .react_course_content import seed_react_course
+from .react_course_content import import_react_remaining_content, seed_react_course
 from .react_native_course_content import import_react_native_remaining_content, seed_react_native_course
 from .redis_course_content import seed_redis_course
 from .rust_course_content import seed_rust_course
@@ -630,6 +630,7 @@ def main():
         if react_course:
             react_course.category_id = categories["frontend-development"].id
             seed_react_course(db, react_course)
+            import_react_remaining_content(db, react_course)
         react_native_course = db.scalar(select(Course).where(Course.slug == "react-native"))
         if react_native_course:
             react_native_course.category_id = categories["mobile-development"].id

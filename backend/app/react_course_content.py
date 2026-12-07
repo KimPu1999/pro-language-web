@@ -207,3 +207,148 @@ def seed_react_course(db, course):
                 for key, value in values.items():
                     setattr(row, key, value)
     db.flush()
+
+
+def import_react_remaining_content(db, course):
+    """Complete the planned 40-module React curriculum idempotently."""
+    lesson_kinds = [
+        ("Concepts and boundaries", "the component, browser, data, and server concepts behind"),
+        ("Guided implementation", "a typed, accessible React implementation for"),
+        ("Testing, performance, and security", "reliability, privacy, performance, and resilience concerns for"),
+        ("Professional frontend project", "a portfolio-ready frontend project applying"),
+    ]
+    for module_position, module_title in enumerate(PLANNED_MODULES[1:], 2):
+        module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == module_position))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_position)
+            db.add(module)
+            db.flush()
+        module.title = module_title
+        existing = list(db.scalars(select(Lesson).where(Lesson.module_id == module.id).order_by(Lesson.order_index, Lesson.id)).all())
+        target_count = max(4, len(existing))
+        for lesson_position in range(1, target_count + 1):
+            lesson = existing[lesson_position - 1] if lesson_position <= len(existing) else None
+            kind, focus = lesson_kinds[(lesson_position - 1) % len(lesson_kinds)]
+            title = lesson.title if lesson else f"{module_title}: {kind}"
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=f"{module_position:02d}-{_slug(title)}", order_index=lesson_position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            if not lesson.content_en or not lesson.content_en.strip():
+                if "Router" in module_title or "Next.js" in module_title:
+                    code = "import { Link } from 'react-router-dom';\n\nexport function CourseLink() {\n  return <Link to=\"/courses/react\">Open course</Link>;\n}"
+                    language = "tsx"
+                elif "API" in module_title or "Authentication" in module_title or "TanStack" in module_title:
+                    code = "const response = await fetch(`${API_URL}/courses/${slug}`, {\n  credentials: 'include',\n});\nif (!response.ok) throw new Error('Request failed');"
+                    language = "tsx"
+                elif "Testing" in module_title or "Performance" in module_title or "Security" in module_title:
+                    code = "test('renders a labeled action', () => {\n  expect({ label: 'Resume lesson' }).toHaveProperty('label');\n});"
+                    language = "tsx"
+                elif "Deployment" in module_title or "CI/CD" in module_title:
+                    code = "npm ci\nnpm run lint\nnpm run build\n# Keep deployment credentials in the CI secret manager."
+                    language = "bash"
+                else:
+                    code = "type ViewState = { status: 'idle' | 'loading' | 'success' | 'error' };\n\nconst state: ViewState = { status: 'idle' };\nconsole.log(state);"
+                    language = "tsx"
+                lesson.content_en = f"""# {title}
+
+## Introduction
+This lesson develops {focus} {module_title.lower()} in a production-minded React workflow.
+
+## Learning objectives
+- Explain the component, browser, state, data, or server boundary involved.
+- Build a typed, accessible, responsive example with explicit assumptions.
+- Verify behavior, privacy, performance, and release evidence.
+
+## Prerequisites
+Complete Module 1 and earlier React lessons. Use a disposable Vite project, pinned dependencies, and approved test data.
+
+## Detailed theory
+{focus.capitalize()} is reliable only when component contracts, state transitions, API schemas, accessibility, browser behavior, privacy, and deployment ownership are explicit. A frontend route guard or hidden button does not provide authorization. Keep secrets outside browser bundles and validate untrusted responses.
+
+## React example
+```{language}
+{code}
+```
+
+## Step-by-step workflow
+1. Define typed props, component state, route parameters, and the backend contract.
+2. Build semantic, keyboard-friendly UI with stable keys and explicit loading/error/empty states.
+3. Validate API responses and enforce authentication and object authorization on the server.
+4. Test responsive layout, keyboard navigation, screen readers, network failures, and browser differences.
+5. Measure rendering, bundle size, network, and interaction performance before optimizing.
+6. Check dependency, build, secret, deployment, monitoring, and rollback evidence before release.
+
+## Expected result
+The example should produce an inspectable component, state, route, API, test, or build result. Verify labels, types, response handling, security boundaries, and assumptions locally.
+
+## Common mistakes
+- Mutating props or state, unstable list keys, unnecessary effects, or missing dependency handling.
+- Assuming a browser preview proves every environment or accessibility behavior.
+- Exposing API keys, private data, or authorization decisions in client code.
+- Shipping without loading, error, empty, keyboard, mobile, and rollback states.
+
+## Testing, security, and deployment
+Use typechecking, linting, component and end-to-end tests, semantic HTML, CSP and dependency review, HTTPS, redacted logs, server authorization, performance budgets, CI build checks, monitoring, staged rollout, and documented rollback triggers.
+
+## Practical exercise
+Design an isolated {module_title.lower()} feature with a component contract, accessibility checklist, API authorization boundary, test matrix, privacy control, performance budget, and rollback plan.
+
+## Mini project
+Build an accessible React feature with typed components, routing, authenticated API loading, explicit data states, tests, performance evidence, and a production deployment checklist.
+
+## Summary
+You can now apply {focus} {module_title.lower()} with explicit component, browser, backend, security, and release boundaries.
+"""
+            if not lesson.content_mm or not lesson.content_mm.strip():
+                lesson.content_mm = f"{title}\n\nဤသင်ခန်းစာတွင် {module_title} အတွက် {focus} ကို React ဖြင့် လေ့လာမည်။ Typed component၊ accessibility၊ API authorization၊ error/loading state၊ privacy၊ performance နှင့် deployment verification ကို သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nခွင့်ပြုထားသော test data ဖြင့် feature တစ်ခုတည်ဆောက်ပြီး expected result၊ test၊ security control၊ performance budget နှင့် rollback plan ထည့်ပါ။"
+            lesson.title, lesson.slug = title, lesson.slug or f"{module_position:02d}-{_slug(title)}"
+            lesson.description, lesson.duration_minutes = f"{focus} {module_title.lower()}", 50
+            lesson.status, lesson.published = "published", True
+            examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+            example_values = [("tsx", "App.tsx", "type Props = { label: string };\n\nexport function Action({ label }: Props) {\n  return <button type=\"button\" aria-label={label}>{label}</button>;\n}"), ("text", "verification.txt", "Verify component state, accessibility, API authorization, privacy, performance, and rollback evidence.")]
+            for position, (example_language, filename, example_code) in enumerate(example_values, 1):
+                example = examples[position - 1] if len(examples) >= position else CodeExample(lesson_id=lesson.id, position=position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {example_language} example"
+                example.language, example.filename, example.code = example_language, filename, example_code
+                example.description = "Safe React example with local placeholders; the Academy does not evaluate arbitrary JSX/TSX."
+                example.position = position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review component contracts, state, accessibility, authorization, testing, performance, and deployment safety.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = [
+                (f"What should be explicit before shipping {module_title.lower()}?", ["Component contract, data state, accessibility, authorization, owner, and rollback", "Only a screenshot", "A private key in browser code"], "Component contract, data state, accessibility, authorization, owner, and rollback", "Professional frontend work makes UI, backend, security, and release boundaries visible."),
+                ("True or false: a hidden button or client route guard proves that a protected action is authorized.", ["True", "False"], "False", "Authorization must be enforced by the server for the authenticated user and resource."),
+                ("Which practice improves frontend release reproducibility?", ["Pinned dependencies, typecheck, tests, lockfile, and versioned builds", "Manual unrecorded edits in production", "Committing API secrets"], "Pinned dependencies, typecheck, tests, lockfile, and versioned builds", "Reproducible releases need explicit dependencies, configuration, and evidence."),
+                ("What should a React API boundary include?", ["Response validation, loading/error states, server authorization, and safe logging", "Trust every JSON field and log tokens", "Use a public client key as authorization"], "Response validation, loading/error states, server authorization, and safe logging", "The browser handles UX while the server protects data and actions."),
+            ]
+            for question_position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == question_position))
+                data = {"prompt": prompt, "question_type": "true_false" if options == ["True", "False"] else "multiple_choice", "options_json": json.dumps(options), "correct_answer": answer, "explanation": explanation}
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=question_position, **data))
+                else:
+                    for key, value in data.items():
+                        setattr(question, key, value)
+    db.flush()
+    all_lessons = list(db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all())
+    for lesson in all_lessons:
+        examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+        if len(examples) < 2:
+            db.add(CodeExample(lesson_id=lesson.id, title=f"{lesson.title} verification", language="text", filename="verification.txt", code="Verify component state, accessibility, API authorization, privacy, performance, and rollback evidence.", description="Safe React verification checklist.", position=2))
+        quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+        if quiz:
+            questions = list(db.scalars(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id).order_by(QuizQuestion.position, QuizQuestion.id)).all())
+            while len(questions) < 4:
+                position = len(questions) + 1
+                db.add(QuizQuestion(quiz_id=quiz.id, position=position, prompt="Which evidence supports a professional React release?", question_type="multiple_choice", options_json=json.dumps(["Tests, accessibility checks, secure configuration, monitoring, and rollback evidence", "Only a screenshot", "A credential committed to source"]), correct_answer="Tests, accessibility checks, secure configuration, monitoring, and rollback evidence", explanation="React releases need reproducible, secure, accessible, and observable evidence."))
+                questions.append(True)
+        lesson.status, lesson.published = "published", True
+    course.status, course.published = "published", True
+    course.duration_minutes = sum((lesson.duration_minutes or 50) for lesson in all_lessons)
+    db.flush()
