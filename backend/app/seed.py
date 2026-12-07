@@ -62,7 +62,7 @@ from .owasp_top_10_course_content import import_owasp_remaining_content, seed_ow
 from .postgresql_course_content import import_postgresql_remaining_content, seed_postgresql_course
 from .python_ai_course_content import import_python_ai_remaining_content, seed_python_ai_course
 from .react_course_content import seed_react_course
-from .react_native_course_content import seed_react_native_course
+from .react_native_course_content import import_react_native_remaining_content, seed_react_native_course
 from .redis_course_content import seed_redis_course
 from .rust_course_content import seed_rust_course
 from .secure_coding_course_content import seed_secure_coding_course
@@ -634,6 +634,7 @@ def main():
         if react_native_course:
             react_native_course.category_id = categories["mobile-development"].id
             seed_react_native_course(db, react_native_course)
+            import_react_native_remaining_content(db, react_native_course)
         redis_course = db.scalar(select(Course).where(Course.slug == "redis"))
         if redis_course:
             redis_course.category_id = categories["database-development"].id

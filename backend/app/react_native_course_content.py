@@ -216,3 +216,151 @@ def seed_react_native_course(db, course):
                 for key, value in values.items():
                     setattr(row, key, value)
     db.flush()
+
+
+def import_react_native_remaining_content(db, course):
+    """Complete the planned 40-module React Native curriculum idempotently."""
+    lesson_kinds = [
+        ("Concepts and platform boundaries", "the mobile, React, and platform concepts behind"),
+        ("Guided implementation", "a typed and accessible implementation for"),
+        ("Testing, performance, and security", "reliability, privacy, performance, and release concerns for"),
+        ("Professional mobile project", "a portfolio-ready Android and iOS project applying"),
+    ]
+    for module_position, module_title in enumerate(PLANNED_MODULES[1:], 2):
+        module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == module_position))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_position)
+            db.add(module)
+            db.flush()
+        module.title = module_title
+        existing = list(db.scalars(select(Lesson).where(Lesson.module_id == module.id).order_by(Lesson.order_index, Lesson.id)).all())
+        target_count = max(4, len(existing))
+        for lesson_position in range(1, target_count + 1):
+            lesson = existing[lesson_position - 1] if lesson_position <= len(existing) else None
+            kind, focus = lesson_kinds[(lesson_position - 1) % len(lesson_kinds)]
+            title = lesson.title if lesson else f"{module_title}: {kind}"
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=f"{module_position:02d}-{_slug(title)}", order_index=lesson_position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            if not lesson.content_en or not lesson.content_en.strip():
+                if "Navigation" in module_title or "Link" in module_title:
+                    code = "import { router } from 'expo-router';\n\nrouter.push('/courses/react-native');"
+                    language = "tsx"
+                elif "API" in module_title or "Authentication" in module_title or "Real-Time" in module_title:
+                    code = "const response = await fetch(`${API_URL}/courses/${slug}`, {\n  headers: { Authorization: `Bearer ${token}` },\n});\nif (!response.ok) throw new Error('Request failed');"
+                    language = "tsx"
+                elif "Native" in module_title or "Camera" in module_title or "Maps" in module_title or "Notification" in module_title:
+                    code = "import { Platform } from 'react-native';\n\nconst platform = Platform.OS;\nconsole.log({ platform, capability: 'request-permission-after-context' });"
+                    language = "tsx"
+                elif "Testing" in module_title or "Performance" in module_title or "Security" in module_title:
+                    code = "test('renders an accessible course action', () => {\n  expect({ label: 'Resume lesson', loading: false }).toMatchObject({ loading: false });\n});"
+                    language = "tsx"
+                elif "Build" in module_title or "Deployment" in module_title or "Release" in module_title:
+                    code = "npx expo-doctor\nnpm run lint\n# Keep signing credentials in the CI secret manager."
+                    language = "bash"
+                else:
+                    code = "type ScreenState = { status: 'idle' | 'loading' | 'success' | 'error' };\n\nconst state: ScreenState = { status: 'idle' };\nconsole.log(state);"
+                    language = "tsx"
+                lesson.content_en = f"""# {title}
+
+## Introduction
+This lesson develops {focus} {module_title.lower()} in a production-minded React Native and Expo workflow.
+
+## Learning objectives
+- Explain the mobile, component, navigation, state, or platform boundary involved.
+- Build a typed, accessible, responsive Android and iOS example with explicit assumptions.
+- Verify behavior, privacy, performance, permissions, and release evidence.
+
+## Prerequisites
+Complete Module 1 and earlier React Native lessons. Use a disposable Expo project, pinned dependencies, and approved local emulators or devices.
+
+## Detailed theory
+{focus.capitalize()} is reliable only when screen contracts, state transitions, API authorization, platform differences, accessibility, offline behavior, and release ownership are explicit. A web preview or client route guard does not prove native runtime behavior or server authorization. Keep secrets, signing keys, and private data outside source control.
+
+## React Native example
+```{language}
+{code}
+```
+
+## Step-by-step workflow
+1. Define typed props, screen state, navigation parameters, and the backend contract.
+2. Build accessible UI with stable keys, safe areas, responsive StyleSheet rules, and explicit loading/error/empty states.
+3. Validate API responses and enforce authentication and object authorization on the server.
+4. Test Android and iOS differences, narrow and large screens, light/dark mode, dynamic text, offline mode, and permissions.
+5. Measure startup, render, list, network, memory, and battery behavior before optimizing.
+6. Check build configuration, secrets, signing, monitoring, staged rollout, and rollback before release.
+
+## Expected result
+The example should produce an inspectable mobile state, navigation, API, or platform result. Verify labels, types, route boundaries, response handling, permissions, and assumptions on an approved local environment.
+
+## Common mistakes
+- Treating browser preview, local state, or route parameters as proof of native behavior or authorization.
+- Hard-coding dimensions, ignoring safe areas, dynamic text, keyboard behavior, or platform lifecycle.
+- Storing tokens, API keys, or signing credentials in source code or unprotected storage.
+- Requesting broad permissions, logging private data, or shipping without offline and error states.
+
+## Testing, security, and release
+Use linting, unit/component tests, typed API contracts, redacted logs, HTTPS, secure storage, least-privilege permissions, dependency audits, crash monitoring, performance budgets, staged rollout, and documented rollback triggers. Keep native configuration and signing credentials in controlled build systems.
+
+## Practical exercise
+Design an isolated {module_title.lower()} feature with a screen contract, accessibility checklist, API authorization boundary, platform verification matrix, privacy control, performance budget, and rollback plan.
+
+## Mini project
+Build a small Expo feature with typed components, navigation, authenticated API loading, offline retry, accessible labels, Android/iOS notes, tests, monitoring, and a release checklist.
+
+## Summary
+You can now apply {focus} {module_title.lower()} with explicit component, device, backend, security, and release boundaries.
+"""
+            if not lesson.content_mm or not lesson.content_mm.strip():
+                lesson.content_mm = f"{title}\n\nဤသင်ခန်းစာတွင် {module_title} အတွက် {focus} ကို React Native နှင့် Expo ဖြင့် လေ့လာမည်။ Typed UI၊ accessibility၊ API authorization၊ platform difference၊ offline/error state၊ privacy၊ performance နှင့် release verification ကို သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nခွင့်ပြုထားသော local emulator/device ဖြင့် feature တစ်ခုတည်ဆောက်ပြီး expected result၊ test၊ security control၊ performance budget နှင့် rollback plan ထည့်ပါ။"
+            lesson.title, lesson.slug = title, lesson.slug or f"{module_position:02d}-{_slug(title)}"
+            lesson.description, lesson.duration_minutes = f"{focus} {module_title.lower()}", 55
+            lesson.status, lesson.published = "published", True
+            examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+            example_values = [("tsx", "App.tsx", "type Props = { label: string };\n\nexport function Action({ label }: Props) {\n  return <Text accessibilityRole=\"button\">{label}</Text>;\n}"), ("text", "verification.txt", "Verify component state, accessibility, platform behavior, API authorization, privacy, performance, and rollback evidence.")]
+            for position, (example_language, filename, example_code) in enumerate(example_values, 1):
+                example = examples[position - 1] if len(examples) >= position else CodeExample(lesson_id=lesson.id, position=position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {example_language} example"
+                example.language, example.filename, example.code = example_language, filename, example_code
+                example.description = "Safe React Native example with local placeholders; the Academy does not execute arbitrary mobile code."
+                example.position = position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review mobile boundaries, accessibility, authorization, platform verification, performance, and release safety.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = [
+                (f"What should be explicit before shipping {module_title.lower()}?", ["Screen contract, API authorization, platform behavior, safety, owner, and rollback", "Only a browser screenshot", "A signing key in source code"], "Screen contract, API authorization, platform behavior, safety, owner, and rollback", "Professional mobile work makes UX, backend, platform, and release boundaries visible."),
+                ("True or false: a web preview proves identical Android and iOS runtime behavior.", ["True", "False"], "False", "Permissions, lifecycle, device APIs, performance, and layout still need platform verification."),
+                ("Which practice improves mobile release reproducibility?", ["Pinned dependencies, checked configuration, tests, and versioned builds", "Manual unrecorded edits on a production device", "Committing signing credentials"], "Pinned dependencies, checked configuration, tests, and versioned builds", "Reproducible builds need explicit dependencies, configuration, and evidence."),
+                ("What is the correct authorization boundary for a mobile resource?", ["Server-side authentication and object authorization", "A hidden tab or client route guard", "A user ID supplied by the client"], "Server-side authentication and object authorization", "Client controls improve UX but cannot authorize protected data."),
+            ]
+            for question_position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == question_position))
+                data = {"prompt": prompt, "question_type": "true_false" if options == ["True", "False"] else "multiple_choice", "options_json": json.dumps(options), "correct_answer": answer, "explanation": explanation}
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=question_position, **data))
+                else:
+                    for key, value in data.items():
+                        setattr(question, key, value)
+    db.flush()
+    all_lessons = list(db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all())
+    for lesson in all_lessons:
+        examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+        if len(examples) < 2:
+            db.add(CodeExample(lesson_id=lesson.id, title=f"{lesson.title} verification", language="text", filename="verification.txt", code="Verify component state, accessibility, platform behavior, API authorization, privacy, performance, and rollback evidence.", description="Safe React Native verification checklist.", position=2))
+        quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+        if quiz:
+            questions = list(db.scalars(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id).order_by(QuizQuestion.position, QuizQuestion.id)).all())
+            while len(questions) < 4:
+                position = len(questions) + 1
+                db.add(QuizQuestion(quiz_id=quiz.id, position=position, prompt="Which evidence supports a professional React Native release?", question_type="multiple_choice", options_json=json.dumps(["Tests, platform checks, secure configuration, monitoring, and rollback evidence", "Only a browser screenshot", "A credential committed to source"]), correct_answer="Tests, platform checks, secure configuration, monitoring, and rollback evidence", explanation="Mobile releases need reproducible, secure, platform-aware evidence."))
+                questions.append(True)
+        lesson.status, lesson.published = "published", True
+    course.status, course.published = "published", True
+    course.duration_minutes = sum((lesson.duration_minutes or 55) for lesson in all_lessons)
+    db.flush()
