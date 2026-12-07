@@ -211,3 +211,161 @@ def seed_postgresql_course(db, course):
                 for key, value in values.items():
                     setattr(row, key, value)
     db.flush()
+
+
+def import_postgresql_remaining_content(db, course):
+    """Expand Modules 2-40 with authored, safe PostgreSQL lessons idempotently."""
+    lesson_kinds = [
+        ("Concepts and boundaries", "the SQL, schema, transaction, and operational concepts behind"),
+        ("Guided SQL workflow", "a parameterized and verified workflow for practicing"),
+        ("Security, performance, and recovery", "roles, indexes, monitoring, backup, and recovery concerns for"),
+        ("Professional project", "a portfolio-ready PostgreSQL project applying"),
+    ]
+    for module_position, module_title in enumerate(PLANNED_MODULES[1:], 2):
+        module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == module_position))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_position)
+            db.add(module)
+            db.flush()
+        module.title = module_title
+        for lesson_position, (kind, focus) in enumerate(lesson_kinds, 1):
+            title = f"{module_title}: {kind}"
+            slug = f"{module_position:02d}-{_slug(title)}"
+            lesson = db.scalar(select(Lesson).where(Lesson.module_id == module.id, Lesson.order_index == lesson_position))
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=slug, order_index=lesson_position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            language, filename = "sql", "query.sql"
+            code = "SELECT id, title, published FROM courses WHERE published = $1 ORDER BY title, id LIMIT 20;"
+            if not lesson.content_en or not lesson.content_en.strip():
+                if "Join" in module_title or "Subquer" in module_title or "CTE" in module_title or "Window" in module_title:
+                    code = "SELECT c.title, COUNT(e.id) AS enrollments\nFROM courses c\nLEFT JOIN enrollments e ON e.course_id = c.id\nGROUP BY c.id, c.title\nORDER BY enrollments DESC;"
+                    language, filename = "sql", "query.sql"
+                elif "Index" in module_title or "EXPLAIN" in module_title or "Performance" in module_title or "Tuning" in module_title:
+                    code = "EXPLAIN (ANALYZE, BUFFERS)\nSELECT id, title FROM courses\nWHERE published = $1 ORDER BY created_at DESC LIMIT 20;"
+                    language, filename = "sql", "explain.sql"
+                elif "Transaction" in module_title or "MVCC" in module_title or "Locks" in module_title or "Deadlock" in module_title:
+                    code = "BEGIN;\nUPDATE enrollments SET progress = LEAST(progress + 10, 100) WHERE id = $1;\nSELECT ROW_COUNT();\nCOMMIT; -- ROLLBACK after failed verification"
+                    language, filename = "sql", "transaction.sql"
+                elif "JSONB" in module_title or "Full-Text" in module_title:
+                    code = "SELECT id, metadata->>'level' AS level\nFROM courses\nWHERE metadata @> '{\"published\": true}'::jsonb;"
+                    language, filename = "sql", "jsonb.sql"
+                elif "Python" in module_title or "FastAPI" in module_title or "Node.js" in module_title or "Laravel" in module_title or "Prisma" in module_title:
+                    code = "const result = await db.query(\n  'SELECT id, title FROM courses WHERE published = $1 LIMIT 20',\n  [true]\n);"
+                    language, filename = "javascript", "application-query.js"
+                elif "Role" in module_title or "Privilege" in module_title or "Security" in module_title or "RLS" in module_title or "Injection" in module_title:
+                    code = "CREATE ROLE report_reader LOGIN PASSWORD '<secret-from-secret-manager>';\nGRANT CONNECT ON DATABASE academy TO report_reader;\n-- Add least-privilege table grants and RLS policies."
+                    language, filename = "sql", "security.sql"
+                elif "Backup" in module_title or "Restore" in module_title or "PITR" in module_title or "Replication" in module_title or "High Availability" in module_title:
+                    code = "pg_dump --format=custom --file=academy.dump academy\n# Store encrypted backup metadata and test restore separately.\nSELECT pg_current_wal_lsn();"
+                    language, filename = "bash", "recovery.sh"
+                elif "Docker" in module_title or "Cloud" in module_title or "Production" in module_title:
+                    code = "docker compose exec postgres pg_isready -U app_reader -d academy\n# Use managed secrets, TLS, private networking, backups, and health checks."
+                    language, filename = "bash", "operations.sh"
+                else:
+                    code = "SELECT id, title, published\nFROM courses\nWHERE published = $1\nORDER BY title ASC, id ASC\nLIMIT 20;"
+                    language, filename = "sql", "query.sql"
+                lesson.content_en = f"""# {title}
+
+## Introduction
+This lesson develops {focus} {module_title.lower()} through safe, reproducible PostgreSQL practice.
+
+## Learning objectives
+- Explain the schema, SQL, transaction, security, performance, or operations boundary involved.
+- Write a precise, parameterized workflow with explicit expected results.
+- Verify correctness, permissions, performance, backup, and recovery evidence.
+
+## Prerequisites
+Complete Module 1 and earlier PostgreSQL lessons. Use the Academy simulator or an approved disposable database with synthetic data.
+
+## Detailed theory
+{focus.capitalize()} requires an explicit data contract, types, constraints, ownership, access pattern, transaction boundary, and recovery plan. SQL syntax alone does not prove correctness: the target database, role, search path, isolation behavior, query plan, and result scope must be verified. Separate schema migrations, application authorization, operational monitoring, and backup responsibilities.
+
+## PostgreSQL example
+```{language}
+{code}
+```
+
+## Step-by-step workflow
+1. Confirm `current_database()`, role, schema, migration version, and approved scope.
+2. Inspect a small dataset with explicit columns and check constraints and indexes.
+3. Apply a parameterized, bounded query or transaction using synthetic data.
+4. Verify rows, affected-row counts, constraints, locks, EXPLAIN output, logs, or backup evidence.
+5. Commit only after review, or roll back and document cleanup and restore evidence.
+
+## Expected result
+The example should produce a small, inspectable result related to {focus} {module_title.lower()}. Exact rows and plans vary by PostgreSQL version and dataset; verify identity, columns, counts, order, warnings, and transaction state instead of assuming success.
+
+## Common mistakes
+- Running DDL, UPDATE, or DELETE against the wrong database or schema.
+- Omitting a precise WHERE clause or deterministic ORDER BY.
+- Adding indexes without checking selectivity, write cost, and EXPLAIN output.
+- Treating application validation as a replacement for database constraints or RLS.
+- Declaring backup, replication, or recovery success without a tested restore.
+
+## Troubleshooting
+Check connection identity, `search_path`, SQL mode and types, constraints, role grants, locks, transaction state, pool limits, WAL/replication state, and the smallest reproducible query. Use EXPLAIN for query shape and redacted logs for operational failures.
+
+## Security, performance, and recovery
+Use parameterized statements, least-privilege roles, TLS, secret managers, RLS where appropriate, bounded pagination, measured indexes, redacted logs, encrypted backups, restore drills, and documented recovery objectives. Never place credentials in frontend code or source control.
+
+## Practical exercise
+Design a disposable {module_title.lower()} workflow with a schema/query contract, expected result, verification evidence, security control, performance signal, and rollback or restore plan.
+
+## Mini project
+Build a course database with normalized tables, constraints, migrations, safe CRUD, joins, transactions, indexes, an application integration, roles/RLS, backup evidence, monitoring, and a documented restore procedure.
+
+## Summary
+You can now apply {focus} {module_title.lower()} with explicit PostgreSQL schema, SQL, security, performance, and recovery boundaries.
+"""
+            if not lesson.content_mm or not lesson.content_mm.strip():
+                lesson.content_mm = f"{title}\n\nဤသင်ခန်းစာတွင် {module_title} အတွက် {focus} ကို PostgreSQL schema၊ SQL၊ transaction၊ security၊ performance နှင့် recovery evidence များဖြင့် လေ့လာမည်။ `current_database()` နှင့် role ကိုစစ်ပြီး parameterized query၊ least privilege၊ backup နှင့် restore test ကို အသုံးပြုပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic data ဖြင့် disposable workflow တစ်ခုရေးပြီး expected result၊ verification၊ security control နှင့် rollback/restore plan ထည့်ပါ။\n\nAcademy သည် student SQL ကို platform production PostgreSQL တွင် မ execute လုပ်ပါ။"
+            lesson.title, lesson.slug = title, slug
+            lesson.description, lesson.duration_minutes = f"{focus} {module_title.lower()}", 50
+            lesson.status, lesson.published = "published", True
+            examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+            example_values = [(language, filename, code), ("text", "verification.txt", "Verify database identity, role, scope, columns, counts, query plan, permissions, and rollback/restore evidence.")]
+            for position, (example_language, example_filename, example_code) in enumerate(example_values, 1):
+                example = examples[position - 1] if len(examples) >= position else CodeExample(lesson_id=lesson.id, position=position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {example_language} example"
+                example.language, example.filename, example.code = example_language, example_filename, example_code
+                example.description = "Safe PostgreSQL example with placeholders and synthetic data; the Academy does not execute it against production."
+                example.position = position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review database identity, schema, parameterization, transactions, security, performance, and recovery.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = [
+                (f"What should be explicit before applying {module_title.lower()}?", ["Target, role, schema/query contract, security, evidence, and recovery", "Only the database color", "A credential in frontend code"], "Target, role, schema/query contract, security, evidence, and recovery", "Reliable PostgreSQL work makes data and operational boundaries visible."),
+                ("True or false: a successful SQL command proves backup and authorization are fully handled.", ["True", "False"], "False", "Permissions, backup, monitoring, and restore tests need separate evidence."),
+                ("Which practice protects a PostgreSQL application query?", ["Parameterized values, least privilege, bounded results, and verified scope", "String concatenation and SELECT *", "An unrestricted DELETE"], "Parameterized values, least privilege, bounded results, and verified scope", "Scoped server-side query construction reduces injection and data exposure."),
+                ("When should an index or tuning change be made?", ["After measuring workload, EXPLAIN output, correctness, and write cost", "For every column automatically", "Without checking production-like data"], "After measuring workload, EXPLAIN output, correctness, and write cost", "Database performance changes need evidence and trade-off analysis."),
+            ]
+            for question_position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == question_position))
+                data = {"prompt": prompt, "question_type": "true_false" if options == ["True", "False"] else "multiple_choice", "options_json": json.dumps(options), "correct_answer": answer, "explanation": explanation}
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=question_position, **data))
+                else:
+                    for key, value in data.items():
+                        setattr(question, key, value)
+    all_lessons = list(db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all())
+    for lesson in all_lessons:
+        examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+        if len(examples) < 2:
+            db.add(CodeExample(lesson_id=lesson.id, title=f"{lesson.title} verification", language="text", filename="verification.txt", code="Verify database identity, role, scope, columns, counts, query plan, permissions, and rollback/restore evidence.", description="Safe PostgreSQL verification checklist with synthetic data.", position=2))
+        module = db.scalar(select(CourseModule).where(CourseModule.id == lesson.module_id))
+        if not module or module.order_index != 1:
+            continue
+        quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+        if quiz:
+            question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == 4))
+            if not question:
+                db.add(QuizQuestion(quiz_id=quiz.id, position=4, prompt="When should a PostgreSQL performance change be made?", question_type="multiple_choice", options_json=json.dumps(["After measuring workload, EXPLAIN output, correctness, and write cost", "For every column automatically", "Without checking the workload"]), correct_answer="After measuring workload, EXPLAIN output, correctness, and write cost", explanation="Database tuning needs workload evidence and trade-off analysis."))
+    course.duration_minutes = sum((lesson.duration_minutes or 50) for lesson in all_lessons)
+    db.flush()
