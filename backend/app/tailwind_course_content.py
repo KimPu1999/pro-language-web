@@ -164,3 +164,148 @@ def seed_tailwind_course(db, course):
                 for key, value in values.items():
                     setattr(row, key, value)
     db.flush()
+
+
+def import_tailwind_remaining_content(db, course):
+    """Complete the planned 40-module Tailwind CSS curriculum idempotently."""
+    lesson_kinds = [
+        ("Design and layout boundaries", "the utility, layout, responsive, and design-token concepts behind"),
+        ("Guided UI implementation", "an accessible and responsive Tailwind implementation for"),
+        ("Accessibility, performance, and maintenance", "contrast, focus, CSS output, versioning, and maintainability concerns for"),
+        ("Professional UI project", "a portfolio-ready frontend UI project applying"),
+    ]
+    for module_position, module_title in enumerate(PLANNED_MODULES[1:], 2):
+        module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == module_position))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_position)
+            db.add(module)
+            db.flush()
+        module.title = module_title
+        existing = list(db.scalars(select(Lesson).where(Lesson.module_id == module.id).order_by(Lesson.order_index, Lesson.id)).all())
+        target_count = max(4, len(existing))
+        for lesson_position in range(1, target_count + 1):
+            lesson = existing[lesson_position - 1] if lesson_position <= len(existing) else None
+            kind, focus = lesson_kinds[(lesson_position - 1) % len(lesson_kinds)]
+            title = lesson.title if lesson else f"{module_title}: {kind}"
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=f"{module_position:02d}-{_slug(title)}", order_index=lesson_position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            if not lesson.content_en or not lesson.content_en.strip():
+                if "React" in module_title or "Next.js" in module_title:
+                    code = "export function CourseCard() {\n  return <article className=\"rounded-xl p-4 text-slate-900 focus-within:ring-2\">Course</article>;\n}"
+                    language = "tsx"
+                elif "Component" in module_title or "shadcn" in module_title:
+                    code = "<button class=\"inline-flex items-center rounded-md px-4 py-2 focus-visible:outline-2 focus-visible:outline-offset-2\">Save</button>"
+                    language = "html"
+                elif "Theme" in module_title or "Design" in module_title or "Dark" in module_title:
+                    code = "@import \"tailwindcss\";\n@theme { --color-brand-500: oklch(0.62 0.18 250); }"
+                    language = "css"
+                elif "Performance" in module_title or "Production" in module_title or "Testing" in module_title:
+                    code = "npm run lint\nnpm run build\n# Inspect generated CSS and test keyboard/focus/responsive states."
+                    language = "bash"
+                else:
+                    code = "<main class=\"mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8\">\n  <h1 class=\"text-2xl font-semibold\">Course UI</h1>\n</main>"
+                    language = "html"
+                lesson.content_en = f"""# {title}
+
+## Introduction
+This lesson develops {focus} {module_title.lower()} with Tailwind CSS v4 and a controlled frontend workflow.
+
+## Learning objectives
+- Explain the utility, layout, responsive, component, or design-system boundary involved.
+- Build semantic, responsive, accessible UI with stable utilities and explicit tokens.
+- Verify focus, contrast, text scaling, reduced motion, generated CSS, and maintainability evidence.
+
+## Prerequisites
+Complete Module 1 and earlier Tailwind CSS lessons. Use a disposable Vite/React/Next.js project, pinned Tailwind version, and controlled preview.
+
+## Detailed theory
+{focus.capitalize()} is reliable only when semantic structure, content order, responsive constraints, state variants, design tokens, browser behavior, and component ownership are explicit. Tailwind classes do not automatically provide accessibility or design consistency. Tailwind v4 CSS-first syntax and legacy v3 configuration must be kept distinct, and runtime-generated class strings must remain discoverable by the build scanner.
+
+## Tailwind example
+```{language}
+{code}
+```
+
+## Step-by-step workflow
+1. Start with semantic HTML and a mobile-first layout contract.
+2. Use stable utilities, responsive/state variants, CSS-first `@theme` tokens, and reusable component APIs.
+3. Add visible `focus-visible`, keyboard, contrast, reduced-motion, loading, error, and empty states.
+4. Preview narrow, medium, large, light, dark, zoomed, and screen-reader-relevant states.
+5. Inspect source scanning and generated CSS; remove unsafe or unbounded runtime class construction.
+6. Run lint, typecheck, accessibility checks, visual tests, production build, and bundle review.
+
+## Expected visual result
+The preview should preserve hierarchy, readable contrast, keyboard focus, logical content order, and mobile/tablet/desktop behavior. Exact fonts and browser rendering vary; verify the actual target browsers.
+
+## Common mistakes
+- Mixing Tailwind v3 config assumptions with v4 CSS-first syntax.
+- Building arbitrary runtime classes that the source scanner cannot detect.
+- Styling hover only, using color alone for meaning, or omitting semantic HTML and focus states.
+- Overusing one-off utilities, duplicating tokens, ignoring dark mode/reduced motion, or shipping oversized CSS.
+
+## Accessibility, performance, and maintenance
+Use semantic elements, labels, logical reading order, visible focus, sufficient contrast, text alternatives, keyboard interaction, `prefers-reduced-motion`, controlled class maps, reusable component variants, content scanning, lint/type checks, visual regression, and measured CSS output.
+
+## Practical exercise
+Design an isolated {module_title.lower()} feature with a semantic structure, responsive states, token/variant contract, accessibility checklist, source-scan check, CSS budget, visual test, and maintenance note.
+
+## Mini project
+Build a responsive course UI with reusable components, Tailwind v4 `@theme` tokens, light/dark states, focus-visible rings, keyboard behavior, mobile/tablet/desktop previews, and a production build report.
+
+## Summary
+You can now apply {focus} {module_title.lower()} with explicit layout, token, accessibility, version, performance, and maintenance boundaries.
+"""
+            if not lesson.content_mm or not lesson.content_mm.strip():
+                lesson.content_mm = f"{title}\n\nဤသင်ခန်းစာတွင် {module_title} အတွက် {focus} ကို Tailwind CSS v4 ဖြင့် လေ့လာမည်။ Semantic HTML၊ responsive layout၊ design token၊ focus၊ contrast၊ dark mode၊ reduced motion၊ source scanning နှင့် CSS performance ကို ရှင်းလင်းစွာ သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nResponsive UI feature တစ်ခုတည်ဆောက်ပြီး mobile/tablet/desktop preview၊ keyboard/focus test၊ token contract၊ CSS budget နှင့် maintenance note ထည့်ပါ။"
+            lesson.title, lesson.slug = title, lesson.slug or f"{module_position:02d}-{_slug(title)}"
+            lesson.description, lesson.duration_minutes = f"{focus} {module_title.lower()}", 55
+            lesson.status, lesson.published = "published", True
+            examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+            example_values = [("html", "index.html", "<button class=\"rounded-lg px-4 py-2 focus-visible:outline-2 focus-visible:outline-offset-2\">Resume lesson</button>"), ("text", "verification.txt", "Verify semantic structure, responsive widths, focus-visible, contrast, text scaling, dark mode, reduced motion, source scanning, and generated CSS size.")]
+            for position, (example_language, filename, example_code) in enumerate(example_values, 1):
+                example = examples[position - 1] if len(examples) >= position else CodeExample(lesson_id=lesson.id, position=position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {example_language} example"
+                example.language, example.filename, example.code = example_language, filename, example_code
+                example.description = "Safe Tailwind CSS v4 example with controlled classes; the Academy does not execute arbitrary scripts."
+                example.position = position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review Tailwind v4 syntax, responsive behavior, accessibility, controlled classes, CSS output, and preview safety.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = [
+                (f"What should be explicit before shipping {module_title.lower()}?", ["Semantic structure, responsive states, tokens, accessibility, version, and CSS budget", "Only a hover screenshot", "A runtime class built from any user input"], "Semantic structure, responsive states, tokens, accessibility, version, and CSS budget", "Professional UI work makes visual, accessibility, build, and maintenance boundaries visible."),
+                ("True or false: a hover style alone provides sufficient keyboard accessibility.", ["True", "False"], "False", "Keyboard users need semantic interaction and visible focus states."),
+                ("Which practice improves Tailwind maintainability?", ["Stable class maps, reusable component variants, CSS-first tokens, tests, and reviewed generated CSS", "Unbounded runtime classes and duplicated arbitrary values", "Mixing v3 and v4 syntax without a migration plan"], "Stable class maps, reusable component variants, CSS-first tokens, tests, and reviewed generated CSS", "Maintainable UI needs controlled classes, explicit tokens, and evidence."),
+                ("What should a responsive UI check include?", ["Mobile/tablet/desktop, keyboard/focus, contrast, text scaling, dark mode, and reduced motion", "Only one wide screenshot", "Color alone for every state"], "Mobile/tablet/desktop, keyboard/focus, contrast, text scaling, dark mode, and reduced motion", "Responsive accessibility needs multiple viewport and user states."),
+            ]
+            for question_position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == question_position))
+                data = {"prompt": prompt, "question_type": "true_false" if options == ["True", "False"] else "multiple_choice", "options_json": json.dumps(options), "correct_answer": answer, "explanation": explanation}
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=question_position, **data))
+                else:
+                    for key, value in data.items():
+                        setattr(question, key, value)
+    db.flush()
+    all_lessons = list(db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all())
+    for lesson in all_lessons:
+        examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+        if len(examples) < 2:
+            db.add(CodeExample(lesson_id=lesson.id, title=f"{lesson.title} verification", language="text", filename="verification.txt", code="Verify semantic structure, responsive widths, focus-visible, contrast, text scaling, dark mode, reduced motion, source scanning, and generated CSS size.", description="Safe Tailwind verification checklist.", position=2))
+        quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+        if quiz:
+            questions = list(db.scalars(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id).order_by(QuizQuestion.position, QuizQuestion.id)).all())
+            while len(questions) < 4:
+                position = len(questions) + 1
+                db.add(QuizQuestion(quiz_id=quiz.id, position=position, prompt="Which evidence supports a professional Tailwind UI release?", question_type="multiple_choice", options_json=json.dumps(["Responsive/accessibility checks, stable classes, reviewed tokens, tests, and generated CSS evidence", "Only a hover screenshot", "Unbounded runtime classes"]), correct_answer="Responsive/accessibility checks, stable classes, reviewed tokens, tests, and generated CSS evidence", explanation="UI releases need reproducible, accessible, maintainable, and measured evidence."))
+                questions.append(True)
+        lesson.status, lesson.published = "published", True
+    course.status, course.published = "published", True
+    course.duration_minutes = sum((lesson.duration_minutes or 55) for lesson in all_lessons)
+    db.flush()

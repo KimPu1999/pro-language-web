@@ -68,7 +68,7 @@ from .rust_course_content import import_rust_remaining_content, seed_rust_course
 from .secure_coding_course_content import import_secure_coding_remaining_content, seed_secure_coding_course
 from .spring_boot_course_content import import_spring_boot_remaining_content, seed_spring_boot_course
 from .sql_course_content import import_sql_remaining_content, seed_sql_course
-from .tailwind_course_content import seed_tailwind_course
+from .tailwind_course_content import import_tailwind_remaining_content, seed_tailwind_course
 from .sqlite_course_content import import_sqlite_remaining_content, seed_sqlite_course
 
 CATEGORIES = [
@@ -665,6 +665,7 @@ def main():
         if tailwind_course:
             tailwind_course.category_id = categories["frontend-development"].id
             seed_tailwind_course(db, tailwind_course)
+            import_tailwind_remaining_content(db, tailwind_course)
         sqlite_course = db.scalar(select(Course).where(Course.slug == "sqlite"))
         if sqlite_course:
             sqlite_course.category_id = categories["database-development"].id
