@@ -29,7 +29,7 @@ from .microsoft_azure_course_content import seed_microsoft_azure_course
 from .cpp_course_content import seed_cpp_course
 from .html_course_content import seed_html_course
 from .css_course_content import import_css_remaining_content, seed_css_course
-from .javascript_course_content import seed_javascript_course
+from .javascript_course_content import import_javascript_remaining_content, seed_javascript_course
 from .python_course_content import seed_python_course
 from .java_course_content import import_java_remaining_content, seed_java_course
 from .advanced_java_course_content import (import_module_one_reviewable_drafts, import_module_two_reviewable_content,
@@ -442,6 +442,7 @@ def main():
         javascript_course = db.scalar(select(Course).where(Course.slug == "javascript"))
         if javascript_course:
             seed_javascript_course(db, javascript_course)
+            import_javascript_remaining_content(db, javascript_course)
         python_course = db.scalar(select(Course).where(Course.slug == "python"))
         if python_course:
             seed_python_course(db, python_course)

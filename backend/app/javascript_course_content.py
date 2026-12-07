@@ -171,3 +171,127 @@ def seed_javascript_course(db, course):
                 else:
                     for key, value in values.items(): setattr(q, key, value)
     course.duration_minutes = sum(x.duration_minutes or 30 for x in authored); db.flush()
+
+
+def import_javascript_remaining_content(db, course):
+    """Expand Modules 2-30 with authored, reviewable lessons idempotently."""
+    for module_position, module_title in enumerate(MODULES[1:], 2):
+        module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == module_position))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_position)
+            db.add(module)
+            db.flush()
+        module.title = module_title
+        topics = [
+            ("Concepts and boundaries", f"the JavaScript language, browser API, and data boundaries behind {module_title.lower()}"),
+            ("Guided implementation", f"a small, testable feature using {module_title.lower()}"),
+            ("Security, errors, and performance", f"validation, failure handling, browser security, and performance for {module_title.lower()}"),
+            ("Professional project", f"a portfolio-ready web feature applying {module_title.lower()}"),
+        ]
+        for lesson_position, (kind, topic) in enumerate(topics, 1):
+            title = f"{module_title}: {kind}"
+            slug = f"{module_position:02d}-{_slug(module_title)}-{_slug(kind)}"
+            lesson = db.scalar(select(Lesson).where(Lesson.module_id == module.id, Lesson.order_index == lesson_position))
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=slug, order_index=lesson_position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            if "Async" in module_title or "Fetch" in module_title:
+                code = "async function loadData(url) {\n    const response = await fetch(url);\n    if (!response.ok) throw new Error(`HTTP ${response.status}`);\n    return response.json();\n}"
+            elif "DOM" in module_title or "Event" in module_title or "Form" in module_title:
+                code = "const output = document.querySelector(\"#output\");\nif (output) output.textContent = \"Safe text update\";"
+            elif "Security" in module_title or "Best Practices" in module_title:
+                code = "const output = document.querySelector(\"#output\");\noutput.textContent = untrustedValue;\n// Keep private credentials on the server."
+            elif "Testing" in module_title or "Performance" in module_title:
+                code = "const add = (a, b) => a + b;\nconsole.assert(add(2, 3) === 5);\nconsole.log(\"Measured behavior\");"
+            else:
+                code = "const example = { topic: \"JavaScript\", ready: true };\nconsole.log(example.topic, example.ready);"
+            lesson.content_en = f"""Introduction
+{title} develops {topic} through a small, reviewable Modern JavaScript feature.
+
+Learning objectives
+- Explain the JavaScript language, browser API, and data boundaries involved.
+- Implement a focused feature with predictable state, validation, and failure behavior.
+- Identify asynchronous, DOM, dependency, security, accessibility, and performance risks.
+
+Prerequisites
+Complete Module 1 and the earlier JavaScript lessons. Use an isolated project with placeholder data.
+
+Core model
+input -> validation -> state/transform -> browser or service boundary -> output -> test evidence
+
+Detailed theory
+Modern JavaScript combines language features with host APIs such as the DOM, storage, fetch, and performance tools. Keep those boundaries explicit. A successful render, response, or assertion proves only the configured path; validate untrusted data and test meaningful failure states separately.
+
+Step-by-step workflow
+1. Confirm the runtime, browser support, module loading mode, and input contract.
+2. Read the smallest relevant function and test before changing behavior.
+3. Implement one focused change with const-first bindings and explicit error handling.
+4. Check keyboard behavior, network status, rejected promises, unsafe markup, and performance where relevant.
+5. Record assumptions, security impact, accessibility evidence, and recovery or rollback steps.
+
+Code example
+```javascript
+{code}
+```
+
+Expected result
+You should be able to explain the inputs, transformations, outputs, browser boundary, failure behavior, and test evidence. The Academy displays examples and does not execute untrusted JavaScript on its application host.
+
+Troubleshooting
+Read the first console error, inspect the DOM and network response, confirm script loading order, check `response.ok`, and reproduce the smallest failing function. Preserve the original error before changing multiple variables.
+
+Security considerations
+Never place private credentials in frontend source. Validate form and API data, use `textContent` for untrusted text, avoid unsafe dynamic HTML, configure appropriate browser policies, and treat storage, URLs, and third-party scripts as security boundaries.
+
+Practice exercise
+Design a small {module_title.lower()} feature with a user flow, input contract, normal and failure states, accessibility checks, test cases, and performance or security notes. Use placeholder data only.
+
+Common mistakes
+- Creating globals, confusing language features with browser APIs, or mutating shared state unexpectedly.
+- Trusting JSON, form values, URLs, or API responses without validation.
+- Ignoring rejected promises, non-OK HTTP responses, keyboard access, or cleanup.
+- Using `innerHTML` with untrusted content or exposing secrets in browser code.
+
+Best practices
+Use strict equality, const-first bindings, small pure functions, safe DOM APIs, explicit HTTP status checks, handled promise rejection, focused tests, and measured performance improvements.
+
+Summary
+You can now apply {kind.lower()} to {module_title.lower()} as a secure, testable, accessible, and maintainable JavaScript workflow.
+"""
+            lesson.content_mm = f"{title} ကို JavaScript feature နှင့်အတူ လေ့လာနိုင်ပါသည်။ {topic} ကို validation၊ error handling၊ browser security၊ accessibility နှင့် performance boundary များဖြင့် နားလည်ပါမည်။ Platform သည် untrusted JavaScript ကို မ run ပါ။"
+            lesson.title, lesson.slug = title, slug
+            lesson.description, lesson.duration_minutes = topic, 40
+            lesson.status, lesson.published = "published", True
+            examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+            values = [("javascript", "app.js", code), ("html", "index.html", "<!doctype html>\n<html lang=\"en\"><body><main id=\"output\"></main><script src=\"app.js\" defer></script></body></html>")]
+            for position, (language, filename, example_code) in enumerate(values, 1):
+                example = examples[position - 1] if len(examples) >= position else CodeExample(lesson_id=lesson.id, position=position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {language} example"
+                example.language, example.filename, example.code = language, filename, example_code
+                example.description = "Read-only JavaScript example with placeholder data. The Academy does not execute code on its host."
+                example.position = position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review JavaScript boundaries, validation, security, errors, and tests.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = [
+                (f"What should be explicit when implementing {kind.lower()}?", ["Inputs, state, errors, browser boundaries, and tests", "Only the button color", "A private token in frontend code"], "Inputs, state, errors, browser boundaries, and tests", "Visible boundaries make JavaScript behavior easier to review."),
+                ("True or false: a successful render proves that every security and accessibility risk is resolved.", ["True", "False"], "False", "Rendering proves only the configured path; security and accessibility need separate checks."),
+                ("Which practice is safest for untrusted text?", ["Use textContent and validate input", "Insert it directly with innerHTML", "Trust all API responses"], "Use textContent and validate input", "Safe DOM APIs and validation reduce injection and data-boundary risks."),
+                ("What should asynchronous code handle?", ["Rejected promises and non-OK responses", "Only the happy path", "No errors"], "Rejected promises and non-OK responses", "Reliable web applications make failure behavior explicit."),
+            ]
+            for question_position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == question_position))
+                data = dict(prompt=prompt, question_type="true_false" if options == ["True", "False"] else "multiple_choice", options_json=json.dumps(options), correct_answer=answer, explanation=explanation)
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=question_position, **data))
+                else:
+                    for key, value in data.items():
+                        setattr(question, key, value)
+    course.duration_minutes = sum((lesson.duration_minutes or 40) for lesson in db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all())
+    db.flush()
