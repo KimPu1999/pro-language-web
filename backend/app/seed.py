@@ -66,7 +66,7 @@ from .react_native_course_content import import_react_native_remaining_content, 
 from .redis_course_content import import_redis_remaining_content, seed_redis_course
 from .rust_course_content import import_rust_remaining_content, seed_rust_course
 from .secure_coding_course_content import import_secure_coding_remaining_content, seed_secure_coding_course
-from .spring_boot_course_content import seed_spring_boot_course
+from .spring_boot_course_content import import_spring_boot_remaining_content, seed_spring_boot_course
 from .sql_course_content import import_sql_remaining_content, seed_sql_course
 from .tailwind_course_content import seed_tailwind_course
 from .sqlite_course_content import import_sqlite_remaining_content, seed_sqlite_course
@@ -655,6 +655,7 @@ def main():
         if spring_boot_course:
             spring_boot_course.category_id = categories["backend-development"].id
             seed_spring_boot_course(db, spring_boot_course)
+            import_spring_boot_remaining_content(db, spring_boot_course)
         sql_course = db.scalar(select(Course).where(Course.slug == "sql"))
         if sql_course:
             sql_course.category_id = categories["database-development"].id

@@ -243,3 +243,145 @@ def seed_spring_boot_course(db, course):
     )
     db.flush()
     return additional_report
+
+
+def import_spring_boot_remaining_content(db, course):
+    """Complete the planned 40-module Spring Boot curriculum idempotently."""
+    lesson_kinds = [
+        ("Architecture and contract boundaries", "the Spring, Java, API, data, and operations concepts behind"),
+        ("Guided implementation", "a typed, validated Spring Boot implementation for"),
+        ("Security, testing, and observability", "authorization, reliability, performance, and production concerns for"),
+        ("Professional backend project", "a portfolio-ready backend project applying"),
+    ]
+    for module_position, module_title in enumerate(PLANNED_MODULES[9:], 10):
+        module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == module_position))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_position)
+            db.add(module)
+            db.flush()
+        module.title = module_title
+        existing = list(db.scalars(select(Lesson).where(Lesson.module_id == module.id).order_by(Lesson.order_index, Lesson.id)).all())
+        target_count = max(4, len(existing))
+        for lesson_position in range(1, target_count + 1):
+            lesson = existing[lesson_position - 1] if lesson_position <= len(existing) else None
+            kind, focus = lesson_kinds[(lesson_position - 1) % len(lesson_kinds)]
+            title = lesson.title if lesson else f"{module_title}: {kind}"
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=f"{module_position:02d}-{_slug(title)}", order_index=lesson_position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            if not lesson.content_en or not lesson.content_en.strip():
+                if "Security" in module_title or "OAuth" in module_title or "JWT" in module_title:
+                    code = "@PreAuthorize(\"hasAuthority('course:read')\")\n@GetMapping(\"/{id}\")\nCourseDto get(@PathVariable UUID id) {\n    return service.getAuthorized(id);\n}"
+                elif "JPA" in module_title or "Database" in module_title or "PostgreSQL" in module_title:
+                    code = "@Query(\"select c from Course c where c.published = :published order by c.title\")\nPage<Course> findPublished(@Param(\"published\") boolean published, Pageable page);"
+                elif "Test" in module_title or "Testing" in module_title:
+                    code = "@WebMvcTest(CourseController.class)\nclass CourseControllerTest {\n    @Test void rejectsInvalidRequest() { /* assert 400 */ }\n}"
+                elif "Docker" in module_title or "Deployment" in module_title or "Cloud" in module_title:
+                    code = "./mvnw test\n./mvnw verify\n# Keep Spring secrets in the deployment secret manager."
+                elif "Messaging" in module_title or "Async" in module_title or "WebSocket" in module_title:
+                    code = "record Event(String id, String type) {}\n// Make consumers idempotent and bound retries/timeouts."
+                else:
+                    code = "public record CourseDto(UUID id, String title) {}\n\n@Service\nclass CourseService {\n    CourseDto find(UUID id) { return null; }\n}"
+                lesson.content_en = f"""# {title}
+
+## Introduction
+This lesson develops {focus} {module_title.lower()} in a secure, testable Spring Boot service.
+
+## Learning objectives
+- Explain the Spring, Java, API, persistence, security, or operations boundary involved.
+- Build a typed implementation with DTOs, validation, explicit errors, and bounded work.
+- Verify authorization, tests, observability, dependency safety, and deployment evidence.
+
+## Prerequisites
+Complete Module 1 and earlier Spring Boot lessons. Use a disposable local project, supported JDK, pinned dependencies, and synthetic data.
+
+## Detailed theory
+{focus.capitalize()} is reliable only when request contracts, bean ownership, transaction boundaries, persistence identity, authorization, dependency versions, and operational ownership are explicit. Spring auto-configuration accelerates setup but does not replace validation, object authorization, secure secrets, tests, or rollback planning. Keep the platform FastAPI backend separate from student Spring applications.
+
+## Spring Boot example
+```java
+{code}
+```
+
+## Step-by-step workflow
+1. Define the API or service contract, DTOs, validation, ownership, and failure cases.
+2. Use constructor injection and keep Controller-Service-Repository responsibilities explicit.
+3. Enforce authentication, object authorization, parameterized data access, transactions, and safe errors server-side.
+4. Add unit, MVC, integration, contract, security, and migration tests using disposable dependencies.
+5. Measure query, memory, latency, retry, and resource behavior before optimization.
+6. Review dependency changes, secrets, health checks, monitoring, staged rollout, and rollback before release.
+
+## Expected result
+The example should produce an inspectable typed response, test result, query plan, event, health signal, or build result. Verify status, response shape, authorization, transaction behavior, and assumptions locally.
+
+## Common mistakes
+- Returning persistence entities directly, trusting frontend guards, or skipping DTO validation.
+- Missing transaction boundaries, N+1 queries, unbounded pagination, or non-idempotent retries.
+- Hardcoding secrets, exposing stack traces, accepting invalid tokens, or logging private data.
+- Changing schemas destructively or deploying without health, metrics, dependency, and rollback evidence.
+
+## Security, testing, and operations
+Use constructor injection, Bean Validation, least privilege, secure password hashing, server-side RBAC/object authorization, parameterized queries, additive migrations, dependency review, deterministic tests, structured logs, safe health checks, metrics/traces, secret managers, and rollback triggers.
+
+## Practical exercise
+Design an isolated {module_title.lower()} feature with a typed contract, validation, authorization matrix, test plan, migration or dependency note, observability signal, and recovery plan.
+
+## Mini project
+Build a small Spring Boot backend feature with DTOs, Controller-Service-Repository layers, secure API behavior, persistence or messaging boundaries, tests, health checks, and a production handoff runbook.
+
+## Summary
+You can now apply {focus} {module_title.lower()} with explicit Java, Spring, data, security, testing, and operational boundaries.
+"""
+            if not lesson.content_mm or not lesson.content_mm.strip():
+                lesson.content_mm = f"{title}\n\nဤသင်ခန်းစာတွင် {module_title} အတွက် {focus} ကို Spring Boot ဖြင့် လေ့လာမည်။ DTO၊ validation၊ constructor injection၊ authorization၊ transaction၊ test၊ dependency၊ secret၊ observability နှင့် rollback ကို ရှင်းလင်းစွာ သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nDisposable Spring Boot project နှင့် synthetic data ဖြင့် feature တစ်ခုတည်ဆောက်ပြီး expected result၊ authorization matrix၊ test plan၊ migration/dependency note၊ monitoring signal နှင့် recovery plan ထည့်ပါ။"
+            lesson.title, lesson.slug = title, lesson.slug or f"{module_position:02d}-{_slug(title)}"
+            lesson.description, lesson.duration_minutes = f"{focus} {module_title.lower()}", 55
+            lesson.status, lesson.published = "published", True
+            examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+            example_values = [("java", "Example.java", "public record CourseDto(String title) {}\n\nSystem.out.println(new CourseDto(\"safe example\"));"), ("text", "verification.txt", "Verify DTO/input contract, authorization, transaction, tests, dependency versions, secrets, health, metrics, and rollback evidence.")]
+            for position, (example_language, filename, example_code) in enumerate(example_values, 1):
+                example = examples[position - 1] if len(examples) >= position else CodeExample(lesson_id=lesson.id, position=position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {example_language} example"
+                example.language, example.filename, example.code = example_language, filename, example_code
+                example.description = "Safe Spring Boot example with local placeholders; the Academy does not execute arbitrary Java."
+                example.position = position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review Spring contracts, validation, authorization, persistence, testing, observability, and deployment boundaries.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = [
+                (f"What should be explicit before shipping {module_title.lower()}?", ["Contract, validation, authorization, tests, owner, and rollback", "Only a successful local start", "A secret in application.properties"], "Contract, validation, authorization, tests, owner, and rollback", "Professional Spring services make data and operational boundaries visible."),
+                ("True or false: a frontend route guard replaces Spring Security authorization.", ["True", "False"], "False", "Authorization must be enforced server-side for every protected object and action."),
+                ("Which practice improves Spring Boot reliability?", ["DTOs, bounded queries, transactions, tests, dependency review, health checks, and metrics", "Return entities and trust all client IDs", "Log tokens for debugging"], "DTOs, bounded queries, transactions, tests, dependency review, health checks, and metrics", "Backend reliability needs explicit contracts, security, testing, and observability."),
+                ("Where should Spring credentials be stored?", ["Externalized server-side secret configuration", "Source code or public application properties", "A DTO returned to the browser"], "Externalized server-side secret configuration", "Secrets belong in controlled configuration and must not be exposed to clients."),
+            ]
+            for question_position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == question_position))
+                data = {"prompt": prompt, "question_type": "true_false" if options == ["True", "False"] else "multiple_choice", "options_json": json.dumps(options), "correct_answer": answer, "explanation": explanation}
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=question_position, **data))
+                else:
+                    for key, value in data.items():
+                        setattr(question, key, value)
+    db.flush()
+    all_lessons = list(db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all())
+    for lesson in all_lessons:
+        examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+        if len(examples) < 2:
+            db.add(CodeExample(lesson_id=lesson.id, title=f"{lesson.title} verification", language="text", filename="verification.txt", code="Verify DTO/input contract, authorization, transaction, tests, dependency versions, secrets, health, metrics, and rollback evidence.", description="Safe Spring Boot verification checklist.", position=2))
+        quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+        if quiz:
+            questions = list(db.scalars(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id).order_by(QuizQuestion.position, QuizQuestion.id)).all())
+            while len(questions) < 4:
+                position = len(questions) + 1
+                db.add(QuizQuestion(quiz_id=quiz.id, position=position, prompt="Which evidence supports a professional Spring Boot release?", question_type="multiple_choice", options_json=json.dumps(["Tests, secure configuration, dependency review, health checks, metrics, and rollback evidence", "Only a browser screenshot", "A credential committed to source"]), correct_answer="Tests, secure configuration, dependency review, health checks, metrics, and rollback evidence", explanation="Spring Boot releases need reproducible, secure, tested, and observable evidence."))
+                questions.append(True)
+        lesson.status, lesson.published = "published", True
+    course.status, course.published = "published", True
+    course.duration_minutes = sum((lesson.duration_minutes or 55) for lesson in all_lessons)
+    db.flush()
