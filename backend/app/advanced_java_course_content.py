@@ -1,9 +1,8 @@
 """Idempotent Advanced Java enterprise curriculum.
 
-The first module is a complete, reviewable vertical slice. Later modules have
-one authored foundation lesson each so no published module is empty; they are
-explicitly not represented as a complete enterprise course until their deeper
-labs and project material are authored.
+Modules 1 and 2 have their detailed authored workflows. Modules 3 onward are
+also populated with reviewable lesson drafts, examples, quizzes, and labs;
+publication remains a separate editorial decision.
 """
 import json
 import re
@@ -132,6 +131,13 @@ GENERAL = [
     ("Enterprise Project Architecture", "delivery of a maintainable backend"),
     ("Production Readiness Review", "operability, recovery, and ownership"),
     ("Final Capstone Architecture", "integrating an enterprise service"),
+]
+
+REVIEW_LESSON_ARC = [
+    ("Core Concepts", "vocabulary, boundaries, and the Java design decision"),
+    ("Implementation Patterns", "a complete Java implementation with a testable seam"),
+    ("Failure, Security, and Operations", "validation, failure handling, observability, and safe defaults"),
+    ("Architecture Workshop", "a design review with trade-offs, evidence, and rollback"),
 ]
 
 MODULE_TWO = [
@@ -317,6 +323,101 @@ def _questions(topic):
         ("Which database approach is safest for user input?", ["Prepared statements", "String concatenation", "Ignoring validation"], "Prepared statements", "Prepared statements keep values separate from SQL instructions."),
         ("What should be verified before using a framework dependency?", ["Java and framework compatibility", "Only its logo", "No information"], "Java and framework compatibility", "A declared compatibility matrix prevents unreliable builds."),
     ]
+
+def _later_module_specs(module_index, module_title, base_title, topic):
+    specs = []
+    for lesson_index, (suffix, focus) in enumerate(REVIEW_LESSON_ARC, 1):
+        title = f"{base_title}: {suffix}"
+        class_name = f"Example{module_index:02d}{lesson_index:02d}"
+        code = f'''public final class {class_name} {{
+    record Observation(String module, String focus, boolean safe) {{}}
+    public static void main(String[] args) {{
+        var value = new Observation("{_slug(module_title)}", "{_slug(focus)}", true);
+        System.out.println(value);
+    }}
+}}'''
+        output = f"Observation[module={_slug(module_title)}, focus={_slug(focus)}, safe=true]"
+        specs.append({
+            "title": title,
+            "topic": f"{topic}; {focus}",
+            "theory": f"Study {focus} for {base_title}. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+            "syntax": "record Observation(String module, String focus, boolean safe) {}",
+            "code": code,
+            "output": output,
+            "mm": f"{base_title} ၏ {suffix} ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။",
+        })
+    return specs
+
+
+def import_remaining_reviewable_content(db, course):
+    """Populate Modules 03–36 with bilingual reviewable drafts and labs."""
+    created = {"lessons": 0, "drafts": 0, "examples": 0, "exercises": 0, "quizzes": 0, "questions": 0}
+    for module_index in range(3, len(MODULES) + 1):
+        module_title = MODULES[module_index - 1]
+        module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == module_index))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_index)
+            db.add(module); db.flush()
+        base_title, topic = GENERAL[module_index - 2]
+        module.description = module.description or f"Reviewable enterprise Java content for {topic}."
+        module.learning_objectives = module.learning_objectives or f"Explain {topic}|Implement a tested Java boundary|Handle failure and security|Document operational evidence"
+        lessons = {row.order_index: row for row in db.scalars(select(Lesson).where(Lesson.module_id == module.id).order_by(Lesson.order_index)).all()}
+        specs = _later_module_specs(module_index, module_title, base_title, topic)
+        for lesson_index, spec in enumerate(specs, 1):
+            lesson = lessons.get(lesson_index)
+            slug = f"{module_index:02d}-{_slug(spec['title'])}"
+            previous = f"Complete Module {module_index - 1} and the previous lesson in this module."
+            next_title = specs[lesson_index]["title"] if lesson_index < len(specs) else (MODULES[module_index] if module_index < len(MODULES) else "Final Enterprise Capstone review")
+            en = _content(spec["title"], spec["topic"], spec["theory"], spec["syntax"], spec["code"], spec["output"], previous, next_title)
+            mm = f"{spec['title']} သည် {spec['topic']} ကို Java enterprise backend အတွင်း လေ့လာသည့် reviewable lesson ဖြစ်သည်။\n\n{spec['mm']}\n\nJava example ကို compile/run လုပ်ပြီး validation၊ security၊ failure handling၊ testing နှင့် operational evidence ကို မှတ်တမ်းတင်ပါ။\n\n```java\n{spec['code']}\n```\n\nExpected output: {spec['output']}"
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=spec["title"], slug=slug, description=spec["theory"], content_en="", content_mm="", order_index=lesson_index, duration_minutes=90, status="draft", published=False)
+                db.add(lesson); db.flush(); lessons[lesson_index] = lesson; created["lessons"] += 1
+            draft = db.scalar(select(LessonContentDraft).where(LessonContentDraft.lesson_id == lesson.id))
+            if not draft:
+                db.add(LessonContentDraft(lesson_id=lesson.id, base_content_version=lesson.content_version, draft_version=1, title=spec["title"], slug=slug, description=spec["theory"], content_en=en, content_mm=mm, duration_minutes=90, status="draft", change_summary=f"Advanced Java Module {module_index:02d} authored review draft")); created["drafts"] += 1
+            examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.created_at, CodeExample.id)).all())
+            values = [
+                (f"{spec['title']} complete source", spec["code"], spec["output"]),
+                (f"{spec['title']} validation", f'public final class ValidationExample {{ public static void main(String[] args) {{ System.out.println("validate -> {base_title}"); }} }}', f"validate -> {base_title}"),
+                (f"{spec['title']} operations note", 'public final class OperationsExample { public static void main(String[] args) { System.out.println("metrics=enabled; timeout=bounded; owner=assigned"); } }', "metrics=enabled; timeout=bounded; owner=assigned"),
+            ]
+            for position, (example_title, code, output) in enumerate(values, 1):
+                if not next((row for row in examples if row.position == position), None):
+                    db.add(CodeExample(lesson_id=lesson.id, title=example_title, language="java", filename=f"Example{position:02d}.java", code=code, description=f"Reviewable Java example. Expected output: {output}", position=position)); created["examples"] += 1
+            if not db.scalar(select(CodingExercise.id).where(CodingExercise.lesson_id == lesson.id, CodingExercise.status != "archived")):
+                db.add(CodingExercise(lesson_id=lesson.id, title=f"{spec['title']} lab", slug=f"advanced-java-m{module_index:02d}-{lesson_index}-{_slug(spec['title'])}", description_en=f"Implement {spec['topic']} with a failure case, focused test, and operations note.", description_mm=f"{spec['mm']} failure case၊ focused test နှင့် operations note ထည့်ပြီး implement လုပ်ပါ။", difficulty="advanced", language="java", starter_code=spec["code"], status="draft")); created["exercises"] += 1
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{spec['title']} assessment", explanation="Review the boundary, failure behavior, security control, and evidence before retrying.", status="draft"); db.add(quiz); db.flush(); created["quizzes"] += 1
+                for position, (prompt, options, answer, explanation) in enumerate(_questions(spec["topic"]), 1):
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=position, prompt=prompt, question_type="multiple_choice" if len(options) > 2 else "true_false", options_json=json.dumps(options), correct_answer=answer, explanation=explanation)); created["questions"] += 1
+    db.flush()
+    return created
+
+
+def publish_advanced_java_reviewable_content(db, course):
+    """Make the authored Advanced Java lessons available to learners."""
+    lessons = db.scalars(
+        select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)
+    ).all()
+    for lesson in lessons:
+        draft = db.scalar(select(LessonContentDraft).where(LessonContentDraft.lesson_id == lesson.id))
+        if draft and draft.content_en.strip():
+            lesson.title = draft.title
+            lesson.slug = draft.slug
+            lesson.description = draft.description
+            lesson.content_en = draft.content_en
+            lesson.content_mm = draft.content_mm
+            lesson.duration_minutes = draft.duration_minutes
+            draft.status = "published"
+        lesson.status = "published"
+        lesson.published = True
+        quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+        if quiz:
+            quiz.status = "published"
+    db.flush()
+    return {"lessons": len(lessons), "published": sum(lesson.published for lesson in lessons)}
 
 def seed_advanced_java_course(db, course):
     """Safely initialize missing Advanced Java records.

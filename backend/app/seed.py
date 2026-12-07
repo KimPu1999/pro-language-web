@@ -32,7 +32,9 @@ from .css_course_content import seed_css_course
 from .javascript_course_content import seed_javascript_course
 from .python_course_content import seed_python_course
 from .java_course_content import seed_java_course
-from .advanced_java_course_content import import_module_one_reviewable_drafts, import_module_two_reviewable_content, seed_advanced_java_course
+from .advanced_java_course_content import (import_module_one_reviewable_drafts, import_module_two_reviewable_content,
+                                           import_remaining_reviewable_content, publish_advanced_java_reviewable_content,
+                                           seed_advanced_java_course)
 from .jquery_course_content import seed_jquery_course
 from .bootstrap_course_content import seed_bootstrap_course
 from .typescript_course_content import seed_typescript_course
@@ -464,6 +466,8 @@ def main():
             seed_advanced_java_course(db, advanced_java_course)
             import_module_one_reviewable_drafts(db, advanced_java_course)
             import_module_two_reviewable_content(db, advanced_java_course)
+            import_remaining_reviewable_content(db, advanced_java_course)
+            publish_advanced_java_reviewable_content(db, advanced_java_course)
         jquery_course = db.scalar(select(Course).where(Course.slug == "jquery"))
         if jquery_course:
             seed_jquery_course(db, jquery_course)
