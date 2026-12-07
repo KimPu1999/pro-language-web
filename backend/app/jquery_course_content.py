@@ -123,6 +123,82 @@ def _questions(topic):
         ("What should be pinned and reviewed?", ["The jQuery version and dependencies", "Any URL without a checksum", "Nothing"], "The jQuery version and dependencies", "Pinning makes behavior and security reviewable."),
     ]
 
+
+_EXPANSION_TOPICS = [
+    ("Selectors and boundaries", "Use stable IDs, classes, and data attributes to keep a component's DOM boundary small.", "$(\"[data-course-id]\").first().attr(\"data-course-id\");"),
+    ("Events and accessibility", "Bind keyboard and pointer behavior together, preserve focus, and announce important state changes.", "$(document).on(\"click.jquery-course keydown.jquery-course\", \"[data-action='resume']\", function (event) {\n  if (event.type === \"click\" || event.key === \"Enter\") $(this).attr(\"aria-busy\", \"true\");\n});"),
+    ("Data and failure states", "Treat loading, success, empty, and failure states as part of the interface contract.", "$.ajax({ url: \"/api/courses\", method: \"GET\" })\n  .done(function (data) { $(\"#status\").text(String(data.items || []).length + \" courses\"); })\n  .fail(function () { $(\"#status\").text(\"Unable to load courses\"); });"),
+    ("Reusable implementation", "Keep configuration explicit, namespace handlers, and make cleanup possible when a component is removed.", "function initCourseList($root) {\n  $root.off(\"click.jqueryCourse\").on(\"click.jqueryCourse\", \"[data-action='filter']\", function () {\n    $root.toggleClass(\"is-filtered\");\n  });\n}"),
+    ("Security and testing", "Keep untrusted values as text, protect state-changing requests, and verify both behavior and failure paths.", "$(\"#message\").text(serverMessage);\n// Assert the text, loading state, and failed request in a browser test."),
+]
+
+
+def _expanded_spec(module_index, module_title, lesson_index):
+    angle, theory, code = _EXPANSION_TOPICS[(module_index + lesson_index) % len(_EXPANSION_TOPICS)]
+    title = f"{module_title}: {angle}"
+    topic = f"{module_title.lower()} through {angle.lower()}"
+    return {
+        "title": title,
+        "topic": topic,
+        "theory": f"This applied lesson connects {module_title.lower()} with {angle.lower()}. {theory} Start with a small fixture, inspect the DOM and network states, then test an empty or repeated interaction before integrating it into a larger page.",
+        "syntax": "$(function () { /* initialize, update, and clean up one component */ });",
+        "code": code,
+        "mm": f"{module_title} အတွင်း {angle} ကို လက်တွေ့အသုံးချပြီး empty state၊ error state နှင့် accessibility ကို စစ်ဆေးပါမည်။",
+    }
+
+
+def import_jquery_remaining_content(db, course):
+    """Expand the seeded jQuery outline into a complete published curriculum."""
+    for module_index, module_title in enumerate(MODULES, 1):
+        module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == module_index))
+        if not module:
+            continue
+        existing = list(db.scalars(select(Lesson).where(Lesson.module_id == module.id).order_by(Lesson.order_index, Lesson.id)).all())
+        target_count = max(4, len(existing))
+        for lesson_index in range(len(existing) + 1, target_count + 1):
+            spec = _expanded_spec(module_index, module_title, lesson_index)
+            slug = f"{module_index:02d}-{_slug(spec['title'])}"
+            lesson = Lesson(module_id=module.id, title=spec["title"], slug=slug, order_index=lesson_index, content_en="", content_mm="")
+            db.add(lesson)
+            db.flush()
+            previous = f"Complete the earlier lessons in Module {module_index}."
+            next_title = "Continue to the next lesson or project." if module_index < len(MODULES) else "Continue to the final capstone review."
+            lesson.content_en = _content(spec["title"], spec["topic"], spec["theory"], spec["syntax"], spec["code"], spec["mm"], previous, next_title)
+            lesson.content_mm = f"{spec['title']} ကို လက်တွေ့လေ့လာနိုင်ပါသည်။\n\n{spec['mm']}"
+            lesson.description, lesson.duration_minutes = spec["theory"], 35
+            lesson.status, lesson.published = "published", True
+
+        lessons = list(db.scalars(select(Lesson).where(Lesson.module_id == module.id).order_by(Lesson.order_index, Lesson.id)).all())
+        for lesson in lessons:
+            lesson.status, lesson.published = "published", True
+            examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+            for duplicate in examples[2:]:
+                db.delete(duplicate)
+            while len(examples) < 2:
+                position = len(examples) + 1
+                if position == 1:
+                    db.add(CodeExample(lesson_id=lesson.id, title=f"{lesson.title} verification", language="text", filename="verification.txt", code="Checklist:\n- Test keyboard and empty states.\n- Confirm untrusted values render as text.\n- Verify success and failure behavior.", description="A review checklist for the lesson example.", position=position))
+                else:
+                    db.add(CodeExample(lesson_id=lesson.id, title=f"{lesson.title} practice", language="jquery", filename="practice.js", code="$(function () {\n  $(\"#demo\").trigger(\"focus\");\n});", description="A small local practice example for the lesson.", position=position))
+                examples.append(None)
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{lesson.title} knowledge check", explanation="Review the explanation and retry after studying missed concepts.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            for position, (prompt, options, answer, explanation) in enumerate(_questions(lesson.title), 1):
+                values = dict(prompt=prompt, question_type="true_false" if options == ["True", "False"] else "multiple_choice", options_json=json.dumps(options), correct_answer=answer, explanation=explanation)
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == position))
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=position, **values))
+                else:
+                    for key, value in values.items():
+                        setattr(question, key, value)
+    course.status, course.published = "published", True
+    db.flush()
+    course.duration_minutes = sum(lesson.duration_minutes or 35 for lesson in db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all())
+
 def seed_jquery_course(db, course):
     course.title = "jQuery — From Zero to Advanced"
     course.short_description = "A free modern jQuery 4.x course covering DOM, events, AJAX, plugins, WordPress integration, security, performance, and interactive projects."
