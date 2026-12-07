@@ -14,7 +14,7 @@ from .models import (Challenge, ChallengeCategory, ChallengeHint, ChallengeLangu
                      ProjectMilestone, ProjectTemplate)
 from .c_course_content import seed_c_curriculum
 from .django_course_content import import_django_remaining_content, seed_django_course
-from .docker_course_content import seed_docker_course
+from .docker_course_content import import_docker_remaining_content, seed_docker_course
 from .express_course_content import seed_express_course
 from .fastapi_course_content import seed_fastapi_course
 from .flutter_course_content import seed_flutter_course
@@ -454,6 +454,7 @@ def main():
         if docker_course:
             docker_course.category_id = categories["devops-cloud"].id
             seed_docker_course(db, docker_course)
+            import_docker_remaining_content(db, docker_course)
         express_course = db.scalar(select(Course).where(Course.slug == "express-js"))
         if express_course:
             express_course.category_id = categories["backend-development"].id

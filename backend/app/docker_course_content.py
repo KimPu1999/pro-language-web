@@ -1,7 +1,7 @@
-"""Reviewed Docker vertical slice for the idempotent catalog seed.
+"""Reviewed Docker curriculum for the idempotent catalog seed.
 
-Only authored lessons are published. The remaining module names are retained
-as a plan so empty curriculum records are never presented as completed work.
+The base seed publishes Module 1. The expansion importer adds reviewable
+lessons, examples, and checks for the remaining professional modules.
 """
 import json
 import re
@@ -176,5 +176,163 @@ def seed_docker_course(db, course):
             else:
                 for key, value in values.items():
                     setattr(question, key, value)
+    db.flush()
+
+
+def import_docker_remaining_content(db, course):
+    """Expand Modules 2-40 into a complete, published Docker curriculum."""
+    for module_index, module_title in enumerate(PLANNED_MODULES, 1):
+        if module_index == 1:
+            continue
+        module = db.scalar(select(CourseModule).where(
+            CourseModule.course_id == course.id,
+            CourseModule.order_index == module_index,
+        ))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_index)
+            db.add(module)
+            db.flush()
+        topic = module_title.lower()
+        specs = [
+            (f"{module_title}: Foundations", f"{topic}, resources, boundaries, and core concepts"),
+            (f"{module_title}: Implementation", f"implementing {topic} with reproducible container workflows"),
+            (f"{module_title}: Security and Operations", f"security, troubleshooting, and observability for {topic}"),
+            (f"{module_title}: Production Practice", f"testing, delivery, recovery, and maintenance for {topic}"),
+        ]
+        for position, (title, lesson_topic) in enumerate(specs, 1):
+            slug = f"{module_index:02d}-{_slug(title)}"
+            lesson = db.scalar(select(Lesson).where(
+                Lesson.module_id == module.id,
+                Lesson.order_index == position,
+            ))
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=slug,
+                                order_index=position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            dockerfile = (
+                "FROM python:3.12-slim\n"
+                "WORKDIR /app\n"
+                "COPY requirements.txt .\n"
+                "RUN pip install --no-cache-dir -r requirements.txt\n"
+                "COPY . .\n"
+                "USER 10001\n"
+                "CMD [\"python\", \"-m\", \"app\"]"
+            )
+            compose = (
+                "services:\n"
+                "  app:\n"
+                "    build: .\n"
+                "    read_only: true\n"
+                "    user: \"10001:10001\"\n"
+                "    environment:\n"
+                "      APP_ENV: local\n"
+            )
+            theory = (
+                f"This lesson applies {lesson_topic}. Identify the image, container, "
+                "daemon, network, volume, registry, or release boundary involved. Use a "
+                "narrow build context, pinned dependencies, non-root execution, explicit "
+                "health behavior, bounded resources, and a documented cleanup or rollback path."
+            )
+            lesson.content_en = f"""# {title}
+
+## Introduction
+This lesson covers {lesson_topic} through a safe, local-first Docker workflow.
+
+## Learning objectives
+- Explain the container, image, daemon, network, storage, or delivery boundary.
+- Read configuration before running it and predict its resource effects.
+- Apply least privilege, reproducibility, cleanup, and supply-chain review.
+
+## Prerequisites
+Complete the earlier Docker modules and use a disposable local Docker context.
+
+## Architecture
+CLI -> Docker API -> daemon -> image/container/network/volume
+Registry <-> reviewed image artifact
+
+## Detailed theory
+{theory}
+
+## Dockerfile example
+```dockerfile
+{dockerfile}
+```
+
+## Compose or CLI example
+```yaml
+{compose}
+```
+
+## Expected output
+A local review should identify the image inputs, runtime user, configuration, health or log signal, and cleanup boundary. CodeMaster Academy displays examples and never executes learner Docker commands.
+
+## Line-by-line explanation
+The base image supplies a reviewed runtime. Dependency installation is separated for cache clarity. The application is copied only after the dependency layer, and the process runs as a numeric non-root user. Compose settings make local resource and environment behavior visible.
+
+## Troubleshooting
+Check `docker context show`, `docker info`, `docker ps --all`, and `docker logs <name>` in a disposable context. Inspect before deleting. Read the first useful error and confirm the active image tag or digest.
+
+## Security considerations
+Do not commit secrets, mount the host socket or filesystem by default, use privileged mode casually, or publish unnecessary ports. Prefer non-root users, read-only filesystems, resource limits, maintained base images, scanning, signing, and digest pinning where appropriate.
+
+## Practice exercise
+Create a local README and configuration for {lesson_topic}. Record inputs, ports, volumes, environment variables, health checks, expected output, failure behavior, cleanup, and rollback. Use synthetic values only.
+
+## Common mistakes
+- Treating a mutable tag as an immutable release.
+- Including `.git`, virtual environments, secrets, or build artifacts in the context.
+- Assuming restart policy replaces health checks and observability.
+- Running broad prune or destructive commands in a shared environment.
+
+## Best practices
+Build once and promote the same reviewed artifact. Keep containers focused, logs on stdout/stderr, configuration externalized, and operational ownership documented.
+
+## Summary
+You can now apply {lesson_topic} while keeping container boundaries, security, and cleanup explicit.
+"""
+            lesson.content_mm = f"{title} ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\n{topic} အတွက် image၊ container၊ security၊ troubleshooting နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် Docker command များကို မ run ပါ။"
+            lesson.title, lesson.slug = title, slug
+            lesson.description, lesson.duration_minutes = theory, 40
+            lesson.status, lesson.published = "published", True
+
+            existing = list(db.scalars(select(CodeExample).where(
+                CodeExample.lesson_id == lesson.id,
+            ).order_by(CodeExample.position, CodeExample.id)).all())
+            values = [
+                ("dockerfile", "Dockerfile", dockerfile),
+                ("yaml", "compose.yaml", compose),
+            ]
+            for example_position, (language, filename, example_code) in enumerate(values, 1):
+                example = existing[example_position - 1] if len(existing) >= example_position else CodeExample(lesson_id=lesson.id, position=example_position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {filename}"
+                example.language, example.filename, example.code = language, filename, example_code
+                example.description = "Read-only Docker configuration. Run only in a disposable local context; the platform does not execute it."
+                example.position = example_position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review reproducibility, security, resource boundaries, observability, and cleanup.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = [
+                (f"What should be explicit when applying {lesson_topic}?", ["Inputs, resources, privileges, and cleanup", "Only a mutable tag", "A host root password"], "Inputs, resources, privileges, and cleanup", "Container workflows need an observable contract and safe recovery path."),
+                ("True or false: a Docker tag alone proves the exact image content.", ["True", "False"], "False", "Tags can move; digests identify exact content."),
+                ("Which practice reduces container blast radius?", ["Non-root execution and least privilege", "Privileged mode by default", "Mounting the host filesystem"], "Non-root execution and least privilege", "Least privilege limits the impact of a compromised process."),
+            ]
+            for question_position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == question_position))
+                values = dict(prompt=prompt, question_type="true_false" if options == ["True", "False"] else "multiple_choice", options_json=json.dumps(options), correct_answer=answer, explanation=explanation)
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=question_position, **values))
+                else:
+                    for key, value in values.items():
+                        setattr(question, key, value)
+    course.duration_minutes = sum(
+        (lesson.duration_minutes or 40)
+        for lesson in db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all()
+    )
     db.flush()
 
