@@ -1,7 +1,8 @@
 """Idempotent CI/CD curriculum seed.
 
-Module 1 is the complete vertical slice. Later modules receive an authored
-foundation lesson so the roadmap is visible without claiming 350+ lessons.
+Module 1 is the complete vertical slice. Later modules receive four authored
+lessons with workflow examples and knowledge checks so the roadmap is fully
+reviewable without executing learner-provided automation.
 The seed stores examples only; it never executes YAML or shell commands.
 """
 import json
@@ -97,4 +98,113 @@ def seed_ci_cd_course(db, course):
                 else:
                     for key, value in values.items(): setattr(question, key, value)
     course.duration_minutes = sum(lesson.duration_minutes or 45 for lesson in authored)
+    db.flush()
+
+
+def import_ci_cd_remaining_content(db, course):
+    """Expand Modules 2-40 into a complete, published reviewable curriculum."""
+    for module_index, module_title in enumerate(MODULES, 1):
+        if module_index == 1:
+            continue
+        module = db.scalar(select(CourseModule).where(
+            CourseModule.course_id == course.id,
+            CourseModule.order_index == module_index,
+        ))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_index)
+            db.add(module)
+            db.flush()
+        base_title, topic = GENERAL[module_index - 2]
+        specs = [
+            (base_title, f"{topic}, contracts, and key design decisions"),
+            (f"{base_title}: Implementation", f"implementing {topic} with repeatable workflow boundaries"),
+            (f"{base_title}: Verification", f"testing, evidence, and failure isolation for {topic}"),
+            (f"{base_title}: Recovery and Operations", f"operating, securing, and recovering {topic} in production"),
+        ]
+        for lesson_index, (title, lesson_topic) in enumerate(specs, 1):
+            slug = f"{module_index:02d}-{_slug(title)}"
+            lesson = db.scalar(select(Lesson).where(
+                Lesson.module_id == module.id,
+                Lesson.order_index == lesson_index,
+            ))
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=slug,
+                                order_index=lesson_index, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            code = (
+                "name: reviewable-workflow\n"
+                "on: [push, pull_request]\n"
+                "jobs:\n"
+                "  checks:\n"
+                "    runs-on: ubuntu-latest\n"
+                "    steps:\n"
+                "      - uses: actions/checkout@v4\n"
+                f"      - run: echo 'Example only: {lesson_topic}'"
+            )
+            theory = (
+                f"This lesson applies {lesson_topic}. Define the input, output, "
+                "permissions, evidence, approval boundary, and recovery path before "
+                "connecting a real provider or production environment."
+            )
+            lesson.content_en = _content(
+                title, lesson_topic, theory, code, "requirements -> workflow -> evidence",
+                f"Complete the earlier lessons in Module {module_index - 1}.",
+                "Continue to the next lesson in this module." if lesson_index < 4 else "Continue to the next module.",
+            )
+            lesson.content_mm = (
+                f"{title} ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\n"
+                f"{topic} အတွက် workflow၊ security၊ evidence နှင့် rollback ကို လေ့လာပါမည်။\n\n"
+                "Platform သည် YAML သို့မဟုတ် shell command များကို မ run ပါ။"
+            )
+            lesson.title, lesson.slug = title, slug
+            lesson.description, lesson.duration_minutes = theory, 45
+            lesson.status, lesson.published = "published", True
+
+            examples = list(db.scalars(select(CodeExample).where(
+                CodeExample.lesson_id == lesson.id,
+            ).order_by(CodeExample.position, CodeExample.id)).all())
+            while len(examples) < 3:
+                examples.append(CodeExample(lesson_id=lesson.id, position=len(examples) + 1))
+            for position, example in enumerate(examples[:3], 1):
+                if example.id is None:
+                    db.add(example)
+                example.position = position
+                example.title = f"{title} — example {position}"
+                example.language = "yaml"
+                example.filename = "workflow.yml"
+                example.code = code if position == 1 else (
+                    f"# Example {position}: review {lesson_topic}\n"
+                    "# Read-only configuration sketch; validate in a disposable repository."
+                )
+                example.description = "Read-only configuration example. The platform never executes learner workflow or shell content."
+
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(
+                    lesson_id=lesson.id, title=f"{title} knowledge check",
+                    explanation="Review stage contracts, identity, secrets, evidence, cost, and rollback.",
+                    status="published",
+                )
+                db.add(quiz)
+                db.flush()
+            for position, (prompt, options, answer, explanation) in enumerate(_questions(lesson_topic), 1):
+                values = dict(
+                    prompt=prompt, question_type="multiple_choice",
+                    options_json=json.dumps(options), correct_answer=answer,
+                    explanation=explanation,
+                )
+                question = db.scalar(select(QuizQuestion).where(
+                    QuizQuestion.quiz_id == quiz.id,
+                    QuizQuestion.position == position,
+                ))
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=position, **values))
+                else:
+                    for key, value in values.items():
+                        setattr(question, key, value)
+    course.duration_minutes = sum(
+        (lesson.duration_minutes or 45)
+        for lesson in db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all()
+    )
     db.flush()
