@@ -175,3 +175,148 @@ def seed_typescript_course(db, course):
                     for key, value in values.items(): setattr(question, key, value)
     course.duration_minutes = sum(x.duration_minutes or 35 for x in authored)
     db.flush()
+
+
+def import_typescript_remaining_content(db, course):
+    """Expand every planned TypeScript module into a complete lesson set idempotently."""
+    lesson_kinds = [
+        ("Concepts and compiler boundaries", "the type-system and JavaScript runtime concepts behind"),
+        ("Guided implementation", "a strict, reusable TypeScript implementation for"),
+        ("Runtime validation and testing", "validation, diagnostics, testing, security, and maintenance concerns for"),
+        ("Professional TypeScript project", "a portfolio-ready TypeScript project applying"),
+    ]
+    for module_position, module_title in enumerate(MODULES, 1):
+        module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == module_position))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_position)
+            db.add(module)
+            db.flush()
+        module.title = module_title
+        existing = list(db.scalars(select(Lesson).where(Lesson.module_id == module.id).order_by(Lesson.order_index, Lesson.id)).all())
+        target_count = max(4, len(existing))
+        for lesson_position in range(1, target_count + 1):
+            lesson = existing[lesson_position - 1] if lesson_position <= len(existing) else None
+            kind, focus = lesson_kinds[(lesson_position - 1) % len(lesson_kinds)]
+            title = lesson.title if lesson else f"{module_title}: {kind}"
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=f"{module_position:02d}-{_slug(title)}", order_index=lesson_position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            if not lesson.content_en or not lesson.content_en.strip():
+                if "React" in module_title or "Next.js" in module_title:
+                    code = "type CourseCardProps = { title: string; progress: number };\n\nexport function CourseCard({ title, progress }: CourseCardProps) {\n  return <article><h2>{title}</h2><span>{progress}%</span></article>;\n}"
+                    language = "tsx"
+                elif "Node" in module_title or "REST" in module_title or "API" in module_title:
+                    code = "type CourseResponse = { id: string; title: string };\n\nasync function loadCourse(id: string): Promise<CourseResponse> {\n  const response = await fetch(`/api/courses/${id}`);\n  if (!response.ok) throw new Error('Request failed');\n  return (await response.json()) as CourseResponse;\n}"
+                    language = "typescript"
+                elif "Testing" in module_title or "Security" in module_title or "Performance" in module_title:
+                    code = "type Result = { ok: boolean; reason?: string };\n\nconst result: Result = { ok: true };\nconsole.log(result);"
+                    language = "typescript"
+                elif "tsconfig" in module_title.lower() or "Workspace" in module_title or "Modules" in module_title:
+                    code = "{\n  \"compilerOptions\": {\n    \"strict\": true,\n    \"noEmit\": true,\n    \"module\": \"NodeNext\"\n  }\n}"
+                    language = "json"
+                else:
+                    code = "type Lesson = { id: string; title: string };\n\nfunction summarize(lesson: Lesson): string {\n  return `${lesson.id}: ${lesson.title}`;\n}\n\nconsole.log(summarize({ id: 'ts-1', title: 'Types' }));"
+                    language = "typescript"
+                lesson.content_en = f"""# {title}
+
+## Introduction
+This lesson develops {focus} {module_title.lower()} using strict TypeScript and JavaScript runtime boundaries.
+
+## Learning objectives
+- Explain the type-system, compiler, module, framework, or runtime boundary involved.
+- Build a typed example with useful contracts and no unnecessary `any` or unsafe assertion.
+- Verify runtime input, emitted JavaScript, tests, security, and maintainability evidence.
+
+## Prerequisites
+Complete Module 1 and earlier TypeScript lessons. Use a disposable project, pinned compiler/runtime versions, and synthetic data.
+
+## Detailed theory
+{focus.capitalize()} is reliable only when static contracts, runtime validation, module configuration, emitted JavaScript, dependency versions, and ownership are explicit. TypeScript annotations and interfaces are erased at runtime; JSON, network, user, and database data still need validation. Strict mode improves compile-time evidence but does not replace tests or authorization.
+
+## TypeScript example
+```{language}
+{code}
+```
+
+## Step-by-step workflow
+1. Define the public type contract and identify what the runtime actually receives.
+2. Enable strict compiler checks and use inference for obvious local values.
+3. Prefer `unknown` at unvalidated boundaries, narrow with guards, and validate schemas before use.
+4. Keep modules small, imports explicit, async errors handled, and API data separate from UI assumptions.
+5. Run `tsc --noEmit`, tests, lint, build, and inspect emitted JavaScript or declarations.
+6. Review secrets, dependencies, authorization, bundle/runtime behavior, performance, and rollback before release.
+
+## Expected result
+The example should type-check and produce an inspectable deterministic result in an approved local environment. Verify runtime behavior, invalid input, emitted output, and assumptions rather than copying compiler output blindly.
+
+## Common mistakes
+- Using `any` or assertions to silence an error, assuming types validate JSON, or ignoring `strictNullChecks`.
+- Mixing incompatible module/target settings, publishing declarations that do not match JavaScript, or hiding async errors.
+- Trusting client types for authorization, exposing secrets in browser bundles, or using unvalidated data in dangerous sinks.
+- Writing type-level complexity that makes the public API unreadable or slows the compiler without evidence.
+
+## Testing, security, and production
+Use strict mode, schema/runtime validation, focused type tests, behavioral tests, linting, lockfiles, dependency review, safe API boundaries, server-side authorization, source maps policy, bundle checks, and documented migration/rollback evidence. Measure build and runtime performance before optimizing.
+
+## Practical exercise
+Design an isolated {module_title.lower()} experiment with a type contract, runtime boundary, expected output, invalid-input case, compiler/test command, security control, and limitation.
+
+## Mini project
+Build a typed TypeScript feature for React, Node.js, or a library with strict configuration, runtime validation, tests, safe API contracts, dependency notes, and a production build report.
+
+## Summary
+You can now apply {focus} {module_title.lower()} with explicit static, runtime, security, testing, and release boundaries.
+"""
+            if not lesson.content_mm or not lesson.content_mm.strip():
+                lesson.content_mm = f"{title}\n\nဤသင်ခန်းစာတွင် {module_title} အတွက် {focus} ကို strict TypeScript ဖြင့် လေ့လာမည်။ Type contract၊ runtime validation၊ compiler check၊ emitted JavaScript၊ test၊ security၊ dependency နှင့် performance ကို သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nDisposable project နှင့် synthetic data ဖြင့် feature တစ်ခုတည်ဆောက်ပြီး invalid input case၊ test command၊ security control နှင့် limitation ထည့်ပါ။"
+            lesson.title, lesson.slug = title, lesson.slug or f"{module_position:02d}-{_slug(title)}"
+            lesson.description, lesson.duration_minutes = f"{focus} {module_title.lower()}", 35
+            lesson.status, lesson.published = "published", True
+            examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+            example_values = [("typescript", "main.ts", "type Course = { id: string; title: string };\n\nconst course: Course = { id: '1', title: 'TypeScript' };\nconsole.log(course);"), ("text", "verification.txt", "Verify strict compiler settings, runtime validation, emitted JavaScript, tests, API authorization, dependencies, and performance evidence.")]
+            for position, (example_language, filename, example_code) in enumerate(example_values, 1):
+                example = examples[position - 1] if len(examples) >= position else CodeExample(lesson_id=lesson.id, position=position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {example_language} example"
+                example.language, example.filename, example.code = example_language, filename, example_code
+                example.description = "Read-only TypeScript example with local placeholders; hosted arbitrary runtime execution is disabled."
+                example.position = position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review static types, runtime validation, compiler behavior, tests, security, and production boundaries.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = [
+                (f"What should be explicit before shipping {module_title.lower()}?", ["Static contract, runtime validation, tests, security, owner, and rollback", "Only a successful type-check", "A secret in a public bundle"], "Static contract, runtime validation, tests, security, owner, and rollback", "Professional TypeScript makes compile-time and runtime boundaries visible."),
+                ("True or false: a TypeScript annotation validates arbitrary JSON at runtime.", ["True", "False"], "False", "Types are erased; external data needs runtime validation."),
+                ("Which practice improves TypeScript reliability?", ["Strict checks, unknown at untrusted boundaries, runtime validation, tests, and reviewed dependencies", "Use any everywhere and skip tests", "Ignore compiler diagnostics"], "Strict checks, unknown at untrusted boundaries, runtime validation, tests, and reviewed dependencies", "Static and runtime evidence must work together."),
+                ("What should a typed API boundary include?", ["Validated input/output schemas, safe errors, authorization, and versioned contracts", "Trust client types and expose secrets", "Assertions without runtime checks"], "Validated input/output schemas, safe errors, authorization, and versioned contracts", "Types alone do not validate network data or authorize actions."),
+            ]
+            for question_position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == question_position))
+                data = {"prompt": prompt, "question_type": "true_false" if options == ["True", "False"] else "multiple_choice", "options_json": json.dumps(options), "correct_answer": answer, "explanation": explanation}
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=question_position, **data))
+                else:
+                    for key, value in data.items():
+                        setattr(question, key, value)
+    db.flush()
+    all_lessons = list(db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all())
+    for lesson in all_lessons:
+        examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+        if len(examples) < 2:
+            db.add(CodeExample(lesson_id=lesson.id, title=f"{lesson.title} verification", language="text", filename="verification.txt", code="Verify strict compiler settings, runtime validation, emitted JavaScript, tests, API authorization, dependencies, and performance evidence.", description="Read-only TypeScript verification checklist.", position=2))
+        quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+        if quiz:
+            questions = list(db.scalars(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id).order_by(QuizQuestion.position, QuizQuestion.id)).all())
+            while len(questions) < 4:
+                position = len(questions) + 1
+                db.add(QuizQuestion(quiz_id=quiz.id, position=position, prompt="Which evidence supports a professional TypeScript release?", question_type="multiple_choice", options_json=json.dumps(["Strict checks, runtime validation, tests, dependency review, and build evidence", "Only a screenshot", "An any cast hiding every error"]), correct_answer="Strict checks, runtime validation, tests, dependency review, and build evidence", explanation="TypeScript releases need reproducible static, runtime, security, and behavioral evidence."))
+                questions.append(True)
+        lesson.status, lesson.published = "published", True
+    course.status, course.published = "published", True
+    course.duration_minutes = sum((lesson.duration_minutes or 35) for lesson in all_lessons)
+    db.flush()

@@ -37,7 +37,7 @@ from .advanced_java_course_content import (import_module_one_reviewable_drafts, 
                                            seed_advanced_java_course)
 from .jquery_course_content import seed_jquery_course
 from .bootstrap_course_content import import_bootstrap_remaining_content, seed_bootstrap_course
-from .typescript_course_content import seed_typescript_course
+from .typescript_course_content import import_typescript_remaining_content, seed_typescript_course
 from .php_course_content import import_php_remaining_content, seed_php_course
 from .csharp_course_content import import_csharp_remaining_content, seed_csharp_course
 from .dart_course_content import import_dart_remaining_content, seed_dart_course
@@ -488,6 +488,7 @@ def main():
         typescript_course = db.scalar(select(Course).where(Course.slug == "typescript"))
         if typescript_course:
             seed_typescript_course(db, typescript_course)
+            import_typescript_remaining_content(db, typescript_course)
         php_course = db.scalar(select(Course).where(Course.slug == "php"))
         if php_course:
             seed_php_course(db, php_course)
