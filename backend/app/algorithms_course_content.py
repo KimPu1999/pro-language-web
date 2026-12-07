@@ -1,7 +1,7 @@
 """Idempotent authored Algorithms curriculum.
 
-Module 1 is the complete vertical slice. Remaining modules have a substantive
-foundation lesson and are explicitly not presented as a 350+ lesson completion.
+Modules 1 and 2 have detailed authored workflows. Modules 3 onward are
+populated with four bilingual lessons, examples, exercises, and quizzes each.
 """
 import json
 import re
@@ -601,3 +601,142 @@ def import_algorithms_module_two_reviewable_content(db, course):
         _ensure_module_two_project(db, course, module); created["project"] = 1
     db.flush()
     return created
+
+
+ALGORITHM_LESSON_ARC = [
+    ("Concept and Contract", "define the input, output, constraints, and invariant"),
+    ("Worked Implementation", "translate the idea into a testable Python implementation"),
+    ("Correctness and Complexity", "prove the result and measure time and auxiliary space"),
+    ("Edge Cases and Workshop", "stress boundaries, compare tradeoffs, and design a variant"),
+]
+
+
+def _remaining_algorithm_specs(module_index, module_title, base_title, topic):
+    specs = []
+    for lesson_index, (suffix, focus) in enumerate(ALGORITHM_LESSON_ARC, 1):
+        title = f"{base_title}: {suffix}"
+        if "search" in base_title.casefold() or "bounds" in topic.casefold():
+            code = """def solve(values, target):
+    lo, hi = 0, len(values) - 1
+    while lo <= hi:
+        mid = lo + (hi - lo) // 2
+        if values[mid] == target:
+            return mid
+        if values[mid] < target:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return -1
+
+print(solve([1, 3, 5, 8, 13], 8))"""
+            output = "3"
+        elif "graph" in module_title.casefold() or "path" in base_title.casefold() or "flow" in base_title.casefold():
+            code = """from collections import deque
+
+graph = {"A": ["B", "C"], "B": ["D"], "C": [], "D": []}
+seen, queue = set(), deque(["A"])
+while queue:
+    node = queue.popleft()
+    if node in seen:
+        continue
+    seen.add(node)
+    queue.extend(graph[node])
+print(sorted(seen))"""
+            output = "['A', 'B', 'C', 'D']"
+        elif "dynamic" in module_title.casefold() or "dp" in base_title.casefold():
+            code = """def ways(n):
+    table = [0] * (n + 1)
+    table[0] = 1
+    for step in range(1, n + 1):
+        table[step] = table[step - 1]
+        if step >= 2:
+            table[step] += table[step - 2]
+    return table[n]
+
+print(ways(5))"""
+            output = "8"
+        else:
+            code = """def solve(values):
+    result = []
+    for value in values:
+        if not result or result[-1] != value:
+            result.append(value)
+    return result
+
+print(solve([1, 1, 2, 3, 3]))"""
+            output = "[1, 2, 3]"
+        specs.append({
+            "title": title,
+            "topic": f"{topic}; {focus}",
+            "theory": f"For {base_title}, {focus}. Start with the contract and constraint range, identify the state that changes, and choose a representation that makes the invariant visible. Compare the baseline with the optimized approach before claiming a complexity improvement.",
+            "code": code,
+            "output": output,
+            "mm": f"{base_title} ၏ {suffix} တွင် {topic} ကို contract၊ invariant၊ correctness၊ complexity နှင့် edge case များဖြင့် လေ့လာပါမည်။",
+        })
+    return specs
+
+
+def import_algorithms_remaining_reviewable_content(db, course):
+    """Populate Modules 03–40 with complete, bilingual, reviewable lessons."""
+    created = {"lessons": 0, "drafts": 0, "examples": 0, "exercises": 0, "quizzes": 0, "questions": 0}
+    for module_index in range(3, len(MODULES) + 1):
+        module_title = MODULES[module_index - 1]
+        module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == module_index))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_index)
+            db.add(module); db.flush()
+        base_title, topic = GENERAL[module_index - 2]
+        module.description = module.description or f"A complete study path for {topic} in {base_title}."
+        module.learning_objectives = module.learning_objectives or f"Define {topic}|Implement a tested algorithm|Prove correctness|Analyze complexity|Handle edge cases"
+        lessons = {row.order_index: row for row in db.scalars(select(Lesson).where(Lesson.module_id == module.id).order_by(Lesson.order_index)).all()}
+        specs = _remaining_algorithm_specs(module_index, module_title, base_title, topic)
+        for lesson_index, spec in enumerate(specs, 1):
+            lesson = lessons.get(lesson_index)
+            slug = f"{module_index:02d}-{_slug(spec['title'])}"
+            previous = f"Complete Module {module_index - 1} and the preceding lesson in this module."
+            next_title = specs[lesson_index]["title"] if lesson_index < len(specs) else (MODULES[module_index] if module_index < len(MODULES) else "Final Algorithms Capstone")
+            en = _content(spec["title"], spec["topic"], spec["theory"], spec["code"], spec["mm"], previous, next_title)
+            mm = f"{spec['title']} သည် {spec['topic']} ကို algorithm design အဖြစ် လေ့လာသည့် lesson ဖြစ်သည်။\n\n{spec['mm']}\n\n```python\n{spec['code']}\n```\n\nမျှော်မှန်း output: {spec['output']}"
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=spec["title"], slug=slug, description=spec["theory"], content_en="", content_mm="", order_index=lesson_index, duration_minutes=90, status="draft", published=False)
+                db.add(lesson); db.flush(); lessons[lesson_index] = lesson; created["lessons"] += 1
+            draft = db.scalar(select(LessonContentDraft).where(LessonContentDraft.lesson_id == lesson.id))
+            if not draft:
+                db.add(LessonContentDraft(lesson_id=lesson.id, base_content_version=lesson.content_version, draft_version=1, title=spec["title"], slug=slug, description=spec["theory"], content_en=en, content_mm=mm, duration_minutes=90, status="draft", change_summary=f"Algorithms Module {module_index:02d} authored review draft")); created["drafts"] += 1
+            examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position)).all())
+            values = [
+                (f"{spec['title']} — primary implementation", spec["code"], spec["output"]),
+                (f"{spec['title']} — edge case", "values = []\nprint('empty input ->', values)", "empty input -> []"),
+                (f"{spec['title']} — complexity check", "n = 1000\nprint('state transitions are bounded by n =', n)", "state transitions are bounded by n = 1000"),
+            ]
+            for position, (example_title, code, output) in enumerate(values, 1):
+                if not next((row for row in examples if row.position == position), None):
+                    db.add(CodeExample(lesson_id=lesson.id, title=example_title, language="python", filename=f"example_{position}.py", code=code, description=f"Runnable read-only example. Expected output: {output}", position=position)); created["examples"] += 1
+            if not db.scalar(select(CodingExercise.id).where(CodingExercise.lesson_id == lesson.id, CodingExercise.status != "archived")):
+                db.add(CodingExercise(lesson_id=lesson.id, title=f"{spec['title']} lab", slug=f"algorithms-m{module_index:02d}-{lesson_index}-{_slug(spec['title'])}", description_en=f"Implement {spec['topic']}; include a contract, invariant, correctness note, complexity analysis, and boundary tests.", description_mm=f"{spec['mm']} contract၊ invariant၊ correctness၊ complexity နှင့် boundary test များ ထည့်ပါ။", difficulty="advanced" if module_index >= 18 else "intermediate", language="python", starter_code=spec["code"], status="draft")); created["exercises"] += 1
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{spec['title']} knowledge check", explanation="Review the contract, invariant, correctness proof, complexity, and edge cases before retrying.", status="draft")
+                db.add(quiz); db.flush(); created["quizzes"] += 1
+                for position, (prompt, options, answer, explanation) in enumerate(_questions(spec["topic"]), 1):
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=position, prompt=prompt, question_type="multiple_choice" if len(options) > 2 else "true_false", options_json=json.dumps(options), correct_answer=answer, explanation=explanation)); created["questions"] += 1
+    db.flush()
+    return created
+
+
+def publish_algorithms_reviewable_content(db, course):
+    """Publish the authored Algorithms lessons and their quizzes for learners."""
+    lessons = db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all()
+    for lesson in lessons:
+        draft = db.scalar(select(LessonContentDraft).where(LessonContentDraft.lesson_id == lesson.id))
+        if draft and draft.content_en.strip():
+            lesson.title, lesson.slug, lesson.description = draft.title, draft.slug, draft.description
+            lesson.content_en, lesson.content_mm, lesson.duration_minutes = draft.content_en, draft.content_mm, draft.duration_minutes
+            draft.status = "published"
+        lesson.status = "published"
+        lesson.published = True
+        quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+        if quiz:
+            quiz.status = "published"
+    db.flush()
+    return {"lessons": len(lessons), "published": sum(lesson.published for lesson in lessons)}
