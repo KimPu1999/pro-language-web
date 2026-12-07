@@ -236,3 +236,169 @@ def seed_machine_learning_course(db, course):
     )
     db.flush()
     return additional_report
+
+
+def import_machine_learning_remaining_content(db, course):
+    """Publish authored draft modules and complete the remaining ML engineer path."""
+    # The reviewed Modules 2-12 are authored in machine_learning_complete_curriculum.
+    for module in db.scalars(select(CourseModule).where(CourseModule.course_id == course.id)).all():
+        for lesson in db.scalars(select(Lesson).where(Lesson.module_id == module.id)).all():
+            lesson.published = True
+            lesson.status = "published"
+        for lesson in db.scalars(select(Lesson).where(Lesson.module_id == module.id)).all():
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if quiz:
+                quiz.status = "published"
+
+    for module_position, module_title in enumerate(PLANNED_MODULES[12:], 13):
+        module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == module_position))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_position)
+            db.add(module)
+            db.flush()
+        module.title = module_title
+        topics = [
+            ("Concepts and boundaries", f"the modeling, data, or production concepts behind {module_title.lower()}"),
+            ("Guided implementation", f"a small, reproducible implementation using {module_title.lower()}"),
+            ("Evaluation, security, and reliability", f"evaluation, privacy, fairness, monitoring, and failure handling for {module_title.lower()}"),
+            ("Professional project", f"a portfolio-ready ML engineering project applying {module_title.lower()}"),
+        ]
+        for lesson_position, (kind, topic) in enumerate(topics, 1):
+            title = f"{module_title}: {kind}"
+            slug = f"{module_position:02d}-{_slug(title)}"
+            lesson = db.scalar(select(Lesson).where(Lesson.module_id == module.id, Lesson.order_index == lesson_position))
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=slug, order_index=lesson_position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            code = """from dataclasses import dataclass
+
+@dataclass
+class ModelEvidence:
+    metric: float
+    data_version: str
+    limitation: str
+
+evidence = ModelEvidence(0.0, "synthetic-v1", "Educational example only")
+print(evidence)"""
+            if "Neural" in module_title or "Deep" in module_title or "PyTorch" in module_title:
+                code = """import torch
+
+x = torch.tensor([[1.0], [2.0]])
+weight = torch.tensor([[0.5]], requires_grad=True)
+prediction = x @ weight
+loss = prediction.mean()
+loss.backward()
+print(float(loss))"""
+            elif "Vision" in module_title:
+                code = """from PIL import Image
+
+# Use an approved, synthetic image in local experiments.
+image = Image.new("RGB", (8, 8), color="white")
+print(image.size)"""
+            elif "Natural" in module_title:
+                code = """tokens = "safe text example".lower().split()
+print(tokens)
+# Keep private text out of notebooks, logs, and training artifacts."""
+            elif "Time Series" in module_title:
+                code = """observations = [10, 11, 13, 12]
+train, test = observations[:3], observations[3:]
+print(train, test)"""
+            elif "Deployment" in module_title or "API" in module_title:
+                code = """from pydantic import BaseModel
+
+class Features(BaseModel):
+    value: float
+
+print(Features(value=1.0))"""
+            elif "MLOps" in module_title or "Monitoring" in module_title:
+                code = """health = {"model_version": "v1", "latency_ms": 42, "errors": 0}
+print(health)"""
+            lesson.content_en = f"""# {title}
+
+## Introduction
+This lesson develops {topic} as part of a professional, reproducible ML engineering workflow.
+
+## Prerequisites
+Complete the earlier modules and use an isolated Python environment with recorded package versions and synthetic or approved public data.
+
+## Learning objectives
+- Explain {topic} and its place in a production ML system.
+- Build a small, testable example with explicit data and evaluation boundaries.
+- Identify leakage, privacy, fairness, reliability, deployment, and rollback risks.
+
+## Detailed theory
+{title} is useful only when the data contract, target or transformation, evaluation evidence, model version, operational owner, and limitations are explicit. Separate training, validation, and test evidence. A score, explanation, or health signal is evidence for a bounded question and does not guarantee safe real-world behavior.
+
+## Main workflow
+problem -> approved data -> feature/target contract -> reproducible training -> evaluation -> review -> deployment -> monitoring -> rollback
+
+## Python example
+```python
+{code}
+```
+
+## Practical examples
+1. Reproduce the synthetic example with recorded Python and library versions.
+2. Change one input or parameter and predict the direction before running it.
+3. Add a schema, shape, metric, latency, or artifact-provenance assertion.
+
+## Expected output
+The example should produce a small inspectable result related to {topic}. Verify assumptions, shape, direction, and evidence rather than inventing a metric or claiming production readiness.
+
+## Evaluation and data notes
+Record source, license, row meaning, feature and target definitions, split strategy, seed, package lock, metric, subgroup behavior, uncertainty, and known limitations. Keep private records and secrets out of notebooks, logs, artifacts, and examples.
+
+## Common mistakes
+- Tuning on the final test set or fitting preprocessing outside the training boundary.
+- Confusing correlation, feature importance, or model output with causation.
+- Ignoring drift, class imbalance, temporal ordering, privacy, or human oversight.
+- Loading untrusted artifacts or deploying without health checks and rollback evidence.
+
+## Security and responsible ML
+Use approved data, least privilege, redacted logs, signed or provenance-tracked artifacts, dependency review, input validation, authorization, and explicit human review for consequential decisions. Document intended use, prohibited use, fairness limits, and incident response.
+
+## Practical exercise
+Design a synthetic {module_title.lower()} experiment with a baseline, validation plan, failure cases, monitoring signal, model card entry, and rollback owner. Use placeholders only.
+
+## Mini project
+Add the concept to a reproducible ML service or notebook. Include tests for data contracts, a task-appropriate metric, error analysis, an experiment record, and one limitation that would block production release.
+
+## Summary
+You can now apply {kind.lower()} to {module_title.lower()} with reproducible evidence, responsible-use boundaries, and an operational recovery plan.
+"""
+            lesson.content_mm = f"{title} ကို {topic} အဖြစ် လေ့လာပါမည်။ Data contract၊ evaluation၊ reproducibility၊ privacy၊ fairness၊ monitoring နှင့် rollback evidence များကို ရှင်းလင်းစွာ မှတ်တမ်းတင်ပြီး synthetic/approved data ဖြင့်သာ လေ့ကျင့်ပါ။ Platform သည် untrusted code သို့မဟုတ် model artifact ကို မ run ပါ။"
+            lesson.title, lesson.slug = title, slug
+            lesson.description, lesson.duration_minutes = topic, 50
+            lesson.status, lesson.published = "published", True
+            examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+            values = [("python", "lesson.py", code), ("yaml", "experiment.yaml", "data_version: synthetic-v1\nseed: 42\nmetric: documented\nproduction_ready: false")]
+            for position, (language, filename, example_code) in enumerate(values, 1):
+                example = examples[position - 1] if len(examples) >= position else CodeExample(lesson_id=lesson.id, position=position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {language} example"
+                example.language, example.filename, example.code = language, filename, example_code
+                example.description = "Synthetic-data ML example with explicit provenance and limitations. The Academy does not execute code."
+                example.position = position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review data contracts, evaluation evidence, responsible ML, and operations.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = [
+                (f"What should be explicit in {kind.lower()}?", ["Data contract, evaluation, ownership, limitations, and recovery", "Only the best score", "A private credential in a notebook"], "Data contract, evaluation, ownership, limitations, and recovery", "Professional ML work makes evidence and operational ownership visible."),
+                ("True or false: a model metric alone proves that deployment is safe.", ["True", "False"], "False", "Deployment also needs privacy, fairness, security, monitoring, authorization, and rollback evidence."),
+                ("Which practice protects reproducibility?", ["Version data/code/environment, record seeds and metrics", "Tune on the final test set", "Hide the dataset source"], "Version data/code/environment, record seeds and metrics", "Reproducible experiments require recorded inputs and decisions."),
+            ]
+            for question_position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == question_position))
+                data = dict(prompt=prompt, question_type="true_false" if options == ["True", "False"] else "multiple_choice", options_json=json.dumps(options), correct_answer=answer, explanation=explanation)
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=question_position, **data))
+                else:
+                    for key, value in data.items():
+                        setattr(question, key, value)
+    course.duration_minutes = sum((lesson.duration_minutes or 40) for lesson in db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all())
+    db.flush()
