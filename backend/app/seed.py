@@ -64,7 +64,7 @@ from .python_ai_course_content import import_python_ai_remaining_content, seed_p
 from .react_course_content import import_react_remaining_content, seed_react_course
 from .react_native_course_content import import_react_native_remaining_content, seed_react_native_course
 from .redis_course_content import import_redis_remaining_content, seed_redis_course
-from .rust_course_content import seed_rust_course
+from .rust_course_content import import_rust_remaining_content, seed_rust_course
 from .secure_coding_course_content import seed_secure_coding_course
 from .spring_boot_course_content import seed_spring_boot_course
 from .sql_course_content import seed_sql_course
@@ -645,6 +645,7 @@ def main():
         if rust_course:
             rust_course.category_id = categories["programming-languages"].id
             seed_rust_course(db, rust_course)
+            import_rust_remaining_content(db, rust_course)
         secure_coding_course = db.scalar(select(Course).where(Course.slug == "secure-coding"))
         if secure_coding_course:
             secure_coding_course.category_id = categories["cybersecurity"].id

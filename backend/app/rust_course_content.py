@@ -165,3 +165,151 @@ def seed_rust_course(db, course):
                 for key, value in values.items():
                     setattr(row, key, value)
     db.flush()
+
+
+def import_rust_remaining_content(db, course):
+    """Complete the planned 40-module Rust curriculum idempotently."""
+    lesson_kinds = [
+        ("Concepts and compiler boundaries", "the type, ownership, memory, and systems concepts behind"),
+        ("Guided implementation", "a typed, tested Rust implementation for"),
+        ("Safety, performance, and operations", "error handling, concurrency, security, performance, and deployment concerns for"),
+        ("Professional systems project", "a portfolio-ready systems project applying"),
+    ]
+    for module_position, module_title in enumerate(PLANNED_MODULES[1:], 2):
+        module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == module_position))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_position)
+            db.add(module)
+            db.flush()
+        module.title = module_title
+        existing = list(db.scalars(select(Lesson).where(Lesson.module_id == module.id).order_by(Lesson.order_index, Lesson.id)).all())
+        target_count = max(4, len(existing))
+        for lesson_position in range(1, target_count + 1):
+            lesson = existing[lesson_position - 1] if lesson_position <= len(existing) else None
+            kind, focus = lesson_kinds[(lesson_position - 1) % len(lesson_kinds)]
+            title = lesson.title if lesson else f"{module_title}: {kind}"
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=f"{module_position:02d}-{_slug(title)}", order_index=lesson_position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            if not lesson.content_en or not lesson.content_en.strip():
+                if "Async" in module_title or "Tokio" in module_title or "Concurrency" in module_title:
+                    code = "use tokio::time::{sleep, Duration};\n\n#[tokio::main]\nasync fn main() {\n    sleep(Duration::from_millis(1)).await;\n    println!(\"safe async task\");\n}"
+                    language = "rust"
+                elif "Axum" in module_title or "API" in module_title or "Web" in module_title:
+                    code = "use axum::{routing::get, Router};\n\nasync fn health() -> &'static str { \"ok\" }\n\nlet app = Router::new().route(\"/health\", get(health));"
+                    language = "rust"
+                elif "PostgreSQL" in module_title or "Database" in module_title:
+                    code = "let user_id: i64 = \"42\".parse()?;\nprintln!(\"query user {user_id} with a parameterized statement\");"
+                    language = "rust"
+                elif "WebAssembly" in module_title or "FFI" in module_title or "unsafe" in module_title.lower():
+                    code = "// Keep unsafe or FFI code behind a small reviewed boundary.\nfn safe_wrapper(input: &[u8]) -> usize { input.len() }\nprintln!(\"{}\", safe_wrapper(b\"demo\"));"
+                    language = "rust"
+                elif "Docker" in module_title or "CI/CD" in module_title or "Production" in module_title:
+                    code = "cargo fmt --check\ncargo clippy -- -D warnings\ncargo test --locked\n# Keep deployment credentials in the CI secret manager."
+                    language = "bash"
+                else:
+                    code = "#[derive(Debug)]\nstruct Lesson { title: String }\n\nfn main() {\n    let lesson = Lesson { title: String::from(\"Rust systems\") };\n    println!(\"{lesson:?}\");\n}"
+                    language = "rust"
+                lesson.content_en = f"""# {title}
+
+## Introduction
+This lesson develops {focus} {module_title.lower()} through a safe, reproducible Cargo workflow.
+
+## Learning objectives
+- Explain the type, ownership, compiler, concurrency, or systems boundary involved.
+- Build a small typed Rust example with explicit `Result`/`Option` and cleanup behavior.
+- Verify compiler diagnostics, tests, security, performance, and deployment evidence.
+
+## Prerequisites
+Complete Module 1 and earlier Rust lessons. Use a disposable Cargo project, a pinned toolchain, and approved local or isolated execution.
+
+## Detailed theory
+{focus.capitalize()} is reliable only when ownership, borrowing, lifetimes, error boundaries, resource cleanup, dependency versions, input validation, and operational ownership are explicit. Rust memory safety does not automatically provide authentication, authorization, business correctness, or safe dependency choices. Keep secrets and untrusted execution outside production services.
+
+## Rust example
+```{language}
+{code}
+```
+
+## Step-by-step workflow
+1. Define types, ownership, input/output contracts, failure cases, and resource lifetime.
+2. Implement the smallest safe version with `Result`, `Option`, and explicit validation.
+3. Run `cargo fmt`, `cargo check`, `cargo clippy`, and focused tests; read the first diagnostic.
+4. Test concurrency, cancellation, timeouts, malformed input, permissions, and cleanup where relevant.
+5. Review dependencies, lockfile, unsafe/FFI boundaries, memory/latency budget, and observability.
+6. Check reproducible builds, secrets, deployment, monitoring, staged rollout, and rollback before release.
+
+## Expected result
+The example should compile in an approved local or isolated environment and produce an inspectable typed result. Verify errors, ownership, resource cleanup, and assumptions rather than copying output blindly.
+
+## Common compiler and systems mistakes
+- Moving a value unexpectedly, overlapping mutable and immutable borrows, or hiding a lifetime problem.
+- Ignoring `Result`/`Option`, panicking on untrusted input, or using unbounded memory/work.
+- Treating memory safety as authorization or exposing secrets through logs and configuration.
+- Using `unsafe`, FFI, dependencies, or async tasks without a reviewed boundary and cleanup plan.
+
+## Safety, performance, and operations
+Use safe Rust by default, reviewed minimal unsafe blocks, pinned dependencies, `cargo audit`, tests, timeouts, cancellation, least privilege, TLS, redacted logs, metrics, resource limits, backups, and rollback triggers. Measure before optimizing.
+
+## Practical exercise
+Design an isolated {module_title.lower()} experiment with a type/error contract, expected result, compiler checks, security control, resource budget, test matrix, and rollback plan.
+
+## Mini project
+Build a small Cargo service or CLI with typed input, explicit errors, tests, structured logs, dependency checks, and a production deployment checklist.
+
+## Summary
+You can now apply {focus} {module_title.lower()} with explicit compiler, memory, safety, security, and operational boundaries.
+"""
+            if not lesson.content_mm or not lesson.content_mm.strip():
+                lesson.content_mm = f"{title}\n\nဤသင်ခန်းစာတွင် {module_title} အတွက် {focus} ကို Rust/Cargo workflow ဖြင့် လေ့လာမည်။ Type၊ ownership၊ borrowing၊ error handling၊ test၊ dependency၊ security၊ resource limit နှင့် deployment ကို ရှင်းလင်းစွာ သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nDisposable Cargo project ဖြင့် feature တစ်ခုတည်ဆောက်ပြီး expected result၊ compiler checks၊ security control၊ test matrix၊ resource budget နှင့် rollback plan ထည့်ပါ။"
+            lesson.title, lesson.slug = title, lesson.slug or f"{module_position:02d}-{_slug(title)}"
+            lesson.description, lesson.duration_minutes = f"{focus} {module_title.lower()}", 55
+            lesson.status, lesson.published = "published", True
+            examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+            example_values = [("rust", "main.rs", "#[derive(Debug)]\nstruct ResultRow { value: String }\n\nfn main() {\n    println!(\"{:?}\", ResultRow { value: String::from(\"safe demo\") });\n}"), ("text", "verification.txt", "Verify ownership, Result/Option handling, tests, dependency lockfile, input validation, resource limits, secrets, and rollback evidence.")]
+            for position, (example_language, filename, example_code) in enumerate(example_values, 1):
+                example = examples[position - 1] if len(examples) >= position else CodeExample(lesson_id=lesson.id, position=position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {example_language} example"
+                example.language, example.filename, example.code = example_language, filename, example_code
+                example.description = "Safe Rust example with local placeholders; the Academy does not compile arbitrary student code."
+                example.position = position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review Rust types, ownership, errors, compiler checks, security, concurrency, and deployment boundaries.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = [
+                (f"What should be explicit before shipping {module_title.lower()}?", ["Type/error contract, ownership, security, tests, owner, and rollback", "Only a successful compile", "A secret in source code"], "Type/error contract, ownership, security, tests, owner, and rollback", "Professional Rust work makes compiler, runtime, and operational boundaries visible."),
+                ("True or false: Rust's borrow checker replaces authentication and authorization.", ["True", "False"], "False", "Memory safety and access authorization are different boundaries."),
+                ("Which practice improves Rust reproducibility?", ["Pinned toolchain/dependencies, lockfile, fmt, clippy, tests, and versioned builds", "Ignoring compiler warnings and committing credentials", "Changing production dependencies without review"], "Pinned toolchain/dependencies, lockfile, fmt, clippy, tests, and versioned builds", "Reproducible systems need explicit toolchain, dependency, and test evidence."),
+                ("What belongs at a Rust service boundary?", ["Input validation, timeouts, authorization, safe errors, metrics, and cleanup", "Unbounded work and secrets in logs", "Unsafe code everywhere"], "Input validation, timeouts, authorization, safe errors, metrics, and cleanup", "Rust safety helps, but service boundaries still need application and operational controls."),
+            ]
+            for question_position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == question_position))
+                data = {"prompt": prompt, "question_type": "true_false" if options == ["True", "False"] else "multiple_choice", "options_json": json.dumps(options), "correct_answer": answer, "explanation": explanation}
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=question_position, **data))
+                else:
+                    for key, value in data.items():
+                        setattr(question, key, value)
+    db.flush()
+    all_lessons = list(db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all())
+    for lesson in all_lessons:
+        examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+        if len(examples) < 2:
+            db.add(CodeExample(lesson_id=lesson.id, title=f"{lesson.title} verification", language="text", filename="verification.txt", code="Verify ownership, Result/Option handling, tests, dependency lockfile, input validation, resource limits, secrets, and rollback evidence.", description="Safe Rust verification checklist.", position=2))
+        quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+        if quiz:
+            questions = list(db.scalars(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id).order_by(QuizQuestion.position, QuizQuestion.id)).all())
+            while len(questions) < 4:
+                position = len(questions) + 1
+                db.add(QuizQuestion(quiz_id=quiz.id, position=position, prompt="Which evidence supports a professional Rust release?", question_type="multiple_choice", options_json=json.dumps(["Compiler checks, tests, dependency review, secure configuration, monitoring, and rollback evidence", "Only a successful local run", "A credential committed to source"]), correct_answer="Compiler checks, tests, dependency review, secure configuration, monitoring, and rollback evidence", explanation="Rust releases need reproducible, safe, tested, and observable evidence."))
+                questions.append(True)
+        lesson.status, lesson.published = "published", True
+    course.status, course.published = "published", True
+    course.duration_minutes = sum((lesson.duration_minutes or 55) for lesson in all_lessons)
+    db.flush()
