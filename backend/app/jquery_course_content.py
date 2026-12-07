@@ -172,15 +172,29 @@ def import_jquery_remaining_content(db, course):
         for lesson in lessons:
             lesson.status, lesson.published = "published", True
             examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
-            for duplicate in examples[2:]:
+            for duplicate in examples[3:]:
                 db.delete(duplicate)
-            while len(examples) < 2:
+            while len(examples) < 3:
                 position = len(examples) + 1
                 if position == 1:
-                    db.add(CodeExample(lesson_id=lesson.id, title=f"{lesson.title} verification", language="text", filename="verification.txt", code="Checklist:\n- Test keyboard and empty states.\n- Confirm untrusted values render as text.\n- Verify success and failure behavior.", description="A review checklist for the lesson example.", position=position))
+                    db.add(CodeExample(lesson_id=lesson.id, title=f"{lesson.title} — Beginner", language="jquery", filename="app.js", code="$(function () {\n  $(\"#demo\").text(\"jQuery is ready\");\n});", description="Beginner explanation: wait for the document, select one known element, and update its text. Expected result: the #demo element displays a safe message. Practice: change the selector and test what happens when the element is missing.", position=position))
                 else:
-                    db.add(CodeExample(lesson_id=lesson.id, title=f"{lesson.title} practice", language="jquery", filename="practice.js", code="$(function () {\n  $(\"#demo\").trigger(\"focus\");\n});", description="A small local practice example for the lesson.", position=position))
+                    level = "Intermediate" if position == 2 else "Advanced"
+                    code = "$(function () {\n  const $root = $(\"[data-course-root]\");\n  $root.on(\"click.jqueryCourse\", \"[data-action='toggle']\", function () {\n    $(this).closest(\"[data-course-root]\").toggleClass(\"is-open\");\n  });\n});" if position == 2 else "$(function () {\n  const $root = $(\"[data-course-root]\");\n  $root.off(\"click.jqueryCourse\").on(\"click.jqueryCourse\", \"[data-action='load']\", function () {\n    const $status = $root.find(\"[data-status]\").text(\"Loading…\");\n    $.ajax({ url: \"/api/courses\", method: \"GET\" })\n      .done(function (data) { $status.text(\"Loaded \" + (data.items || []).length + \" courses\"); })\n      .fail(function () { $status.text(\"Unable to load courses\"); });\n  });\n});"
+                    explanation = "Intermediate explanation: use a stable data boundary and a namespaced delegated event so dynamic children keep working and cleanup is possible." if position == 2 else "Advanced explanation: combine delegated events with an explicit AJAX loading, success, and failure lifecycle. Validate response data before rendering it and keep untrusted values in text()."
+                    db.add(CodeExample(lesson_id=lesson.id, title=f"{lesson.title} — {level}", language="jquery", filename="practice.js" if position == 2 else "advanced.js", code=code, description=f"{level} explanation: {explanation} Expected result: the component changes only inside its root and reports a predictable state. Practice: add keyboard support, reduced-motion behavior, and a test for an empty response.", position=position))
                 examples.append(None)
+            db.flush()
+            examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+            examples[0].title = f"{lesson.title} — Beginner"
+            examples[0].description = "Beginner explanation: start with one selector and one visible result. The ready handler runs after the document can be queried; text() inserts a value as text instead of interpreting it as HTML. Expected result: the selected element changes safely. Practice: alter the selector and test an empty collection."
+            examples[0].position = 1
+            examples[1].title = f"{lesson.title} — Intermediate"
+            examples[1].description = "Intermediate explanation: use a stable data boundary, a small traversal, and a namespaced handler. This keeps dynamic UI behavior testable and makes cleanup explicit. Expected result: repeated initialization does not duplicate events. Practice: add keyboard support and an empty state."
+            examples[1].position = 2
+            examples[2].title = f"{lesson.title} — Advanced"
+            examples[2].description = "Advanced explanation: compose the jQuery behavior with loading, success, failure, accessibility, security, and cleanup states. Validate response data, render untrusted values with text(), and protect state-changing requests server-side. Expected result: predictable behavior under slow, empty, and failed requests. Practice: add a reduced-motion branch and an automated browser test."
+            examples[2].position = 3
             quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
             if not quiz:
                 quiz = LessonQuiz(lesson_id=lesson.id, title=f"{lesson.title} knowledge check", explanation="Review the explanation and retry after studying missed concepts.", status="published")

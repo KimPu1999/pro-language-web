@@ -8,7 +8,7 @@ class LanguageOut(BaseModel):
 class CategoryOut(BaseModel):
     model_config=ConfigDict(from_attributes=True); id: UUID; name: str; slug: str
 class ExampleOut(BaseModel):
-    model_config=ConfigDict(from_attributes=True); id: UUID; title: str; language: str; code: str
+    model_config=ConfigDict(from_attributes=True); id: UUID; title: str; language: str; code: str; filename: str|None = None; position: int = 0; description: str = ""
 class SyntaxReferenceExampleOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: UUID; example_number: int; title: str; code: str; language: str; difficulty: str = "beginner"; description: str = ""; setup: str = ""; sample_input: str = ""; expected_output: str = ""; explanation: str = ""; common_mistakes: str = ""; verification_steps: str = ""; translation_status: str = "missing"

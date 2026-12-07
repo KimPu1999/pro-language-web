@@ -21,10 +21,13 @@ def test_jquery_full_curriculum_is_published_and_idempotent(client):
         assert len(lessons) == 7 + (len(MODULES) - 1) * 4
         assert all(len(module.lessons) >= 4 for module in modules[1:])
         assert all(lesson.published and lesson.status == "published" and lesson.content_en and lesson.content_mm for lesson in lessons)
-        assert db.query(CodeExample).join(Lesson).join(CourseModule).filter(CourseModule.course_id == course.id).count() >= len(lessons) * 2
+        examples = db.query(CodeExample).join(Lesson).join(CourseModule).filter(CourseModule.course_id == course.id).all()
+        assert len(examples) >= len(lessons) * 3
+        assert all(example.description and len(example.description) >= 50 for example in examples)
         assert db.query(LessonQuiz).join(Lesson).join(CourseModule).filter(CourseModule.course_id == course.id).count() == len(lessons)
         assert db.query(QuizQuestion).join(LessonQuiz).join(Lesson).join(CourseModule).filter(CourseModule.course_id == course.id).count() >= len(lessons) * 4
 
         import_jquery_remaining_content(db, course)
         db.commit()
         assert db.query(Lesson).join(CourseModule).filter(CourseModule.course_id == course.id).count() == len(lessons)
+        assert db.query(CodeExample).join(Lesson).join(CourseModule).filter(CourseModule.course_id == course.id).count() == len(lessons) * 3
