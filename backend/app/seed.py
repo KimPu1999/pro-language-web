@@ -28,7 +28,7 @@ from .machine_learning_course_content import seed_machine_learning_course
 from .microsoft_azure_course_content import seed_microsoft_azure_course
 from .cpp_course_content import seed_cpp_course
 from .html_course_content import seed_html_course
-from .css_course_content import seed_css_course
+from .css_course_content import import_css_remaining_content, seed_css_course
 from .javascript_course_content import seed_javascript_course
 from .python_course_content import seed_python_course
 from .java_course_content import seed_java_course
@@ -438,6 +438,7 @@ def main():
         css_course = db.scalar(select(Course).where(Course.slug == "css"))
         if css_course:
             seed_css_course(db, css_course)
+            import_css_remaining_content(db, css_course)
         javascript_course = db.scalar(select(Course).where(Course.slug == "javascript"))
         if javascript_course:
             seed_javascript_course(db, javascript_course)

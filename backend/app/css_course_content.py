@@ -178,3 +178,90 @@ def seed_css_course(db, course):
                 else:
                     for key, value in values.items(): setattr(q, key, value)
     course.duration_minutes = sum(x.duration_minutes or 30 for x in authored); db.flush()
+
+
+def import_css_remaining_content(db, course):
+    """Expand the short foundation modules into a complete published track."""
+    target_modules = list(range(2, 23)) + [24]
+    for module_index in target_modules:
+        module = db.scalar(select(CourseModule).where(
+            CourseModule.course_id == course.id,
+            CourseModule.order_index == module_index,
+        ))
+        if not module:
+            continue
+        existing = list(db.scalars(select(Lesson).where(
+            Lesson.module_id == module.id,
+        ).order_by(Lesson.order_index)).all())
+        desired_count = 4
+        for lesson_index in range(len(existing) + 1, desired_count + 1):
+            title = f"{module.title}: Practice {lesson_index}"
+            topic = f"{module.title.lower()} through a practical responsive component"
+            html = (
+                f'<section class="css-practice"><h2>{module.title}</h2>'
+                f'<p>Practice {lesson_index}: clear, responsive, accessible CSS.</p></section>'
+            )
+            css = (
+                ".css-practice {\n"
+                "  width: min(92%, 48rem);\n"
+                "  margin-inline: auto;\n"
+                "  padding: clamp(1rem, 4vw, 2rem);\n"
+                "  color: #172033;\n"
+                "  background: #eef2ff;\n"
+                "  border-radius: 1rem;\n"
+                "}\n"
+                ".css-practice:focus-within { outline: 3px solid #fbbf24; }"
+            )
+            theory = (
+                f"This practice lesson applies {topic}. Start with semantic markup, "
+                "choose a focused selector, test narrow and wide viewports, and verify "
+                "keyboard focus, contrast, and reduced-motion behavior."
+            )
+            slug = f"{module_index:02d}-{_slug(title)}"
+            lesson = Lesson(
+                module_id=module.id, title=title, slug=slug,
+                order_index=lesson_index, content_en="", content_mm="",
+            )
+            db.add(lesson)
+            db.flush()
+            lesson.content_en = _content(
+                title, topic, html, css, theory,
+                ".css-practice { property: value; }",
+                "ဒီ practice lesson တွင် semantic HTML၊ responsive CSS နှင့် accessibility ကို လေ့ကျင့်ပါမည်။",
+                f"Complete the earlier lessons in Module {module_index}.",
+                "Continue to the next lesson or module.",
+            )
+            lesson.content_mm = (
+                f"{title} ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\n"
+                "Semantic HTML၊ responsive layout၊ keyboard focus နှင့် contrast ကို စစ်ဆေးပါ။"
+            )
+            lesson.description, lesson.duration_minutes = theory, 30
+            lesson.status, lesson.published = "published", True
+            examples = [
+                ("HTML structure", "html", "index.html", html, "Semantic markup for the CSS preview."),
+                ("CSS stylesheet", "css", "styles.css", css, "Responsive stylesheet for the CSS preview."),
+            ]
+            for position, (label, language, filename, code, description) in enumerate(examples, 1):
+                db.add(CodeExample(
+                    lesson_id=lesson.id, title=f"{title} — {label}", language=language,
+                    filename=filename, code=code, description=description, position=position,
+                ))
+            quiz = LessonQuiz(
+                lesson_id=lesson.id, title=f"{title} knowledge check",
+                explanation="Review selectors, responsive behavior, accessibility, and maintainability.",
+                status="published",
+            )
+            db.add(quiz)
+            db.flush()
+            for position, (prompt, options, answer, explanation) in enumerate(_questions(title, topic), 1):
+                db.add(QuizQuestion(
+                    quiz_id=quiz.id, position=position, prompt=prompt,
+                    question_type="true_false" if options == ["True", "False"] else "multiple_choice",
+                    options_json=json.dumps(options), correct_answer=answer,
+                    explanation=explanation,
+                ))
+    course.duration_minutes = sum(
+        lesson.duration_minutes or 30
+        for lesson in db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all()
+    )
+    db.flush()
