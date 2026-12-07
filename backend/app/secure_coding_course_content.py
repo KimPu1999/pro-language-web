@@ -173,3 +173,154 @@ def seed_secure_coding_course(db, course):
                 for key, value in values.items():
                     setattr(row, key, value)
     db.flush()
+
+
+def import_secure_coding_remaining_content(db, course):
+    """Complete the planned 40-module Secure Coding curriculum idempotently."""
+    lesson_kinds = [
+        ("Threat and trust boundaries", "the assets, actors, data flows, and trust concepts behind"),
+        ("Guided secure implementation", "a typed, defensive implementation for"),
+        ("Testing, review, and operations", "verification, dependency, monitoring, and incident concerns for"),
+        ("Professional security project", "a portfolio-ready secure software project applying"),
+    ]
+    for module_position, module_title in enumerate(PLANNED_MODULES[1:], 2):
+        module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == module_position))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_position)
+            db.add(module)
+            db.flush()
+        module.title = module_title
+        existing = list(db.scalars(select(Lesson).where(Lesson.module_id == module.id).order_by(Lesson.order_index, Lesson.id)).all())
+        target_count = max(4, len(existing))
+        for lesson_position in range(1, target_count + 1):
+            lesson = existing[lesson_position - 1] if lesson_position <= len(existing) else None
+            kind, focus = lesson_kinds[(lesson_position - 1) % len(lesson_kinds)]
+            title = lesson.title if lesson else f"{module_title}: {kind}"
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=f"{module_position:02d}-{_slug(title)}", order_index=lesson_position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            if not lesson.content_en or not lesson.content_en.strip():
+                if "JavaScript" in module_title or "React" in module_title or "TypeScript" in module_title:
+                    code = "const safeLabel = String(input).slice(0, 80);\nreturn <span>{safeLabel}</span>;\n// Keep authorization on the server."
+                    language = "tsx"
+                elif "Python" in module_title or "FastAPI" in module_title:
+                    code = "from pydantic import BaseModel, Field\n\nclass Search(BaseModel):\n    q: str = Field(min_length=1, max_length=80)"
+                    language = "python"
+                elif "PHP" in module_title or "Laravel" in module_title:
+                    code = "$value = filter_input(INPUT_POST, 'value', FILTER_UNSAFE_RAW);\n// Validate, authorize, and escape for the exact output context."
+                    language = "php"
+                elif "Java" in module_title or "Spring" in module_title:
+                    code = "record SearchRequest(@NotBlank @Size(max = 80) String query) {}\n// Enforce authorization at the service boundary."
+                    language = "java"
+                elif "C/C++" in module_title or "Rust" in module_title:
+                    code = "// Validate length and ownership before using external input.\nif (input.size() > MAX_INPUT) return Err(\"too large\");"
+                    language = "rust"
+                elif "Dependency" in module_title or "Supply Chain" in module_title or "CI/CD" in module_title:
+                    code = "npm ci\nnpm audit --audit-level=high\n# Review lockfile changes and keep CI credentials in the secret manager."
+                    language = "bash"
+                else:
+                    code = "def authorize(principal, resource):\n    return principal is not None and resource.owner_id == principal.id\n\nassert authorize(current_user, owned_resource)"
+                    language = "python"
+                lesson.content_en = f"""# {title}
+
+## Introduction
+This lesson develops {focus} {module_title.lower()} through authorized, synthetic secure coding practice.
+
+## Learning objectives
+- Explain the asset, actor, trust boundary, vulnerability cause, or defensive control involved.
+- Build a typed and context-appropriate mitigation without executing a real attack.
+- Produce tests, review evidence, residual risk, and operational response notes.
+
+## Prerequisites
+Complete Module 1 and earlier Secure Coding lessons. Use synthetic data, static examples, and an authorized local or isolated lab only.
+
+## Detailed theory
+{focus.capitalize()} is reliable only when assets, actors, entry points, identity, object scope, dangerous sinks, mitigations, and evidence are explicit. Client validation does not authorize a request. One encoder does not secure every output context. A scanner result does not prove an application secure. Keep vulnerable snippets non-executable and route real findings through authorized disclosure or incident processes.
+
+## Secure coding example
+```{language}
+{code}
+```
+
+## Step-by-step workflow
+1. Identify assets, actors, entry points, trust boundaries, data flows, and impact.
+2. Classify the exact context: HTML, SQL, shell, URL, file, API, identity, or dependency.
+3. Apply validation, encoding, parameterization, authorization, least privilege, or secure configuration at the server boundary.
+4. Add positive, negative, cross-user, regression, dependency, and abuse-case tests.
+5. Verify safe errors, redacted logs, secret handling, monitoring, response owner, and recovery.
+6. Document residual risk, evidence, affected versions, and limitations before release.
+
+## Expected secure behavior
+Malformed input is rejected, unauthorized access is denied without unnecessary disclosure, data remains separate from commands or markup, dependencies are reviewed, and logs contain useful evidence without secrets.
+
+## Common mistakes
+- Treating client controls, hidden UI, CORS, or a route name as authorization.
+- Using context-inappropriate escaping, concatenating commands, or trusting unvalidated serialized data.
+- Logging passwords/tokens, committing secrets, ignoring dependency changes, or granting broad privileges.
+- Claiming a static scan or one passing test proves complete security.
+
+## Testing, review, and operations
+Use typed contracts, allowlists, parameterized queries, framework safe defaults, secure secret managers, least privilege, dependency pinning and review, SAST/DAST where authorized, regression tests, redacted security logs, alert ownership, incident playbooks, and rollback triggers. Test both allow and deny paths.
+
+## Practical exercise
+Design an authorized synthetic {module_title.lower()} review with an asset/threat map, vulnerable static snippet, secure fix, test matrix, evidence, residual risk, and incident or rollback plan.
+
+## Mini project
+Build a secure endpoint or code review package with threat model, validation, authentication/authorization, safe output, dependency/configuration checks, tests, monitoring, and disclosure boundaries.
+
+## Summary
+You can now apply {focus} {module_title.lower()} with explicit vulnerability cause, mitigation, evidence, scope, and operational boundaries.
+"""
+            if not lesson.content_mm or not lesson.content_mm.strip():
+                lesson.content_mm = f"{title}\n\nဤသင်ခန်းစာတွင် {module_title} အတွက် {focus} ကို authorized synthetic lab ဖြင့် လေ့လာမည်။ Asset၊ actor၊ trust boundary၊ validation၊ encoding၊ authentication၊ authorization၊ secrets၊ dependency၊ test evidence နှင့် residual risk ကို သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nVulnerable static snippet တစ်ခုကို secure fix ပြောင်းပြီး positive/negative/authorization/regression test၊ evidence၊ limitation နှင့် incident/rollback plan ထည့်ပါ။"
+            lesson.title, lesson.slug = title, lesson.slug or f"{module_position:02d}-{_slug(title)}"
+            lesson.description, lesson.duration_minutes = f"{focus} {module_title.lower()}", 55
+            lesson.status, lesson.published = "published", True
+            examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+            example_values = [("python", "secure_example.py", "def authorize(principal, resource):\n    return principal is not None and resource.owner_id == principal.id\n\nassert authorize(current_user, owned_resource)"), ("text", "verification.txt", "Verify input boundary, exact output context, authentication, object authorization, secrets, dependencies, regression evidence, logging, and residual risk.")]
+            for position, (example_language, filename, example_code) in enumerate(example_values, 1):
+                example = examples[position - 1] if len(examples) >= position else CodeExample(lesson_id=lesson.id, position=position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {example_language} example"
+                example.language, example.filename, example.code = example_language, filename, example_code
+                example.description = "Static secure coding example with synthetic placeholders; the Academy does not execute vulnerable code or target public systems."
+                example.position = position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review trust boundaries, secure fixes, authorization, evidence, residual risk, and responsible scope.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = [
+                (f"What should be explicit before shipping {module_title.lower()}?", ["Assets, trust boundaries, mitigation, authorization, evidence, owner, and rollback", "Only a passing scanner", "A secret in client code"], "Assets, trust boundaries, mitigation, authorization, evidence, owner, and rollback", "Professional secure development makes security properties and evidence reviewable."),
+                ("True or false: client-side validation replaces server-side authorization.", ["True", "False"], "False", "Clients are untrusted; authorization must be enforced server-side for each object and action."),
+                ("Which practice improves secure software reliability?", ["Context-specific controls, regression tests, dependency review, least privilege, and monitoring", "One generic encoder for every context", "Logging passwords for debugging"], "Context-specific controls, regression tests, dependency review, least privilege, and monitoring", "Security requires controls matched to context and evidence across the lifecycle."),
+                ("What should a vulnerability finding include?", ["Cause, impact, scope, secure fix, evidence, residual risk, and authorized disclosure path", "A claim of complete security", "An attack against a public target"], "Cause, impact, scope, secure fix, evidence, residual risk, and authorized disclosure path", "Responsible security work communicates evidence, limitations, and scope."),
+            ]
+            for question_position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == question_position))
+                data = {"prompt": prompt, "question_type": "true_false" if options == ["True", "False"] else "multiple_choice", "options_json": json.dumps(options), "correct_answer": answer, "explanation": explanation}
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=question_position, **data))
+                else:
+                    for key, value in data.items():
+                        setattr(question, key, value)
+    db.flush()
+    all_lessons = list(db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all())
+    for lesson in all_lessons:
+        examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+        if len(examples) < 2:
+            db.add(CodeExample(lesson_id=lesson.id, title=f"{lesson.title} verification", language="text", filename="verification.txt", code="Verify input boundary, exact output context, authentication, object authorization, secrets, dependencies, regression evidence, logging, and residual risk.", description="Static secure coding verification checklist.", position=2))
+        quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+        if quiz:
+            questions = list(db.scalars(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id).order_by(QuizQuestion.position, QuizQuestion.id)).all())
+            while len(questions) < 4:
+                position = len(questions) + 1
+                db.add(QuizQuestion(quiz_id=quiz.id, position=position, prompt="Which evidence supports a professional secure coding release?", question_type="multiple_choice", options_json=json.dumps(["Threat model, context-specific controls, tests, dependency review, monitoring, and rollback evidence", "Only a scanner screenshot", "A credential committed to source"]), correct_answer="Threat model, context-specific controls, tests, dependency review, monitoring, and rollback evidence", explanation="Secure releases need reproducible, scoped, tested, and observable evidence."))
+                questions.append(True)
+        lesson.status, lesson.published = "published", True
+    course.status, course.published = "published", True
+    course.duration_minutes = sum((lesson.duration_minutes or 55) for lesson in all_lessons)
+    db.flush()
