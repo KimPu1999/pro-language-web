@@ -1,4 +1,4 @@
-"""Authored Flutter/Dart vertical slice for the idempotent catalog seed."""
+"""Authored Flutter/Dart curriculum for the idempotent catalog seed."""
 import json
 import re
 
@@ -189,5 +189,165 @@ def seed_flutter_course(db, course):
             else:
                 for key, value in values.items():
                     setattr(question_row, key, value)
+    db.flush()
+
+
+def import_flutter_remaining_content(db, course):
+    """Expand Modules 2-40 into a complete, published Flutter curriculum."""
+    for module_index, module_title in enumerate(PLANNED_MODULES, 1):
+        if module_index == 1:
+            continue
+        module = db.scalar(select(CourseModule).where(
+            CourseModule.course_id == course.id,
+            CourseModule.order_index == module_index,
+        ))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_index)
+            db.add(module)
+            db.flush()
+        topic = module_title.lower()
+        specs = [
+            (f"{module_title}: Foundations", f"{topic}, boundaries, concepts, and design decisions"),
+            (f"{module_title}: Implementation", f"implementing {topic} with typed Dart and Flutter code"),
+            (f"{module_title}: Testing and Security", f"testing, validation, accessibility, and security for {topic}"),
+            (f"{module_title}: Production Practice", f"performance, release, observability, and recovery for {topic}"),
+        ]
+        for position, (title, lesson_topic) in enumerate(specs, 1):
+            slug = f"{module_index:02d}-{_slug(title)}"
+            lesson = db.scalar(select(Lesson).where(
+                Lesson.module_id == module.id,
+                Lesson.order_index == position,
+            ))
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=slug,
+                                order_index=position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            dart_code = (
+                "import 'package:flutter/material.dart';\n\n"
+                "class LearningScreen extends StatelessWidget {\n"
+                "  const LearningScreen({super.key});\n\n"
+                "  @override\n"
+                "  Widget build(BuildContext context) {\n"
+                f"    return const Scaffold(body: Center(child: Text('{_slug(lesson_topic)}')));\n"
+                "  }\n"
+                "}"
+            )
+            config_code = (
+                "name: flutter_learning\n"
+                "environment:\n"
+                "  sdk: '>=3.0.0 <4.0.0'\n"
+                "dependencies:\n"
+                "  flutter:\n"
+                "    sdk: flutter\n"
+            )
+            theory = (
+                f"This lesson applies {lesson_topic}. Keep widgets composable, state at "
+                "the smallest owning scope, and platform or API boundaries explicit. Test "
+                "narrow layouts, text scaling, loading/error/empty states, lifecycle cleanup, "
+                "and server-side authorization. Never place private service credentials in a client app."
+            )
+            lesson.content_en = f"""# {title}
+
+## Introduction
+This lesson covers {lesson_topic} through a production-minded Flutter and Dart workflow.
+
+## Learning objectives
+- Explain the widget, state, platform, API, or release boundary.
+- Build a small typed and testable Flutter example.
+- Identify accessibility, lifecycle, privacy, performance, and security risks.
+
+## Prerequisites
+Complete the earlier Flutter modules and use a disposable project with documented Dart and Flutter SDK versions.
+
+## Widget architecture
+User interaction -> widget tree -> state change -> rebuild -> platform/rendering output
+
+## Detailed theory
+{theory}
+
+## Dart/Flutter example
+```dart
+{dart_code}
+```
+
+## Project configuration example
+```yaml
+{config_code}
+```
+
+## Expected output
+A local target renders a predictable widget or accepts the documented configuration. CodeMaster Academy displays examples and never executes learner Flutter/Dart code.
+
+## Line-by-line explanation
+The widget declares immutable configuration, builds a small tree, and leaves data, permissions, and sensitive decisions to explicit application boundaries. A production feature must model loading, success, empty, and error states and test lifecycle behavior.
+
+## Troubleshooting
+Run `flutter doctor`, `flutter analyze`, and the smallest relevant `flutter test`. Check SDK constraints, widget constraints, controller disposal, platform permissions, and the first useful diagnostic.
+
+## Accessibility and responsive behavior
+Test keyboard or platform focus, semantic labels, contrast, large text, narrow widths, dark mode, reduced motion, and screen-reader output. Do not hide important content to silence overflow warnings.
+
+## Security considerations
+Never embed PostgreSQL credentials, Firebase service-account keys, or long-lived secrets in a Flutter client. Use authenticated backend APIs, secure token storage, server-side authorization, minimal permissions, and redacted diagnostics.
+
+## Practice exercise
+Create a local Flutter feature for {lesson_topic}. Define its state model, loading/error/empty states, accessibility checks, one widget or integration test, and cleanup or rollback behavior.
+
+## Common mistakes
+- Treating client validation or hidden controls as authorization.
+- Retaining BuildContext or controllers beyond their lifecycle.
+- Ignoring text scaling, narrow layouts, or platform permission failures.
+- Rebuilding a large subtree or making blocking work on the UI isolate.
+
+## Best practices
+Use immutable models, a deliberate state-management boundary, typed API clients, theme tokens, lifecycle cleanup, bounded retries, tests, and reproducible release configuration.
+
+## Summary
+You can now apply {lesson_topic} as a testable, accessible Flutter application boundary.
+"""
+            lesson.content_mm = f"{title} ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\n{topic} အတွက် widget၊ state၊ accessibility၊ security နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။"
+            lesson.title, lesson.slug = title, slug
+            lesson.description, lesson.duration_minutes = theory, 40
+            lesson.status, lesson.published = "published", True
+
+            existing = list(db.scalars(select(CodeExample).where(
+                CodeExample.lesson_id == lesson.id,
+            ).order_by(CodeExample.position, CodeExample.id)).all())
+            values = [
+                ("dart", "main.dart", dart_code),
+                ("yaml", "pubspec.yaml", config_code),
+            ]
+            for example_position, (language, filename, example_code) in enumerate(values, 1):
+                example = existing[example_position - 1] if len(existing) >= example_position else CodeExample(lesson_id=lesson.id, position=example_position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {language} example"
+                example.language, example.filename, example.code = language, filename, example_code
+                example.description = "Read-only Flutter/Dart example. Use a disposable local project; the platform does not execute it."
+                example.position = example_position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review widget structure, state, accessibility, lifecycle, security, and release behavior.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = [
+                (f"What should be explicit when implementing {lesson_topic}?", ["State, lifecycle, accessibility, and security boundaries", "Only a color value", "A database password in the app"], "State, lifecycle, accessibility, and security boundaries", "Flutter features are safer when behavior and trust boundaries are reviewable."),
+                ("True or false: client-side validation replaces backend authorization.", ["True", "False"], "False", "The backend must validate and authorize independently of the client."),
+                ("Which practice supports reliable Flutter UI?", ["Test loading/error states and large text layouts", "Ignore overflow warnings", "Retain every controller forever"], "Test loading/error states and large text layouts", "Real devices and accessibility settings expose behavior a single screen cannot show."),
+            ]
+            for question_position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == question_position))
+                values = dict(prompt=prompt, question_type="true_false" if options == ["True", "False"] else "multiple_choice", options_json=json.dumps(options), correct_answer=answer, explanation=explanation)
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=question_position, **values))
+                else:
+                    for key, value in values.items():
+                        setattr(question, key, value)
+    course.duration_minutes = sum(
+        (lesson.duration_minutes or 40)
+        for lesson in db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all()
+    )
     db.flush()
 
