@@ -38,7 +38,7 @@ from .advanced_java_course_content import (import_module_one_reviewable_drafts, 
 from .jquery_course_content import seed_jquery_course
 from .bootstrap_course_content import import_bootstrap_remaining_content, seed_bootstrap_course
 from .typescript_course_content import seed_typescript_course
-from .php_course_content import seed_php_course
+from .php_course_content import import_php_remaining_content, seed_php_course
 from .csharp_course_content import import_csharp_remaining_content, seed_csharp_course
 from .dart_course_content import import_dart_remaining_content, seed_dart_course
 from .data_analysis_course_content import import_data_analysis_remaining_content, seed_data_analysis_course
@@ -490,6 +490,7 @@ def main():
         php_course = db.scalar(select(Course).where(Course.slug == "php"))
         if php_course:
             seed_php_course(db, php_course)
+            import_php_remaining_content(db, php_course)
         csharp_course = db.scalar(select(Course).where(Course.slug == "csharp"))
         if csharp_course:
             csharp_course.category_id = categories["backend-development"].id

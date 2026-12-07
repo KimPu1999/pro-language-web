@@ -175,3 +175,70 @@ def seed_php_course(db, course):
                     for key, value in values.items(): setattr(question, key, value)
     course.duration_minutes = sum(x.duration_minutes or 35 for x in authored)
     db.flush()
+
+
+def import_php_remaining_content(db, course):
+    """Expand Modules 2-36 with complete, published PHP lessons idempotently."""
+    lesson_kinds = [
+        ("Concepts and boundaries", "the language, request, application, or persistence concepts behind"),
+        ("Guided implementation", "a typed implementation with validation and explicit failure handling for"),
+        ("Security, testing, and operations", "secure input/output, tests, observability, and deployment concerns for"),
+        ("Professional project", "a portfolio-ready PHP feature applying"),
+    ]
+    for module_position, module_title in enumerate(MODULES[1:], 2):
+        module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == module_position))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_position)
+            db.add(module)
+            db.flush()
+        module.title = module_title
+        existing = list(db.scalars(select(Lesson).where(Lesson.module_id == module.id).order_by(Lesson.order_index, Lesson.id)).all())
+        base_topic = GENERAL[module_position - 2][1]
+        for lesson_position, (kind, focus) in enumerate(lesson_kinds, 1):
+            lesson = existing[lesson_position - 1] if lesson_position <= len(existing) else None
+            title = lesson.title if lesson else f"{module_title}: {kind}"
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=f"{module_position:02d}-{_slug(title)}", order_index=lesson_position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            if not lesson.content_en or not lesson.content_en.strip():
+                code = f"<?php\ndeclare(strict_types=1);\n\n$value = filter_input(INPUT_GET, 'value', FILTER_DEFAULT);\nif (!is_string($value)) {{\n    http_response_code(400);\n    exit('Invalid input');\n}}\necho htmlspecialchars($value, ENT_QUOTES, 'UTF-8');"
+                theory = f"{focus} {module_title.lower()} requires explicit contracts, validation, safe output, and a tested failure path. {base_topic.capitalize()} should stay behind a server-side boundary and use least privilege where data or identity is involved."
+                lesson.content_en = _content(title, f"{focus} {module_title.lower()}", theory, "declare(strict_types=1);\nfunction handle(string $value): string { }", code, f"{module_title} ကို Modern PHP 8.x ဖြင့် လေ့လာပြီး input၊ output၊ error နှင့် security boundary များကို စစ်ဆေးပါ။", f"Complete the preceding PHP lesson.", "Continue to the next PHP lesson.")
+            if not lesson.content_mm or not lesson.content_mm.strip():
+                lesson.content_mm = f"{title}\n\n{module_title} အတွက် {focus} ကို Modern PHP 8.x ဖြင့် လေ့လာပါမည်။ Strict types၊ input validation၊ safe output၊ prepared statement နှင့် authorization ကို သင့်တော်သလို အသုံးပြုပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic data ဖြင့် feature တစ်ခုရေးပြီး success/error path၊ test နှင့် security boundary ကို မှတ်တမ်းတင်ပါ။"
+            lesson.title, lesson.slug = title, lesson.slug or f"{module_position:02d}-{_slug(title)}"
+            lesson.description, lesson.duration_minutes = f"{focus} {module_title.lower()}", 35
+            lesson.status, lesson.published = "published", True
+            examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+            example_values = [("php", "index.php", "<?php\ndeclare(strict_types=1);\necho htmlspecialchars('safe PHP example', ENT_QUOTES, 'UTF-8');"), ("text", "verification.txt", "Verify input validation, output context, response status, authorization, tests, and cleanup.")]
+            for position, (language, filename, code) in enumerate(example_values, 1):
+                example = examples[position - 1] if len(examples) >= position else CodeExample(lesson_id=lesson.id, position=position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {language} example"
+                example.language, example.filename, example.code = language, filename, code
+                example.description = "Safe PHP 8.x example with synthetic data and placeholders; arbitrary PHP execution is disabled."
+                example.position = position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review strict types, validation, safe output, database boundaries, testing, and authorization.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = _questions(base_topic)
+            for position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == position))
+                data = {"prompt": prompt, "question_type": "true_false" if options == ["True", "False"] else "multiple_choice", "options_json": json.dumps(options), "correct_answer": answer, "explanation": explanation}
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=position, **data))
+                else:
+                    for key, value in data.items():
+                        setattr(question, key, value)
+    all_lessons = list(db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all())
+    for lesson in all_lessons:
+        examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+        if len(examples) < 2:
+            db.add(CodeExample(lesson_id=lesson.id, title=f"{lesson.title} verification", language="text", filename="verification.txt", code="Verify input validation, output context, response status, authorization, tests, and cleanup.", description="Safe PHP verification checklist with synthetic data.", position=2))
+    course.duration_minutes = sum((lesson.duration_minutes or 35) for lesson in all_lessons)
+    db.flush()
