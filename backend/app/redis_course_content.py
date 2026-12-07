@@ -211,3 +211,151 @@ def seed_redis_course(db, course):
                 for key, value in values.items():
                     setattr(row, key, value)
     db.flush()
+
+
+def import_redis_remaining_content(db, course):
+    """Complete the planned 40-module Redis curriculum idempotently."""
+    lesson_kinds = [
+        ("Concepts and data boundaries", "the data structure, command, and operational concepts behind"),
+        ("Guided command workflow", "a bounded Redis command workflow for"),
+        ("Reliability, security, and operations", "persistence, failure, security, performance, and recovery concerns for"),
+        ("Professional Redis project", "a production-minded Redis project applying"),
+    ]
+    for module_position, module_title in enumerate(PLANNED_MODULES[1:], 2):
+        module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == module_position))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_position)
+            db.add(module)
+            db.flush()
+        module.title = module_title
+        existing = list(db.scalars(select(Lesson).where(Lesson.module_id == module.id).order_by(Lesson.order_index, Lesson.id)).all())
+        target_count = max(4, len(existing))
+        for lesson_position in range(1, target_count + 1):
+            lesson = existing[lesson_position - 1] if lesson_position <= len(existing) else None
+            kind, focus = lesson_kinds[(lesson_position - 1) % len(lesson_kinds)]
+            title = lesson.title if lesson else f"{module_title}: {kind}"
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=f"{module_position:02d}-{_slug(title)}", order_index=lesson_position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            if not lesson.content_en or not lesson.content_en.strip():
+                if "Streams" in module_title or "Pub/Sub" in module_title or "Real-Time" in module_title:
+                    code = "XADD events:course * type lesson_completed user_id user-42\nXREAD COUNT 10 STREAMS events:course 0-0"
+                    language = "redis"
+                elif "Python" in module_title or "FastAPI" in module_title:
+                    code = "import redis\n\nclient = redis.Redis.from_url(REDIS_URL, decode_responses=True)\nclient.set('cache:demo', 'safe', ex=60)"
+                    language = "python"
+                elif "Node" in module_title or "Laravel" in module_title:
+                    code = "const value = await redis.get('cache:demo');\nconsole.log({ value, source: 'isolated-example' });"
+                    language = "javascript"
+                elif "Docker" in module_title or "Production" in module_title or "Cloud" in module_title:
+                    code = "docker run --rm --name redis-lab -p 6379:6379 redis:7\nredis-cli -h 127.0.0.1 ping"
+                    language = "bash"
+                elif "Security" in module_title or "ACL" in module_title:
+                    code = "ACL SETUSER app on >REDACTED_PASSWORD ~app:* +get +set +expire\n# Keep credentials in a secret manager."
+                    language = "redis"
+                else:
+                    code = "SET cache:course:42:title \"Redis\" EX 300\nTTL cache:course:42:title\nGET cache:course:42:title"
+                    language = "redis"
+                lesson.content_en = f"""# {title}
+
+## Introduction
+This lesson develops {focus} {module_title.lower()} through a safe, bounded Redis workflow.
+
+## Learning objectives
+- Explain the Redis data structure, command, cache, or operational boundary involved.
+- Choose a key namespace, type, TTL, memory limit, and failure behavior explicitly.
+- Verify replies, security, persistence, performance, and recovery evidence.
+
+## Prerequisites
+Complete Module 1 and earlier Redis lessons. Use the Academy simulator or a disposable local instance with synthetic data only.
+
+## Detailed theory
+{focus.capitalize()} is reliable only when key ownership, data type, command semantics, TTL, size limits, authoritative source, persistence, access control, and recovery behavior are explicit. Redis is often an optimization or coordination service; it does not automatically replace PostgreSQL durability or application authorization. Never send practice commands to platform infrastructure.
+
+## Redis example
+```{language}
+{code}
+```
+
+## Step-by-step workflow
+1. Define the key namespace, tenant/user boundary, data type, payload limit, and owner.
+2. Run a small deterministic sequence in an isolated simulator or disposable local environment.
+3. Verify value, type, membership, score, stream ID, affected count, and TTL.
+4. Model cache miss, invalidation, retry, reconnect, duplicate delivery, memory pressure, and failure behavior.
+5. Configure least-privilege ACLs, secret handling, TLS where appropriate, monitoring, backups, and rollback.
+6. Record latency, memory, hit/miss, throughput, error, and recovery evidence before production use.
+
+## Expected result
+The example should return an inspectable Redis reply or architecture decision. Verify state and TTL rather than assuming the command succeeded.
+
+## Common mistakes
+- Running unbounded `KEYS *`, storing unbounded payloads, or using the wrong command for a data type.
+- Treating TTL, a hidden key, or a client check as authorization.
+- Using Redis as the only durable source without a reviewed persistence and recovery plan.
+- Exposing passwords, ACL credentials, or production endpoints in code or examples.
+
+## Security, performance, and operations
+Use namespaced keys, bounded values, explicit TTLs, least-privilege ACLs, secret managers, TLS where needed, slowlog/latency monitoring, memory policies, backups, replication or failover tests, and documented recovery and rollback triggers. Keep PostgreSQL or another authorized service authoritative when relational integrity matters.
+
+## Practical exercise
+Design an isolated {module_title.lower()} experiment with a command sequence, expected replies, key/type/TTL contract, security control, memory or latency budget, failure behavior, and reset plan.
+
+## Mini project
+Build a course-cache or event workflow with namespaced keys, hit/miss or consumer metrics, TTL/invalidation, bounded payloads, ACL notes, monitoring, and a recovery checklist.
+
+## Summary
+You can now apply {focus} {module_title.lower()} with explicit data, expiry, security, durability, and operational boundaries.
+"""
+            if not lesson.content_mm or not lesson.content_mm.strip():
+                lesson.content_mm = f"{title}\n\nဤသင်ခန်းစာတွင် {module_title} အတွက် {focus} ကို Redis simulator သို့မဟုတ် disposable local instance ဖြင့် လေ့လာမည်။ Key namespace၊ data type၊ TTL၊ payload limit၊ ACL၊ persistence၊ monitoring နှင့် recovery behavior ကို သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic data ဖြင့် command sequence တစ်ခုရေးပြီး expected reply၊ security control၊ memory/latency budget၊ failure behavior နှင့် reset plan ထည့်ပါ။ Academy သည် platform Redis နှင့် မချိတ်ဆက်ပါ။"
+            lesson.title, lesson.slug = title, lesson.slug or f"{module_position:02d}-{_slug(title)}"
+            lesson.description, lesson.duration_minutes = f"{focus} {module_title.lower()}", 55
+            lesson.status, lesson.published = "published", True
+            examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+            example_values = [("redis", "commands.redis", "SET cache:course:42:title \"Redis\" EX 300\nTTL cache:course:42:title\nGET cache:course:42:title"), ("text", "verification.txt", "Verify key namespace, data type, value/stream reply, TTL, payload bound, ACL, memory, monitoring, and recovery evidence.")]
+            for position, (example_language, filename, example_code) in enumerate(example_values, 1):
+                example = examples[position - 1] if len(examples) >= position else CodeExample(lesson_id=lesson.id, position=position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {example_language} example"
+                example.language, example.filename, example.code = example_language, filename, example_code
+                example.description = "Safe Redis example with synthetic namespaced data; the Academy does not execute student commands."
+                example.position = position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review Redis types, keys, TTL, authority, security, persistence, performance, and recovery boundaries.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = [
+                (f"What should be explicit before using Redis for {module_title.lower()}?", ["Key/type contract, TTL, authority, security, owner, and recovery plan", "Only a copied command", "A production password in a notebook"], "Key/type contract, TTL, authority, security, owner, and recovery plan", "Professional Redis work makes data and operational boundaries visible."),
+                ("True or false: a TTL or cache key is an authorization boundary.", ["True", "False"], "False", "Expiration and naming control lifetime and organization; server-side authentication and authorization protect access."),
+                ("Which practice improves Redis reliability?", ["Bounded keys and values, explicit TTLs, metrics, backups, and tested recovery", "Unbounded KEYS scans and unlimited payloads", "Sharing ACL credentials in source control"], "Bounded keys and values, explicit TTLs, metrics, backups, and tested recovery", "Redis operations need limits, observability, security, and recovery evidence."),
+                ("Where should durable authoritative data live when relational integrity matters?", ["An authorized PostgreSQL or other system-of-record service", "An expiring cache key only", "A client-provided value"], "An authorized PostgreSQL or other system-of-record service", "Redis can accelerate access, but durability and integrity need an authoritative service."),
+            ]
+            for question_position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == question_position))
+                data = {"prompt": prompt, "question_type": "true_false" if options == ["True", "False"] else "multiple_choice", "options_json": json.dumps(options), "correct_answer": answer, "explanation": explanation}
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=question_position, **data))
+                else:
+                    for key, value in data.items():
+                        setattr(question, key, value)
+    db.flush()
+    all_lessons = list(db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all())
+    for lesson in all_lessons:
+        examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+        if len(examples) < 2:
+            db.add(CodeExample(lesson_id=lesson.id, title=f"{lesson.title} verification", language="text", filename="verification.txt", code="Verify key namespace, type, value/stream reply, TTL, payload bound, ACL, memory, monitoring, and recovery evidence.", description="Safe Redis verification checklist.", position=2))
+        quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+        if quiz:
+            questions = list(db.scalars(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id).order_by(QuizQuestion.position, QuizQuestion.id)).all())
+            while len(questions) < 4:
+                position = len(questions) + 1
+                db.add(QuizQuestion(quiz_id=quiz.id, position=position, prompt="Which evidence supports a professional Redis workflow?", question_type="multiple_choice", options_json=json.dumps(["Type/TTL checks, bounded data, ACLs, metrics, persistence, and recovery evidence", "Only a copied command", "A credential committed to source"]), correct_answer="Type/TTL checks, bounded data, ACLs, metrics, persistence, and recovery evidence", explanation="Redis systems need reproducible data, security, performance, and operations evidence."))
+                questions.append(True)
+        lesson.status, lesson.published = "published", True
+    course.status, course.published = "published", True
+    course.duration_minutes = sum((lesson.duration_minutes or 55) for lesson in all_lessons)
+    db.flush()
