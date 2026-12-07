@@ -220,3 +220,147 @@ def seed_owasp_top_10_course(db, course):
                 for key, value in values.items():
                     setattr(row, key, value)
     db.flush()
+
+
+def import_owasp_remaining_content(db, course):
+    """Expand Modules 2-40 with defensive, authorized security lessons idempotently."""
+    lesson_kinds = [
+        ("Concepts and boundaries", "the threat, trust, and defensive concepts behind"),
+        ("Guided secure implementation", "a safe implementation and regression-test workflow for"),
+        ("Detection, evidence, and remediation", "risk evidence, logging, verification, and remediation for"),
+        ("Professional security project", "an authorized, synthetic-data security review for"),
+    ]
+    for module_position, module_title in enumerate(PLANNED_MODULES[1:], 2):
+        module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == module_position))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_position)
+            db.add(module)
+            db.flush()
+        module.title = module_title
+        for lesson_position, (kind, focus) in enumerate(lesson_kinds, 1):
+            title = f"{module_title}: {kind}"
+            slug = f"{module_position:02d}-{_slug(title)}"
+            lesson = db.scalar(select(Lesson).where(Lesson.module_id == module.id, Lesson.order_index == lesson_position))
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=slug, order_index=lesson_position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            if "Access" in module_title or "Authorization" in module_title or "RBAC" in module_title:
+                code = "if not current_user: return deny(401)\nif not policy.allows(current_user, action, resource): return deny(403)\nreturn allow()"
+                language, filename = "python", "authorization.py"
+            elif "Injection" in module_title or "Validation" in module_title or "Encoding" in module_title:
+                code = "query = text('SELECT id, title FROM courses WHERE slug = :slug')\nrows = session.execute(query, {'slug': user_input})"
+                language, filename = "python", "safe_query.py"
+            elif "Cryptograph" in module_title or "Secret" in module_title or "Authentication" in module_title:
+                code = "# Store only a password hash; load keys from a secret manager.\nif verify_password(password, stored_hash): issue_rotated_session()"
+                language, filename = "python", "secure_auth.py"
+            elif "Supply Chain" in module_title or "Dependency" in module_title or "Software or Data Integrity" in module_title:
+                code = "npm ci\nnpm audit --audit-level=high\n# Review lockfile changes, provenance, signatures, and release approvals."
+                language, filename = "bash", "dependency-check.sh"
+            elif "Logging" in module_title or "Alerting" in module_title or "Monitoring" in module_title:
+                code = "logger.warning('authorization_denied', extra={'request_id': request_id, 'user_id': safe_id, 'secret': '[redacted]'})"
+                language, filename = "python", "security_event.py"
+            elif "ZAP" in module_title or "Burp" in module_title or "Dynamic" in module_title or "Vulnerability" in module_title:
+                code = "# Authorized local target only; use synthetic data and record scope.\nBASE_URL=http://127.0.0.1:8000\n# Stop if scope or permission is unclear."
+                language, filename = "text", "authorized-scope.txt"
+            elif "Next.js" in module_title or "Node.js" in module_title or "Laravel" in module_title or "FastAPI" in module_title:
+                code = "# Framework boundary checklist\nvalidate_input()\nauthorize_server_side()\nredact_logs()\nreturn safe_error_envelope()"
+                language, filename = "text", "framework-checklist.txt"
+            elif "Database" in module_title:
+                code = "GRANT SELECT ON academy.courses TO 'report_reader'@'app-host';\n-- Use least privilege, parameterized queries, TLS, and tested backups."
+                language, filename = "sql", "database-security.sql"
+            else:
+                code = "asset = 'synthetic-course-progress'\ntrust_boundary = 'browser -> API'\ncontrol = 'server-side validation and authorization'\nprint(asset, trust_boundary, control)"
+                language, filename = "text", "security-review.txt"
+            lesson.content_en = f"""# {title}
+
+## Introduction
+This lesson covers {focus} {module_title.lower()} within an authorized defensive learning scope.
+
+## Learning objectives
+- Identify assets, actors, entry points, trust boundaries, root cause, impact, and controls.
+- Implement or review a server-side defense with safe errors and regression evidence.
+- Separate confirmed evidence from assumptions and document residual risk and recovery.
+
+## Scope and official reference
+Use OWASP Top 10:2025 as an awareness reference: https://top10.owasp.org/2025/ . Compare historical category names carefully and apply the category to the application's actual context. Test only systems you own or have explicit permission to assess.
+
+## Detailed theory
+Security work connects an asset and abuse case to a control, telemetry, owner, and recovery path. Browser controls are user-controlled hints; the server must validate input, derive identity, authorize the action and resource, protect secrets, and return a safe response. A scanner finding is a lead that needs confirmation, impact analysis, remediation, and retesting.
+
+## Threat model
+asset -> actor/abuse case -> entry point -> trust boundary -> control -> evidence -> response/recovery
+
+## Defensive example
+```{language}
+{code}
+```
+
+## Step-by-step secure workflow
+1. Confirm system, data, test window, contact, and authorization scope.
+2. Use synthetic data and reproduce only in an isolated approved environment.
+3. Validate inputs, enforce server-side authorization, and apply least privilege.
+4. Record redacted evidence, status codes, logs, dependency versions, and affected scope.
+5. Fix the root cause, add a regression test, retest, and document residual risk and rollback.
+
+## Root cause, risk, and impact
+Describe the design or implementation decision that permits the weakness. Assess likelihood, exposure, and impact such as unauthorized access, integrity loss, privacy harm, availability impact, or recovery cost. Avoid claiming severity without evidence and context.
+
+## Detection and remediation
+Use focused security tests, structured redacted events, dependency and configuration checks, code review, alert thresholds, and recovery drills. Keep credentials and exploit payloads out of logs, examples, and reports. Remediation must be verified on the server boundary and related endpoints.
+
+## Common mistakes
+- Treating a hidden UI button, CORS setting, or client validation as authorization.
+- Testing public or third-party systems without written permission.
+- Collecting real credentials or personal data in a lab.
+- Publishing unverified findings or exploit details without responsible disclosure.
+- Assuming a clean scanner result proves the application is secure.
+
+## Practical exercise
+Create a defensive review for {module_title.lower()} using an approved synthetic target. Record asset, abuse case, trust boundary, root cause, impact, server-side control, test case, redacted evidence, owner, residual risk, and recovery step.
+
+## Mini project
+Review a local course API and produce a remediation report with authorization tests, input validation tests, secure configuration checks, dependency evidence, logging and alerting rules, and a retest result. Do not connect private production data.
+
+## Security ethics and safety
+The Academy does not scan live targets, collect credentials, execute arbitrary code, or provide an unrestricted attack proxy. Stop when authorization or scope is unclear and use responsible disclosure for confirmed issues.
+
+## Summary
+You can now analyze {module_title.lower()} through root cause, risk, impact, prevention, detection, remediation, and recovery evidence.
+"""
+            lesson.content_mm = f"{title}\n\nဤသင်ခန်းစာတွင် {module_title} အတွက် {focus} ကို defensive security scope ဖြင့် လေ့လာမည်။ Asset၊ abuse case၊ trust boundary၊ root cause၊ impact၊ server-side control၊ evidence နှင့် recovery ကို ချိတ်ဆက်စဉ်းစားပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nခွင့်ပြုချက်ရှိသော synthetic target ကိုသာ အသုံးပြုပြီး remediation report တစ်ခုရေးပါ။ Authorization test၊ input validation၊ redacted evidence နှင့် retest result ထည့်ပါ။\n\nAcademy သည် live target များကို scan မလုပ်ပါ၊ credential မစုဆောင်းပါ၊ arbitrary code မ execute လုပ်ပါ။"
+            lesson.title, lesson.slug = title, slug
+            lesson.description, lesson.duration_minutes = f"{focus} {module_title.lower()}", 50
+            lesson.status, lesson.published = "published", True
+            examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+            example_values = [(language, filename, code), ("text", "evidence-checklist.txt", "Confirm scope, authorization, synthetic data, redacted evidence, remediation, retest, owner, and recovery." )]
+            for position, (example_language, example_filename, example_code) in enumerate(example_values, 1):
+                example = examples[position - 1] if len(examples) >= position else CodeExample(lesson_id=lesson.id, position=position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {example_language} example"
+                example.language, example.filename, example.code = example_language, example_filename, example_code
+                example.description = "Defensive, authorized security example using synthetic data and placeholders."
+                example.position = position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review scope, trust boundaries, server-side controls, evidence, remediation, and responsible disclosure.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = [
+                (f"What should be defined before testing {module_title.lower()}?", ["Authorized scope, assets, assumptions, evidence, and recovery", "A production credential", "An unknown public target"], "Authorized scope, assets, assumptions, evidence, and recovery", "Defensive security work starts with scope and safety boundaries."),
+                ("True or false: a hidden client button is sufficient authorization.", ["True", "False"], "False", "Authorization must be enforced server-side for the action and resource."),
+                ("Which practice improves a security finding?", ["Confirm evidence, fix the root cause, add a regression test, and retest", "Publish an unverified exploit immediately", "Collect real user passwords"], "Confirm evidence, fix the root cause, add a regression test, and retest", "A finding needs evidence, remediation, verification, and responsible handling."),
+                ("What data should security logs avoid exposing?", ["Passwords, tokens, secrets, and unnecessary personal data", "Redacted request IDs", "Event category and timestamp"], "Passwords, tokens, secrets, and unnecessary personal data", "Logs should support investigation without creating a new data leak."),
+            ]
+            for question_position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == question_position))
+                data = {"prompt": prompt, "question_type": "true_false" if options == ["True", "False"] else "multiple_choice", "options_json": json.dumps(options), "correct_answer": answer, "explanation": explanation}
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=question_position, **data))
+                else:
+                    for key, value in data.items():
+                        setattr(question, key, value)
+    course.duration_minutes = sum((lesson.duration_minutes or 50) for lesson in db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all())
+    db.flush()
