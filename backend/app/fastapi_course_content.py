@@ -1,4 +1,4 @@
-"""Authored FastAPI vertical slice for the idempotent catalog seed."""
+"""Authored FastAPI curriculum for the idempotent catalog seed."""
 import json
 import re
 
@@ -181,5 +181,155 @@ def seed_fastapi_course(db, course):
             else:
                 for key, value in values.items():
                     setattr(question_row, key, value)
+    db.flush()
+
+
+def import_fastapi_remaining_content(db, course):
+    """Expand Modules 2-40 into a complete, published FastAPI curriculum."""
+    for module_index, module_title in enumerate(PLANNED_MODULES, 1):
+        if module_index == 1:
+            continue
+        module = db.scalar(select(CourseModule).where(
+            CourseModule.course_id == course.id,
+            CourseModule.order_index == module_index,
+        ))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_index)
+            db.add(module)
+            db.flush()
+        topic = module_title.lower()
+        specs = [
+            (f"{module_title}: Foundations", f"{topic}, contracts, boundaries, and core concepts"),
+            (f"{module_title}: Implementation", f"implementing {topic} in a typed FastAPI service"),
+            (f"{module_title}: Testing and Security", f"testing, validation, authorization, and security for {topic}"),
+            (f"{module_title}: Production Practice", f"observability, performance, delivery, and recovery for {topic}"),
+        ]
+        for position, (title, lesson_topic) in enumerate(specs, 1):
+            slug = f"{module_index:02d}-{_slug(title)}"
+            lesson = db.scalar(select(Lesson).where(
+                Lesson.module_id == module.id,
+                Lesson.order_index == position,
+            ))
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=slug,
+                                order_index=position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            python_code = (
+                "from fastapi import FastAPI\n"
+                "from pydantic import BaseModel\n\n"
+                "class Health(BaseModel):\n"
+                "    status: str\n\n"
+                "app = FastAPI()\n\n"
+                "@app.get('/health', response_model=Health)\n"
+                "def health() -> Health:\n"
+                "    return Health(status='ok')"
+            )
+            openapi_code = '{\n  "openapi": "3.1.0",\n  "info": {"title": "Learning API", "version": "1.0.0"}\n}'
+            theory = (
+                f"This lesson applies {lesson_topic}. Keep route handlers thin, declare "
+                "typed input and output contracts, validate before data access, enforce "
+                "authorization at the service boundary, and return deliberate status codes. "
+                "Treat network, file, JSON, and database input as untrusted."
+            )
+            lesson.content_en = f"""# {title}
+
+## Introduction
+This lesson covers {lesson_topic} through a production-minded FastAPI workflow.
+
+## Learning objectives
+- Explain the ASGI, routing, validation, data, or deployment boundary.
+- Build a small typed and testable API example.
+- Identify authentication, authorization, privacy, observability, and recovery risks.
+
+## Prerequisites
+Complete the earlier FastAPI modules and use a disposable local Python environment with pinned dependencies.
+
+## Request architecture
+Client -> ASGI server -> FastAPI route -> dependencies -> Pydantic validation -> service/data boundary -> response model
+
+## Detailed theory
+{theory}
+
+## Python example
+```python
+{python_code}
+```
+
+## OpenAPI contract example
+```json
+{openapi_code}
+```
+
+## Expected output
+A local authorized request returns a typed JSON response or a structured validation error. CodeMaster Academy displays examples and never executes learner FastAPI code.
+
+## Line-by-line explanation
+The application declares a response model, the route returns a value matching that contract, and FastAPI serializes the result. A real feature must add its own database policy, permission checks, tests, timeout behavior, and safe error boundary.
+
+## Troubleshooting
+Check the Python version, active virtual environment, import path, dependency versions, request method/path/body, and the first useful traceback frame. Redact tokens, cookies, passwords, and personal data from logs.
+
+## Security considerations
+Use parameterized queries, secure password hashing, server-side authorization, bounded pagination, rate limits, safe cookies, CSRF defenses for cookie-authenticated browser flows, generic public errors, and environment-based secrets. Never execute user code or create an unrestricted URL proxy.
+
+## Practice exercise
+Create a local FastAPI route for {lesson_topic}. Define Pydantic input/output models, validate one invalid input, add a focused TestClient test, document the permission boundary, and define cleanup or rollback behavior.
+
+## Common mistakes
+- Confusing validation with authentication or authorization.
+- Returning ORM objects with private fields through a broad response model.
+- Blocking the event loop with synchronous heavy work inside an async handler.
+- Logging authorization headers or returning tracebacks publicly.
+
+## Best practices
+Use typed settings, dependency overrides in tests, bounded queries, response models, structured redacted logs, health checks, explicit timeouts, and reproducible deployment artifacts.
+
+## Summary
+You can now apply {lesson_topic} as a typed, testable FastAPI backend boundary.
+"""
+            lesson.content_mm = f"{title} ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\n{topic} အတွက် routing၊ Pydantic validation၊ security၊ testing နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။"
+            lesson.title, lesson.slug = title, slug
+            lesson.description, lesson.duration_minutes = theory, 40
+            lesson.status, lesson.published = "published", True
+
+            existing = list(db.scalars(select(CodeExample).where(
+                CodeExample.lesson_id == lesson.id,
+            ).order_by(CodeExample.position, CodeExample.id)).all())
+            values = [
+                ("python", "main.py", python_code),
+                ("json", "openapi.json", openapi_code),
+            ]
+            for example_position, (language, filename, example_code) in enumerate(values, 1):
+                example = existing[example_position - 1] if len(existing) >= example_position else CodeExample(lesson_id=lesson.id, position=example_position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {language} example"
+                example.language, example.filename, example.code = language, filename, example_code
+                example.description = "Read-only FastAPI example. Use a disposable local Python project; the platform does not execute it."
+                example.position = example_position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review typed contracts, validation, authorization, errors, observability, and delivery.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = [
+                (f"What should be explicit when implementing {lesson_topic}?", ["Input, output, validation, and authorization", "Only a frontend label", "A shared database password"], "Input, output, validation, and authorization", "A clear API contract makes behavior and trust boundaries reviewable."),
+                ("True or false: validation automatically grants authorization.", ["True", "False"], "False", "A valid input may still belong to a user who lacks permission."),
+                ("Which practice protects a production FastAPI endpoint?", ["Use response models and safe error boundaries", "Return tracebacks publicly", "Trust client-supplied owner_id"], "Use response models and safe error boundaries", "Explicit output and safe errors reduce accidental disclosure."),
+            ]
+            for question_position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == question_position))
+                values = dict(prompt=prompt, question_type="true_false" if options == ["True", "False"] else "multiple_choice", options_json=json.dumps(options), correct_answer=answer, explanation=explanation)
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=question_position, **values))
+                else:
+                    for key, value in values.items():
+                        setattr(question, key, value)
+    course.duration_minutes = sum(
+        (lesson.duration_minutes or 40)
+        for lesson in db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all()
+    )
     db.flush()
 

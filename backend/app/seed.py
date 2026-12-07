@@ -16,7 +16,7 @@ from .c_course_content import seed_c_curriculum
 from .django_course_content import import_django_remaining_content, seed_django_course
 from .docker_course_content import import_docker_remaining_content, seed_docker_course
 from .express_course_content import import_express_remaining_content, seed_express_course
-from .fastapi_course_content import seed_fastapi_course
+from .fastapi_course_content import import_fastapi_remaining_content, seed_fastapi_course
 from .flutter_course_content import seed_flutter_course
 from .git_course_content import seed_git_course
 from .github_course_content import seed_github_course
@@ -464,6 +464,7 @@ def main():
         if fastapi_course:
             fastapi_course.category_id = categories["backend-development"].id
             seed_fastapi_course(db, fastapi_course)
+            import_fastapi_remaining_content(db, fastapi_course)
         java_course = db.scalar(select(Course).where(Course.slug == "java"))
         if java_course:
             seed_java_course(db, java_course)
