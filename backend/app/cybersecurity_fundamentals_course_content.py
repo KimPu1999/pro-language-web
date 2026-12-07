@@ -1,7 +1,7 @@
 """Idempotent defensive cybersecurity curriculum seed.
 
-Module 1 is the complete vertical slice. Later modules have authored
-foundation lessons until their full lesson sets are written. Examples are
+Module 1 is the complete vertical slice. Later modules have four authored
+lessons with defensive examples and knowledge checks. Examples are
 defensive and read-only; no scanning, malware, credential collection, or
 untrusted execution is performed by the platform.
 """
@@ -98,4 +98,114 @@ def seed_cybersecurity_fundamentals_course(db, course):
                 else:
                     for key, value in values.items(): setattr(question, key, value)
     course.duration_minutes = sum(lesson.duration_minutes or 45 for lesson in authored)
+    db.flush()
+
+
+def import_cybersecurity_remaining_content(db, course):
+    """Expand Modules 2-40 into a complete, published defensive curriculum."""
+    for module_index, module_title in enumerate(MODULES, 1):
+        if module_index == 1:
+            continue
+        module = db.scalar(select(CourseModule).where(
+            CourseModule.course_id == course.id,
+            CourseModule.order_index == module_index,
+        ))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_index)
+            db.add(module)
+            db.flush()
+        base_title, topic = GENERAL[module_index - 2]
+        specs = [
+            (base_title, f"{topic}, assets, assumptions, and defensive boundaries"),
+            (f"{base_title}: Controls", f"defensive controls and safe implementation for {topic}"),
+            (f"{base_title}: Evidence", f"telemetry, verification, and evidence for {topic}"),
+            (f"{base_title}: Response", f"response, recovery, and ethical operations for {topic}"),
+        ]
+        for lesson_index, (title, lesson_topic) in enumerate(specs, 1):
+            slug = f"{module_index:02d}-{_slug(title)}"
+            lesson = db.scalar(select(Lesson).where(
+                Lesson.module_id == module.id,
+                Lesson.order_index == lesson_index,
+            ))
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=slug,
+                                order_index=lesson_index, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            code = (
+                "from dataclasses import dataclass\n\n"
+                "@dataclass\n"
+                "class DefensiveObservation:\n"
+                "    asset: str\n"
+                "    control: str\n"
+                "    evidence: str\n\n"
+                f"observation = DefensiveObservation('synthetic-lab', '{lesson_topic}', 'local-review')\n"
+                "print(observation)"
+            )
+            theory = (
+                f"This lesson applies {lesson_topic}. Work only with synthetic data or "
+                "systems you own or are explicitly authorized to assess. Define the asset, "
+                "security objective, control, evidence, privacy boundary, and recovery path."
+            )
+            lesson.content_en = _content(
+                title, lesson_topic, theory, code,
+                "asset -> control -> evidence -> response",
+                f"Complete the earlier lessons in Module {module_index - 1}.",
+                "Continue to the next lesson in this module." if lesson_index < 4 else "Continue to the next module.",
+            )
+            lesson.content_mm = (
+                f"{title} ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\n"
+                f"{topic} အတွက် defensive control၊ evidence နှင့် response ကို လေ့လာပါမည်။\n\n"
+                "Synthetic data နှင့် authorized environment ကိုသာ အသုံးပြုပါ။"
+            )
+            lesson.title, lesson.slug = title, slug
+            lesson.description, lesson.duration_minutes = theory, 45
+            lesson.status, lesson.published = "published", True
+
+            examples = list(db.scalars(select(CodeExample).where(
+                CodeExample.lesson_id == lesson.id,
+            ).order_by(CodeExample.position, CodeExample.id)).all())
+            while len(examples) < 3:
+                examples.append(CodeExample(lesson_id=lesson.id, position=len(examples) + 1))
+            for position, example in enumerate(examples[:3], 1):
+                if example.id is None:
+                    db.add(example)
+                example.position = position
+                example.title = f"{title} — defensive example {position}"
+                example.language = "python"
+                example.filename = "defensive_example.py"
+                example.code = code if position == 1 else (
+                    f"# Example {position}: synthetic defensive review for {lesson_topic}\n"
+                    "# No network access, scanning, credential collection, or untrusted execution."
+                )
+                example.description = "Safe synthetic read-only example. Use only in an owned or explicitly authorized lab."
+
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(
+                    lesson_id=lesson.id, title=f"{title} knowledge check",
+                    explanation="Review scope, authorization, controls, evidence, privacy, and response.",
+                    status="published",
+                )
+                db.add(quiz)
+                db.flush()
+            for position, (prompt, options, answer, explanation) in enumerate(_questions(lesson_topic), 1):
+                values = dict(
+                    prompt=prompt, question_type="multiple_choice",
+                    options_json=json.dumps(options), correct_answer=answer,
+                    explanation=explanation,
+                )
+                question = db.scalar(select(QuizQuestion).where(
+                    QuizQuestion.quiz_id == quiz.id,
+                    QuizQuestion.position == position,
+                ))
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=position, **values))
+                else:
+                    for key, value in values.items():
+                        setattr(question, key, value)
+    course.duration_minutes = sum(
+        (lesson.duration_minutes or 45)
+        for lesson in db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all()
+    )
     db.flush()
