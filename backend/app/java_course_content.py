@@ -173,3 +173,127 @@ def seed_java_course(db, course):
                 else:
                     for key, value in values.items(): setattr(q, key, value)
     course.duration_minutes = sum(x.duration_minutes or 30 for x in authored); db.flush()
+
+
+def import_java_remaining_content(db, course):
+    """Expand Modules 2-32 with authored, reviewable lessons idempotently."""
+    for module_position, module_title in enumerate(MODULES[1:], 2):
+        module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == module_position))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_position)
+            db.add(module)
+            db.flush()
+        module.title = module_title
+        topics = [
+            ("Concepts and design", f"the Java concepts, types, APIs, and design boundaries behind {module_title.lower()}"),
+            ("Guided implementation", f"a small, testable implementation using {module_title.lower()}"),
+            ("Testing, security, and performance", f"failure handling, tests, resource safety, and security for {module_title.lower()}"),
+            ("Professional project", f"a portfolio-ready Java project applying {module_title.lower()}"),
+        ]
+        for lesson_position, (kind, topic) in enumerate(topics, 1):
+            title = f"{module_title}: {kind}"
+            slug = f"{module_position:02d}-{_slug(module_title)}-{_slug(kind)}"
+            lesson = db.scalar(select(Lesson).where(Lesson.module_id == module.id, Lesson.order_index == lesson_position))
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=slug, order_index=lesson_position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            if module_position in {22, 23} or "Concurrency" in module_title or "Thread" in module_title:
+                code = "try (var executor = java.util.concurrent.Executors.newVirtualThreadPerTaskExecutor()) {\n    var task = executor.submit(() -> \"done\");\n    System.out.println(task.get());\n}"
+            elif "HTTP" in module_title or "REST" in module_title or "Spring" in module_title:
+                code = "var status = 200;\nSystem.out.println(\"HTTP \" + status);\n// Validate input and return an explicit response contract."
+            elif "Database" in module_title or "PostgreSQL" in module_title or "JDBC" in module_title:
+                code = 'String sql = "SELECT name FROM users WHERE id = ?";\nSystem.out.println(sql);\n// Use PreparedStatement and try-with-resources.'
+            elif "Testing" in module_title or "Debugging" in module_title:
+                code = "int actual = 2 + 3;\nassert actual == 5;\nSystem.out.println(actual);"
+            else:
+                code = "record LessonExample(String topic) {}\nvar example = new LessonExample(\"Java\");\nSystem.out.println(example.topic());"
+            lesson.content_en = f"""Introduction
+{title} develops {topic} using Modern Java targeting Java 25 LTS.
+
+Learning objectives
+- Explain the Java language, API, build, and runtime boundaries involved.
+- Implement a focused change with explicit types, errors, tests, and resource ownership.
+- Identify compatibility, dependency, concurrency, input-validation, and secret-handling risks.
+
+Prerequisites
+Complete Module 1 and the earlier Java lessons. Use an isolated Java 25 LTS project with placeholder configuration.
+
+Core model
+source -> package/class -> compiler and dependencies -> tests -> artifact -> runtime evidence
+
+Detailed theory
+Java's type system, standard library, build tools, and testing conventions support maintainable applications when boundaries are explicit. Treat toolchain version, module dependencies, thread lifetime, database connections, HTTP input, configuration, logs, and deployment artifacts as part of the application contract. A successful compile or test proves only its configured scope.
+
+Step-by-step workflow
+1. Confirm the JDK version, project structure, package name, language level, and dependency source.
+2. Read the smallest relevant class and test before changing behavior.
+3. Implement one focused change with explicit failure handling and bounded resource use.
+4. Run formatting, focused tests, the full test suite, and static checks before review.
+5. Record security impact, compatibility assumptions, observability, rollback, and ownership.
+
+Code example
+```java
+{code}
+```
+
+Expected result
+You should be able to explain the types, inputs, outputs, failure behavior, test evidence, and recovery path. Examples are read-only learning content and are not executed by the Academy.
+
+Troubleshooting
+Check `java --version`, `javac --version`, package paths, dependency resolution, the first compiler diagnostic, test isolation, and resource shutdown. Preserve the original error before changing multiple variables.
+
+Security considerations
+Never hardcode credentials, trust unvalidated input, build SQL with string concatenation, expose stack traces, or log sensitive data. Use parameterized queries, context-appropriate validation, least-privilege identities, secure configuration, and redacted logs.
+
+Practice exercise
+Design a small {module_title.lower()} project with a package boundary, focused API, test plan, failure cases, compatibility note, and rollback procedure. Use placeholder data only.
+
+Common mistakes
+- Using the wrong JDK, filename, package path, or dependency version.
+- Ignoring returned failures, leaking resources, or sharing mutable state without a contract.
+- Treating a green test as proof of overall security or production readiness.
+- Committing credentials or unreviewed generated artifacts.
+
+Best practices
+Prefer immutable values, cohesive classes, records for simple data, try-with-resources, prepared statements, explicit exceptions, tests, declared toolchains, and documented operational ownership.
+
+Summary
+You can now apply {kind.lower()} to {module_title.lower()} as a typed, tested, secure, and maintainable Java workflow.
+"""
+            lesson.content_mm = f"{title} ကို Java 25 LTS နှင့်အတူ လေ့လာနိုင်ပါသည်။ {topic} ကို type၊ error handling၊ testing၊ security နှင့် resource boundary များဖြင့် နားလည်ပါမည်။ Platform သည် untrusted Java code ကို မ run ပါ။"
+            lesson.title, lesson.slug = title, slug
+            lesson.description, lesson.duration_minutes = topic, 40
+            lesson.status, lesson.published = "published", True
+            examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+            values = [("java", "Main.java", code), ("text", "review-checklist.txt", "format -> test -> inspect dependencies -> review secrets -> document rollback")]
+            for position, (language, filename, example_code) in enumerate(values, 1):
+                example = examples[position - 1] if len(examples) >= position else CodeExample(lesson_id=lesson.id, position=position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {language} example"
+                example.language, example.filename, example.code = language, filename, example_code
+                example.description = "Read-only Java example for a local Java 25 LTS project; the Academy does not execute code."
+                example.position = position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review Java types, failure handling, tests, security, and resource ownership.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = [
+                (f"What should be explicit when implementing {kind.lower()}?", ["Types, inputs, errors, tests, and resource ownership", "Only the class color", "A credential in source code"], "Types, inputs, errors, tests, and resource ownership", "Explicit boundaries make Java behavior reviewable."),
+                ("True or false: a successful Java compile proves that a service is secure and production-ready.", ["True", "False"], "False", "Compilation proves syntax and type checks; tests, review, security, and operations need separate evidence."),
+                ("Which practice is recommended for Java database code?", ["Prepared statements and try-with-resources", "SQL string concatenation and leaked connections", "Trust all external input"], "Prepared statements and try-with-resources", "These patterns reduce injection risk and make resource ownership visible."),
+                ("What improves maintainability?", ["Focused classes, tests, explicit errors, and a declared toolchain", "Broad silent catches and hidden configuration", "Ignoring dependency versions"], "Focused classes, tests, explicit errors, and a declared toolchain", "Clear boundaries and repeatable builds support reliable maintenance."),
+            ]
+            for question_position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == question_position))
+                data = dict(prompt=prompt, question_type="true_false" if options == ["True", "False"] else "multiple_choice", options_json=json.dumps(options), correct_answer=answer, explanation=explanation)
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=question_position, **data))
+                else:
+                    for key, value in data.items():
+                        setattr(question, key, value)
+    course.duration_minutes = sum((lesson.duration_minutes or 40) for lesson in db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all())
+    db.flush()

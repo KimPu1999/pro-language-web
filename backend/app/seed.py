@@ -31,7 +31,7 @@ from .html_course_content import seed_html_course
 from .css_course_content import import_css_remaining_content, seed_css_course
 from .javascript_course_content import seed_javascript_course
 from .python_course_content import seed_python_course
-from .java_course_content import seed_java_course
+from .java_course_content import import_java_remaining_content, seed_java_course
 from .advanced_java_course_content import (import_module_one_reviewable_drafts, import_module_two_reviewable_content,
                                            import_remaining_reviewable_content, publish_advanced_java_reviewable_content,
                                            seed_advanced_java_course)
@@ -468,6 +468,7 @@ def main():
         java_course = db.scalar(select(Course).where(Course.slug == "java"))
         if java_course:
             seed_java_course(db, java_course)
+            import_java_remaining_content(db, java_course)
         advanced_java_course = db.scalar(select(Course).where(Course.slug == "advanced-java"))
         if advanced_java_course:
             seed_advanced_java_course(db, advanced_java_course)
