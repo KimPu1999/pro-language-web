@@ -165,3 +165,152 @@ def seed_github_course(db, course):
                 for key, value in values.items():
                     setattr(row, key, value)
     db.flush()
+
+
+def import_github_remaining_content(db, course):
+    """Import the authored Modules 2-40 without duplicating existing rows."""
+    for module_position, module_title in enumerate(PLANNED_MODULES[1:], 2):
+        module = db.scalar(select(CourseModule).where(
+            CourseModule.course_id == course.id,
+            CourseModule.order_index == module_position,
+        ))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_position)
+            db.add(module)
+            db.flush()
+        module.title = module_title
+        lesson_topics = [
+            ("Concepts and boundaries", f"the core concepts, ownership boundaries, and vocabulary for {module_title.lower()}"),
+            ("Guided workflow", f"a safe, reviewable workflow for practicing {module_title.lower()}"),
+            ("Security and collaboration", f"permissions, review, failure handling, and security for {module_title.lower()}"),
+            ("Professional project", f"a portfolio-ready project that applies {module_title.lower()}"),
+        ]
+        for lesson_position, (lesson_kind, topic) in enumerate(lesson_topics, 1):
+            title = f"{module_title}: {lesson_kind}"
+            slug = f"{module_position:02d}-{_slug(module_title)}-{_slug(lesson_kind)}"
+            lesson = db.scalar(select(Lesson).where(
+                Lesson.module_id == module.id,
+                Lesson.order_index == lesson_position,
+            ))
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=slug, order_index=lesson_position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            commands = (
+                "git status\n"
+                "git branch --show-current\n"
+                "gh repo view OWNER/REPO\n"
+                "# Review repository settings and checks before changing shared state"
+            )
+            if "Actions" in module_title or "Pipeline" in module_title or "Workflow" in module_title:
+                commands = (
+                    "mkdir -p .github/workflows\n"
+                    "# Add a reviewed workflow using least-privilege permissions\n"
+                    "# Inspect checks, logs, artifacts, and approval boundaries"
+                )
+            elif "API" in module_title or "CLI" in module_title:
+                commands = "gh auth status\ngh repo view OWNER/REPO\ngh issue list --repo OWNER/REPO\n# Use placeholders and review output before mutations"
+            elif "Security" in module_title or "Scanning" in module_title or "Supply Chain" in module_title:
+                commands = "gh secret list --repo OWNER/REPO\n# Review permissions, alerts, dependencies, and workflow trust boundaries\n# Never print secret values"
+            config = "[github]\n\towner = OWNER\n\trepository = REPO\n\tpolicy = review-before-mutate"
+            lesson.content_en = f"""Introduction
+{title} develops {topic} through a safe, review-first GitHub workflow.
+
+Learning objectives
+- Explain {topic} and identify the local, hosted, and organizational boundaries.
+- Read the relevant repository state, diff, check, permission, or audit evidence.
+- Design a workflow that can be reviewed, tested, recovered, and handed to a team.
+
+Prerequisites
+Complete Module 1 and the preceding GitHub lessons. Use a disposable repository and placeholders.
+
+Core model
+local Git repository -> GitHub repository -> review/checks -> policy decision -> documented outcome
+
+Detailed theory
+GitHub features are collaboration and governance boundaries around Git. Treat repository settings, branch rules, workflow permissions, identities, secrets, artifacts, and public visibility as part of the system. A successful UI action or green check proves only the configured scope; verify ownership, inputs, output, and rollback evidence.
+
+Step-by-step workflow
+1. Confirm the repository owner, name, visibility, default branch, and authenticated identity.
+2. Read the current state and capture the relevant diff, issue, check, alert, or audit evidence.
+3. Make the smallest focused change with placeholders and least-privilege access.
+4. Validate locally or in an isolated test repository before opening a review.
+5. Review the pull request, checks, permissions, logs, and recovery path before merging or changing shared state.
+
+Command example
+```bash
+{commands}
+```
+
+Configuration example
+```ini
+{config}
+```
+
+Expected result
+You should be able to explain which state changed, who could approve it, which check or policy supports it, and how to recover. The Academy does not connect to GitHub, execute commands, or modify repositories.
+
+Troubleshooting
+Start with `git remote -v`, `git status`, `gh auth status`, repository visibility, branch names, workflow permissions, and the exact API or UI response. Preserve evidence before changing remotes, deleting branches, rerunning workflows, or dismissing alerts.
+
+Security considerations
+Never expose access tokens, SSH private keys, recovery codes, production secrets, or personal data. Do not grant privileged secrets to untrusted pull-request code. Use protected branches, least privilege, reviewed action references, dependency updates, and a documented incident response path.
+
+Practice exercise
+Create a fictional {module_title.lower()} plan with a repository owner, focused issue, feature branch, pull request, required checks, reviewer decision, and recovery note. Record the evidence a teammate would need to reproduce the decision.
+
+Common mistakes
+- Acting on the wrong repository, organization, branch, or account.
+- Treating a green check, approval, or successful command as proof of overall security.
+- Using broad workflow permissions or copying secrets into logs, issues, or commits.
+- Mutating shared state before recording the current configuration and recovery path.
+
+Best practices
+Use focused pull requests, CODEOWNERS where appropriate, protected default branches, reviewable workflow changes, immutable action references, scoped credentials, audit evidence, and explicit ownership for every automation path.
+
+Summary
+You can now apply {lesson_kind.lower()} to {module_title.lower()} with visible evidence, safe permissions, and a documented recovery boundary.
+"""
+            lesson.content_mm = f"{title} ကို လေ့လာရာတွင် {topic} ကို GitHub repository၊ review၊ permission နှင့် security boundary များဖြင့် နားလည်ပါမည်။\n\nRepository owner၊ branch၊ check၊ credential နှင့် recovery evidence များကို စစ်ဆေးပြီးမှ shared state ကို ပြောင်းလဲပါ။ Platform သည် GitHub command များကို မ run ပါ။"
+            lesson.title, lesson.slug = title, slug
+            lesson.description, lesson.duration_minutes = topic, 40
+            lesson.status, lesson.published = "published", True
+            existing = list(db.scalars(select(CodeExample).where(
+                CodeExample.lesson_id == lesson.id,
+            ).order_by(CodeExample.position, CodeExample.id)).all())
+            examples = [
+                ("bash", "github-workflow.sh", commands),
+                ("ini", ".github-training.ini", config),
+            ]
+            for example_position, (language, filename, code) in enumerate(examples, 1):
+                example = existing[example_position - 1] if len(existing) >= example_position else CodeExample(lesson_id=lesson.id, position=example_position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {language} example"
+                example.language, example.filename, example.code = language, filename, code
+                example.description = "Read-only GitHub example with placeholders. The Academy does not execute commands or modify repositories."
+                example.position = example_position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review repository scope, evidence, permissions, security, and recovery.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = [
+                (f"What should be verified before applying {lesson_kind.lower()}?", ["Repository scope, evidence, permissions, and recovery", "Only the repository icon", "A token pasted into a command"], "Repository scope, evidence, permissions, and recovery", "A professional GitHub workflow makes scope and recovery visible."),
+                ("True or false: a green GitHub check proves that every security risk is resolved.", ["True", "False"], "False", "A check proves only the configured check scope; review and security controls still matter."),
+                ("Which practice protects collaborative GitHub work?", ["Least privilege and reviewed changes", "Admin permissions for every workflow", "Secrets in public issues"], "Least privilege and reviewed changes", "Scoped permissions and review reduce accidental and malicious impact."),
+            ]
+            for question_position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == question_position))
+                values = dict(prompt=prompt, question_type="true_false" if options == ["True", "False"] else "multiple_choice", options_json=json.dumps(options), correct_answer=answer, explanation=explanation)
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=question_position, **values))
+                else:
+                    for key, value in values.items():
+                        setattr(question, key, value)
+    course.duration_minutes = sum(
+        (lesson.duration_minutes or 40)
+        for lesson in db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all()
+    )
+    db.flush()

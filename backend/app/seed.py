@@ -19,7 +19,7 @@ from .express_course_content import import_express_remaining_content, seed_expre
 from .fastapi_course_content import import_fastapi_remaining_content, seed_fastapi_course
 from .flutter_course_content import import_flutter_remaining_content, seed_flutter_course
 from .git_course_content import import_git_remaining_content, seed_git_course
-from .github_course_content import seed_github_course
+from .github_course_content import import_github_remaining_content, seed_github_course
 from .go_course_content import seed_go_course
 from .kotlin_course_content import seed_kotlin_course
 from .laravel_course_content import seed_laravel_course
@@ -512,6 +512,7 @@ def main():
         if github_course:
             github_course.category_id = categories["devops-cloud"].id
             seed_github_course(db, github_course)
+            import_github_remaining_content(db, github_course)
         go_course = db.scalar(select(Course).where(Course.slug == "go"))
         if go_course:
             go_course.category_id = categories["programming-languages"].id
