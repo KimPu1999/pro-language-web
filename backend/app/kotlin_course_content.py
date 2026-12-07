@@ -162,3 +162,129 @@ def seed_kotlin_course(db, course):
                 for key, value in values.items():
                     setattr(row, key, value)
     db.flush()
+
+
+def import_kotlin_remaining_content(db, course):
+    """Expand Modules 2-40 with authored, reviewable Kotlin lessons idempotently."""
+    for module_position, module_title in enumerate(PLANNED_MODULES[1:], 2):
+        module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == module_position))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_position)
+            db.add(module)
+            db.flush()
+        module.title = module_title
+        topics = [
+            ("Concepts and boundaries", f"the Kotlin, JVM, Android, or multiplatform concepts behind {module_title.lower()}"),
+            ("Guided implementation", f"a small, testable implementation using {module_title.lower()}"),
+            ("Testing, security, and performance", f"failure handling, lifecycle, security, and performance for {module_title.lower()}"),
+            ("Professional project", f"a portfolio-ready Kotlin or Android project applying {module_title.lower()}"),
+        ]
+        for lesson_position, (kind, topic) in enumerate(topics, 1):
+            title = f"{module_title}: {kind}"
+            slug = f"{module_position:02d}-{_slug(module_title)}-{_slug(kind)}"
+            lesson = db.scalar(select(Lesson).where(Lesson.module_id == module.id, Lesson.order_index == lesson_position))
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=slug, order_index=lesson_position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            if "Android" in module_title or "Compose" in module_title or "Room" in module_title or "DataStore" in module_title:
+                code = "@Composable\nfun CourseScreen(state: UiState, onRetry: () -> Unit) {\n    Text(text = state.title)\n    Button(onClick = onRetry) { Text(\"Retry\") }\n}"
+            elif "Coroutine" in module_title or "Flow" in module_title or "Concurrency" in module_title or "Background" in module_title:
+                code = "suspend fun loadTitle(): String = coroutineScope {\n    withContext(Dispatchers.IO) { \"Loaded safely\" }\n}"
+            elif "Ktor" in module_title or "Networking" in module_title or "REST" in module_title:
+                code = "routing {\n    get(\"/courses\") {\n        call.respond(listOf(\"Kotlin\"))\n    }\n}"
+            elif "Serialization" in module_title or "Database" in module_title:
+                code = "@Serializable\ndata class CourseDto(val id: String, val title: String)\n\nval dto = CourseDto(\"1\", \"Kotlin\")"
+            elif "Testing" in module_title or "Quality" in module_title:
+                code = "@Test\nfun `maps a course title`() {\n    assertEquals(\"Kotlin\", Course(\"Kotlin\").title)\n}"
+            else:
+                code = "data class LessonExample(val topic: String, val ready: Boolean)\nval example = LessonExample(\"Kotlin\", true)\nprintln(example)"
+            lesson.content_en = f"""Introduction
+{title} develops {topic} using Kotlin's type system and a review-first workflow.
+
+Learning objectives
+- Explain the Kotlin, JVM, Android, or multiplatform boundary involved.
+- Implement a focused feature with explicit state, lifecycle, errors, and tests.
+- Identify dependency, nullability, concurrency, privacy, performance, and release risks.
+
+Prerequisites
+Complete Module 1 and the earlier Kotlin lessons. Use an isolated Gradle project with placeholder data and a declared toolchain.
+
+Core model
+input/state -> typed Kotlin boundary -> lifecycle or runtime -> test evidence -> artifact/release
+
+Detailed theory
+Kotlin's null safety, immutable values, extension APIs, coroutines, and Java interoperability support maintainable applications when lifecycle and ownership are explicit. Android adds Activity and Compose lifecycles, permissions, storage, network, and process boundaries. A successful build or preview proves only the configured path; test failure, offline, rotation, cancellation, and permission states separately.
+
+Step-by-step workflow
+1. Confirm the Kotlin, JDK, Gradle, Android SDK, target device, and dependency versions.
+2. Read the smallest relevant state holder, composable, repository, or test before changing behavior.
+3. Implement one focused change with explicit null, lifecycle, cancellation, and error handling.
+4. Run formatting, unit tests, instrumentation or UI checks where applicable, and inspect dependencies.
+5. Record privacy impact, permissions, observability, compatibility, rollback, and release evidence.
+
+Code example
+```kotlin
+{code}
+```
+
+Expected result
+You should be able to explain the typed inputs, state transitions, lifecycle or runtime boundary, failure behavior, test evidence, and recovery path. The Academy displays Kotlin examples and does not execute untrusted code on its application host.
+
+Troubleshooting
+Check `java -version`, `./gradlew --version`, dependency resolution, the first compiler error, lifecycle logs, coroutine cancellation, device state, and the smallest failing test. Preserve original error context before changing multiple components.
+
+Security considerations
+Never hardcode credentials, expose private user data, trust unvalidated network input, or request unnecessary Android permissions. Use encrypted or appropriately scoped storage, TLS, parameterized persistence, least privilege, redacted logs, dependency review, and secure release signing.
+
+Practice exercise
+Design a small {module_title.lower()} feature with a state model, user flow, failure states, lifecycle or cancellation plan, test cases, privacy note, and rollback procedure. Use placeholder data only.
+
+Common mistakes
+- Using incompatible Kotlin, JDK, Gradle, Android SDK, or library versions.
+- Leaking Activity/context references, launching work without cancellation, or ignoring configuration changes.
+- Putting business logic directly in UI code or hiding errors behind broad catches.
+- Committing signing keys, API credentials, personal data, or generated private artifacts.
+
+Best practices
+Prefer val and immutable state, unidirectional data flow, lifecycle-aware collection, structured concurrency, small composables, repository boundaries, deterministic tests, dependency pinning, and documented ownership.
+
+Summary
+You can now apply {kind.lower()} to {module_title.lower()} as a typed, lifecycle-aware, secure, and testable Kotlin workflow.
+"""
+            lesson.content_mm = f"{title} ကို Kotlin/Android project နှင့်အတူ လေ့လာနိုင်ပါသည်။ {topic} ကို state၊ lifecycle၊ coroutine၊ security၊ testing နှင့် release boundary များဖြင့် နားလည်ပါမည်။ Platform သည် untrusted Kotlin code ကို မ run ပါ။"
+            lesson.title, lesson.slug = title, slug
+            lesson.description, lesson.duration_minutes = topic, 40
+            lesson.status, lesson.published = "published", True
+            examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+            values = [("kotlin", "Main.kt", code), ("text", "review-checklist.txt", "format -> test -> inspect dependencies -> review privacy -> document rollback")]
+            for position, (language, filename, example_code) in enumerate(values, 1):
+                example = examples[position - 1] if len(examples) >= position else CodeExample(lesson_id=lesson.id, position=position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {language} example"
+                example.language, example.filename, example.code = language, filename, example_code
+                example.description = "Read-only Kotlin example with placeholders. The Academy does not execute code on its host."
+                example.position = position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review Kotlin types, lifecycle, cancellation, privacy, testing, and release boundaries.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = [
+                (f"What should be explicit when implementing {kind.lower()}?", ["State, lifecycle, inputs, errors, tests, and privacy boundaries", "Only the icon color", "A signing key in source code"], "State, lifecycle, inputs, errors, tests, and privacy boundaries", "Explicit ownership and lifecycle boundaries make Kotlin applications reviewable."),
+                ("True or false: a successful Android build proves that lifecycle, privacy, and offline behavior are correct.", ["True", "False"], "False", "A build proves compilation; lifecycle, privacy, device, and failure states need separate evidence."),
+                ("Which practice is recommended for coroutine work?", ["Use structured concurrency and cancellation", "Launch unbounded work from global scope", "Ignore failures"], "Use structured concurrency and cancellation", "Structured concurrency keeps work tied to an owner and makes cancellation visible."),
+                ("Which Android security practice is appropriate?", ["Request least privilege and protect sensitive data", "Commit signing keys and API secrets", "Request every permission by default"], "Request least privilege and protect sensitive data", "Least privilege and secure data handling reduce mobile application risk."),
+            ]
+            for question_position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == question_position))
+                data = dict(prompt=prompt, question_type="true_false" if options == ["True", "False"] else "multiple_choice", options_json=json.dumps(options), correct_answer=answer, explanation=explanation)
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=question_position, **data))
+                else:
+                    for key, value in data.items():
+                        setattr(question, key, value)
+    course.duration_minutes = sum((lesson.duration_minutes or 40) for lesson in db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all())
+    db.flush()

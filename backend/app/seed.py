@@ -21,7 +21,7 @@ from .flutter_course_content import import_flutter_remaining_content, seed_flutt
 from .git_course_content import import_git_remaining_content, seed_git_course
 from .github_course_content import import_github_remaining_content, seed_github_course
 from .go_course_content import import_go_remaining_content, seed_go_course
-from .kotlin_course_content import seed_kotlin_course
+from .kotlin_course_content import import_kotlin_remaining_content, seed_kotlin_course
 from .laravel_course_content import seed_laravel_course
 from .linux_course_content import seed_linux_course
 from .machine_learning_course_content import seed_machine_learning_course
@@ -524,6 +524,7 @@ def main():
         if kotlin_course:
             kotlin_course.category_id = categories["mobile-development"].id
             seed_kotlin_course(db, kotlin_course)
+            import_kotlin_remaining_content(db, kotlin_course)
         laravel_course = db.scalar(select(Course).where(Course.slug == "laravel"))
         if laravel_course:
             laravel_course.category_id = categories["backend-development"].id
