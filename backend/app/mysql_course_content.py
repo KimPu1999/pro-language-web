@@ -206,3 +206,141 @@ def seed_mysql_course(db, course):
                     setattr(row, key, value)
     db.flush()
 
+
+def import_mysql_remaining_content(db, course):
+    """Expand Modules 2-40 with authored, safe MySQL lessons idempotently."""
+    for module_position, module_title in enumerate(PLANNED_MODULES[1:], 2):
+        module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == module_position))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_position)
+            db.add(module)
+            db.flush()
+        module.title = module_title
+        topics = [
+            ("Concepts and boundaries", f"the SQL, schema, and operational concepts behind {module_title.lower()}"),
+            ("Guided SQL workflow", f"a safe, verified workflow for practicing {module_title.lower()}"),
+            ("Security, performance, and recovery", f"constraints, indexes, permissions, monitoring, and recovery for {module_title.lower()}"),
+            ("Professional project", f"a portfolio-ready MySQL project applying {module_title.lower()}"),
+        ]
+        for lesson_position, (kind, topic) in enumerate(topics, 1):
+            title = f"{module_title}: {kind}"
+            slug = f"{module_position:02d}-{_slug(title)}"
+            lesson = db.scalar(select(Lesson).where(Lesson.module_id == module.id, Lesson.order_index == lesson_position))
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=slug, order_index=lesson_position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            if "Join" in module_title or "Subquer" in module_title or "CTE" in module_title:
+                code = "SELECT c.title, COUNT(e.id) AS enrollments\nFROM courses c\nLEFT JOIN enrollments e ON e.course_id = c.id\nGROUP BY c.id, c.title\nORDER BY enrollments DESC;"
+            elif "Aggregate" in module_title or "GROUP BY" in module_title or "Functions" in module_title:
+                code = "SELECT category_id, COUNT(*) AS course_count, AVG(duration_minutes) AS avg_minutes\nFROM courses\nWHERE published = TRUE\nGROUP BY category_id\nHAVING COUNT(*) >= 1;"
+            elif "Index" in module_title or "Optimization" in module_title or "EXPLAIN" in module_title:
+                code = "EXPLAIN SELECT id, title FROM courses\nWHERE published = TRUE AND category_id = ?\nORDER BY created_at DESC\nLIMIT 20;\n-- Add an index only after measuring the real workload."
+            elif "Transaction" in module_title or "ACID" in module_title or "Concurrency" in module_title:
+                code = "START TRANSACTION;\nUPDATE enrollments SET progress = LEAST(progress + 10, 100) WHERE id = ?;\nSELECT ROW_COUNT();\nCOMMIT; -- ROLLBACK on a failed verification"
+            elif "Security" in module_title or "Users" in module_title or "Privileges" in module_title:
+                code = "CREATE USER 'report_reader'@'app-host' IDENTIFIED BY '<secret-from-secret-manager>';\nGRANT SELECT ON academy.* TO 'report_reader'@'app-host';\n-- Never put credentials in source control or browser code."
+            elif "Backup" in module_title or "Replication" in module_title or "High Availability" in module_title:
+                code = "mysqldump --single-transaction --routines --triggers academy > academy.sql\n# Store encrypted backup metadata and test a restore separately.\nSHOW REPLICA STATUS\\G;"
+            elif "PHP" in module_title or "Laravel" in module_title:
+                code = "// Keep DB credentials in server-side environment/configuration.\n$rows = DB::select('SELECT id, title FROM courses WHERE published = ? LIMIT 20', [true]);"
+            elif "Python" in module_title or "FastAPI" in module_title:
+                code = "from sqlalchemy import text\n\n# Bind values; load the URL from server-side configuration.\nrows = session.execute(text('SELECT id, title FROM courses WHERE published = :published'), {'published': True})"
+            elif "Node.js" in module_title or "Express" in module_title:
+                code = "const [rows] = await pool.execute(\n  'SELECT id, title FROM courses WHERE published = ? LIMIT 20',\n  [true]\n);"
+            elif "Docker" in module_title or "Cloud" in module_title or "Production" in module_title:
+                code = "docker compose exec mysql mysqladmin ping -u root -p\n# Use managed secrets, private networking, TLS, backups, and health checks."
+            else:
+                code = "SELECT id, title, published\nFROM courses\nWHERE published = TRUE\nORDER BY title ASC, id ASC\nLIMIT 20;"
+            lesson.content_en = f"""# {title}
+
+## Introduction
+This lesson develops {topic} through safe, reproducible MySQL practice.
+
+## Learning objectives
+- Explain the SQL, schema, transaction, security, or operations boundary involved.
+- Design a precise, parameterized operation around a real application access pattern.
+- Verify results with evidence and describe performance, privacy, and recovery limits.
+
+## Prerequisites
+Complete Module 1 and the earlier MySQL lessons. Use the isolated Academy playground or an approved disposable database with synthetic data.
+
+## Core model
+application/API -> parameterized driver -> MySQL server -> database -> tables -> indexes/constraints -> transaction log -> verified result
+
+## Detailed theory
+{topic.capitalize()} requires an explicit data contract, correct types, keys, constraints, ownership, access patterns, and transaction boundaries. SQL syntax alone does not prove correctness: a query can return rows while using the wrong scope, expose private data, or perform poorly. Separate schema design, query construction, authorization, observability, backup, and recovery responsibilities.
+
+## MySQL example
+```sql
+{code}
+```
+
+## Step-by-step workflow
+1. Select the approved database and inspect a small sample with explicit columns.
+2. Confirm table names, types, constraints, permissions, expected row count, and transaction state.
+3. Apply a parameterized and precisely scoped operation with bounded results.
+4. Verify returned rows, affected-row counts, execution plan, logs, or backup evidence.
+5. Roll back disposable changes or record the restore and recovery evidence for a real environment.
+
+## Expected result
+The example should produce a small, inspectable result related to {topic}. Exact rows and formatting vary by MySQL version and dataset; verify columns, counts, order, warnings, and write outcomes instead of assuming success.
+
+## Common mistakes
+- Running UPDATE or DELETE without a precise WHERE clause.
+- Concatenating user input into SQL or returning unneeded columns.
+- Adding indexes without checking selectivity, write cost, and EXPLAIN output.
+- Treating a successful command as proof that authorization, backup, or recovery works.
+
+## Troubleshooting
+Check the database and table names, SQL mode, data types, NULL behavior, constraint errors, affected-row counts, locks, permissions, connection limits, and the smallest reproducible query. Use EXPLAIN for query shape and server logs for operational failures.
+
+## Security, performance, and recovery
+Use prepared statements, least-privilege accounts, TLS, secret managers, private networking, redacted logs, bounded pagination, tested backups, and restore drills. Keep passwords out of frontend code and source control. Measure before changing indexes, isolation levels, topology, or capacity.
+
+## Practical exercise
+Design a disposable {module_title.lower()} workflow with a schema/query contract, parameterized SQL, expected result, verification step, security control, performance signal, and rollback plan. Use placeholders only.
+
+## Mini project
+Build a virtual course catalog with normalized tables, keys, constraints, CRUD, joins, transactions, an indexed search, a server-side API boundary, backup notes, and a documented restore procedure.
+
+## Summary
+You can now apply {kind.lower()} to {module_title.lower()} with explicit schema design, verified SQL, and operational safeguards.
+"""
+            lesson.content_mm = f"{title}\n\nဤသင်ခန်းစာတွင် {topic} ကို MySQL schema၊ SQL query၊ constraint၊ transaction၊ security၊ performance နှင့် recovery evidence များဖြင့် လက်တွေ့လေ့လာမည်။ Parameterized query သုံးပြီး result နှင့် affected-row count ကို အမြဲစစ်ပါ။\n\nလေ့ကျင့်ခန်း\nDisposable data ဖြင့် {module_title} workflow တစ်ခုကို design လုပ်ပါ။ Query scope၊ မျှော်မှန်းရလဒ်၊ security control၊ performance စစ်ဆေးမှုနှင့် rollback အဆင့်ကို ရေးပါ။\n\nPlatform သည် real MySQL server သို့ မချိတ်ဆက်ဘဲ isolated educational simulation ကိုသာ အသုံးပြုသည်။"
+            lesson.title, lesson.slug = title, slug
+            lesson.description, lesson.duration_minutes = topic, 45
+            lesson.status, lesson.published = "published", True
+            examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+            example_values = [("sql", "query.sql", code), ("text", "verification.txt", "Expected result: verify scope, columns, counts, order, warnings, and rollback/restore evidence.")]
+            for position, (language, filename, example_code) in enumerate(example_values, 1):
+                example = examples[position - 1] if len(examples) >= position else CodeExample(lesson_id=lesson.id, position=position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {language} example"
+                example.language, example.filename, example.code = language, filename, example_code
+                example.description = "Safe MySQL example with placeholders and synthetic data; the Academy does not execute it against production or student databases."
+                example.position = position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review schema design, precise SQL, security, performance, and recovery.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = [
+                (f"What should be explicit before applying {kind.lower()}?", ["Scope, schema/SQL contract, security, evidence, and recovery", "Only the database color", "A credential in browser code"], "Scope, schema/SQL contract, security, evidence, and recovery", "Reliable MySQL work makes data and operational boundaries visible."),
+                ("True or false: a successful SQL command proves that security and recovery are fully handled.", ["True", "False"], "False", "Authorization, monitoring, backups, and restore tests need separate evidence."),
+                ("Which practice protects a MySQL API?", ["Parameterized SQL, allowlisted inputs, least privilege, and bounded results", "Concatenate every browser value", "Use an unrestricted DELETE"], "Parameterized SQL, allowlisted inputs, least privilege, and bounded results", "Scoped server-side query construction reduces injection and data exposure."),
+                ("When should an index be added?", ["After measuring an access pattern and checking EXPLAIN and write cost", "For every column automatically", "Without checking workload"], "After measuring an access pattern and checking EXPLAIN and write cost", "Indexes improve selected reads while adding storage and write cost."),
+            ]
+            for question_position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == question_position))
+                data = dict(prompt=prompt, question_type="true_false" if options == ["True", "False"] else "multiple_choice", options_json=json.dumps(options), correct_answer=answer, explanation=explanation)
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=question_position, **data))
+                else:
+                    for key, value in data.items():
+                        setattr(question, key, value)
+    course.duration_minutes = sum((lesson.duration_minutes or 45) for lesson in db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all())
+    db.flush()
+

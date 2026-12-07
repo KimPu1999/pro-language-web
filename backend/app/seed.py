@@ -53,7 +53,7 @@ from .ci_cd_course_content import import_ci_cd_remaining_content, seed_ci_cd_cou
 from .cybersecurity_fundamentals_course_content import import_cybersecurity_remaining_content, seed_cybersecurity_fundamentals_course
 from .web_security_course_content import seed_web_security_course
 from .mongodb_course_content import import_mongodb_remaining_content, seed_mongodb_course
-from .mysql_course_content import seed_mysql_course
+from .mysql_course_content import import_mysql_remaining_content, seed_mysql_course
 from .networking_course_content import seed_networking_course
 from .nextjs_course_content import seed_nextjs_course
 from .nodejs_course_content import seed_nodejs_course
@@ -589,6 +589,7 @@ def main():
         if mysql_course:
             mysql_course.category_id = categories["database-development"].id
             seed_mysql_course(db, mysql_course)
+            import_mysql_remaining_content(db, mysql_course)
         networking_course = db.scalar(select(Course).where(Course.slug == "networking-fundamentals"))
         if networking_course:
             networking_course.category_id = categories["cybersecurity"].id
