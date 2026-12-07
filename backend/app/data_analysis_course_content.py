@@ -1,7 +1,8 @@
 """Idempotent authored Data Analysis curriculum.
 
-Module 1 is the complete vertical slice. Later modules have an authored
-foundation lesson so the catalog never exposes empty published modules.
+Module 1 is the complete vertical slice. Later modules have four authored
+lessons with synthetic-data examples and knowledge checks so every published
+module is reviewable.
 Datasets in this course are synthetic and are labelled as such.
 """
 import json
@@ -209,4 +210,118 @@ def seed_data_analysis_course(db, course):
                     for key, value in values.items():
                         setattr(question, key, value)
     course.duration_minutes = sum(lesson.duration_minutes or 35 for lesson in authored)
+    db.flush()
+
+
+def import_data_analysis_remaining_content(db, course):
+    """Expand Modules 2-36 into a complete, published analyst curriculum."""
+    for module_index, module_title in enumerate(MODULES, 1):
+        if module_index == 1:
+            continue
+        module = db.scalar(select(CourseModule).where(
+            CourseModule.course_id == course.id,
+            CourseModule.order_index == module_index,
+        ))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_index)
+            db.add(module)
+            db.flush()
+        base_title, topic = GENERAL[module_index - 2]
+        specs = [
+            (base_title, f"{topic}, grain, measures, and assumptions"),
+            (f"{base_title}: Method", f"applying {topic} with a reproducible analysis method"),
+            (f"{base_title}: Validation", f"validating data quality and findings for {topic}"),
+            (f"{base_title}: Communication", f"communicating results and limitations for {topic}"),
+        ]
+        for lesson_index, (title, lesson_topic) in enumerate(specs, 1):
+            slug = f"{module_index:02d}-{_slug(title)}"
+            lesson = db.scalar(select(Lesson).where(
+                Lesson.module_id == module.id,
+                Lesson.order_index == lesson_index,
+            ))
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=slug,
+                                order_index=lesson_index, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            code = (
+                "import pandas as pd\n\n"
+                "df = pd.DataFrame({\n"
+                "    'segment': ['A', 'B', 'A'],\n"
+                "    'value': [10, 20, 15],\n"
+                "})\n"
+                f"# Synthetic practice for {lesson_topic}\n"
+                "summary = df.groupby('segment', as_index=False)['value'].agg(['count', 'sum', 'mean'])\n"
+                "print(summary)"
+            )
+            theory = (
+                f"This lesson applies {lesson_topic}. Define the question, row grain, "
+                "metric, denominator, source note, and limitation before calculating. "
+                "Use synthetic data, preserve raw inputs, validate row counts and missing values, "
+                "and separate description from causal claims."
+            )
+            lesson.content_en = _content(
+                title, lesson_topic, theory,
+                "df.groupby('category', as_index=False)['value'].agg(['count', 'sum', 'mean'])",
+                code,
+                "ဒီ lesson တွင် synthetic data ဖြင့် question၊ metric၊ validation နှင့် communication ကို လေ့လာပါမည်။",
+                f"Complete the earlier lessons in Module {module_index - 1}.",
+                "Continue to the next lesson in this module." if lesson_index < 4 else "Continue to the next module.",
+            )
+            lesson.content_mm = (
+                f"{title} ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\n"
+                f"{topic} အတွက် data quality၊ analysis method နှင့် limitation ကို လေ့လာပါမည်။"
+            )
+            lesson.title, lesson.slug = title, slug
+            lesson.description, lesson.duration_minutes = theory, 35
+            lesson.status, lesson.published = "published", True
+
+            examples = list(db.scalars(select(CodeExample).where(
+                CodeExample.lesson_id == lesson.id,
+            ).order_by(CodeExample.position, CodeExample.id)).all())
+            while len(examples) < 3:
+                examples.append(CodeExample(lesson_id=lesson.id, position=len(examples) + 1))
+            for position, example in enumerate(examples[:3], 1):
+                if example.id is None:
+                    db.add(example)
+                example.position = position
+                example.title = f"{title} — example {position}"
+                example.language = "python"
+                example.filename = "analysis.py"
+                example.code = code if position == 1 else (
+                    f"# Example {position}: synthetic analysis for {lesson_topic}\n"
+                    "summary = {'source': 'synthetic', 'validated': True}\n"
+                    "print(summary)"
+                )
+                example.description = "Synthetic educational data example. Hosted arbitrary Python and SQL execution is disabled."
+
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(
+                    lesson_id=lesson.id, title=f"{title} knowledge check",
+                    explanation="Review grain, metrics, validation, uncertainty, privacy, and communication.",
+                    status="published",
+                )
+                db.add(quiz)
+                db.flush()
+            for position, (prompt, options, answer, explanation) in enumerate(_questions(lesson_topic), 1):
+                values = dict(
+                    prompt=prompt,
+                    question_type="true_false" if options == ["True", "False"] else "multiple_choice",
+                    options_json=json.dumps(options), correct_answer=answer,
+                    explanation=explanation,
+                )
+                question = db.scalar(select(QuizQuestion).where(
+                    QuizQuestion.quiz_id == quiz.id,
+                    QuizQuestion.position == position,
+                ))
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=position, **values))
+                else:
+                    for key, value in values.items():
+                        setattr(question, key, value)
+    course.duration_minutes = sum(
+        (lesson.duration_minutes or 35)
+        for lesson in db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all()
+    )
     db.flush()

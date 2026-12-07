@@ -41,7 +41,7 @@ from .typescript_course_content import seed_typescript_course
 from .php_course_content import seed_php_course
 from .csharp_course_content import import_csharp_remaining_content, seed_csharp_course
 from .dart_course_content import import_dart_remaining_content, seed_dart_course
-from .data_analysis_course_content import seed_data_analysis_course
+from .data_analysis_course_content import import_data_analysis_remaining_content, seed_data_analysis_course
 from .data_structures_course_content import seed_data_structures_course
 from .algorithms_course_content import (import_algorithms_module_one_reviewable_content,
                                         import_algorithms_module_two_reviewable_content,
@@ -534,6 +534,7 @@ def main():
         if data_analysis_course:
             data_analysis_course.category_id = categories["data-analytics"].id
             seed_data_analysis_course(db, data_analysis_course)
+            import_data_analysis_remaining_content(db, data_analysis_course)
         data_structures_course = db.scalar(select(Course).where(Course.slug == "data-structures"))
         if data_structures_course:
             data_structures_course.category_id = categories["computer-science"].id
