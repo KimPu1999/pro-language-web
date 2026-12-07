@@ -24,7 +24,30 @@ from .schemas import (
     PlatformMediaSettings,
     PlatformRegistrationSettings,
     PlatformSeoSettings,
+    PlatformTypographySettings,
 )
+
+FONT_STACKS = {
+    "english": {
+        "inter": "Inter, ui-sans-serif, system-ui, sans-serif",
+        "roboto": "Roboto, ui-sans-serif, system-ui, sans-serif",
+        "open_sans": "'Open Sans', ui-sans-serif, system-ui, sans-serif",
+        "lato": "Lato, ui-sans-serif, system-ui, sans-serif",
+        "poppins": "Poppins, ui-sans-serif, system-ui, sans-serif",
+        "system_sans": "ui-sans-serif, system-ui, -apple-system, sans-serif",
+    },
+    "myanmar": {
+        "noto_sans_myanmar": "'Noto Sans Myanmar', 'Myanmar Text', sans-serif",
+        "padauk": "Padauk, 'Noto Sans Myanmar', sans-serif",
+        "pyidaungsu": "Pyidaungsu, 'Noto Sans Myanmar', sans-serif",
+    },
+    "code": {
+        "jetbrains_mono": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
+        "fira_code": "'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace",
+        "source_code_pro": "'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, monospace",
+        "system_monospace": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+    },
+}
 
 GROUP_SCHEMAS = {
     "general": ("platform:general", PlatformGeneralSettings),
@@ -35,6 +58,7 @@ GROUP_SCHEMAS = {
     "email": ("platform:email", PlatformEmailSettings),
     "media": ("platform:media", PlatformMediaSettings),
     "learning": ("platform:learning", PlatformLearningSettings),
+    "typography": ("platform:typography", PlatformTypographySettings),
 }
 READ_ONLY_GROUPS = {"integrations", "system"}
 _cache: dict[str, tuple[int, dict[str, Any]]] = {}
@@ -220,9 +244,11 @@ def public_config(db: Session) -> dict[str, Any]:
     branding = _record("branding", db)["values"]
     languages = _record("languages", db)["values"]
     seo = _record("seo", db)["values"]
+    typography = _record("typography", db)["values"]
     return {
         "website": {"name": general["website_name"], "tagline": general["website_tagline"], "description": general["website_description"], "site_url": general["site_url"]},
         "branding": {"logo_url": branding["logo_url"], "mobile_logo_url": branding["mobile_logo_url"], "favicon_url": branding["favicon_url"], "primary_color": branding["primary_color"], "header_background": branding["header_background"]},
         "languages": languages,
         "seo": {"default_title": seo["default_title"], "meta_description": seo["meta_description"], "open_graph_title": seo["open_graph_title"], "open_graph_description": seo["open_graph_description"], "open_graph_image": seo["open_graph_image"], "canonical_url": seo["canonical_url"], "robots_indexing": seo["robots_indexing"], "sitemap_enabled": seo["sitemap_enabled"], "locale_metadata": seo["locale_metadata"]},
+        "typography": {**typography, "font_stacks": {"english": FONT_STACKS["english"][typography["english_font_family"]], "myanmar": FONT_STACKS["myanmar"][typography["myanmar_font_family"]], "code": FONT_STACKS["code"][typography["code_font_family"]]}},
     }

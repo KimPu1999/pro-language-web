@@ -562,6 +562,17 @@ class PlatformLearningSettings(BaseModel):
     completion_criteria: Literal["manual", "lesson_view", "quiz_pass"] = "manual"
     certificates_enabled: bool = False
 
+class PlatformTypographySettings(BaseModel):
+    english_font_family: Literal["inter", "roboto", "open_sans", "lato", "poppins", "system_sans"] = "inter"
+    myanmar_font_family: Literal["noto_sans_myanmar", "padauk", "pyidaungsu"] = "noto_sans_myanmar"
+    code_font_family: Literal["jetbrains_mono", "fira_code", "source_code_pro", "system_monospace"] = "jetbrains_mono"
+    body_font_size: int = Field(default=16, ge=14, le=22)
+    heading_font_size: int = Field(default=32, ge=24, le=44)
+    code_font_size: int = Field(default=14, ge=12, le=20)
+    body_line_height: Literal[1.4, 1.6, 1.8] = 1.6
+    heading_weight: Literal[400, 500, 600, 700, 800] = 700
+    font_size_preset: Literal["compact", "default", "comfortable", "large"] = "default"
+
 class PlatformSettingsPatch(BaseModel):
     values: dict[str, Any] = Field(default_factory=dict)
     expected_version: int = Field(ge=0)

@@ -4,10 +4,12 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: dark; }
+:root { color-scheme: dark; --font-family-en: Inter, ui-sans-serif, system-ui, sans-serif; --font-family-mm: "Noto Sans Myanmar", sans-serif; --font-family-code: "JetBrains Mono", ui-monospace, monospace; --font-size-body: 16px; --font-size-heading: 32px; --font-size-code: 14px; --line-height-body: 1.6; --heading-weight: 700; }
 * { box-sizing: border-box; }
 html { max-width: 100%; overflow-x: hidden; scroll-behavior: smooth; }
-body { min-width: 320px; max-width: 100%; margin: 0; overflow-x: hidden; background: #0B1020; color: #F8FAFC; font-family: Inter, 'Noto Sans Myanmar', sans-serif; }
+body { min-width: 320px; max-width: 100%; margin: 0; overflow-x: hidden; background: #0B1020; color: #F8FAFC; font-family: var(--font-family-en); font-size: var(--font-size-body); line-height: var(--line-height-body); }
+html[lang="my"] body { font-family: var(--font-family-mm); }
+code, pre, kbd, samp, .font-mono { font-family: var(--font-family-code); font-size: var(--font-size-code); }
 body:has(.site-nav) main.min-h-screen { padding-top: 4rem; }
 @media (min-width: 1024px) {
   .learning-course-sidebar {

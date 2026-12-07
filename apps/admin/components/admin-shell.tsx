@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Award, BookOpen, BriefcaseBusiness, ChartNoAxesCombined, ChevronRight, ClipboardCheck, Code2, FileText, FolderCode, GraduationCap, Images, LayoutDashboard, Mail, NotebookText, Palette, PanelBottom, ScrollText, Settings, ShieldCheck, Users, Wrench, X } from "lucide-react";
+import { Award, BookOpen, BriefcaseBusiness, ChartNoAxesCombined, ChevronRight, ClipboardCheck, Code2, FileText, FolderCode, GraduationCap, Images, LayoutDashboard, Mail, NotebookText, Palette, PanelBottom, ScrollText, Settings, ShieldCheck, Type, Users, Wrench, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { AdminHeader } from "@/components/admin-header";
 import { useI18n } from "@/lib/i18n";
@@ -16,7 +16,7 @@ const groups: NavGroup[] = [
   { label: "Career & tools", items: [{ label: "Career Paths", href: "/career-paths", icon: BriefcaseBusiness }, { label: "Developer Tools", href: "/developer-tools", icon: Wrench }] },
   { label: "People", items: [{ label: "Students", href: "/users", icon: Users }, { label: "Instructors", href: "/instructors", icon: GraduationCap }, { label: "Submissions", href: "/submissions", icon: ClipboardCheck }] },
   { label: "Content", items: [{ label: "Platform Pages", href: "/pages", icon: NotebookText }, { label: "Translations", href: "/translations", icon: FileText }, { label: "Legal Pages", href: "/legal", icon: FileText, roles: ["admin", "platform_admin", "super_admin"] }, { label: "Media Library", href: "/media", icon: Images }, { label: "Contact Messages", href: "/contact-messages", icon: Mail, roles: ["admin", "platform_admin", "super_admin"] }] },
-  { label: "Appearance", items: [{ label: "Homepage", href: "/homepage", icon: LayoutDashboard }, { label: "Branding", href: "/appearance", icon: Palette }, { label: "Navigation", href: "/navigation", icon: Settings }, { label: "Footer", href: "/footer", icon: PanelBottom }] },
+  { label: "Appearance", items: [{ label: "Homepage", href: "/homepage", icon: LayoutDashboard }, { label: "Branding", href: "/appearance", icon: Palette }, { label: "Typography", href: "/appearance/typography", icon: Type }, { label: "Navigation", href: "/navigation", icon: Settings }, { label: "Footer", href: "/footer", icon: PanelBottom }] },
   { label: "System", items: [{ label: "Settings", href: "/settings", icon: Settings, roles: ["admin", "platform_admin", "super_admin"] }, { label: "Security", href: "/security", icon: ShieldCheck, roles: ["admin", "platform_admin", "super_admin"] }, { label: "Audit Logs", href: "/audit-logs", icon: ScrollText, roles: ["admin", "platform_admin", "super_admin"] }] }
 ];
 
