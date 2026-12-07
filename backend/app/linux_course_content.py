@@ -162,3 +162,137 @@ def seed_linux_course(db, course):
                 for key, value in values.items():
                     setattr(row, key, value)
     db.flush()
+
+
+def import_linux_remaining_content(db, course):
+    """Expand Modules 2-40 with authored, reviewable Linux lessons idempotently."""
+    for module_position, module_title in enumerate(PLANNED_MODULES[1:], 2):
+        module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == module_position))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_position)
+            db.add(module)
+            db.flush()
+        module.title = module_title
+        topics = [
+            ("Concepts and boundaries", f"the Linux, system, network, or DevOps concepts behind {module_title.lower()}"),
+            ("Guided administration", f"a safe, observable workflow for practicing {module_title.lower()}"),
+            ("Security and troubleshooting", f"permissions, failure evidence, recovery, and security for {module_title.lower()}"),
+            ("Professional project", f"a portfolio-ready administration or DevOps project applying {module_title.lower()}"),
+        ]
+        for lesson_position, (kind, topic) in enumerate(topics, 1):
+            title = f"{module_title}: {kind}"
+            slug = f"{module_position:02d}-{_slug(module_title)}-{_slug(kind)}"
+            lesson = db.scalar(select(Lesson).where(Lesson.module_id == module.id, Lesson.order_index == lesson_position))
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=slug, order_index=lesson_position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            if "Bash" in module_title or "Shell" in module_title:
+                commands = "set -euo pipefail\ninput=${1:-sample}\nprintf '%s\\n' \"$input\"\n# Quote variables and validate external input"
+            elif "systemd" in module_title or "Service" in module_title:
+                commands = "systemctl status example.service\njournalctl -u example.service --since today\n# Review unit files before enabling or restarting a service"
+            elif "Network" in module_title or "SSH" in module_title or "Firewall" in module_title:
+                commands = "ip addr\nss -tulpn\nssh -o IdentitiesOnly=yes user@example.invalid\n# Verify host, port, identity, and firewall policy before connecting"
+            elif "Docker" in module_title or "CI/CD" in module_title or "Automation" in module_title or "Ansible" in module_title:
+                commands = "ansible-inventory --graph\ndocker ps\n# Run checks in a disposable environment and review the identity before mutation"
+            elif "Storage" in module_title or "Disk" in module_title or "Backup" in module_title:
+                commands = "df -h\nlsblk\nsha256sum backup.tar\n# Verify device, mount point, checksum, and recovery procedure"
+            elif "Monitoring" in module_title or "Performance" in module_title or "Troubleshooting" in module_title:
+                commands = "uptime\nfree -h\ndf -h\ntail -n 50 /var/log/example.log\n# Capture evidence before changing configuration"
+            else:
+                commands = "id\npwd\nfind . -maxdepth 2 -type f -print\n# Inspect scope, ownership, and side effects before changing state"
+            config = "[linux-training]\n\tenvironment = isolated-lab\n\tpolicy = inspect-review-recover\n\tprivilege = least"
+            lesson.content_en = f"""Introduction
+{title} develops {topic} through safe, observable Linux administration practice.
+
+Learning objectives
+- Explain the system, process, filesystem, network, privilege, or delivery boundary involved.
+- Predict command effects and capture evidence before changing shared state.
+- Design a workflow with least privilege, failure handling, monitoring, and recovery.
+
+Prerequisites
+Complete Module 1 and the earlier Linux lessons. Use a disposable VM or approved container with a documented snapshot and network boundary.
+
+Core model
+operator -> shell/tool -> process/service -> kernel/resource -> logs/metrics -> recovery evidence
+
+Detailed theory
+Linux administration is state management. Commands can change files, permissions, processes, services, network exposure, storage, packages, or deployment artifacts. Distribution defaults differ, and a successful command or service status proves only a narrow condition. Always identify the target, privilege, side effect, evidence, and rollback path.
+
+Step-by-step workflow
+1. Confirm hostname, user, current path, distribution, environment, and approved scope.
+2. Inspect configuration, ownership, process state, logs, network listeners, or storage before mutation.
+3. Apply one narrow, reversible change with the least privilege required.
+4. Verify state and behavior using independent evidence such as logs, status, checksums, or a test request.
+5. Record the change, security impact, monitoring signal, and recovery procedure.
+
+Command example
+```bash
+{commands}
+```
+
+Configuration example
+```ini
+{config}
+```
+
+Expected result
+You should be able to explain which resource changed, which identity performed the action, which evidence supports success, and how to recover. The Academy displays Linux commands and does not execute arbitrary shell commands on its application host.
+
+Troubleshooting
+Start with `pwd`, `whoami`, `id`, `uname -a`, `cat /etc/os-release`, `command -v`, `systemctl status`, relevant logs, and the smallest reproducible check. Preserve evidence before changing permissions, services, storage, firewall rules, or packages.
+
+Security considerations
+Never run destructive commands on production or student data. Protect SSH keys and secrets, use least-privilege sudo, restrict file permissions, verify package sources, avoid broad globs, redact logs, and isolate practice environments.
+
+Practice exercise
+Design a disposable {module_title.lower()} workflow with a scope statement, pre-change evidence, one reversible action, verification command, alert or log signal, and rollback plan. Use placeholder hosts and credentials only.
+
+Common mistakes
+- Operating on the wrong host, directory, device, service, or environment.
+- Using sudo, root shells, wildcards, or force flags without reviewing the target.
+- Treating a green command exit status as proof of service health or security.
+- Committing secrets, copying private logs, or changing production without a recovery plan.
+
+Best practices
+Use idempotent automation, explicit paths, least privilege, immutable or versioned configuration, health checks, checksums, centralized logs, backups, and documented ownership.
+
+Summary
+You can now apply {kind.lower()} to {module_title.lower()} as a reviewable Linux state transition with evidence and recovery.
+"""
+            lesson.content_mm = f"{title} ကို Linux administration နှင့် DevOps workflow အဖြစ် လေ့လာနိုင်ပါသည်။ {topic} ကို scope၊ privilege၊ evidence၊ security နှင့် recovery boundary များဖြင့် နားလည်ပါမည်။ Platform သည် arbitrary shell command များကို မ run ပါ။"
+            lesson.title, lesson.slug = title, slug
+            lesson.description, lesson.duration_minutes = topic, 40
+            lesson.status, lesson.published = "published", True
+            examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+            values = [("bash", "admin-workflow.sh", commands), ("ini", "linux-lab.ini", config)]
+            for position, (language, filename, example_code) in enumerate(values, 1):
+                example = examples[position - 1] if len(examples) >= position else CodeExample(lesson_id=lesson.id, position=position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {language} example"
+                example.language, example.filename, example.code = language, filename, example_code
+                example.description = "Read-only Linux example with placeholders. Use an isolated lab; the Academy does not execute commands."
+                example.position = position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review scope, privilege, evidence, security, and recovery before retrying.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = [
+                (f"What should be explicit before applying {kind.lower()}?", ["Target, identity, side effect, evidence, and recovery", "Only the command color", "A shared root password"], "Target, identity, side effect, evidence, and recovery", "Safe administration makes scope and recovery visible."),
+                ("True or false: a successful command exit status proves that a production service is healthy.", ["True", "False"], "False", "Exit status is one signal; inspect behavior, logs, metrics, and security separately."),
+                ("Which Linux practice reduces operational risk?", ["Least privilege, inspection, verification, and documented rollback", "Run every command as root", "Publish SSH private keys"], "Least privilege, inspection, verification, and documented rollback", "Narrow privileges and evidence reduce accidental impact."),
+                ("Where should destructive administration practice happen?", ["An isolated, approved lab", "An unknown production host", "A shared secrets directory"], "An isolated, approved lab", "Isolation limits the impact of mistakes."),
+            ]
+            for question_position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == question_position))
+                data = dict(prompt=prompt, question_type="true_false" if options == ["True", "False"] else "multiple_choice", options_json=json.dumps(options), correct_answer=answer, explanation=explanation)
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=question_position, **data))
+                else:
+                    for key, value in data.items():
+                        setattr(question, key, value)
+    course.duration_minutes = sum((lesson.duration_minutes or 40) for lesson in db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all())
+    db.flush()

@@ -23,7 +23,7 @@ from .github_course_content import import_github_remaining_content, seed_github_
 from .go_course_content import import_go_remaining_content, seed_go_course
 from .kotlin_course_content import import_kotlin_remaining_content, seed_kotlin_course
 from .laravel_course_content import seed_laravel_course
-from .linux_course_content import seed_linux_course
+from .linux_course_content import import_linux_remaining_content, seed_linux_course
 from .machine_learning_course_content import seed_machine_learning_course
 from .microsoft_azure_course_content import seed_microsoft_azure_course
 from .cpp_course_content import seed_cpp_course
@@ -533,6 +533,7 @@ def main():
         if linux_course:
             linux_course.category_id = categories["devops-cloud"].id
             seed_linux_course(db, linux_course)
+            import_linux_remaining_content(db, linux_course)
         machine_learning_course = db.scalar(select(Course).where(Course.slug == "machine-learning"))
         if machine_learning_course:
             machine_learning_course.category_id = categories["ai-data-science"].id
