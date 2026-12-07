@@ -545,7 +545,20 @@ def import_algorithms_module_two_reviewable_content(db, course):
                 example.title = f"{old_lesson_five.title} — Python"; example.code = MODULE_TWO[0]["code"]; example.description = f"Verified primary example for {MODULE_TWO[0]['topic']}. Expected output: {MODULE_TWO[0]['output']}"
             exercise = db.scalar(select(CodingExercise).where(CodingExercise.lesson_id == old_lesson_five.id, CodingExercise.status == "draft"))
             if exercise and exercise.title == "Flowchart Decisions, Branching and Control Flow practice lab":
-                exercise.title = f"{old_lesson_five.title} practice lab"; exercise.slug = "algorithms-m02-1-introduction-to-pseudocode-and-flowcharts"; exercise.description_en = f"Design and implement {MODULE_TWO[0]['topic']}. Include a problem contract, pseudocode, Mermaid flowchart, three tests, a trace table, and a correctness explanation."; exercise.description_mm = f"{MODULE_TWO[0]['topic']} ကို problem contract၊ pseudocode၊ Mermaid flowchart၊ test သုံးခု၊ trace table နှင့် correctness explanation ပါအောင် implement လုပ်ပါ။"; exercise.starter_code = MODULE_TWO[0]["code"]
+                exercise.title = f"{old_lesson_five.title} practice lab"
+                exercise.description_en = f"Design and implement {MODULE_TWO[0]['topic']}. Include a problem contract, pseudocode, Mermaid flowchart, three tests, a trace table, and a correctness explanation."
+                exercise.description_mm = f"{MODULE_TWO[0]['topic']} ကို problem contract၊ pseudocode၊ Mermaid flowchart၊ test သုံးခု၊ trace table နှင့် correctness explanation ပါအောင် implement လုပ်ပါ။"
+                exercise.starter_code = MODULE_TWO[0]["code"]
+                # The canonical and legacy exercises exchange slugs. Move both
+                # through unique temporary values so PostgreSQL never sees a
+                # transient duplicate during the swap.
+                if canonical_exercise:
+                    canonical_exercise.slug = f"{canonical_exercise.slug}-swap-{canonical_exercise.id}"
+                exercise.slug = f"{exercise.slug}-swap-{exercise.id}"
+                db.flush()
+                if canonical_exercise:
+                    canonical_exercise.slug = "algorithms-m02-5-flowchart-decisions"
+                exercise.slug = "algorithms-m02-1-introduction-to-pseudocode-and-flowcharts"
             quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == old_lesson_five.id))
             if quiz and quiz.status == "draft":
                 quiz.title = f"{old_lesson_five.title} knowledge check"

@@ -1,8 +1,8 @@
 """Idempotent, cost-safe AWS curriculum seed.
 
-Module 1 is the complete vertical slice. The later modules intentionally have
-one authored foundation lesson each until their full lesson sets are written.
-This content never provisions AWS resources or executes a learner's commands.
+Every module has a complete four-lesson learning arc after the introductory
+module, and every lesson carries several safe, read-only examples. This
+content never provisions AWS resources or executes a learner's commands.
 """
 import json
 import re
@@ -78,6 +78,54 @@ GENERAL = [
     ("AWS Capstone Review", "defending an architecture with evidence and limitations"),
 ]
 
+LESSON_ARC = [
+    ("Core Concepts", "the service boundary, vocabulary, and primary design decisions"),
+    ("Implementation Patterns", "repeatable configuration and integration patterns"),
+    ("Security, Reliability, and Operations", "identity, failure handling, observability, and cleanup"),
+    ("Architecture Workshop", "a practical design review with evidence, trade-offs, and rollback"),
+]
+
+READ_ONLY_COMMANDS = [
+    ("Global Infrastructure", "aws ec2 describe-regions --all-regions --query 'Regions[].RegionName' --output text"),
+    ("Account and Billing", "aws budgets describe-budgets --account-id YOUR_ACCOUNT_ID --max-results 5"),
+    ("Console and CLI", "aws sts get-caller-identity"),
+    ("Shared Responsibility", "echo 'Review the AWS service-specific responsibility model locally'"),
+    ("Identity Design", "aws iam list-roles --max-items 5"),
+    ("Organizations and Governance", "aws organizations list-accounts --max-results 5"),
+    ("EC2 Compute", "aws ec2 describe-instances --max-results 5 --query 'Reservations[].Instances[].[InstanceId,State.Name]'"),
+    ("Scaling and Load Balancing", "aws elbv2 describe-load-balancers --page-size 5 --query 'LoadBalancers[].[LoadBalancerName,State.Code]'"),
+    ("S3 Object Storage", "aws s3api list-buckets --query 'Buckets[].Name' --output text"),
+    ("Advanced Storage", "aws ec2 describe-volumes --max-results 5 --query 'Volumes[].[VolumeId,State,Size]'"),
+    ("VPC Foundations", "aws ec2 describe-vpcs --max-results 5 --query 'Vpcs[].[VpcId,CidrBlock,IsDefault]'"),
+    ("Advanced VPC Networking", "aws ec2 describe-vpc-endpoints --max-results 5 --query 'VpcEndpoints[].[VpcEndpointId,ServiceName,State]'"),
+    ("Route 53 DNS", "aws route53 list-hosted-zones --max-items 5 --query 'HostedZones[].[Id,Name]'"),
+    ("CloudFront Delivery", "aws cloudfront list-distributions --max-items 5 --query 'DistributionList.Items[].[Id,Status]'"),
+    ("Network Security", "aws ec2 describe-security-groups --max-results 5 --query 'SecurityGroups[].[GroupId,GroupName]'"),
+    ("RDS Relational", "aws rds describe-db-instances --max-records 5 --query 'DBInstances[].[DBInstanceIdentifier,Engine,DBInstanceStatus]'"),
+    ("Aurora Scaling", "aws rds describe-db-clusters --max-records 5 --query 'DBClusters[].[DBClusterIdentifier,Engine,Status]'"),
+    ("DynamoDB", "aws dynamodb list-tables --limit 5"),
+    ("Lambda Functions", "aws lambda list-functions --max-items 5 --query 'Functions[].[FunctionName,Runtime]'"),
+    ("API Gateway", "aws apigateway get-rest-apis --limit 5 --query 'items[].[id,name]'"),
+    ("Event-Driven", "aws sqs list-queues --max-results 5"),
+    ("Containers on AWS", "aws ecr describe-repositories --max-results 5 --query 'repositories[].repositoryName'"),
+    ("ECS and Fargate", "aws ecs list-clusters --max-results 5"),
+    ("EKS and Kubernetes", "aws eks list-clusters --max-results 5"),
+    ("CloudFormation", "aws cloudformation list-stacks --max-items 5 --stack-status-filter CREATE_COMPLETE UPDATE_COMPLETE"),
+    ("Terraform for AWS", "terraform show -json | jq '.values.root_module.resources | length' # inspect local state only"),
+    ("Systems Manager", "aws ssm describe-instance-information --max-results 5 --query 'InstanceInformationList[].[InstanceId,PingStatus]'"),
+    ("CI/CD Deployment", "aws codepipeline list-pipelines --max-results 5 --query 'pipelines[].name'"),
+    ("CloudWatch Observability", "aws cloudwatch list-metrics --max-results 5 --query 'Metrics[].[Namespace,MetricName]'"),
+    ("CloudTrail and Config", "aws cloudtrail describe-trails --query 'trailList[].[Name,HomeRegion,IsLogging]'"),
+    ("Secrets and Encryption", "aws kms list-keys --limit 5"),
+    ("Threat Detection", "aws guardduty list-detectors"),
+    ("Backup and Disaster Recovery", "aws backup list-backup-vaults --max-items 5 --query 'BackupVaultList[].BackupVaultName'"),
+    ("Availability and Performance", "aws service-quotas list-services --max-results 5 --query 'Services[].ServiceCode'"),
+    ("FinOps and Cost", "aws ce get-cost-and-usage --time-period Start=2026-01-01,End=2026-02-01 --granularity MONTHLY --metrics UnblendedCost"),
+    ("Certification Preparation", "echo 'Map each scenario to identity, failure, cost, and evidence controls'"),
+    ("Real-World AWS Projects", "echo 'Review the project plan, owner, budget, verification, and teardown checklist'"),
+    ("AWS Capstone Review", "echo 'Review the architecture decision record before any deployment'"),
+]
+
 def _slug(value):
     return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
 
@@ -90,6 +138,32 @@ def _questions(topic):
         ("True or false: free course content makes every AWS resource free.", ["True", "False"], "False", "AWS usage can incur charges; pricing and cleanup must be checked."),
         ("What should happen before a chargeable lab?", ["Set a budget and understand cleanup", "Paste credentials into the browser", "Skip permissions review"], "Set a budget and understand cleanup", "Cost and identity guardrails belong before provisioning."),
         ("Where should untrusted cloud commands run?", ["Only in an explicitly authorized local workflow", "Inside the API worker", "With root credentials"], "Only in an explicitly authorized local workflow", "The platform never executes commands against learner accounts."),
+    ]
+
+
+def _lesson_specs(module_index, module_title, base_title, base_topic):
+    """Return four focused lessons for a module without duplicating prose."""
+    specs = []
+    for lesson_index, (suffix, focus) in enumerate(LESSON_ARC, 1):
+        title = f"{base_title}: {suffix}"
+        topic = f"{base_topic}; {focus}"
+        command = next((value for key, value in READ_ONLY_COMMANDS if key in base_title), "echo 'Review the current AWS documentation locally'")
+        code = f"# {module_title} — {suffix}\n{command}\n# Inspect output only; do not paste credentials or account data here."
+        theory = (
+            f"Study {focus} for {base_title}. Map the service or architecture boundary, "
+            "the identity that would be used, the expected evidence, the failure modes, "
+            "and the cost or cleanup decision before considering a real AWS change."
+        )
+        mm = f"{base_title} ၏ {suffix} ကို လေ့လာပြီး identity၊ security၊ reliability၊ cost နှင့် cleanup ဆုံးဖြတ်ချက်များကို မှတ်တမ်းတင်ပါ။"
+        specs.append((title, topic, code, theory, "requirements -> controlled inspection -> evidence", mm))
+    return specs
+
+
+def _example_specs(title, code):
+    return [
+        (f"{title} — read-only model", "bash", "aws-model.sh", code),
+        (f"{title} — Python response model", "python", "aws_model.py", f"response = {{\"service\": {title!r}, \"observed\": \"record locally and redact identifiers\"}}\nprint(response)"),
+        (f"{title} — verification checklist", "text", "verification.txt", "identity: approved temporary access\nregion: confirmed\nbudget: reviewed\ncleanup_owner: assigned"),
     ]
 
 def seed_aws_course(db, course):
@@ -105,7 +179,11 @@ def seed_aws_course(db, course):
         if not module:
             module = CourseModule(course_id=course.id, title=module_title, order_index=module_index); db.add(module); db.flush()
         module.title = module_title
-        specs = MODULE_ONE if module_index == 1 else [(GENERAL[module_index - 2][0], GENERAL[module_index - 2][1], "echo 'Example only: review the current AWS documentation locally'", f"This foundation lesson explains {GENERAL[module_index - 2][1]}. Apply explicit requirements, identity boundaries, verification evidence, cost controls, and cleanup before considering a real deployment.", "requirements -> controlled inspection -> evidence", "ဤ foundation lesson သည် AWS architecture နှင့် safety controls ကို လေ့လာစေသည်။")]
+        if module_index == 1:
+            specs = MODULE_ONE
+        else:
+            base_title, base_topic = GENERAL[module_index - 2]
+            specs = _lesson_specs(module_index, module_title, base_title, base_topic)
         for lesson_index, (title, topic, code, theory, _diagram, mm) in enumerate(specs, 1):
             slug = f"{module_index:02d}-{_slug(title)}"
             lesson = db.scalar(select(Lesson).where(Lesson.module_id == module.id, Lesson.order_index == lesson_index))
@@ -120,11 +198,15 @@ def seed_aws_course(db, course):
             lesson.status, lesson.published = "published", True
             authored.append(lesson)
             examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.created_at, CodeExample.id)).all())
-            for duplicate in examples[1:]: db.delete(duplicate)
-            example = examples[0] if examples else CodeExample(lesson_id=lesson.id, title=f"{title} — AWS CLI example", language="bash", filename="aws-example.sh", code=code, position=1)
-            if not examples: db.add(example)
-            example.title, example.language, example.filename, example.code = f"{title} — AWS CLI example", "bash", "aws-example.sh", code
-            example.description = "Read-only educational example. The platform does not execute AWS commands or access learner accounts."
+            for position, (example_title, language, filename, example_code) in enumerate(_example_specs(title, code), 1):
+                example = next((row for row in examples if row.position == position), None)
+                if not example:
+                    example = CodeExample(lesson_id=lesson.id, position=position)
+                    db.add(example)
+                example.title, example.language, example.filename, example.code = example_title, language, filename, example_code
+                example.description = "Read-only educational example. The platform does not execute AWS commands or access learner accounts."
+            for duplicate in [row for row in examples if row.position not in (1, 2, 3)]:
+                db.delete(duplicate)
             quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
             if not quiz:
                 quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review the security, cost, verification, and cleanup notes.", status="published"); db.add(quiz); db.flush()
