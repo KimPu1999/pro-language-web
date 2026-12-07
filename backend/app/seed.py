@@ -67,7 +67,7 @@ from .redis_course_content import import_redis_remaining_content, seed_redis_cou
 from .rust_course_content import import_rust_remaining_content, seed_rust_course
 from .secure_coding_course_content import seed_secure_coding_course
 from .spring_boot_course_content import seed_spring_boot_course
-from .sql_course_content import seed_sql_course
+from .sql_course_content import import_sql_remaining_content, seed_sql_course
 from .tailwind_course_content import seed_tailwind_course
 from .sqlite_course_content import seed_sqlite_course
 
@@ -658,6 +658,7 @@ def main():
         if sql_course:
             sql_course.category_id = categories["database-development"].id
             seed_sql_course(db, sql_course)
+            import_sql_remaining_content(db, sql_course)
         tailwind_course = db.scalar(select(Course).where(Course.slug == "tailwind-css"))
         if tailwind_course:
             tailwind_course.category_id = categories["frontend-development"].id

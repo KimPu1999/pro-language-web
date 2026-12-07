@@ -166,3 +166,150 @@ def seed_sql_course(db, course):
                 for key, value in values.items():
                     setattr(row, key, value)
     db.flush()
+
+
+def import_sql_remaining_content(db, course):
+    """Complete the planned 40-module SQL curriculum idempotently."""
+    lesson_kinds = [
+        ("Concepts and relational boundaries", "the schema, query, and database concepts behind"),
+        ("Guided query workflow", "a parameterized and verifiable SQL workflow for"),
+        ("Transactions, security, and performance", "integrity, authorization, optimization, and operations concerns for"),
+        ("Professional database project", "a portfolio-ready database project applying"),
+    ]
+    for module_position, module_title in enumerate(PLANNED_MODULES[1:], 2):
+        module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == module_position))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_position)
+            db.add(module)
+            db.flush()
+        module.title = module_title
+        existing = list(db.scalars(select(Lesson).where(Lesson.module_id == module.id).order_by(Lesson.order_index, Lesson.id)).all())
+        target_count = max(4, len(existing))
+        for lesson_position in range(1, target_count + 1):
+            lesson = existing[lesson_position - 1] if lesson_position <= len(existing) else None
+            kind, focus = lesson_kinds[(lesson_position - 1) % len(lesson_kinds)]
+            title = lesson.title if lesson else f"{module_title}: {kind}"
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=f"{module_position:02d}-{_slug(title)}", order_index=lesson_position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            if not lesson.content_en or not lesson.content_en.strip():
+                if "Join" in module_title or "Relationships" in module_title:
+                    code = "SELECT c.title, COUNT(e.id) AS enrollment_count\nFROM courses AS c\nLEFT JOIN enrollments AS e ON e.course_id = c.id\nGROUP BY c.id, c.title;"
+                elif "Window" in module_title or "Analytical" in module_title:
+                    code = "SELECT user_id, score,\n       ROW_NUMBER() OVER (PARTITION BY course_id ORDER BY score DESC) AS rank\nFROM attempts;"
+                elif "CTE" in module_title or "Subquer" in module_title:
+                    code = "WITH active_courses AS (\n  SELECT id, title FROM courses WHERE published = :published\n)\nSELECT * FROM active_courses ORDER BY title LIMIT :limit;"
+                elif "Transaction" in module_title or "Concurrency" in module_title or "Locks" in module_title:
+                    code = "BEGIN;\nUPDATE inventory SET available = available - :quantity\nWHERE id = :item_id AND available >= :quantity;\nCOMMIT;"
+                elif "Python" in module_title or "Backend" in module_title:
+                    code = "cursor.execute(\n    \"SELECT id, title FROM courses WHERE id = %s\",\n    (course_id,),\n)"
+                elif "Security" in module_title or "Roles" in module_title or "Permissions" in module_title:
+                    code = "-- Use parameters and least privilege.\nSELECT id, title FROM courses WHERE owner_id = :owner_id;"
+                elif "Optimization" in module_title or "Indexes" in module_title:
+                    code = "EXPLAIN SELECT id, title\nFROM courses\nWHERE published = TRUE\nORDER BY title\nLIMIT 20;"
+                else:
+                    code = "SELECT id, title\nFROM courses\nWHERE published = :published\nORDER BY id\nLIMIT :limit;"
+                language = "sql"
+                lesson.content_en = f"""# {title}
+
+## Introduction
+This lesson develops {focus} {module_title.lower()} through safe, dialect-labelled SQL practice.
+
+## Learning objectives
+- Explain the schema, query, transaction, security, or operations boundary involved.
+- Write explicit, parameterized SQL with bounded output and predictable behavior.
+- Verify rows, nulls, affected counts, query plans, integrity, and authorization evidence.
+
+## Prerequisites
+Complete Module 1 and earlier SQL lessons. Use a disposable sample database or deterministic simulator with synthetic data only.
+
+## Detailed theory
+{focus.capitalize()} is reliable only when schema constraints, keys, join cardinality, null behavior, parameters, authorization scope, transaction boundaries, indexes, and migration ownership are explicit. SQL syntax alone does not prevent injection or authorize a user. Keep credentials server-side and label dialect differences.
+
+## SQL example
+```{language}
+{code}
+```
+
+## Step-by-step workflow
+1. Define the dialect, schema, ownership, expected rows, and authorization scope.
+2. Use explicit columns, parameters, precise predicates, stable ordering, and bounded limits.
+3. Test empty, duplicate, null, malformed, unauthorized, and concurrent cases.
+4. Use transactions for related mutations and verify affected rows and rollback behavior.
+5. Inspect measured query plans, indexes, locks, and resource limits before optimizing.
+6. Review migrations, least privilege, backups, monitoring, audit evidence, and rollback before release.
+
+## Expected result
+The query should return an inspectable result or affected-row count in an approved isolated environment. Verify columns, ordering, null behavior, transaction state, and assumptions rather than copying output blindly.
+
+## Common SQL mistakes
+- Ambiguous joins, accidental Cartesian products, incorrect NULL comparisons, or missing GROUP BY columns.
+- UPDATE/DELETE without a precise predicate, unbounded pagination, or SELECT * exposing extra data.
+- Concatenating user input, trusting client authorization, or logging credentials and private rows.
+- Adding indexes without a measured workload or ignoring locks, isolation, migrations, and recovery.
+
+## Integrity, security, and operations
+Use primary/foreign keys, constraints, parameterized values, allowlisted identifiers, least-privilege roles, transactions, timeouts, stable pagination, tested migrations, backups, audit logs, query metrics, and documented rollback triggers. Keep PostgreSQL or another durable database authoritative for relational integrity.
+
+## Practical exercise
+Design an isolated {module_title.lower()} experiment with schema/query contract, expected output, parameter and authorization rules, transaction behavior, performance budget, test matrix, and reset plan.
+
+## Mini project
+Build a report or backend data workflow with constraints, parameterized filters, joins or analytics, stable pagination, measured query plan, authorization note, tests, and migration/recovery checklist.
+
+## Summary
+You can now apply {focus} {module_title.lower()} with explicit schema, query, integrity, security, performance, and operational boundaries.
+"""
+            if not lesson.content_mm or not lesson.content_mm.strip():
+                lesson.content_mm = f"{title}\n\nဤသင်ခန်းစာတွင် {module_title} အတွက် {focus} ကို SQL ဖြင့် လေ့လာမည်။ Schema constraint၊ key၊ parameter၊ null behavior၊ join၊ transaction၊ authorization၊ index၊ migration နှင့် recovery ကို ရှင်းလင်းစွာ သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic data ပါသော disposable database ဖြင့် query တစ်ခုရေးပြီး expected output၊ authorization rule၊ transaction behavior၊ performance budget၊ test matrix နှင့် reset plan ထည့်ပါ။"
+            lesson.title, lesson.slug = title, lesson.slug or f"{module_position:02d}-{_slug(title)}"
+            lesson.description, lesson.duration_minutes = f"{focus} {module_title.lower()}", 55
+            lesson.status, lesson.published = "published", True
+            examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+            example_values = [("sql", "query.sql", "SELECT id, title\nFROM courses\nWHERE published = :published\nORDER BY id\nLIMIT :limit;"), ("text", "verification.txt", "Verify dialect, columns, parameters, predicates, joins, NULLs, affected rows, authorization, query plan, and rollback evidence.")]
+            for position, (example_language, filename, example_code) in enumerate(example_values, 1):
+                example = examples[position - 1] if len(examples) >= position else CodeExample(lesson_id=lesson.id, position=position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {example_language} example"
+                example.language, example.filename, example.code = example_language, filename, example_code
+                example.description = "Safe SQL example with parameters and synthetic data; the Academy does not execute student queries against production databases."
+                example.position = position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review SQL structure, schema, parameters, integrity, transactions, authorization, performance, and cleanup boundaries.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = [
+                (f"What should be explicit before shipping {module_title.lower()}?", ["Schema/query contract, parameters, authorization, integrity, owner, and rollback", "Only a screenshot of rows", "A database password in source code"], "Schema/query contract, parameters, authorization, integrity, owner, and rollback", "Professional SQL work makes data, access, and operational boundaries visible."),
+                ("True or false: SQL parameters replace server-side authorization.", ["True", "False"], "False", "Parameters protect query structure; authorization still scopes the current user's access."),
+                ("Which practice improves SQL reliability?", ["Constraints, precise predicates, transactions, measured plans, tests, backups, and recovery", "Unbounded mutations and SELECT * everywhere", "Concatenating user input into SQL"], "Constraints, precise predicates, transactions, measured plans, tests, backups, and recovery", "Database reliability needs integrity, security, performance, and recovery evidence."),
+                ("What should a backend SQL boundary include?", ["Parameterized values, input validation, authorization, bounded output, safe errors, and metrics", "Trust every client ID and log credentials", "A public connection string"], "Parameterized values, input validation, authorization, bounded output, safe errors, and metrics", "The backend must protect data and control query behavior."),
+            ]
+            for question_position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == question_position))
+                data = {"prompt": prompt, "question_type": "true_false" if options == ["True", "False"] else "multiple_choice", "options_json": json.dumps(options), "correct_answer": answer, "explanation": explanation}
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=question_position, **data))
+                else:
+                    for key, value in data.items():
+                        setattr(question, key, value)
+    db.flush()
+    all_lessons = list(db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all())
+    for lesson in all_lessons:
+        examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+        if len(examples) < 2:
+            db.add(CodeExample(lesson_id=lesson.id, title=f"{lesson.title} verification", language="text", filename="verification.txt", code="Verify dialect, columns, parameters, predicates, joins, NULLs, affected rows, authorization, query plan, and rollback evidence.", description="Safe SQL verification checklist.", position=2))
+        quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+        if quiz:
+            questions = list(db.scalars(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id).order_by(QuizQuestion.position, QuizQuestion.id)).all())
+            while len(questions) < 4:
+                position = len(questions) + 1
+                db.add(QuizQuestion(quiz_id=quiz.id, position=position, prompt="Which evidence supports a professional SQL workflow?", question_type="multiple_choice", options_json=json.dumps(["Constraints, parameters, tests, measured plans, least privilege, monitoring, and recovery evidence", "Only a copied query", "A credential committed to source"]), correct_answer="Constraints, parameters, tests, measured plans, least privilege, monitoring, and recovery evidence", explanation="SQL systems need reproducible, secure, correct, and observable evidence."))
+                questions.append(True)
+        lesson.status, lesson.published = "published", True
+    course.status, course.published = "published", True
+    course.duration_minutes = sum((lesson.duration_minutes or 55) for lesson in all_lessons)
+    db.flush()
