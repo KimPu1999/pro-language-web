@@ -195,6 +195,7 @@ def seed_operating_systems_curriculum(db, course):
         module.title = module_title
         modules[module_position] = module
     db.flush()
+
     for slug, (module_position, lesson_position) in RETAINED.items():
         if slug in existing:
             existing[slug].module_id = modules[module_position].id
@@ -252,4 +253,37 @@ def seed_operating_systems_curriculum(db, course):
             _exercise(db, lesson, title, title, language, exercise)
     _syntax(db, course.id)
     _projects(db)
+    db.flush()
+
+
+def publish_operating_systems_curriculum(db, course):
+    """Publish the complete OS curriculum and fill examples/questions idempotently."""
+    course.status, course.published = "published", True
+    lessons = list(db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id).order_by(CourseModule.order_index, Lesson.order_index)).all())
+    for lesson in lessons:
+        lesson.status, lesson.published = "published", True
+        if not lesson.content_en or not lesson.content_en.strip():
+            lesson.content_en = f"# {lesson.title}\n\nStudy this operating-systems concept with a bounded, observable, and isolated experiment. Record assumptions, state transitions, expected output, one failure case, and cleanup evidence."
+        if not lesson.content_mm or not lesson.content_mm.strip():
+            lesson.content_mm = f"{lesson.title}\n\nဤ systems lesson ကို bounded၊ observable၊ isolated experiment ဖြင့် လေ့လာပါ။ Input၊ state transition၊ failure case နှင့် cleanup evidence ကို မှတ်တမ်းတင်ပါ။"
+        examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+        if len(examples) < 2:
+            db.add(CodeExample(lesson_id=lesson.id, title=f"{lesson.title} verification checklist", language="text", filename="verification.txt", code="Verify assumptions, platform/version, state transitions, invariants, failure behavior, actual output, and cleanup.", description="Safe verification checklist; use a disposable VM or emulator for privileged experiments.", position=2))
+        quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+        if quiz:
+            quiz.status = "published"
+            questions = [
+                ("True or false: a single platform observation proves every operating system behaves identically.", ["True", "False"], "False", "OS behavior varies by implementation, configuration, and version."),
+                ("Which lab boundary is safest for kernel, driver, or isolation experiments?", ["A disposable VM, emulator, or xv6 environment", "The developer's primary host without a snapshot", "An unknown production server"], "A disposable VM, emulator, or xv6 environment", "Snapshots and isolated environments reduce host impact."),
+                ("What should a systems experiment record?", ["Inputs, environment, actual output, failure case, and cleanup evidence", "Only an unsupported conclusion", "A secret credential in logs"], "Inputs, environment, actual output, failure case, and cleanup evidence", "Reproducible evidence makes systems results reviewable."),
+            ]
+            for position, (prompt, options, answer, explanation) in enumerate(questions, 2):
+                row = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == position))
+                values = {"prompt": prompt, "question_type": "true_false" if options == ["True", "False"] else "multiple_choice", "options_json": json.dumps(options), "correct_answer": answer, "explanation": explanation}
+                if not row:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=position, **values))
+                else:
+                    for key, value in values.items():
+                        setattr(row, key, value)
+    course.duration_minutes = sum((lesson.duration_minutes or 50) for lesson in lessons)
     db.flush()
