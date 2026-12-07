@@ -306,3 +306,136 @@ def seed_mongodb_course(db, course):
                     setattr(row, key, value)
     db.flush()
 
+
+def import_mongodb_remaining_content(db, course):
+    """Expand Modules 2-40 with authored, safe MongoDB lessons idempotently."""
+    for module_position, module_title in enumerate(PLANNED_MODULES[1:], 2):
+        module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == module_position))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_position)
+            db.add(module)
+            db.flush()
+        module.title = module_title
+        topics = [
+            ("Concepts and boundaries", f"the document, query, consistency, and operational concepts behind {module_title.lower()}"),
+            ("Guided database workflow", f"a safe, verified workflow for practicing {module_title.lower()}"),
+            ("Security, performance, and recovery", f"validation, indexes, permissions, monitoring, and recovery for {module_title.lower()}"),
+            ("Professional project", f"a portfolio-ready NoSQL project applying {module_title.lower()}"),
+        ]
+        for lesson_position, (kind, topic) in enumerate(topics, 1):
+            title = f"{module_title}: {kind}"
+            slug = f"{module_position:02d}-{_slug(title)}"
+            lesson = db.scalar(select(Lesson).where(Lesson.module_id == module.id, Lesson.order_index == lesson_position))
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=slug, order_index=lesson_position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            if "Aggregation" in module_title or "Pipeline" in module_title:
+                code = "db.orders.aggregate([\n  { $match: { status: 'paid' } },\n  { $group: { _id: '$customerId', total: { $sum: '$amount' } } },\n  { $sort: { total: -1 } }\n])"
+            elif "Index" in module_title or "Performance" in module_title or "Optimization" in module_title:
+                code = "db.courses.createIndex({ slug: 1 }, { unique: true })\ndb.courses.find({ slug: 'mongodb' }).explain('executionStats')"
+            elif "Transaction" in module_title or "Consistency" in module_title:
+                code = "const session = db.getMongo().startSession()\n// Start a transaction, perform scoped writes, verify, then commit or abort\nsession.endSession()"
+            elif "Node.js" in module_title or "Express" in module_title or "Mongoose" in module_title:
+                code = "const result = await db.collection('courses').find({ published: true }).limit(10).toArray();\nconsole.log(result.length);"
+            elif "Python" in module_title or "FastAPI" in module_title:
+                code = "from pymongo import MongoClient\n\n# Load URI from server-side configuration; never print it.\nprint('validated server boundary')"
+            elif "Security" in module_title or "Authentication" in module_title or "Authorization" in module_title:
+                code = "db.runCommand({ connectionStatus: 1 })\n// Use RBAC, TLS, validation, audit logs, and server-side credentials"
+            elif "Backup" in module_title or "Replication" in module_title or "Sharding" in module_title or "Atlas" in module_title:
+                code = "db.runCommand({ hello: 1 })\n// Record backup, topology, region, retention, and recovery evidence"
+            else:
+                code = "db.courses.find({ published: true }, { title: 1, slug: 1 }).sort({ title: 1 }).limit(10)"
+            lesson.content_en = f"""# {title}
+
+## Introduction
+This lesson develops {topic} through safe, reproducible MongoDB practice.
+
+## Learning objectives
+- Explain the document, query, consistency, security, or operations boundary involved.
+- Design a precise, validated operation around an application access pattern.
+- Verify results with evidence and describe performance, privacy, and recovery limits.
+
+## Prerequisites
+Complete Module 1 and the earlier MongoDB lessons. Use the isolated Academy playground or an approved disposable database with synthetic data.
+
+## Core model
+application/API -> server-side driver -> authorized database -> collection -> BSON document -> query plan/index -> verified result
+
+## Detailed theory
+MongoDB is flexible, but reliable document design still requires explicit fields, types, validation, cardinality, access patterns, indexes, consistency expectations, and ownership. A successful command or returned document proves only the configured scope. Treat query input, credentials, network access, backups, and recovery as server-side boundaries.
+
+## mongosh or driver example
+```javascript
+{code}
+```
+
+## Step-by-step workflow
+1. Select the approved database and inspect a small sample of documents.
+2. Confirm collection, field paths, BSON types, authorization, and expected result count.
+3. Apply a precise, allowlisted operation with projection, limits, and deterministic ordering where appropriate.
+4. Verify returned documents, write counts, indexes, logs, and latency before declaring success.
+5. Reset disposable data or record backup and rollback evidence for real environments.
+
+## Data and reproducibility notes
+Use synthetic or approved public data only. Document the schema/validation contract, source and license, indexes, query shape, driver/server versions, sample size, expected cardinality, and known limitations.
+
+## Expected result
+The example should return a small, inspectable result related to {topic}. Exact identifiers and formatting vary by server and driver version; verify fields, counts, order, and write outcomes instead of inventing output.
+
+## Common mistakes
+- Using an empty update or delete filter.
+- Treating flexible schema as a reason to skip validation and data modeling.
+- Exposing unrestricted operators, collection names, sort keys, or credentials to a client.
+- Adding indexes without measuring access patterns or checking write and storage cost.
+- Declaring success without checking write results, logs, backup state, or recovery behavior.
+
+## Security, performance, and recovery
+Use server-side authentication, TLS, least-privilege RBAC, schema validation, query allowlists, projection, rate limits, redacted logs, tested backups, and audit evidence. Keep credentials out of browser code and examples. Use explain plans and measured workload data before changing indexes or topology.
+
+## Practical exercise
+Design a disposable {module_title.lower()} workflow with a document contract, precise query or write, expected result, verification step, security control, performance signal, and rollback plan. Use placeholders only.
+
+## Mini project
+Build a virtual course catalog with documents, CRUD, validation, indexes, aggregation or transactions where appropriate, a server-side API boundary, error handling, backup note, and cleanup procedure.
+
+## Summary
+You can now apply {kind.lower()} to {module_title.lower()} with explicit document design, verified queries, and operational safeguards.
+"""
+            lesson.content_mm = f"{title} ကို MongoDB NoSQL workflow နှင့်အတူ လေ့လာနိုင်ပါသည်။ {topic} ကို document model၊ filter၊ validation၊ index၊ security၊ performance နှင့် recovery evidence များဖြင့် နားလည်ပါမည်။ Platform သည် real database သို့ မချိတ်ဆက်ပါ။"
+            lesson.title, lesson.slug = title, slug
+            lesson.description, lesson.duration_minutes = topic, 45
+            lesson.status, lesson.published = "published", True
+            examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+            values = [("javascript", "query.js", code), ("json", "document.json", '{"_id":"placeholder","status":"sample","source":"synthetic"}')]
+            for position, (language, filename, example_code) in enumerate(values, 1):
+                example = examples[position - 1] if len(examples) >= position else CodeExample(lesson_id=lesson.id, position=position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {language} example"
+                example.language, example.filename, example.code = language, filename, example_code
+                example.description = "Safe MongoDB example with synthetic placeholders. The Academy does not execute it against production or student databases."
+                example.position = position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review document design, precise queries, security, performance, and recovery.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = [
+                (f"What should be explicit before applying {kind.lower()}?", ["Document contract, scope, BSON types, security, evidence, and recovery", "Only the collection color", "A credential in browser code"], "Document contract, scope, BSON types, security, evidence, and recovery", "Reliable MongoDB work makes data and operational boundaries visible."),
+                ("True or false: a successful MongoDB command proves that data integrity and security are fully handled.", ["True", "False"], "False", "Validation, authorization, monitoring, backups, and recovery need separate evidence."),
+                ("Which practice protects a MongoDB API?", ["Allowlist fields/operators, validate input, and use server-side credentials", "Accept every operator from the browser", "Use empty filters for convenience"], "Allowlist fields/operators, validate input, and use server-side credentials", "Scoped server-side query construction reduces abuse and data exposure."),
+                ("When should an index be added?", ["After measuring an access pattern and checking its trade-offs", "For every field automatically", "Without checking writes or storage"], "After measuring an access pattern and checking its trade-offs", "Indexes improve selected reads while adding write and storage cost."),
+            ]
+            for question_position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == question_position))
+                data = dict(prompt=prompt, question_type="true_false" if options == ["True", "False"] else "multiple_choice", options_json=json.dumps(options), correct_answer=answer, explanation=explanation)
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=question_position, **data))
+                else:
+                    for key, value in data.items():
+                        setattr(question, key, value)
+    course.duration_minutes = sum((lesson.duration_minutes or 45) for lesson in db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all())
+    db.flush()
+
