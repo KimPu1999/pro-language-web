@@ -208,3 +208,144 @@ def seed_nextjs_course(db, course):
                     setattr(row, key, value)
     db.flush()
 
+
+def import_nextjs_remaining_content(db, course):
+    """Expand Modules 2-40 with authored, safe Next.js lessons idempotently."""
+    for module_position, module_title in enumerate(PLANNED_MODULES[1:], 2):
+        module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == module_position))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_position)
+            db.add(module)
+            db.flush()
+        module.title = module_title
+        topics = [
+            ("Concepts and boundaries", f"the React, routing, rendering, or full-stack concepts behind {module_title.lower()}"),
+            ("Guided implementation", f"a typed and testable workflow for practicing {module_title.lower()}"),
+            ("Security, performance, and accessibility", f"safe boundaries, runtime behavior, performance signals, and accessible UI for {module_title.lower()}"),
+            ("Professional project", f"a portfolio-ready Next.js project applying {module_title.lower()}"),
+        ]
+        for lesson_position, (kind, topic) in enumerate(topics, 1):
+            title = f"{module_title}: {kind}"
+            slug = f"{module_position:02d}-{_slug(title)}"
+            lesson = db.scalar(select(Lesson).where(Lesson.module_id == module.id, Lesson.order_index == lesson_position))
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=slug, order_index=lesson_position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            if "Route" in module_title or "API" in module_title or "Actions" in module_title:
+                code = "export async function GET() {\n  const data = await getCourses();\n  return Response.json({ data });\n}\n// Validate input and authorize mutations on the server."
+                language, filename = "tsx", "route.ts"
+            elif "Database" in module_title or "Data Fetching" in module_title or "Authentication" in module_title or "Authorization" in module_title:
+                code = "const response = await fetch(`${process.env.INTERNAL_API_URL}/courses`, {\n  cache: 'no-store',\n  headers: { Authorization: `Bearer ${token}` },\n});\nif (!response.ok) throw new Error('Request failed');"
+                language, filename = "tsx", "server-fetch.tsx"
+            elif "Test" in module_title:
+                code = "import { expect, test } from '@playwright/test';\n\ntest('course page exposes an accessible heading', async ({ page }) => {\n  await page.goto('/courses/mysql');\n  await expect(page.getByRole('heading')).toBeVisible();\n});"
+                language, filename = "typescript", "course.spec.ts"
+            elif "Security" in module_title or "Sessions" in module_title or "RBAC" in module_title:
+                code = "import { cookies } from 'next/headers';\n\nconst session = (await cookies()).get('session');\n// Verify the signed, server-side session before returning protected data."
+                language, filename = "tsx", "auth-boundary.tsx"
+            elif "Styling" in module_title or "UI" in module_title or "Responsive" in module_title or "Accessibility" in module_title:
+                code = "export function CourseCard({ title }: { title: string }) {\n  return <article className=\"rounded-lg p-4\" aria-label={title}>\n    <h2 className=\"text-lg font-semibold\">{title}</h2>\n  </article>;\n}"
+                language, filename = "tsx", "CourseCard.tsx"
+            elif "i18n" in module_title or "International" in module_title:
+                code = "const messages = await getMessages(locale);\nreturn <h1>{messages.courses.title}</h1>;\n// Keep locale selection validated and server-side where appropriate."
+                language, filename = "tsx", "localized-page.tsx"
+            elif "Deployment" in module_title or "Monitoring" in module_title or "Architecture" in module_title:
+                code = "# Build and inspect the production bundle\nnpm run build\nnpm run start\n# Keep secrets in the platform secret manager and expose health metrics safely."
+                language, filename = "bash", "production-checklist.sh"
+            else:
+                code = "export default async function Page() {\n  const courses = await getCourses();\n  return <main><h1>Courses</h1>{courses.map(course => (\n    <article key={course.id}>{course.title}</article>\n  ))}</main>;\n}"
+                language, filename = "tsx", "page.tsx"
+            lesson.content_en = f"""# {title}
+
+## Introduction
+This lesson develops {topic} through a safe, reproducible Next.js App Router workflow.
+
+## Learning objectives
+- Explain the route, component, data, rendering, or production boundary involved.
+- Implement a typed workflow with explicit loading, error, empty, and authorization states.
+- Verify behavior with accessibility, performance, security, and test evidence.
+
+## Prerequisites
+Complete Module 1 and the earlier Next.js lessons. Use a local disposable project or the Academy's predefined simulation; never place real credentials in examples.
+
+## Core architecture
+browser -> App Router -> server/client component boundary -> server action or route handler -> FastAPI/database -> rendered accessible UI
+
+## Detailed theory
+{topic.capitalize()} requires deliberate separation between browser capabilities and server responsibilities. TypeScript communicates compile-time contracts but cannot validate untrusted JSON. A rendered page is not proof of authorization, cache freshness, accessibility, or production readiness. Decide data ownership, invalidation, error behavior, and security at each boundary.
+
+## TypeScript/TSX example
+```{language}
+{code}
+```
+
+## Step-by-step implementation
+1. Identify the URL, layout, component, and server boundary involved.
+2. Define a narrow TypeScript contract and validate external data at runtime.
+3. Keep credentials and privileged database/API calls on the server.
+4. Add interactive client code only for state, events, or browser APIs.
+5. Verify loading, error, not-found, empty, keyboard, responsive, and authorization behavior.
+
+## Expected result
+The example should produce a small, inspectable UI or server response related to {topic}. Exact behavior varies by Next.js version and API data; verify route output, status codes, cache behavior, and accessible names rather than assuming success.
+
+## Common mistakes
+- Adding `use client` to a whole route when only one control needs interactivity.
+- Exposing secrets through public environment variables or serialized props.
+- Trusting a client-supplied user ID, role, locale, or redirect target.
+- Omitting loading, error, not-found, empty, keyboard, or mobile states.
+- Treating a successful build as proof of runtime authorization and observability.
+
+## Troubleshooting
+Check route segment names, server/client imports, serializable props, environment loading, network status, cache and revalidation settings, runtime validation errors, browser console output, and server logs. Reproduce with synthetic data and the smallest route or component.
+
+## Security, performance, and accessibility
+Use server-side authorization on every protected request, signed sessions, CSRF protections where applicable, input validation, safe redirects, secret managers, CSP, rate limits, cache discipline, optimized images/fonts, semantic HTML, keyboard support, focus states, and automated checks. Measure before changing rendering or caching strategy.
+
+## Practical exercise
+Design a disposable {module_title.lower()} workflow with a typed contract, route/component boundary, expected UI or HTTP result, loading/error state, security control, accessibility check, performance signal, and test case.
+
+## Mini project
+Build a professional course dashboard with App Router layouts, dynamic routes, server-side API integration, client search, authentication and RBAC, responsive accessible UI, tests, SEO, monitoring, and deployment configuration.
+
+## Summary
+You can now apply {kind.lower()} to {module_title.lower()} with explicit full-stack boundaries, verified UI behavior, and production safeguards.
+"""
+            lesson.content_mm = f"{title}\n\nဤသင်ခန်းစာတွင် {topic} ကို Next.js App Router၊ React၊ TypeScript၊ server/client boundary၊ API၊ security၊ performance နှင့် accessibility များဖြင့် လက်တွေ့လေ့လာမည်။ External data ကို runtime validate လုပ်ပြီး protected request တိုင်းတွင် server-side authorization ပြုလုပ်ပါ။\n\nလေ့ကျင့်ခန်း\n{module_title} အတွက် typed contract၊ route/component boundary၊ loading/error state၊ security control၊ accessibility check နှင့် test case ပါသော project workflow တစ်ခုရေးပါ။\n\nPlatform သည် arbitrary TypeScript/TSX ကို production host ပေါ်တွင် execute မလုပ်ပါ။"
+            lesson.title, lesson.slug = title, slug
+            lesson.description, lesson.duration_minutes = topic, 45
+            lesson.status, lesson.published = "published", True
+            examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+            example_values = [(language, filename, code), ("text", "verification.txt", "Verify route output, status, accessibility, authorization, cache behavior, and error states.")]
+            for position, (example_language, example_filename, example_code) in enumerate(example_values, 1):
+                example = examples[position - 1] if len(examples) >= position else CodeExample(lesson_id=lesson.id, position=position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {example_language} example"
+                example.language, example.filename, example.code = example_language, example_filename, example_code
+                example.description = "Safe Next.js example with placeholders and synthetic data; the Academy does not execute arbitrary code."
+                example.position = position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review route boundaries, rendering, validation, authorization, accessibility, and deployment.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = [
+                (f"What should be explicit before implementing {kind.lower()}?", ["Route/data boundary, validation, authorization, UI states, and verification", "Only the page color", "A credential in client props"], "Route/data boundary, validation, authorization, UI states, and verification", "Reliable Next.js work makes full-stack boundaries visible."),
+                ("True or false: a TypeScript type validates untrusted JSON at runtime.", ["True", "False"], "False", "External data needs runtime validation."),
+                ("Which practice protects a Next.js full-stack route?", ["Server-side authorization and keeping secrets out of client bundles", "Trusting a client role", "Putting tokens in public environment variables"], "Server-side authorization and keeping secrets out of client bundles", "The server remains the security boundary."),
+                ("When should rendering or caching strategy change?", ["After measuring freshness, latency, correctness, and workload needs", "Automatically for every route", "Without testing production behavior"], "After measuring freshness, latency, correctness, and workload needs", "Rendering and caching are product and operational decisions."),
+            ]
+            for question_position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == question_position))
+                data = dict(prompt=prompt, question_type="true_false" if options == ["True", "False"] else "multiple_choice", options_json=json.dumps(options), correct_answer=answer, explanation=explanation)
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=question_position, **data))
+                else:
+                    for key, value in data.items():
+                        setattr(question, key, value)
+    course.duration_minutes = sum((lesson.duration_minutes or 45) for lesson in db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all())
+    db.flush()
+

@@ -55,7 +55,7 @@ from .web_security_course_content import seed_web_security_course
 from .mongodb_course_content import import_mongodb_remaining_content, seed_mongodb_course
 from .mysql_course_content import import_mysql_remaining_content, seed_mysql_course
 from .networking_course_content import seed_networking_course
-from .nextjs_course_content import seed_nextjs_course
+from .nextjs_course_content import import_nextjs_remaining_content, seed_nextjs_course
 from .nodejs_course_content import seed_nodejs_course
 from .operating_systems_curriculum import seed_operating_systems_curriculum
 from .owasp_top_10_course_content import seed_owasp_top_10_course
@@ -598,6 +598,7 @@ def main():
         if nextjs_course:
             nextjs_course.category_id = categories["frontend-development"].id
             seed_nextjs_course(db, nextjs_course)
+            import_nextjs_remaining_content(db, nextjs_course)
         nodejs_course = db.scalar(select(Course).where(Course.slug == "node-js"))
         if nodejs_course:
             nodejs_course.category_id = categories["backend-development"].id
