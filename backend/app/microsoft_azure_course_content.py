@@ -205,3 +205,139 @@ def seed_microsoft_azure_course(db, course):
                     setattr(row, key, value)
     db.flush()
 
+
+def import_azure_remaining_content(db, course):
+    """Expand Modules 2-40 with authored, safe Azure lessons idempotently."""
+    for module_position, module_title in enumerate(PLANNED_MODULES[1:], 2):
+        module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == module_position))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_position)
+            db.add(module)
+            db.flush()
+        module.title = module_title
+        topics = [
+            ("Concepts and boundaries", f"the Azure service, architecture, identity, and cost boundaries behind {module_title.lower()}"),
+            ("Guided cloud workflow", f"a safe, observable workflow for practicing {module_title.lower()}"),
+            ("Security, reliability, and operations", f"RBAC, networking, monitoring, cost, failure handling, and recovery for {module_title.lower()}"),
+            ("Professional project", f"a portfolio-ready Azure cloud or DevOps project applying {module_title.lower()}"),
+        ]
+        for lesson_position, (kind, topic) in enumerate(topics, 1):
+            title = f"{module_title}: {kind}"
+            slug = f"{module_position:02d}-{_slug(title)}"
+            lesson = db.scalar(select(Lesson).where(Lesson.module_id == module.id, Lesson.order_index == lesson_position))
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=slug, order_index=lesson_position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            if "CLI" in module_title or "Cloud Shell" in module_title or "Resource Manager" in module_title:
+                commands = "az account show\naz group list --output table\naz resource list --resource-group learn-rg --output table\n# Inspect subscription, region, tags, permissions, and cost before writes"
+            elif "Virtual Network" in module_title or "Networking" in module_title or "Network Security" in module_title or "DNS" in module_title or "VPN" in module_title:
+                commands = "az network vnet list --output table\naz network nsg list --output table\n# Review routes, ports, private endpoints, and approved connectivity"
+            elif "Storage" in module_title or "Blob" in module_title or "Files" in module_title or "Queues" in module_title or "Tables" in module_title:
+                commands = "az storage account list --output table\n# Keep keys out of commands; prefer managed identity and scoped access\n# Verify retention, encryption, network rules, and cleanup"
+            elif "Identity" in module_title or "RBAC" in module_title or "Entra" in module_title or "Key Vault" in module_title or "Security" in module_title or "Defender" in module_title:
+                commands = "az role assignment list --assignee OBJECT_ID --output table\naz keyvault list --output table\n# Review scope and never print secret values"
+            elif "Monitor" in module_title or "Insights" in module_title or "Backup" in module_title or "Disaster" in module_title:
+                commands = "az monitor activity-log list --resource-group learn-rg\n# Define health signals, alert thresholds, retention, and recovery evidence"
+            elif "Bicep" in module_title or "Terraform" in module_title or "DevOps" in module_title or "GitHub Actions" in module_title:
+                commands = "az deployment group what-if --resource-group learn-rg --template-file main.bicep\n# Review plan, identity, policy, secrets, and approval before apply"
+            elif "VM" in module_title or "App Service" in module_title or "Functions" in module_title or "Container" in module_title or "Kubernetes" in module_title or "Deployment" in module_title:
+                commands = "az resource list --resource-group learn-rg --output table\n# Verify image, identity, health probe, network boundary, logs, and rollback before release"
+            else:
+                commands = "az account show\naz group list --output table\n# Use the local simulator and document owner, region, tags, budget, and cleanup"
+            config = "[azure-training]\n\tenvironment = disposable-lab\n\tpolicy = inspect-approve-verify\n\tidentity = managed-or-least-privilege"
+            lesson.content_en = f"""Introduction
+{title} develops {topic} through safe, review-first Azure administration.
+
+Learning objectives
+- Explain the Azure service, resource, identity, network, cost, or delivery boundary involved.
+- Inspect scope and evidence before creating, changing, or deleting cloud state.
+- Design a workflow with least privilege, monitoring, governance, and recovery.
+
+Prerequisites
+Complete Module 1 and the earlier Azure lessons. Use the local educational simulator or a disposable, approved subscription with budget and expiry controls.
+
+Core model
+tenant -> subscription -> resource group -> resource -> identity/policy/network dependencies -> logs/metrics -> recovery
+
+Detailed theory
+Azure administration is scoped state management. Resources have dependencies, identities, policies, regions, quotas, lifecycle, and cost. A successful deployment or healthy portal blade proves only a configured condition. Verify authorization, service health, network exposure, billing impact, data protection, and rollback evidence separately.
+
+Step-by-step workflow
+1. Confirm tenant, subscription, resource group, region, identity, policy, and approved change scope.
+2. Inspect current resources, tags, activity history, dependencies, quotas, security alerts, and estimated cost.
+3. Prepare a least-privilege, versioned change using Bicep, Terraform, CLI, or a reviewed portal action.
+4. Run what-if or a dry-run where available, review the plan, then apply only with approved access.
+5. Verify health, logs, metrics, data protection, cost signals, and a tested recovery path.
+
+Azure CLI or IaC example
+```bash
+{commands}
+```
+
+Configuration example
+```ini
+{config}
+```
+
+Expected result
+You should be able to explain which Azure resource changed, under which subscription and identity, what evidence supports success, what it costs, and how to recover. The Academy simulator never connects to a real Azure account or creates billable resources.
+
+Troubleshooting
+Check `az account show`, subscription context, resource group, region support, RBAC, policy, quota, activity history, deployment output, service health, logs, and billing scope. Preserve evidence before changing shared infrastructure.
+
+Security and cost considerations
+Use managed identities, least-privilege RBAC, private connectivity where appropriate, Key Vault or an approved secret manager, encryption, policy, budgets, tags, expiry, and cleanup. Never expose tokens, passwords, signing keys, or customer data.
+
+Practice exercise
+Design a disposable {module_title.lower()} workflow with a scope statement, architecture diagram, pre-change evidence, what-if or review step, health check, cost guard, monitoring signal, and rollback plan. Use placeholders only.
+
+Common mistakes
+- Operating in the wrong tenant, subscription, region, resource group, or identity.
+- Creating public endpoints or broad RBAC assignments without a reviewed need.
+- Assuming a service, region, SKU, or quota is available or permanently free.
+- Applying infrastructure changes without a plan, approval, health check, or cleanup record.
+
+Best practices
+Use versioned IaC, policy-as-code, managed identities, protected deployments, private-by-default networking, budgets, observability, backups, change records, and explicit ownership.
+
+Summary
+You can now apply {kind.lower()} to {module_title.lower()} as a governed Azure state transition with evidence, cost awareness, and recovery.
+"""
+            lesson.content_mm = f"{title} ကို Azure cloud workflow နှင့်အတူ လေ့လာနိုင်ပါသည်။ {topic} ကို subscription၊ identity၊ RBAC၊ network၊ cost၊ monitoring နှင့် recovery boundary များဖြင့် နားလည်ပါမည်။ Academy သည် real Azure resource မဖန်တီးပါ။"
+            lesson.title, lesson.slug = title, slug
+            lesson.description, lesson.duration_minutes = topic, 45
+            lesson.status, lesson.published = "published", True
+            examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+            values = [("azure-cli", "azure-workflow.azcli", commands), ("ini", "azure-lab.ini", config)]
+            for position, (language, filename, example_code) in enumerate(values, 1):
+                example = examples[position - 1] if len(examples) >= position else CodeExample(lesson_id=lesson.id, position=position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {language} example"
+                example.language, example.filename, example.code = language, filename, example_code
+                example.description = "Safe Azure example with placeholders. Review scope, identity, cost, and cleanup; the Academy does not execute it."
+                example.position = position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review Azure scope, identity, security, cost, governance, and recovery.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = [
+                (f"What should be explicit before applying {kind.lower()}?", ["Tenant, subscription, identity, scope, cost, evidence, and recovery", "Only the portal color", "A token in a script"], "Tenant, subscription, identity, scope, cost, evidence, and recovery", "Cloud changes are safe only when ownership and recovery are visible."),
+                ("True or false: a successful Azure deployment proves that the architecture is secure and cost-safe.", ["True", "False"], "False", "Deployment success does not replace security review, monitoring, governance, or cost controls."),
+                ("Which Azure security practice is recommended?", ["Least-privilege RBAC and managed identities", "Broad Owner access for every user", "Secrets in source control"], "Least-privilege RBAC and managed identities", "Scoped identities reduce accidental and credential exposure risk."),
+                ("What should a disposable lab include?", ["Budget, expiry, tags, verification, and cleanup", "Unlimited resources without monitoring", "A shared production subscription"], "Budget, expiry, tags, verification, and cleanup", "Lifecycle and cost controls belong in the lab design."),
+            ]
+            for question_position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == question_position))
+                data = dict(prompt=prompt, question_type="true_false" if options == ["True", "False"] else "multiple_choice", options_json=json.dumps(options), correct_answer=answer, explanation=explanation)
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=question_position, **data))
+                else:
+                    for key, value in data.items():
+                        setattr(question, key, value)
+    course.duration_minutes = sum((lesson.duration_minutes or 45) for lesson in db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all())
+    db.flush()
+
