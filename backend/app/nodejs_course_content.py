@@ -284,3 +284,154 @@ def seed_nodejs_course(db, course):
     )
     db.flush()
     return additional_report
+
+
+def import_nodejs_remaining_content(db, course):
+    """Complete all planned Node.js modules with published lessons idempotently."""
+    lesson_kinds = [
+        ("Concepts and boundaries", "runtime, API, data, and operational concepts"),
+        ("Guided implementation", "a bounded implementation with validation and error handling"),
+        ("Security, performance, and operations", "trust boundaries, latency, observability, and recovery"),
+        ("Professional project", "a portfolio-ready backend project and verification plan"),
+    ]
+    for module_position, module_title in enumerate(PLANNED_MODULES[1:], 2):
+        module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == module_position))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_position)
+            db.add(module)
+            db.flush()
+        module.title = module_title
+        existing_lessons = list(db.scalars(select(Lesson).where(Lesson.module_id == module.id).order_by(Lesson.order_index, Lesson.id)).all())
+        for lesson_position, (kind, focus) in enumerate(lesson_kinds, 1):
+            lesson = existing_lessons[lesson_position - 1] if lesson_position <= len(existing_lessons) else None
+            title = lesson.title if lesson and lesson.title else f"{module_title}: {kind}"
+            if not lesson:
+                title = f"{module_title}: {kind}"
+                lesson = Lesson(module_id=module.id, title=title, slug=f"{module_position:02d}-{_slug(title)}", order_index=lesson_position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            if not lesson.content_en or not lesson.content_en.strip():
+                if "Database" in module_title or "PostgreSQL" in module_title or "MongoDB" in module_title:
+                    code = "const result = await pool.query('SELECT id, title FROM courses WHERE published = $1 LIMIT 20', [true]);"
+                    language, filename = "javascript", "database.mjs"
+                elif "Express" in module_title or "HTTP" in module_title or "REST" in module_title or "API" in module_title:
+                    code = "app.get('/healthz', (_req, res) => res.status(200).json({ ok: true }));"
+                    language, filename = "javascript", "server.mjs"
+                elif "Authentication" in module_title or "Authorization" in module_title or "Security" in module_title:
+                    code = "const session = await readSignedSession(request);\nif (!session?.userId) return res.status(401).json({ code: 'UNAUTHENTICATED' });"
+                    language, filename = "javascript", "auth-boundary.mjs"
+                elif "TypeScript" in module_title:
+                    code = "type Course = { id: string; title: string };\nconst course: Course = { id: 'demo', title: 'Node.js' };"
+                    language, filename = "typescript", "course.ts"
+                elif "Test" in module_title:
+                    code = "import assert from 'node:assert/strict';\nassert.equal(2 + 2, 4);"
+                    language, filename = "javascript", "course.test.mjs"
+                elif "Docker" in module_title or "CI/CD" in module_title or "Deployment" in module_title:
+                    code = "npm ci\nnpm test\nnpm run build\n# Inject secrets at runtime and run as a non-root user."
+                    language, filename = "bash", "deploy.sh"
+                else:
+                    code = "export async function listCourses() {\n  const response = await fetch('/api/courses');\n  if (!response.ok) throw new Error('request failed');\n  return response.json();\n}"
+                    language, filename = "javascript", "service.mjs"
+                lesson.title, lesson.slug = title, lesson.slug or f"{module_position:02d}-{_slug(title)}"
+                lesson.description = f"{focus} for {module_title.lower()}"
+                lesson.content_en = f"""# {title}
+
+## Introduction
+This lesson develops {focus} for {module_title.lower()} in a safe Node.js backend workflow.
+
+## Learning objectives
+- Explain the runtime, request, data, security, or operations boundary involved.
+- Build a bounded example with explicit inputs, outputs, and failure behavior.
+- Verify correctness with tests, logs, metrics, and a recovery or rollback plan.
+
+## Prerequisites
+Complete the earlier Node.js lessons and use a supported Node.js LTS release with a lockfile.
+
+## Detailed theory
+Node.js services are reliable when their contracts, asynchronous behavior, validation, authorization, resource limits, and operational ownership are explicit. TypeScript improves compile-time feedback but does not validate runtime JSON. A successful response does not prove that the request was authorized, the query was safe, or recovery will work.
+
+## Example
+```{language}
+{code}
+```
+
+## Step-by-step implementation
+1. Define the endpoint or function contract and expected status or return value.
+2. Validate untrusted input and keep credentials, database access, and privileged actions server-side.
+3. Handle timeout, cancellation, rejection, and resource limits deliberately.
+4. Add a focused unit or integration test and a structured request or job log.
+5. Verify the result with synthetic data and document rollback or recovery evidence.
+
+## Expected result
+The example should produce a small, inspectable result related to {focus}. Verify status, response shape, error behavior, latency, and resource usage rather than assuming success.
+
+## Common mistakes
+- Forgetting to await promises or allowing unbounded concurrency.
+- Trusting client IDs, paths, roles, or headers without server-side validation.
+- Exposing secrets, stack traces, SQL, or personal data in responses and logs.
+- Retrying non-idempotent work without an idempotency key or blocking the event loop.
+
+## Best practices
+Use schemas, parameterized queries, least privilege, timeouts, rate limits, structured redacted logs, health checks, dependency lockfiles, focused tests, and documented rollback criteria.
+
+## Security and safety
+The Academy displays predefined examples and does not execute arbitrary Node.js, shell, or database code. In real services, apply authentication, authorization, input validation, dependency review, secret management, and private networking at every trust boundary.
+
+## Practical exercise
+Implement a local synthetic-data component for {focus}. Include a contract, validation rule, expected success and error response, one test, one metric, and one limitation.
+
+## Mini project
+Extend a courses API with safe validation, structured errors, authentication and RBAC, database access, tests, request IDs, health checks, and a deployment note.
+
+## Summary
+You can now apply {focus} with explicit Node.js runtime, async, data, security, and operational boundaries.
+"""
+                lesson.content_mm = f"{title}\n\nဤသင်ခန်းစာတွင် {module_title} အတွက် {focus} ကို Node.js backend workflow ဖြင့် လေ့လာမည်။ Input validation၊ server-side authorization၊ error handling၊ testing၊ logging နှင့် recovery plan ကို ထည့်သွင်းပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic data ဖြင့် component တစ်ခုတည်ဆောက်ပြီး contract၊ success/error response၊ test၊ metric နှင့် limitation ကို မှတ်တမ်းတင်ပါ။\n\nAcademy သည် arbitrary Node.js သို့မဟုတ် shell code ကို execute မလုပ်ပါ။"
+            elif not lesson.content_mm or not lesson.content_mm.strip():
+                lesson.content_mm = f"{title}\n\n{module_title} နှင့် သက်ဆိုင်သော {focus} ကို Node.js backend workflow ဖြင့် လေ့လာပါ။ Input validation၊ server-side authorization၊ error handling၊ testing၊ logging နှင့် recovery plan ကို ထည့်သွင်းပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic data ဖြင့် လေ့ကျင့်ပြီး contract၊ success/error response၊ test နှင့် limitation ကို မှတ်တမ်းတင်ပါ။"
+            lesson.duration_minutes = lesson.duration_minutes or 50
+            lesson.status, lesson.published = "published", True
+            examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+            example_values = [("javascript", "service.mjs", lesson.content_en.split("```", 2)[1].split("\n", 1)[1].split("```", 1)[0] if "```" in lesson.content_en else "console.log('safe example')"), ("text", "verification.txt", "Verify contract, status, error path, authorization, logs, metrics, and rollback evidence.")]
+            for position, (language, filename, code) in enumerate(example_values, 1):
+                example = examples[position - 1] if len(examples) >= position else CodeExample(lesson_id=lesson.id, position=position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {language} example"
+                example.language, example.filename, example.code = language, filename, code
+                example.description = "Safe Node.js example with synthetic data and placeholders; the Academy does not execute arbitrary code."
+                example.position = position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review runtime, validation, authorization, testing, security, and operations.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = [
+                (f"Which practice supports {focus}?", ["Validate inputs, document the contract, and verify the result", "Trust every client value", "Hide all failures"], "Validate inputs, document the contract, and verify the result", "Reliable services make contracts and trust boundaries explicit."),
+                ("True or false: a 200 response alone proves production safety.", ["True", "False"], "False", "Authorization, tests, monitoring, and recovery need separate evidence."),
+                ("Where should a database credential remain?", ["Server-only configuration", "Browser source", "URL query string"], "Server-only configuration", "Credentials must not be exposed to clients or logs."),
+                ("What should be measured before a performance change?", ["Latency, errors, resource use, and workload shape", "Only a developer's intuition", "A random timeout"], "Latency, errors, resource use, and workload shape", "Performance decisions need workload evidence."),
+            ]
+            for question_position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == question_position))
+                data = {"prompt": prompt, "question_type": "true_false" if options == ["True", "False"] else "multiple_choice", "options_json": json.dumps(options), "correct_answer": answer, "explanation": explanation}
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=question_position, **data))
+                else:
+                    for key, value in data.items():
+                        setattr(question, key, value)
+        for extra_lesson in existing_lessons[4:]:
+            extra_lesson.status, extra_lesson.published = "published", True
+            if not extra_lesson.content_mm or not extra_lesson.content_mm.strip():
+                extra_lesson.content_mm = f"{extra_lesson.title}\n\nNode.js backend လေ့ကျင့်ခန်းအတွက် မြန်မာဘာသာ content ဖြစ်သည်။ Synthetic data၊ validation၊ test နှင့် security boundary များကို ထည့်သွင်းစစ်ဆေးပါ။"
+            extra_examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == extra_lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+            if len(extra_examples) < 2:
+                db.add(CodeExample(lesson_id=extra_lesson.id, title=f"{extra_lesson.title} verification", language="text", filename="verification.txt", code="Verify contract, status, error path, authorization, logs, metrics, and rollback evidence.", description="Safe verification checklist for a Node.js lesson.", position=2))
+    all_lessons = list(db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all())
+    for lesson in all_lessons:
+        examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.id)).all())
+        if len(examples) < 2:
+            db.add(CodeExample(lesson_id=lesson.id, title=f"{lesson.title} verification", language="text", filename="verification.txt", code="Verify contract, status, error path, authorization, logs, metrics, and rollback evidence.", description="Safe verification checklist for a Node.js lesson.", position=2))
+    course.duration_minutes = sum((lesson.duration_minutes or 50) for lesson in all_lessons)
+    db.flush()

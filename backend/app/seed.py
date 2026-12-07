@@ -56,7 +56,7 @@ from .mongodb_course_content import import_mongodb_remaining_content, seed_mongo
 from .mysql_course_content import import_mysql_remaining_content, seed_mysql_course
 from .networking_course_content import seed_networking_course
 from .nextjs_course_content import import_nextjs_remaining_content, seed_nextjs_course
-from .nodejs_course_content import seed_nodejs_course
+from .nodejs_course_content import import_nodejs_remaining_content, seed_nodejs_course
 from .operating_systems_curriculum import seed_operating_systems_curriculum
 from .owasp_top_10_course_content import seed_owasp_top_10_course
 from .postgresql_course_content import seed_postgresql_course
@@ -603,6 +603,7 @@ def main():
         if nodejs_course:
             nodejs_course.category_id = categories["backend-development"].id
             seed_nodejs_course(db, nodejs_course)
+            import_nodejs_remaining_content(db, nodejs_course)
         operating_systems_course = db.scalar(select(Course).where(Course.slug == "operating-systems"))
         if operating_systems_course:
             operating_systems_course.category_id = categories["computer-science"].id
