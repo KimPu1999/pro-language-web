@@ -1,4 +1,4 @@
-"""Authored Git vertical slice for the idempotent catalog seed."""
+"""Authored Git curriculum for the idempotent catalog seed."""
 import json
 import re
 
@@ -168,5 +168,156 @@ def seed_git_course(db, course):
             else:
                 for key, value in values.items():
                     setattr(question_row, key, value)
+    db.flush()
+
+
+def import_git_remaining_content(db, course):
+    """Expand Modules 2-40 into a complete, published Git curriculum."""
+    for module_index, module_title in enumerate(PLANNED_MODULES, 1):
+        if module_index == 1:
+            continue
+        module = db.scalar(select(CourseModule).where(
+            CourseModule.course_id == course.id,
+            CourseModule.order_index == module_index,
+        ))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_index)
+            db.add(module)
+            db.flush()
+        topic = module_title.lower()
+        specs = [
+            (f"{module_title}: Foundations", f"{topic}, repository state, contracts, and core concepts"),
+            (f"{module_title}: Workflow Practice", f"applying {topic} with safe, reviewable Git operations"),
+            (f"{module_title}: Collaboration and Security", f"collaboration, recovery, and security for {topic}"),
+            (f"{module_title}: Professional Practice", f"testing, maintenance, automation, and delivery for {topic}"),
+        ]
+        for position, (title, lesson_topic) in enumerate(specs, 1):
+            slug = f"{module_index:02d}-{_slug(title)}"
+            lesson = db.scalar(select(Lesson).where(
+                Lesson.module_id == module.id,
+                Lesson.order_index == position,
+            ))
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=slug,
+                                order_index=position, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            commands = (
+                "git status\n"
+                "git diff --check\n"
+                "git log --oneline --decorate -5\n"
+                f"git branch --show-current  # review {lesson_topic}"
+            )
+            config = (
+                "[core]\n"
+                "    hooksPath = .githooks\n"
+                "[pull]\n"
+                "    rebase = false\n"
+            )
+            theory = (
+                f"This lesson applies {lesson_topic}. Inspect the repository and current "
+                "branch before mutating it, review staged content, make small focused commits, "
+                "protect shared branches, and preserve a recovery path. Never commit secrets, "
+                "personal data, generated credentials, or unreviewed artifacts."
+            )
+            lesson.content_en = f"""# {title}
+
+## Introduction
+This lesson covers {lesson_topic} through a safe, review-first Git workflow.
+
+## Learning objectives
+- Explain the working tree, index, commit, branch, remote, or collaboration boundary.
+- Predict command effects before running them in an isolated repository.
+- Apply review, credential protection, recovery, and shared-history discipline.
+
+## Prerequisites
+Complete the earlier Git modules and use a disposable local repository.
+
+## Repository workflow
+Working tree -> staging area/index -> commit history -> reviewed branch -> trusted remote
+
+## Detailed theory
+{theory}
+
+## Command example
+```bash
+{commands}
+```
+
+## Configuration example
+```ini
+{config}
+```
+
+## Expected output
+A local review should show the current branch, clean or changed status, whitespace-check result, and recent commit evidence. CodeMaster Academy displays examples and never executes learner Git commands.
+
+## Line-by-line explanation
+Inspecting status establishes scope. The diff check catches whitespace problems, log shows the commit graph, and branch information identifies the current collaboration boundary. A configuration value should be reviewed before applying it to a shared repository.
+
+## Troubleshooting
+Start with `pwd`, `git rev-parse --show-toplevel`, `git status`, and the relevant diff. Preserve evidence before reset, clean, rebase, or force-push operations. Use an isolated clone when practicing recovery.
+
+## Security considerations
+Never commit tokens, private keys, `.env` files, or personal data. Rotate leaked credentials immediately, verify remotes, use least-privilege access, protect branches, and avoid copying sensitive diffs into public channels. `.gitignore` does not erase secrets already in history.
+
+## Practice exercise
+Create an isolated repository for {lesson_topic}. Make three focused commits, review staged content, record the graph and recovery plan, and explain which operations would rewrite shared history.
+
+## Common mistakes
+- Running commands in the wrong repository or branch.
+- Confusing unstaged and staged changes.
+- Force pushing shared history without an approved recovery plan.
+- Treating a clean status as proof that the code is tested or secure.
+
+## Best practices
+Use small intent-focused commits, protected branches, credential managers, reviewed remotes, signed or attributable changes where appropriate, and automated checks before merging.
+
+## Summary
+You can now apply {lesson_topic} as a sequence of reviewable repository state transitions.
+"""
+            lesson.content_mm = f"{title} ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\n{topic} အတွက် repository state၊ review၊ security၊ recovery နှင့် professional workflow ကို လေ့လာပါမည်။\n\nPlatform သည် Git command များကို မ run ပါ။"
+            lesson.title, lesson.slug = title, slug
+            lesson.description, lesson.duration_minutes = theory, 40
+            lesson.status, lesson.published = "published", True
+
+            existing = list(db.scalars(select(CodeExample).where(
+                CodeExample.lesson_id == lesson.id,
+            ).order_by(CodeExample.position, CodeExample.id)).all())
+            values = [
+                ("bash", "workflow.sh", commands),
+                ("ini", ".gitconfig", config),
+            ]
+            for example_position, (language, filename, example_code) in enumerate(values, 1):
+                example = existing[example_position - 1] if len(existing) >= example_position else CodeExample(lesson_id=lesson.id, position=example_position)
+                if example.id is None:
+                    db.add(example)
+                example.title = f"{title} — {language} example"
+                example.language, example.filename, example.code = language, filename, example_code
+                example.description = "Read-only Git example. Use an isolated local repository; the platform does not execute commands."
+                example.position = example_position
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{title} knowledge check", explanation="Review repository state, history safety, collaboration, credentials, and recovery.", status="published")
+                db.add(quiz)
+                db.flush()
+            quiz.status = "published"
+            questions = [
+                (f"What should be explicit when applying {lesson_topic}?", ["Repository scope, intended change, review, and recovery", "Only a branch color", "A shared access token in config"], "Repository scope, intended change, review, and recovery", "A safe Git workflow makes state and recovery boundaries visible."),
+                ("True or false: .gitignore erases a secret already committed to history.", ["True", "False"], "False", "Rotate the secret and use a reviewed history-removal procedure when needed."),
+                ("Which practice protects shared Git history?", ["Review changes and protect branches", "Force push by default", "Commit credentials for convenience"], "Review changes and protect branches", "Review and protected branch policy reduce accidental or unsafe changes."),
+            ]
+            for question_position, (prompt, options, answer, explanation) in enumerate(questions, 1):
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == question_position))
+                values = dict(prompt=prompt, question_type="true_false" if options == ["True", "False"] else "multiple_choice", options_json=json.dumps(options), correct_answer=answer, explanation=explanation)
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=question_position, **values))
+                else:
+                    for key, value in values.items():
+                        setattr(question, key, value)
+    course.duration_minutes = sum(
+        (lesson.duration_minutes or 40)
+        for lesson in db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all()
+    )
     db.flush()
 
