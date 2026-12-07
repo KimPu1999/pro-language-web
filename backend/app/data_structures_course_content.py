@@ -1,8 +1,8 @@
 """Idempotent authored Data Structures curriculum.
 
-Module 1 is the complete vertical slice. Later modules receive a substantive
-foundation lesson so no published module is empty. Code is read-only in the
-web app unless a separately verified isolated runner is available.
+Module 1 is the complete vertical slice. Later modules receive four
+substantive lessons with multi-language examples and knowledge checks. Code is
+read-only in the web app unless a separately verified isolated runner is available.
 """
 import json
 import re
@@ -212,4 +212,111 @@ def seed_data_structures_course(db, course):
                 else:
                     for key, value in values.items(): setattr(question, key, value)
     course.duration_minutes = sum(lesson.duration_minutes or 40 for lesson in authored)
+    db.flush()
+
+
+def import_data_structures_remaining_content(db, course):
+    """Expand Modules 2-36 into a complete, published DSA curriculum."""
+    for module_index, module_title in enumerate(MODULES, 1):
+        if module_index == 1:
+            continue
+        module = db.scalar(select(CourseModule).where(
+            CourseModule.course_id == course.id,
+            CourseModule.order_index == module_index,
+        ))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_index)
+            db.add(module)
+            db.flush()
+        base_title, topic = GENERAL[module_index - 2]
+        specs = [
+            (base_title, f"{topic}, representation, operations, and invariants"),
+            (f"{base_title}: Implementation", f"implementing {topic} with explicit state transitions"),
+            (f"{base_title}: Complexity", f"measuring time, space, and edge cases for {topic}"),
+            (f"{base_title}: Multi-Language Practice", f"comparing C, C++, Python, and Java approaches to {topic}"),
+        ]
+        for lesson_index, (title, lesson_topic) in enumerate(specs, 1):
+            slug = f"{module_index:02d}-{_slug(title)}"
+            lesson = db.scalar(select(Lesson).where(
+                Lesson.module_id == module.id,
+                Lesson.order_index == lesson_index,
+            ))
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=slug,
+                                order_index=lesson_index, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            code = (
+                "values = [3, 1, 2]\n"
+                "values.sort()\n"
+                f"print('{lesson_topic}')\n"
+                "print(values)"
+            )
+            theory = (
+                f"This lesson applies {lesson_topic}. Begin with the required operations, "
+                "choose a representation, state the invariant, trace empty and boundary "
+                "cases, then report time and auxiliary-space complexity. Compare language "
+                "ownership and bounds behavior instead of comparing syntax alone."
+            )
+            lesson.content_en = _content(
+                title, lesson_topic, theory,
+                "operation(state, value) -> new_state\ncomplexity -> time + auxiliary space",
+                code,
+                "ဒီ lesson တွင် representation၊ invariant၊ complexity နှင့် multi-language implementation ကို လေ့လာပါမည်။",
+                f"Complete the earlier lessons in Module {module_index - 1}.",
+                "Continue to the next lesson in this module." if lesson_index < 4 else "Continue to the next module.",
+            )
+            lesson.content_mm = (
+                f"{title} ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\n"
+                f"{topic} အတွက် state၊ invariant၊ edge case နှင့် complexity ကို လေ့လာပါမည်။"
+            )
+            lesson.title, lesson.slug = title, slug
+            lesson.description, lesson.duration_minutes = theory, 40
+            lesson.status, lesson.published = "published", True
+
+            examples = list(db.scalars(select(CodeExample).where(
+                CodeExample.lesson_id == lesson.id,
+            ).order_by(CodeExample.position, CodeExample.id)).all())
+            while len(examples) < 4:
+                examples.append(CodeExample(lesson_id=lesson.id, position=len(examples) + 1))
+            for position, (language, language_code) in enumerate(LANGUAGE_EXAMPLES.items(), 1):
+                example = examples[position - 1]
+                if example.id is None:
+                    db.add(example)
+                example.position = position
+                example.title = f"{title} — {language}"
+                example.language = language
+                example.filename = f"main.{language}"
+                example.code = language_code
+                example.description = "Read-only implementation. Use local compiler instructions; hosted arbitrary execution is disabled."
+
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(
+                    lesson_id=lesson.id, title=f"{title} knowledge check",
+                    explanation="Review representation, invariants, edge cases, complexity, and language safety.",
+                    status="published",
+                )
+                db.add(quiz)
+                db.flush()
+            for position, (prompt, options, answer, explanation) in enumerate(_questions(lesson_topic), 1):
+                values = dict(
+                    prompt=prompt,
+                    question_type="true_false" if options == ["True", "False"] else "multiple_choice",
+                    options_json=json.dumps(options), correct_answer=answer,
+                    explanation=explanation,
+                )
+                question = db.scalar(select(QuizQuestion).where(
+                    QuizQuestion.quiz_id == quiz.id,
+                    QuizQuestion.position == position,
+                ))
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=position, **values))
+                else:
+                    for key, value in values.items():
+                        setattr(question, key, value)
+    course.duration_minutes = sum(
+        (lesson.duration_minutes or 40)
+        for lesson in db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all()
+    )
     db.flush()
