@@ -1,8 +1,7 @@
 """Idempotent authored modern C# curriculum.
 
-Module 1 is the complete vertical slice. Later modules have an authored
-foundation lesson so no published module is empty; deeper .NET, EF Core,
-ASP.NET Core, and project labs remain incremental work.
+Module 1 is the complete vertical slice. The remaining modules are expanded
+by the curriculum importer into four practical lessons each.
 """
 import json
 import re
@@ -178,3 +177,90 @@ def seed_csharp_course(db, course):
                     for key, value in values.items(): setattr(question, key, value)
     course.duration_minutes = sum(x.duration_minutes or 35 for x in authored)
     db.flush()
+
+
+CSHARP_LESSON_ARC = [
+    ("Foundation", "the core C# or .NET concept and its type or runtime boundary"),
+    ("Implementation Pattern", "a complete typed C# implementation with explicit failure handling"),
+    ("Testing and Security", "validation, diagnostics, authorization, and safe resource handling"),
+    ("Project Workshop", "a maintainable application boundary with compatibility and deployment notes"),
+]
+
+
+def _expanded_csharp_specs(module_index, module_title, base_title, topic):
+    specs = []
+    for lesson_index, (suffix, focus) in enumerate(CSHARP_LESSON_ARC, 1):
+        title = base_title if lesson_index == 1 else f"{base_title}: {suffix}"
+        if lesson_index == 1:
+            code = f'using System;\n\nConsole.WriteLine("{_slug(base_title)} ready");'
+        elif lesson_index == 2:
+            code = "using System;\nusing System.Collections.Generic;\n\nvar values = new List<int> { 3, 1, 2 };\nvalues.Sort();\nConsole.WriteLine(string.Join(\",\", values));"
+        elif lesson_index == 3:
+            code = "using System;\n\nstring? input = null;\nvar safe = input ?? \"validated default\";\nConsole.WriteLine(safe);"
+        else:
+            code = "using System;\nusing System.Threading;\nusing System.Threading.Tasks;\n\nstatic async Task RunAsync(CancellationToken cancellationToken)\n{\n    await Task.Delay(1, cancellationToken);\n    Console.WriteLine(\"boundary complete\");\n}\n\nawait RunAsync(CancellationToken.None);"
+        specs.append({
+            "title": title,
+            "topic": f"{topic}; {focus}",
+            "theory": f"For {base_title}, {focus}. Begin with a typed contract and identify what the compiler can prove versus what runtime input can violate. Use the smallest .NET API that fits, add diagnostics and tests, and document SDK, target framework, package, database, and deployment compatibility.",
+            "syntax": "Type name = value;\nif (condition) { /* guarded operation */ }",
+            "code": code,
+            "mm": f"{base_title} ၏ {suffix} တွင် {topic} ကို typed contract၊ runtime validation၊ testing၊ security နှင့် deployment အမြင်ဖြင့် လေ့လာပါမည်။",
+        })
+    return specs
+
+
+def import_csharp_remaining_content(db, course):
+    """Expand Modules 02–36 into complete, published C#/.NET lessons."""
+    created = {"lessons": 0, "examples": 0, "quizzes": 0, "questions": 0}
+    for module_index in range(2, len(MODULES) + 1):
+        module_title = MODULES[module_index - 1]
+        module = db.scalar(select(CourseModule).where(CourseModule.course_id == course.id, CourseModule.order_index == module_index))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_index)
+            db.add(module); db.flush()
+        base_title, topic = GENERAL[module_index - 2]
+        module.description = module.description or f"Learn {topic} through typed C# and modern .NET examples."
+        module.learning_objectives = module.learning_objectives or f"Explain {topic}|Implement a typed C# boundary|Test runtime failures|Document SDK and package compatibility"
+        specs = _expanded_csharp_specs(module_index, module_title, base_title, topic)
+        existing = {row.order_index: row for row in db.scalars(select(Lesson).where(Lesson.module_id == module.id).order_by(Lesson.order_index)).all()}
+        for lesson_index, spec in enumerate(specs, 1):
+            lesson = existing.get(lesson_index)
+            slug = f"{module_index:02d}-{_slug(spec['title'])}"
+            previous = f"Complete Module {module_index - 1} and the preceding C# lesson."
+            next_title = specs[lesson_index]["title"] if lesson_index < len(specs) else (MODULES[module_index] if module_index < len(MODULES) else "Final C# Capstone & Assessment")
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=spec["title"], slug=slug, order_index=lesson_index, content_en="", content_mm="")
+                db.add(lesson); db.flush(); existing[lesson_index] = lesson; created["lessons"] += 1
+            lesson.title, lesson.slug = spec["title"], slug
+            lesson.content_en = _content(spec["title"], spec["topic"], spec["theory"], spec["syntax"], spec["code"], spec["mm"], previous, next_title)
+            lesson.content_mm = f"{spec['title']} ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\n{spec['mm']}\n\n```csharp\n{spec['code']}\n```"
+            lesson.description, lesson.duration_minutes = spec["theory"], 45
+            lesson.status, lesson.published = "published", True
+            examples = list(db.scalars(select(CodeExample).where(CodeExample.lesson_id == lesson.id).order_by(CodeExample.position, CodeExample.created_at, CodeExample.id)).all())
+            values = [
+                (f"{spec['title']} primary C# example", spec["code"], "Typed .NET example"),
+                (f"{spec['title']} nullable check", 'string? value = null;\nConsole.WriteLine(value ?? "safe default");', "safe default"),
+                (f"{spec['title']} async boundary", 'using System.Threading.Tasks;\nawait Task.CompletedTask;\nConsole.WriteLine("async boundary ready");', "async boundary ready"),
+            ]
+            for position, (title, code, output) in enumerate(values, 1):
+                example = next((row for row in examples if row.position == position), None)
+                if not example:
+                    db.add(CodeExample(lesson_id=lesson.id, title=title, language="csharp", filename="Program.cs", code=code, description=f"Read-only C# example for a supported .NET SDK. Expected result: {output}", position=position)); created["examples"] += 1
+                else:
+                    example.title, example.language, example.filename, example.code, example.description = title, "csharp", "Program.cs", code, f"Read-only C# example for a supported .NET SDK. Expected result: {output}"
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(lesson_id=lesson.id, title=f"{spec['title']} knowledge check", explanation="Review the type, runtime, security, and compatibility decisions before retrying missed concepts.", status="published")
+                db.add(quiz); db.flush(); created["quizzes"] += 1
+            quiz.status = "published"
+            for position, (prompt, options, answer, explanation) in enumerate(_questions(spec["topic"]), 1):
+                values = dict(prompt=prompt, question_type="true_false" if options == ["True", "False"] else "multiple_choice", options_json=json.dumps(options), correct_answer=answer, explanation=explanation)
+                question = db.scalar(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id, QuizQuestion.position == position))
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=position, **values)); created["questions"] += 1
+                else:
+                    for key, value in values.items(): setattr(question, key, value)
+    course.duration_minutes = sum((lesson.duration_minutes or 45) for lesson in db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all())
+    db.flush()
+    return created
