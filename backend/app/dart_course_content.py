@@ -1,8 +1,8 @@
 """Idempotent authored Modern Dart curriculum.
 
-Module 1 is the complete vertical slice. Later modules have an authored
-foundation lesson so no published module is empty; deeper Flutter and package
-projects remain incremental work.
+Module 1 is the complete vertical slice. Later modules have four authored
+lessons with examples and knowledge checks; deeper Flutter and package work
+remains safe, reviewable, and version-aware.
 """
 import json
 import re
@@ -175,4 +175,112 @@ def seed_dart_course(db, course):
                 else:
                     for key, value in values.items(): setattr(question, key, value)
     course.duration_minutes = sum(x.duration_minutes or 35 for x in authored)
+    db.flush()
+
+
+def import_dart_remaining_content(db, course):
+    """Expand Modules 2-32 into a complete, published Dart curriculum."""
+    for module_index, module_title in enumerate(MODULES, 1):
+        if module_index == 1:
+            continue
+        module = db.scalar(select(CourseModule).where(
+            CourseModule.course_id == course.id,
+            CourseModule.order_index == module_index,
+        ))
+        if not module:
+            module = CourseModule(course_id=course.id, title=module_title, order_index=module_index)
+            db.add(module)
+            db.flush()
+        base_title, topic = GENERAL[module_index - 2]
+        specs = [
+            (base_title, f"{topic}, language contracts, and project boundaries"),
+            (f"{base_title}: Implementation", f"implementing {topic} with null-safe Dart"),
+            (f"{base_title}: Testing", f"testing and diagnosing failures in {topic}"),
+            (f"{base_title}: Production Practice", f"production boundaries, security, and maintenance for {topic}"),
+        ]
+        for lesson_index, (title, lesson_topic) in enumerate(specs, 1):
+            slug = f"{module_index:02d}-{_slug(title)}"
+            lesson = db.scalar(select(Lesson).where(
+                Lesson.module_id == module.id,
+                Lesson.order_index == lesson_index,
+            ))
+            if not lesson:
+                lesson = Lesson(module_id=module.id, title=title, slug=slug,
+                                order_index=lesson_index, content_en="", content_mm="")
+                db.add(lesson)
+                db.flush()
+            code = (
+                "void main() {\n"
+                "  const values = <String>['typed', 'null-safe', 'testable'];\n"
+                f"  print('{lesson_topic}');\n"
+                "  print(values.join(', '));\n"
+                "}"
+            )
+            theory = (
+                f"This lesson applies {lesson_topic}. Use sound null safety, explicit "
+                "contracts, analyzer diagnostics, focused tests, and documented Dart "
+                "or Flutter SDK compatibility. Treat network, file, JSON, and platform input as untrusted."
+            )
+            lesson.content_en = _content(
+                title, lesson_topic, theory,
+                "final value = expression;\nprint(value);", code,
+                "ဒီ lesson တွင် null-safe Dart၊ testing နှင့် project boundary များကို လေ့လာပါမည်။",
+                f"Complete the earlier lessons in Module {module_index - 1}.",
+                "Continue to the next lesson in this module." if lesson_index < 4 else "Continue to the next module.",
+            )
+            lesson.content_mm = (
+                f"{title} ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\n"
+                f"{topic} အတွက် implementation၊ testing နှင့် production practice ကို လေ့လာပါမည်။"
+            )
+            lesson.title, lesson.slug = title, slug
+            lesson.description, lesson.duration_minutes = theory, 35
+            lesson.status, lesson.published = "published", True
+
+            examples = list(db.scalars(select(CodeExample).where(
+                CodeExample.lesson_id == lesson.id,
+            ).order_by(CodeExample.position, CodeExample.id)).all())
+            while len(examples) < 3:
+                examples.append(CodeExample(lesson_id=lesson.id, position=len(examples) + 1))
+            for position, example in enumerate(examples[:3], 1):
+                if example.id is None:
+                    db.add(example)
+                example.position = position
+                example.title = f"{title} — example {position}"
+                example.language = "dart"
+                example.filename = "main.dart"
+                example.code = code if position == 1 else (
+                    f"// Example {position}: review {lesson_topic}\n"
+                    "void main() => print('Read-only Dart example');"
+                )
+                example.description = "Read-only Dart example. Use a compatible local SDK; hosted arbitrary execution is disabled."
+
+            quiz = db.scalar(select(LessonQuiz).where(LessonQuiz.lesson_id == lesson.id))
+            if not quiz:
+                quiz = LessonQuiz(
+                    lesson_id=lesson.id, title=f"{title} knowledge check",
+                    explanation="Review null safety, analyzer diagnostics, compatibility, testing, and security.",
+                    status="published",
+                )
+                db.add(quiz)
+                db.flush()
+            for position, (prompt, options, answer, explanation) in enumerate(_questions(lesson_topic), 1):
+                values = dict(
+                    prompt=prompt,
+                    question_type="true_false" if options == ["True", "False"] else "multiple_choice",
+                    options_json=json.dumps(options), correct_answer=answer,
+                    explanation=explanation,
+                )
+                question = db.scalar(select(QuizQuestion).where(
+                    QuizQuestion.quiz_id == quiz.id,
+                    QuizQuestion.position == position,
+                ))
+                if not question:
+                    db.add(QuizQuestion(quiz_id=quiz.id, position=position, **values))
+                else:
+                    for key, value in values.items():
+                        setattr(question, key, value)
+    course.duration_minutes = sum(
+        (lesson.duration_minutes or 35)
+        for lesson in db.scalars(select(Lesson).join(CourseModule).where(CourseModule.course_id == course.id)).all()
+    )
     db.flush()

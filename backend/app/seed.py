@@ -40,7 +40,7 @@ from .bootstrap_course_content import import_bootstrap_remaining_content, seed_b
 from .typescript_course_content import seed_typescript_course
 from .php_course_content import seed_php_course
 from .csharp_course_content import import_csharp_remaining_content, seed_csharp_course
-from .dart_course_content import seed_dart_course
+from .dart_course_content import import_dart_remaining_content, seed_dart_course
 from .data_analysis_course_content import seed_data_analysis_course
 from .data_structures_course_content import seed_data_structures_course
 from .algorithms_course_content import (import_algorithms_module_one_reviewable_content,
@@ -493,6 +493,7 @@ def main():
         if dart_course:
             dart_course.category_id = categories["mobile-development"].id
             seed_dart_course(db, dart_course)
+            import_dart_remaining_content(db, dart_course)
         flutter_course = db.scalar(select(Course).where(Course.slug == "flutter"))
         if flutter_course:
             flutter_course.category_id = categories["mobile-development"].id
