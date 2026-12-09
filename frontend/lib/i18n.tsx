@@ -1,7 +1,6 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import { api, localeApi } from "@/lib/api";
 
 export type Locale = "en" | "my";
 type Messages = Record<string, string>;
@@ -28,8 +27,6 @@ function readCookie(name: string) {
   return document.cookie.split("; ").find(item => item.startsWith(`${name}=`))?.split("=")[1] ?? "";
 }
 
-function readCsrf() { return readCookie("cm_csrf"); }
-
 export function I18nProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("en");
   const [ready, setReady] = useState(false);
@@ -38,18 +35,13 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     const cookieLocale = readCookie("cm_locale");
     if (cookieLocale === "en") setLocaleState("en");
     if (cookieLocale === "my" || cookieLocale === "mm") setLocaleState("my");
-    api.me().then(user => {
-      const preferred = user.profile?.preferred_language;
-      if (preferred === "en") setLocaleState("en");
-      if (preferred === "my" || preferred === "mm") setLocaleState("my");
-    }).catch(() => {}).finally(() => setReady(true));
+    setReady(true);
   }, []);
 
   useEffect(() => {
     if (!ready) return;
     document.cookie = `cm_locale=${locale}; Max-Age=31536000; Path=/; SameSite=Lax`;
     document.documentElement.lang = locale;
-    if (readCsrf()) localeApi.set(locale, readCsrf()).catch(() => {});
   }, [locale, ready]);
 
   const value = useMemo<I18nValue>(() => ({
