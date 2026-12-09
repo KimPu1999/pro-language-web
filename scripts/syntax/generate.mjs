@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { metadataForFamily } from "./reference-metadata.mjs";
 
 const root = fileURLToPath(new URL("../../apps/platform/content/courses/", import.meta.url));
 const catalog = JSON.parse(fs.readFileSync(path.join(root, "index.json"), "utf8"));
@@ -131,6 +132,10 @@ function buildReference(course, family, topic, index, legacyId) {
     id: legacyId ?? `syntax-${course.slug}-${index + 1}`,
     course_id: course.id,
     course_slug: course.slug,
+    ...metadataForFamily(family),
+    aliases: [topic],
+    keywords: slugify(`${topic} ${metadataForFamily(family).availability}`).split("-"),
+    related_reference_ids: [],
     title: topic,
     slug,
     category: metadataFor(family),
@@ -209,6 +214,7 @@ for (const course of catalog.courses.filter(item => item.published)) {
       id: item.id, course_id: item.course_id, course_slug: item.course_slug, title: item.title, slug: item.slug,
       category: item.category, reference_type: item.reference_type, difficulty: item.difficulty, description: item.description,
       syntax_format: item.syntax_format, status: item.status, review_status: item.review_status, translation_status: item.translation_status,
+      official_source: item.official_source, technology_version: item.technology_version, aliases: item.aliases, keywords: item.keywords, related_reference_ids: item.related_reference_ids,
       display_order: item.display_order, source_lesson_ids: item.source_lesson_ids, source_lesson_slugs: item.source_lesson_slugs,
       example_count: item.examples.length, content_file: `syntax/references/${item.slug}.json`,
     };

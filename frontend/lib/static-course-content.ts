@@ -122,6 +122,15 @@ export function getStaticSyntaxCatalog(slug: string): SyntaxReference[] {
   });
 }
 
+export function getStaticSyntaxIndex(slug: string): SyntaxReference[] {
+  const course = courseRecord(slug);
+  if (!course) return [];
+  const file = path.join(contentRoot, slug, "syntax", "index.json");
+  if (!fs.existsSync(file)) return [];
+  const index = readJson<{ items: Array<Record<string, any>> }>(file);
+  return index.items.map(item => ({ ...item, examples: [] })) as unknown as SyntaxReference[];
+}
+
 export function getStaticSyntaxReference(courseSlug: string, referenceSlug: string): SyntaxReference | null {
   return getStaticSyntaxCatalog(courseSlug).find(item => item.slug === referenceSlug || item.id === referenceSlug) ?? null;
 }

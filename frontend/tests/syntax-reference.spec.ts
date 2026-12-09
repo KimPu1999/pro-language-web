@@ -9,8 +9,10 @@ test.describe("static syntax reference system", () => {
     await expect(page.getByRole("heading", { name: "Variables and pointers", exact: true })).toBeVisible();
     await page.getByRole("link", { name: "Open reference" }).click();
     await expect(page.getByRole("heading", { name: "Variables and pointers" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Five progressive examples" })).toBeVisible();
-    await expect(page.locator('[data-testid="syntax-example"]')).toHaveCount(5);
+    await expect(page.getByRole("heading", { name: "Examples" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Example 05" })).toBeVisible();
+    await page.getByRole("button", { name: "Example 05" }).click();
+    await expect(page.locator('[data-testid="syntax-example"]')).toContainText("Example 05");
   });
 
   test("uses static lesson links in the Syntax tab", async ({ page }) => {

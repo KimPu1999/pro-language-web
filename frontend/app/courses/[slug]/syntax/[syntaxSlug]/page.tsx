@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { SyntaxReferenceDetail } from "@/components/syntax-reference-library";
-import { getAllStaticSyntaxRoutes, getStaticCourseDetail, getStaticSyntaxReference } from "@/lib/static-course-content";
+import { getAllStaticSyntaxRoutes, getStaticCourseDetail, getStaticSyntaxIndex, getStaticSyntaxReference } from "@/lib/static-course-content";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return getAllStaticSyntaxRoutes(); }
@@ -10,5 +10,5 @@ export default async function CourseSyntaxReferencePage({ params }: { params: Pr
   const course = getStaticCourseDetail(slug);
   const item = getStaticSyntaxReference(slug, syntaxSlug);
   if (!course || !item) notFound();
-  return <SyntaxReferenceDetail courseSlug={slug} item={item} />;
+  return <SyntaxReferenceDetail courseSlug={slug} item={item} navigation={getStaticSyntaxIndex(slug)} />;
 }
