@@ -4,8 +4,12 @@ import { useEffect, useMemo, useState } from "react";
 
 type Kind = "array" | "stack";
 type Snapshot = { values: number[]; operation: string };
-
 const INITIAL: Record<Kind, number[]> = { array: [8, 3, 5], stack: [4, 7] };
+
+function Complexity({ kind }: { kind: Kind }) {
+  const rows = kind === "array" ? [["Index lookup", "O(1)"], ["Middle insert/delete", "O(n)"], ["Space", "O(n)"]] : [["Push/pop at top", "O(1)"], ["Top lookup", "O(1)"], ["Space", "O(n)"]];
+  return <div className="mt-3 grid gap-2 text-sm">{rows.map(([label, value]) => <div key={label} className="flex items-center justify-between gap-3 rounded-lg bg-surface-secondary p-3"><span className="text-muted">{label}</span><strong className="text-text">{value}</strong></div>)}</div>;
+}
 
 export function DataStructuresVisualizer() {
   const [kind, setKind] = useState<Kind>("array");
@@ -14,71 +18,17 @@ export function DataStructuresVisualizer() {
   const [input, setInput] = useState("9");
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState("700");
-
   const current = history[cursor];
-  const complexity = kind === "array" ? "Index lookup O(1); middle insert/delete O(n)" : "Push/pop at top O(1)";
   const pseudocode = kind === "array" ? ["append(value)", "  place value at size", "  increase size"] : ["push(value)", "  add value to top", "pop()", "  remove top value"];
 
-  function reset(nextKind = kind) {
-    setPlaying(false);
-    setHistory([{ values: INITIAL[nextKind], operation: "Initial state" }]);
-    setCursor(0);
-  }
-
-  function selectKind(nextKind: Kind) {
-    setKind(nextKind);
-    reset(nextKind);
-  }
-
-  function commit(values: number[], operation: string) {
-    const next = [...history.slice(0, cursor + 1), { values, operation }];
-    setHistory(next);
-    setCursor(next.length - 1);
-  }
-
-  function addValue() {
-    const value = Number(input);
-    if (!Number.isFinite(value)) return;
-    commit([...current.values, value], kind === "array" ? `append(${value})` : `push(${value})`);
-  }
-
-  function removeValue() {
-    if (current.values.length === 0) return;
-    const values = kind === "array" ? current.values.slice(0, -1) : current.values.slice(0, -1);
-    commit(values, kind === "array" ? "delete(last index)" : `pop() -> ${current.values[current.values.length - 1]}`);
-  }
-
-  function searchValue() {
-    const value = Number(input);
-    if (!Number.isFinite(value)) return;
-    const index = current.values.indexOf(value);
-    commit([...current.values], `search(${value}) -> ${index >= 0 ? `index ${index}` : "not found"}`);
-  }
-
-  useEffect(() => {
-    if (!playing) return;
-    const timer = window.setInterval(() => setCursor((value) => value < history.length - 1 ? value + 1 : (setPlaying(false), value)), Number(speed));
-    return () => window.clearInterval(timer);
-  }, [playing, speed, history.length]);
-
+  function reset(nextKind = kind) { setPlaying(false); setHistory([{ values: INITIAL[nextKind], operation: "Initial state" }]); setCursor(0); }
+  function selectKind(nextKind: Kind) { setKind(nextKind); reset(nextKind); }
+  function commit(values: number[], operation: string) { const next = [...history.slice(0, cursor + 1), { values, operation }]; setHistory(next); setCursor(next.length - 1); }
+  function addValue() { const value = Number(input); if (Number.isFinite(value)) commit([...current.values, value], kind === "array" ? `append(${value})` : `push(${value})`); }
+  function removeValue() { if (current.values.length) commit(current.values.slice(0, -1), kind === "array" ? "delete(last index)" : `pop() -> ${current.values[current.values.length - 1]}`); }
+  function searchValue() { const value = Number(input); if (Number.isFinite(value)) commit([...current.values], `search(${value}) -> ${current.values.indexOf(value) >= 0 ? `index ${current.values.indexOf(value)}` : "not found"}`); }
+  useEffect(() => { if (!playing) return; const timer = window.setInterval(() => setCursor(value => value < history.length - 1 ? value + 1 : (setPlaying(false), value)), Number(speed)); return () => window.clearInterval(timer); }, [playing, speed, history.length]);
   const slots = useMemo(() => current.values.map((value, index) => ({ value, index })), [current.values]);
 
-  return (
-    <main className="mx-auto min-h-screen max-w-6xl bg-[#0B1020] px-4 py-8 text-slate-100 sm:px-6 lg:px-8" aria-labelledby="visualizer-title">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div><p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-300">Data Structures</p><h1 id="visualizer-title" className="mt-2 text-3xl font-bold">Interactive Visualizer</h1><p className="mt-2 max-w-2xl text-slate-400">Every operation creates a real deterministic state snapshot. Step backward and forward to inspect the trace.</p></div>
-        <button type="button" onClick={() => reset()} className="rounded-lg border border-white/10 px-3 py-2 text-sm hover:bg-white/5">Reset</button>
-      </div>
-      <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_300px]">
-        <section className="rounded-2xl border border-white/10 bg-[#131F36] p-5">
-          <div className="flex flex-wrap gap-2"><button type="button" onClick={() => selectKind("array")} className={`rounded-lg px-3 py-2 text-sm ${kind === "array" ? "bg-violet-600 text-white" : "border border-white/10 text-slate-300"}`}>Array</button><button type="button" onClick={() => selectKind("stack")} className={`rounded-lg px-3 py-2 text-sm ${kind === "stack" ? "bg-violet-600 text-white" : "border border-white/10 text-slate-300"}`}>Stack</button></div>
-          <div className="mt-6 flex min-h-44 items-end gap-3 overflow-x-auto rounded-xl border border-white/10 bg-[#0B1020] p-5">{slots.length ? slots.map(({ value, index }) => <div key={`${cursor}-${index}`} className="min-w-16 text-center"><div className="rounded-lg border border-violet-400/50 bg-violet-500/20 px-4 py-4 text-lg font-semibold">{value}</div><p className="mt-2 text-xs text-slate-500">{kind === "stack" && index === slots.length - 1 ? "top" : `[${index}]`}</p></div>) : <p className="text-sm text-slate-500">Empty structure</p>}</div>
-          <div className="mt-4 flex flex-wrap items-end gap-3"><label className="text-sm text-slate-300">Value<input value={input} onChange={(event) => setInput(event.target.value)} inputMode="numeric" className="mt-1 block w-24 rounded-lg border border-white/10 bg-[#0B1020] px-3 py-2 text-white" /></label><button type="button" onClick={addValue} className="rounded-lg bg-violet-600 px-3 py-2 text-sm font-medium">{kind === "array" ? "Insert" : "Push"}</button><button type="button" onClick={removeValue} className="rounded-lg border border-white/10 px-3 py-2 text-sm">{kind === "array" ? "Delete last" : "Pop"}</button><button type="button" onClick={searchValue} className="rounded-lg border border-white/10 px-3 py-2 text-sm">Search</button></div>
-          <div className="mt-5 flex flex-wrap items-center gap-3"><button type="button" onClick={() => setCursor((value) => Math.max(0, value - 1))} disabled={cursor === 0} className="rounded-lg border border-white/10 px-3 py-2 text-sm disabled:opacity-40">Step back</button><button type="button" onClick={() => setCursor((value) => Math.min(history.length - 1, value + 1))} disabled={cursor === history.length - 1} className="rounded-lg border border-white/10 px-3 py-2 text-sm disabled:opacity-40">Step forward</button><button type="button" onClick={() => setPlaying((value) => !value)} className="rounded-lg border border-white/10 px-3 py-2 text-sm">{playing ? "Pause" : "Play"}</button><label className="text-sm text-slate-400">Speed<select value={speed} onChange={(event) => setSpeed(event.target.value)} className="ml-2 rounded-lg border border-white/10 bg-[#0B1020] px-2 py-2 text-white"><option value="1000">Slow</option><option value="700">Normal</option><option value="350">Fast</option></select></label><span className="text-sm text-slate-500">State {cursor + 1}/{history.length}</span></div>
-          <p className="mt-4 rounded-lg border border-white/10 bg-white/[0.03] p-3 text-sm text-slate-300" aria-live="polite">{current.operation}</p>
-        </section>
-        <aside className="space-y-5"><div className="rounded-2xl border border-white/10 bg-[#131F36] p-5"><h2 className="font-semibold">Complexity</h2><p className="mt-2 text-sm leading-6 text-slate-400">{complexity}</p></div><div className="rounded-2xl border border-white/10 bg-[#131F36] p-5"><h2 className="font-semibold">Pseudocode</h2><pre className="mt-3 text-xs leading-6 text-slate-400"><code>{pseudocode.join("\n")}</code></pre></div><div className="rounded-2xl border border-white/10 bg-[#131F36] p-5"><h2 className="font-semibold">History</h2><ol className="mt-3 max-h-48 space-y-2 overflow-auto text-xs text-slate-400">{history.map((item, index) => <li key={`${item.operation}-${index}`} className={index === cursor ? "text-violet-300" : ""}>{index + 1}. {item.operation}</li>)}</ol></div></aside>
-      </div>
-    </main>
-  );
+  return <main className="mx-auto w-full min-w-0 max-w-6xl px-0 py-4 text-text sm:px-2 sm:py-8" aria-labelledby="visualizer-title"><div className="flex min-w-0 flex-wrap items-end justify-between gap-4"><div className="min-w-0"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Data Structures</p><h1 id="visualizer-title" className="mt-2 text-2xl font-bold sm:text-3xl">Interactive Visualizer</h1><p className="mt-2 max-w-2xl text-sm text-muted">Every operation creates a deterministic state snapshot.</p></div><button type="button" onClick={() => reset()} className="rounded-lg border border-line px-3 py-2 text-sm text-paragraph hover:bg-surface-hover">Reset</button></div><div className="mt-6 grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_18rem]"><section className="min-w-0 rounded-2xl border border-line bg-surface p-3 sm:p-5"><div className="flex flex-wrap gap-2"><button type="button" onClick={() => selectKind("array")} className={`rounded-lg px-3 py-2 text-sm ${kind === "array" ? "bg-primary text-primary-foreground" : "border border-line text-paragraph"}`}>Array</button><button type="button" onClick={() => selectKind("stack")} className={`rounded-lg px-3 py-2 text-sm ${kind === "stack" ? "bg-primary text-primary-foreground" : "border border-line text-paragraph"}`}>Stack</button></div><div className="mt-5 flex min-h-44 w-full min-w-0 items-end gap-2 overflow-x-auto overscroll-x-contain rounded-xl border border-line bg-background p-3 sm:gap-3 sm:p-5">{slots.length ? slots.map(({ value, index }) => <div key={`${cursor}-${index}`} className="w-10 min-w-10 shrink-0 text-center sm:w-12 sm:min-w-12 lg:w-14 lg:min-w-14"><div className="rounded-lg border border-accent/60 bg-surface-active px-1 py-3 text-base font-semibold sm:px-2 sm:py-4 sm:text-lg">{value}</div><p className="mt-2 text-xs text-muted">{kind === "stack" && index === slots.length - 1 ? "top" : `[${index}]`}</p></div>) : <p className="text-sm text-muted">Empty structure</p>}</div><div className="mt-5 grid grid-cols-2 items-end gap-2 sm:flex sm:flex-wrap sm:gap-3"><label className="col-span-2 text-sm text-paragraph sm:col-span-1">Value<input value={input} onChange={event => setInput(event.target.value)} inputMode="numeric" className="mt-1 block w-full rounded-lg border border-line bg-background px-3 py-2 text-text sm:w-24" /></label><button type="button" onClick={addValue} className="rounded-lg bg-primary px-3 py-2 text-sm font-medium text-primary-foreground">{kind === "array" ? "Insert" : "Push"}</button><button type="button" onClick={removeValue} className="rounded-lg border border-line px-3 py-2 text-sm text-paragraph">{kind === "array" ? "Delete last" : "Pop"}</button><button type="button" onClick={searchValue} className="rounded-lg border border-line px-3 py-2 text-sm text-paragraph">Search</button></div><div className="mt-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3"><button type="button" onClick={() => setCursor(value => Math.max(0, value - 1))} disabled={cursor === 0} className="rounded-lg border border-line px-3 py-2 text-sm text-paragraph disabled:opacity-40">Step back</button><button type="button" onClick={() => setCursor(value => Math.min(history.length - 1, value + 1))} disabled={cursor === history.length - 1} className="rounded-lg border border-line px-3 py-2 text-sm text-paragraph disabled:opacity-40">Step forward</button><button type="button" onClick={() => setPlaying(value => !value)} className="rounded-lg border border-line px-3 py-2 text-sm text-paragraph">{playing ? "Pause" : "Play"}</button><label className="col-span-2 flex items-center justify-between gap-2 text-sm text-muted sm:col-span-1"><span>Speed</span><select value={speed} onChange={event => setSpeed(event.target.value)} className="min-w-0 rounded-lg border border-line bg-background px-2 py-2 text-text"><option value="1000">Slow</option><option value="700">Normal</option><option value="350">Fast</option></select></label><span className="col-span-2 text-sm text-muted sm:col-span-1">State {cursor + 1}/{history.length}</span></div><p className="mt-4 break-words rounded-lg border border-line bg-surface-secondary p-3 text-sm text-paragraph" aria-live="polite">{current.operation}</p></section><aside className="min-w-0 space-y-4"><div className="rounded-2xl border border-line bg-surface p-4 sm:p-5"><h2 className="font-semibold text-text">Complexity</h2><Complexity kind={kind} /></div><div className="rounded-2xl border border-line bg-surface p-4 sm:p-5"><h2 className="font-semibold text-text">Pseudocode</h2><pre className="mt-3 max-w-full overflow-x-auto text-xs leading-6 text-paragraph"><code>{pseudocode.join("\n")}</code></pre></div><div className="rounded-2xl border border-line bg-surface p-4 sm:p-5"><h2 className="font-semibold text-text">History</h2><ol className="mt-3 max-h-48 space-y-2 overflow-auto text-xs text-muted">{history.map((item, index) => <li key={`${item.operation}-${index}`} className={index === cursor ? "text-accent" : ""}>{index + 1}. {item.operation}</li>)}</ol></div></aside></div></main>;
 }

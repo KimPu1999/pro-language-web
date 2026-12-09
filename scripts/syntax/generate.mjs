@@ -47,6 +47,8 @@ const courseFamilies = {
 };
 
 const courseTopics = {
+  algorithms: ["Linear Search", "Binary Search", "Bubble Sort", "Selection Sort", "Complexity notation"],
+  "data-structures": ["Arrays and dynamic arrays", "Stacks and queues", "Linked lists", "Trees", "Hash tables"],
   react: ["JSX elements", "Props", "useState", "useEffect", "Conditional rendering"],
   "next-js": ["App routes", "Server components", "Route params", "Metadata", "Server actions"],
   "react-native": ["View and Text", "StyleSheet", "Props", "Pressable events", "Lists and keys"],
@@ -180,13 +182,23 @@ for (const course of catalog.courses.filter(item => item.published)) {
   const dir = path.join(root, course.slug, "syntax", "references");
   fs.mkdirSync(dir, { recursive: true });
   const legacyIds = legacy.get(course.slug) ?? [];
-  const topics = [...topicNames(course)];
-  while (topics.length < legacyIds.length) {
-    const linkedLesson = legacyIds[topics.length];
+  const baseTopics = [...topicNames(course)];
+  const assigned = new Map();
+  const usedLegacy = new Set();
+  const stopWords = new Set(["and", "the", "of", "with", "part", "from", "over", "a", "an", "to"]);
+  for (const topic of baseTopics) {
+    const topicWords = slugify(topic).split("-").filter(word => word.length > 2 && !stopWords.has(word));
+    const match = legacyIds.map((entry, index) => ({ entry, index, score: topicWords.reduce((score, word) => score + (slugify(entry.lessonTitle).includes(word) ? 1 : 0), 0) })).filter(item => !usedLegacy.has(item.index)).sort((a, b) => b.score - a.score);
+    if (match[0]?.score) { assigned.set(topic, match[0].entry); usedLegacy.add(match[0].index); }
+  }
+  const unmatchedLegacy = legacyIds.filter((_, index) => !usedLegacy.has(index));
+  const topics = [...baseTopics];
+  while (topics.length < baseTopics.length + unmatchedLegacy.length) {
+    const linkedLesson = unmatchedLegacy[topics.length - baseTopics.length];
     topics.push(`${linkedLesson?.lessonTitle ?? "Curriculum"} syntax link`);
   }
   const items = topics.map((topic, index) => {
-    const legacyEntry = legacyIds[index];
+    const legacyEntry = assigned.get(topic) ?? (index >= baseTopics.length ? unmatchedLegacy[index - baseTopics.length] : undefined);
     const item = buildReference(course, family, topic, index, legacyEntry?.id);
     if (legacyEntry) {
       item.source_lesson_ids = [legacyEntry.lessonId];

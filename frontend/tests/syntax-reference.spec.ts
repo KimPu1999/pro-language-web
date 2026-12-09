@@ -17,7 +17,15 @@ test.describe("static syntax reference system", () => {
     await page.goto("/courses/advanced-java/learn/01-what-makes-java-enterprise");
     await expect(page.getByRole("tab", { name: "Syntax" })).toBeVisible();
     await page.getByRole("tab", { name: "Syntax" }).click();
-    await expect(page.getByRole("heading", { name: "Classes and objects", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "What Makes Java Enterprise? syntax link", exact: true })).toBeVisible();
     await expect(page.getByText("Example 5", { exact: false })).toBeVisible();
+  });
+
+  test("resolves authored syntax lessons without legacy reference IDs", async ({ page }) => {
+    await page.goto("/courses/data-structures/learn/01-arrays-and-dynamic-arrays");
+    await expect(page.getByRole("tab", { name: "Syntax" })).toBeVisible();
+    await page.getByRole("tab", { name: "Syntax" }).click();
+    await expect(page.getByRole("heading", { name: "Arrays and dynamic arrays", exact: true })).toBeVisible();
+    await expect(page.getByText("This lesson has authored syntax guidance", { exact: false })).not.toBeVisible();
   });
 });

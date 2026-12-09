@@ -127,8 +127,22 @@ export function getStaticSyntaxReference(courseSlug: string, referenceSlug: stri
 }
 
 export function getStaticLessonSyntaxReferences(courseSlug: string, lesson: Lesson): SyntaxReference[] {
+  const catalogItems = getStaticSyntaxCatalog(courseSlug);
   const ids = new Set(lesson.syntax_reference_ids ?? []);
-  return getStaticSyntaxCatalog(courseSlug).filter(item => ids.has(item.id));
+  const explicit = catalogItems.filter(item => ids.has(item.id));
+  if (explicit.length) return explicit;
+  if (!catalogItems.length) return [];
+
+  // Some published lessons contain authored syntax sections but predate the
+  // exported reference IDs. Keep those lessons useful by selecting the most
+  // relevant static records from the same course instead of showing a dead end.
+  const words = `${lesson.title} ${lesson.slug}`.toLowerCase().split(/[^a-z0-9]+/).filter(word => word.length > 2);
+  const ranked = catalogItems.map((item, index) => {
+    const haystack = `${item.title} ${item.description} ${item.category}`.toLowerCase();
+    const score = words.reduce((total, word) => total + (haystack.includes(word) ? 1 : 0), 0);
+    return { item, score, index };
+  }).sort((a, b) => b.score - a.score || a.index - b.index);
+  return ranked.slice(0, ranked[0].score > 0 ? 2 : 1).map(entry => entry.item);
 }
 
 export function getAllStaticSyntaxRoutes(): Array<{ slug: string; syntaxSlug: string }> {
