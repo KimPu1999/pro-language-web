@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const root = path.resolve(process.cwd(), "content");
+const projectRoot = fs.existsSync(path.join(process.cwd(), "apps/platform/content")) ? process.cwd() : fs.existsSync(path.join(process.cwd(), "../apps/platform/content")) ? path.resolve(process.cwd(), "..") : process.cwd();
+const root = fs.existsSync(path.join(projectRoot, "apps/platform/content")) ? path.join(projectRoot, "apps/platform/content") : path.join(projectRoot, "content");
 const read = (relative) => JSON.parse(fs.readFileSync(path.join(root, relative), "utf8"));
 const errors = [];
 const warnings = [];

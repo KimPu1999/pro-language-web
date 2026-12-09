@@ -6,7 +6,8 @@ test("homepage navigation renders the real course catalog", async ({ page }) => 
   await expect(page.getByRole("heading", { name: "Courses", exact: true })).toBeVisible();
   await expect(page.getByText("Python").first()).toBeVisible();
   await page.getByLabel("Search courses").fill("C Programming");
-  await expect(page.getByText("C Programming")).toBeVisible();
-  await page.getByText("C Programming").click();
+  const cProgramming = page.getByRole("link", { name: "C Programming C beginner Free" });
+  await expect(cProgramming).toBeVisible();
+  await cProgramming.click();
   await expect(page).toHaveURL(/\/courses\/c-programming$/);
 });

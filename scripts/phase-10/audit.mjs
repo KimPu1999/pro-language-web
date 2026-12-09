@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const root = path.resolve(process.cwd(), "../..");
+const root = fs.existsSync(path.join(process.cwd(), "apps/platform")) ? process.cwd() : fs.existsSync(path.join(process.cwd(), "..", "apps/platform")) ? path.resolve(process.cwd(), "..") : path.resolve(process.cwd(), "../..");
 const platform = path.join(root, "apps/platform");
 const contentRoot = path.join(platform, "content");
 const reportRoot = path.join(root, "reports/phase-10");

@@ -5,7 +5,6 @@ import Image from "next/image";
 import { Menu, Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { api, siteApi } from "@/lib/api";
 import { routes } from "@/lib/routes";
 import { LogoutButton } from "./auth-form";
 import { LanguageSwitcher } from "./language-switcher";
@@ -31,7 +30,7 @@ export function Nav() {
   const { t } = useI18n();
   const dashboardPage = pathname.startsWith("/dashboard") || pathname.startsWith("/my-learning");
 
-  useEffect(() => { api.me().then(() => setSignedIn(true)).catch(() => setSignedIn(false)); siteApi.branding().then(value => setBrand(value)).catch(() => undefined); }, []);
+  useEffect(() => { setSignedIn(false); }, []);
   useEffect(() => {
     if (!open) return;
     const close = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };

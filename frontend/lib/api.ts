@@ -1,7 +1,7 @@
 import type { AdminCodeExample, AdminCourse, AdminCurriculumModule, AdminDashboard, AdminPage, AdminQuiz, Challenge, ChallengeCategory, ChallengePage, ChallengeProgress, Course, CourseDetail, CourseLearning, CourseProgress, Dashboard, DashboardActivity, DashboardOverview, DashboardAnalytics, Enrollment, Language, Lesson, LessonQuiz, Module, Paginated, RunnerJob, RunnerLanguage, SkillDashboard, User, LearningIntelligence, LearningPlan, RevisionItem, SyntaxReference, WeeklyActivity, ContentReviewDashboard, ContentReviewDetail, ContentReviewItem, ContentReviewQueue, ContentReviewPerson, NotebookFolder, NotebookPage, NotebookTag, PersonalNote } from "./types";
 
-// Browser requests use the same-origin Next rewrite. Server rendering may use the private internal URL.
-const base = process.env.NEXT_PUBLIC_API_BASE_URL || (typeof window === "undefined" ? process.env.API_INTERNAL_URL ?? "http://127.0.0.1:8000" : "");
+// All supported requests are same-origin browser requests. No remote backend is required.
+const base = process.env.NEXT_PUBLIC_API_BASE_URL ?? "";
 const inflightGets = new Map<string, Promise<unknown>>();
 const shortLivedPublicCache = new Map<string, { expiresAt: number; value: unknown }>();
 const PUBLIC_CACHE_TTL_MS = 15_000;
@@ -61,10 +61,10 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       throw error;
     }
     if (error instanceof Error && error.name === "AbortError") {
-      throw new ApiError("The API did not respond within 8 seconds. Check that FastAPI is healthy and that port 8000 is reachable.", "timeout");
+      throw new ApiError("The local data source did not respond within 8 seconds.", "timeout");
     }
     if (error instanceof TypeError) {
-      throw new ApiError("The CodeMaster API is unavailable. Start FastAPI on port 8000 or check API_INTERNAL_URL.", "unavailable");
+      throw new ApiError("This local feature is unavailable in the current browser session.", "unavailable");
     }
     throw error;
   }).finally(() => { clearTimeout(timer); init?.signal?.removeEventListener("abort", abortFromCaller); if (key) inflightGets.delete(key); });

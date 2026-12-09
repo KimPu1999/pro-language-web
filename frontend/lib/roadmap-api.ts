@@ -1,6 +1,6 @@
 import type { LearningGoal, LearningPathEnrollment, LearningPathProgress, Roadmap, RoadmapPage } from "./types";
 import { ApiError } from "./api";
-const base=process.env.NEXT_PUBLIC_API_BASE_URL || (typeof window === "undefined" ? process.env.API_INTERNAL_URL ?? "http://127.0.0.1:8000" : "");
+const base=process.env.NEXT_PUBLIC_API_BASE_URL ?? "";
 async function request<T>(path:string,init?:RequestInit){
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 8000);

@@ -1,0 +1,48 @@
+{
+  "generatedAt": "2026-12-09T08:06:00+06:30",
+  "releaseDecision": "NO-GO",
+  "releaseDecisionReason": "The frontend builds and runs independently, but the repository still contains legacy server-backed feature clients and the existing route inventory includes stale expected paths. This is suitable for continued stabilization, not a claim of complete Phase 15 acceptance.",
+  "content": {
+    "publishedCourses": 50,
+    "modules": 1838,
+    "lessons": 7598,
+    "codeExamples": 16528,
+    "exercises": 787,
+    "quizzes": 7564,
+    "quizQuestions": 28625,
+    "projects": 1480,
+    "missingContentFiles": 0,
+    "lessonRelationshipTests": 7598
+  },
+  "checks": {
+    "phase10Audit": "PASS",
+    "phase10Tests": { "status": "PASS", "passed": 7651, "failed": 0 },
+    "phase12Validation": { "status": "PASS", "errors": 0, "warnings": 16 },
+    "offlineManifest": { "status": "PASS", "courses": 50, "errors": 0 },
+    "seoValidation": { "status": "PASS", "errors": 0, "warnings": 6 },
+    "unitTests": { "status": "PASS", "files": 2, "tests": 10 },
+    "lint": "PASS",
+    "typecheck": "PASS",
+    "productionBuild": "PASS",
+    "playwrightSmoke": { "status": "PASS", "tests": 1 },
+    "productionRouteSmoke": {
+      "status": "PASS",
+      "tested": ["/", "/courses", "/courses/aws", "/courses/aws/learn/01-what-is-cloud-computing", "/tools", "/tools/json", "/tools/regex", "/labs", "/labs/js-runtime-foundations", "/playground", "/dashboard", "/admin", "/offline/library"],
+      "notFound": { "route": "/definitely-not-a-real-route", "status": 404 }
+    }
+  },
+  "frontendIndependence": {
+    "nextRewriteToBackend": "REMOVED",
+    "rootMetadataBackendFetch": "REMOVED",
+    "globalNavigationBackendProbe": "REMOVED",
+    "legacyRuntimeReferencesInAuditedAppComponentsLib": "0",
+    "educationalLocalhostExamples": "PRESENT_IN_COURSE_CONTENT_ONLY"
+  },
+  "knownGaps": [
+    "Legacy API client modules remain for account-scoped/admin features and now fail as local same-origin requests when those features are opened without a configured service.",
+    "Several old route-audit expectations are not implemented routes: /skills, /exercises, /quizzes, /visualizers, /glossary, /bookmarks, /notes, /downloads, /offline, /search and some legacy admin paths.",
+    "Content completeness audit reports missing optional exercises, projects, expected-output phrases, best-practice phrases, common-mistake phrases, and navigation phrases for portions of the curriculum.",
+    "Duplicate jQuery lesson and quiz sitemap warnings remain documented by SEO validation.",
+    "Vercel deployment, custom-domain HTTPS, GitHub Actions, and production monitoring were not authorized or verified in this local workspace."
+  ]
+}
