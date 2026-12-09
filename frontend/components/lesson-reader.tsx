@@ -1,32 +1,69 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { CheckCircle2 } from "lucide-react";
-import { api, lessonQuizApi } from "@/lib/api";
-import type { CourseProgress, Lesson, LessonQuiz } from "@/lib/types";
+import { BookOpen, Bookmark, CheckCircle2, ClipboardCheck, Code2, FileCode, ListChecks } from "lucide-react";
+import { api, lessonQuizApi, syntaxApi } from "@/lib/api";
+import type { CourseProgress, Lesson, LessonQuiz, SyntaxReference } from "@/lib/types";
 import { csrf } from "@/components/auth-form";
-import { LessonContent, CodeSample } from "@/components/lesson-content";
-import { HtmlPlayground } from "@/components/html-playground";
-import { CssPlayground } from "@/components/css-playground";
-import { JavascriptPlayground } from "@/components/javascript-playground";
-import { PythonPlayground } from "@/components/python-playground";
-import { JavaPlayground } from "@/components/java-playground";
-import { AdvancedJavaLab } from "@/components/advanced-java-lab";
-import { JqueryPlayground } from "@/components/jquery-playground";
-import { BootstrapPlayground } from "@/components/bootstrap-playground";
-import { TypescriptPlayground } from "@/components/typescript-playground";
-import { PhpPlayground } from "@/components/php-playground";
-import { CsharpPlayground } from "@/components/csharp-playground";
-import { DartPlayground } from "@/components/dart-playground";
-import { DataAnalysisLab } from "@/components/data-analysis-lab";
-import { DataStructuresVisualizer } from "@/components/data-structures-visualizer";
-import { AlgorithmsVisualizer } from "@/components/algorithms-visualizer";
-import { AWSArchitectureExplorer } from "@/components/aws-architecture-explorer";
-import { CICDPipelineVisualizer } from "@/components/ci-cd-pipeline-visualizer";
-import { CybersecurityVisualizer } from "@/components/cybersecurity-visualizer";
+import { LessonContent, CodeSample, parseLessonContent } from "@/components/lesson-content";
+import { LessonAppearance } from "@/components/lesson-appearance";
 import { LessonNotes } from "@/components/notebook-page";
 import { useI18n } from "@/lib/i18n";
+
+const InteractiveLoading = () => <div className="mt-6 rounded-xl border border-line bg-surface p-5 text-sm text-muted" role="status">Loading practice tools…</div>;
+const HtmlPlayground = dynamic(() => import("@/components/html-playground").then(module => module.HtmlPlayground), { ssr: false, loading: InteractiveLoading });
+const CssPlayground = dynamic(() => import("@/components/css-playground").then(module => module.CssPlayground), { ssr: false, loading: InteractiveLoading });
+const JavascriptPlayground = dynamic(() => import("@/components/javascript-playground").then(module => module.JavascriptPlayground), { ssr: false, loading: InteractiveLoading });
+const PythonPlayground = dynamic(() => import("@/components/python-playground").then(module => module.PythonPlayground), { ssr: false, loading: InteractiveLoading });
+const JavaPlayground = dynamic(() => import("@/components/java-playground").then(module => module.JavaPlayground), { ssr: false, loading: InteractiveLoading });
+const AdvancedJavaLab = dynamic(() => import("@/components/advanced-java-lab").then(module => module.AdvancedJavaLab), { ssr: false, loading: InteractiveLoading });
+const JqueryPlayground = dynamic(() => import("@/components/jquery-playground").then(module => module.JqueryPlayground), { ssr: false, loading: InteractiveLoading });
+const BootstrapPlayground = dynamic(() => import("@/components/bootstrap-playground").then(module => module.BootstrapPlayground), { ssr: false, loading: InteractiveLoading });
+const TypescriptPlayground = dynamic(() => import("@/components/typescript-playground").then(module => module.TypescriptPlayground), { ssr: false, loading: InteractiveLoading });
+const PhpPlayground = dynamic(() => import("@/components/php-playground").then(module => module.PhpPlayground), { ssr: false, loading: InteractiveLoading });
+const CsharpPlayground = dynamic(() => import("@/components/csharp-playground").then(module => module.CsharpPlayground), { ssr: false, loading: InteractiveLoading });
+const DartPlayground = dynamic(() => import("@/components/dart-playground").then(module => module.DartPlayground), { ssr: false, loading: InteractiveLoading });
+const DataAnalysisLab = dynamic(() => import("@/components/data-analysis-lab").then(module => module.DataAnalysisLab), { ssr: false, loading: InteractiveLoading });
+const DataStructuresVisualizer = dynamic(() => import("@/components/data-structures-visualizer").then(module => module.DataStructuresVisualizer), { ssr: false, loading: InteractiveLoading });
+const AlgorithmsVisualizer = dynamic(() => import("@/components/algorithms-visualizer").then(module => module.AlgorithmsVisualizer), { ssr: false, loading: InteractiveLoading });
+const AWSArchitectureExplorer = dynamic(() => import("@/components/aws-architecture-explorer").then(module => module.AWSArchitectureExplorer), { ssr: false, loading: InteractiveLoading });
+const CICDPipelineVisualizer = dynamic(() => import("@/components/ci-cd-pipeline-visualizer").then(module => module.CICDPipelineVisualizer), { ssr: false, loading: InteractiveLoading });
+const CybersecurityVisualizer = dynamic(() => import("@/components/cybersecurity-visualizer").then(module => module.CybersecurityVisualizer), { ssr: false, loading: InteractiveLoading });
+
+type LessonTab = "learn" | "syntax" | "examples" | "practice" | "quiz";
+type TabDefinition = { id: LessonTab; label: string; icon: typeof BookOpen };
+
+const practiceSectionNames = ["Practice exercises", "Exercises"];
+const syntaxSectionNames = ["Detailed theory and syntax", "Syntax example", "Syntax and theory", "HTML syntax", "CSS syntax"];
+
+function LessonTabs({ tabs, active, onChange }: { tabs: TabDefinition[]; active: LessonTab; onChange: (tab: LessonTab) => void }) {
+  return <div className="sticky top-0 z-10 w-full max-w-full border-b border-line bg-background/95 py-2 backdrop-blur" role="tablist" aria-label="Lesson sections">
+    <div className="w-full min-w-0 overflow-x-auto" data-testid="lesson-tabs"><div className="flex min-w-max gap-1">
+      {tabs.map(tab => {
+        const Icon = tab.icon;
+        return <button key={tab.id} type="button" role="tab" aria-selected={active === tab.id} aria-controls={`lesson-panel-${tab.id}`} tabIndex={active === tab.id ? 0 : -1} onClick={() => onChange(tab.id)} onKeyDown={event => { const index = tabs.findIndex(item => item.id === tab.id); const next = event.key === "ArrowRight" ? tabs[(index + 1) % tabs.length] : event.key === "ArrowLeft" ? tabs[(index - 1 + tabs.length) % tabs.length] : null; if (next) { event.preventDefault(); onChange(next.id); document.getElementById(`lesson-tab-${next.id}`)?.focus(); } }} id={`lesson-tab-${tab.id}`} className={`inline-flex min-h-10 items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus ${active === tab.id ? "bg-surface-selected text-text" : "text-muted hover:bg-surface-hover hover:text-text"}`}><Icon size={15} aria-hidden="true" />{tab.label}</button>;
+      })}
+    </div></div>
+  </div>;
+}
+
+function OnThisPage({ content }: { content: string }) {
+  const headings = useMemo(() => parseLessonContent(content).filter(block => block.kind === "heading"), [content]);
+  if (headings.length < 4) return null;
+  return <details className="mb-6 rounded-xl border border-line bg-surface-secondary p-3"><summary className="cursor-pointer text-sm font-semibold text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">On this page</summary><nav className="mt-3 grid gap-1 sm:grid-cols-2" aria-label="On this page">{headings.map((heading, index) => { if (heading.kind !== "heading") return null; const id = heading.text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""); return <a key={`${id}-${index}`} href={`#${id}`} className="rounded-md px-2 py-1.5 text-sm text-paragraph hover:bg-surface-hover hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">{heading.text}</a>; })}</nav></details>;
+}
+
+function SyntaxPanel({ items, loading }: { items: SyntaxReference[] | null; loading: boolean }) {
+  if (loading) return <div className="rounded-xl border border-line bg-surface p-5 text-sm text-muted" role="status">Loading published syntax references…</div>;
+  if (!items?.length) return <div className="rounded-xl border border-line bg-surface p-5 text-sm text-muted">This lesson has authored syntax guidance, but no separate published syntax reference is linked to it yet.</div>;
+  return <div className="space-y-8">{items.map(reference => <section key={reference.id} className="border-b border-line pb-8 last:border-0" aria-labelledby={`syntax-${reference.id}`}><p className="text-xs font-semibold uppercase tracking-[.16em] text-accent">{reference.category}</p><h2 id={`syntax-${reference.id}`} className="mt-2 text-2xl font-bold text-text">{reference.title}</h2><p className="mt-3 leading-8 text-paragraph">{reference.description}</p><div className="mt-5 grid gap-4 lg:grid-cols-2"><div><p className="text-xs font-semibold uppercase tracking-[.14em] text-muted">Syntax declaration</p><CodeSample code={reference.basic_syntax} language="text" label="Syntax" showLineNumbers={false} /></div><div className="rounded-xl border border-line bg-surface-secondary p-4"><p className="text-xs font-semibold uppercase tracking-[.14em] text-muted">When to use it</p><p className="mt-3 whitespace-pre-line leading-7 text-paragraph">{reference.when_to_use}</p></div></div><div className="mt-4 rounded-xl border border-warning/30 bg-warning-surface p-4"><p className="text-xs font-semibold uppercase tracking-[.14em] text-warning">Rules and common mistakes</p><p className="mt-3 whitespace-pre-line leading-7 text-paragraph">{reference.important_notes}</p></div>{reference.examples.length > 0 && <div className="mt-6 space-y-4"><h3 className="text-lg font-semibold text-text">Relevant examples</h3>{reference.examples.slice().sort((a, b) => a.example_number - b.example_number).map(example => <div key={example.id} className="rounded-xl border border-line bg-surface p-4"><div className="flex flex-wrap items-center justify-between gap-2"><h4 className="font-semibold text-text">{example.example_number}. {example.title}</h4><span className="rounded-full bg-surface-secondary px-2.5 py-1 text-xs text-accent">{example.language}</span></div><CodeSample code={example.code} language={example.language} filename={example.language} /><p className="mt-3 whitespace-pre-line leading-7 text-paragraph">{example.explanation}</p>{example.expected_output && <CodeSample code={example.expected_output} language="text" output label="Expected output" showLineNumbers={false} />}</div>)}</div>}</section>)}</div>;
+}
+
+function EmptyTabState({ title, description }: { title: string; description: string }) {
+  return <div className="rounded-xl border border-dashed border-line bg-surface/60 p-6 text-sm text-muted"><p className="font-semibold text-text">{title}</p><p className="mt-2 leading-7">{description}</p></div>;
+}
 
 function ProgressBar({ value }: { value: number }) {
   return (
@@ -38,6 +75,7 @@ function ProgressBar({ value }: { value: number }) {
 
 export function LessonReader({ lesson, courseId, courseSlug, courseTitle, moduleTitle, modulePosition }: { lesson: Lesson; courseId: string; courseSlug: string; courseTitle: string; moduleTitle?: string; modulePosition?: number }) {
   const { locale, t, localized } = useI18n();
+  const [activeTab, setActiveTab] = useState<LessonTab>("learn");
   const [exampleIndex, setExampleIndex] = useState(0);
   const [completed, setCompleted] = useState(false);
   const [bookmarked, setBookmarked] = useState(false);
@@ -48,6 +86,8 @@ export function LessonReader({ lesson, courseId, courseSlug, courseTitle, module
   const [quizLoading, setQuizLoading] = useState(true);
   const [quizSubmitting, setQuizSubmitting] = useState(false);
   const [progress, setProgress] = useState<CourseProgress | null>(null);
+  const [syntaxReferences, setSyntaxReferences] = useState<SyntaxReference[] | null>(null);
+  const [syntaxLoading, setSyntaxLoading] = useState(false);
   const [showEnglishFallback, setShowEnglishFallback] = useState(false);
   const example = lesson.code_examples[exampleIndex];
   const hasBurmese = Boolean(lesson.content_mm?.trim());
@@ -57,17 +97,39 @@ export function LessonReader({ lesson, courseId, courseSlug, courseTitle, module
     ? (hasBurmese ? lesson.content_mm ?? "" : lesson.content_en)
     : localized(lesson.content_en, null);
   const visitedLesson = useRef<string | null>(null);
+  const authoredBlocks = useMemo(() => parseLessonContent(lessonContent), [lessonContent]);
+  const sectionNames = useMemo(() => new Set(authoredBlocks.map(block => block.section)), [authoredBlocks]);
+  const hasSyntaxContent = syntaxSectionNames.some(section => sectionNames.has(section)) || /\bsyntax\b/i.test(lessonContent);
+  const hasPracticeContent = practiceSectionNames.some(section => sectionNames.has(section));
+  const hasInteractivePractice = ["html", "css", "javascript", "python", "java", "advanced-java", "jquery", "bootstrap", "typescript", "php", "csharp", "dart", "data-analysis", "data-structures", "algorithms", "aws", "ci-cd", "cybersecurity-fundamentals"].includes(courseSlug);
+  const tabs = useMemo<TabDefinition[]>(() => {
+    const next: TabDefinition[] = [{ id: "learn", label: "Learn", icon: BookOpen }];
+    if (hasSyntaxContent) next.push({ id: "syntax", label: "Syntax", icon: Code2 });
+    if (lesson.code_examples.length > 0) next.push({ id: "examples", label: "Examples", icon: FileCode });
+    if (hasPracticeContent || hasInteractivePractice) next.push({ id: "practice", label: "Practice", icon: ClipboardCheck });
+    if (quiz) next.push({ id: "quiz", label: "Quiz", icon: ListChecks });
+    return next;
+  }, [hasInteractivePractice, hasPracticeContent, hasSyntaxContent, lesson.code_examples.length, quiz]);
 
   const lessonProgress = progress?.lessons.find(item => item.lesson_id === lesson.id);
   const percentage = progress && progress.total_lessons ? (progress.completed_lessons / progress.total_lessons) * 100 : 0;
 
   useEffect(() => { setShowEnglishFallback(false); }, [locale, lesson.id]);
+  useEffect(() => { setActiveTab("learn"); setExampleIndex(0); setSyntaxReferences(null); }, [lesson.id]);
 
   useEffect(() => {
     let active = true;
     lessonQuizApi.get(lesson.id).then(value => { if (active) setQuiz(value); }).catch(() => { if (active) setQuiz(null); }).finally(() => { if (active) setQuizLoading(false); });
     return () => { active = false; };
   }, [lesson.id]);
+
+  useEffect(() => {
+    if (activeTab !== "syntax" || syntaxReferences !== null) return;
+    let active = true;
+    setSyntaxLoading(true);
+    syntaxApi.lesson(courseSlug, lesson.slug).then(value => { if (active) setSyntaxReferences(value); }).catch(() => { if (active) setSyntaxReferences([]); }).finally(() => { if (active) setSyntaxLoading(false); });
+    return () => { active = false; };
+  }, [activeTab, courseSlug, lesson.slug, syntaxReferences]);
 
   useEffect(() => {
     let active = true;
@@ -87,10 +149,11 @@ export function LessonReader({ lesson, courseId, courseSlug, courseTitle, module
 
   async function complete() {
     setMessage("");
+    const nextCompleted = !completed;
     try {
-      await api.progress(lesson.id, true, csrf());
-      setCompleted(true);
-      setMessage(t("lessonMarked"));
+      await api.progress(lesson.id, nextCompleted, csrf());
+      setCompleted(nextCompleted);
+      setMessage(t(nextCompleted ? "lessonMarked" : "lessonReopened"));
       api.courseProgress(courseSlug).then(setProgress).catch(() => {});
     } catch (error) {
       setMessage(error instanceof Error ? error.message : t("signInProgress"));
@@ -110,7 +173,7 @@ export function LessonReader({ lesson, courseId, courseSlug, courseTitle, module
 
   return (
     <div>
-      <div className="sticky top-0 z-20 -mx-2 mb-6 border-b border-line bg-ink/95 px-2 py-3 backdrop-blur-xl">
+      <div className="sticky top-0 z-20 -mx-2 mb-6 border-b border-line bg-background/95 px-2 py-3 backdrop-blur-xl">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0 flex-1">
             <p className="truncate text-xs text-muted">
@@ -131,11 +194,12 @@ export function LessonReader({ lesson, courseId, courseSlug, courseTitle, module
               className={`rounded-lg border px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus ${bookmarked ? "border-line-active bg-surface-selected text-text" : "border-line text-paragraph hover:border-line-hover hover:bg-surface-hover hover:text-accent"}`}
               aria-pressed={bookmarked}
             >
-              {bookmarked ? t("bookmarked") : t("bookmark")}
+              <span className="inline-flex items-center gap-1.5"><Bookmark size={15} aria-hidden="true" />{bookmarked ? t("bookmarked") : t("bookmark")}</span>
             </button>
-            <button onClick={complete} disabled={completed} className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover active:bg-primary-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:cursor-default disabled:bg-surface-disabled disabled:text-muted disabled:opacity-100">
-              {completed && <CheckCircle2 size={15} className="text-success" aria-hidden="true" />}{completed ? t("completed") : t("markComplete")}
+            <button onClick={complete} className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus ${completed ? "border border-line-active bg-surface-selected text-text hover:bg-surface-active" : "bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-active"}`}>
+              {completed && <CheckCircle2 size={15} className="text-success" aria-hidden="true" />}{completed ? t("markIncomplete") : t("markComplete")}
             </button>
+            <LessonAppearance />
           </div>
         </div>
         {lessonProgress?.last_visited_at && <p className="mt-2 text-[11px] text-muted">{t("lastVisited")} {new Date(lessonProgress.last_visited_at).toLocaleDateString()}</p>}
@@ -144,168 +208,16 @@ export function LessonReader({ lesson, courseId, courseSlug, courseTitle, module
       {message && <p className="mb-5 rounded-lg border border-info/30 bg-info-surface px-4 py-3 text-sm text-info" role="status">{message}</p>}
 
       <LessonNotes courseId={courseId} lessonId={lesson.id} courseSlug={courseSlug} lessonSlug={lesson.slug} />
+      <LessonTabs tabs={tabs} active={activeTab} onChange={setActiveTab} />
 
-      <article aria-label={t("lessonContent")}>
+      <article className="lesson-reader-content" aria-label={t("lessonContent")}>
         {locale === "my" && incompleteBurmese && <div className="mb-5 rounded-lg border border-warning/30 bg-warning-surface px-4 py-3 text-sm leading-6 text-warning" role="status"><p>{t("myanmarIncomplete")}</p><button type="button" className="mt-2 font-semibold text-warning underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus" onClick={() => setShowEnglishFallback(true)}>{t("readEnglish")}</button></div>}
-        <LessonContent content={lessonContent} excludeSections={locale === "en" ? ["Myanmar explanation"] : []} />
-      </article>
-
-      {lesson.code_examples.length > 0 && (
-        <section className="mt-10" aria-label={t("codeExamples")}>
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 className="text-xl font-bold">{t("explainedExamples")}</h2>
-              <p className="mt-1 text-sm text-muted">{t("readCode")}</p>
-            </div>
-            <div className="flex flex-wrap gap-2" role="tablist" aria-label={t("codeExamples")}>
-              {lesson.code_examples.map((item, index) => (
-                <button
-                  key={item.id}
-                  role="tab"
-                  aria-selected={index === exampleIndex}
-                  onClick={() => setExampleIndex(index)}
-                  className={`rounded-lg px-3 py-2 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus ${index === exampleIndex ? "bg-surface-selected text-text" : "bg-surface text-paragraph hover:bg-surface-hover hover:text-accent"}`}
-                >
-                  {t("example")} {index + 1}
-                </button>
-              ))}
-            </div>
-          </div>
-          {example && (
-            <div className="mt-4">
-              <h3 className="text-sm font-semibold text-text">{example.title}</h3>
-              <CodeSample code={example.code} language={example.language} label={example.filename ?? example.language.toUpperCase()} />
-              {example.description && <div className="mt-3 whitespace-pre-line rounded-xl border border-line bg-surface/60 p-5 text-sm leading-7 text-paragraph">{example.description}</div>}
-            </div>
-          )}
-        </section>
-      )}
-
-      {courseSlug === "html" && lesson.code_examples.some(item => item.language.toLowerCase() === "html") && (
-        <HtmlPlayground
-          title={`${lesson.title} practice`}
-          examples={lesson.code_examples
-            .filter(item => item.language.toLowerCase() === "html")
-            .map(item => ({ title: item.title, code: item.code }))}
-        />
-      )}
-
-      {courseSlug === "css" && lesson.code_examples.some(item => item.language.toLowerCase() === "css") && (
-        <CssPlayground
-          title={`${lesson.title} practice`}
-          examples={[{
-            title: lesson.title,
-            html: lesson.code_examples.find(item => item.language.toLowerCase() === "html")?.code ?? "<main><h1>CSS practice</h1><p>Edit the CSS.</p></main>",
-            css: lesson.code_examples.find(item => item.language.toLowerCase() === "css")?.code ?? "",
-          }]}
-        />
-      )}
-
-      {courseSlug === "javascript" && lesson.code_examples.some(item => item.language.toLowerCase() === "javascript") && (
-        <JavascriptPlayground
-          title={`${lesson.title} practice`}
-          code={lesson.code_examples.find(item => item.language.toLowerCase() === "javascript")?.code ?? ""}
-        />
-      )}
-
-      {courseSlug === "python" && lesson.code_examples.some(item => item.language.toLowerCase() === "python") && (
-        <PythonPlayground
-          title={`${lesson.title} practice`}
-          code={lesson.code_examples.find(item => item.language.toLowerCase() === "python")?.code ?? ""}
-        />
-      )}
-
-      {courseSlug === "java" && lesson.code_examples.some(item => item.language.toLowerCase() === "java") && (
-        <JavaPlayground
-          title={`${lesson.title} practice`}
-          code={lesson.code_examples.find(item => item.language.toLowerCase() === "java")?.code ?? ""}
-        />
-      )}
-
-      {courseSlug === "advanced-java" && lesson.code_examples.some(item => item.language.toLowerCase() === "java") && (
-        <AdvancedJavaLab
-          files={lesson.code_examples.filter(item => item.language.toLowerCase() === "java").map(item => ({ filename: item.filename ?? "Main.java", code: item.code, language: item.language }))}
-        />
-      )}
-
-      {courseSlug === "jquery" && lesson.code_examples.some(item => item.language.toLowerCase() === "jquery") && (
-        <JqueryPlayground
-          title={`${lesson.title} practice`}
-          code={lesson.code_examples.find(item => item.language.toLowerCase() === "jquery")?.code ?? ""}
-        />
-      )}
-
-      {courseSlug === "bootstrap" && lesson.code_examples.some(item => item.language.toLowerCase() === "html") && (
-        <BootstrapPlayground
-          title={`${lesson.title} practice`}
-          code={lesson.code_examples.find(item => item.language.toLowerCase() === "html")?.code ?? ""}
-        />
-      )}
-
-      {courseSlug === "typescript" && lesson.code_examples.some(item => item.language.toLowerCase() === "typescript") && (
-        <TypescriptPlayground
-          title={`${lesson.title} practice`}
-          code={lesson.code_examples.find(item => item.language.toLowerCase() === "typescript")?.code ?? ""}
-        />
-      )}
-
-      {courseSlug === "php" && lesson.code_examples.some(item => item.language.toLowerCase() === "php") && (
-        <PhpPlayground
-          title={`${lesson.title} practice`}
-          code={lesson.code_examples.find(item => item.language.toLowerCase() === "php")?.code ?? ""}
-        />
-      )}
-
-      {courseSlug === "csharp" && lesson.code_examples.some(item => item.language.toLowerCase() === "csharp") && (
-        <CsharpPlayground
-          title={`${lesson.title} practice`}
-          code={lesson.code_examples.find(item => item.language.toLowerCase() === "csharp")?.code ?? ""}
-        />
-      )}
-
-      {courseSlug === "dart" && lesson.code_examples.some(item => item.language.toLowerCase() === "dart") && (
-        <DartPlayground
-          title={`${lesson.title} practice`}
-          code={lesson.code_examples.find(item => item.language.toLowerCase() === "dart")?.code ?? ""}
-        />
-      )}
-
-      {courseSlug === "data-analysis" && (
-        <DataAnalysisLab title={`${lesson.title} dataset lab`} />
-      )}
-
-      {courseSlug === "data-structures" && (
-        <div className="mt-8 overflow-hidden rounded-2xl border border-violet-400/20">
-          <DataStructuresVisualizer />
-        </div>
-      )}
-
-      {courseSlug === "algorithms" && (
-        <div className="mt-8 overflow-hidden rounded-2xl border border-orange-400/20">
-          <AlgorithmsVisualizer />
-        </div>
-      )}
-
-      {courseSlug === "aws" && (
-        <div className="mt-8 overflow-hidden rounded-2xl border border-orange-400/20">
-          <AWSArchitectureExplorer compact />
-        </div>
-      )}
-
-      {courseSlug === "ci-cd" && (
-        <div className="mt-8 overflow-hidden rounded-2xl border border-blue-400/20">
-          <CICDPipelineVisualizer compact />
-        </div>
-      )}
-
-      {courseSlug === "cybersecurity-fundamentals" && (
-        <div className="mt-8 overflow-hidden rounded-2xl border border-emerald-400/20">
-          <CybersecurityVisualizer compact />
-        </div>
-      )}
-
-      {!quizLoading && quiz && (
-        <section className="mt-10 rounded-2xl bg-surface p-5 sm:p-6" aria-labelledby="lesson-quiz-title">
+        {activeTab === "learn" && <section id="lesson-panel-learn" role="tabpanel" aria-labelledby="lesson-tab-learn"><OnThisPage content={lessonContent} /><LessonContent content={lessonContent} excludeSections={[...(locale === "en" ? ["Myanmar explanation"] : []), ...practiceSectionNames, "Next lesson"]} /></section>}
+        {activeTab === "syntax" && <section id="lesson-panel-syntax" role="tabpanel" aria-labelledby="lesson-tab-syntax"><LessonContent content={lessonContent} includeSections={syntaxSectionNames} /><div className="mt-10"><SyntaxPanel items={syntaxReferences} loading={syntaxLoading} /></div></section>}
+        {activeTab === "examples" && <section id="lesson-panel-examples" role="tabpanel" aria-labelledby="lesson-tab-examples"><div className="flex flex-wrap items-end justify-between gap-3"><div><h2 className="text-2xl font-bold text-text">{t("explainedExamples")}</h2><p className="mt-2 text-sm leading-7 text-muted">{t("readCode")}</p></div><label className="text-xs font-medium text-muted">Choose an example<select value={exampleIndex} onChange={event => setExampleIndex(Number(event.target.value))} className="mt-1 h-10 rounded-lg border border-line px-3 text-sm text-text">{lesson.code_examples.map((item, index) => <option key={item.id} value={index}>{t("example")} {index + 1}: {item.title}</option>)}</select></label></div>{example && <div className="mt-6 rounded-xl border border-line bg-surface p-4 sm:p-5"><div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-xs font-semibold uppercase tracking-[.16em] text-accent">{t("example")} {exampleIndex + 1}</p><h3 className="mt-2 text-xl font-semibold text-text">{example.title}</h3></div>{example.filename && <span className="rounded-full bg-surface-secondary px-2.5 py-1 font-mono text-xs text-accent">{example.filename}</span>}</div><p className="mt-4 text-sm text-muted">Source code</p><CodeSample code={example.code} language={example.language} label={example.language.toUpperCase()} filename={example.filename} /><p className="mt-4 text-sm font-semibold text-text">Explanation</p>{example.description ? <p className="mt-2 whitespace-pre-line leading-7 text-paragraph">{example.description}</p> : <p className="mt-2 text-sm text-muted">No separate authored explanation is attached to this example.</p>}</div>}</section>}
+        {activeTab === "practice" && <section id="lesson-panel-practice" role="tabpanel" aria-labelledby="lesson-tab-practice"><div className="mb-6"><h2 className="text-2xl font-bold text-text">Practice</h2><p className="mt-2 text-sm leading-7 text-muted">Attempt the authored exercises first. Browser tools are loaded only when this tab is opened.</p></div>{hasPracticeContent ? <LessonContent content={lessonContent} includeSections={practiceSectionNames} hideSolutions /> : <EmptyTabState title="No authored exercise is attached to this lesson." description="Use the source examples below as manual practice, or continue to the next lesson when you are ready." />}{courseSlug === "html" && lesson.code_examples.some(item => item.language.toLowerCase() === "html") && <HtmlPlayground title={`${lesson.title} practice`} examples={lesson.code_examples.filter(item => item.language.toLowerCase() === "html").map(item => ({ title: item.title, code: item.code }))} />}{courseSlug === "css" && lesson.code_examples.some(item => item.language.toLowerCase() === "css") && <CssPlayground title={`${lesson.title} practice`} examples={[{ title: lesson.title, html: lesson.code_examples.find(item => item.language.toLowerCase() === "html")?.code ?? "<main><h1>CSS practice</h1><p>Edit the CSS.</p></main>", css: lesson.code_examples.find(item => item.language.toLowerCase() === "css")?.code ?? "" }]} />}{courseSlug === "javascript" && lesson.code_examples.some(item => item.language.toLowerCase() === "javascript") && <JavascriptPlayground title={`${lesson.title} practice`} code={lesson.code_examples.find(item => item.language.toLowerCase() === "javascript")?.code ?? ""} />}{courseSlug === "python" && lesson.code_examples.some(item => item.language.toLowerCase() === "python") && <PythonPlayground title={`${lesson.title} practice`} code={lesson.code_examples.find(item => item.language.toLowerCase() === "python")?.code ?? ""} />}{courseSlug === "java" && lesson.code_examples.some(item => item.language.toLowerCase() === "java") && <JavaPlayground title={`${lesson.title} practice`} code={lesson.code_examples.find(item => item.language.toLowerCase() === "java")?.code ?? ""} />}{courseSlug === "advanced-java" && lesson.code_examples.some(item => item.language.toLowerCase() === "java") && <AdvancedJavaLab files={lesson.code_examples.filter(item => item.language.toLowerCase() === "java").map(item => ({ filename: item.filename ?? "Main.java", code: item.code, language: item.language }))} />}{courseSlug === "jquery" && lesson.code_examples.some(item => item.language.toLowerCase() === "jquery") && <JqueryPlayground title={`${lesson.title} practice`} code={lesson.code_examples.find(item => item.language.toLowerCase() === "jquery")?.code ?? ""} />}{courseSlug === "bootstrap" && lesson.code_examples.some(item => item.language.toLowerCase() === "html") && <BootstrapPlayground title={`${lesson.title} practice`} code={lesson.code_examples.find(item => item.language.toLowerCase() === "html")?.code ?? ""} />}{courseSlug === "typescript" && lesson.code_examples.some(item => item.language.toLowerCase() === "typescript") && <TypescriptPlayground title={`${lesson.title} practice`} code={lesson.code_examples.find(item => item.language.toLowerCase() === "typescript")?.code ?? ""} />}{courseSlug === "php" && lesson.code_examples.some(item => item.language.toLowerCase() === "php") && <PhpPlayground title={`${lesson.title} practice`} code={lesson.code_examples.find(item => item.language.toLowerCase() === "php")?.code ?? ""} />}{courseSlug === "csharp" && lesson.code_examples.some(item => item.language.toLowerCase() === "csharp") && <CsharpPlayground title={`${lesson.title} practice`} code={lesson.code_examples.find(item => item.language.toLowerCase() === "csharp")?.code ?? ""} />}{courseSlug === "dart" && lesson.code_examples.some(item => item.language.toLowerCase() === "dart") && <DartPlayground title={`${lesson.title} practice`} code={lesson.code_examples.find(item => item.language.toLowerCase() === "dart")?.code ?? ""} />}{courseSlug === "data-analysis" && <DataAnalysisLab title={`${lesson.title} dataset lab`} />}{courseSlug === "data-structures" && <div className="mt-8 overflow-hidden rounded-2xl border border-line"><DataStructuresVisualizer /></div>}{courseSlug === "algorithms" && <div className="mt-8 overflow-hidden rounded-2xl border border-line"><AlgorithmsVisualizer /></div>}{courseSlug === "aws" && <div className="mt-8 overflow-hidden rounded-2xl border border-line"><AWSArchitectureExplorer compact /></div>}{courseSlug === "ci-cd" && <div className="mt-8 overflow-hidden rounded-2xl border border-line"><CICDPipelineVisualizer compact /></div>}{courseSlug === "cybersecurity-fundamentals" && <div className="mt-8 overflow-hidden rounded-2xl border border-line"><CybersecurityVisualizer compact /></div>}{!hasInteractivePractice && lesson.code_examples.length > 0 && <div className="mt-6 rounded-xl border border-info/30 bg-info-surface p-4 text-sm leading-7 text-paragraph"><p className="font-semibold text-info">Manual practice</p><p className="mt-1">This lesson does not claim a browser compiler for {example?.language ?? "this language"}. Copy the source, run it in the recommended toolchain, and compare your result with the authored explanation or expected output.</p></div>}</section>}
+        {activeTab === "quiz" && !quizLoading && quiz && (
+        <section id="lesson-panel-quiz" role="tabpanel" aria-labelledby="lesson-tab-quiz" className="mt-10 rounded-2xl bg-surface p-5 sm:p-6">
           <h2 id="lesson-quiz-title" className="text-xl font-bold">{quiz.title}</h2>
           <p className="mt-2 text-sm text-paragraph">Answer the questions, then submit to save a real attempt. Your score is stored with your account.</p>
           {quiz.latest_attempt && <p className="mt-2 text-xs text-muted">Previous attempt: {quiz.latest_attempt.score}/{quiz.latest_attempt.total}</p>}
@@ -314,7 +226,7 @@ export function LessonReader({ lesson, courseId, courseSlug, courseTitle, module
               <fieldset key={question.id}>
                 <legend className="font-medium text-text">{question.position}. {question.prompt}</legend>
                 <div className="mt-3 space-y-2">
-                  {question.options.map(option => (
+                  {question.options.length > 0 ? question.options.map(option => (
                     <label className="flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm text-paragraph transition-colors hover:bg-surface-hover hover:text-text has-[:checked]:bg-surface-selected has-[:checked]:text-text" key={option}>
                       <input
                         type="radio"
@@ -325,7 +237,7 @@ export function LessonReader({ lesson, courseId, courseSlug, courseTitle, module
                       />
                       {option}
                     </label>
-                  ))}
+                  )) : <label className="block text-sm text-muted"><span className="sr-only">Answer</span><input type="text" value={answers[question.id] ?? ""} onChange={event => setAnswers(current => ({ ...current, [question.id]: event.target.value }))} placeholder="Type your answer" className="mt-1 h-10 w-full rounded-lg border border-line px-3 text-sm text-text placeholder:text-muted" /></label>}
                 </div>
               </fieldset>
             ))}
@@ -357,11 +269,15 @@ export function LessonReader({ lesson, courseId, courseSlug, courseTitle, module
                     {item.correct ? "Correct" : "Review"}: {item.explanation}
                   </p>
                 ))}
+                <button type="button" onClick={() => { setAnswers({}); setQuizResult(null); }} className="mt-3 rounded-lg border border-line px-3 py-2 text-sm font-semibold text-accent hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">Retry quiz</button>
               </div>
             </div>
           )}
         </section>
       )}
+        {activeTab === "quiz" && quizLoading && <div id="lesson-panel-quiz" role="tabpanel" aria-labelledby="lesson-tab-quiz" aria-live="polite" className="rounded-xl border border-line bg-surface p-5 text-sm text-muted">Loading quiz…</div>}
+        {activeTab === "quiz" && !quizLoading && !quiz && <EmptyTabState title="No quiz is linked to this lesson." description="The quiz tab is normally hidden when no published quiz exists. This state is shown only while the lesson is resolving its quiz data." />}
+      </article>
     </div>
   );
 }
