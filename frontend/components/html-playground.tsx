@@ -70,7 +70,7 @@ export function HtmlPlayground({ examples, title = "HTML playground" }: { exampl
       <div className="grid gap-0 lg:grid-cols-2">
         <div className="border-b border-line lg:border-b-0 lg:border-r">
           <label htmlFor="html-playground-editor" className="sr-only">HTML source editor</label>
-          <textarea id="html-playground-editor" value={code} onChange={(event) => setCode(event.target.value)} spellCheck={false} className="min-h-[330px] w-full resize-y bg-[#0d1528] p-5 font-mono text-sm leading-6 text-slate-200 outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-400" aria-describedby="html-playground-security" />
+          <textarea id="html-playground-editor" value={code} onChange={(event) => setCode(event.target.value)} spellCheck={false} className="min-h-[330px] w-full resize-y bg-[#0d1528] p-5 font-mono text-sm leading-6 text-slate-200 outline-none focus:ring-2 focus:ring-inset focus:ring-focus" aria-describedby="html-playground-security" />
           <div className="flex flex-wrap items-center gap-2 border-t border-line p-4">
             <button type="button" onClick={reset} className="rounded-lg border border-line px-3 py-2 text-xs text-slate-300">Reset</button>
             <button type="button" onClick={copy} className="rounded-lg border border-line px-3 py-2 text-xs text-slate-300">Copy HTML</button>

@@ -57,7 +57,7 @@ export function LearningSidebar({ courseSlug, courseTitle, modules, currentLesso
           <button
             type="button"
             onClick={() => setSidebarOpen(current => !current)}
-            className="rounded-lg border border-line px-2 py-1 text-xs text-slate-300 transition hover:border-indigo-400 hover:text-white"
+            className="rounded-lg border border-line px-2 py-1 text-xs text-slate-300 transition hover:border-line-active hover:text-white"
             aria-expanded={sidebarOpen}
             aria-controls="course-contents-list"
           >
@@ -79,7 +79,7 @@ export function LearningSidebar({ courseSlug, courseTitle, modules, currentLesso
                     className="flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left text-sm"
                     aria-expanded={isOpen}
                   >
-                    <span className={`min-w-0 truncate font-medium ${currentModule?.id === module.id ? "text-indigo-200" : "text-slate-300"}`}>
+                    <span className={`min-w-0 truncate font-medium ${currentModule?.id === module.id ? "text-accent-hover" : "text-slate-300"}`}>
                       {module.order_index}. {module.title}
                     </span>
                     <span className="shrink-0 text-[11px] text-slate-500">{completed}/{module.lessons.length} {isOpen ? "−" : "+"}</span>
@@ -91,7 +91,7 @@ export function LearningSidebar({ courseSlug, courseTitle, modules, currentLesso
                         const done = completedIds.has(lesson.id);
                         return (
                           <Link
-                            className={`flex items-start gap-2 rounded-lg px-2.5 py-2 text-xs leading-5 transition ${active ? "bg-indigo-500/15 text-indigo-200" : "text-slate-400 hover:bg-white/5 hover:text-slate-200"}`}
+                            className={`flex items-start gap-2 rounded-lg px-2.5 py-2 text-xs leading-5 transition ${active ? "bg-surface-secondary text-accent-hover" : "text-slate-400 hover:bg-white/5 hover:text-slate-200"}`}
                             href={`/learn/${courseSlug}/${lesson.slug}`}
                             aria-current={active ? "page" : undefined}
                             key={lesson.id}

@@ -31,7 +31,7 @@ export function BootstrapPlayground({ code, title = "Bootstrap practice" }: { co
       <div className="grid gap-0 lg:grid-cols-3">
         {files.map(([filename, value]) => (
           <div key={filename} className="min-w-0 border-b border-line lg:border-b-0 lg:border-r last:lg:border-r-0">
-            <div className="flex items-center justify-between border-b border-line px-4 py-3 text-xs text-slate-400"><span>{filename}</span><button type="button" onClick={() => copy(value, filename)} className="rounded border border-line px-2 py-1 hover:border-indigo-400">Copy</button></div>
+            <div className="flex items-center justify-between border-b border-line px-4 py-3 text-xs text-slate-400"><span>{filename}</span><button type="button" onClick={() => copy(value, filename)} className="rounded border border-line px-2 py-1 hover:border-line-active">Copy</button></div>
             <pre className="min-h-[230px] overflow-auto bg-[#0d1528] p-4 text-xs leading-6 text-slate-200"><code>{value}</code></pre>
             <div className="border-t border-line p-3"><button type="button" onClick={() => download(filename, value)} className="rounded-lg border border-line px-3 py-2 text-xs text-slate-300">Download {filename}</button></div>
           </div>

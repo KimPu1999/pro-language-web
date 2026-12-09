@@ -17,9 +17,9 @@ export function PhpPlayground({ code, title = "PHP practice" }: { code: string; 
   }
 
   return (
-    <section className="mt-8 overflow-hidden rounded-2xl border border-indigo-400/20 bg-surface" aria-labelledby="php-playground-title">
+    <section className="mt-8 overflow-hidden rounded-2xl border border-line-active bg-surface" aria-labelledby="php-playground-title">
       <div className="border-b border-line p-5 sm:p-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-indigo-300">Safe PHP code viewer</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">Safe PHP code viewer</p>
         <h2 id="php-playground-title" className="mt-1 text-xl font-bold">{title}</h2>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-400">This read-only viewer keeps arbitrary PHP outside the application server. A strongly isolated PHP runner is required before hosted execution is enabled.</p>
       </div>
@@ -33,7 +33,7 @@ export function PhpPlayground({ code, title = "PHP practice" }: { code: string; 
           </div>
         </div>
         <aside className="border-t border-line p-5 lg:border-l lg:border-t-0" aria-label="PHP local run instructions">
-          <h3 className="font-semibold text-indigo-100">Run locally</h3>
+          <h3 className="font-semibold text-accent-active">Run locally</h3>
           <code className="mt-3 block whitespace-pre-wrap rounded-lg bg-black/30 p-3 text-xs leading-6 text-emerald-200">php --version{`\n`}php -l index.php{`\n`}php index.php</code>
           <p className="mt-4 text-xs leading-5 text-slate-500">Review the source first. Never place secrets in PHP examples or execute untrusted PHP inside FastAPI workers. Use a dedicated isolated environment for experiments.</p>
         </aside>

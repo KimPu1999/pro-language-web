@@ -34,8 +34,8 @@ export function AdvancedJavaLab({ files }: { files: EnterpriseFile[] }) {
             <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">Inspect Java, build, configuration, SQL, and test files together. Hosted arbitrary Java execution is disabled until an isolated runner is configured and verified.</p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <button onClick={copy} className="rounded-lg border border-line px-3 py-2 text-sm text-slate-200 hover:border-indigo-400">Copy file</button>
-            <button onClick={download} className="rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-500">Download file</button>
+            <button onClick={copy} className="rounded-lg border border-line px-3 py-2 text-sm text-slate-200 hover:border-line-active">Copy file</button>
+            <button onClick={download} className="rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-white hover:bg-accent">Download file</button>
           </div>
         </div>
       </div>
@@ -44,7 +44,7 @@ export function AdvancedJavaLab({ files }: { files: EnterpriseFile[] }) {
           <p className="px-2 pb-2 text-xs uppercase tracking-wide text-slate-500">Files</p>
           <div className="space-y-1">
             {files.map((file, index) => (
-              <button key={`${file.filename}-${index}`} onClick={() => setSelected(index)} className={`w-full rounded-lg px-3 py-2 text-left text-sm ${index === selected ? "bg-indigo-500/20 text-indigo-200" : "text-slate-400 hover:bg-white/5"}`} aria-current={index === selected ? "page" : undefined}>
+              <button key={`${file.filename}-${index}`} onClick={() => setSelected(index)} className={`w-full rounded-lg px-3 py-2 text-left text-sm ${index === selected ? "bg-surface-secondary text-accent-hover" : "text-slate-400 hover:bg-white/5"}`} aria-current={index === selected ? "page" : undefined}>
                 {file.filename}
               </button>
             ))}
@@ -52,7 +52,7 @@ export function AdvancedJavaLab({ files }: { files: EnterpriseFile[] }) {
         </nav>
         <div className="min-w-0">
           <div className="flex items-center justify-between border-b border-line px-4 py-3 text-xs text-slate-500"><span>{current.filename}</span><span>{current.language}</span></div>
-          <pre className="max-h-[520px] overflow-auto p-4 text-sm leading-6 text-indigo-100"><code>{current.code}</code></pre>
+          <pre className="max-h-[520px] overflow-auto p-4 text-sm leading-6 text-accent-active"><code>{current.code}</code></pre>
           <div className="border-t border-line p-4 text-sm leading-6 text-slate-400">
             <p className="font-medium text-slate-200">Local run instructions</p>
             <code className="mt-2 block whitespace-pre-wrap rounded-lg bg-black/30 p-3 text-xs text-emerald-200">java --version{`\n`}javac --release 25 {current.filename || "Main.java"}{`\n`}java Main</code>

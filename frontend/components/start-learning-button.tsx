@@ -37,7 +37,7 @@ export function StartLearningButton({ courseSlug, lessonSlug }: { courseSlug: st
     <div>
       <button
         type="button"
-        className="w-full rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-60"
+        className="w-full rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-white transition hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60"
         disabled={busy}
         onClick={start}
       >

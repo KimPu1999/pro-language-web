@@ -22,5 +22,5 @@ export function useTheme() { const value = useContext(ThemeContext); if (!value)
 
 export function ThemeControl() {
   const { mode, setMode } = useTheme(); const next = mode === "system" ? "light" : mode === "light" ? "dark" : "system"; const label = mode === "system" ? "System theme" : mode === "light" ? "Light theme" : "Dark theme";
-  return <button type="button" onClick={() => setMode(next)} className="rounded-md p-2 text-slate-400 transition hover:bg-surface hover:text-white" aria-label={`${label}. Switch to ${next} theme`} title={label}><ThemeIcon size={17}/></button>;
+  return <button type="button" onClick={() => setMode(next)} className="rounded-md p-2 text-paragraph transition-colors hover:bg-surface-hover hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus" aria-label={`${label}. Switch to ${next} theme`} title={label}><ThemeIcon size={17}/></button>;
 }

@@ -186,7 +186,7 @@ export function highlightC(code: string): ReactNode[] {
       if (C_KEYWORDS.has(token)) className = "text-sky-300";
       else {
         const next = tokens.slice(index + 1).find(part => part.trim());
-        if (next?.startsWith("(")) className = "text-indigo-300";
+        if (next?.startsWith("(")) className = "text-accent";
       }
     }
     return className ? <span className={className} key={`${index}-${token.slice(0, 8)}`}>{token}</span> : token;
@@ -212,7 +212,7 @@ async function copyText(text: string) {
 function InlineText({ text }: { text: string }) {
   const parts = text.split(/(`[^`]+`)/g);
   return <>{parts.map((part, index) => part.length > 2 && part.startsWith("`") && part.endsWith("`")
-    ? <code className="rounded bg-elevated px-1.5 py-0.5 font-mono text-[0.9em] text-indigo-200" key={index}>{part.slice(1, -1)}</code>
+    ? <code className="rounded bg-surface-secondary px-1.5 py-0.5 font-mono text-[0.9em] text-accent" key={index}>{part.slice(1, -1)}</code>
     : part)}</>;
 }
 
@@ -225,19 +225,19 @@ function CodeBlock({ language, code, output, label: explicitLabel }: { language:
   }, [copied]);
   const label = explicitLabel ?? (output ? "Expected output" : language.toLowerCase() === "c" ? "C" : language.toUpperCase());
   return (
-    <div className="mt-4 overflow-hidden rounded-2xl border border-line bg-[#0d1528]">
+    <div className="mt-4 overflow-hidden rounded-2xl border border-line bg-code">
       <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-2.5 text-xs">
-        <span className="truncate font-mono text-slate-400">{label}</span>
+        <span className="truncate font-mono text-muted">{label}</span>
         <button
           type="button"
           onClick={() => { copyText(code).then(() => setCopied(true)).catch(() => setCopied(false)); }}
-          className="shrink-0 rounded-md px-2 py-1 font-medium text-indigo-300 transition hover:bg-indigo-500/10 hover:text-white"
+          className="shrink-0 rounded-md px-2 py-1 font-medium text-accent transition-colors hover:bg-surface-hover hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
           aria-label={copied ? "Code copied" : "Copy code"}
         >
           {copied ? "Copied" : "Copy code"}
         </button>
       </div>
-      <pre className={`overflow-x-auto p-5 text-sm leading-7 ${output ? "text-emerald-200" : "text-slate-200"}`}>
+      <pre className={`overflow-x-auto p-5 text-sm leading-7 ${output ? "text-success" : "text-text"}`}>
         <code className="font-mono">{output ? code : highlightC(code)}</code>
       </pre>
     </div>
@@ -256,14 +256,14 @@ export function LessonContent({ content, className = "", excludeSections = [] }:
   const excluded = new Set(excludeSections);
   const blocks = parseLessonContent(content).filter(block => !excluded.has(block.section));
   return (
-    <div className={`lesson-content max-w-none break-words font-sans text-slate-300 ${className}`}>
+    <div className={`lesson-content max-w-none break-words font-sans text-paragraph ${className}`}>
       {blocks.map((block, index) => {
         if (block.kind === "heading") {
           const id = block.text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
           return block.level === 3 ? (
-            <h3 className="mt-7 text-lg font-semibold text-indigo-200" key={index} id={id}>{block.text}</h3>
+            <h3 className="mt-7 text-lg font-semibold text-accent" key={index} id={id}>{block.text}</h3>
           ) : (
-            <h2 className="mt-10 border-b border-line pb-2 text-2xl font-bold text-white first:mt-0" key={index} id={id}>{block.text}</h2>
+            <h2 className="mt-10 border-b border-line pb-2 text-2xl font-bold text-text first:mt-0" key={index} id={id}>{block.text}</h2>
           );
         }
         if (block.kind === "code") {
@@ -271,9 +271,9 @@ export function LessonContent({ content, className = "", excludeSections = [] }:
         }
         if (block.kind === "note") {
           return (
-            <div className="mt-3 rounded-lg border-l-2 border-indigo-400/60 bg-indigo-500/5 px-4 py-3 text-sm leading-7" key={index}>
-              <span className="font-semibold text-indigo-200">{block.label}{block.text ? ":" : ""}</span>
-              {block.text && <span className="ml-1 whitespace-pre-line text-slate-300"><InlineText text={block.text} /></span>}
+            <div className="mt-3 rounded-lg border-l-2 border-info bg-info-surface px-4 py-3 text-sm leading-7" key={index}>
+              <span className="font-semibold text-info">{block.label}{block.text ? ":" : ""}</span>
+              {block.text && <span className="ml-1 whitespace-pre-line text-paragraph"><InlineText text={block.text} /></span>}
             </div>
           );
         }
@@ -289,7 +289,7 @@ export function LessonContent({ content, className = "", excludeSections = [] }:
         }
         if (block.section === "Visual explanation") {
           return (
-            <pre className="mt-4 overflow-x-auto rounded-2xl border border-line bg-surface/70 p-5 font-mono text-xs leading-6 text-slate-300 sm:text-sm" key={index}>
+            <pre className="mt-4 overflow-x-auto rounded-2xl border border-line bg-surface-secondary p-5 font-mono text-xs leading-6 text-paragraph sm:text-sm" key={index}>
               {block.text}
             </pre>
           );

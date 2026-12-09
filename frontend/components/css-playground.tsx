@@ -72,12 +72,12 @@ export function CssPlayground({ examples, title = "CSS playground" }: { examples
       <div className="grid gap-0 xl:grid-cols-[1fr_1fr_1.1fr]">
         <div className="border-b border-line xl:border-b-0 xl:border-r">
           <label htmlFor="css-html-editor" className="block border-b border-line px-4 py-3 text-xs font-semibold text-slate-400">HTML</label>
-          <textarea id="css-html-editor" value={html} onChange={event => setHtml(event.target.value)} spellCheck={false} className="min-h-[240px] w-full resize-y bg-[#0d1528] p-4 font-mono text-sm leading-6 text-slate-200 outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-400" />
+          <textarea id="css-html-editor" value={html} onChange={event => setHtml(event.target.value)} spellCheck={false} className="min-h-[240px] w-full resize-y bg-[#0d1528] p-4 font-mono text-sm leading-6 text-slate-200 outline-none focus:ring-2 focus:ring-inset focus:ring-focus" />
           <button type="button" onClick={() => copy(html, "HTML")} className="m-3 rounded-lg border border-line px-3 py-2 text-xs text-slate-300">Copy HTML</button>
         </div>
         <div className="border-b border-line xl:border-b-0 xl:border-r">
           <label htmlFor="css-style-editor" className="block border-b border-line px-4 py-3 text-xs font-semibold text-slate-400">CSS</label>
-          <textarea id="css-style-editor" value={css} onChange={event => setCss(event.target.value)} spellCheck={false} className="min-h-[240px] w-full resize-y bg-[#0d1528] p-4 font-mono text-sm leading-6 text-slate-200 outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-400" />
+          <textarea id="css-style-editor" value={css} onChange={event => setCss(event.target.value)} spellCheck={false} className="min-h-[240px] w-full resize-y bg-[#0d1528] p-4 font-mono text-sm leading-6 text-slate-200 outline-none focus:ring-2 focus:ring-inset focus:ring-focus" />
           <button type="button" onClick={() => copy(css, "CSS")} className="m-3 rounded-lg border border-line px-3 py-2 text-xs text-slate-300">Copy CSS</button>
         </div>
         <div className="min-w-0 bg-white">

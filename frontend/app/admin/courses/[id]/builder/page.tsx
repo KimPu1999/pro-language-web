@@ -8,7 +8,7 @@ import { Badge, Button, Card } from "@/components/ui";
 import { LessonContent } from "@/components/lesson-content";
 import type { AdminCodeExample, AdminCourse, AdminCurriculumLesson, AdminCurriculumModule, AdminQuiz } from "@/lib/types";
 
-const inputClass = "mt-1 w-full rounded-lg border border-line bg-ink px-3 py-2 text-sm text-slate-200 outline-none transition focus:border-indigo-400";
+const inputClass = "mt-1 w-full rounded-lg border border-line bg-ink px-3 py-2 text-sm text-slate-200 outline-none transition focus:border-line-active";
 const textAreaClass = `${inputClass} min-h-28 font-mono leading-6`;
 
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
@@ -311,12 +311,12 @@ export default function Builder({ params }: { params: Promise<{ id: string }> })
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-sm text-indigo-300">Courses / Builder</p>
+          <p className="text-sm text-accent">Courses / Builder</p>
           <h1 className="mt-2 text-3xl font-bold">{course.title}</h1>
           <p className="mt-2 text-sm text-slate-500">Changes are saved to the server. <Badge>{course.status}</Badge></p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Link href={`/admin/courses/${course.id}/syntax-references`} className="inline-flex items-center rounded-xl border border-indigo-400/30 px-4 py-2.5 text-sm font-semibold text-indigo-200 hover:bg-indigo-500/10">Syntax references</Link>
+          <Link href={`/admin/courses/${course.id}/syntax-references`} className="inline-flex items-center rounded-xl border border-line-active/30 px-4 py-2.5 text-sm font-semibold text-accent-hover hover:bg-surface-secondary">Syntax references</Link>
           <Button onClick={() => decide("in_review")} disabled={busy} className="bg-elevated text-slate-200 hover:bg-line">Submit review</Button>
           <Button onClick={() => decide("publish")} disabled={busy} className="bg-success text-white hover:bg-emerald-500">Publish</Button>
           <Button onClick={() => decide("draft")} disabled={busy} className="bg-elevated text-slate-200 hover:bg-line">Unpublish</Button>
@@ -371,7 +371,7 @@ export default function Builder({ params }: { params: Promise<{ id: string }> })
                     <button
                       key={lesson.id}
                       onClick={() => openLesson(lesson)}
-                      className={`flex w-full flex-wrap items-center justify-between gap-2 rounded-lg px-4 py-3 text-left text-sm transition ${draft?.id === lesson.id ? "bg-indigo-500/15 text-indigo-200" : "bg-surface text-slate-300 hover:bg-line/60"}`}
+                      className={`flex w-full flex-wrap items-center justify-between gap-2 rounded-lg px-4 py-3 text-left text-sm transition ${draft?.id === lesson.id ? "bg-surface-secondary text-accent-hover" : "bg-surface text-slate-300 hover:bg-line/60"}`}
                     >
                       <span>{lesson.position}. {lesson.title}</span>
                       <span className="text-xs text-slate-500">{lesson.status} · {lesson.duration_minutes} min</span>
@@ -383,10 +383,10 @@ export default function Builder({ params }: { params: Promise<{ id: string }> })
           </div>
 
           {draft && (
-            <div className="mt-8 rounded-2xl border border-indigo-400/30 bg-ink/60 p-5">
+            <div className="mt-8 rounded-2xl border border-line-active/30 bg-ink/60 p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <p className="text-xs uppercase tracking-widest text-indigo-300">Editing lesson</p>
+                  <p className="text-xs uppercase tracking-widest text-accent">Editing lesson</p>
                   <h3 className="mt-1 text-lg font-bold">{draft.title}</h3>
                   {selectedModule && <p className="text-xs text-slate-500">{selectedModule.title}</p>}
                 </div>

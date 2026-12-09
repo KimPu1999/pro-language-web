@@ -33,7 +33,7 @@ const metricMeta = [
     label: "Content projects",
     detail: "Tracked in the studio",
     icon: BookOpen,
-    tone: "text-indigo-300",
+    tone: "text-accent",
     href: "/platform/content-studio",
   },
   {
@@ -136,8 +136,8 @@ export default function Page() {
     <section className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-5">
         <div>
-          <div className="flex items-center gap-2 text-sm font-semibold text-indigo-300">
-            <span className="grid h-7 w-7 place-items-center rounded-lg bg-indigo-500/10">
+          <div className="flex items-center gap-2 text-sm font-semibold text-accent">
+            <span className="grid h-7 w-7 place-items-center rounded-lg bg-surface-secondary">
               <Sparkles size={15} />
             </span>
             Platform content control
@@ -160,7 +160,7 @@ export default function Page() {
           </Button>
           <Link
             href="/platform/content-review"
-            className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500"
+            className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-accent"
           >
             Open review queue
             <ArrowRight size={15} />
@@ -177,7 +177,7 @@ export default function Page() {
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {metricMeta.map(({ key, label, detail, icon: Icon, tone, href }) => (
           <Link href={href} key={key}>
-            <Card className="group relative h-full overflow-hidden p-5 transition hover:-translate-y-0.5 hover:border-indigo-400/30">
+            <Card className="group relative h-full overflow-hidden p-5 transition hover:-translate-y-0.5 hover:border-line-active/30">
               <div className="absolute right-4 top-4 rounded-xl bg-white/[.03] p-2">
                 <Icon size={17} className={tone} />
               </div>
@@ -186,7 +186,7 @@ export default function Page() {
                 {data.metrics[key].toLocaleString()}
               </p>
               <p className="mt-1 text-xs text-slate-500">{detail}</p>
-              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-indigo-300 opacity-0 transition group-hover:opacity-100">
+              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-accent opacity-0 transition group-hover:opacity-100">
                 View details
                 <ArrowRight size={13} />
               </span>
@@ -211,7 +211,7 @@ export default function Page() {
           </div>
           <div className="mt-7 grid gap-3 sm:grid-cols-3">
             <div className="rounded-xl border border-line bg-ink/40 p-4">
-              <span className="text-xs font-semibold text-indigo-300">01</span>
+              <span className="text-xs font-semibold text-accent">01</span>
               <h3 className="mt-3 text-sm font-semibold">Create draft</h3>
               <p className="mt-1 text-xs leading-5 text-slate-500">
                 Write or generate editable content.
@@ -261,7 +261,7 @@ export default function Page() {
           </p>
           <Link
             href="/platform/settings"
-            className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-indigo-300 hover:text-indigo-200"
+            className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-accent-hover"
           >
             View platform settings
             <ArrowRight size={15} />

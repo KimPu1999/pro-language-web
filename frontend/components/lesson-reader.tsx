@@ -112,40 +112,40 @@ export function LessonReader({ lesson, courseId, courseSlug, courseTitle, module
       <div className="sticky top-0 z-20 -mx-2 mb-6 border-b border-line bg-ink/95 px-2 py-3 backdrop-blur-xl">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0 flex-1">
-            <p className="truncate text-xs text-slate-500">
-              <span className="text-indigo-300">{courseTitle}</span> · {t("lesson")} {lesson.order_index}
+            <p className="truncate text-xs text-muted">
+              <span className="text-accent">{courseTitle}</span> · {t("lesson")} {lesson.order_index}
               {moduleTitle ? ` · ${t("module")} ${modulePosition ?? ""} ${moduleTitle}` : ""}
             </p>
             <div className="mt-2 flex items-center gap-3">
               <div className="w-full max-w-xs"><ProgressBar value={percentage} /></div>
-              <span className="shrink-0 text-[11px] text-slate-500">
+              <span className="shrink-0 text-[11px] text-muted">
                 {progress ? `${progress.completed_lessons}/${progress.total_lessons} ${t("complete")}` : t("signInProgress")}
               </span>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <Link href={`/community/questions/ask?type=question&course_id=${encodeURIComponent(courseId)}&lesson_id=${encodeURIComponent(lesson.id)}`} className="rounded-lg border border-line px-3 py-2 text-sm text-slate-300">Discuss this lesson</Link>
+            <Link href={`/community/questions/ask?type=question&course_id=${encodeURIComponent(courseId)}&lesson_id=${encodeURIComponent(lesson.id)}`} className="rounded-lg border border-line px-3 py-2 text-sm text-paragraph transition-colors hover:border-line-hover hover:bg-surface-hover hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">Discuss this lesson</Link>
             <button
               onClick={toggleBookmark}
-              className={`rounded-lg border px-3 py-2 text-sm ${bookmarked ? "border-indigo-400 bg-indigo-500/15 text-indigo-200" : "border-line text-slate-300"}`}
+              className={`rounded-lg border px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus ${bookmarked ? "border-line-active bg-surface-selected text-text" : "border-line text-paragraph hover:border-line-hover hover:bg-surface-hover hover:text-accent"}`}
               aria-pressed={bookmarked}
             >
               {bookmarked ? t("bookmarked") : t("bookmark")}
             </button>
-            <button onClick={complete} disabled={completed} className="rounded-lg bg-primary px-3 py-2 text-sm font-semibold disabled:cursor-default disabled:opacity-60">
+            <button onClick={complete} disabled={completed} className="rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover active:bg-primary-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:cursor-default disabled:bg-surface-disabled disabled:text-muted disabled:opacity-100">
               {completed ? t("completed") : t("markComplete")}
             </button>
           </div>
         </div>
-        {lessonProgress?.last_visited_at && <p className="mt-2 text-[11px] text-slate-600">{t("lastVisited")} {new Date(lessonProgress.last_visited_at).toLocaleDateString()}</p>}
+        {lessonProgress?.last_visited_at && <p className="mt-2 text-[11px] text-muted">{t("lastVisited")} {new Date(lessonProgress.last_visited_at).toLocaleDateString()}</p>}
       </div>
 
-      {message && <p className="mb-5 rounded-lg border border-line bg-surface px-4 py-3 text-sm text-slate-300" role="status">{message}</p>}
+      {message && <p className="mb-5 rounded-lg border border-info/30 bg-info-surface px-4 py-3 text-sm text-info" role="status">{message}</p>}
 
       <LessonNotes courseId={courseId} lessonId={lesson.id} courseSlug={courseSlug} lessonSlug={lesson.slug} />
 
       <article aria-label={t("lessonContent")}>
-        {locale === "my" && incompleteBurmese && <div className="mb-5 rounded-lg border border-amber-400/20 bg-amber-400/5 px-4 py-3 text-sm leading-6 text-amber-200" role="status"><p>{t("myanmarIncomplete")}</p><button type="button" className="mt-2 font-semibold text-amber-100 underline underline-offset-4" onClick={() => setShowEnglishFallback(true)}>{t("readEnglish")}</button></div>}
+        {locale === "my" && incompleteBurmese && <div className="mb-5 rounded-lg border border-warning/30 bg-warning-surface px-4 py-3 text-sm leading-6 text-warning" role="status"><p>{t("myanmarIncomplete")}</p><button type="button" className="mt-2 font-semibold text-warning underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus" onClick={() => setShowEnglishFallback(true)}>{t("readEnglish")}</button></div>}
         <LessonContent content={lessonContent} excludeSections={locale === "en" ? ["Myanmar explanation"] : []} />
       </article>
 
@@ -154,7 +154,7 @@ export function LessonReader({ lesson, courseId, courseSlug, courseTitle, module
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-xl font-bold">{t("explainedExamples")}</h2>
-              <p className="mt-1 text-sm text-slate-500">{t("readCode")}</p>
+              <p className="mt-1 text-sm text-muted">{t("readCode")}</p>
             </div>
             <div className="flex flex-wrap gap-2" role="tablist" aria-label={t("codeExamples")}>
               {lesson.code_examples.map((item, index) => (
@@ -163,7 +163,7 @@ export function LessonReader({ lesson, courseId, courseSlug, courseTitle, module
                   role="tab"
                   aria-selected={index === exampleIndex}
                   onClick={() => setExampleIndex(index)}
-                  className={`rounded-lg px-3 py-2 text-xs ${index === exampleIndex ? "bg-indigo-500/20 text-indigo-200" : "bg-surface text-slate-400"}`}
+                  className={`rounded-lg px-3 py-2 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus ${index === exampleIndex ? "bg-surface-selected text-text" : "bg-surface text-paragraph hover:bg-surface-hover hover:text-accent"}`}
                 >
                   {t("example")} {index + 1}
                 </button>
@@ -172,9 +172,9 @@ export function LessonReader({ lesson, courseId, courseSlug, courseTitle, module
           </div>
           {example && (
             <div className="mt-4">
-              <h3 className="text-sm font-semibold text-slate-200">{example.title}</h3>
+              <h3 className="text-sm font-semibold text-text">{example.title}</h3>
               <CodeSample code={example.code} language={example.language} label={example.filename ?? example.language.toUpperCase()} />
-              {example.description && <div className="mt-3 whitespace-pre-line rounded-xl border border-line bg-surface/60 p-5 text-sm leading-7 text-slate-300">{example.description}</div>}
+              {example.description && <div className="mt-3 whitespace-pre-line rounded-xl border border-line bg-surface/60 p-5 text-sm leading-7 text-paragraph">{example.description}</div>}
             </div>
           )}
         </section>
@@ -306,15 +306,15 @@ export function LessonReader({ lesson, courseId, courseSlug, courseTitle, module
       {!quizLoading && quiz && (
         <section className="mt-10 rounded-2xl bg-surface p-5 sm:p-6" aria-labelledby="lesson-quiz-title">
           <h2 id="lesson-quiz-title" className="text-xl font-bold">{quiz.title}</h2>
-          <p className="mt-2 text-sm text-slate-400">Answer the questions, then submit to save a real attempt. Your score is stored with your account.</p>
-          {quiz.latest_attempt && <p className="mt-2 text-xs text-slate-500">Previous attempt: {quiz.latest_attempt.score}/{quiz.latest_attempt.total}</p>}
+          <p className="mt-2 text-sm text-paragraph">Answer the questions, then submit to save a real attempt. Your score is stored with your account.</p>
+          {quiz.latest_attempt && <p className="mt-2 text-xs text-muted">Previous attempt: {quiz.latest_attempt.score}/{quiz.latest_attempt.total}</p>}
           <div className="mt-5 space-y-6">
             {quiz.questions.map(question => (
               <fieldset key={question.id}>
-                <legend className="font-medium text-slate-200">{question.position}. {question.prompt}</legend>
+                <legend className="font-medium text-text">{question.position}. {question.prompt}</legend>
                 <div className="mt-3 space-y-2">
                   {question.options.map(option => (
-                    <label className="flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-white/5" key={option}>
+                    <label className="flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm text-paragraph transition-colors hover:bg-surface-hover hover:text-text has-[:checked]:bg-surface-selected has-[:checked]:text-text" key={option}>
                       <input
                         type="radio"
                         name={question.id}
@@ -330,7 +330,7 @@ export function LessonReader({ lesson, courseId, courseSlug, courseTitle, module
             ))}
           </div>
           <button
-            className="mt-6 rounded-lg bg-primary px-4 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
+            className="mt-6 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover active:bg-primary-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:cursor-not-allowed disabled:bg-surface-disabled disabled:text-muted disabled:opacity-100"
             disabled={!allAnswered || quizSubmitting}
             onClick={async () => {
               setQuizSubmitting(true);
@@ -350,9 +350,9 @@ export function LessonReader({ lesson, courseId, courseSlug, courseTitle, module
           {quizResult && (
             <div className="mt-5 rounded-xl border border-line p-4" role="status" aria-live="polite">
               <p className="font-semibold">Score: {quizResult.score}/{quizResult.total}</p>
-              <div className="mt-3 space-y-2 text-sm text-slate-400">
+              <div className="mt-3 space-y-2 text-sm text-paragraph">
                 {quizResult.feedback.map(item => (
-                  <p key={item.question_id} className={item.correct ? "text-emerald-300" : "text-amber-200"}>
+                  <p key={item.question_id} className={item.correct ? "text-success" : "text-warning"}>
                     {item.correct ? "Correct" : "Review"}: {item.explanation}
                   </p>
                 ))}
