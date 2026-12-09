@@ -1,5 +1,7 @@
 import { getAllCourses } from "@/lib/static-content/courses";
 import { getAllProjects } from "@/lib/static-content/projects";
+import { getAllPublishedLessonRoutes, getCourseModules } from "@/lib/static-content/modules";
+import { getAllExercises } from "@/lib/static-content/exercises";
 
 export const localBranding = {
   website_name: "CodeMaster Academy",
@@ -28,8 +30,10 @@ export const localPages: Record<string, { title: string; description: string; bo
 export function getLocalHomepage() {
   const courses = getAllCourses();
   const projects = getAllProjects();
+  const modules = courses.reduce((sum, course) => sum + getCourseModules(course.slug).length, 0);
   return {
     featuredCourses: courses.slice(0, 6),
     projects: projects.slice(0, 6),
+    stats: { courses: courses.length, modules, lessons: getAllPublishedLessonRoutes().length, exercises: getAllExercises().length, projects: projects.length },
   };
 }

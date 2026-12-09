@@ -1,7 +1,18 @@
 # Backup Verification Report
 
-## Result: NO-GO
+## Result: PARTIAL — backend deletion gate remains closed
 
-The Git repository at the start of this pass was clean on `main` and matched `origin/main`; this is a recoverable repository snapshot. The static export and migration reports are also retained in the repository.
+The tracked backend source was archived before any destructive action:
 
-No `pg_dump` was created because database access and authorization were not established. No private external backup location, checksum, restore drill, or database table count can honestly be reported. The backend has therefore not been removed.
+- Archive: `/private/tmp/codemaster-phase09-backup.lSYxM5/codemaster-backend-source-HEAD.tar.gz`
+- SHA-256: `f4e0616a36d2ad7906c637fc417f4f2ee74252f2d358b55e33255c260e52b581`
+- Archive size: `1,263,277` bytes
+- Tracked backend files: `355`
+- Extracted archive files: `355`
+- Archive path/content verification: `PASS`
+
+The archive contains the tracked `backend/` source at `HEAD`. It intentionally excludes untracked local environment files and virtual-environment caches. The repository backend itself remains intact and has no working-tree diff.
+
+PostgreSQL export was not run: `pg_dump` is installed, but `127.0.0.1:5432` returned “no response” and no authorized database target or credentials were supplied. Therefore original database counts, stable-ID reconciliation, restore verification, and preservation of live learner/Admin Studio records remain unverified. No database was modified.
+
+Because the database/content gate is incomplete, the backend has not been removed.

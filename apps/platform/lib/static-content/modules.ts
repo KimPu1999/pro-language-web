@@ -23,4 +23,5 @@ export function getAllPublishedLessonRoutes() {
 }
 export function getPreviousLesson(courseSlug: string, lessonSlug: string) { const lessons = getLessonsForCourse(courseSlug); const index = lessons.findIndex((lesson) => lesson.slug === lessonSlug); return index > 0 ? lessons[index - 1] : undefined; }
 export function getNextLesson(courseSlug: string, lessonSlug: string) { const lessons = getLessonsForCourse(courseSlug); const index = lessons.findIndex((lesson) => lesson.slug === lessonSlug); return index >= 0 ? lessons[index + 1] : undefined; }
+export function getLessonRouteById(lessonId: string) { for (const courseSlug of getAllCourseSlugs()) { const lesson = getLessonsForCourse(courseSlug).find((item) => item.id === lessonId); if (lesson) return { courseSlug, lessonSlug: lesson.slug }; } return undefined; }
 export function getCourseLearningStructure(slug: string) { return { modules: getCourseModules(slug) }; }

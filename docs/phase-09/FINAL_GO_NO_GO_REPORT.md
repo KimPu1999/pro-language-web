@@ -2,7 +2,7 @@
 
 ## Backend removal decision: NO-GO
 
-Evidence: backend source remains; no authorized `pg_dump` or independent restore verification exists; live source-to-static reconciliation is not established; legacy `apps/admin` still contains 97 API-coupled files.
+Evidence: the tracked backend source backup is verified, but no authorized `pg_dump` or independent restore verification exists; live source-to-static reconciliation is not established; legacy `apps/admin` still contains 97 API-coupled files.
 
 ## Frontend production readiness: NO-GO
 

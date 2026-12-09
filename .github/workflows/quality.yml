@@ -23,6 +23,10 @@ jobs:
           cache-dependency-path: apps/platform/package-lock.json
       - run: npm ci
       - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run test
+      - run: npm run test:a11y
+      - run: npm run phase10:audit
       - run: npm run content:validate
       - run: npm run content:audit
       - run: npm run content:generate-offline
