@@ -27,8 +27,6 @@ const iconByRoute: Record<string, LucideIcon> = {
   "/achievements": Award,
 };
 
-const csrf = () => document.cookie.match(/(?:^|; )cm_csrf=([^;]+)/)?.[1] ?? "";
-
 function isActiveRoute(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 }
@@ -46,18 +44,10 @@ export function PlatformNav() {
   const firstMenuLinkRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
-    Promise.all([fetch("/api/v1/site/branding"), fetch("/api/v1/site/navigation"), fetch("/api/v1/auth/me", { credentials: "include" })]).then(async ([brandingResponse, navigationResponse, userResponse]) => {
-      if (brandingResponse.ok) {
-        const value = await brandingResponse.json();
-        setBranding({ website_name: value.website_name || "Learn-Coding", logo_url: value.logo_url || "/branding/tkp.png" });
-      }
-      if (navigationResponse.ok) {
-        const value = await navigationResponse.json();
-        const headerLinks = (value.items as PublicLink[] | undefined)?.filter(item => item.enabled && item.area === "header").sort((a, b) => a.position - b.position);
-        if (headerLinks?.length) setLinks(headerLinks);
-      }
-      if (userResponse.ok) setUser(await userResponse.json());
-    }).catch(() => undefined);
+    try {
+      const stored = window.localStorage.getItem("codemaster-local-profile");
+      if (stored) setUser(JSON.parse(stored) as AuthUser);
+    } catch { /* Corrupt local profiles are ignored and never treated as accounts. */ }
   }, []);
 
   const navigationLinks = useMemo(() => { const existing = new Set(links.map(link => link.href)); const merged = [...links, ...requiredPublicLinks.filter(link => !existing.has(link.href))]; return [{ id: "home", label: "Home", href: "/", enabled: true, position: -1, area: "header" as const, link_type: "internal" as const }, ...merged.filter(link => link.href !== "/" && !link.parent_id).sort((a, b) => a.position - b.position)]; }, [links]);
@@ -84,14 +74,11 @@ export function PlatformNav() {
     return () => { document.removeEventListener("keydown", onKeyDown); document.removeEventListener("pointerdown", onPointerDown); window.cancelAnimationFrame(frame); };
   }, [open]);
 
-  async function signOut() {
-    const response = await fetch("/api/v1/auth/logout", { method: "POST", credentials: "include", headers: { "X-CSRF-Token": csrf() } });
-    if (response.ok) {
-      setUser(null);
-      setOpen(false);
-      router.push("/");
-      router.refresh();
-    }
+  function signOut() {
+    window.localStorage.removeItem("codemaster-local-profile");
+    setUser(null);
+    setOpen(false);
+    router.push("/");
   }
 
   function closeMenu() {

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Facebook, Github, Globe2, Linkedin, Mail, Youtube, type LucideIcon } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 type FooterLink = { id: string; label: string; href: string; position: number; enabled: boolean };
 type FooterGroup = { id: string; title: string; position: number; enabled: boolean; links: FooterLink[] };
@@ -33,13 +33,6 @@ function FooterLinkView({ link }: { link: FooterLink }) {
 export function PlatformFooter() {
   const [footer, setFooter] = useState<FooterSettings>(fallbackFooter);
   const [branding, setBranding] = useState<Branding>({ website_name: "Learn-Coding", logo_url: "/branding/tkp.png" });
-
-  useEffect(() => {
-    Promise.all([fetch("/api/v1/site/footer"), fetch("/api/v1/site/branding")]).then(async ([footerResponse, brandingResponse]) => {
-      if (footerResponse.ok) setFooter({ ...fallbackFooter, ...(await footerResponse.json()) });
-      if (brandingResponse.ok) { const value = await brandingResponse.json(); setBranding(current => ({ ...current, ...value })); }
-    }).catch(() => undefined);
-  }, []);
 
   const groups = [...footer.groups].filter(group => group.enabled).sort((a, b) => a.position - b.position);
   const socialLinks = [...footer.social_links].filter(link => link.enabled).sort((a, b) => a.position - b.position);

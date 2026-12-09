@@ -20,7 +20,7 @@ export default function AchievementsPage() {
   const [data, setData] = useState<Result | null>(null);
   const [category, setCategory] = useState("all");
   const [state, setState] = useState("loading");
-  useEffect(() => { fetch("/api/v1/me/achievements", { credentials: "include", cache: "no-store" }).then(response => response.ok ? response.json() : Promise.reject(new Error("Unable to load achievements."))).then(value => { setData(value); setState("ready"); }).catch(() => setState("error")); }, []);
+  useEffect(() => { setData({ metrics: { published_definitions: 0, earned_badges: 0, eligible_badges: 0, in_progress_badges: 0, recent_awards: [] }, items: [], source: "frontend-only" }); setState("ready"); }, []);
   const items = useMemo(() => (data?.items ?? []).filter(item => category === "all" || item.category === category), [category, data]);
   const earned = items.filter(item => item.state === "earned");
   const available = items.filter(item => item.state !== "earned");
