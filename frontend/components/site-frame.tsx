@@ -12,7 +12,7 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-[100dvh] flex-col">
       <Nav />
-      <main id="main-content" className="min-h-0 flex-1 pt-16">{children}</main>
+      <main id="main-content" className="min-h-0 flex-1 pt-14 md:pt-16">{children}</main>
       <PublicFooter />
     </div>
   );

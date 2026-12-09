@@ -19,6 +19,11 @@ const supplementalMessages: Record<Locale, Messages> = {
   my: { learnProgramming: "Programming ကို အခြေခံမှ စတင်လေ့လာပါ", chooseLanguage: "ဘာသာစကားတစ်ခုရွေးပြီး လိုအပ်သောအခြေခံများကို လိုက်နာလေ့လာပါ။ ကုဒ်ရေးခြင်းမစမီ သီအိုရီကို နားလည်ပါ။", myanmarPartial: "မြန်မာဘာသာပြန်သည် မပြည့်စုံသေးပါ။", myanmarIncomplete: "ဤသင်ခန်းစာ၏ မြန်မာဘာသာပြန် အပြည့်အစုံ မရရှိသေးပါ။", readEnglish: "အင်္ဂလိပ်ဘာသာဖြင့် ဖတ်ရန်", learningNavigation: "သင်ယူမှု လမ်းညွှန်", lessonNavigation: "သင်ခန်းစာ လမ်းညွှန်", chooseModuleOrLesson: "သင်ယူမှုမထွက်ဘဲ အခန်း သို့မဟုတ် သင်ခန်းစာ ပြောင်းပါ။", searchModules: "အခန်းများ ရှာရန်", searchLessons: "သင်ခန်းစာများ ရှာရန်", clearSearch: "ရှာဖွေမှု ဖျက်ရန်", noMatchingModules: "ကိုက်ညီသော အခန်းမရှိပါ။", noMatchingLessons: "ကိုက်ညီသော သင်ခန်းစာမရှိပါ။", currentSelection: "လက်ရှိရွေးချယ်မှု", noModule: "အခန်း မရွေးရသေးပါ", noLessonsInModule: "ဤအခန်းတွင် ထုတ်ဝေထားသော သင်ခန်းစာမရှိပါ", lessons: "သင်ခန်းစာများ" },
 };
 
+const localMessages: Record<Locale, Messages> = {
+  en: { localProgressSaved: "Saved on this device.", localBookmarkSaved: "Bookmark saved on this device." },
+  my: { localProgressSaved: "ဤစက်ပေါ်တွင် သိမ်းဆည်းပြီးပါပြီ။", localBookmarkSaved: "ဤစက်ပေါ်တွင် မှတ်သားပြီးပါပြီ။" },
+};
+
 type I18nValue = { locale: Locale; setLocale: (locale: Locale) => void; t: (key: string) => string; localized: (english?: string | null, burmese?: string | null) => string };
 const I18nContext = createContext<I18nValue | null>(null);
 
@@ -47,7 +52,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   const value = useMemo<I18nValue>(() => ({
     locale,
     setLocale: setLocaleState,
-    t: (key) => messages[locale][key] ?? supplementalMessages[locale][key] ?? messages.en[key] ?? supplementalMessages.en[key] ?? key,
+    t: (key) => messages[locale][key] ?? supplementalMessages[locale][key] ?? localMessages[locale][key] ?? messages.en[key] ?? supplementalMessages.en[key] ?? localMessages.en[key] ?? key,
     localized: (english, burmese) => locale === "my" && burmese?.trim() ? burmese : english ?? "",
   }), [locale]);
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;

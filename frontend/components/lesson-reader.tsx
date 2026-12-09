@@ -11,6 +11,7 @@ import { LessonContent, CodeSample, parseLessonContent } from "@/components/less
 import { LessonAppearance } from "@/components/lesson-appearance";
 import { LessonNotes } from "@/components/notebook-page";
 import { useI18n } from "@/lib/i18n";
+import { getLocalLessonState, saveLocalLessonState } from "@/lib/local-learning-progress";
 
 const InteractiveLoading = () => <div className="mt-6 rounded-xl border border-line bg-surface p-5 text-sm text-muted" role="status">Loading practice tools…</div>;
 const HtmlPlayground = dynamic(() => import("@/components/html-playground").then(module => module.HtmlPlayground), { ssr: false, loading: InteractiveLoading });
@@ -70,11 +71,11 @@ const practiceSectionNames = ["Practice exercises", "Exercises"];
 const syntaxSectionNames = ["Detailed theory and syntax", "Syntax example", "Syntax and theory", "HTML syntax", "CSS syntax"];
 
 function LessonTabs({ tabs, active, onChange }: { tabs: TabDefinition[]; active: LessonTab; onChange: (tab: LessonTab) => void }) {
-  return <div className="sticky top-0 z-10 w-full max-w-full border-b border-line bg-background/95 py-2 backdrop-blur" role="tablist" aria-label="Lesson sections">
+  return <div className="relative z-10 w-full max-w-full border-b border-line bg-background/95 py-1.5 backdrop-blur" role="tablist" aria-label="Lesson sections">
     <div className="w-full min-w-0 overflow-x-auto" data-testid="lesson-tabs"><div className="flex min-w-max gap-1">
       {tabs.map(tab => {
         const Icon = tab.icon;
-        return <button key={tab.id} type="button" role="tab" aria-selected={active === tab.id} aria-controls={`lesson-panel-${tab.id}`} tabIndex={active === tab.id ? 0 : -1} onClick={() => onChange(tab.id)} onKeyDown={event => { const index = tabs.findIndex(item => item.id === tab.id); const next = event.key === "ArrowRight" ? tabs[(index + 1) % tabs.length] : event.key === "ArrowLeft" ? tabs[(index - 1 + tabs.length) % tabs.length] : null; if (next) { event.preventDefault(); onChange(next.id); document.getElementById(`lesson-tab-${next.id}`)?.focus(); } }} id={`lesson-tab-${tab.id}`} className={`inline-flex min-h-10 items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus ${active === tab.id ? "bg-surface-selected text-text" : "text-muted hover:bg-surface-hover hover:text-text"}`}><Icon size={15} aria-hidden="true" />{tab.label}</button>;
+        return <button key={tab.id} type="button" role="tab" aria-selected={active === tab.id} aria-controls={`lesson-panel-${tab.id}`} tabIndex={active === tab.id ? 0 : -1} onClick={() => onChange(tab.id)} onKeyDown={event => { const index = tabs.findIndex(item => item.id === tab.id); const next = event.key === "ArrowRight" ? tabs[(index + 1) % tabs.length] : event.key === "ArrowLeft" ? tabs[(index - 1 + tabs.length) % tabs.length] : null; if (next) { event.preventDefault(); onChange(next.id); document.getElementById(`lesson-tab-${next.id}`)?.focus(); } }} id={`lesson-tab-${tab.id}`} className={`inline-flex min-h-9 items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus sm:text-sm ${active === tab.id ? "bg-surface-selected text-text" : "text-muted hover:bg-surface-hover hover:text-text"}`}><Icon size={14} aria-hidden="true" />{tab.label}</button>;
       })}
     </div></div>
   </div>;
@@ -104,7 +105,7 @@ function ProgressBar({ value }: { value: number }) {
   );
 }
 
-export function LessonReader({ lesson, syntaxReferences: initialSyntaxReferences, courseId, courseSlug, courseTitle, moduleTitle, modulePosition }: { lesson: Lesson; syntaxReferences?: SyntaxReference[]; courseId: string; courseSlug: string; courseTitle: string; moduleTitle?: string; modulePosition?: number }) {
+export function LessonReader({ lesson, syntaxReferences: initialSyntaxReferences, courseId, courseSlug }: { lesson: Lesson; syntaxReferences?: SyntaxReference[]; courseId: string; courseSlug: string; courseTitle: string; moduleTitle?: string; modulePosition?: number }) {
   const { locale, t, localized } = useI18n();
   const [activeTab, setActiveTab] = useState<LessonTab>("learn");
   const [exampleIndex, setExampleIndex] = useState(0);
@@ -149,22 +150,27 @@ export function LessonReader({ lesson, syntaxReferences: initialSyntaxReferences
   useEffect(() => { setActiveTab("learn"); setExampleIndex(0); }, [lesson.id]);
 
   useEffect(() => {
+    const localState = getLocalLessonState(courseSlug, lesson.id);
+    setCompleted(localState.completed);
+    setBookmarked(localState.bookmarked);
     let active = true;
     lessonQuizApi.get(lesson.id).then(value => { if (active) setQuiz(value); }).catch(() => { if (active) setQuiz(null); }).finally(() => { if (active) setQuizLoading(false); });
     return () => { active = false; };
-  }, [lesson.id]);
+  }, [courseSlug, lesson.id]);
 
   useEffect(() => {
+    const localState = getLocalLessonState(courseSlug, lesson.id);
     let active = true;
     api.courseProgress(courseSlug)
       .then(value => {
         if (!active) return;
         setProgress(value);
-        setCompleted(value.lessons.find(item => item.lesson_id === lesson.id)?.completed ?? false);
+        setCompleted(localState.completed || value.lessons.find(item => item.lesson_id === lesson.id)?.completed === true);
       })
       .catch(() => { if (active) setProgress(null); });
     if (visitedLesson.current !== lesson.id) {
       visitedLesson.current = lesson.id;
+      saveLocalLessonState(courseSlug, lesson.id, { lastVisitedAt: new Date().toISOString() });
       api.visitLesson(lesson.id, csrf()).catch(() => { /* Anonymous visitors and non-enrolled students simply do not record a visit. */ });
     }
     return () => { active = false; };
@@ -176,10 +182,13 @@ export function LessonReader({ lesson, syntaxReferences: initialSyntaxReferences
     try {
       await api.progress(lesson.id, nextCompleted, csrf());
       setCompleted(nextCompleted);
+      saveLocalLessonState(courseSlug, lesson.id, { completed: nextCompleted });
       setMessage(t(nextCompleted ? "lessonMarked" : "lessonReopened"));
       api.courseProgress(courseSlug).then(setProgress).catch(() => {});
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : t("signInProgress"));
+    } catch {
+      setCompleted(nextCompleted);
+      saveLocalLessonState(courseSlug, lesson.id, { completed: nextCompleted });
+      setMessage(t("localProgressSaved"));
     }
   }
   async function toggleBookmark() {
@@ -187,8 +196,12 @@ export function LessonReader({ lesson, syntaxReferences: initialSyntaxReferences
     try {
       const result = await api.bookmark(lesson.id, csrf());
       setBookmarked(result.bookmarked);
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : t("signInBookmark"));
+      saveLocalLessonState(courseSlug, lesson.id, { bookmarked: result.bookmarked });
+    } catch {
+      const nextBookmarked = !bookmarked;
+      setBookmarked(nextBookmarked);
+      saveLocalLessonState(courseSlug, lesson.id, { bookmarked: nextBookmarked });
+      setMessage(t("localBookmarkSaved"));
     }
   }
 
@@ -196,31 +209,28 @@ export function LessonReader({ lesson, syntaxReferences: initialSyntaxReferences
 
   return (
     <div>
-      <div className="sticky top-0 z-20 -mx-2 mb-6 border-b border-line bg-background/95 px-2 py-3 backdrop-blur-xl">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="relative z-10 -mx-1 mb-4 border-b border-line bg-background/95 px-1 py-2 backdrop-blur-xl">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="min-w-0 flex-1">
-            <p className="truncate text-xs text-muted">
-              <span className="text-accent">{courseTitle}</span> · {t("lesson")} {lesson.order_index}
-              {moduleTitle ? ` · ${t("module")} ${modulePosition ?? ""} ${moduleTitle}` : ""}
-            </p>
-            <div className="mt-2 flex items-center gap-3">
-              <div className="w-full max-w-xs"><ProgressBar value={percentage} /></div>
+            {progress && <div className="flex max-w-xs items-center gap-2">
+              <div className="w-full"><ProgressBar value={percentage} /></div>
               <span className="shrink-0 text-[11px] text-muted">
-                {progress ? `${progress.completed_lessons}/${progress.total_lessons} ${t("complete")}` : t("signInProgress")}
+                {progress.completed_lessons}/{progress.total_lessons} {t("complete")}
               </span>
-            </div>
+            </div>}
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <Link href={`/community/questions/ask?type=question&course_id=${encodeURIComponent(courseId)}&lesson_id=${encodeURIComponent(lesson.id)}`} className="rounded-lg border border-line px-3 py-2 text-sm text-paragraph transition-colors hover:border-line-hover hover:bg-surface-hover hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">Discuss this lesson</Link>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <Link href={`/community/questions/ask?type=question&course_id=${encodeURIComponent(courseId)}&lesson_id=${encodeURIComponent(lesson.id)}`} className="hidden rounded-md border border-line px-2.5 py-1.5 text-xs text-paragraph transition-colors hover:border-line-hover hover:bg-surface-hover hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus sm:inline-flex">Discuss</Link>
             <button
               onClick={toggleBookmark}
-              className={`rounded-lg border px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus ${bookmarked ? "border-line-active bg-surface-selected text-text" : "border-line text-paragraph hover:border-line-hover hover:bg-surface-hover hover:text-accent"}`}
+              className={`rounded-md border p-1.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus sm:px-2.5 sm:py-1.5 ${bookmarked ? "border-line-active bg-surface-selected text-text" : "border-line text-paragraph hover:border-line-hover hover:bg-surface-hover hover:text-accent"}`}
               aria-pressed={bookmarked}
+              aria-label={bookmarked ? t("bookmarked") : t("bookmark")}
             >
-              <span className="inline-flex items-center gap-1.5"><Bookmark size={15} aria-hidden="true" />{bookmarked ? t("bookmarked") : t("bookmark")}</span>
+              <span className="inline-flex items-center gap-1.5"><Bookmark size={14} aria-hidden="true" /><span className="hidden sm:inline">{bookmarked ? t("bookmarked") : t("bookmark")}</span></span>
             </button>
-            <button onClick={complete} className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus ${completed ? "border border-line-active bg-surface-selected text-text hover:bg-surface-active" : "bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-active"}`}>
-              {completed && <CheckCircle2 size={15} className="text-success" aria-hidden="true" />}{completed ? t("markIncomplete") : t("markComplete")}
+            <button onClick={complete} className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus ${completed ? "border border-line-active bg-surface-selected text-text hover:bg-surface-active" : "bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-active"}`}>
+              {completed && <CheckCircle2 size={14} className="text-success" aria-hidden="true" />}<span className="hidden sm:inline">{completed ? t("markIncomplete") : t("markComplete")}</span><span className="sm:hidden">{completed ? "Done" : "Complete"}</span>
             </button>
             <LessonAppearance />
           </div>
