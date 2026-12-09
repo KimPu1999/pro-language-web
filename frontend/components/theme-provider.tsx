@@ -11,9 +11,9 @@ function systemTheme() { return window.matchMedia("(prefers-color-scheme: light)
 function applyTheme(mode: ThemeMode) { const resolved = mode === "system" ? systemTheme() : mode; document.documentElement.classList.toggle("theme-light", resolved === "light"); document.documentElement.classList.toggle("theme-dark", resolved === "dark"); document.documentElement.dataset.theme = resolved; return resolved; }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [mode, setMode] = useState<ThemeMode>("system"); const [resolved, setResolved] = useState<"light" | "dark">("dark");
-  useEffect(() => { const stored = window.localStorage.getItem("cm_theme"); if (stored === "light" || stored === "dark" || stored === "system") setMode(stored); }, []);
-  useEffect(() => { if (typeof window === "undefined") return; window.localStorage.setItem("cm_theme", mode); setResolved(applyTheme(mode)); const media = window.matchMedia("(prefers-color-scheme: light)"); const update = () => { if (mode === "system") setResolved(applyTheme("system")); }; media.addEventListener?.("change", update); return () => media.removeEventListener?.("change", update); }, [mode]);
+  const [mode, setMode] = useState<ThemeMode>("system"); const [resolved, setResolved] = useState<"light" | "dark">("dark"); const [ready, setReady] = useState(false);
+  useEffect(() => { const stored = window.localStorage.getItem("cm_theme"); if (stored === "light" || stored === "dark" || stored === "system") setMode(stored); setReady(true); }, []);
+  useEffect(() => { if (typeof window === "undefined" || !ready) return; window.localStorage.setItem("cm_theme", mode); setResolved(applyTheme(mode)); const media = window.matchMedia("(prefers-color-scheme: light)"); const update = () => { if (mode === "system") setResolved(applyTheme("system")); }; media.addEventListener?.("change", update); return () => media.removeEventListener?.("change", update); }, [mode, ready]);
   const value = useMemo(() => ({ mode, setMode, resolved }), [mode, resolved]);
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }

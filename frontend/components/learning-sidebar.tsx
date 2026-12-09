@@ -92,7 +92,7 @@ export function LearningSidebar({ courseSlug, courseTitle, modules, currentLesso
                         return (
                           <Link
                             className={`flex items-start gap-2 rounded-lg px-2.5 py-2 text-xs leading-5 transition ${active ? "bg-surface-secondary text-accent-hover" : "text-slate-400 hover:bg-white/5 hover:text-slate-200"}`}
-                            href={`/learn/${courseSlug}/${lesson.slug}`}
+                            href={`/courses/${courseSlug}/learn/${lesson.slug}`}
                             aria-current={active ? "page" : undefined}
                             key={lesson.id}
                           >

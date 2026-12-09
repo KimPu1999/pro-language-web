@@ -9,7 +9,7 @@ export function StartLearningButton({ courseSlug, lessonSlug }: { courseSlug: st
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const destination = `/learn/${encodeURIComponent(courseSlug)}/${encodeURIComponent(lessonSlug)}`;
+  const destination = `/courses/${encodeURIComponent(courseSlug)}/learn/${encodeURIComponent(lessonSlug)}`;
 
   async function start() {
     setBusy(true);
@@ -37,7 +37,7 @@ export function StartLearningButton({ courseSlug, lessonSlug }: { courseSlug: st
     <div>
       <button
         type="button"
-        className="w-full rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-white transition hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60"
+        className="w-full rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover active:bg-primary-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:cursor-not-allowed disabled:bg-surface-disabled disabled:text-muted disabled:opacity-100"
         disabled={busy}
         onClick={start}
       >

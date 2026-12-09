@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { CheckCircle2 } from "lucide-react";
 import { api, lessonQuizApi } from "@/lib/api";
 import type { CourseProgress, Lesson, LessonQuiz } from "@/lib/types";
 import { csrf } from "@/components/auth-form";
@@ -132,8 +133,8 @@ export function LessonReader({ lesson, courseId, courseSlug, courseTitle, module
             >
               {bookmarked ? t("bookmarked") : t("bookmark")}
             </button>
-            <button onClick={complete} disabled={completed} className="rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover active:bg-primary-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:cursor-default disabled:bg-surface-disabled disabled:text-muted disabled:opacity-100">
-              {completed ? t("completed") : t("markComplete")}
+            <button onClick={complete} disabled={completed} className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover active:bg-primary-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:cursor-default disabled:bg-surface-disabled disabled:text-muted disabled:opacity-100">
+              {completed && <CheckCircle2 size={15} className="text-success" aria-hidden="true" />}{completed ? t("completed") : t("markComplete")}
             </button>
           </div>
         </div>

@@ -61,6 +61,7 @@ function baseCourse(course: CatalogCourse) {
     outcomes: [],
     requirements: [],
     module_count: course.module_count,
+    lesson_count: course.lesson_count,
   };
 }
 
