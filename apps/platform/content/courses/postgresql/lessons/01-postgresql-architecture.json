@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "client -> connection -> PostgreSQL backend\n                 -> shared buffers\n                 -> WAL -> durable storage",
+      "description": "Safe PostgreSQL example for an isolated learning database; never run it against platform production data.",
+      "filename": "text",
+      "id": "6a33f401-105d-40ad-a6b1-1c7a3a7cd3c8",
+      "language": "text",
+      "lesson_id": "7164d24b-53c7-4d50-bf3d-50de9abbabe2",
+      "position": 1,
+      "title": "PostgreSQL Architecture SQL example"
+    },
+    {
+      "code": "Verify database identity, role, scope, columns, counts, query plan, permissions, and rollback/restore evidence.",
+      "description": "Safe PostgreSQL verification checklist with synthetic data.",
+      "filename": "verification.txt",
+      "id": "3096dae3-cfcb-4593-a55f-043b32295f82",
+      "language": "text",
+      "lesson_id": "7164d24b-53c7-4d50-bf3d-50de9abbabe2",
+      "position": 2,
+      "title": "PostgreSQL Architecture verification"
+    }
+  ],
+  "content_en": "Introduction\nPostgreSQL Architecture introduces client/server processes, shared buffers, WAL, storage, and connections through a safe, reproducible database workflow.\n\nLearning objectives\n- Explain client/server processes, shared buffers, WAL, storage, and connections and its role in PostgreSQL.\n- Design explicit schema, query, transaction, and verification boundaries.\n- Keep credentials, production data, and unsafe execution outside the learning environment.\n\nPrerequisites\nComplete Module 1 lesson 4 first.\n\nOfficial database boundary\nThe Academy playground is a deterministic in-memory simulation. It never executes student SQL against platform PostgreSQL or exposes production tables.\n\nDetailed theory\nA PostgreSQL deployment includes clients, backend processes, shared memory, storage files, WAL, and background workers. Connections, memory, durability, and failure recovery are operational concerns; an ORM does not remove them.\n\nSchema diagram\ncourses (id PK) 1 ---- * lessons (id PK, course_id FK)\nusers (id PK)   1 ---- * enrollments (student_id FK, course_id FK)\n\nSQL example (text)\nclient -> connection -> PostgreSQL backend\n                 -> shared buffers\n                 -> WAL -> durable storage\n\nExpected query result\nOutput depends on the disposable local dataset. Verify database name, role, affected rows, constraints, and result ordering; never assume an empty or missing result is a server failure.\n\nStep-by-step implementation\n1. Confirm the isolated target database and role.\n2. Define or inspect the schema and constraints.\n3. Use parameterized values and a bounded query.\n4. Verify expected results and transaction behavior.\n5. Commit only after review, then document cleanup and recovery.\n\nCode explanation\nSeparate schema definition, query intent, parameters, result interpretation, and operational evidence. PostgreSQL constraints protect invariants even when multiple application clients write concurrently.\n\nCommon errors\n- Running DDL or DELETE against the wrong database.\n- Omitting a WHERE clause or deterministic ORDER BY.\n- Treating application validation as a database constraint.\n- Exposing connection strings or using platform tables in a playground.\n\nTroubleshooting\nCheck connection identity, schema search path, role privileges, data types, constraints, locks, transaction state, and the exact query plan. Reproduce with synthetic data and reset disposable state before retrying.\n\nBest practices\n- Use migrations, explicit columns, parameterized queries, least-privilege roles, backups, bounded reads, indexes based on evidence, and tested recovery.\n- Prefer transactions for related writes and verify affected rows.\n- Keep database secrets server-side and use TLS for remote connections.\n\nSecurity considerations\nStudent SQL must never run against the Academy production database. Use the in-memory simulator or an isolated disposable database with restrictions, timeouts, and no platform-data access.\n\nHands-on exercise\nMap a SELECT and a committed UPDATE through client, backend, shared buffers, WAL, and durable storage.\n\nQuiz\nWAL ၏ အဓိကရည်ရွယ်ချက်က ဘာလဲ?\nOptions: Durability and recovery record | UI styling | User avatar storage only\nCorrect answer: Durability and recovery record\nExplanation: Write-ahead logging supports durability and crash recovery.\n\nMini project\nDesign a small course database with an ERD, constraints, migration plan, two verified queries, one transaction, test data, rollback steps, and a least-privilege role plan.\n\nSummary\nYou can now reason about client/server processes, shared buffers, WAL, storage, and connections using schema, query, transaction, security, and operations boundaries.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nPostgreSQL architecture တွင် client၊ backend process၊ shared buffer၊ WAL နှင့် storage ပါဝင်သည်။ ORM သုံးလည်း connection၊ durability နှင့် recovery ကို စီမံရမည်။\n",
+  "content_file": "lessons/01-postgresql-architecture.json",
+  "content_mm": "PostgreSQL Architecture\n\nPostgreSQL architecture တွင် client၊ backend process၊ shared buffer၊ WAL နှင့် storage ပါဝင်သည်။ ORM သုံးလည်း connection၊ durability နှင့် recovery ကို စီမံရမည်။\n\nလေ့ကျင့်ခန်း\nMap a SELECT and a committed UPDATE through client, backend, shared buffers, WAL, and durable storage.",
+  "course_id": "e52a6353-b5be-44c1-90b7-e085d1d0a1e9",
+  "course_slug": "postgresql",
+  "description": "client/server processes, shared buffers, WAL, storage, and connections",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "7164d24b-53c7-4d50-bf3d-50de9abbabe2",
+  "module_id": "687e290d-4e32-42df-9274-71636612d638",
+  "order_index": 5,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review target database identity, schema constraints, parameterization, transactions, and cleanup before retrying.",
+    "id": "f4a96a4c-14ea-450f-8b8f-4e94b2cbb11c",
+    "questions": [
+      {
+        "explanation": "Write-ahead logging supports durability and crash recovery.",
+        "id": "0d5cb3dc-0aa7-4abf-abe1-c8c5f2d930f1",
+        "options": [
+          "Durability and recovery record",
+          "UI styling",
+          "User avatar storage only"
+        ],
+        "position": 1,
+        "prompt": "WAL ၏ အဓိကရည်ရွယ်ချက်က ဘာလဲ?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The playground uses deterministic in-memory state.",
+        "id": "39c1cc6e-0d99-4dcc-8777-9a75c24350f5",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy playground executes student SQL against production PostgreSQL.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Safe database work is explicit, bounded, and isolated.",
+        "id": "f7dbadfe-50a5-41f9-b900-187a2cfbb7c0",
+        "options": [
+          "Verify target, use parameters, and use a deliberate transaction",
+          "Run DELETE without a WHERE clause",
+          "Embed credentials in frontend code"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a database write workflow?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Database tuning needs workload evidence and trade-off analysis.",
+        "id": "d21284c9-a0d4-41e4-94b8-500a7392e17a",
+        "options": [
+          "After measuring workload, EXPLAIN output, correctness, and write cost",
+          "For every column automatically",
+          "Without checking the workload"
+        ],
+        "position": 4,
+        "prompt": "When should a PostgreSQL performance change be made?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "PostgreSQL Architecture knowledge check"
+  },
+  "slug": "01-postgresql-architecture",
+  "syntax_reference_ids": [],
+  "title": "PostgreSQL Architecture",
+  "translation": {
+    "english_available": true,
+    "english_length": 3904,
+    "myanmar_available": true,
+    "myanmar_length": 303
+  }
+}

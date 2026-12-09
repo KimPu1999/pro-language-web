@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "from django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'implementing-structured-logs-metrics-alerts-and-upgrades-in-a-small-django-feature', 'status': 'ok'})",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "views.py",
+      "id": "a73627b7-eeb6-4a03-8ee8-4ee023a12357",
+      "language": "python",
+      "lesson_id": "8e43f157-d5d2-4609-bb1c-b8f7c5dd24bf",
+      "position": 1,
+      "title": "Monitoring, Logging & Maintenance: Implementation — python example"
+    },
+    {
+      "code": "<h1>{{ status }}</h1>\n<!-- Render only escaped, validated context. -->",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "health.html",
+      "id": "b5c3a41c-4dda-494b-b419-335576a5bb5e",
+      "language": "html",
+      "lesson_id": "8e43f157-d5d2-4609-bb1c-b8f7c5dd24bf",
+      "position": 2,
+      "title": "Monitoring, Logging & Maintenance: Implementation — html example"
+    }
+  ],
+  "content_en": "# Monitoring, Logging & Maintenance: Implementation\n\n## Introduction\nThis lesson covers implementing structured logs, metrics, alerts, and upgrades in a small Django feature in a production-minded Django application.\n\n## Learning objectives\n- Explain the framework boundary and its trade-offs.\n- Build a small, testable example with explicit validation.\n- Identify authorization, privacy, deployment, and recovery concerns.\n\n## Prerequisites\nComplete the earlier Django modules and use an isolated project with pinned dependencies.\n\n## Detailed theory\nImplementing structured logs, metrics, alerts, and upgrades in a small django feature requires a clear contract between the request, application code, database or external service, and response. Keep server-side decisions authoritative, validate untrusted input, and document failure behavior before adding complexity.\n\n## Code example\n```python\nfrom django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'implementing-structured-logs-metrics-alerts-and-upgrades-in-a-small-django-feature', 'status': 'ok'})\n```\n\n## Expected output\nAn authorized local request returns a small JSON health response with synthetic lesson metadata. This platform does not execute learner code.\n\n## Line-by-line explanation\nThe view receives a request, performs one bounded deterministic operation, and returns a response. In a real application, add authentication and authorization where the resource is protected, then test success and failure paths.\n\n## Practical exercise\nCreate a local Django app for implementing structured logs, metrics, alerts, and upgrades in a small Django feature, write a request test, and document its input, output, validation, permission boundary, and cleanup steps.\n\n## Testing and troubleshooting\nRun `python manage.py check` and focused tests first. Inspect the first traceback line in project code, verify settings and URL names, and reproduce one failure at a time.\n\n## Security considerations\nUse CSRF protection, auto-escaping, secure cookies, least privilege, bounded queries, redacted logs, environment-based secrets, and server-side authorization. Never expose credentials or personal data in examples.\n\n## Best practices\nKeep the feature small, make errors deliberate, pin dependencies, add observability, and document rollback or recovery before deployment.\n\n## Summary\nYou can now apply implementing structured logs, metrics, alerts, and upgrades in a small Django feature with an explicit Django contract and a reviewable test plan.\n",
+  "content_file": "lessons/36-monitoring-logging-maintenance-implementation.json",
+  "content_mm": "Monitoring, Logging & Maintenance: Implementation ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nstructured logs, metrics, alerts, and upgrades အတွက် validation၊ authorization၊ testing နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "Review implementing structured logs, metrics, alerts, and upgrades in a small Django feature with a safe Django boundary.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "8e43f157-d5d2-4609-bb1c-b8f7c5dd24bf",
+  "module_id": "edc36594-9eda-4dd1-94cc-ea24796d7794",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review contracts, validation, authorization, testing, and operations.",
+    "id": "69818bf7-74c7-4c0e-bd92-6a3a29fd09dd",
+    "questions": [
+      {
+        "explanation": "A clear contract makes behavior and trust boundaries reviewable.",
+        "id": "11943d69-c340-4730-a94b-72e074a92275",
+        "options": [
+          "Input, output, validation, and authorization",
+          "Only the button color",
+          "A shared root password"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing implementing structured logs, metrics, alerts, and upgrades in a small Django feature?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "dba5e7b6-e249-47e3-a819-f325ce65c280",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden UI control is server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "The system check framework catches many configuration problems early.",
+        "id": "6190c612-2ed1-4c00-a5ec-809fe01a20ac",
+        "options": [
+          "python manage.py check",
+          "python manage.py expose-secrets",
+          "python manage.py skip-tests"
+        ],
+        "position": 3,
+        "prompt": "Which command checks a Django project configuration?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Monitoring, Logging & Maintenance: Implementation knowledge check"
+  },
+  "slug": "36-monitoring-logging-maintenance-implementation",
+  "syntax_reference_ids": [],
+  "title": "Monitoring, Logging & Maintenance: Implementation",
+  "translation": {
+    "english_available": true,
+    "english_length": 2544,
+    "myanmar_available": true,
+    "myanmar_length": 266
+  }
+}

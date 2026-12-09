@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "SET cache:course:42:title \"Redis\" EX 300\nTTL cache:course:42:title\nGET cache:course:42:title",
+      "description": "Safe Redis example with synthetic namespaced data; the Academy does not execute student commands.",
+      "filename": "commands.redis",
+      "id": "d4555875-9464-4819-9bed-35ae9048eac8",
+      "language": "redis",
+      "lesson_id": "3a512c9e-a529-410c-b4d9-5cf99d8ab29b",
+      "position": 1,
+      "title": "Redis Streams Fundamentals: Concepts and data boundaries — redis example"
+    },
+    {
+      "code": "Verify key namespace, data type, value/stream reply, TTL, payload bound, ACL, memory, monitoring, and recovery evidence.",
+      "description": "Safe Redis example with synthetic namespaced data; the Academy does not execute student commands.",
+      "filename": "verification.txt",
+      "id": "24c68344-d43a-40ee-a1e1-b2440916894f",
+      "language": "text",
+      "lesson_id": "3a512c9e-a529-410c-b4d9-5cf99d8ab29b",
+      "position": 2,
+      "title": "Redis Streams Fundamentals: Concepts and data boundaries — text example"
+    }
+  ],
+  "content_en": "# Redis Streams Fundamentals: Concepts and data boundaries\n\n## Introduction\nThis lesson develops the data structure, command, and operational concepts behind redis streams fundamentals through a safe, bounded Redis workflow.\n\n## Learning objectives\n- Explain the Redis data structure, command, cache, or operational boundary involved.\n- Choose a key namespace, type, TTL, memory limit, and failure behavior explicitly.\n- Verify replies, security, persistence, performance, and recovery evidence.\n\n## Prerequisites\nComplete Module 1 and earlier Redis lessons. Use the Academy simulator or a disposable local instance with synthetic data only.\n\n## Detailed theory\nThe data structure, command, and operational concepts behind is reliable only when key ownership, data type, command semantics, TTL, size limits, authoritative source, persistence, access control, and recovery behavior are explicit. Redis is often an optimization or coordination service; it does not automatically replace PostgreSQL durability or application authorization. Never send practice commands to platform infrastructure.\n\n## Redis example\n```redis\nXADD events:course * type lesson_completed user_id user-42\nXREAD COUNT 10 STREAMS events:course 0-0\n```\n\n## Step-by-step workflow\n1. Define the key namespace, tenant/user boundary, data type, payload limit, and owner.\n2. Run a small deterministic sequence in an isolated simulator or disposable local environment.\n3. Verify value, type, membership, score, stream ID, affected count, and TTL.\n4. Model cache miss, invalidation, retry, reconnect, duplicate delivery, memory pressure, and failure behavior.\n5. Configure least-privilege ACLs, secret handling, TLS where appropriate, monitoring, backups, and rollback.\n6. Record latency, memory, hit/miss, throughput, error, and recovery evidence before production use.\n\n## Expected result\nThe example should return an inspectable Redis reply or architecture decision. Verify state and TTL rather than assuming the command succeeded.\n\n## Common mistakes\n- Running unbounded `KEYS *`, storing unbounded payloads, or using the wrong command for a data type.\n- Treating TTL, a hidden key, or a client check as authorization.\n- Using Redis as the only durable source without a reviewed persistence and recovery plan.\n- Exposing passwords, ACL credentials, or production endpoints in code or examples.\n\n## Security, performance, and operations\nUse namespaced keys, bounded values, explicit TTLs, least-privilege ACLs, secret managers, TLS where needed, slowlog/latency monitoring, memory policies, backups, replication or failover tests, and documented recovery and rollback triggers. Keep PostgreSQL or another authorized service authoritative when relational integrity matters.\n\n## Practical exercise\nDesign an isolated redis streams fundamentals experiment with a command sequence, expected replies, key/type/TTL contract, security control, memory or latency budget, failure behavior, and reset plan.\n\n## Mini project\nBuild a course-cache or event workflow with namespaced keys, hit/miss or consumer metrics, TTL/invalidation, bounded payloads, ACL notes, monitoring, and a recovery checklist.\n\n## Summary\nYou can now apply the data structure, command, and operational concepts behind redis streams fundamentals with explicit data, expiry, security, durability, and operational boundaries.\n",
+  "content_file": "lessons/14-redis-streams-fundamentals-concepts-and-data-boundaries.json",
+  "content_mm": "Redis Streams Fundamentals: Concepts and data boundaries\n\nဤသင်ခန်းစာတွင် Redis Streams Fundamentals အတွက် the data structure, command, and operational concepts behind ကို Redis simulator သို့မဟုတ် disposable local instance ဖြင့် လေ့လာမည်။ Key namespace၊ data type၊ TTL၊ payload limit၊ ACL၊ persistence၊ monitoring နှင့် recovery behavior ကို သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic data ဖြင့် command sequence တစ်ခုရေးပြီး expected reply၊ security control၊ memory/latency budget၊ failure behavior နှင့် reset plan ထည့်ပါ။ Academy သည် platform Redis နှင့် မချိတ်ဆက်ပါ။",
+  "course_id": "6c2899af-5ae7-4b68-a140-94c391b0ac60",
+  "course_slug": "redis",
+  "description": "the data structure, command, and operational concepts behind redis streams fundamentals",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "3a512c9e-a529-410c-b4d9-5cf99d8ab29b",
+  "module_id": "f2ddd6b5-fdb4-44db-8090-bbab744c087e",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Redis types, keys, TTL, authority, security, persistence, performance, and recovery boundaries.",
+    "id": "16c592d2-3f48-4e9c-9190-24e4fe412835",
+    "questions": [
+      {
+        "explanation": "Professional Redis work makes data and operational boundaries visible.",
+        "id": "b37c3437-fc0f-488d-a483-f9239a4819a0",
+        "options": [
+          "Key/type contract, TTL, authority, security, owner, and recovery plan",
+          "Only a copied command",
+          "A production password in a notebook"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before using Redis for redis streams fundamentals?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Expiration and naming control lifetime and organization; server-side authentication and authorization protect access.",
+        "id": "34696c4e-db31-4a99-9f0b-4239c6a41c7d",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a TTL or cache key is an authorization boundary.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Redis operations need limits, observability, security, and recovery evidence.",
+        "id": "6e73f519-5149-43f9-9940-c1a873885cd0",
+        "options": [
+          "Bounded keys and values, explicit TTLs, metrics, backups, and tested recovery",
+          "Unbounded KEYS scans and unlimited payloads",
+          "Sharing ACL credentials in source control"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves Redis reliability?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Redis can accelerate access, but durability and integrity need an authoritative service.",
+        "id": "91eefaf0-8019-4ef6-8c28-ecff34e9af16",
+        "options": [
+          "An authorized PostgreSQL or other system-of-record service",
+          "An expiring cache key only",
+          "A client-provided value"
+        ],
+        "position": 4,
+        "prompt": "Where should durable authoritative data live when relational integrity matters?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Redis Streams Fundamentals: Concepts and data boundaries knowledge check"
+  },
+  "slug": "14-redis-streams-fundamentals-concepts-and-data-boundaries",
+  "syntax_reference_ids": [],
+  "title": "Redis Streams Fundamentals: Concepts and data boundaries",
+  "translation": {
+    "english_available": true,
+    "english_length": 3354,
+    "myanmar_available": true,
+    "myanmar_length": 569
+  }
+}

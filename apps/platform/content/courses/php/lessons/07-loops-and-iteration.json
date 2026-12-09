@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "<?php\ndeclare(strict_types=1);\necho htmlspecialchars('safe PHP example', ENT_QUOTES, 'UTF-8');",
+      "description": "Safe PHP 8.x example with synthetic data and placeholders; arbitrary PHP execution is disabled.",
+      "filename": "index.php",
+      "id": "04548984-9ce9-403a-a017-2adcac60d783",
+      "language": "php",
+      "lesson_id": "61fb34e4-1351-4a72-8148-8639642ce96e",
+      "position": 1,
+      "title": "Loops and Iteration — php example"
+    },
+    {
+      "code": "Verify input validation, output context, response status, authorization, tests, and cleanup.",
+      "description": "Safe PHP 8.x example with synthetic data and placeholders; arbitrary PHP execution is disabled.",
+      "filename": "verification.txt",
+      "id": "1063cb9b-1d5a-40ef-b99d-aaeeba42d536",
+      "language": "text",
+      "lesson_id": "61fb34e4-1351-4a72-8148-8639642ce96e",
+      "position": 2,
+      "title": "Loops and Iteration — text example"
+    },
+    {
+      "code": "Verify input validation, output context, response status, authorization, tests, and cleanup.",
+      "description": "Safe PHP verification checklist with synthetic data.",
+      "filename": "verification.txt",
+      "id": "8e9ed811-967d-4c0e-b8a0-f559426d6768",
+      "language": "text",
+      "lesson_id": "61fb34e4-1351-4a72-8148-8639642ce96e",
+      "position": 2,
+      "title": "Loops and Iteration verification"
+    }
+  ],
+  "content_en": "Introduction\nLoops and Iteration introduces bounded repetition with Modern PHP 8.x.\n\nLearning objectives\n- Explain bounded repetition and identify the relevant request, application, or persistence boundary.\n- Read and write PHP with strict types, safe output, and explicit failure handling.\n- Connect the example to authentication, database, testing, and deployment concerns.\n\nPrerequisites\nComplete the earlier lessons in Module 6.\n\nDetailed theory\nThis foundation lesson explains bounded repetition. Apply the concept to a small PHP feature, then test invalid input, safe output, and the relevant failure path.\n\nPHP syntax\ndeclare(strict_types=1);\nfunction name(Type $value): ReturnType { }\n\nWorking code example\n```php\n<?php\ndeclare(strict_types=1);\n$status = \"loops-and-iteration ready\";\necho $status . PHP_EOL;\n```\n\nExpected output\nRun the example with a supported PHP 8.x CLI or within the documented local web environment. The output is deterministic for the shown input.\n\nLine-by-line explanation\nThe PHP tag begins executable source. Declarations establish strict contracts and variables hold validated values. The central statement performs one focused operation; output should be escaped for its actual context. Read the first PHP diagnostic before changing other lines.\n\nCommon mistakes\n- Trusting request data, file names, or database values without validation.\n- Printing user data into HTML without context-aware escaping.\n- Building SQL with string concatenation instead of prepared statements.\n- Storing passwords, tokens, or connection strings in source code.\n- Using deprecated framework or WordPress APIs without checking current guidance.\n\nBest practices\nUse strict_types, typed parameters and returns, password_hash/password_verify, prepared statements, CSRF protection, secure session flags, Composer lock files, dependency updates, tests, structured logs, and least-privilege database accounts.\n\nSecurity considerations\nNever execute untrusted PHP in the API process. Isolate runtime execution, disable network by default, restrict filesystem and process access, cap resources, rate-limit requests, and destroy execution environments after each run. Escape output for HTML and authorize every state-changing operation.\n\nPractice exercises\n- Easy: reproduce the example and change one validated input.\n- Medium: add an error path and a focused function with a return type.\n- Challenge: add a test, prepared SQL boundary, or authorization rule appropriate to the topic.\nHints: classify input as trusted or untrusted, identify its output context, and write the failure case first.\nGuided solution: make the smallest valid script, run it locally, then add validation and a test.\n\nQuiz\n1. Which API should protect HTML output? htmlspecialchars with the correct context.\n2. True or false: PHP configuration alone is a sufficient sandbox for arbitrary code. False.\n3. Which SQL technique is recommended? Prepared statements.\n4. What must authorization check? Whether the identified user may perform the operation.\n\nSummary\nYou can now explain bounded repetition, write safer PHP 8.x, and identify the boundary that needs validation or authorization.\n\nNext lesson\nContinue to the next lesson.\n",
+  "content_file": "lessons/07-loops-and-iteration.json",
+  "content_mm": "Loops and Iteration ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nဤ lesson တွင် bounded repetition ကို Modern PHP 8.x ဖြင့် လေ့လာပါမည်။",
+  "course_id": "faa6961d-6c02-49dd-8312-cd478a300f0f",
+  "course_slug": "php",
+  "description": "the language, request, application, or persistence concepts behind loops & iteration",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "61fb34e4-1351-4a72-8148-8639642ce96e",
+  "module_id": "2f6ef38b-f77d-44af-904f-109401e8a504",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the PHP and security explanation, then retry missed concepts.",
+    "id": "7f11a778-599a-4d4e-bcdd-f19015c7b41e",
+    "questions": [
+      {
+        "explanation": "Typed contracts and validation make PHP behavior easier to review.",
+        "id": "2b5944d7-5a6b-4e07-af79-def9031d380d",
+        "options": [
+          "Strict contracts and validated boundaries",
+          "Trusting every request",
+          "Secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports bounded repetition?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Output escaping must match the destination context.",
+        "id": "87669a89-6f7e-40e7-9243-7b0a7cd5b0f1",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: htmlspecialchars is useful when placing untrusted text into HTML.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Prepared statements separate SQL instructions from values.",
+        "id": "4ae4d98a-7dc1-4aa2-9b6c-1cea7e2b9275",
+        "options": [
+          "Prepared statements",
+          "SQL concatenation",
+          "Ignoring input"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "PHP configuration flags alone are not a sufficient security boundary.",
+        "id": "0a34ce24-3f59-4f4c-8c44-c646bc472561",
+        "options": [
+          "Use a strongly isolated sandbox",
+          "Run it in FastAPI",
+          "Disable all validation"
+        ],
+        "position": 4,
+        "prompt": "What should be done before running arbitrary PHP?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Loops and Iteration knowledge check"
+  },
+  "slug": "07-loops-and-iteration",
+  "syntax_reference_ids": [],
+  "title": "Loops and Iteration",
+  "translation": {
+    "english_available": true,
+    "english_length": 3209,
+    "myanmar_available": true,
+    "myanmar_length": 135
+  }
+}

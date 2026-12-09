@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "using System;\n\nstring? input = null;\nvar safe = input ?? \"validated default\";\nConsole.WriteLine(safe);",
+      "description": "Read-only C# example for a supported .NET SDK. Expected result: Typed .NET example",
+      "filename": "Program.cs",
+      "id": "a0e21d68-c2a3-4571-a236-a96463edad81",
+      "language": "csharp",
+      "lesson_id": "997e1d12-f9f5-47a7-9405-0131ae584c36",
+      "position": 1,
+      "title": "Database Providers: Testing and Security primary C# example"
+    },
+    {
+      "code": "string? value = null;\nConsole.WriteLine(value ?? \"safe default\");",
+      "description": "Read-only C# example for a supported .NET SDK. Expected result: safe default",
+      "filename": "Program.cs",
+      "id": "12bf87c2-7cab-4675-84b7-ac26bffc3b77",
+      "language": "csharp",
+      "lesson_id": "997e1d12-f9f5-47a7-9405-0131ae584c36",
+      "position": 2,
+      "title": "Database Providers: Testing and Security nullable check"
+    },
+    {
+      "code": "using System.Threading.Tasks;\nawait Task.CompletedTask;\nConsole.WriteLine(\"async boundary ready\");",
+      "description": "Read-only C# example for a supported .NET SDK. Expected result: async boundary ready",
+      "filename": "Program.cs",
+      "id": "79bb70b0-7c42-4db0-a095-e6b8cf2a080b",
+      "language": "csharp",
+      "lesson_id": "997e1d12-f9f5-47a7-9405-0131ae584c36",
+      "position": 3,
+      "title": "Database Providers: Testing and Security async boundary"
+    }
+  ],
+  "content_en": "Introduction\nDatabase Providers: Testing and Security introduces SQL Server and PostgreSQL boundaries; validation, diagnostics, authorization, and safe resource handling using modern C# and a supported .NET SDK.\n\nLearning objectives\n- Explain SQL Server and PostgreSQL boundaries; validation, diagnostics, authorization, and safe resource handling and identify its compile-time or runtime boundary.\n- Read and write C# with nullable awareness, explicit contracts, and safe failures.\n- Connect the example to APIs, databases, testing, security, and deployment choices.\n\nPrerequisites\nComplete Module 25 and the preceding C# lesson.\n\nChosen compatibility\nUse a supported .NET SDK documented by the project, enable nullable analysis and analyzers, and declare the target framework in the .csproj. Verify the exact SDK, ASP.NET Core, EF Core, and database-provider versions before running framework examples.\n\nDetailed theory\nFor Database Providers, validation, diagnostics, authorization, and safe resource handling. Begin with a typed contract and identify what the compiler can prove versus what runtime input can violate. Use the smallest .NET API that fits, add diagnostics and tests, and document SDK, target framework, package, database, and deployment compatibility.\n\nC# syntax\nType name = value;\nif (condition) { /* guarded operation */ }\n\nWorking code example\n```csharp\nusing System;\n\nstring? input = null;\nvar safe = input ?? \"validated default\";\nConsole.WriteLine(safe);\n```\n\nExpected output\nRun the example with `dotnet run` in a local project using the documented SDK. The shown input produces deterministic output.\n\nLine-by-line explanation\nThe using directive or project context supplies APIs. Declarations establish compile-time types. The central statement performs one focused operation, and the final statement exposes a result. Read compiler diagnostics from the first reported line before changing unrelated code.\n\nCompiler error explanation\nCommon diagnostics include assigning a value of the wrong type, possible null dereference, missing namespace/reference, and invalid overload arguments. Fix the underlying contract or guard instead of suppressing the warning globally.\n\nCommon mistakes\n- Running a project with an unsupported SDK or target framework.\n- Disabling nullable warnings instead of handling a possible null.\n- Blocking on async work with .Result or .Wait in server code.\n- Building SQL by concatenation or logging secrets and tokens.\n\nBest practices\nEnable nullable reference types, use analyzers, prefer immutable records where appropriate, validate external input, use parameterized SQL, dispose resources with using, add cancellation and timeouts, test behavior, and document runtime compatibility.\n\nSecurity considerations\nNever execute arbitrary C# inside FastAPI workers. A runner must isolate processes, network, filesystem, CPU, memory, output, concurrency, and cleanup. Enforce authentication and authorization server-side and keep secrets outside source code.\n\nPractice exercises\n- Easy: reproduce the example and introduce one intentional compiler error.\n- Medium: fix it without suppressing the diagnostic.\n- Challenge: add validation, cancellation, or a database boundary appropriate to the topic.\nHints: identify what the compiler proves, what runtime input can violate, and where the boundary should validate.\nGuided solution: run `dotnet build`, fix the first diagnostic, then add a focused test for the failure case.\n\nQuiz\n1. What should be enabled for null analysis? Nullable reference types.\n2. True or false: the client may decide whether a server request is authorized. False.\n3. Which SQL approach is recommended? Parameterized commands.\n4. What must a code runner isolate? Process, network, filesystem, and resources.\n\nSummary\nYou can now explain SQL Server and PostgreSQL boundaries; validation, diagnostics, authorization, and safe resource handling, interpret C# diagnostics, and separate compile-time checks from runtime validation.\n\nNext lesson\nDatabase Providers: Project Workshop\n",
+  "content_file": "lessons/26-database-providers-testing-and-security.json",
+  "content_mm": "Database Providers: Testing and Security ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nDatabase Providers ၏ Testing and Security တွင် SQL Server and PostgreSQL boundaries ကို typed contract၊ runtime validation၊ testing၊ security နှင့် deployment အမြင်ဖြင့် လေ့လာပါမည်။\n\n```csharp\nusing System;\n\nstring? input = null;\nvar safe = input ?? \"validated default\";\nConsole.WriteLine(safe);\n```",
+  "course_id": "f325565d-0623-4dc8-8b3a-48950f3fb559",
+  "course_slug": "csharp",
+  "description": "For Database Providers, validation, diagnostics, authorization, and safe resource handling. Begin with a typed contract and identify what the compiler can prove versus what runtime input can violate. Use the smallest .NET API that fits, add diagnostics and tests, and document SDK, target framework, package, database, and deployment compatibility.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "997e1d12-f9f5-47a7-9405-0131ae584c36",
+  "module_id": "6feec31c-f892-4dde-9ad8-cfbc6f8481ed",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the type, runtime, security, and compatibility decisions before retrying missed concepts.",
+    "id": "76c2623c-560e-428c-b601-e6ffe5193183",
+    "questions": [
+      {
+        "explanation": "Compiler analysis is useful when contracts and runtime validation are both respected.",
+        "id": "c3629cc2-0da4-4724-bd0a-2cf550a0b6df",
+        "options": [
+          "Nullable analysis and explicit contracts",
+          "Suppressing all warnings",
+          "Trusting client flags"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports SQL Server and PostgreSQL boundaries; validation, diagnostics, authorization, and safe resource handling?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Blocking can cause poor throughput and deadlocks; await asynchronously with cancellation.",
+        "id": "043b0ab8-a523-479f-928a-ec4f86c145e1",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: async server code should block on .Result by default.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Parameters keep values separate from SQL instructions.",
+        "id": "a5c39ba4-3fe0-416a-aed4-07224c3de761",
+        "options": [
+          "Parameterized commands",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Declared compatibility makes builds repeatable.",
+        "id": "015c764a-7a12-46c4-ac83-80ad2015b861",
+        "options": [
+          "SDK and package compatibility",
+          "Only a logo",
+          "No version information"
+        ],
+        "position": 4,
+        "prompt": "What should be documented for framework lessons?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Database Providers: Testing and Security knowledge check"
+  },
+  "slug": "26-database-providers-testing-and-security",
+  "syntax_reference_ids": [],
+  "title": "Database Providers: Testing and Security",
+  "translation": {
+    "english_available": true,
+    "english_length": 4045,
+    "myanmar_available": true,
+    "myanmar_length": 386
+  }
+}

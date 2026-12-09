@@ -1,0 +1,89 @@
+{
+  "code_examples": [
+    {
+      "code": "records = [\n    {'order_id': 1, 'region': 'North', 'revenue': 1200},\n    {'order_id': 2, 'region': 'South', 'revenue': 900},\n]\nprint(records[0]['region'])",
+      "description": "Synthetic-data example. Hosted arbitrary Python and SQL execution is disabled.",
+      "filename": "analysis.py",
+      "id": "1870639a-ab58-4671-ba67-101b9327b217",
+      "language": "python",
+      "lesson_id": "bec57bc4-baad-4171-9ed5-804069801305",
+      "position": 1,
+      "title": "Data Literacy and Synthetic Sources example"
+    }
+  ],
+  "content_en": "Introduction\nData Literacy and Synthetic Sources introduces provenance, grain, fields, and responsible interpretation using synthetic, documented data.\n\nLearning objectives\n- Define the business question, grain, metric, and limitation for provenance, grain, fields, and responsible interpretation.\n- Apply a reproducible analysis step with Python, SQL, or spreadsheet reasoning.\n- Interpret results without confusing correlation with causation.\n\nPrerequisites\nBasic computer skills and a willingness to inspect data.\n\nBusiness problem\nAn analyst must answer a narrow stakeholder question with evidence while making the dataset, time period, assumptions, and limitations visible.\n\nSample dataset\nThis lesson uses a small synthetic sales dataset with region, order_id, revenue, and order_date fields. It is for education only and is not real customer data.\n\nAnalysis methodology\nDefine the question, inspect row grain and missing values, clean only with documented rules, calculate a verified measure, visualize when useful, and write an interpretation with uncertainty.\n\nDetailed theory\nData literacy means asking what one row represents, where a field came from, when it was collected, and what is missing. This course uses small synthetic datasets for practice; they are not evidence about real customers or markets. Correlation is not causation, and a source note belongs beside every meaningful result.\n\nPython / SQL / Excel example\n```python\nrecords = [\n    {'order_id': 1, 'region': 'North', 'revenue': 1200},\n    {'order_id': 2, 'region': 'South', 'revenue': 900},\n]\nprint(records[0]['region'])\n```\n\nSyntax and formulas\n```text\nrow['field']\nsource -> collection time -> validation -> analysis\n```\n\nExpected results\nThe example produces deterministic output from synthetic rows. Recalculate after changing the sample and check row counts, totals, and grouping grain.\n\nData visualization\nUse a labelled bar chart for category totals or a line chart for ordered dates. Include units, a meaningful title, and a source note; never use visual decoration to imply a larger effect.\n\nStep-by-step explanation\n1. Load or define the documented sample rows.\n2. Inspect field names, types, missing values, and duplicate keys.\n3. Apply one transparent transformation or aggregate.\n4. Compare the result with the question and state what it cannot prove.\n\nInterpretation of findings\nThe result describes this synthetic sample only. It does not establish causation, generalize to an unseen population, or justify a business decision without additional context.\n\nCommon mistakes\n- Changing the row grain during a join or aggregation without checking counts.\n- Presenting synthetic practice data as a real-world finding.\n- Omitting units, date ranges, denominators, or missing-value treatment.\n- Treating a correlation or chart pattern as proof of cause.\n\nBest practices\nKeep raw data immutable, document transformations, use parameterized read-only SQL, pin Python packages, validate file uploads, and make charts accessible with text summaries.\n\nSecurity considerations\nThe lab uses synthetic in-memory data. It does not connect to production databases or execute arbitrary SQL/Python. Never place credentials in notebooks, uploaded files, formulas, or client-side code.\n\nPractice exercises\n- Easy: reproduce the total and label its unit and time period.\n- Medium: group the sample by region and verify the row count before and after aggregation.\n- Challenge: add a limitation, a validation check, and a chart specification without claiming causation.\nHint: write down the grain and denominator before writing the formula.\nGuided solution: inspect -> clean -> calculate -> validate -> visualize -> interpret.\n\nQuiz\n1. What should be defined before choosing a chart? The business question, grain, metric, and audience.\n2. True or false: correlation alone proves causation. False.\n3. Which SQL clause filters rows? WHERE.\n4. What should a synthetic dataset be labelled as? Educational practice data, not real evidence.\n\nSummary\nYou can now apply provenance, grain, fields, and responsible interpretation, document assumptions, and communicate a bounded finding.\n\nNext lesson\nContinue to the next lesson.\n",
+  "content_file": "lessons/01-data-literacy-and-synthetic-sources.json",
+  "content_mm": "Data Literacy and Synthetic Sources ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nData source၊ row grain၊ field meaning နှင့် synthetic dataset ဆိုသည်များကို ခွဲခြားနားလည်ပါ။",
+  "course_id": "ec645f85-af80-480d-853e-e1f453c94375",
+  "course_slug": "data-analysis",
+  "description": "Data literacy means asking what one row represents, where a field came from, when it was collected, and what is missing. This course uses small synthetic datasets for practice; they are not evidence about real customers or markets. Correlation is not causation, and a source note belongs beside every meaningful result.",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "bec57bc4-baad-4171-9ed5-804069801305",
+  "module_id": "d97f96f5-2f8a-46e7-925e-48278795c588",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the data-quality and interpretation guidance, then retry missed concepts.",
+    "id": "9f62064c-7a88-4d1d-9e81-01b6ba148eea",
+    "questions": [
+      {
+        "explanation": "Reproducible analysis makes assumptions and checks visible.",
+        "id": "3b15ff6a-0743-44a3-b81e-359feb0fc11e",
+        "options": [
+          "Document grain and validation",
+          "Hide assumptions",
+          "Use production credentials in a notebook"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports provenance, grain, fields, and responsible interpretation?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Charts describe patterns; causal claims require an appropriate design and evidence.",
+        "id": "e97ce7fd-117a-4d57-a12e-78d226d659fc",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a chart pattern by itself proves causation.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "WHERE limits rows before later grouping or ordering.",
+        "id": "fded60c4-b1be-4ffa-9fef-d9ef48be2e39",
+        "options": [
+          "WHERE",
+          "GROUP BY",
+          "ORDER BY"
+        ],
+        "position": 3,
+        "prompt": "Which SQL clause filters rows?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The course sample is created for practice and is not real-world evidence.",
+        "id": "61556bf3-f3c0-4085-ade5-2ad1d4adfa55",
+        "options": [
+          "Synthetic educational data",
+          "Verified customer data",
+          "Production data"
+        ],
+        "position": 4,
+        "prompt": "What is the correct label for the course sample?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Data Literacy and Synthetic Sources knowledge check"
+  },
+  "slug": "01-data-literacy-and-synthetic-sources",
+  "syntax_reference_ids": [],
+  "title": "Data Literacy and Synthetic Sources",
+  "translation": {
+    "english_available": true,
+    "english_length": 4191,
+    "myanmar_available": true,
+    "myanmar_length": 174
+  }
+}

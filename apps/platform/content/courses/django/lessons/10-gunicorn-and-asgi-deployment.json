@@ -1,0 +1,90 @@
+{
+  "code_examples": [
+    {
+      "code": "[Unit]\nDescription=Django web process\n[Service]\nExecStart=/srv/app/.venv/bin/gunicorn config.wsgi:application --bind 127.0.0.1:8000\nRestart=on-failure",
+      "description": "Expected output: The service manager starts Gunicorn and restarts it after a failure.\n\nRun only in an isolated local Django project.",
+      "filename": "deploy/codemaster.service",
+      "id": "55823d3b-9637-4856-8312-a4a2f28c3675",
+      "language": "python",
+      "lesson_id": "3870a0fb-6377-4285-9d4c-29a597848f67",
+      "position": 1,
+      "title": "Gunicorn and ASGI Deployment example"
+    }
+  ],
+  "content_en": "# Gunicorn and ASGI Deployment\n\n## Introduction\nGunicorn and ASGI Deployment covers WSGI/ASGI servers, workers, health checks, and graceful shutdown in a maintainable Django application.\n\n## Learning objectives\n- Explain the boundary and trade-offs of WSGI/ASGI servers, workers, health checks, and graceful shutdown.\n- Build the smallest useful example and verify its expected behavior.\n- Identify validation, authorization, and operational risks before shipping.\n\n## Prerequisites\nComplete the earlier lessons in Module 10, then verify the previous exercise.\n\n## Detailed theory\nDjango can run through WSGI for synchronous workloads and ASGI for async-capable deployments. The process manager or container should own restarts, while the application exposes a lightweight health check. Tune worker count from measured CPU, memory, and request behavior; do not copy a universal number.\n\n## Core concepts\nThe framework feature is a boundary, not a substitute for domain rules. Keep inputs explicit, make server-side decisions authoritative, and record the assumptions that make the example reproducible.\n\n## Syntax and usage\n```text\ngunicorn config.wsgi:application --bind 0.0.0.0:8000\ndaphne -b 0.0.0.0 -p 8000 config.asgi:application\n```\n\n## Practical code example\nFile: `deploy/codemaster.service`\n```python\n[Unit]\nDescription=Django web process\n[Service]\nExecStart=/srv/app/.venv/bin/gunicorn config.wsgi:application --bind 127.0.0.1:8000\nRestart=on-failure\n```\n\n## Setup and run\nUse an isolated virtual environment, install the project's pinned dependencies, and run `python manage.py check` before exercising the example. Use a disposable test database; never paste production credentials into a lesson or terminal.\n\n## Expected output\nThe service manager starts Gunicorn and restarts it after a failure.\n\n## Line-by-line explanation\n1. The first step establishes the Django boundary or input used by the example.\n2. The middle statements apply the feature and keep the decision explicit.\n3. The final statement returns, stores, or verifies the result described above.\nRead the first traceback line that points to your code when the result differs.\n\n## Common mistakes\n- Trusting browser-supplied identity, role, or publication fields.\n- Skipping CSRF, validation, authorization, or bounded query results.\n- Running outside the virtual environment or mixing local and production settings.\n\n## Best practices\n- Prefer named URLs, explicit allowlists, server-side authorization, and focused tests.\n- Measure database behavior before adding indexes, caches, or async complexity.\n- Keep secrets out of source, logs, examples, images, and uploaded files.\n\n## Practical exercises\nWrite a local service definition with a non-root user, bounded environment, health endpoint, and graceful restart.\n\n## Homework\nDocument readiness, liveness, timeout, and rollback behavior for one deployment.\n\n## Knowledge quiz\n1. What is the main responsibility of the feature in this lesson? Explain it using the example above.\n2. Which trust boundary must be validated before the feature is used?\n3. True or false: a hidden UI control is sufficient server-side authorization. (Answer: False.)\n\n## Related references\n- Django documentation: https://docs.djangoproject.com/\n- Django security topics: https://docs.djangoproject.com/en/stable/topics/security/\n- Use the project's installed Django version and review release notes before copying an API.\n\n## Lesson summary\nYou can now apply WSGI/ASGI servers, workers, health checks, and graceful shutdown, verify the output, and describe the security and operational boundary.\n\n## Next lesson\nContinue to the next lesson in this module.\n",
+  "content_file": "lessons/10-gunicorn-and-asgi-deployment.json",
+  "content_mm": "# Gunicorn and ASGI Deployment\n\n## မိတ်ဆက်\nဤသင်ခန်းစာတွင် Django ကို synchronous workload အတွက် WSGI နှင့် async-capable deployment အတွက် ASGI ဖြင့် run နိုင်သည်။ Worker count ကို CPU/memory/request behavior တိုင်းတာပြီး သတ်မှတ်ပါ။ Health check နှင့် graceful shutdown ထားပါ။ ကို Django application အတွင်း လက်တွေ့လေ့လာပါမည်။\n\n## လေ့လာရမည့် ရည်မှန်းချက်များ\n- Django ကို synchronous workload အတွက် WSGI နှင့် async-capable deployment အတွက် ASGI ဖြင့် run နိုင်သည်။ Worker count ကို CPU/memory/request behavior တိုင်းတာပြီး သတ်မှတ်ပါ။ Health check နှင့် graceful shutdown ထားပါ။ ၏ အဓိပ္ပါယ်နှင့် boundary ကို ရှင်းပြနိုင်ရန်။\n- ဥပမာကို isolated environment တွင် run ပြီး result စစ်နိုင်ရန်။\n- Validation၊ authorization နှင့် production risk များကို ခွဲခြားနိုင်ရန်။\n\n## လိုအပ်သော ကြိုတင်သိထားရမည့်အရာ\nယခင် Django lesson များနှင့် Python၊ terminal အခြေခံများကို ပြန်လည်လေ့လာထားပါ။\n\n## အသေးစိတ်သီအိုရီ\nDjango ကို synchronous workload အတွက် WSGI နှင့် async-capable deployment အတွက် ASGI ဖြင့် run နိုင်သည်။ Worker count ကို CPU/memory/request behavior တိုင်းတာပြီး သတ်မှတ်ပါ။ Health check နှင့် graceful shutdown ထားပါ။\n\n## အဓိကအယူအဆများ\nFramework feature သည် domain rule ကို အစားမထိုးပါ။ Input ကို စစ်ဆေးပြီး server-side ဆုံးဖြတ်ချက်ကို authoritative ထားကာ assumptions များကို မှတ်တမ်းတင်ပါ။\n\n## Syntax နှင့် အသုံးပြုပုံ\nExecutable keywords၊ Django API နှင့် CLI command များကို မူရင်းအတိုင်း ထားပါသည်။\n```text\ngunicorn config.wsgi:application --bind 0.0.0.0:8000\ndaphne -b 0.0.0.0 -p 8000 config.asgi:application\n```\n\n## လက်တွေ့ code ဥပမာ\nFile: `deploy/codemaster.service`\n```python\n[Unit]\nDescription=Django web process\n[Service]\nExecStart=/srv/app/.venv/bin/gunicorn config.wsgi:application --bind 127.0.0.1:8000\nRestart=on-failure\n```\n\n## Setup နှင့် run\nVirtual environment သီးခြားဖန်တီးပြီး project ၏ pinned dependencies ကို install လုပ်ပါ။ `python manage.py check` ကို အရင် run လုပ်ပါ။ Production credential များကို lesson သို့ မထည့်ပါနှင့်။\n\n## မျှော်မှန်းရလဒ်\nThe service manager starts Gunicorn and restarts it after a failure.\n\n## Code ရှင်းလင်းချက်\nအစပိုင်းတွင် Django boundary သို့မဟုတ် input ကို သတ်မှတ်သည်။ အလယ်ပိုင်းတွင် feature ကို အသုံးပြုပြီး ဆုံးဖြတ်ချက်ကို ရှင်းလင်းစွာထားသည်။ နောက်ဆုံးတွင် result ကို ပြန်ပေး သို့မဟုတ် စစ်ဆေးသည်။ Error ဖြစ်ပါက ကိုယ်ရေးထားသော code ကိုညွှန်ပြသော ပထမဆုံး traceback ကို ဖတ်ပါ။\n\n## အများဆုံးမှားတတ်သောအချက်များ\n- Browser မှပို့သော identity၊ role သို့မဟုတ် publication field ကို ယုံခြင်း။\n- CSRF၊ validation၊ authorization သို့မဟုတ် query limit မထည့်ခြင်း။\n- Virtual environment မဖွင့်ဘဲ command run ခြင်း။\n\n## ကောင်းမွန်သောနည်းလမ်းများ\n- Named URL၊ explicit allowlist၊ server-side authorization နှင့် focused test သုံးပါ။\n- Index၊ cache သို့မဟုတ် async complexity မထည့်မီ အမှန်တကယ် တိုင်းတာပါ။\n- Secret များကို source၊ log၊ example နှင့် upload file ထဲ မထားပါနှင့်။\n\n## လက်တွေ့လေ့ကျင့်ခန်း\nWrite a local service definition with a non-root user, bounded environment, health endpoint, and graceful restart.\n\n## အိမ်စာ\nDocument readiness, liveness, timeout, and rollback behavior for one deployment.\n\n## အသိပညာစစ်ဆေးရန်\n1. ဤ lesson မှ feature ၏ အဓိကတာဝန်ကို ဥပမာဖြင့် ရှင်းပြပါ။\n2. Feature ကို အသုံးမပြုမီ ဘယ် trust boundary ကို စစ်ရမလဲ။\n3. UI control ကို ဖျောက်ထားရုံဖြင့် server-side authorization ပြည့်စုံသည်။ (အဖြေ: မမှန်ပါ။)\n\n## ဆက်စပ်ရည်ညွှန်းချက်များ\n- Django documentation: https://docs.djangoproject.com/\n- Django security topics: https://docs.djangoproject.com/en/stable/topics/security/\n- Project ထဲတွင် install လုပ်ထားသော Django version နှင့် release notes ကို စစ်ပါ။\n\n## သင်ခန်းစာအနှစ်ချုပ်\nDjango ကို synchronous workload အတွက် WSGI နှင့် async-capable deployment အတွက် ASGI ဖြင့် run နိုင်သည်။ Worker count ကို CPU/memory/request behavior တိုင်းတာပြီး သတ်မှတ်ပါ။ Health check နှင့် graceful shutdown ထားပါ။ ကို လက်တွေ့အသုံးပြုပြီး output၊ security နှင့် operational boundary ကို ရှင်းပြနိုင်ပါပြီ။\n\n## နောက် lesson\nနောက် lesson သို့ ဆက်လက်လေ့လာပါ။\n",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "WSGI/ASGI servers, workers, health checks, and graceful shutdown",
+  "duration_minutes": 45,
+  "exercises": [
+    {
+      "description_en": "Write a local service definition with a non-root user, bounded environment, health endpoint, and graceful restart.",
+      "description_mm": "Django ကို synchronous workload အတွက် WSGI နှင့် async-capable deployment အတွက် ASGI ဖြင့် run နိုင်သည်။ Worker count ကို CPU/memory/request behavior တိုင်းတာပြီး သတ်မှတ်ပါ။ Health check နှင့် graceful shutdown ထားပါ။ ကို isolated Django project ထဲတွင် လက်တွေ့လေ့ကျင့်ပါ။",
+      "difficulty": "intermediate",
+      "id": "d942b04d-6485-4b1a-ae10-f6296d202d20",
+      "language": "python",
+      "lesson_id": "3870a0fb-6377-4285-9d4c-29a597848f67",
+      "slug": "django-10-gunicorn-and-asgi-deployment-practice",
+      "starter_code": "# Implement the exercise in an isolated Django project.\n",
+      "tests": [],
+      "title": "Gunicorn and ASGI Deployment practice"
+    }
+  ],
+  "id": "3870a0fb-6377-4285-9d4c-29a597848f67",
+  "module_id": "abcb3905-5d38-449c-9bea-63c1ab13a9de",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the lesson and verify the trust boundary before retrying.",
+    "id": "a94ccd6b-e4b3-4519-9b99-872bd82ac43d",
+    "questions": [
+      {
+        "explanation": "Django features still need explicit validation, authorization, and tests.",
+        "id": "ed69d65d-d2c0-432e-935c-d8e17feb1822",
+        "options": [
+          "Validate input and enforce the server-side boundary",
+          "Trust every browser field",
+          "Skip tests"
+        ],
+        "position": 1,
+        "prompt": "Which practice is most important when applying WSGI/ASGI servers, workers, health checks, and graceful shutdown?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is the evidence for this lesson's local example.",
+        "id": "d320f403-56fb-4077-8af4-c9c1994ea95c",
+        "options": [
+          "The service manager starts Gunicorn and restarts it after a failure.",
+          "A production database deletion",
+          "A secret printed to logs"
+        ],
+        "position": 2,
+        "prompt": "What should a learner verify after running the example?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "a56e9d28-6f2b-4eee-84f8-cc17530867f2",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "A hidden UI control is sufficient server-side authorization.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Gunicorn and ASGI Deployment knowledge check"
+  },
+  "slug": "10-gunicorn-and-asgi-deployment",
+  "syntax_reference_ids": [],
+  "title": "Gunicorn and ASGI Deployment",
+  "translation": {
+    "english_available": true,
+    "english_length": 3665,
+    "myanmar_available": true,
+    "myanmar_length": 3908
+  }
+}

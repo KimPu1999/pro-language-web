@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "# EC2 Scaling & Load Balancing — Implementation Patterns\naws elbv2 describe-load-balancers --page-size 5 --query 'LoadBalancers[].[LoadBalancerName,State.Code]'\n# Inspect output only; do not paste credentials or account data here.",
+      "description": "Read-only educational example. The platform does not execute AWS commands or access learner accounts.",
+      "filename": "aws-model.sh",
+      "id": "92637c45-2c5b-43a7-821b-5ddfe83414da",
+      "language": "bash",
+      "lesson_id": "e54c2902-8d9d-454e-b64e-9e6df51be6b3",
+      "position": 1,
+      "title": "Scaling and Load Balancing: Implementation Patterns — read-only model"
+    },
+    {
+      "code": "response = {\"service\": 'Scaling and Load Balancing: Implementation Patterns', \"observed\": \"record locally and redact identifiers\"}\nprint(response)",
+      "description": "Read-only educational example. The platform does not execute AWS commands or access learner accounts.",
+      "filename": "aws_model.py",
+      "id": "56c728bf-ea14-453d-856a-95b801c70433",
+      "language": "python",
+      "lesson_id": "e54c2902-8d9d-454e-b64e-9e6df51be6b3",
+      "position": 2,
+      "title": "Scaling and Load Balancing: Implementation Patterns — Python response model"
+    },
+    {
+      "code": "identity: approved temporary access\nregion: confirmed\nbudget: reviewed\ncleanup_owner: assigned",
+      "description": "Read-only educational example. The platform does not execute AWS commands or access learner accounts.",
+      "filename": "verification.txt",
+      "id": "58778112-19e8-4156-b1e3-b81683420285",
+      "language": "text",
+      "lesson_id": "e54c2902-8d9d-454e-b64e-9e6df51be6b3",
+      "position": 3,
+      "title": "Scaling and Load Balancing: Implementation Patterns — verification checklist"
+    }
+  ],
+  "content_en": "Introduction\nScaling and Load Balancing: Implementation Patterns introduces health checks, target groups, and horizontal scaling; repeatable configuration and integration patterns using a provider-neutral mental model and AWS terminology. This is an educational, read-only lesson; no AWS resource is created by the platform.\n\nLearning objectives\n- Explain health checks, target groups, and horizontal scaling; repeatable configuration and integration patterns in your own words.\n- Identify the security, reliability, and cost decisions involved.\n- Verify assumptions with documentation rather than fabricated account data.\n\nPrerequisites\nComplete the earlier lessons in Module 8.\n\nAWS service overview\nAWS services are building blocks with different management boundaries, failure modes, permissions, and pricing. Confirm the current service documentation and Region availability before applying an example.\n\nArchitecture diagram\nrequirements -> identity and network boundary -> AWS service -> logs, alerts, backup, and cleanup owner\n\nConsole walkthrough\nOpen the relevant AWS console only in your own account, confirm the account alias and Region, inspect the read-only overview, and record the setting you intend to verify. Do not share screenshots containing account identifiers or secrets.\n\nAWS CLI example\n```bash\n# EC2 Scaling & Load Balancing — Implementation Patterns\naws elbv2 describe-load-balancers --page-size 5 --query 'LoadBalancers[].[LoadBalancerName,State.Code]'\n# Inspect output only; do not paste credentials or account data here.\n```\nThe command/output is an example. CodeMaster Academy does not execute it, access your AWS account, or display live account data.\n\nIAM permissions required\nUse the narrowest read-only permission needed for local inspection. Prefer a temporary role or approved identity provider. Never paste access keys, session tokens, or root credentials into the website.\n\nHands-on lab\nCreate a paper design or local checklist for health checks, target groups, and horizontal scaling; repeatable configuration and integration patterns. Mark the identity, public/private boundary, logging, budget, verification, and cleanup owner. This lab is simulation/read-only and does not provision AWS infrastructure.\n\nExpected results and verification\nYou can explain the design, name the assumptions, identify the evidence needed, and state what would prove the result. Any displayed output is illustrative, not a live result.\n\nSecurity considerations\nUse MFA for privileged access, least privilege, encryption where appropriate, private networking by default, HTTPS, and redacted logs. Do not treat a client-side UI restriction as authorization.\n\nCost considerations\nAWS infrastructure may incur charges. Check current regional pricing, quotas, budgets, and free-tier terms before creating anything; free learning content does not make AWS usage universally free.\n\nCleanup instructions\nNo resource is created by this lesson. If you run an example locally in your account, list what was created, remove it deliberately, verify dependent resources, and review billing after cleanup.\n\nTroubleshooting\nIf a command fails, confirm the selected profile, Region, permission boundary, resource identifiers, service availability, and current AWS documentation. Never solve an AccessDenied error by attaching AdministratorAccess blindly.\n\nExercises\n- Easy: summarize the service boundary and identify one read-only check.\n- Medium: draw the data flow and mark public/private components.\n- Challenge: compare two designs and document security, availability, and cost trade-offs.\n\nQuiz\n1. Should example output be treated as live account data? No; it is illustrative.\n2. What is the safest default for credentials? Temporary, least-privilege access outside this platform.\n3. What must every lab include? Verification, cost warning, and cleanup.\n\nMini project\nWrite a one-page architecture decision record for Scaling and Load Balancing: Implementation Patterns, including assumptions, controls, estimated cost risks, and a rollback/cleanup plan.\n\nSummary\nYou can now reason about health checks, target groups, and horizontal scaling; repeatable configuration and integration patterns without confusing an architecture model with a deployed AWS resource.\n\nNext lesson\nContinue to the next AWS foundation.",
+  "content_file": "lessons/09-scaling-and-load-balancing-implementation-patterns.json",
+  "content_mm": "Scaling and Load Balancing: Implementation Patterns ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nScaling and Load Balancing ၏ Implementation Patterns ကို လေ့လာပြီး identity၊ security၊ reliability၊ cost နှင့် cleanup ဆုံးဖြတ်ချက်များကို မှတ်တမ်းတင်ပါ။\n\nAWS resource များကို platform က မဖန်တီးပါ။ Cost နှင့် cleanup ကို အမြဲစစ်ဆေးပါ။",
+  "course_id": "2358692f-930e-4674-893b-e98c83630153",
+  "course_slug": "aws",
+  "description": "Study repeatable configuration and integration patterns for Scaling and Load Balancing. Map the service or architecture boundary, the identity that would be used, the expected evidence, the failure modes, and the cost or cleanup decision before considering a real AWS change.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "e54c2902-8d9d-454e-b64e-9e6df51be6b3",
+  "module_id": "afc7df66-2a54-4b64-983a-45bdf4d2b088",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the security, cost, verification, and cleanup notes.",
+    "id": "1c699562-042b-416b-950b-f2fefb5f91cd",
+    "questions": [
+      {
+        "explanation": "Reviewable evidence should come from an authorized environment and be redacted.",
+        "id": "aca7614f-e99e-4579-a4ad-35dab082a112",
+        "options": [
+          "Documented read-only inspection",
+          "A fabricated account screenshot",
+          "A shared root key"
+        ],
+        "position": 1,
+        "prompt": "Which evidence is appropriate when reviewing health checks, target groups, and horizontal scaling; repeatable configuration and integration patterns?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "AWS usage can incur charges; pricing and cleanup must be checked.",
+        "id": "0974b5ea-39da-4cdd-b3e6-d4a50e917889",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: free course content makes every AWS resource free.",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Cost and identity guardrails belong before provisioning.",
+        "id": "9df976dd-4432-49aa-b6ff-85fcc228b1a4",
+        "options": [
+          "Set a budget and understand cleanup",
+          "Paste credentials into the browser",
+          "Skip permissions review"
+        ],
+        "position": 3,
+        "prompt": "What should happen before a chargeable lab?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The platform never executes commands against learner accounts.",
+        "id": "0bb4dd49-758d-4634-85fa-21fe4c57f80a",
+        "options": [
+          "Only in an explicitly authorized local workflow",
+          "Inside the API worker",
+          "With root credentials"
+        ],
+        "position": 4,
+        "prompt": "Where should untrusted cloud commands run?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Scaling and Load Balancing: Implementation Patterns knowledge check"
+  },
+  "slug": "09-scaling-and-load-balancing-implementation-patterns",
+  "syntax_reference_ids": [],
+  "title": "Scaling and Load Balancing: Implementation Patterns",
+  "translation": {
+    "english_available": true,
+    "english_length": 4321,
+    "myanmar_available": true,
+    "myanmar_length": 332
+  }
+}

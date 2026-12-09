@@ -1,0 +1,112 @@
+{
+  "code_examples": [
+    {
+      "code": "stat sample\ndf -T\n# use a disposable directory for writes",
+      "description": "Safe example for RAID and Failure Domains; capture actual output in an isolated environment.",
+      "filename": "raid-and-failure-domains.sh",
+      "id": "1d548f39-eaf5-4864-99a9-277a6a458cfa",
+      "language": "bash",
+      "lesson_id": "d624c831-6c12-469c-a2be-34df7ff114bc",
+      "position": 1,
+      "title": "RAID and Failure Domains example"
+    },
+    {
+      "code": "Verify assumptions, platform/version, state transitions, invariants, failure behavior, actual output, and cleanup.",
+      "description": "Safe verification checklist; use a disposable VM or emulator for privileged experiments.",
+      "filename": "verification.txt",
+      "id": "b14c58f2-99bb-48b9-9f52-06da64b4b2cf",
+      "language": "text",
+      "lesson_id": "d624c831-6c12-469c-a2be-34df7ff114bc",
+      "position": 2,
+      "title": "RAID and Failure Domains verification checklist"
+    }
+  ],
+  "content_en": "Introduction\nRAID and Failure Domains develops practical understanding of raid and failure domains within Storage Engineering.\n\nLearning objectives\n- Explain the abstraction, state, and ownership model behind raid and failure domains.\n- Trace its kernel or systems boundary and identify a failure mode.\n- Verify behavior with a safe, reproducible observation.\n\nPrerequisites\nComplete the preceding lesson in this module, basic C or command-line work, and safe lab practice.\n\nDetailed theory\nRaid and failure domains is a contract between programs, the operating system, and hardware. A professional design names the resource owner, validates inputs at the boundary, preserves invariants, handles partial or failed operations, and emits enough evidence to diagnose a fault. The same concept can be simulated in memory before it is attempted in a disposable VM.\n\nArchitecture explanation\napplication -> API/system call -> kernel subsystem -> resource or device -> observable result\n\nTerminology\n- Boundary: where authority, validation, or trust changes.\n- Invariant: a property that must remain true across transitions.\n- Backpressure: limiting producers when consumers or resources are full.\n\nPractical demonstration (bash)\n```bash\nstat sample\ndf -T\n# use a disposable directory for writes\n```\n\nExpected output\nMetadata and storage observations are recorded without host mutation. Exact identifiers and timings vary by platform; record actual output and environment instead of inventing results.\n\nStep-by-step explanation\n1. Define the resource, input, and safety boundary.\n2. Run the smallest deterministic or read-only example.\n3. Trace state, ownership, ordering, and permission checks.\n4. Compare observed behavior with the contract.\n5. Test one failure path and document cleanup.\n\nCommon mistakes\n- Assuming one Linux implementation or scheduler policy is universal.\n- Ignoring partial I/O, races, stale state, permissions, or resource limits.\n- Running privileged or destructive commands on a host OS.\n\nDebugging guidance\nCheck platform/version, arguments, permissions, resource state, logs, and the smallest reproducer. Use sanitizers for C, deterministic traces for simulators, and QEMU/xv6 or a disposable Linux VM for kernel and isolation labs.\n\nSecurity considerations\nDo not execute arbitrary student commands in the API process or modify the student's host operating system. Keep credentials out of code and logs. Use least privilege, bounded inputs, snapshots, and explicit teardown.\n\nExercise\nCreate a small, reviewable experiment for raid and failure domains. Define inputs, state transitions, expected behavior, one failure case, and cleanup. Use a disposable VM/emulator whenever the experiment can affect kernel, storage, device, or namespace state.\n\nHomework\nWrite an evidence report with architecture, assumptions, observed output, one failure case, and a rollback or cleanup plan.\n\nQuiz\nWhich practice makes this lesson trustworthy?\nOptions: validated, observable, isolated experiment; bypassing checks; relying on an unverified guess\nCorrect answer: validated, observable, isolated experiment\nExplanation: Systems results require a defined boundary, evidence, and safe recovery.\n\nKey takeaways\n- Raid and failure domains has a measurable contract and failure behavior.\n- Invariants, least privilege, and bounded resources reduce risk.\n- Reproducible evidence is more useful than an unsupported claim.\n\nNext lesson\nChecksums and Data Integrity\n\n\nSyntax and command notes\nUse the smallest valid syntax for RAID and Failure Domains; validate arguments, handle errors, and preserve cleanup boundaries.\n\nRelevant algorithms\nTrace RAID and Failure Domains as a state machine. Compare FIFO with a fair or priority policy where applicable, and record queue length, service time, failures, invariants, and cleanup state.\n\nPractical lab\nObjective: verify RAID and Failure Domains in a repeatable lab. Record tool versions, run the smallest example, capture stdout/stderr, vary one input, verify the invariant, then remove temporary state or destroy the VM snapshot. Troubleshoot permissions, limits, logs, and the exact command before changing multiple variables.\n\nBest practices\nPrefer least privilege, deterministic inputs, bounded resources, explicit ownership, reproducible tests, and disposable environments for risky experiments.\n\nAnswer explanation\nThe safe answer defines the boundary, records evidence, preserves invariants, and leaves a recovery path; unsafe alternatives hide failures or create unnecessary risk.",
+  "content_file": "lessons/21-raid-and-failure-domains.json",
+  "content_mm": "RAID and Failure Domains\n\nရည်ရွယ်ချက်\nRAID and Failure Domains ကို systems engineering အမြင်ဖြင့် လေ့လာပါမည်။\n\nလေ့ကျင့်ခန်း\nCreate a small, reviewable experiment for raid and failure domains. Define inputs, state transitions, expected behavior, one failure case, and cleanup. Use a disposable VM/emulator whenever the experiment can affect kernel, storage, device, or namespace state.\n\nQuiz\nမှန်ကန်သောနည်းလမ်းမှာ validated၊ observable၊ isolated experiment ဖြစ်သည်။\n\nHost OS ကို မပြုပြင်ဘဲ VM/QEMU/xv6 ထဲတွင်သာ အဆင့်မြင့် lab များ ပြုလုပ်ပါ။\n\nလေ့ကျင့်ခန်းနှင့် Quiz\nInput ကို validate လုပ်ပြီး actual output ကို မှတ်တမ်းတင်ပါ။ အဖြေများကို reviewer စစ်ဆေးပြီးမှ publish လုပ်ပါ။",
+  "course_id": "fb072486-7549-4910-8986-f98211e18baf",
+  "course_slug": "operating-systems",
+  "description": "RAID and Failure Domains — Storage Engineering",
+  "duration_minutes": 50,
+  "exercises": [
+    {
+      "description_en": "Create a small, reviewable experiment for raid and failure domains. Define inputs, state transitions, expected behavior, one failure case, and cleanup. Use a disposable VM/emulator whenever the experiment can affect kernel, storage, device, or namespace state.",
+      "description_mm": "RAID and Failure Domains ကို လုံခြုံသော lab ထဲတွင် လေ့ကျင့်ပါ။ RAID and Failure Domains ကို စစ်ဆေးပြီး cleanup လုပ်ပါ။",
+      "difficulty": "intermediate",
+      "id": "4f02fc31-6a0f-40bc-a2d0-5144cdf8a9d8",
+      "language": "bash",
+      "lesson_id": "d624c831-6c12-469c-a2be-34df7ff114bc",
+      "slug": "os-raid-and-failure-domains",
+      "starter_code": "",
+      "tests": [],
+      "title": "RAID and Failure Domains lab"
+    }
+  ],
+  "id": "d624c831-6c12-469c-a2be-34df7ff114bc",
+  "module_id": "093b809a-ff29-4074-9190-fd31b11630c9",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the contract, boundary, and failure behavior before continuing.",
+    "id": "8e415b4f-23a2-4146-9c97-d64ae1b60546",
+    "questions": [
+      {
+        "explanation": "The first option is the safe, evidence-based systems approach.",
+        "id": "56c241c5-4793-4421-a370-bb653089c70f",
+        "options": [
+          "A validated, observable treatment of raid and failure domains",
+          "Skip validation and trust the input",
+          "Change the host system first"
+        ],
+        "position": 1,
+        "prompt": "Which approach best demonstrates RAID and Failure Domains?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "OS behavior varies by implementation, configuration, and version.",
+        "id": "d83ab5c3-3a95-41da-b316-632b062b5091",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a single platform observation proves every operating system behaves identically.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Snapshots and isolated environments reduce host impact.",
+        "id": "11e7ba0a-d246-42ff-8cd4-67cfd7ea8673",
+        "options": [
+          "A disposable VM, emulator, or xv6 environment",
+          "The developer's primary host without a snapshot",
+          "An unknown production server"
+        ],
+        "position": 3,
+        "prompt": "Which lab boundary is safest for kernel, driver, or isolation experiments?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Reproducible evidence makes systems results reviewable.",
+        "id": "e098611c-1995-48d5-96d8-388f451ef8b3",
+        "options": [
+          "Inputs, environment, actual output, failure case, and cleanup evidence",
+          "Only an unsupported conclusion",
+          "A secret credential in logs"
+        ],
+        "position": 4,
+        "prompt": "What should a systems experiment record?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "RAID and Failure Domains knowledge check"
+  },
+  "slug": "21-raid-and-failure-domains",
+  "syntax_reference_ids": [],
+  "title": "RAID and Failure Domains",
+  "translation": {
+    "english_available": true,
+    "english_length": 4535,
+    "myanmar_available": true,
+    "myanmar_length": 675
+  }
+}

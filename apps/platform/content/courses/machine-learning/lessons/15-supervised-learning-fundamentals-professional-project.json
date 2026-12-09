@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass ModelEvidence:\n    metric: float\n    data_version: str\n    limitation: str\n\nevidence = ModelEvidence(0.0, \"synthetic-v1\", \"Educational example only\")\nprint(evidence)",
+      "description": "Synthetic-data ML example with explicit provenance and limitations. The Academy does not execute code.",
+      "filename": "lesson.py",
+      "id": "0f960142-cc3c-45bd-813c-0978402ebb06",
+      "language": "python",
+      "lesson_id": "ed1f6272-f5a9-4985-8101-bf34f5e96154",
+      "position": 1,
+      "title": "Supervised Learning Fundamentals: Professional project — python example"
+    },
+    {
+      "code": "data_version: synthetic-v1\nseed: 42\nmetric: documented\nproduction_ready: false",
+      "description": "Synthetic-data ML example with explicit provenance and limitations. The Academy does not execute code.",
+      "filename": "experiment.yaml",
+      "id": "56826519-c76e-4224-8499-2f5de8bf5dd8",
+      "language": "yaml",
+      "lesson_id": "ed1f6272-f5a9-4985-8101-bf34f5e96154",
+      "position": 2,
+      "title": "Supervised Learning Fundamentals: Professional project — yaml example"
+    }
+  ],
+  "content_en": "# Supervised Learning Fundamentals: Professional project\n\n## Introduction\nThis lesson develops a portfolio-ready ML engineering project applying supervised learning fundamentals as part of a professional, reproducible ML engineering workflow.\n\n## Prerequisites\nComplete the earlier modules and use an isolated Python environment with recorded package versions and synthetic or approved public data.\n\n## Learning objectives\n- Explain a portfolio-ready ML engineering project applying supervised learning fundamentals and its place in a production ML system.\n- Build a small, testable example with explicit data and evaluation boundaries.\n- Identify leakage, privacy, fairness, reliability, deployment, and rollback risks.\n\n## Detailed theory\nSupervised Learning Fundamentals: Professional project is useful only when the data contract, target or transformation, evaluation evidence, model version, operational owner, and limitations are explicit. Separate training, validation, and test evidence. A score, explanation, or health signal is evidence for a bounded question and does not guarantee safe real-world behavior.\n\n## Main workflow\nproblem -> approved data -> feature/target contract -> reproducible training -> evaluation -> review -> deployment -> monitoring -> rollback\n\n## Python example\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass ModelEvidence:\n    metric: float\n    data_version: str\n    limitation: str\n\nevidence = ModelEvidence(0.0, \"synthetic-v1\", \"Educational example only\")\nprint(evidence)\n```\n\n## Practical examples\n1. Reproduce the synthetic example with recorded Python and library versions.\n2. Change one input or parameter and predict the direction before running it.\n3. Add a schema, shape, metric, latency, or artifact-provenance assertion.\n\n## Expected output\nThe example should produce a small inspectable result related to a portfolio-ready ML engineering project applying supervised learning fundamentals. Verify assumptions, shape, direction, and evidence rather than inventing a metric or claiming production readiness.\n\n## Evaluation and data notes\nRecord source, license, row meaning, feature and target definitions, split strategy, seed, package lock, metric, subgroup behavior, uncertainty, and known limitations. Keep private records and secrets out of notebooks, logs, artifacts, and examples.\n\n## Common mistakes\n- Tuning on the final test set or fitting preprocessing outside the training boundary.\n- Confusing correlation, feature importance, or model output with causation.\n- Ignoring drift, class imbalance, temporal ordering, privacy, or human oversight.\n- Loading untrusted artifacts or deploying without health checks and rollback evidence.\n\n## Security and responsible ML\nUse approved data, least privilege, redacted logs, signed or provenance-tracked artifacts, dependency review, input validation, authorization, and explicit human review for consequential decisions. Document intended use, prohibited use, fairness limits, and incident response.\n\n## Practical exercise\nDesign a synthetic supervised learning fundamentals experiment with a baseline, validation plan, failure cases, monitoring signal, model card entry, and rollback owner. Use placeholders only.\n\n## Mini project\nAdd the concept to a reproducible ML service or notebook. Include tests for data contracts, a task-appropriate metric, error analysis, an experiment record, and one limitation that would block production release.\n\n## Summary\nYou can now apply professional project to supervised learning fundamentals with reproducible evidence, responsible-use boundaries, and an operational recovery plan.\n",
+  "content_file": "lessons/15-supervised-learning-fundamentals-professional-project.json",
+  "content_mm": "Supervised Learning Fundamentals: Professional project ကို a portfolio-ready ML engineering project applying supervised learning fundamentals အဖြစ် လေ့လာပါမည်။ Data contract၊ evaluation၊ reproducibility၊ privacy၊ fairness၊ monitoring နှင့် rollback evidence များကို ရှင်းလင်းစွာ မှတ်တမ်းတင်ပြီး synthetic/approved data ဖြင့်သာ လေ့ကျင့်ပါ။ Platform သည် untrusted code သို့မဟုတ် model artifact ကို မ run ပါ။",
+  "course_id": "4ca523a8-98bc-41d5-8856-7c9c5e1d9d60",
+  "course_slug": "machine-learning",
+  "description": "a portfolio-ready ML engineering project applying supervised learning fundamentals",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "ed1f6272-f5a9-4985-8101-bf34f5e96154",
+  "module_id": "94684548-12df-45aa-a437-2a74b108f64f",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review data contracts, evaluation evidence, responsible ML, and operations.",
+    "id": "c51d5661-e385-4013-a685-77ac2afe0cc1",
+    "questions": [
+      {
+        "explanation": "Professional ML work makes evidence and operational ownership visible.",
+        "id": "35ce4b13-369d-459b-818f-ba9b8d6ea9ed",
+        "options": [
+          "Data contract, evaluation, ownership, limitations, and recovery",
+          "Only the best score",
+          "A private credential in a notebook"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit in professional project?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Deployment also needs privacy, fairness, security, monitoring, authorization, and rollback evidence.",
+        "id": "5811e154-40a1-4f63-84bd-4cc5db93c514",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a model metric alone proves that deployment is safe.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Reproducible experiments require recorded inputs and decisions.",
+        "id": "d5787e47-2bb2-44b8-a811-5775190c95a0",
+        "options": [
+          "Version data/code/environment, record seeds and metrics",
+          "Tune on the final test set",
+          "Hide the dataset source"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects reproducibility?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Supervised Learning Fundamentals: Professional project knowledge check"
+  },
+  "slug": "15-supervised-learning-fundamentals-professional-project",
+  "syntax_reference_ids": [],
+  "title": "Supervised Learning Fundamentals: Professional project",
+  "translation": {
+    "english_available": true,
+    "english_length": 3634,
+    "myanmar_available": true,
+    "myanmar_length": 405
+  }
+}

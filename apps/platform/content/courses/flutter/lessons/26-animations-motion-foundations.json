@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "import 'package:flutter/material.dart';\n\nclass LearningScreen extends StatelessWidget {\n  const LearningScreen({super.key});\n\n  @override\n  Widget build(BuildContext context) {\n    return const Scaffold(body: Center(child: Text('animations-motion-boundaries-concepts-and-design-decisions')));\n  }\n}",
+      "description": "Read-only Flutter/Dart example. Use a disposable local project; the platform does not execute it.",
+      "filename": "main.dart",
+      "id": "c52a21d7-5c97-4a7d-8e66-721b5df4e97c",
+      "language": "dart",
+      "lesson_id": "6ac7623b-f63e-4723-847c-f57284aeed03",
+      "position": 1,
+      "title": "Animations & Motion: Foundations — dart example"
+    },
+    {
+      "code": "name: flutter_learning\nenvironment:\n  sdk: '>=3.0.0 <4.0.0'\ndependencies:\n  flutter:\n    sdk: flutter\n",
+      "description": "Read-only Flutter/Dart example. Use a disposable local project; the platform does not execute it.",
+      "filename": "pubspec.yaml",
+      "id": "ef1dd81e-81aa-4ef1-8b35-15d28179c573",
+      "language": "yaml",
+      "lesson_id": "6ac7623b-f63e-4723-847c-f57284aeed03",
+      "position": 2,
+      "title": "Animations & Motion: Foundations — yaml example"
+    }
+  ],
+  "content_en": "# Animations & Motion: Foundations\n\n## Introduction\nThis lesson covers animations & motion, boundaries, concepts, and design decisions through a production-minded Flutter and Dart workflow.\n\n## Learning objectives\n- Explain the widget, state, platform, API, or release boundary.\n- Build a small typed and testable Flutter example.\n- Identify accessibility, lifecycle, privacy, performance, and security risks.\n\n## Prerequisites\nComplete the earlier Flutter modules and use a disposable project with documented Dart and Flutter SDK versions.\n\n## Widget architecture\nUser interaction -> widget tree -> state change -> rebuild -> platform/rendering output\n\n## Detailed theory\nThis lesson applies animations & motion, boundaries, concepts, and design decisions. Keep widgets composable, state at the smallest owning scope, and platform or API boundaries explicit. Test narrow layouts, text scaling, loading/error/empty states, lifecycle cleanup, and server-side authorization. Never place private service credentials in a client app.\n\n## Dart/Flutter example\n```dart\nimport 'package:flutter/material.dart';\n\nclass LearningScreen extends StatelessWidget {\n  const LearningScreen({super.key});\n\n  @override\n  Widget build(BuildContext context) {\n    return const Scaffold(body: Center(child: Text('animations-motion-boundaries-concepts-and-design-decisions')));\n  }\n}\n```\n\n## Project configuration example\n```yaml\nname: flutter_learning\nenvironment:\n  sdk: '>=3.0.0 <4.0.0'\ndependencies:\n  flutter:\n    sdk: flutter\n\n```\n\n## Expected output\nA local target renders a predictable widget or accepts the documented configuration. CodeMaster Academy displays examples and never executes learner Flutter/Dart code.\n\n## Line-by-line explanation\nThe widget declares immutable configuration, builds a small tree, and leaves data, permissions, and sensitive decisions to explicit application boundaries. A production feature must model loading, success, empty, and error states and test lifecycle behavior.\n\n## Troubleshooting\nRun `flutter doctor`, `flutter analyze`, and the smallest relevant `flutter test`. Check SDK constraints, widget constraints, controller disposal, platform permissions, and the first useful diagnostic.\n\n## Accessibility and responsive behavior\nTest keyboard or platform focus, semantic labels, contrast, large text, narrow widths, dark mode, reduced motion, and screen-reader output. Do not hide important content to silence overflow warnings.\n\n## Security considerations\nNever embed PostgreSQL credentials, Firebase service-account keys, or long-lived secrets in a Flutter client. Use authenticated backend APIs, secure token storage, server-side authorization, minimal permissions, and redacted diagnostics.\n\n## Practice exercise\nCreate a local Flutter feature for animations & motion, boundaries, concepts, and design decisions. Define its state model, loading/error/empty states, accessibility checks, one widget or integration test, and cleanup or rollback behavior.\n\n## Common mistakes\n- Treating client validation or hidden controls as authorization.\n- Retaining BuildContext or controllers beyond their lifecycle.\n- Ignoring text scaling, narrow layouts, or platform permission failures.\n- Rebuilding a large subtree or making blocking work on the UI isolate.\n\n## Best practices\nUse immutable models, a deliberate state-management boundary, typed API clients, theme tokens, lifecycle cleanup, bounded retries, tests, and reproducible release configuration.\n\n## Summary\nYou can now apply animations & motion, boundaries, concepts, and design decisions as a testable, accessible Flutter application boundary.\n",
+  "content_file": "lessons/26-animations-motion-foundations.json",
+  "content_mm": "Animations & Motion: Foundations ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nanimations & motion အတွက် widget၊ state၊ accessibility၊ security နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။",
+  "course_id": "42c1f71a-63ba-45ac-b306-079275e2fe30",
+  "course_slug": "flutter",
+  "description": "This lesson applies animations & motion, boundaries, concepts, and design decisions. Keep widgets composable, state at the smallest owning scope, and platform or API boundaries explicit. Test narrow layouts, text scaling, loading/error/empty states, lifecycle cleanup, and server-side authorization. Never place private service credentials in a client app.",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "6ac7623b-f63e-4723-847c-f57284aeed03",
+  "module_id": "dc56d608-e5b8-47f6-8818-b1a08bf26a81",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review widget structure, state, accessibility, lifecycle, security, and release behavior.",
+    "id": "ebdf527f-e5fd-49b4-a795-e50f3e97d2b5",
+    "questions": [
+      {
+        "explanation": "Flutter features are safer when behavior and trust boundaries are reviewable.",
+        "id": "d5abe11c-cec7-40ec-a615-39ce00f16c19",
+        "options": [
+          "State, lifecycle, accessibility, and security boundaries",
+          "Only a color value",
+          "A database password in the app"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing animations & motion, boundaries, concepts, and design decisions?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The backend must validate and authorize independently of the client.",
+        "id": "a0e47e14-fc93-4132-a522-7b402ad3bc06",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: client-side validation replaces backend authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Real devices and accessibility settings expose behavior a single screen cannot show.",
+        "id": "585394f2-e281-4c3a-80ae-241a5958f323",
+        "options": [
+          "Test loading/error states and large text layouts",
+          "Ignore overflow warnings",
+          "Retain every controller forever"
+        ],
+        "position": 3,
+        "prompt": "Which practice supports reliable Flutter UI?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Animations & Motion: Foundations knowledge check"
+  },
+  "slug": "26-animations-motion-foundations",
+  "syntax_reference_ids": [],
+  "title": "Animations & Motion: Foundations",
+  "translation": {
+    "english_available": true,
+    "english_length": 3626,
+    "myanmar_available": true,
+    "myanmar_length": 226
+  }
+}

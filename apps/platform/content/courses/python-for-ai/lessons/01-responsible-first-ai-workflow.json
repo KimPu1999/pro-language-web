@@ -1,0 +1,112 @@
+{
+  "code_examples": [
+    {
+      "code": "model_card = {'intended_use': 'synthetic learning demo', 'seed': 42, 'limitations': ['small data']}\nprint(model_card)",
+      "description": "Safe synthetic-data AI example; the Academy does not execute arbitrary code or load untrusted artifacts.",
+      "filename": "python",
+      "id": "5f5b3340-2bf4-4e78-b2d6-8e0f1bc617aa",
+      "language": "python",
+      "lesson_id": "86ecb884-e1c9-4a19-9d9c-ecd37557cf06",
+      "position": 1,
+      "title": "Responsible First AI Workflow example"
+    },
+    {
+      "code": "Verify provenance, input/output schema, evaluation context, privacy, safety, resource use, monitoring, and rollback.",
+      "description": "Safe AI verification checklist with synthetic data.",
+      "filename": "verification.txt",
+      "id": "aa916f77-0745-462a-b1f2-0b6b2604e645",
+      "language": "text",
+      "lesson_id": "86ecb884-e1c9-4a19-9d9c-ecd37557cf06",
+      "position": 2,
+      "title": "Responsible First AI Workflow verification"
+    }
+  ],
+  "content_en": "Introduction\nResponsible First AI Workflow introduces provenance, privacy, fairness, reproducibility, human review, and rollback in a reproducible, responsible AI workflow.\n\nLearning objectives\n- Explain provenance, privacy, fairness, reproducibility, human review, and rollback and its role in an AI pipeline.\n- Use explicit data, code, evaluation, and deployment boundaries.\n- Identify leakage, privacy, safety, and reproducibility risks.\n\nPrerequisites\nComplete Module 1 lesson 7 first.\n\nAI architecture diagram\nproblem -> dataset contract -> features/labels -> train -> evaluate -> deploy -> monitor -> review\n\nDetailed theory\nA responsible AI workflow documents intended use, data provenance and license, privacy, evaluation, subgroup limitations, human oversight, monitoring, and rollback. Models can amplify data problems; deployment must include an owner and a response plan.\n\nPython AI example (python)\nmodel_card = {'intended_use': 'synthetic learning demo', 'seed': 42, 'limitations': ['small data']}\nprint(model_card)\n\nMathematical intuition\nAI systems optimize an objective using evidence. A metric is a summary of chosen outcomes, not a guarantee of truth. State the target, assumptions, scale, split, and uncertainty before comparing results.\n\nExpected output\nExact output depends on Python and library versions. Verify shapes, dtypes, metrics, random seeds, and dataset assumptions rather than copying an unexplained number.\n\nStep-by-step implementation\n1. Define a measurable problem and intended use.\n2. Document data source, license, feature/label contract, and missingness.\n3. Build a small deterministic transformation or baseline.\n4. Split data before fitting choices that could leak information.\n5. Evaluate with task-appropriate metrics and document limitations.\n6. Plan monitoring, human review, privacy, and rollback before deployment.\n\nArchitecture explanation\nPython code -> NumPy/Pandas transformation -> model -> evaluation -> FastAPI inference boundary -> monitored service\n\nCommon errors\n- Training on future information or tuning on the final test set.\n- Reporting accuracy without class balance or error cost.\n- Loading private data or model artifacts without authorization.\n- Treating a high score as proof of fairness, safety, or generalization.\n\nTroubleshooting\nCheck Python/package versions, array shapes, dtypes, missing values, split sizes, random seeds, warnings, and the smallest reproducible example. Preserve the dataset and metric context before changing code.\n\nBest practices\n- Use synthetic or approved data, pinned dependencies, deterministic seeds, dataset cards, baseline comparisons, subgroup analysis, and reproducible tests.\n- Keep credentials server-side; use bounded inference, rate limits, content safeguards, and rollback.\n- Report uncertainty, limitations, and intended use next to model results.\n\nAI safety considerations\nThe Academy playground displays safe examples and deterministic simulations. It does not execute arbitrary Python, load untrusted model artifacts, expose private data, or require paid API credentials. Protect prompts, outputs, embeddings, and user data.\n\nHands-on exercise\nCreate a model-card outline for a synthetic student-outcome model with limitations, review owner, and rollback trigger.\n\nQuiz\nResponsible AI documentation တွင် ဘာပါသင့်သနည်း?\nOptions: Provenance, intended use, metrics, limitations, and review | Only the best score | Private user records\nCorrect answer: Provenance, intended use, metrics, limitations, and review\nExplanation: Documentation makes evidence and model risk visible.\n\nMini project\nBuild a reproducible synthetic-data baseline with a dataset contract, train/test split, metric table, model card, error analysis, safety review, and rollback plan.\n\nSummary\nYou can now reason about provenance, privacy, fairness, reproducibility, human review, and rollback using data, model, evaluation, safety, and operations boundaries.\n\nNext lesson\nNext: open the ML lab and neural-network visualizer.\n\nMyanmar explanation\nResponsible AI workflow တွင် intended use၊ data provenance၊ privacy၊ subgroup limitation၊ human oversight နှင့် rollback ကို မှတ်တမ်းတင်ရသည်။\n\n\n## Detailed theory\nA responsible AI workflow documents intended use, data provenance and license, privacy, evaluation, subgroup limitations, human oversight, monitoring, and rollback. Models can amplify data problems; deployment must include an owner and a response plan.\n\n## Core concepts\nThe input contract, reproducible transformation, evaluation evidence, and responsible-use boundary are the core concepts for this lesson.\n\n## Syntax and usage\n```python\nmodel_card = {'intended_use': 'synthetic learning demo', 'seed': 42, 'limitations': ['small data']}\nprint(model_card)\n```\n\n## Expected output\nInspect the command output and verify the stated shape, type, workflow step, or environment result. Exact values can vary by Python and package version.\n\n## Line-by-line explanation\nRead imports and declarations first, trace the input through the transformation or workflow boundary, and compare the returned result with the expectation. Change one value at a time and rerun the focused check.\n\n## Common mistakes\n- Fitting transformations on evaluation data or treating a score as proof of safety.\n- Ignoring types, shapes, missingness, package versions, or access control.\n- Loading untrusted artifacts or placing private records and credentials in notebooks or logs.\n\n## Best practices\n- Use typed functions, explicit data contracts, deterministic seeds, baselines, tests, and model cards.\n- Report limitations, uncertainty, subgroup behavior, privacy, fairness, and rollback criteria.\n\n## Practical exercises\nCreate a model-card outline for a synthetic student-outcome model with limitations, review owner, and rollback trigger.\n\n## Homework\nCreate an experiment note with data source, setup versions, expected and observed behavior, evidence, safety boundary, and one limitation.\n\n## Related references\n- Python documentation: https://docs.python.org/3/\n- scikit-learn User Guide: https://scikit-learn.org/stable/user_guide.html\n- PyTorch documentation: https://pytorch.org/docs/stable/\n\n## Key takeaways\nAI results are evidence for a bounded question; reliable work keeps data, evaluation, privacy, and deployment boundaries explicit.\n",
+  "content_file": "lessons/01-responsible-first-ai-workflow.json",
+  "content_mm": "Responsible First AI Workflow\n\nResponsible AI workflow တွင် intended use၊ data provenance၊ privacy၊ subgroup limitation၊ human oversight နှင့် rollback ကို မှတ်တမ်းတင်ရသည်။\n\nလေ့ကျင့်ခန်း\nCreate a model-card outline for a synthetic student-outcome model with limitations, review owner, and rollback trigger.\n\n## အသေးစိတ်သီအိုရီ\nResponsible AI workflow တွင် intended use၊ data provenance၊ privacy၊ subgroup limitation၊ human oversight နှင့် rollback ကို မှတ်တမ်းတင်ရသည်။\n\n## လက်တွေ့လေ့ကျင့်ခန်း\nCreate a model-card outline for a synthetic student-outcome model with limitations, review owner, and rollback trigger.\n\n## အိမ်စာ\nData source၊ setup version၊ expected/observed result၊ evidence၊ safety boundary နှင့် limitation ပါသော experiment note တစ်စောင်ရေးပါ။\n\n## ဆက်စပ်ရည်ညွှန်းချက်\nPython၊ scikit-learn နှင့် PyTorch documentation ကို project version နှင့် ကိုက်ညီအောင် ဖတ်ပါ။\n",
+  "course_id": "49719af9-d8d6-4dbc-afbf-eafcc6b3a762",
+  "course_slug": "python-for-ai",
+  "description": "provenance, privacy, fairness, reproducibility, human review, and rollback",
+  "duration_minutes": 55,
+  "exercises": [
+    {
+      "description_en": "Use synthetic or approved data to practice Create a model-card outline for a synthetic student-outcome model with limitations, review owner, and rollback trigger.. Record setup, expected behavior, observed result, evaluation evidence, and one limitation. Do not upload private data.",
+      "description_mm": "Synthetic သို့မဟုတ် approved data ဖြင့် Responsible AI workflow တွင် intended use၊ data provenance၊ privacy၊ subgroup limitation၊ human oversight နှင့် rollback ကို မှတ်တမ်းတင်ရသည်။ ကို isolated Python AI project ထဲတွင် လက်တွေ့လေ့ကျင့်ပါ။ ကို လေ့ကျင့်ပါ။ Setup၊ expected/observed result၊ evidence နှင့် limitation ကို မှတ်တမ်းတင်ပါ။ Private data မတင်ပါနှင့်။",
+      "difficulty": "intermediate",
+      "id": "ebf9046b-3edb-46fd-a680-aa998c0d2ae9",
+      "language": "python",
+      "lesson_id": "86ecb884-e1c9-4a19-9d9c-ecd37557cf06",
+      "slug": "python-ai-01-responsible-first-ai-workflow-practice",
+      "starter_code": "# Work in an isolated local environment.\n",
+      "tests": [],
+      "title": "Responsible First AI Workflow practice"
+    }
+  ],
+  "id": "86ecb884-e1c9-4a19-9d9c-ecd37557cf06",
+  "module_id": "f30bd97c-8cfe-4de0-a608-ba24eb603cfc",
+  "order_index": 8,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review data contracts, evaluation evidence, reproducibility, privacy, and safety before retrying.",
+    "id": "1639a31c-6c54-4b34-ab11-5f1fc0382d41",
+    "questions": [
+      {
+        "explanation": "Documentation makes evidence and model risk visible.",
+        "id": "286c7087-0043-4806-a197-d451ef0813a8",
+        "options": [
+          "Provenance, intended use, metrics, limitations, and review",
+          "Only the best score",
+          "Private user records"
+        ],
+        "position": 1,
+        "prompt": "Responsible AI documentation တွင် ဘာပါသင့်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Examples are displayed as safe content and simulations.",
+        "id": "f088d506-c546-4dd5-847b-6a676ef2dd47",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes arbitrary student Python or loads untrusted model artifacts.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Reliable evaluation needs separation, provenance, and context.",
+        "id": "519c9f5b-fd9c-4f03-9e55-3c19fc2ff49a",
+        "options": [
+          "Hold out evaluation data and document provenance and limitations",
+          "Tune on the final test repeatedly",
+          "Use private records without authorization"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves ML evidence quality?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A useful AI result needs reproducible context, safety boundaries, and operational evidence.",
+        "id": "84a9d13c-e85d-4283-8999-c045edbdb519",
+        "options": [
+          "Metric context, provenance, limitations, privacy, and rollback evidence",
+          "Only a copied score",
+          "An exposed secret"
+        ],
+        "position": 4,
+        "prompt": "Which evidence should accompany a responsible Python AI result?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Responsible First AI Workflow knowledge check"
+  },
+  "slug": "01-responsible-first-ai-workflow",
+  "syntax_reference_ids": [],
+  "title": "Responsible First AI Workflow",
+  "translation": {
+    "english_available": true,
+    "english_length": 6309,
+    "myanmar_available": true,
+    "myanmar_length": 877
+  }
+}

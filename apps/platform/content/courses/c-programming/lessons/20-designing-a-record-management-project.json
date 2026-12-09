@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nstruct Student { char name[30]; int score; };\n\nint main(void) {\n    struct Student student = {\"Mya\", 91};\n    printf(\"%s: %d\\n\", student.name, student.score);\n    return 0;\n}",
+      "description": "Expected output:\nMya: 91\n\nLine-by-line explanation:\nThe struct is the first data model for a student record and the fields are displayed through their names.",
+      "filename": "main.c",
+      "id": "efbdee19-d6a6-4468-8123-a9115a0a70ab",
+      "language": "c",
+      "lesson_id": "ee408166-5212-45b1-a8dd-936375a85e43",
+      "position": 1,
+      "title": "Designing a Record Management Project — complete example"
+    }
+  ],
+  "content_en": "Introduction\nA record manager needs a data model, operations, validation, persistence, and tests. Start with one struct representing a record, then add functions for create, display, search, and update. Keep the user interface separate from record operations so each part can be tested independently.\n\nLearning objectives\n- Explain designing a record management project using correct C terminology.\n- Read, modify, compile, and test a complete portable C11 program.\n- Predict output and identify a boundary or failure case.\n\nPrerequisites\nComplete the earlier lessons in Module 20 and use a compiler with -std=c11 -Wall -Wextra -Wpedantic.\n\nDetailed theory and syntax\nA record manager needs a data model, operations, validation, persistence, and tests. Start with one struct representing a record, then add functions for create, display, search, and update. Keep the user interface separate from record operations so each part can be tested independently.\n\nThe syntax in this lesson is shown by the complete program below. Prefer explicit names, checked return values, bounded storage, and one responsibility per function.\n\nComplete C example\n```c\n#include <stdio.h>\n\nstruct Student { char name[30]; int score; };\n\nint main(void) {\n    struct Student student = {\"Mya\", 91};\n    printf(\"%s: %d\\n\", student.name, student.score);\n    return 0;\n}\n```\n\nExpected output\n```text\nMya: 91\n```\n\nLine-by-line explanation\nThe struct is the first data model for a student record and the fields are displayed through their names. The include lines declare the standard operations used by the example; main controls execution; each statement has a deliberate role; and return 0 reports success.\n\nCommon beginner mistakes\n- Ignoring compiler warnings or changing many lines before retesting.\n- Using an object outside its lifetime or outside an array's valid bounds.\n- Assuming input, allocation, or file operations cannot fail.\n- Copying an example without explaining its assumptions and expected output.\n\nPractice exercises\n1. Re-type and compile the example, then change one input or constant and predict the new output.\n2. Explain the boundary or failure case implied by designing a record management project and write a test for it.\n3. Add one clear comment explaining why the program is safe and rerun the strict compiler command.\n\nMyanmar explanation\nRecord manager project တွင် struct data model၊ operation functions၊ input validation၊ file persistence နှင့် tests လိုအပ်သည်။ UI နှင့် record logic ကို ခွဲထားပါ။\n\nSummary\nYou practiced designing a record management project with a complete C example, expected output, testing guidance, and a safety-focused explanation.\n\nNext lesson\nTesting and Documenting a C Project\n",
+  "content_file": "lessons/20-designing-a-record-management-project.json",
+  "content_mm": "Record manager project တွင် struct data model၊ operation functions၊ input validation၊ file persistence နှင့် tests လိုအပ်သည်။ UI နှင့် record logic ကို ခွဲထားပါ။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "A record manager needs a data model, operations, validation, persistence, and tests. Start with one struct representing a record, then add functions for create, display, search, and update. Keep the user interface separate from record opera",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "ee408166-5212-45b1-a8dd-936375a85e43",
+  "module_id": "8b5316ff-6cf5-459c-82e4-da6c71dcdfc1",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the answer explanations and compile the example again before retrying.",
+    "id": "4d61a402-2228-40bd-b3e1-8fbbd0af090e",
+    "questions": [
+      {
+        "explanation": "planning a data model is the focus of this lesson.",
+        "id": "8d3693f8-258d-4c6d-a017-2a9433c62516",
+        "options": [
+          "planning a data model",
+          "Starting with global variables and no model",
+          "Ignoring program output"
+        ],
+        "position": 1,
+        "prompt": "Which idea is central to designing a record management project?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is shown before the program runs so it can be checked after compilation.",
+        "id": "607ba42b-05d8-4783-ba6a-4ed2c753a91b",
+        "options": [
+          "Mya: 91",
+          "No output",
+          "A compiler command"
+        ],
+        "position": 2,
+        "prompt": "What does this lesson's example print?",
+        "question_type": "code_output"
+      },
+      {
+        "explanation": "Warnings provide useful feedback while learning and maintaining C code.",
+        "id": "8caae63e-11a0-4a03-b3ae-06051d673d0c",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: The example should be compiled with warnings enabled.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Module 20 review: Designing a Record Management Project"
+  },
+  "slug": "20-designing-a-record-management-project",
+  "syntax_reference_ids": [],
+  "title": "Designing a Record Management Project",
+  "translation": {
+    "english_available": true,
+    "english_length": 2710,
+    "myanmar_available": true,
+    "myanmar_length": 161
+  }
+}

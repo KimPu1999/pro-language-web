@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "printf 'find root cause -> reproduce locally -> fix -> add regression test\\n'",
+      "description": "Defensive example for an authorized local environment; the Academy does not execute it.",
+      "filename": "bash",
+      "id": "ddaeb043-c489-4873-91a4-591187e10435",
+      "language": "bash",
+      "lesson_id": "6a61fe3d-8610-4ada-a834-d87176383682",
+      "position": 1,
+      "title": "OWASP Top 10 as a Learning Map example"
+    },
+    {
+      "code": "Verify scope/authorization, trust boundary, root cause, server-side fix, positive/negative/regression tests, safe logs, dependencies, monitoring, and residual risk.",
+      "description": "Defensive web security verification checklist.",
+      "filename": "verification.txt",
+      "id": "b3a519ce-178e-4407-8b78-b925b1fd9b30",
+      "language": "text",
+      "lesson_id": "6a61fe3d-8610-4ada-a834-d87176383682",
+      "position": 2,
+      "title": "OWASP Top 10 as a Learning Map verification"
+    }
+  ],
+  "content_en": "Introduction\nOWASP Top 10 as a Learning Map introduces common web risk categories and remediation language through authorized defensive practice.\n\nLearning objectives\n- Explain common web risk categories and remediation language and its place in a secure web architecture.\n- Identify trust boundaries, root causes, and safe remediation.\n- Keep all testing inside an authorized local training environment.\n\nPrerequisites\nComplete Module 1 lesson 4 first.\n\nSecurity architecture explanation\nbrowser -> TLS/HTTP boundary -> application/API -> authorization -> data store -> audit and monitoring\n\nDetailed theory\nOWASP risk categories are a learning map, not a permission to attack systems. Study root causes such as injection, broken access control, authentication failures, misconfiguration, and insecure design. Prefer prevention and regression tests over exploit collection.\n\nSafe code and command examples\nprintf 'find root cause -> reproduce locally -> fix -> add regression test\\n'\n\nExpected results\nUse the local simulator or a disposable training app. Expected output should show the security decision, validation result, or remediation state; do not test public websites.\n\nRoot cause analysis\nDescribe which trust boundary failed, what the attacker-controlled input or identity could influence, why existing controls were insufficient, and which server-side control closes the gap.\n\nSecure implementation\nUse allowlists and context-aware encoding, parameterized database queries, server-side authorization, secure cookies, safe errors, secret managers, dependency updates, and regression tests.\n\nCommon mistakes\n- Treating client-side checks or hidden buttons as authorization.\n- Testing public targets without written permission.\n- Logging passwords, tokens, or sensitive request bodies.\n- Copying exploit payloads without understanding scope and remediation.\n\nTroubleshooting\nConfirm the local app, test account, scope, browser origin, request method, server logs, and expected security policy. Minimize reproduction and remove sensitive evidence before sharing.\n\nBest practices\n- Define scope and rules of engagement before testing.\n- Use least privilege, secure defaults, defense in depth, and threat modeling.\n- Fix root causes and add a regression test after each finding.\n\nPrevention and remediation\nReview the secure code path, validate on the server, authorize the requested object/action, encode output for its context, rotate or revoke secrets, and monitor the outcome.\n\nSecurity and ethics\nThe Academy does not scan external targets, execute arbitrary student code, access host filesystems, or collect credentials. Practice only on local or explicitly authorized environments.\n\nHands-on exercise\nChoose a profile API and list the relevant OWASP categories, controls, and regression tests.\n\nQuiz\nOWASP ကို ဘယ်လိုအသုံးပြုသင့်သနည်း?\nOptions: As a risk and remediation framework in authorized environments | As permission to scan public sites | As a password list\nCorrect answer: As a risk and remediation framework in authorized environments\nExplanation: Security knowledge must stay within authorization.\n\nMini project\nCreate a local feature threat model, document one safe reproduction, implement a defensive fix, add a regression test, and write a remediation report. Do not target any public system.\n\nSummary\nYou can now approach web security as authorized risk reduction: scope, evidence, root cause, remediation, and verification.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nOWASP risk category များသည် learning map ဖြစ်ပြီး attack permission မဟုတ်ပါ။ Root cause၊ fix နှင့် regression test ကို အဓိကထားပါ။\n\nSafety note\nExamples are defensive and predefined. Never use them to test systems without explicit authorization.\n",
+  "content_file": "lessons/01-owasp-top-10-as-a-learning-map.json",
+  "content_mm": "OWASP Top 10 as a Learning Map\n\nOWASP risk category များသည် learning map ဖြစ်ပြီး attack permission မဟုတ်ပါ။ Root cause၊ fix နှင့် regression test ကို အဓိကထားပါ။\n\nလေ့ကျင့်ခန်း\nChoose a profile API and list the relevant OWASP categories, controls, and regression tests.",
+  "course_id": "2f675a75-782c-4747-9e7a-d0c8b4cc1494",
+  "course_slug": "web-security",
+  "description": "common web risk categories and remediation language",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "6a61fe3d-8610-4ada-a834-d87176383682",
+  "module_id": "c9190612-5bb1-465b-8fd4-68dcfbe8aa8c",
+  "order_index": 5,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review authorization, root cause, remediation, and safe testing boundaries before retrying.",
+    "id": "0230bc48-fa0f-4fc6-be6b-8918313cd8a7",
+    "questions": [
+      {
+        "explanation": "Security knowledge must stay within authorization.",
+        "id": "3f14657d-061e-42af-b9ed-15838e739cc3",
+        "options": [
+          "As a risk and remediation framework in authorized environments",
+          "As permission to scan public sites",
+          "As a password list"
+        ],
+        "position": 1,
+        "prompt": "OWASP ကို ဘယ်လိုအသုံးပြုသင့်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Practice is limited to local or explicitly authorized environments.",
+        "id": "668ef7f2-329e-42b3-8b25-3be9e9251607",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy authorizes testing public websites by default.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Server-side remediation and verification provide durable protection.",
+        "id": "f2bbb4f1-1237-455f-8340-e271c5e521da",
+        "options": [
+          "Fix the root cause and add a regression test",
+          "Hide the button only",
+          "Publish a credential"
+        ],
+        "position": 3,
+        "prompt": "Which response best closes a web security finding?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Security work needs authorized, scoped, reproducible, and operational evidence.",
+        "id": "057c78d0-9e09-4eda-ab48-c072bf295dbf",
+        "options": [
+          "Authorized scope, threat model, root-cause fix, regression tests, monitoring, and rollback evidence",
+          "Only a scanner screenshot",
+          "A public target list"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional web security release?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "OWASP Top 10 as a Learning Map knowledge check"
+  },
+  "slug": "01-owasp-top-10-as-a-learning-map",
+  "syntax_reference_ids": [],
+  "title": "OWASP Top 10 as a Learning Map",
+  "translation": {
+    "english_available": true,
+    "english_length": 3769,
+    "myanmar_available": true,
+    "myanmar_length": 268
+  }
+}

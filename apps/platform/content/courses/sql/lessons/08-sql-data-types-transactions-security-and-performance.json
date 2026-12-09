@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "SELECT id, title\nFROM courses\nWHERE published = :published\nORDER BY id\nLIMIT :limit;",
+      "description": "Safe SQL example with parameters and synthetic data; the Academy does not execute student queries against production databases.",
+      "filename": "query.sql",
+      "id": "8dcfdc78-d9aa-480f-a9c7-01bd7396b81a",
+      "language": "sql",
+      "lesson_id": "1d39a3df-de6f-4a0e-b981-8a61b40312ab",
+      "position": 1,
+      "title": "SQL Data Types: Transactions, security, and performance — sql example"
+    },
+    {
+      "code": "Verify dialect, columns, parameters, predicates, joins, NULLs, affected rows, authorization, query plan, and rollback evidence.",
+      "description": "Safe SQL example with parameters and synthetic data; the Academy does not execute student queries against production databases.",
+      "filename": "verification.txt",
+      "id": "09208469-c86d-47fb-9992-4fe70e50d982",
+      "language": "text",
+      "lesson_id": "1d39a3df-de6f-4a0e-b981-8a61b40312ab",
+      "position": 2,
+      "title": "SQL Data Types: Transactions, security, and performance — text example"
+    }
+  ],
+  "content_en": "# SQL Data Types: Transactions, security, and performance\n\n## Introduction\nThis lesson develops integrity, authorization, optimization, and operations concerns for sql data types through safe, dialect-labelled SQL practice.\n\n## Learning objectives\n- Explain the schema, query, transaction, security, or operations boundary involved.\n- Write explicit, parameterized SQL with bounded output and predictable behavior.\n- Verify rows, nulls, affected counts, query plans, integrity, and authorization evidence.\n\n## Prerequisites\nComplete Module 1 and earlier SQL lessons. Use a disposable sample database or deterministic simulator with synthetic data only.\n\n## Detailed theory\nIntegrity, authorization, optimization, and operations concerns for is reliable only when schema constraints, keys, join cardinality, null behavior, parameters, authorization scope, transaction boundaries, indexes, and migration ownership are explicit. SQL syntax alone does not prevent injection or authorize a user. Keep credentials server-side and label dialect differences.\n\n## SQL example\n```sql\nSELECT id, title\nFROM courses\nWHERE published = :published\nORDER BY id\nLIMIT :limit;\n```\n\n## Step-by-step workflow\n1. Define the dialect, schema, ownership, expected rows, and authorization scope.\n2. Use explicit columns, parameters, precise predicates, stable ordering, and bounded limits.\n3. Test empty, duplicate, null, malformed, unauthorized, and concurrent cases.\n4. Use transactions for related mutations and verify affected rows and rollback behavior.\n5. Inspect measured query plans, indexes, locks, and resource limits before optimizing.\n6. Review migrations, least privilege, backups, monitoring, audit evidence, and rollback before release.\n\n## Expected result\nThe query should return an inspectable result or affected-row count in an approved isolated environment. Verify columns, ordering, null behavior, transaction state, and assumptions rather than copying output blindly.\n\n## Common SQL mistakes\n- Ambiguous joins, accidental Cartesian products, incorrect NULL comparisons, or missing GROUP BY columns.\n- UPDATE/DELETE without a precise predicate, unbounded pagination, or SELECT * exposing extra data.\n- Concatenating user input, trusting client authorization, or logging credentials and private rows.\n- Adding indexes without a measured workload or ignoring locks, isolation, migrations, and recovery.\n\n## Integrity, security, and operations\nUse primary/foreign keys, constraints, parameterized values, allowlisted identifiers, least-privilege roles, transactions, timeouts, stable pagination, tested migrations, backups, audit logs, query metrics, and documented rollback triggers. Keep PostgreSQL or another durable database authoritative for relational integrity.\n\n## Practical exercise\nDesign an isolated sql data types experiment with schema/query contract, expected output, parameter and authorization rules, transaction behavior, performance budget, test matrix, and reset plan.\n\n## Mini project\nBuild a report or backend data workflow with constraints, parameterized filters, joins or analytics, stable pagination, measured query plan, authorization note, tests, and migration/recovery checklist.\n\n## Summary\nYou can now apply integrity, authorization, optimization, and operations concerns for sql data types with explicit schema, query, integrity, security, performance, and operational boundaries.\n",
+  "content_file": "lessons/08-sql-data-types-transactions-security-and-performance.json",
+  "content_mm": "SQL Data Types: Transactions, security, and performance\n\nဤသင်ခန်းစာတွင် SQL Data Types အတွက် integrity, authorization, optimization, and operations concerns for ကို SQL ဖြင့် လေ့လာမည်။ Schema constraint၊ key၊ parameter၊ null behavior၊ join၊ transaction၊ authorization၊ index၊ migration နှင့် recovery ကို ရှင်းလင်းစွာ သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic data ပါသော disposable database ဖြင့် query တစ်ခုရေးပြီး expected output၊ authorization rule၊ transaction behavior၊ performance budget၊ test matrix နှင့် reset plan ထည့်ပါ။",
+  "course_id": "a3172e5d-613b-40aa-8e23-bb16c91ac1ff",
+  "course_slug": "sql",
+  "description": "integrity, authorization, optimization, and operations concerns for sql data types",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "1d39a3df-de6f-4a0e-b981-8a61b40312ab",
+  "module_id": "70625723-e480-487f-bfe0-093e253f3f27",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review SQL structure, schema, parameters, integrity, transactions, authorization, performance, and cleanup boundaries.",
+    "id": "db14fb65-c567-4772-94b7-13c2409c2661",
+    "questions": [
+      {
+        "explanation": "Professional SQL work makes data, access, and operational boundaries visible.",
+        "id": "73713443-31ea-4866-bc9c-c83d9c226a0b",
+        "options": [
+          "Schema/query contract, parameters, authorization, integrity, owner, and rollback",
+          "Only a screenshot of rows",
+          "A database password in source code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping sql data types?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Parameters protect query structure; authorization still scopes the current user's access.",
+        "id": "6cf185bc-e49e-430b-b0e0-fb70e43d2f4c",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: SQL parameters replace server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Database reliability needs integrity, security, performance, and recovery evidence.",
+        "id": "26383883-1e56-44f7-bbbc-19ac8b3ff604",
+        "options": [
+          "Constraints, precise predicates, transactions, measured plans, tests, backups, and recovery",
+          "Unbounded mutations and SELECT * everywhere",
+          "Concatenating user input into SQL"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves SQL reliability?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The backend must protect data and control query behavior.",
+        "id": "1a85e0e2-62eb-4fc6-9dc9-43373aea820f",
+        "options": [
+          "Parameterized values, input validation, authorization, bounded output, safe errors, and metrics",
+          "Trust every client ID and log credentials",
+          "A public connection string"
+        ],
+        "position": 4,
+        "prompt": "What should a backend SQL boundary include?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "SQL Data Types: Transactions, security, and performance knowledge check"
+  },
+  "slug": "08-sql-data-types-transactions-security-and-performance",
+  "syntax_reference_ids": [],
+  "title": "SQL Data Types: Transactions, security, and performance",
+  "translation": {
+    "english_available": true,
+    "english_length": 3403,
+    "myanmar_available": true,
+    "myanmar_length": 531
+  }
+}

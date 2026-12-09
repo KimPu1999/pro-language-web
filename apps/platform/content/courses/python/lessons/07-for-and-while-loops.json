@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Result:\n    value: str\n\nprint(Result('safe Python example'))",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "main.py",
+      "id": "48417502-70c4-4451-968e-9526e8a7a687",
+      "language": "python",
+      "lesson_id": "791a9fdb-102e-43f0-896f-d307994cdb8a",
+      "position": 1,
+      "title": "for and while Loops — python example"
+    },
+    {
+      "code": "Verify inputs, return types, normal and error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "verification.txt",
+      "id": "ba623aca-23c2-462a-be65-59258fa2ac72",
+      "language": "text",
+      "lesson_id": "791a9fdb-102e-43f0-896f-d307994cdb8a",
+      "position": 2,
+      "title": "for and while Loops — text example"
+    },
+    {
+      "code": "Verify inputs, output, error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python verification checklist with synthetic data.",
+      "filename": "verification.txt",
+      "id": "72a8b703-a413-438a-9aa4-3439f259aefb",
+      "language": "text",
+      "lesson_id": "791a9fdb-102e-43f0-896f-d307994cdb8a",
+      "position": 2,
+      "title": "for and while Loops verification"
+    }
+  ],
+  "content_en": "Introduction\nfor and while Loops introduces repetition through a deterministic Modern Python 3 example.\n\nLearning objectives\n- Explain repetition in your own words.\n- Write readable Python and predict its behavior.\n- Validate inputs and identify the correct failure boundary.\n\nPrerequisites\nComplete the earlier lessons in Module 6.\n\nDetailed theory\nThis lesson explains repetition and shows how it supports a reliable Python program. Python's standard library provides strong building blocks, but production code still needs explicit validation, tests, dependency control, and secure handling of files, network data, and credentials.\n\nPython syntax\nUse the Python feature deliberately: repetition.\n\nCode example\n```python\nfor index in range(3):\n    print(index)\n```\n\nExpected output\nRun the example locally with Python 3. The example is deterministic where it prints output; filesystem, network, and browser examples require the matching local environment and should be reviewed before execution.\n\nLine-by-line explanation\nThe imports provide only the APIs used by the example. The declarations establish input or state, the central expression performs one focused operation, and the final statement exposes a result. Read the traceback from the exception type to the source line when behavior differs.\n\nCommon mistakes\n- Mixing tabs and spaces or using a variable before assigning it.\n- Mutating shared data unexpectedly or assuming input has the correct type.\n- Catching every exception and hiding the real failure.\n- Opening files, building SQL, or calling APIs without safe boundaries.\n\nBest practices\nUse four-space indentation, type hints where helpful, context managers for resources, parameterized SQL, explicit exception handling, environment-based configuration, tests, and small functions. Never put private credentials in source code.\n\nPractice exercises\n- Easy: reproduce the example and change one input.\n- Medium: validate a bad input and return a useful error.\n- Challenge: refactor the behavior into a tested function with a type hint.\nHints: identify inputs, transformations, outputs, and failure cases first.\nGuided solution: implement the smallest valid function, test the normal path, test an invalid path, then connect it to files or services.\n\nSummary\nYou can now explain repetition, write modern Python, predict output, and choose safer boundaries for real programs.\n\nNext lesson\nContinue with the next lesson.\n\nMyanmar explanation\nဒီ lesson တွင် Python feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။\n",
+  "content_file": "lessons/07-for-and-while-loops.json",
+  "content_mm": "for and while Loops ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nဒီ lesson တွင် Python feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။",
+  "course_id": "53caa9ca-7dbb-41b0-baeb-0741012cd77a",
+  "course_slug": "python",
+  "description": "the core concepts, data flow, and failure boundaries behind loops & iteration",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "791a9fdb-102e-43f0-896f-d307994cdb8a",
+  "module_id": "b7d3a819-8422-4658-89d5-e0d4982aa745",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanations and retry after studying missed concepts.",
+    "id": "20b9c0a7-d023-4d96-8e49-eac8fd9599a2",
+    "questions": [
+      {
+        "explanation": "Clear boundaries and validation make Python programs easier to test and maintain.",
+        "id": "24548cd4-2ab6-4c94-8b14-4d3c86991a39",
+        "options": [
+          "Use explicit validation and readable Python",
+          "Catch every error silently",
+          "Put secrets in source code"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports Loops & Iteration?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Indentation defines blocks in Python.",
+        "id": "71735102-acba-408c-9452-ca07962d059f",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: indentation is part of Python syntax.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Parameterized queries keep values separate from SQL instructions.",
+        "id": "bb12e40c-14b7-4f5d-8834-2dbab08bb6b6",
+        "options": [
+          "Use parameterized queries",
+          "Build SQL with string concatenation",
+          "Trust every input"
+        ],
+        "position": 3,
+        "prompt": "Which pattern is recommended for database values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Explicit error handling gives users and maintainers useful information.",
+        "id": "40bf8445-e029-48f7-a7f0-e94ffa1e5f04",
+        "options": [
+          "Handle them explicitly",
+          "Hide every exception",
+          "Ignore the traceback"
+        ],
+        "position": 4,
+        "prompt": "What should a reliable program do with expected failures?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "for and while Loops knowledge check"
+  },
+  "slug": "07-for-and-while-loops",
+  "syntax_reference_ids": [],
+  "title": "for and while Loops",
+  "translation": {
+    "english_available": true,
+    "english_length": 2535,
+    "myanmar_available": true,
+    "myanmar_length": 143
+  }
+}

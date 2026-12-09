@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "asset: student progress\nentry point: PATCH /progress\nabuse case: modify another user's record\ncontrol: server-side ownership check",
+      "description": "Safe synthetic security example; the Academy does not execute arbitrary code or attack live targets.",
+      "filename": "text",
+      "id": "c9543d77-14fa-42e2-b095-07c06148b32d",
+      "language": "text",
+      "lesson_id": "2e2401c8-9791-41c1-9fa4-cda920dc6843",
+      "position": 1,
+      "title": "Threat Modeling with Abuse Cases defensive example"
+    }
+  ],
+  "content_en": "Introduction\nThreat Modeling with Abuse Cases introduces assets, actors, entry points, trust boundaries, threats, and mitigations with an authorized, defensive learning scope.\n\nLearning objectives\n- Explain assets, actors, entry points, trust boundaries, threats, and mitigations and connect it to a security control.\n- Identify root cause, risk, impact, detection, and remediation.\n- Separate client hints from server-side security decisions.\n\nPrerequisites\nComplete Module 1 lesson 4 first.\n\nOfficial reference\nOWASP Top 10:2025: https://top10.owasp.org/2025/\nThis lesson uses the 2025 categories and explicitly distinguishes them from historical 2021 names.\n\nDetailed theory\nThreat modeling is a structured design activity. Enumerate assets, actors, entry points, assumptions, abuse cases, controls, telemetry, and recovery. Use it before coding and revisit it when architecture changes.\n\nSecurity architecture diagram\nasset -> entry point -> trust boundary -> control -> telemetry -> response\n\nRoot cause, risk, and impact\nRoot cause is the design or implementation decision that permits the weakness. Risk depends on likelihood, exposure, and impact. Impact can include unauthorized data access, integrity loss, service disruption, privacy harm, and recovery cost; validate claims with evidence.\n\nSafe scenario\nA synthetic Academy API receives a request from one student for another student's progress. The server derives the authenticated identity, checks ownership, records a redacted decision, and returns a safe denial.\n\nVulnerable concept and secure example (text)\nasset: student progress\nentry point: PATCH /progress\nabuse case: modify another user's record\ncontrol: server-side ownership check\n\nSecure prevention guidance\nUse server-side authorization, validation, least privilege, safe defaults, parameterized queries, secure session handling, dependency review, redacted structured logs, and tested recovery. Do not rely on hidden UI controls.\n\nDetection guidance\nAdd deterministic tests, structured security events without secrets, anomaly review, dependency checks, and explicit owner/action/resource evidence. A tool result is not automatically a confirmed vulnerability.\n\nRemediation checklist\n1. Confirm scope and authorization.\n2. Reproduce only with synthetic data in an isolated environment.\n3. Fix the server-side control and add a regression test.\n4. Review logs, privacy, and related endpoints.\n5. Record residual risk, owner, verification, and recovery.\n\nHands-on exercise\nCreate one abuse case for cross-user progress access and list prevention, detection, and recovery controls.\n\nQuiz\nThreat model ၏ အကျိုးက ဘာလဲ?\nOptions: Design မစမီ abuse cases နှင့် controls ကို ရှင်းလင်းစေခြင်း | Vulnerability အားလုံးကိုအလိုအလျောက်ဖယ်ရှားခြင်း | Only UI testing\nCorrect answer: Design မစမီ abuse cases နှင့် controls ကို ရှင်းလင်းစေခြင်း\nExplanation: Threat modeling improves design decisions; it is not a magic scanner.\n\nInteractive visualizer\nUse the OWASP visualizer to step through identity, policy, validation, telemetry, and remediation. It is a conceptual simulation and does not attack a live target.\n\nMini project\nWrite a defensive review for Threat Modeling with Abuse Cases: asset, trust boundaries, root cause, impact, secure fix, detection evidence, test cases, cleanup, and responsible-disclosure path.\n\nCommon errors\n- Treating client-side hiding as access control.\n- Testing public or unauthorized systems.\n- Collecting real credentials or sensitive personal data.\n- Publishing exploit details before owner coordination.\n\nTroubleshooting\nCheck the local scope, synthetic inputs, server logs, response status, validation schema, authorization policy, dependency versions, and redaction. Stop if an action could affect a system outside the approved lab.\n\nBest practices\nUse least privilege, secure defaults, explicit ownership, reproducible tests, privacy minimization, clear evidence, and responsible disclosure. Keep security controls close to the server boundary.\n\nSecurity ethics\nOnly test systems you own or have explicit permission to assess. The Academy never scans public targets, collects credentials, executes arbitrary code, or provides an unrestricted proxy.\n\nSummary\nYou can now analyze assets, actors, entry points, trust boundaries, threats, and mitigations by root cause, risk, impact, prevention, detection, and remediation.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nThreat modeling တွင် asset၊ actor၊ entry point၊ assumption၊ abuse case နှင့် control များကို ဖော်ထုတ်ပြီး architecture ပြောင်းလဲတိုင်း ပြန်စစ်ပါ။\n",
+  "content_file": "lessons/01-threat-modeling-with-abuse-cases.json",
+  "content_mm": "Threat Modeling with Abuse Cases\n\nThreat modeling တွင် asset၊ actor၊ entry point၊ assumption၊ abuse case နှင့် control များကို ဖော်ထုတ်ပြီး architecture ပြောင်းလဲတိုင်း ပြန်စစ်ပါ။\n\nလေ့ကျင့်ခန်း\nCreate one abuse case for cross-user progress access and list prevention, detection, and recovery controls.",
+  "course_id": "a31de619-f918-44f5-b50a-70a8a33d0468",
+  "course_slug": "owasp-top-10",
+  "description": "assets, actors, entry points, trust boundaries, threats, and mitigations",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "2e2401c8-9791-41c1-9fa4-cda920dc6843",
+  "module_id": "c7a1447f-b683-4b9c-8676-6a0f6e4b7706",
+  "order_index": 5,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review scope, trust boundaries, server-side controls, evidence, and responsible disclosure before retrying.",
+    "id": "dc91faae-ef8d-4474-8d42-e203c9ecebdd",
+    "questions": [
+      {
+        "explanation": "Threat modeling improves design decisions; it is not a magic scanner.",
+        "id": "cf4e4964-31ed-4381-aabd-4f067b06226b",
+        "options": [
+          "Design မစမီ abuse cases နှင့် controls ကို ရှင်းလင်းစေခြင်း",
+          "Vulnerability အားလုံးကိုအလိုအလျောက်ဖယ်ရှားခြင်း",
+          "Only UI testing"
+        ],
+        "position": 1,
+        "prompt": "Threat model ၏ အကျိုးက ဘာလဲ?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authorization must be enforced server-side for the action and resource.",
+        "id": "28471c96-5623-4582-8ba9-109ef99f0611",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden client button is sufficient authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Defensive testing must be authorized and bounded.",
+        "id": "7da426b8-6a5f-4ee6-a13e-30c60dd76638",
+        "options": [
+          "Explicit scope and authorization",
+          "A copied production token",
+          "An unknown public target"
+        ],
+        "position": 3,
+        "prompt": "Which practice is required before a security lab?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Threat Modeling with Abuse Cases knowledge check"
+  },
+  "slug": "01-threat-modeling-with-abuse-cases",
+  "syntax_reference_ids": [],
+  "title": "Threat Modeling with Abuse Cases",
+  "translation": {
+    "english_available": true,
+    "english_length": 4591,
+    "myanmar_available": true,
+    "myanmar_length": 301
+  }
+}

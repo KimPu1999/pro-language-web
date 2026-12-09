@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "using System;\n\nConsole.WriteLine(\"rest-api-contracts ready\");",
+      "description": "Read-only C# example for a supported .NET SDK. Expected result: Typed .NET example",
+      "filename": "Program.cs",
+      "id": "1e920f6b-6259-464e-953b-2c754663593a",
+      "language": "csharp",
+      "lesson_id": "e711f54d-f5e6-438f-9127-44f3d2af0498",
+      "position": 1,
+      "title": "REST API Contracts primary C# example"
+    },
+    {
+      "code": "string? value = null;\nConsole.WriteLine(value ?? \"safe default\");",
+      "description": "Read-only C# example for a supported .NET SDK. Expected result: safe default",
+      "filename": "Program.cs",
+      "id": "5213d200-6287-477d-9924-160f857152bc",
+      "language": "csharp",
+      "lesson_id": "e711f54d-f5e6-438f-9127-44f3d2af0498",
+      "position": 2,
+      "title": "REST API Contracts nullable check"
+    },
+    {
+      "code": "using System.Threading.Tasks;\nawait Task.CompletedTask;\nConsole.WriteLine(\"async boundary ready\");",
+      "description": "Read-only C# example for a supported .NET SDK. Expected result: async boundary ready",
+      "filename": "Program.cs",
+      "id": "d6d10b26-cc16-42c1-9ac5-1409ceac5ddb",
+      "language": "csharp",
+      "lesson_id": "e711f54d-f5e6-438f-9127-44f3d2af0498",
+      "position": 3,
+      "title": "REST API Contracts async boundary"
+    }
+  ],
+  "content_en": "Introduction\nREST API Contracts introduces resources and status codes; the core C# or .NET concept and its type or runtime boundary using modern C# and a supported .NET SDK.\n\nLearning objectives\n- Explain resources and status codes; the core C# or .NET concept and its type or runtime boundary and identify its compile-time or runtime boundary.\n- Read and write C# with nullable awareness, explicit contracts, and safe failures.\n- Connect the example to APIs, databases, testing, security, and deployment choices.\n\nPrerequisites\nComplete Module 27 and the preceding C# lesson.\n\nChosen compatibility\nUse a supported .NET SDK documented by the project, enable nullable analysis and analyzers, and declare the target framework in the .csproj. Verify the exact SDK, ASP.NET Core, EF Core, and database-provider versions before running framework examples.\n\nDetailed theory\nFor REST API Contracts, the core C# or .NET concept and its type or runtime boundary. Begin with a typed contract and identify what the compiler can prove versus what runtime input can violate. Use the smallest .NET API that fits, add diagnostics and tests, and document SDK, target framework, package, database, and deployment compatibility.\n\nC# syntax\nType name = value;\nif (condition) { /* guarded operation */ }\n\nWorking code example\n```csharp\nusing System;\n\nConsole.WriteLine(\"rest-api-contracts ready\");\n```\n\nExpected output\nRun the example with `dotnet run` in a local project using the documented SDK. The shown input produces deterministic output.\n\nLine-by-line explanation\nThe using directive or project context supplies APIs. Declarations establish compile-time types. The central statement performs one focused operation, and the final statement exposes a result. Read compiler diagnostics from the first reported line before changing unrelated code.\n\nCompiler error explanation\nCommon diagnostics include assigning a value of the wrong type, possible null dereference, missing namespace/reference, and invalid overload arguments. Fix the underlying contract or guard instead of suppressing the warning globally.\n\nCommon mistakes\n- Running a project with an unsupported SDK or target framework.\n- Disabling nullable warnings instead of handling a possible null.\n- Blocking on async work with .Result or .Wait in server code.\n- Building SQL by concatenation or logging secrets and tokens.\n\nBest practices\nEnable nullable reference types, use analyzers, prefer immutable records where appropriate, validate external input, use parameterized SQL, dispose resources with using, add cancellation and timeouts, test behavior, and document runtime compatibility.\n\nSecurity considerations\nNever execute arbitrary C# inside FastAPI workers. A runner must isolate processes, network, filesystem, CPU, memory, output, concurrency, and cleanup. Enforce authentication and authorization server-side and keep secrets outside source code.\n\nPractice exercises\n- Easy: reproduce the example and introduce one intentional compiler error.\n- Medium: fix it without suppressing the diagnostic.\n- Challenge: add validation, cancellation, or a database boundary appropriate to the topic.\nHints: identify what the compiler proves, what runtime input can violate, and where the boundary should validate.\nGuided solution: run `dotnet build`, fix the first diagnostic, then add a focused test for the failure case.\n\nQuiz\n1. What should be enabled for null analysis? Nullable reference types.\n2. True or false: the client may decide whether a server request is authorized. False.\n3. Which SQL approach is recommended? Parameterized commands.\n4. What must a code runner isolate? Process, network, filesystem, and resources.\n\nSummary\nYou can now explain resources and status codes; the core C# or .NET concept and its type or runtime boundary, interpret C# diagnostics, and separate compile-time checks from runtime validation.\n\nNext lesson\nREST API Contracts: Implementation Pattern\n",
+  "content_file": "lessons/28-rest-api-contracts.json",
+  "content_mm": "REST API Contracts ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nREST API Contracts ၏ Foundation တွင် resources and status codes ကို typed contract၊ runtime validation၊ testing၊ security နှင့် deployment အမြင်ဖြင့် လေ့လာပါမည်။\n\n```csharp\nusing System;\n\nConsole.WriteLine(\"rest-api-contracts ready\");\n```",
+  "course_id": "f325565d-0623-4dc8-8b3a-48950f3fb559",
+  "course_slug": "csharp",
+  "description": "For REST API Contracts, the core C# or .NET concept and its type or runtime boundary. Begin with a typed contract and identify what the compiler can prove versus what runtime input can violate. Use the smallest .NET API that fits, add diagnostics and tests, and document SDK, target framework, package, database, and deployment compatibility.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "e711f54d-f5e6-438f-9127-44f3d2af0498",
+  "module_id": "4b749ee5-d196-45ce-a0d5-4500e89e9d71",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the C# and security explanations, then retry missed concepts.",
+    "id": "db71f35a-bb3c-4b6c-99ef-3349fca4a2f3",
+    "questions": [
+      {
+        "explanation": "Compiler analysis is useful when contracts and runtime validation are both respected.",
+        "id": "6fbd8b21-d615-42cb-84c2-c543224d8f90",
+        "options": [
+          "Nullable analysis and explicit contracts",
+          "Suppressing all warnings",
+          "Trusting client flags"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports resources and status codes; the core C# or .NET concept and its type or runtime boundary?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Blocking can cause poor throughput and deadlocks; await asynchronously with cancellation.",
+        "id": "76e8cded-08af-4349-aa42-e7f7f9806875",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: async server code should block on .Result by default.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Parameters keep values separate from SQL instructions.",
+        "id": "a3d17cfe-ccdc-4f00-85a4-239e2d67c2cb",
+        "options": [
+          "Parameterized commands",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Declared compatibility makes builds repeatable.",
+        "id": "02e372d5-9036-4717-95db-be06551c6cad",
+        "options": [
+          "SDK and package compatibility",
+          "Only a logo",
+          "No version information"
+        ],
+        "position": 4,
+        "prompt": "What should be documented for framework lessons?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "REST API Contracts knowledge check"
+  },
+  "slug": "28-rest-api-contracts",
+  "syntax_reference_ids": [],
+  "title": "REST API Contracts",
+  "translation": {
+    "english_available": true,
+    "english_length": 3934,
+    "myanmar_available": true,
+    "myanmar_length": 303
+  }
+}

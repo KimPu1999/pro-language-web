@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "public final class Example2304 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"event-driven-architecture\", \"a-design-review-with-trade-offs-evidence-and-rollback\", true);\n        System.out.println(value);\n    }\n}",
+      "description": "Reviewable Java example. Expected output: Observation[module=event-driven-architecture, focus=a-design-review-with-trade-offs-evidence-and-rollback, safe=true]",
+      "filename": "Example01.java",
+      "id": "f088a2ff-07e2-4e49-aa12-38f96577c9f1",
+      "language": "java",
+      "lesson_id": "a6214dcd-ece8-4b1b-8f02-a491d8daa27a",
+      "position": 1,
+      "title": "Event-Driven Workflows: Architecture Workshop complete source"
+    },
+    {
+      "code": "public final class ValidationExample { public static void main(String[] args) { System.out.println(\"validate -> Event-Driven Workflows\"); } }",
+      "description": "Reviewable Java example. Expected output: validate -> Event-Driven Workflows",
+      "filename": "Example02.java",
+      "id": "ead8719e-6937-4afa-9359-60299958a4ac",
+      "language": "java",
+      "lesson_id": "a6214dcd-ece8-4b1b-8f02-a491d8daa27a",
+      "position": 2,
+      "title": "Event-Driven Workflows: Architecture Workshop validation"
+    },
+    {
+      "code": "public final class OperationsExample { public static void main(String[] args) { System.out.println(\"metrics=enabled; timeout=bounded; owner=assigned\"); } }",
+      "description": "Reviewable Java example. Expected output: metrics=enabled; timeout=bounded; owner=assigned",
+      "filename": "Example03.java",
+      "id": "eee4e05f-cbf7-4cbe-ad1f-de6385ce9af1",
+      "language": "java",
+      "lesson_id": "a6214dcd-ece8-4b1b-8f02-a491d8daa27a",
+      "position": 3,
+      "title": "Event-Driven Workflows: Architecture Workshop operations note"
+    }
+  ],
+  "content_en": "Introduction\nEvent-Driven Workflows: Architecture Workshop introduces events and eventual consistency; a design review with trade-offs, evidence, and rollback for Java 25 LTS enterprise services.\n\nLearning objectives\n- Explain events and eventual consistency; a design review with trade-offs, evidence, and rollback and identify its boundary in a backend system.\n- Read and write maintainable Java with explicit failure and security boundaries.\n- Connect the example to tests, observability, and deployment decisions.\n\nPrerequisites\nComplete Module 22 and the previous lesson in this module.\n\nDetailed theory\nStudy a design review with trade-offs, evidence, and rollback for Event-Driven Workflows. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.\n\nArchitecture explanation\nPlace this responsibility behind a small application boundary. Keep domain decisions independent from HTTP, database drivers, cloud SDKs, and framework annotations where practical. Document the owner, data flow, failure modes, authorization rule, and operational signal before implementation.\n\nJava syntax and example\nrecord Observation(String module, String focus, boolean safe) {}\n\nComplete source code\n```java\npublic final class Example2304 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"event-driven-architecture\", \"a-design-review-with-trade-offs-evidence-and-rollback\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output\nObservation[module=event-driven-architecture, focus=a-design-review-with-trade-offs-evidence-and-rollback, safe=true]\n\nLine-by-line explanation\nThe class provides a runnable entry point. Local variables make the important state visible. The central statement demonstrates the lesson topic, and the final output is deterministic so a learner can compare behavior. In a real service, replace console output with a tested application boundary and structured logs.\n\nCommon mistakes\n- Coupling business rules directly to controllers or framework globals.\n- Retrying non-idempotent writes without an idempotency key.\n- Logging tokens, passwords, private payloads, or stack traces to users.\n- Using dependency versions without checking Java and framework compatibility.\n\nSecurity considerations\nValidate untrusted input, authorize every protected operation, use parameterized SQL, keep secrets outside source control, limit resources, and return redacted errors. Do not execute arbitrary student code inside the API process.\n\nBest practices\nUse constructor injection, immutable values, focused tests, explicit transactions, timeouts, metrics, trace correlation, dependency scanning, and documented Java 25 toolchains.\n\nPractical exercises\n- Easy: reproduce the example and document its boundary.\n- Medium: add validation and a failure test.\n- Advanced: design an adapter, integration test, metric, and security control for the same use case.\n\nQuiz\n1. Which boundary should own authorization? The protected application operation, enforced server-side.\n2. True or false: framework compatibility should be recorded and tested. True.\n3. What makes a retry safer? Idempotency or a reliable idempotency key.\n4. What must not appear in user-facing errors? Secrets, SQL, internal topology, and raw stack traces.\n\nSummary\nYou can now explain events and eventual consistency; a design review with trade-offs, evidence, and rollback and evaluate its reliability, security, and operational consequences.\n\nNext lesson\nDistributed Transactions & Sagas\n",
+  "content_file": "lessons/23-event-driven-workflows-architecture-workshop.json",
+  "content_mm": "Event-Driven Workflows: Architecture Workshop သည် events and eventual consistency; a design review with trade-offs, evidence, and rollback ကို Java enterprise backend အတွင်း လေ့လာသည့် reviewable lesson ဖြစ်သည်။\n\nEvent-Driven Workflows ၏ Architecture Workshop ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။\n\nJava example ကို compile/run လုပ်ပြီး validation၊ security၊ failure handling၊ testing နှင့် operational evidence ကို မှတ်တမ်းတင်ပါ။\n\n```java\npublic final class Example2304 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"event-driven-architecture\", \"a-design-review-with-trade-offs-evidence-and-rollback\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output: Observation[module=event-driven-architecture, focus=a-design-review-with-trade-offs-evidence-and-rollback, safe=true]",
+  "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+  "course_slug": "advanced-java",
+  "description": "Study a design review with trade-offs, evidence, and rollback for Event-Driven Workflows. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement events and eventual consistency; a design review with trade-offs, evidence, and rollback with a failure case, focused test, and operations note.",
+      "description_mm": "Event-Driven Workflows ၏ Architecture Workshop ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။ failure case၊ focused test နှင့် operations note ထည့်ပြီး implement လုပ်ပါ။",
+      "difficulty": "advanced",
+      "id": "573c27d6-00cf-4bfd-a7bd-8c0e52c9ca73",
+      "language": "java",
+      "lesson_id": "a6214dcd-ece8-4b1b-8f02-a491d8daa27a",
+      "slug": "advanced-java-m23-4-event-driven-workflows-architecture-workshop",
+      "starter_code": "public final class Example2304 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"event-driven-architecture\", \"a-design-review-with-trade-offs-evidence-and-rollback\", true);\n        System.out.println(value);\n    }\n}",
+      "tests": [],
+      "title": "Event-Driven Workflows: Architecture Workshop lab"
+    }
+  ],
+  "id": "a6214dcd-ece8-4b1b-8f02-a491d8daa27a",
+  "module_id": "7622197a-b453-4678-8dc0-8925e4ddff65",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the boundary, failure behavior, security control, and evidence before retrying.",
+    "id": "c0414f80-2bba-46a8-b16c-7017bcc4e7bf",
+    "questions": [
+      {
+        "explanation": "Explicit boundaries and tests make enterprise behavior reviewable.",
+        "id": "6a21a7b7-048c-4e31-9278-89051cc83d85",
+        "options": [
+          "Documented boundaries and tests",
+          "Global mutable state",
+          "Secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports events and eventual consistency; a design review with trade-offs, evidence, and rollback?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authentication identifies a caller; authorization checks permission.",
+        "id": "98a0c9f4-e6aa-4352-896d-0ebbc2c70839",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: authentication and authorization are the same check.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Prepared statements keep values separate from SQL instructions.",
+        "id": "2d6b31f9-2f9f-4120-bb2d-d2fe134ea89c",
+        "options": [
+          "Prepared statements",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for user input?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A declared compatibility matrix prevents unreliable builds.",
+        "id": "f95591b4-febc-4d26-b7ca-661820fdb75c",
+        "options": [
+          "Java and framework compatibility",
+          "Only its logo",
+          "No information"
+        ],
+        "position": 4,
+        "prompt": "What should be verified before using a framework dependency?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Event-Driven Workflows: Architecture Workshop assessment"
+  },
+  "slug": "23-event-driven-workflows-architecture-workshop",
+  "syntax_reference_ids": [],
+  "title": "Event-Driven Workflows: Architecture Workshop",
+  "translation": {
+    "english_available": true,
+    "english_length": 3657,
+    "myanmar_available": true,
+    "myanmar_length": 960
+  }
+}

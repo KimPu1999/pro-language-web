@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "#[derive(Debug)]\nstruct ResultRow { value: String }\n\nfn main() {\n    println!(\"{:?}\", ResultRow { value: String::from(\"safe demo\") });\n}",
+      "description": "Safe Rust example with local placeholders; the Academy does not compile arbitrary student code.",
+      "filename": "main.rs",
+      "id": "169b8fb9-498e-4994-adad-9a88569adc50",
+      "language": "rust",
+      "lesson_id": "08bf5178-5f5d-4c9e-94ca-09639a7510ca",
+      "position": 1,
+      "title": "File I/O & CLI Applications: Safety, performance, and operations — rust example"
+    },
+    {
+      "code": "Verify ownership, Result/Option handling, tests, dependency lockfile, input validation, resource limits, secrets, and rollback evidence.",
+      "description": "Safe Rust example with local placeholders; the Academy does not compile arbitrary student code.",
+      "filename": "verification.txt",
+      "id": "c6d191a5-07ed-4edd-86de-4469af11e2d7",
+      "language": "text",
+      "lesson_id": "08bf5178-5f5d-4c9e-94ca-09639a7510ca",
+      "position": 2,
+      "title": "File I/O & CLI Applications: Safety, performance, and operations — text example"
+    }
+  ],
+  "content_en": "# File I/O & CLI Applications: Safety, performance, and operations\n\n## Introduction\nThis lesson develops error handling, concurrency, security, performance, and deployment concerns for file i/o & cli applications through a safe, reproducible Cargo workflow.\n\n## Learning objectives\n- Explain the type, ownership, compiler, concurrency, or systems boundary involved.\n- Build a small typed Rust example with explicit `Result`/`Option` and cleanup behavior.\n- Verify compiler diagnostics, tests, security, performance, and deployment evidence.\n\n## Prerequisites\nComplete Module 1 and earlier Rust lessons. Use a disposable Cargo project, a pinned toolchain, and approved local or isolated execution.\n\n## Detailed theory\nError handling, concurrency, security, performance, and deployment concerns for is reliable only when ownership, borrowing, lifetimes, error boundaries, resource cleanup, dependency versions, input validation, and operational ownership are explicit. Rust memory safety does not automatically provide authentication, authorization, business correctness, or safe dependency choices. Keep secrets and untrusted execution outside production services.\n\n## Rust example\n```rust\n#[derive(Debug)]\nstruct Lesson { title: String }\n\nfn main() {\n    let lesson = Lesson { title: String::from(\"Rust systems\") };\n    println!(\"{lesson:?}\");\n}\n```\n\n## Step-by-step workflow\n1. Define types, ownership, input/output contracts, failure cases, and resource lifetime.\n2. Implement the smallest safe version with `Result`, `Option`, and explicit validation.\n3. Run `cargo fmt`, `cargo check`, `cargo clippy`, and focused tests; read the first diagnostic.\n4. Test concurrency, cancellation, timeouts, malformed input, permissions, and cleanup where relevant.\n5. Review dependencies, lockfile, unsafe/FFI boundaries, memory/latency budget, and observability.\n6. Check reproducible builds, secrets, deployment, monitoring, staged rollout, and rollback before release.\n\n## Expected result\nThe example should compile in an approved local or isolated environment and produce an inspectable typed result. Verify errors, ownership, resource cleanup, and assumptions rather than copying output blindly.\n\n## Common compiler and systems mistakes\n- Moving a value unexpectedly, overlapping mutable and immutable borrows, or hiding a lifetime problem.\n- Ignoring `Result`/`Option`, panicking on untrusted input, or using unbounded memory/work.\n- Treating memory safety as authorization or exposing secrets through logs and configuration.\n- Using `unsafe`, FFI, dependencies, or async tasks without a reviewed boundary and cleanup plan.\n\n## Safety, performance, and operations\nUse safe Rust by default, reviewed minimal unsafe blocks, pinned dependencies, `cargo audit`, tests, timeouts, cancellation, least privilege, TLS, redacted logs, metrics, resource limits, backups, and rollback triggers. Measure before optimizing.\n\n## Practical exercise\nDesign an isolated file i/o & cli applications experiment with a type/error contract, expected result, compiler checks, security control, resource budget, test matrix, and rollback plan.\n\n## Mini project\nBuild a small Cargo service or CLI with typed input, explicit errors, tests, structured logs, dependency checks, and a production deployment checklist.\n\n## Summary\nYou can now apply error handling, concurrency, security, performance, and deployment concerns for file i/o & cli applications with explicit compiler, memory, safety, security, and operational boundaries.\n",
+  "content_file": "lessons/28-file-i-o-cli-applications-safety-performance-and-operations.json",
+  "content_mm": "File I/O & CLI Applications: Safety, performance, and operations\n\nဤသင်ခန်းစာတွင် File I/O & CLI Applications အတွက် error handling, concurrency, security, performance, and deployment concerns for ကို Rust/Cargo workflow ဖြင့် လေ့လာမည်။ Type၊ ownership၊ borrowing၊ error handling၊ test၊ dependency၊ security၊ resource limit နှင့် deployment ကို ရှင်းလင်းစွာ သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nDisposable Cargo project ဖြင့် feature တစ်ခုတည်ဆောက်ပြီး expected result၊ compiler checks၊ security control၊ test matrix၊ resource budget နှင့် rollback plan ထည့်ပါ။",
+  "course_id": "dc7a23fe-70ea-46b3-aa05-f0f05b688c25",
+  "course_slug": "rust",
+  "description": "error handling, concurrency, security, performance, and deployment concerns for file i/o & cli applications",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "08bf5178-5f5d-4c9e-94ca-09639a7510ca",
+  "module_id": "1214431b-495f-418c-8a23-0d72d644e7ab",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Rust types, ownership, errors, compiler checks, security, concurrency, and deployment boundaries.",
+    "id": "d45d743a-7566-47c3-bfb3-8bbab9b7133e",
+    "questions": [
+      {
+        "explanation": "Professional Rust work makes compiler, runtime, and operational boundaries visible.",
+        "id": "8ca0dc4d-3f36-47d2-bd44-3098e70982b0",
+        "options": [
+          "Type/error contract, ownership, security, tests, owner, and rollback",
+          "Only a successful compile",
+          "A secret in source code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping file i/o & cli applications?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Memory safety and access authorization are different boundaries.",
+        "id": "8379201b-fd08-4b27-b964-8221d3f087e2",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: Rust's borrow checker replaces authentication and authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Reproducible systems need explicit toolchain, dependency, and test evidence.",
+        "id": "5008b48a-d21d-4c76-ad52-c9f85d85fd2d",
+        "options": [
+          "Pinned toolchain/dependencies, lockfile, fmt, clippy, tests, and versioned builds",
+          "Ignoring compiler warnings and committing credentials",
+          "Changing production dependencies without review"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves Rust reproducibility?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Rust safety helps, but service boundaries still need application and operational controls.",
+        "id": "e4c98350-18da-4589-9803-ce3897bff4d2",
+        "options": [
+          "Input validation, timeouts, authorization, safe errors, metrics, and cleanup",
+          "Unbounded work and secrets in logs",
+          "Unsafe code everywhere"
+        ],
+        "position": 4,
+        "prompt": "What belongs at a Rust service boundary?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "File I/O & CLI Applications: Safety, performance, and operations knowledge check"
+  },
+  "slug": "28-file-i-o-cli-applications-safety-performance-and-operations",
+  "syntax_reference_ids": [],
+  "title": "File I/O & CLI Applications: Safety, performance, and operations",
+  "translation": {
+    "english_available": true,
+    "english_length": 3502,
+    "myanmar_available": true,
+    "myanmar_length": 553
+  }
+}

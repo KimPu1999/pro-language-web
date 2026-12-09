@@ -1,0 +1,90 @@
+{
+  "code_examples": [
+    {
+      "code": "from sklearn.svm import SVC\nmodel = SVC(kernel='linear').fit([[0], [1], [3]], [0, 0, 1])\nprint(model.predict([[2]]))",
+      "description": "Synthetic-data ML example. Run only in an isolated environment; no untrusted code is executed by the Academy.",
+      "filename": "module_06.py",
+      "id": "1b12cf9f-e1a1-4620-9a88-3ef90a9eb63f",
+      "language": "python",
+      "lesson_id": "8a6c4c1c-3f55-4628-a71e-0bb630730f62",
+      "position": 1,
+      "title": "Support Vector Machines example"
+    }
+  ],
+  "content_en": "# Support Vector Machines\n\n## Introduction\nThis lesson develops margins, kernels, scaling, and regularization as part of a reproducible Machine Learning with Python workflow.\n\n## Prerequisites\nComplete the preceding lesson in Module 6 and use an isolated Python environment with documented package versions.\n\n## Learning objectives\n- Explain margins, kernels, scaling, and regularization and its role in a real ML system.\n- Run a small synthetic-data example and inspect its assumptions.\n- Evaluate leakage, reproducibility, privacy, and reliability risks.\n\n## Detailed theory\nSupport Vector Machines is useful only when its data contract, target or transformation, evaluation method, and operational limits are explicit. Separate training evidence from validation and test evidence. A metric or visual pattern is evidence for a bounded question, not a guarantee of real-world correctness.\n\n## Main concepts\nData source and license, row grain, feature/target meaning, preprocessing boundary, deterministic seed, baseline, uncertainty, and human review are the core concepts. Never use private records in a tutorial dataset and never report an invented accuracy score.\n\n## Syntax / API / command\n```python\nfrom sklearn.svm import SVC\nmodel = SVC(kernel='linear').fit([[0], [1], [3]], [0, 0, 1])\nprint(model.predict([[2]]))\n```\n\n## Practical examples\n### Example 1 — inspect\nRun the example with the recorded Python and library versions using only the small synthetic values shown above.\n\n### Example 2 — extend\nChange one input or parameter, predict the direction of change before running, and record the observed result. Keep the transformation inside the training boundary when it learns parameters.\n\n### Example 3 — verify\nAdd a shape, dtype, schema, metric, or output assertion. Compare the result with a simple baseline and explain any discrepancy instead of hiding it.\n\n## Dataset and reproducibility notes\nUse synthetic educational data unless an approved public source is documented. Record the source URL, license, columns, target, split strategy, random seed, Python version, package lock, and known limitations. For classification, inspect class balance; for regression, inspect target distribution; for unsupervised work, record the interpretation method.\n\n## Expected output\nThe example should complete without changing the input contract and should print or produce a small, inspectable result related to margins, kernels, scaling, and regularization. Exact floating-point output can vary with compatible library versions; verify the shape, direction, and assumptions rather than inventing a score.\n\n## Line-by-line explanation\n1. The first lines define a bounded input or import a reviewed library.\n2. The central operation applies margins, kernels, scaling, and regularization without accessing private data or the final test labels.\n3. The final statement prints an inspectable result that should be compared with the stated expectation.\n\n## Common mistakes\n- Fitting preprocessing, selecting features, or tuning on the final test set.\n- Confusing correlation, feature importance, or cluster membership with causation.\n- Omitting random seeds, package versions, dataset license, or subgroup checks.\n- Loading untrusted model artifacts or exposing raw predictions without authorization.\n\n## Best practices\n- Use scikit-learn Pipelines and ColumnTransformer where applicable.\n- Keep train/validation/test boundaries explicit and choose task-appropriate metrics.\n- Report uncertainty, error costs, limitations, and human-approval requirements.\n- Test schemas, transformations, model behavior, API contracts, and monitoring alerts.\n\n## Practical exercises\n1. Reproduce the example with the documented synthetic input.\n2. Change one parameter and explain the result before running it.\n3. Add a validation check and write one leakage or privacy risk for this lesson.\n\n## Homework\nCreate a one-page experiment note containing the dataset card, setup versions, code change, expected behavior, observed behavior, metric or validation evidence, and limitation.\n\n## Quiz\n1. What boundary must remain separate from the final test set? Training and iterative tuning.\n2. True or false: an ML score alone proves that a model is safe for production. False.\n3. What should be documented for reproducibility? Data version, code, environment, seed, metric, and limitations.\n\n## Mini project\nAdd this concept to a synthetic Student Grade Prediction or Customer Segmentation notebook. Include a baseline, validation plan, data card, error analysis, and a review decision; do not claim production readiness from a toy result.\n\n## Summary\nYou can now apply margins, kernels, scaling, and regularization with a reproducible evidence boundary and explain what the result does not prove.\n\n## References\n- scikit-learn User Guide: https://scikit-learn.org/stable/user_guide.html\n- NumPy documentation: https://numpy.org/doc/\n- pandas documentation: https://pandas.pydata.org/docs/\n- Use the versions pinned by the project before adopting an API.\n\n## Next lesson\nClassification Metrics\n",
+  "content_file": "lessons/06-support-vector-machines.json",
+  "content_mm": "# Support Vector Machines\n\n## မိတ်ဆက်\nဤသင်ခန်းစာတွင် SVM တွင် margin၊ kernel နှင့် scaling ၏ သက်ရောက်မှုကို စမ်းသပ်ပါ။ ကို Machine Learning workflow အတွင်း လေ့လာပါမည်။\n\n## လိုအပ်ချက်\nPython virtual environment နှင့် ယခင် module lesson ကို ပြီးစီးထားပါ။ Package version များကို မှတ်တမ်းတင်ပါ။\n\n## လေ့လာရမည့် ရည်မှန်းချက်များ\n- သင်ခန်းစာ၏ အဓိကအယူအဆနှင့် ML system အတွင်းရှိ တာဝန်ကို ရှင်းပြနိုင်ရန်။\n- Synthetic data ဖြင့် example ကို run ပြီး assumption များကို စစ်နိုင်ရန်။\n- Leakage၊ reproducibility၊ privacy နှင့် reliability risk များကို ဖော်ထုတ်နိုင်ရန်။\n\n## အသေးစိတ်သီအိုရီ\nSVM တွင် margin၊ kernel နှင့် scaling ၏ သက်ရောက်မှုကို စမ်းသပ်ပါ။ သည် data contract၊ transformation boundary၊ evaluation method နှင့် operational limitation များကို ရှင်းလင်းစွာ သတ်မှတ်မှသာ အသုံးဝင်ပါသည်။ Training evidence ကို validation/test evidence နှင့် မရောပါနှင့်။ Metric သည် အမှန်တရားအာမခံချက် မဟုတ်ပါ။\n\n## အဓိကအယူအဆများ\nData source၊ license၊ row meaning၊ feature/target၊ seed၊ baseline၊ uncertainty နှင့် human review ကို မှတ်တမ်းတင်ပါ။ Tutorial တွင် private record မသုံးပါနှင့်။ Accuracy score ကို မတီထွင်ပါနှင့်။\n\n## Syntax / API / command\nExecutable code၊ library name နှင့် identifier များကို မူရင်းအတိုင်း ထားပါသည်။\n```python\nfrom sklearn.svm import SVC\nmodel = SVC(kernel='linear').fit([[0], [1], [3]], [0, 0, 1])\nprint(model.predict([[2]]))\n```\n\n## လက်တွေ့ဥပမာများ\nပထမဥပမာကို run ပါ။ ဒုတိယတွင် parameter တစ်ခုသာ ပြောင်းပြီး result direction ကို ကြိုခန့်မှန်းပါ။ တတိယတွင် shape၊ dtype၊ schema သို့မဟုတ် metric assertion တစ်ခုထည့်ပြီး baseline နှင့် နှိုင်းယှဉ်ပါ။\n\n## Dataset နှင့် ပြန်လည်လုပ်ဆောင်နိုင်မှု\nApproved public source မရှိပါက synthetic educational data သုံးပါ။ Source URL၊ license၊ columns၊ target၊ split၊ random seed၊ Python version၊ package lock နှင့် limitation ကို မှတ်တမ်းတင်ပါ။\n\n## မျှော်မှန်းရလဒ်\nExample သည် SVM တွင် margin၊ kernel နှင့် scaling ၏ သက်ရောက်မှုကို စမ်းသပ်ပါ။ နှင့် သက်ဆိုင်သော inspect လုပ်နိုင်သည့် result တစ်ခုကို ပေးရမည်။ Floating-point output သည် library version အလိုက် အနည်းငယ်ကွာနိုင်သော်လည်း shape၊ direction နှင့် assumption ကို စစ်ပါ။\n\n## Code ရှင်းလင်းချက်\nအစတွင် bounded input သို့ library ကို သတ်မှတ်သည်။ အလယ်တွင် feature ကို အသုံးပြုပြီး final test label မထိတွေ့စေရန် ထိန်းသည်။ နောက်ဆုံးတွင် result ကို print/assert လုပ်သည်။\n\n## အများဆုံးမှားတတ်သောအချက်များ\n- Final test set ကို preprocessing၊ feature selection သို့မဟုတ် tuning တွင် အသုံးပြုခြင်း။\n- Feature importance၊ correlation သို့ cluster ကို causation ဟု ယူဆခြင်း။\n- Seed၊ package version၊ license နှင့် subgroup check မမှတ်တမ်းတင်ခြင်း။\n- Untrusted model artifact ကို load လုပ်ခြင်း။\n\n## ကောင်းမွန်သောနည်းလမ်းများ\nPipeline၊ ColumnTransformer၊ explicit split၊ task-appropriate metric နှင့် human review သုံးပါ။ Error cost၊ uncertainty နှင့် limitation ကို ဖော်ပြပါ။\n\n## လေ့ကျင့်ခန်း\n1. Synthetic input ဖြင့် example ကို ပြန်လုပ်ပါ။\n2. Parameter တစ်ခု ပြောင်းပြီး မပြောင်းမီ result ကို ခန့်မှန်းပါ။\n3. Validation check တစ်ခုနှင့် leakage/privacy risk တစ်ခု ရေးပါ။\n\n## အိမ်စာ\nDataset card၊ environment version၊ code change၊ expected/observed behavior၊ evidence နှင့် limitation ပါသော experiment note တစ်စောင်ရေးပါ။\n\n## Quiz\n1. Final test set ကို ဘယ်အလုပ်မှ ခွဲထားရမလဲ။ Training နှင့် iterative tuning မှ ခွဲထားရမည်။\n2. ML score တစ်ခုတည်းဖြင့် production safety ကို အာမခံနိုင်သလား။ မနိုင်ပါ။\n3. Reproducibility အတွက် data version၊ code၊ environment၊ seed၊ metric နှင့် limitation ကို မှတ်တမ်းတင်ရမည်။\n\n## Mini project\nဤ concept ကို synthetic Student Grade Prediction သို့မဟုတ် Customer Segmentation project တွင် ထည့်ပါ။ Baseline၊ validation plan၊ data card နှင့် error analysis ပါစေ။ Toy result ကို production-ready ဟု မဆိုပါနှင့်။\n\n## အနှစ်ချုပ်\nSVM တွင် margin၊ kernel နှင့် scaling ၏ သက်ရောက်မှုကို စမ်းသပ်ပါ။ ကို reproducible evidence boundary ဖြင့် အသုံးပြုပြီး result က မည်သည့်အရာကို မသက်သေပြနိုင်ကြောင်း ရှင်းပြနိုင်ပါပြီ။\n\n## ရည်ညွှန်းချက်များ\n- scikit-learn User Guide: https://scikit-learn.org/stable/user_guide.html\n- NumPy documentation: https://numpy.org/doc/\n- pandas documentation: https://pandas.pydata.org/docs/\n\n## နောက် lesson\nClassification Metrics\n",
+  "course_id": "4ca523a8-98bc-41d5-8856-7c9c5e1d9d60",
+  "course_slug": "machine-learning",
+  "description": "margins, kernels, scaling, and regularization",
+  "duration_minutes": 50,
+  "exercises": [
+    {
+      "description_en": "Use synthetic data to practice margins, kernels, scaling, and regularization. Record setup, expected behavior, observed result, validation evidence, and one limitation. Do not upload private data.",
+      "description_mm": "Synthetic data ဖြင့် SVM တွင် margin၊ kernel နှင့် scaling ၏ သက်ရောက်မှုကို စမ်းသပ်ပါ။ ကို လေ့ကျင့်ပါ။ Setup၊ expected/observed result၊ validation evidence နှင့် limitation ကို မှတ်တမ်းတင်ပါ။ Private data မတင်ပါနှင့်။",
+      "difficulty": "intermediate",
+      "id": "05b9a37e-6ebd-482a-9ab1-b84e8d216572",
+      "language": "python",
+      "lesson_id": "8a6c4c1c-3f55-4628-a71e-0bb630730f62",
+      "slug": "machine-learning-06-support-vector-machines-practice",
+      "starter_code": "# Work in an isolated local environment.\n",
+      "tests": [],
+      "title": "Support Vector Machines practice"
+    }
+  ],
+  "id": "8a6c4c1c-3f55-4628-a71e-0bb630730f62",
+  "module_id": "6c7a4fcb-df0a-414b-af84-cf1ac8e4eb0c",
+  "order_index": 5,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the data boundary, evaluation evidence, and responsible ML guidance before retrying.",
+    "id": "3b44d4aa-2327-4dcf-8dcf-f64698252c06",
+    "questions": [
+      {
+        "explanation": "Reliable ML requires an explicit data and evaluation boundary.",
+        "id": "f3bd4ea5-9fef-49e2-b043-0e676b4a665b",
+        "options": [
+          "Document assumptions and keep evaluation data separate",
+          "Tune on the final test set",
+          "Hide the dataset source"
+        ],
+        "position": 1,
+        "prompt": "Which practice supports margins, kernels, scaling, and regularization?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Safety also requires privacy, fairness, monitoring, authorization, and human review.",
+        "id": "fbde804d-80ef-47da-b657-0d47137a55d1",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: an ML score alone proves production safety.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "A run is reproducible only when its inputs and decisions are documented.",
+        "id": "2b6b888f-8ede-465d-bdeb-215a2d3f8a45",
+        "options": [
+          "Data version, code, environment, seed, metric, and limitations",
+          "Only the best score",
+          "A private credential"
+        ],
+        "position": 3,
+        "prompt": "What should be recorded for reproducibility?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Support Vector Machines knowledge check"
+  },
+  "slug": "06-support-vector-machines",
+  "syntax_reference_ids": [],
+  "title": "Support Vector Machines",
+  "translation": {
+    "english_available": true,
+    "english_length": 5074,
+    "myanmar_available": true,
+    "myanmar_length": 4064
+  }
+}

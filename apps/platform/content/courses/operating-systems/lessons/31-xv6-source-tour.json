@@ -1,0 +1,112 @@
+{
+  "code_examples": [
+    {
+      "code": "uname -a\nps -eo pid,stat,comm\nfree -h",
+      "description": "Safe example for xv6 Source Tour; capture actual output in an isolated environment.",
+      "filename": "xv6-source-tour.sh",
+      "id": "c2858107-8f05-43eb-a4f6-6612e092710d",
+      "language": "bash",
+      "lesson_id": "47f36220-53a7-4d58-a192-b818af3ab736",
+      "position": 1,
+      "title": "xv6 Source Tour example"
+    },
+    {
+      "code": "Verify assumptions, platform/version, state transitions, invariants, failure behavior, actual output, and cleanup.",
+      "description": "Safe verification checklist; use a disposable VM or emulator for privileged experiments.",
+      "filename": "verification.txt",
+      "id": "9def2184-530c-4959-ac83-644145a9e758",
+      "language": "text",
+      "lesson_id": "47f36220-53a7-4d58-a192-b818af3ab736",
+      "position": 2,
+      "title": "xv6 Source Tour verification checklist"
+    }
+  ],
+  "content_en": "Introduction\nxv6 Source Tour develops practical understanding of xv6 source tour within OS Kernel Development.\n\nLearning objectives\n- Explain the abstraction, state, and ownership model behind xv6 source tour.\n- Trace its kernel or systems boundary and identify a failure mode.\n- Verify behavior with a safe, reproducible observation.\n\nPrerequisites\nComplete the preceding lesson in this module, basic C or command-line work, and safe lab practice.\n\nDetailed theory\nXv6 source tour is a contract between programs, the operating system, and hardware. A professional design names the resource owner, validates inputs at the boundary, preserves invariants, handles partial or failed operations, and emits enough evidence to diagnose a fault. The same concept can be simulated in memory before it is attempted in a disposable VM.\n\nArchitecture explanation\napplication -> API/system call -> kernel subsystem -> resource or device -> observable result\n\nTerminology\n- Boundary: where authority, validation, or trust changes.\n- Invariant: a property that must remain true across transitions.\n- Backpressure: limiting producers when consumers or resources are full.\n\nPractical demonstration (bash)\n```bash\nuname -a\nps -eo pid,stat,comm\nfree -h\n```\n\nExpected output\nThe command output is captured with platform-specific details noted. Exact identifiers and timings vary by platform; record actual output and environment instead of inventing results.\n\nStep-by-step explanation\n1. Define the resource, input, and safety boundary.\n2. Run the smallest deterministic or read-only example.\n3. Trace state, ownership, ordering, and permission checks.\n4. Compare observed behavior with the contract.\n5. Test one failure path and document cleanup.\n\nCommon mistakes\n- Assuming one Linux implementation or scheduler policy is universal.\n- Ignoring partial I/O, races, stale state, permissions, or resource limits.\n- Running privileged or destructive commands on a host OS.\n\nDebugging guidance\nCheck platform/version, arguments, permissions, resource state, logs, and the smallest reproducer. Use sanitizers for C, deterministic traces for simulators, and QEMU/xv6 or a disposable Linux VM for kernel and isolation labs.\n\nSecurity considerations\nDo not execute arbitrary student commands in the API process or modify the student's host operating system. Keep credentials out of code and logs. Use least privilege, bounded inputs, snapshots, and explicit teardown.\n\nExercise\nCreate a small, reviewable experiment for xv6 source tour. Define inputs, state transitions, expected behavior, one failure case, and cleanup. Use a disposable VM/emulator whenever the experiment can affect kernel, storage, device, or namespace state.\n\nHomework\nWrite an evidence report with architecture, assumptions, observed output, one failure case, and a rollback or cleanup plan.\n\nQuiz\nWhich practice makes this lesson trustworthy?\nOptions: validated, observable, isolated experiment; bypassing checks; relying on an unverified guess\nCorrect answer: validated, observable, isolated experiment\nExplanation: Systems results require a defined boundary, evidence, and safe recovery.\n\nKey takeaways\n- Xv6 source tour has a measurable contract and failure behavior.\n- Invariants, least privilege, and bounded resources reduce risk.\n- Reproducible evidence is more useful than an unsupported claim.\n\nNext lesson\nSystem Call Extension\n\n\nSyntax and command notes\nUse the smallest valid syntax for xv6 Source Tour; validate arguments, handle errors, and preserve cleanup boundaries.\n\nRelevant algorithms\nTrace xv6 Source Tour as a state machine. Compare FIFO with a fair or priority policy where applicable, and record queue length, service time, failures, invariants, and cleanup state.\n\nPractical lab\nObjective: verify xv6 Source Tour in a repeatable lab. Record tool versions, run the smallest example, capture stdout/stderr, vary one input, verify the invariant, then remove temporary state or destroy the VM snapshot. Troubleshoot permissions, limits, logs, and the exact command before changing multiple variables.\n\nBest practices\nPrefer least privilege, deterministic inputs, bounded resources, explicit ownership, reproducible tests, and disposable environments for risky experiments.\n\nAnswer explanation\nThe safe answer defines the boundary, records evidence, preserves invariants, and leaves a recovery path; unsafe alternatives hide failures or create unnecessary risk.",
+  "content_file": "lessons/31-xv6-source-tour.json",
+  "content_mm": "xv6 Source Tour\n\nရည်ရွယ်ချက်\nxv6 Source Tour ကို systems engineering အမြင်ဖြင့် လေ့လာပါမည်။\n\nလေ့ကျင့်ခန်း\nCreate a small, reviewable experiment for xv6 source tour. Define inputs, state transitions, expected behavior, one failure case, and cleanup. Use a disposable VM/emulator whenever the experiment can affect kernel, storage, device, or namespace state.\n\nQuiz\nမှန်ကန်သောနည်းလမ်းမှာ validated၊ observable၊ isolated experiment ဖြစ်သည်။\n\nHost OS ကို မပြုပြင်ဘဲ VM/QEMU/xv6 ထဲတွင်သာ အဆင့်မြင့် lab များ ပြုလုပ်ပါ။\n\nလေ့ကျင့်ခန်းနှင့် Quiz\nInput ကို validate လုပ်ပြီး actual output ကို မှတ်တမ်းတင်ပါ။ အဖြေများကို reviewer စစ်ဆေးပြီးမှ publish လုပ်ပါ။",
+  "course_id": "fb072486-7549-4910-8986-f98211e18baf",
+  "course_slug": "operating-systems",
+  "description": "xv6 Source Tour — OS Kernel Development",
+  "duration_minutes": 50,
+  "exercises": [
+    {
+      "description_en": "Create a small, reviewable experiment for xv6 source tour. Define inputs, state transitions, expected behavior, one failure case, and cleanup. Use a disposable VM/emulator whenever the experiment can affect kernel, storage, device, or namespace state.",
+      "description_mm": "xv6 Source Tour ကို လုံခြုံသော lab ထဲတွင် လေ့ကျင့်ပါ။ xv6 Source Tour ကို စစ်ဆေးပြီး cleanup လုပ်ပါ။",
+      "difficulty": "intermediate",
+      "id": "8b2c755f-9609-499a-9f10-8390256d7a43",
+      "language": "bash",
+      "lesson_id": "47f36220-53a7-4d58-a192-b818af3ab736",
+      "slug": "os-xv6-source-tour",
+      "starter_code": "",
+      "tests": [],
+      "title": "xv6 Source Tour lab"
+    }
+  ],
+  "id": "47f36220-53a7-4d58-a192-b818af3ab736",
+  "module_id": "278e68e7-44c8-4502-8583-0a8010cec53f",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the contract, boundary, and failure behavior before continuing.",
+    "id": "97c9fe75-c4ae-47ab-bbfe-cdb090f9338c",
+    "questions": [
+      {
+        "explanation": "The first option is the safe, evidence-based systems approach.",
+        "id": "b1350e8f-02ad-4d19-8045-29f6ed0bc553",
+        "options": [
+          "A validated, observable treatment of xv6 source tour",
+          "Skip validation and trust the input",
+          "Change the host system first"
+        ],
+        "position": 1,
+        "prompt": "Which approach best demonstrates xv6 Source Tour?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "OS behavior varies by implementation, configuration, and version.",
+        "id": "a4317ac3-29fe-4707-8d96-891dc4997d76",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a single platform observation proves every operating system behaves identically.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Snapshots and isolated environments reduce host impact.",
+        "id": "5fc7541f-49b5-4dff-a18f-ad244223c59e",
+        "options": [
+          "A disposable VM, emulator, or xv6 environment",
+          "The developer's primary host without a snapshot",
+          "An unknown production server"
+        ],
+        "position": 3,
+        "prompt": "Which lab boundary is safest for kernel, driver, or isolation experiments?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Reproducible evidence makes systems results reviewable.",
+        "id": "a12c0456-d1ac-4ac7-be42-1218db3db49a",
+        "options": [
+          "Inputs, environment, actual output, failure case, and cleanup evidence",
+          "Only an unsupported conclusion",
+          "A secret credential in logs"
+        ],
+        "position": 4,
+        "prompt": "What should a systems experiment record?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "xv6 Source Tour knowledge check"
+  },
+  "slug": "31-xv6-source-tour",
+  "syntax_reference_ids": [],
+  "title": "xv6 Source Tour",
+  "translation": {
+    "english_available": true,
+    "english_length": 4428,
+    "myanmar_available": true,
+    "myanmar_length": 648
+  }
+}

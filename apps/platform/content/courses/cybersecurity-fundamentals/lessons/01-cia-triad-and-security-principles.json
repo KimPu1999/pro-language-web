@@ -1,0 +1,89 @@
+{
+  "code_examples": [
+    {
+      "code": "controls = {\"confidentiality\": \"least privilege\", \"integrity\": \"hash and review\", \"availability\": \"backup and recovery\"}\nfor goal, control in controls.items():\n    print(f\"{goal}: {control}\")",
+      "description": "Safe, synthetic, read-only example. Do not use it against systems without explicit authorization.",
+      "filename": "defensive_example.py",
+      "id": "d2720236-5e40-4208-bd62-698d2c8bd718",
+      "language": "python",
+      "lesson_id": "e18cca3f-6fd3-41ac-a748-552fee5173be",
+      "position": 1,
+      "title": "CIA Triad and Security Principles — defensive example"
+    }
+  ],
+  "content_en": "Introduction\nCIA Triad and Security Principles introduces confidentiality, integrity, availability, and their trade-offs with a defensive, authorized-learning focus. CodeMaster Academy uses simulated data and read-only examples; it never scans public systems, collects credentials, executes malware, or runs untrusted code in FastAPI workers.\n\nLearning objectives\n- Explain confidentiality, integrity, availability, and their trade-offs and connect it to a defensive control.\n- Identify assets, threats, assumptions, evidence, and recovery steps.\n- Apply authorization, privacy, least privilege, and responsible disclosure.\n\nPrerequisites\nBasic computer and programming concepts.\n\nSecurity architecture diagram\nasset -> trust boundary -> control -> telemetry -> triage -> recovery\n\nComplete theory\nConfidentiality limits disclosure, integrity protects correctness and trust, and availability keeps an authorized service usable. Controls can improve one property while creating cost or operational trade-offs. State the asset, impact, threat, control, and evidence instead of using the triad as a slogan.\n\nReal-world scenario\nA small service receives an unusual login report. The defender confirms scope and authorization, preserves redacted logs, assesses impact, applies a proportionate control, and records follow-up work without exposing user data.\n\nThreats and vulnerabilities\nConsider excessive permissions, weak configuration, missing updates, unvalidated input, exposed secrets, insufficient logs, and untested recovery. Do not assume a threat is an incident without evidence.\n\nDefensive controls\nUse MFA, least privilege, secure defaults, segmentation, encryption, input validation, dependency review, rate limits, redacted structured logs, backups, and documented response ownership.\n\nCommands or examples\n```python\ncontrols = {\"confidentiality\": \"least privilege\", \"integrity\": \"hash and review\", \"availability\": \"backup and recovery\"}\nfor goal, control in controls.items():\n    print(f\"{goal}: {control}\")\n```\nThis is a safe local example. It uses synthetic values and does not contact external systems.\n\nLine-by-line explanation\n- The example creates or reads controlled local data.\n- Each operation has a defined defensive purpose.\n- Output is evidence for learning, not a live security finding.\n\nSafe hands-on lab\nUse a local, owned sample repository or the provided synthetic data to document confidentiality, integrity, availability, and their trade-offs. Define scope, authorization, expected evidence, containment, cleanup, and escalation before practice.\n\nExpected results\nYou can explain the control, reproduce the documented local result, and identify limitations. No public system is scanned and no credential is collected.\n\nVerification steps\n1. Confirm the lab scope is owned or explicitly authorized.\n2. Compare the output with the expected result.\n3. Review logs for secrets and personal data.\n4. Record remediation and recovery evidence.\n\nTroubleshooting\nCheck inputs, local versions, file permissions, redaction, and the documented scope. Stop if the action could affect a system or person outside the lab. Ask the owner rather than guessing authorization.\n\nSecurity ethics\nOnly test systems you own or have explicit permission to assess. Minimize impact, protect evidence, disclose responsibly, and follow the owner's incident process.\n\nCommon mistakes\n- Treating a tool result as proof without validating scope and evidence.\n- Using real credentials or personal data in a tutorial.\n- Fixing an access issue by granting broad administrator rights.\n- Publishing sensitive details before remediation.\n\nBest practices\nUse synthetic data, least privilege, secure defaults, redaction, reproducible notes, clear ownership, and tested recovery.\n\nPractice exercises\n- Easy: identify the asset, security objective, and one control.\n- Medium: rank two risks and justify likelihood, impact, and treatment.\n- Challenge: review a diagram and propose telemetry, response, and ethical boundaries.\n\nQuiz\n1. What must exist before a defensive lab? Explicit scope and authorization.\n2. True or false: a scanner result alone proves a vulnerability. False.\n3. What should be protected in logs? Credentials, secrets, and unnecessary personal data.\n\nMini project\nWrite a short defensive assessment for CIA Triad and Security Principles with a threat model, control map, verification evidence, cleanup plan, and responsible-disclosure path.\n\nSummary\nYou can now reason about confidentiality, integrity, availability, and their trade-offs as an authorized defensive practice rather than an offensive action.\n\nNext lesson\nContinue to the next defensive security foundation.",
+  "content_file": "lessons/01-cia-triad-and-security-principles.json",
+  "content_mm": "CIA Triad and Security Principles ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nCIA Triad သည် confidentiality၊ integrity နှင့် availability ကို စနစ်တကျ စဉ်းစားရန် framework ဖြစ်သည်။\n\nAuthorized environment နှင့် synthetic data ကိုသာ အသုံးပြုပါ။",
+  "course_id": "18b88996-5eaa-4b77-aa0d-7eebcfcc1a8a",
+  "course_slug": "cybersecurity-fundamentals",
+  "description": "Confidentiality limits disclosure, integrity protects correctness and trust, and availability keeps an authorized service usable. Controls can improve one property while creating cost or operational trade-offs. State the asset, impact, threat, control, and evidence instead of using the triad as a slogan.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "e18cca3f-6fd3-41ac-a748-552fee5173be",
+  "module_id": "a8b5281f-6592-41e4-93be-f19f16dc634e",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review scope, authorization, controls, evidence, privacy, and response.",
+    "id": "7df7f2a9-a654-426a-af86-f37e39e665cb",
+    "questions": [
+      {
+        "explanation": "Defensive work begins with an explicit, authorized boundary.",
+        "id": "28d6c709-91c3-42db-8be4-bf74ea497bbd",
+        "options": [
+          "Define scope and authorization",
+          "Scan a public target",
+          "Collect real passwords"
+        ],
+        "position": 1,
+        "prompt": "What is the safest starting point for confidentiality, integrity, availability, and their trade-offs?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Evidence needs validation, scope, and context.",
+        "id": "968929e9-87c8-41f4-b279-f010ae4f6225",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a tool output is automatically a confirmed security incident.",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Least privilege limits actions to what the identity needs.",
+        "id": "33da1e85-70c8-437f-ab1e-b697d659d2a6",
+        "options": [
+          "Least privilege",
+          "Shared root credentials",
+          "Unreviewed wildcard permissions"
+        ],
+        "position": 3,
+        "prompt": "Which control reduces unnecessary access?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Safe labs minimize harm and protect privacy.",
+        "id": "c537b1c5-40b5-408d-81ea-3665c627e92c",
+        "options": [
+          "Synthetic data and an owned environment",
+          "Public systems",
+          "Real user credentials"
+        ],
+        "position": 4,
+        "prompt": "What should a lab use by default?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "CIA Triad and Security Principles knowledge check"
+  },
+  "slug": "01-cia-triad-and-security-principles",
+  "syntax_reference_ids": [],
+  "title": "CIA Triad and Security Principles",
+  "translation": {
+    "english_available": true,
+    "english_length": 4677,
+    "myanmar_available": true,
+    "myanmar_length": 244
+  }
+}

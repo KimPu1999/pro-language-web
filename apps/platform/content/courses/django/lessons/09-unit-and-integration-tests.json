@@ -1,0 +1,90 @@
+{
+  "code_examples": [
+    {
+      "code": "from django.test import TestCase\n\n\nclass CourseListTests(TestCase):\n    def test_draft_courses_are_hidden(self):\n        Course.objects.create(title=\"Draft\", published=False)\n        response = self.client.get(\"/courses/\")\n        self.assertNotContains(response, \"Draft\")",
+      "description": "Expected output: The public list does not expose a draft course.\n\nRun only in an isolated local Django project.",
+      "filename": "courses/tests/test_views.py",
+      "id": "4a448104-a4ba-4115-a45b-0669c9946e49",
+      "language": "python",
+      "lesson_id": "10b52d50-fa87-4433-a2ea-37857d51044b",
+      "position": 1,
+      "title": "Unit and Integration Tests example"
+    }
+  ],
+  "content_en": "# Unit and Integration Tests\n\n## Introduction\nUnit and Integration Tests covers test isolation, factories, assertions, and useful coverage in a maintainable Django application.\n\n## Learning objectives\n- Explain the boundary and trade-offs of test isolation, factories, assertions, and useful coverage.\n- Build the smallest useful example and verify its expected behavior.\n- Identify validation, authorization, and operational risks before shipping.\n\n## Prerequisites\nComplete the earlier lessons in Module 9, then verify the previous exercise.\n\n## Detailed theory\nUnit tests isolate one function or service; integration tests exercise real framework boundaries such as models, URLs, templates, and transactions. Use a disposable test database, deterministic fixtures, meaningful assertions, and a focused test name. Coverage is a signal, not evidence that assertions are useful.\n\n## Core concepts\nThe framework feature is a boundary, not a substitute for domain rules. Keep inputs explicit, make server-side decisions authoritative, and record the assumptions that make the example reproducible.\n\n## Syntax and usage\n```text\npython manage.py test courses.tests.test_services\nself.assertEqual(response.status_code, 200)\n```\n\n## Practical code example\nFile: `courses/tests/test_views.py`\n```python\nfrom django.test import TestCase\n\n\nclass CourseListTests(TestCase):\n    def test_draft_courses_are_hidden(self):\n        Course.objects.create(title=\"Draft\", published=False)\n        response = self.client.get(\"/courses/\")\n        self.assertNotContains(response, \"Draft\")\n```\n\n## Setup and run\nUse an isolated virtual environment, install the project's pinned dependencies, and run `python manage.py check` before exercising the example. Use a disposable test database; never paste production credentials into a lesson or terminal.\n\n## Expected output\nThe public list does not expose a draft course.\n\n## Line-by-line explanation\n1. The first step establishes the Django boundary or input used by the example.\n2. The middle statements apply the feature and keep the decision explicit.\n3. The final statement returns, stores, or verifies the result described above.\nRead the first traceback line that points to your code when the result differs.\n\n## Common mistakes\n- Trusting browser-supplied identity, role, or publication fields.\n- Skipping CSRF, validation, authorization, or bounded query results.\n- Running outside the virtual environment or mixing local and production settings.\n\n## Best practices\n- Prefer named URLs, explicit allowlists, server-side authorization, and focused tests.\n- Measure database behavior before adding indexes, caches, or async complexity.\n- Keep secrets out of source, logs, examples, images, and uploaded files.\n\n## Practical exercises\nWrite one service unit test and one public list integration test that protects draft visibility.\n\n## Homework\nRun the focused tests first, then the full suite, and record failures with their request ID or traceback.\n\n## Knowledge quiz\n1. What is the main responsibility of the feature in this lesson? Explain it using the example above.\n2. Which trust boundary must be validated before the feature is used?\n3. True or false: a hidden UI control is sufficient server-side authorization. (Answer: False.)\n\n## Related references\n- Django documentation: https://docs.djangoproject.com/\n- Django security topics: https://docs.djangoproject.com/en/stable/topics/security/\n- Use the project's installed Django version and review release notes before copying an API.\n\n## Lesson summary\nYou can now apply test isolation, factories, assertions, and useful coverage, verify the output, and describe the security and operational boundary.\n\n## Next lesson\nContinue to the next lesson in this module.\n",
+  "content_file": "lessons/09-unit-and-integration-tests.json",
+  "content_mm": "# Unit and Integration Tests\n\n## မိတ်ဆက်\nဤသင်ခန်းစာတွင် Unit test သည် function/service တစ်ခုကို သီးခြားစစ်ပြီး integration test သည် model၊ URL၊ template၊ transaction boundary ကို စစ်သည်။ Disposable test database၊ deterministic fixture နှင့် meaningful assertion သုံးပါ။ ကို Django application အတွင်း လက်တွေ့လေ့လာပါမည်။\n\n## လေ့လာရမည့် ရည်မှန်းချက်များ\n- Unit test သည် function/service တစ်ခုကို သီးခြားစစ်ပြီး integration test သည် model၊ URL၊ template၊ transaction boundary ကို စစ်သည်။ Disposable test database၊ deterministic fixture နှင့် meaningful assertion သုံးပါ။ ၏ အဓိပ္ပါယ်နှင့် boundary ကို ရှင်းပြနိုင်ရန်။\n- ဥပမာကို isolated environment တွင် run ပြီး result စစ်နိုင်ရန်။\n- Validation၊ authorization နှင့် production risk များကို ခွဲခြားနိုင်ရန်။\n\n## လိုအပ်သော ကြိုတင်သိထားရမည့်အရာ\nယခင် Django lesson များနှင့် Python၊ terminal အခြေခံများကို ပြန်လည်လေ့လာထားပါ။\n\n## အသေးစိတ်သီအိုရီ\nUnit test သည် function/service တစ်ခုကို သီးခြားစစ်ပြီး integration test သည် model၊ URL၊ template၊ transaction boundary ကို စစ်သည်။ Disposable test database၊ deterministic fixture နှင့် meaningful assertion သုံးပါ။\n\n## အဓိကအယူအဆများ\nFramework feature သည် domain rule ကို အစားမထိုးပါ။ Input ကို စစ်ဆေးပြီး server-side ဆုံးဖြတ်ချက်ကို authoritative ထားကာ assumptions များကို မှတ်တမ်းတင်ပါ။\n\n## Syntax နှင့် အသုံးပြုပုံ\nExecutable keywords၊ Django API နှင့် CLI command များကို မူရင်းအတိုင်း ထားပါသည်။\n```text\npython manage.py test courses.tests.test_services\nself.assertEqual(response.status_code, 200)\n```\n\n## လက်တွေ့ code ဥပမာ\nFile: `courses/tests/test_views.py`\n```python\nfrom django.test import TestCase\n\n\nclass CourseListTests(TestCase):\n    def test_draft_courses_are_hidden(self):\n        Course.objects.create(title=\"Draft\", published=False)\n        response = self.client.get(\"/courses/\")\n        self.assertNotContains(response, \"Draft\")\n```\n\n## Setup နှင့် run\nVirtual environment သီးခြားဖန်တီးပြီး project ၏ pinned dependencies ကို install လုပ်ပါ။ `python manage.py check` ကို အရင် run လုပ်ပါ။ Production credential များကို lesson သို့ မထည့်ပါနှင့်။\n\n## မျှော်မှန်းရလဒ်\nThe public list does not expose a draft course.\n\n## Code ရှင်းလင်းချက်\nအစပိုင်းတွင် Django boundary သို့မဟုတ် input ကို သတ်မှတ်သည်။ အလယ်ပိုင်းတွင် feature ကို အသုံးပြုပြီး ဆုံးဖြတ်ချက်ကို ရှင်းလင်းစွာထားသည်။ နောက်ဆုံးတွင် result ကို ပြန်ပေး သို့မဟုတ် စစ်ဆေးသည်။ Error ဖြစ်ပါက ကိုယ်ရေးထားသော code ကိုညွှန်ပြသော ပထမဆုံး traceback ကို ဖတ်ပါ။\n\n## အများဆုံးမှားတတ်သောအချက်များ\n- Browser မှပို့သော identity၊ role သို့မဟုတ် publication field ကို ယုံခြင်း။\n- CSRF၊ validation၊ authorization သို့မဟုတ် query limit မထည့်ခြင်း။\n- Virtual environment မဖွင့်ဘဲ command run ခြင်း။\n\n## ကောင်းမွန်သောနည်းလမ်းများ\n- Named URL၊ explicit allowlist၊ server-side authorization နှင့် focused test သုံးပါ။\n- Index၊ cache သို့မဟုတ် async complexity မထည့်မီ အမှန်တကယ် တိုင်းတာပါ။\n- Secret များကို source၊ log၊ example နှင့် upload file ထဲ မထားပါနှင့်။\n\n## လက်တွေ့လေ့ကျင့်ခန်း\nWrite one service unit test and one public list integration test that protects draft visibility.\n\n## အိမ်စာ\nRun the focused tests first, then the full suite, and record failures with their request ID or traceback.\n\n## အသိပညာစစ်ဆေးရန်\n1. ဤ lesson မှ feature ၏ အဓိကတာဝန်ကို ဥပမာဖြင့် ရှင်းပြပါ။\n2. Feature ကို အသုံးမပြုမီ ဘယ် trust boundary ကို စစ်ရမလဲ။\n3. UI control ကို ဖျောက်ထားရုံဖြင့် server-side authorization ပြည့်စုံသည်။ (အဖြေ: မမှန်ပါ။)\n\n## ဆက်စပ်ရည်ညွှန်းချက်များ\n- Django documentation: https://docs.djangoproject.com/\n- Django security topics: https://docs.djangoproject.com/en/stable/topics/security/\n- Project ထဲတွင် install လုပ်ထားသော Django version နှင့် release notes ကို စစ်ပါ။\n\n## သင်ခန်းစာအနှစ်ချုပ်\nUnit test သည် function/service တစ်ခုကို သီးခြားစစ်ပြီး integration test သည် model၊ URL၊ template၊ transaction boundary ကို စစ်သည်။ Disposable test database၊ deterministic fixture နှင့် meaningful assertion သုံးပါ။ ကို လက်တွေ့အသုံးပြုပြီး output၊ security နှင့် operational boundary ကို ရှင်းပြနိုင်ပါပြီ။\n\n## နောက် lesson\nနောက် lesson သို့ ဆက်လက်လေ့လာပါ။\n",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "test isolation, factories, assertions, and useful coverage",
+  "duration_minutes": 45,
+  "exercises": [
+    {
+      "description_en": "Write one service unit test and one public list integration test that protects draft visibility.",
+      "description_mm": "Unit test သည် function/service တစ်ခုကို သီးခြားစစ်ပြီး integration test သည် model၊ URL၊ template၊ transaction boundary ကို စစ်သည်။ Disposable test database၊ deterministic fixture နှင့် meaningful assertion သုံးပါ။ ကို isolated Django project ထဲတွင် လက်တွေ့လေ့ကျင့်ပါ။",
+      "difficulty": "intermediate",
+      "id": "342ce72c-d27e-4fa0-a4f1-497a3188138c",
+      "language": "python",
+      "lesson_id": "10b52d50-fa87-4433-a2ea-37857d51044b",
+      "slug": "django-09-unit-and-integration-tests-practice",
+      "starter_code": "# Implement the exercise in an isolated Django project.\n",
+      "tests": [],
+      "title": "Unit and Integration Tests practice"
+    }
+  ],
+  "id": "10b52d50-fa87-4433-a2ea-37857d51044b",
+  "module_id": "154e618e-1abb-430b-bc85-1286c4ee8803",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the lesson and verify the trust boundary before retrying.",
+    "id": "d0d04553-eb12-4ae1-b184-d187e3c60a32",
+    "questions": [
+      {
+        "explanation": "Django features still need explicit validation, authorization, and tests.",
+        "id": "92488267-c129-4823-8e26-b2a1bb8d28bd",
+        "options": [
+          "Validate input and enforce the server-side boundary",
+          "Trust every browser field",
+          "Skip tests"
+        ],
+        "position": 1,
+        "prompt": "Which practice is most important when applying test isolation, factories, assertions, and useful coverage?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is the evidence for this lesson's local example.",
+        "id": "dda9b48d-2778-49bf-97a6-80de6c1db9d8",
+        "options": [
+          "The public list does not expose a draft course.",
+          "A production database deletion",
+          "A secret printed to logs"
+        ],
+        "position": 2,
+        "prompt": "What should a learner verify after running the example?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "3e126cf4-d9fb-4acb-ba97-eb363c44df95",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "A hidden UI control is sufficient server-side authorization.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Unit and Integration Tests knowledge check"
+  },
+  "slug": "09-unit-and-integration-tests",
+  "syntax_reference_ids": [],
+  "title": "Unit and Integration Tests",
+  "translation": {
+    "english_available": true,
+    "english_length": 3753,
+    "myanmar_available": true,
+    "myanmar_length": 3991
+  }
+}

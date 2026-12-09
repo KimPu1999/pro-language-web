@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "public record CourseDto(String title) {}\n\nSystem.out.println(new CourseDto(\"safe example\"));",
+      "description": "Safe Spring Boot example with local placeholders; the Academy does not execute arbitrary Java.",
+      "filename": "Example.java",
+      "id": "ac3ef48f-89a8-457d-b12a-2e512c31db0b",
+      "language": "java",
+      "lesson_id": "ad1dc554-ee8c-4795-a361-6e4946e09eb7",
+      "position": 1,
+      "title": "Request & Response Handling: Architecture and contract boundaries — java example"
+    },
+    {
+      "code": "Verify DTO/input contract, authorization, transaction, tests, dependency versions, secrets, health, metrics, and rollback evidence.",
+      "description": "Safe Spring Boot example with local placeholders; the Academy does not execute arbitrary Java.",
+      "filename": "verification.txt",
+      "id": "70664d0b-150e-45a7-8a40-4cc95ead8f3c",
+      "language": "text",
+      "lesson_id": "ad1dc554-ee8c-4795-a361-6e4946e09eb7",
+      "position": 2,
+      "title": "Request & Response Handling: Architecture and contract boundaries — text example"
+    }
+  ],
+  "content_en": "# Request & Response Handling: Architecture and contract boundaries\n\n## Introduction\nThis lesson develops the Spring, Java, API, data, and operations concepts behind request & response handling in a secure, testable Spring Boot service.\n\n## Learning objectives\n- Explain the Spring, Java, API, persistence, security, or operations boundary involved.\n- Build a typed implementation with DTOs, validation, explicit errors, and bounded work.\n- Verify authorization, tests, observability, dependency safety, and deployment evidence.\n\n## Prerequisites\nComplete Module 1 and earlier Spring Boot lessons. Use a disposable local project, supported JDK, pinned dependencies, and synthetic data.\n\n## Detailed theory\nThe spring, java, api, data, and operations concepts behind is reliable only when request contracts, bean ownership, transaction boundaries, persistence identity, authorization, dependency versions, and operational ownership are explicit. Spring auto-configuration accelerates setup but does not replace validation, object authorization, secure secrets, tests, or rollback planning. Keep the platform FastAPI backend separate from student Spring applications.\n\n## Spring Boot example\n```java\npublic record CourseDto(UUID id, String title) {}\n\n@Service\nclass CourseService {\n    CourseDto find(UUID id) { return null; }\n}\n```\n\n## Step-by-step workflow\n1. Define the API or service contract, DTOs, validation, ownership, and failure cases.\n2. Use constructor injection and keep Controller-Service-Repository responsibilities explicit.\n3. Enforce authentication, object authorization, parameterized data access, transactions, and safe errors server-side.\n4. Add unit, MVC, integration, contract, security, and migration tests using disposable dependencies.\n5. Measure query, memory, latency, retry, and resource behavior before optimization.\n6. Review dependency changes, secrets, health checks, monitoring, staged rollout, and rollback before release.\n\n## Expected result\nThe example should produce an inspectable typed response, test result, query plan, event, health signal, or build result. Verify status, response shape, authorization, transaction behavior, and assumptions locally.\n\n## Common mistakes\n- Returning persistence entities directly, trusting frontend guards, or skipping DTO validation.\n- Missing transaction boundaries, N+1 queries, unbounded pagination, or non-idempotent retries.\n- Hardcoding secrets, exposing stack traces, accepting invalid tokens, or logging private data.\n- Changing schemas destructively or deploying without health, metrics, dependency, and rollback evidence.\n\n## Security, testing, and operations\nUse constructor injection, Bean Validation, least privilege, secure password hashing, server-side RBAC/object authorization, parameterized queries, additive migrations, dependency review, deterministic tests, structured logs, safe health checks, metrics/traces, secret managers, and rollback triggers.\n\n## Practical exercise\nDesign an isolated request & response handling feature with a typed contract, validation, authorization matrix, test plan, migration or dependency note, observability signal, and recovery plan.\n\n## Mini project\nBuild a small Spring Boot backend feature with DTOs, Controller-Service-Repository layers, secure API behavior, persistence or messaging boundaries, tests, health checks, and a production handoff runbook.\n\n## Summary\nYou can now apply the Spring, Java, API, data, and operations concepts behind request & response handling with explicit Java, Spring, data, security, testing, and operational boundaries.\n",
+  "content_file": "lessons/11-request-response-handling-architecture-and-contract-boundaries.json",
+  "content_mm": "Request & Response Handling: Architecture and contract boundaries\n\nဤသင်ခန်းစာတွင် Request & Response Handling အတွက် the Spring, Java, API, data, and operations concepts behind ကို Spring Boot ဖြင့် လေ့လာမည်။ DTO၊ validation၊ constructor injection၊ authorization၊ transaction၊ test၊ dependency၊ secret၊ observability နှင့် rollback ကို ရှင်းလင်းစွာ သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nDisposable Spring Boot project နှင့် synthetic data ဖြင့် feature တစ်ခုတည်ဆောက်ပြီး expected result၊ authorization matrix၊ test plan၊ migration/dependency note၊ monitoring signal နှင့် recovery plan ထည့်ပါ။",
+  "course_id": "e60520bf-4ea9-4108-b15f-1d140f43b8b3",
+  "course_slug": "spring-boot",
+  "description": "the Spring, Java, API, data, and operations concepts behind request & response handling",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "ad1dc554-ee8c-4795-a361-6e4946e09eb7",
+  "module_id": "5286799a-e791-4be4-ad02-a363989ee930",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Spring contracts, validation, authorization, persistence, testing, observability, and deployment boundaries.",
+    "id": "15b3cda4-c8f1-446a-8903-0aa0c9d7ef0c",
+    "questions": [
+      {
+        "explanation": "Professional Spring services make data and operational boundaries visible.",
+        "id": "ad32619a-9a7c-4ac4-9a8a-9f27d03483db",
+        "options": [
+          "Contract, validation, authorization, tests, owner, and rollback",
+          "Only a successful local start",
+          "A secret in application.properties"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping request & response handling?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authorization must be enforced server-side for every protected object and action.",
+        "id": "ecdc530d-0fbf-40ee-9d9f-39db46b80c92",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a frontend route guard replaces Spring Security authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Backend reliability needs explicit contracts, security, testing, and observability.",
+        "id": "65c32a55-7f06-482c-b6d6-31fad772d5a6",
+        "options": [
+          "DTOs, bounded queries, transactions, tests, dependency review, health checks, and metrics",
+          "Return entities and trust all client IDs",
+          "Log tokens for debugging"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves Spring Boot reliability?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Secrets belong in controlled configuration and must not be exposed to clients.",
+        "id": "e399456f-8671-4cbf-9372-855c79207a79",
+        "options": [
+          "Externalized server-side secret configuration",
+          "Source code or public application properties",
+          "A DTO returned to the browser"
+        ],
+        "position": 4,
+        "prompt": "Where should Spring credentials be stored?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Request & Response Handling: Architecture and contract boundaries knowledge check"
+  },
+  "slug": "11-request-response-handling-architecture-and-contract-boundaries",
+  "syntax_reference_ids": [],
+  "title": "Request & Response Handling: Architecture and contract boundaries",
+  "translation": {
+    "english_available": true,
+    "english_length": 3584,
+    "myanmar_available": true,
+    "myanmar_length": 586
+  }
+}

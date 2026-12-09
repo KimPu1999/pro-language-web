@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "import 'package:flutter/material.dart';\n\nclass LearningScreen extends StatelessWidget {\n  const LearningScreen({super.key});\n\n  @override\n  Widget build(BuildContext context) {\n    return const Scaffold(body: Center(child: Text('performance-release-observability-and-recovery-for-layout-widgets')));\n  }\n}",
+      "description": "Read-only Flutter/Dart example. Use a disposable local project; the platform does not execute it.",
+      "filename": "main.dart",
+      "id": "f71682c1-3a45-47e5-adc4-4a33cc39fb33",
+      "language": "dart",
+      "lesson_id": "72794fc2-4a8c-4a9d-9126-ad2c6eedb610",
+      "position": 1,
+      "title": "Layout Widgets: Production Practice — dart example"
+    },
+    {
+      "code": "name: flutter_learning\nenvironment:\n  sdk: '>=3.0.0 <4.0.0'\ndependencies:\n  flutter:\n    sdk: flutter\n",
+      "description": "Read-only Flutter/Dart example. Use a disposable local project; the platform does not execute it.",
+      "filename": "pubspec.yaml",
+      "id": "32db5080-962e-42d7-98ef-33743f270d6c",
+      "language": "yaml",
+      "lesson_id": "72794fc2-4a8c-4a9d-9126-ad2c6eedb610",
+      "position": 2,
+      "title": "Layout Widgets: Production Practice — yaml example"
+    }
+  ],
+  "content_en": "# Layout Widgets: Production Practice\n\n## Introduction\nThis lesson covers performance, release, observability, and recovery for layout widgets through a production-minded Flutter and Dart workflow.\n\n## Learning objectives\n- Explain the widget, state, platform, API, or release boundary.\n- Build a small typed and testable Flutter example.\n- Identify accessibility, lifecycle, privacy, performance, and security risks.\n\n## Prerequisites\nComplete the earlier Flutter modules and use a disposable project with documented Dart and Flutter SDK versions.\n\n## Widget architecture\nUser interaction -> widget tree -> state change -> rebuild -> platform/rendering output\n\n## Detailed theory\nThis lesson applies performance, release, observability, and recovery for layout widgets. Keep widgets composable, state at the smallest owning scope, and platform or API boundaries explicit. Test narrow layouts, text scaling, loading/error/empty states, lifecycle cleanup, and server-side authorization. Never place private service credentials in a client app.\n\n## Dart/Flutter example\n```dart\nimport 'package:flutter/material.dart';\n\nclass LearningScreen extends StatelessWidget {\n  const LearningScreen({super.key});\n\n  @override\n  Widget build(BuildContext context) {\n    return const Scaffold(body: Center(child: Text('performance-release-observability-and-recovery-for-layout-widgets')));\n  }\n}\n```\n\n## Project configuration example\n```yaml\nname: flutter_learning\nenvironment:\n  sdk: '>=3.0.0 <4.0.0'\ndependencies:\n  flutter:\n    sdk: flutter\n\n```\n\n## Expected output\nA local target renders a predictable widget or accepts the documented configuration. CodeMaster Academy displays examples and never executes learner Flutter/Dart code.\n\n## Line-by-line explanation\nThe widget declares immutable configuration, builds a small tree, and leaves data, permissions, and sensitive decisions to explicit application boundaries. A production feature must model loading, success, empty, and error states and test lifecycle behavior.\n\n## Troubleshooting\nRun `flutter doctor`, `flutter analyze`, and the smallest relevant `flutter test`. Check SDK constraints, widget constraints, controller disposal, platform permissions, and the first useful diagnostic.\n\n## Accessibility and responsive behavior\nTest keyboard or platform focus, semantic labels, contrast, large text, narrow widths, dark mode, reduced motion, and screen-reader output. Do not hide important content to silence overflow warnings.\n\n## Security considerations\nNever embed PostgreSQL credentials, Firebase service-account keys, or long-lived secrets in a Flutter client. Use authenticated backend APIs, secure token storage, server-side authorization, minimal permissions, and redacted diagnostics.\n\n## Practice exercise\nCreate a local Flutter feature for performance, release, observability, and recovery for layout widgets. Define its state model, loading/error/empty states, accessibility checks, one widget or integration test, and cleanup or rollback behavior.\n\n## Common mistakes\n- Treating client validation or hidden controls as authorization.\n- Retaining BuildContext or controllers beyond their lifecycle.\n- Ignoring text scaling, narrow layouts, or platform permission failures.\n- Rebuilding a large subtree or making blocking work on the UI isolate.\n\n## Best practices\nUse immutable models, a deliberate state-management boundary, typed API clients, theme tokens, lifecycle cleanup, bounded retries, tests, and reproducible release configuration.\n\n## Summary\nYou can now apply performance, release, observability, and recovery for layout widgets as a testable, accessible Flutter application boundary.\n",
+  "content_file": "lessons/09-layout-widgets-production-practice.json",
+  "content_mm": "Layout Widgets: Production Practice ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nlayout widgets အတွက် widget၊ state၊ accessibility၊ security နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။",
+  "course_id": "42c1f71a-63ba-45ac-b306-079275e2fe30",
+  "course_slug": "flutter",
+  "description": "This lesson applies performance, release, observability, and recovery for layout widgets. Keep widgets composable, state at the smallest owning scope, and platform or API boundaries explicit. Test narrow layouts, text scaling, loading/error/empty states, lifecycle cleanup, and server-side authorization. Never place private service credentials in a client app.",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "72794fc2-4a8c-4a9d-9126-ad2c6eedb610",
+  "module_id": "d0eebaa4-064c-4cbb-a177-a468dc015275",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review widget structure, state, accessibility, lifecycle, security, and release behavior.",
+    "id": "4956ad3e-06c3-4ffd-8b55-02b7c742b00e",
+    "questions": [
+      {
+        "explanation": "Flutter features are safer when behavior and trust boundaries are reviewable.",
+        "id": "d2071c31-9921-48ad-9a8a-f88b8c98f6c2",
+        "options": [
+          "State, lifecycle, accessibility, and security boundaries",
+          "Only a color value",
+          "A database password in the app"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing performance, release, observability, and recovery for layout widgets?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The backend must validate and authorize independently of the client.",
+        "id": "c65e0d88-319d-4c3d-becf-369642355fbb",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: client-side validation replaces backend authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Real devices and accessibility settings expose behavior a single screen cannot show.",
+        "id": "2f599917-2787-481d-9557-ac85e55d158c",
+        "options": [
+          "Test loading/error states and large text layouts",
+          "Ignore overflow warnings",
+          "Retain every controller forever"
+        ],
+        "position": 3,
+        "prompt": "Which practice supports reliable Flutter UI?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Layout Widgets: Production Practice knowledge check"
+  },
+  "slug": "09-layout-widgets-production-practice",
+  "syntax_reference_ids": [],
+  "title": "Layout Widgets: Production Practice",
+  "translation": {
+    "english_available": true,
+    "english_length": 3656,
+    "myanmar_available": true,
+    "myanmar_length": 224
+  }
+}

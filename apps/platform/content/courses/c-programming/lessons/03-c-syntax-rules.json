@@ -1,0 +1,105 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int score = 90;\n    char grade = 'A';\n    /* Braces group the body; semicolons end statements. */\n    printf(\"Score: %d\\n\", score);\n    printf(\"Grade: %c\\n\", grade);\n    return 0;\n}\n",
+      "description": "Expected output:\nScore: 90\nGrade: A\n\nLine-by-line explanation:\nThe include ends with a newline rather than a semicolon because it is a preprocessor directive. The main definition uses a return type, a name, a parameter list, and a body. The declaration int score = 90; ends with a semicolon. The character literal 'A' uses single quotes. The comment starts with /* and ends with */ on one line. Each printf statement ends with a semicolon. The format specifiers %d and %c match the int and char arguments respectively. The closing brace ends main without a semicolon.",
+      "filename": "main.c",
+      "id": "ad024706-687c-4adc-b2d8-0941459336b6",
+      "language": "c",
+      "lesson_id": "7175abcd-2234-406c-861b-4c43d50c93bf",
+      "position": 1,
+      "title": "C Syntax Rules — complete example"
+    }
+  ],
+  "content_en": "Introduction\nSyntax is the grammar of a programming language. A sentence can be meaningful to a human but still be invalid C, and the compiler will reject it. This lesson gives you the small set of rules that explain most beginner syntax errors: case sensitivity, semicolons, braces, parentheses, identifiers, keywords, whitespace, string literals, character literals, and comments.\n\nLearning objectives\n- Recognise valid and invalid C statements.\n- Use semicolons, braces, and parentheses correctly.\n- Distinguish identifiers, keywords, string literals, and character literals.\n- Explain why whitespace and capitalisation affect the compiler's view of your code.\n\nPrerequisites\nLessons 01 and 02, including one successful compile and run.\n\nDetailed theory\nC is case-sensitive. The names main, Main, and MAIN are three different identifiers. Keywords such as int, return, if, and while must be written in lowercase. If you type Return, the compiler treats it as an identifier rather than a keyword and reports an error.\n\nMost statements end with a semicolon. A semicolon is a terminator, not a separator that you may sprinkle anywhere. The function definition int main(void) { ... } does not take a semicolon after its closing brace. A declaration such as int age = 20; does. When the compiler reports a missing semicolon, inspect the line before the reported location as well as the reported line.\n\nBraces group a block of statements. The body of main is a block. Parentheses group expressions and also hold function arguments. The parentheses in printf(\"Hi\\n\") are required; removing one leaves an unbalanced expression. Braces and parentheses must balance, and every opening symbol needs a matching closing symbol.\n\nAn identifier is a name you create, such as age, total_score, or main. It may contain letters, digits, and underscores, but it cannot begin with a digit and cannot be a keyword. C distinguishes uppercase and lowercase letters inside identifiers. Choose descriptive names so the compiler and your future self can understand the program.\n\nA string literal is text in double quotes, such as \"Hello\". A character literal is one character in single quotes, such as 'A'. They are not interchangeable. \"A\" is a string containing A and a terminating null character; 'A' is a single char value. Double quotes must be straight quotes, not typographic quotes. A comment begins with // and continues to the end of the line, or begins with /* and ends with */. Comments are removed before compilation and have no runtime effect.\n\nWhitespace includes spaces, tabs, and newlines. Outside strings and character literals, extra whitespace usually does not change meaning, but it can change token boundaries. The compiler needs to see separate tokens such as int and main. Formatting is therefore partly for correctness and partly for human readers.\n\nVisual explanation\nVALID                                  INVALID\nint age = 20;                          int age = 20      (missing ;)\nprintf(\"Hi\\n\");                       printf(\"Hi\\n\")   (missing ;)\nint Main(void) { ... }                 int main(void) ...  (no body braces)\nchar grade = 'A';                      char grade = \"A\";  (string, not char)\ntotal_score                           2score              (starts with digit)\n/* comment */                          /* outer /* inner */ */ (nested)\n\nKey definitions\n- Syntax: the grammar that determines whether source text is valid C.\n- Case-sensitive: uppercase and lowercase letters are distinct.\n- Token: a meaningful unit such as a keyword, identifier, literal, or punctuation mark.\n- Identifier: a programmer-defined name for a variable, function, or other entity.\n- Keyword: a reserved word such as int, return, or while that has special meaning.\n- Whitespace: spaces, tabs, and line breaks used to separate tokens and format code.\n- String literal: zero or more characters enclosed in double quotes.\n- Character literal: one character enclosed in single quotes.\n\nSyntax example\n```c\nint main(void) {\n    int score = 90;\n    char grade = 'A';\n    printf(\"Score: %d\\n\", score);\n    printf(\"Grade: %c\\n\", grade);\n    return 0;\n}\n```\n\nComplete C program — valid C syntax in one small program\n```c\n#include <stdio.h>\n\nint main(void) {\n    int score = 90;\n    char grade = 'A';\n    /* Braces group the body; semicolons end statements. */\n    printf(\"Score: %d\\n\", score);\n    printf(\"Grade: %c\\n\", grade);\n    return 0;\n}\n```\n\nExpected output\n```text\nScore: 90\nGrade: A\n```\n\nLine-by-line explanation\nThe include ends with a newline rather than a semicolon because it is a preprocessor directive. The main definition uses a return type, a name, a parameter list, and a body. The declaration int score = 90; ends with a semicolon. The character literal 'A' uses single quotes. The comment starts with /* and ends with */ on one line. Each printf statement ends with a semicolon. The format specifiers %d and %c match the int and char arguments respectively. The closing brace ends main without a semicolon.\n\nCommon mistakes\n- Using a capital letter for a keyword, such as Return or Int.\n- Placing a semicolon after the closing brace of main's definition.\n- Mixing up double-quoted strings and single-quoted character literals.\n- Creating an identifier that starts with a digit, such as 2score.\n- Nesting /* ... /* ... */ ... */ block comments; C block comments do not nest.\n- Using smart quotes copied from a document editor.\n\nPractice exercises\n1. Fix the missing semicolon: printf(\"Hello\\n\")\n   Solution:\n```c\nprintf(\"Hello\\n\");\n```\n   Why it works: A function call statement must end with a semicolon.\n\n2. Fix the invalid identifiers: 2score, total-score, return.\n   Solution:\n```c\nint score2;\nint total_score;\nint result;\n```\n   Why it works: Identifiers cannot start with a digit, cannot contain a hyphen, and cannot reuse a keyword.\n\n3. Change the program so it prints a tab-separated score and grade on one line.\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    int score = 90;\n    char grade = 'A';\n    printf(\"Score:\\t%d\\tGrade:\\t%c\\n\", score, grade);\n    return 0;\n}\n```\n   Why it works: The \\t escape sequences insert tabs between the labels and values.\n\nSummary\nC syntax is small but exact. Remember case sensitivity, statement semicolons, balanced braces and parentheses, legal identifiers, straight quotes, and the difference between strings and characters.\n\nNext lesson\nLesson 04 looks closely at comments, the part of syntax that is written for humans and ignored by the compiler.\n",
+  "content_file": "lessons/03-c-syntax-rules.json",
+  "content_mm": "C သည် case-sensitive ဖြစ်သည်။ `main` နှင့် `Main` သည် မတူပါ။ Keyword များဖြစ်သော `int`, `return`, `while` တို့ကို စာလုံးအသေးဖြင့် ရေးရသည်။ Statement အများစုကို semicolon `;` ဖြင့် အဆုံးသတ်ရသည်။ Brace `{}` သည် block တစ်ခုကို စုစည်းပြီး parenthesis `()` သည် function argument နှင့် expression များကို စုစည်းသည်။ Identifier သည် ကိုယ်တိုင်ပေးသော အမည်ဖြစ်ပြီး ဂဏန်းဖြင့် မစနိုင်ပါ။ `\"A\"` သည် string ဖြစ်ပြီး `'A'` သည် character ဖြစ်သည်။ Comment များကို compiler က မဖတ်ပါ။ Whitespace များသည် ဖတ်ရလွယ်စေရန် ကူညီသော်လည်း string အတွင်းတွင် အဓိပ္ပာယ်ရှိသည်။ C keyword များနှင့် code ကို မပြောင်းလဲပါ။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "Syntax is the grammar of a programming language. A sentence can be meaningful to a human but still be invalid C, and the compiler will reject it. This lesson gives you the small set of rules that explain most beginner syntax errors: case se",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "7175abcd-2234-406c-861b-4c43d50c93bf",
+  "module_id": "b8f6bc69-e005-4618-bcce-e97bb4e91c43",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Read each answer explanation, revisit the relevant section, and compile the example again before retrying.",
+    "id": "bac60b81-be19-42d5-bab7-c55043cb5908",
+    "questions": [
+      {
+        "explanation": "The function call needs balanced parentheses and a terminating semicolon.",
+        "id": "59404336-278f-4066-8551-e4ba8f4028af",
+        "options": [
+          "printf(\"Hi\\n\");",
+          "printf(\"Hi\\n\")",
+          "Printf(\"Hi\\n\");",
+          "printf(\"Hi\\n\""
+        ],
+        "position": 1,
+        "prompt": "Which statement is syntactically valid?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "C is case-sensitive, so each spelling is a distinct identifier.",
+        "id": "eac542c1-286e-468b-b19d-71805909ee1c",
+        "options": [
+          "Three",
+          "One",
+          "Two",
+          "Zero"
+        ],
+        "position": 2,
+        "prompt": "How many different identifiers are Main, main, and MAIN in C?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Character literals use single quotes. Double quotes create a string literal.",
+        "id": "3bd0155c-e610-4686-a9ab-395fc0728a8c",
+        "options": [
+          "'A'",
+          "\"A\"",
+          "A",
+          "/* A */"
+        ],
+        "position": 3,
+        "prompt": "Which literal is a character literal?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "An identifier may not begin with a digit.",
+        "id": "96da79a1-d7ac-4fa0-840f-c7c883569f07",
+        "options": [
+          "2score",
+          "score2",
+          "total_score",
+          "grade"
+        ],
+        "position": 4,
+        "prompt": "Which name is NOT a valid C identifier?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Whitespace usually separates tokens and formats code; it does not normally change the program's meaning outside literals.",
+        "id": "e17c210f-3813-474b-bd79-c915b24fcb1d",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 5,
+        "prompt": "True or false: extra spaces and newlines always change the meaning of C tokens.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Module 3 review: C Syntax Rules"
+  },
+  "slug": "03-c-syntax-rules",
+  "syntax_reference_ids": [],
+  "title": "C Syntax Rules",
+  "translation": {
+    "english_available": true,
+    "english_length": 6515,
+    "myanmar_available": true,
+    "myanmar_length": 590
+  }
+}

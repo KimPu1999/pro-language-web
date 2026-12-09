@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    puts(\"Environment ready.\");\n    return 0;\n}",
+      "description": "Expected output:\nEnvironment ready.\n\nLine-by-line explanation:\nstdio.h declares puts. The main function is the entry point, puts tests the output toolchain, and return 0 reports success.",
+      "filename": "main.c",
+      "id": "b33e57ab-b43b-4228-a226-a31d17f44bca",
+      "language": "c",
+      "lesson_id": "36fd4cb4-df15-4f9e-80e8-631a874f722d",
+      "position": 1,
+      "title": "Understanding the C Development Environment — complete example"
+    }
+  ],
+  "content_en": "Introduction\nA C development environment is the set of tools used to write, compile, run, and debug C programs. The editor holds source text, the compiler translates it, the linker combines object code and libraries, the terminal starts commands, and a debugger pauses execution so you can inspect state. Keep source files in a project folder, build with warnings enabled, and treat compiler diagnostics as useful feedback rather than as mysterious failures.\n\nLearning objectives\n- Explain the role of the tools used to develop C programs.\n- Follow the setup and verification steps for the relevant operating system.\n- Compile, run, diagnose, and debug a small portable C program.\n\nPrerequisites\nComplete Module 1 and have access to a supported computer account where you can create a project folder. No administrator access is required for the source-code exercises.\n\nTechnical definitions\nA source file is human-readable C text. A compiler translates it. A linker combines object code and libraries. PATH is the list of directories a shell searches for commands. A debugger is a tool that pauses execution and exposes program state.\n\nStep-by-step setup\nCreate a folder named c-practice, open a terminal in that folder, create hello.c, verify gcc --version or clang --version, compile with -std=c11 -Wall -Wextra -Wpedantic, and run the executable. The exact compiler command may be gcc or clang depending on the operating system.\n\nPortable VS Code workspace examples\nThese are valid JSON examples. They use the compiler name available on the current machine and workspace variables instead of a personal absolute path. On Windows, select the matching executable name in the debugger configuration.\n\n```json\n{\n  \"version\": \"2.0.0\",\n  \"tasks\": [\n    {\n      \"label\": \"build current C file\",\n      \"type\": \"shell\",\n      \"command\": \"gcc\",\n      \"args\": [\"-std=c11\", \"-Wall\", \"-Wextra\", \"-Wpedantic\", \"${file}\", \"-o\", \"${fileDirname}/${fileBasenameNoExtension}\"],\n      \"group\": {\"kind\": \"build\", \"isDefault\": true},\n      \"problemMatcher\": [\"$gcc\"]\n    }\n  ]\n}\n```\n\n```json\n{\n  \"version\": \"0.2.0\",\n  \"configurations\": [\n    {\n      \"name\": \"Debug current C program\",\n      \"type\": \"cppdbg\",\n      \"request\": \"launch\",\n      \"program\": \"${fileDirname}/${fileBasenameNoExtension}\",\n      \"cwd\": \"${fileDirname}\",\n      \"stopAtEntry\": false,\n      \"MIMode\": \"gdb\",\n      \"externalConsole\": false\n    }\n  ]\n}\n```\n\nComplete C example\n```c\n#include <stdio.h>\n\nint main(void) {\n    puts(\"Environment ready.\");\n    return 0;\n}\n```\n\nExpected output\n```text\nEnvironment ready.\n```\n\nLine-by-line explanation\nstdio.h declares puts. The main function is the entry point, puts tests the output toolchain, and return 0 reports success. The example stays portable C11 so you can compare toolchains across Windows, macOS, and Linux.\n\nTroubleshooting\nIf a compiler command is not found, the toolchain is not installed or its directory is missing from PATH. If the wrong file is compiled, print the current directory and list its files before retrying. Do not copy a path from another computer: use your own project folder.\n\nCommon beginner mistakes\n- Running a compiler command from a different directory than the source file.\n- Copying an operating-system command into another operating system without adapting it.\n- Ignoring the first compiler diagnostic or hiding warnings instead of fixing the cause.\n- Using a hardcoded path from someone else's computer.\n\nExercises\n1. Create c-practice, save the example as hello.c, check the compiler version, compile it with the warning flags, and record the command that worked on your operating system.\n2. Repeat the verification command and write down the exact version reported by your toolchain.\n3. Change one safe line in the C example, predict the output, then rebuild with -std=c11 -Wall -Wextra -Wpedantic.\n\nMyanmar explanation\nC development environment ဆိုသည်မှာ source code ရေးရန် editor၊ compile လုပ်ရန် compiler၊ link လုပ်ရန် toolchain၊ command များ run ရန် terminal နှင့် state စစ်ရန် debugger တို့၏ အစု ဖြစ်သည်။ Project folder တစ်ခုထဲတွင် source file များထားပြီး warning များကို ဖွင့်သုံးပါ။\n\nSummary\nYou practiced understanding the c development environment and can verify the toolchain, interpret its output, and choose a safe next troubleshooting step.\n",
+  "content_file": "lessons/02-understanding-the-c-development-environment.json",
+  "content_mm": "C development environment ဆိုသည်မှာ source code ရေးရန် editor၊ compile လုပ်ရန် compiler၊ link လုပ်ရန် toolchain၊ command များ run ရန် terminal နှင့် state စစ်ရန် debugger တို့၏ အစု ဖြစ်သည်။ Project folder တစ်ခုထဲတွင် source file များထားပြီး warning များကို ဖွင့်သုံးပါ။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "A C development environment is the set of tools used to write, compile, run, and debug C programs. The editor holds source text, the compiler translates it, the linker combines object code and libraries, the terminal starts commands, and a ",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "36fd4cb4-df15-4f9e-80e8-631a874f722d",
+  "module_id": "d776a345-97fd-426b-a3f2-67edcb3b672e",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the commands and diagnostics, then retry after completing the exercise.",
+    "id": "34962f72-b01e-4842-ba10-dafed67decbd",
+    "questions": [
+      {
+        "explanation": "The compiler translates C source and reports translation diagnostics.",
+        "id": "0d106134-3232-418e-bd49-c647f246ffb8",
+        "options": [
+          "Compiler",
+          "File explorer",
+          "Text colorizer"
+        ],
+        "position": 1,
+        "prompt": "Which tool translates C source into object code?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Debuggers provide controlled execution and state inspection.",
+        "id": "87e655fa-a91d-4f4d-8fa2-c309332de142",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: A debugger can pause a running program and inspect variables.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "A missing command usually means the compiler is unavailable to the shell.",
+        "id": "d2619437-30d4-4c99-8426-dc856d8697bd",
+        "options": [
+          "Install or expose the toolchain through PATH",
+          "Delete the source",
+          "Rename C to HTML"
+        ],
+        "position": 3,
+        "prompt": "What should you do when gcc is not found?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Review quiz: Understanding the C Development Environment"
+  },
+  "slug": "02-understanding-the-c-development-environment",
+  "syntax_reference_ids": [],
+  "title": "Understanding the C Development Environment",
+  "translation": {
+    "english_available": true,
+    "english_length": 4293,
+    "myanmar_available": true,
+    "myanmar_length": 269
+  }
+}

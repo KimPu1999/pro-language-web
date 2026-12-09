@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "public final class Example1504 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"rest-api-development\", \"a-design-review-with-trade-offs-evidence-and-rollback\", true);\n        System.out.println(value);\n    }\n}",
+      "description": "Reviewable Java example. Expected output: Observation[module=rest-api-development, focus=a-design-review-with-trade-offs-evidence-and-rollback, safe=true]",
+      "filename": "Example01.java",
+      "id": "54ea25b0-f05b-4921-b174-2e4999fc8b0f",
+      "language": "java",
+      "lesson_id": "5ca1e0dd-58a1-439e-89b9-b19b6a31a83d",
+      "position": 1,
+      "title": "REST Resources and Errors: Architecture Workshop complete source"
+    },
+    {
+      "code": "public final class ValidationExample { public static void main(String[] args) { System.out.println(\"validate -> REST Resources and Errors\"); } }",
+      "description": "Reviewable Java example. Expected output: validate -> REST Resources and Errors",
+      "filename": "Example02.java",
+      "id": "298a64c4-b773-4f8a-a6b6-697f6ea8db40",
+      "language": "java",
+      "lesson_id": "5ca1e0dd-58a1-439e-89b9-b19b6a31a83d",
+      "position": 2,
+      "title": "REST Resources and Errors: Architecture Workshop validation"
+    },
+    {
+      "code": "public final class OperationsExample { public static void main(String[] args) { System.out.println(\"metrics=enabled; timeout=bounded; owner=assigned\"); } }",
+      "description": "Reviewable Java example. Expected output: metrics=enabled; timeout=bounded; owner=assigned",
+      "filename": "Example03.java",
+      "id": "9622acf3-560a-4480-912d-e4905e7938d1",
+      "language": "java",
+      "lesson_id": "5ca1e0dd-58a1-439e-89b9-b19b6a31a83d",
+      "position": 3,
+      "title": "REST Resources and Errors: Architecture Workshop operations note"
+    }
+  ],
+  "content_en": "Introduction\nREST Resources and Errors: Architecture Workshop introduces HTTP contracts and validation; a design review with trade-offs, evidence, and rollback for Java 25 LTS enterprise services.\n\nLearning objectives\n- Explain HTTP contracts and validation; a design review with trade-offs, evidence, and rollback and identify its boundary in a backend system.\n- Read and write maintainable Java with explicit failure and security boundaries.\n- Connect the example to tests, observability, and deployment decisions.\n\nPrerequisites\nComplete Module 14 and the previous lesson in this module.\n\nDetailed theory\nStudy a design review with trade-offs, evidence, and rollback for REST Resources and Errors. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.\n\nArchitecture explanation\nPlace this responsibility behind a small application boundary. Keep domain decisions independent from HTTP, database drivers, cloud SDKs, and framework annotations where practical. Document the owner, data flow, failure modes, authorization rule, and operational signal before implementation.\n\nJava syntax and example\nrecord Observation(String module, String focus, boolean safe) {}\n\nComplete source code\n```java\npublic final class Example1504 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"rest-api-development\", \"a-design-review-with-trade-offs-evidence-and-rollback\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output\nObservation[module=rest-api-development, focus=a-design-review-with-trade-offs-evidence-and-rollback, safe=true]\n\nLine-by-line explanation\nThe class provides a runnable entry point. Local variables make the important state visible. The central statement demonstrates the lesson topic, and the final output is deterministic so a learner can compare behavior. In a real service, replace console output with a tested application boundary and structured logs.\n\nCommon mistakes\n- Coupling business rules directly to controllers or framework globals.\n- Retrying non-idempotent writes without an idempotency key.\n- Logging tokens, passwords, private payloads, or stack traces to users.\n- Using dependency versions without checking Java and framework compatibility.\n\nSecurity considerations\nValidate untrusted input, authorize every protected operation, use parameterized SQL, keep secrets outside source control, limit resources, and return redacted errors. Do not execute arbitrary student code inside the API process.\n\nBest practices\nUse constructor injection, immutable values, focused tests, explicit transactions, timeouts, metrics, trace correlation, dependency scanning, and documented Java 25 toolchains.\n\nPractical exercises\n- Easy: reproduce the example and document its boundary.\n- Medium: add validation and a failure test.\n- Advanced: design an adapter, integration test, metric, and security control for the same use case.\n\nQuiz\n1. Which boundary should own authorization? The protected application operation, enforced server-side.\n2. True or false: framework compatibility should be recorded and tested. True.\n3. What makes a retry safer? Idempotency or a reliable idempotency key.\n4. What must not appear in user-facing errors? Secrets, SQL, internal topology, and raw stack traces.\n\nSummary\nYou can now explain HTTP contracts and validation; a design review with trade-offs, evidence, and rollback and evaluate its reliability, security, and operational consequences.\n\nNext lesson\nSpring Data JPA & PostgreSQL\n",
+  "content_file": "lessons/15-rest-resources-and-errors-architecture-workshop.json",
+  "content_mm": "REST Resources and Errors: Architecture Workshop သည် HTTP contracts and validation; a design review with trade-offs, evidence, and rollback ကို Java enterprise backend အတွင်း လေ့လာသည့် reviewable lesson ဖြစ်သည်။\n\nREST Resources and Errors ၏ Architecture Workshop ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။\n\nJava example ကို compile/run လုပ်ပြီး validation၊ security၊ failure handling၊ testing နှင့် operational evidence ကို မှတ်တမ်းတင်ပါ။\n\n```java\npublic final class Example1504 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"rest-api-development\", \"a-design-review-with-trade-offs-evidence-and-rollback\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output: Observation[module=rest-api-development, focus=a-design-review-with-trade-offs-evidence-and-rollback, safe=true]",
+  "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+  "course_slug": "advanced-java",
+  "description": "Study a design review with trade-offs, evidence, and rollback for REST Resources and Errors. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement HTTP contracts and validation; a design review with trade-offs, evidence, and rollback with a failure case, focused test, and operations note.",
+      "description_mm": "REST Resources and Errors ၏ Architecture Workshop ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။ failure case၊ focused test နှင့် operations note ထည့်ပြီး implement လုပ်ပါ။",
+      "difficulty": "advanced",
+      "id": "37828058-ecaf-4dc7-a247-91f9989e7eb0",
+      "language": "java",
+      "lesson_id": "5ca1e0dd-58a1-439e-89b9-b19b6a31a83d",
+      "slug": "advanced-java-m15-4-rest-resources-and-errors-architecture-workshop",
+      "starter_code": "public final class Example1504 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"rest-api-development\", \"a-design-review-with-trade-offs-evidence-and-rollback\", true);\n        System.out.println(value);\n    }\n}",
+      "tests": [],
+      "title": "REST Resources and Errors: Architecture Workshop lab"
+    }
+  ],
+  "id": "5ca1e0dd-58a1-439e-89b9-b19b6a31a83d",
+  "module_id": "1f2fb2d1-c0af-47fc-a678-4dfc1af34625",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the boundary, failure behavior, security control, and evidence before retrying.",
+    "id": "83000085-98ab-459a-b3bb-f1e1bf3b399a",
+    "questions": [
+      {
+        "explanation": "Explicit boundaries and tests make enterprise behavior reviewable.",
+        "id": "2bd98132-79a8-4b88-985c-b0920655c0d7",
+        "options": [
+          "Documented boundaries and tests",
+          "Global mutable state",
+          "Secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports HTTP contracts and validation; a design review with trade-offs, evidence, and rollback?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authentication identifies a caller; authorization checks permission.",
+        "id": "48e862a9-024d-4534-94b1-e28072a10f77",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: authentication and authorization are the same check.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Prepared statements keep values separate from SQL instructions.",
+        "id": "74223cf9-dc46-46bc-be45-b9ae0e01ac87",
+        "options": [
+          "Prepared statements",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for user input?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A declared compatibility matrix prevents unreliable builds.",
+        "id": "680b12f7-1c6f-40b1-be4a-13c18dcbd71f",
+        "options": [
+          "Java and framework compatibility",
+          "Only its logo",
+          "No information"
+        ],
+        "position": 4,
+        "prompt": "What should be verified before using a framework dependency?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "REST Resources and Errors: Architecture Workshop assessment"
+  },
+  "slug": "15-rest-resources-and-errors-architecture-workshop",
+  "syntax_reference_ids": [],
+  "title": "REST Resources and Errors: Architecture Workshop",
+  "translation": {
+    "english_available": true,
+    "english_length": 3643,
+    "myanmar_available": true,
+    "myanmar_length": 954
+  }
+}

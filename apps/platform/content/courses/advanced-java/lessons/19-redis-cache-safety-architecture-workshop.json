@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "public final class Example1904 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"redis-caching-strategies\", \"a-design-review-with-trade-offs-evidence-and-rollback\", true);\n        System.out.println(value);\n    }\n}",
+      "description": "Reviewable Java example. Expected output: Observation[module=redis-caching-strategies, focus=a-design-review-with-trade-offs-evidence-and-rollback, safe=true]",
+      "filename": "Example01.java",
+      "id": "4f07122e-e764-4aba-8a54-562f5504245d",
+      "language": "java",
+      "lesson_id": "425d1fc3-cdb0-4b77-9839-53c8b8ff6a77",
+      "position": 1,
+      "title": "Redis Cache Safety: Architecture Workshop complete source"
+    },
+    {
+      "code": "public final class ValidationExample { public static void main(String[] args) { System.out.println(\"validate -> Redis Cache Safety\"); } }",
+      "description": "Reviewable Java example. Expected output: validate -> Redis Cache Safety",
+      "filename": "Example02.java",
+      "id": "38746bad-f021-49b2-9694-3d58fd2a271b",
+      "language": "java",
+      "lesson_id": "425d1fc3-cdb0-4b77-9839-53c8b8ff6a77",
+      "position": 2,
+      "title": "Redis Cache Safety: Architecture Workshop validation"
+    },
+    {
+      "code": "public final class OperationsExample { public static void main(String[] args) { System.out.println(\"metrics=enabled; timeout=bounded; owner=assigned\"); } }",
+      "description": "Reviewable Java example. Expected output: metrics=enabled; timeout=bounded; owner=assigned",
+      "filename": "Example03.java",
+      "id": "68bb0dae-6415-4ee7-b39b-1bc70b3db43d",
+      "language": "java",
+      "lesson_id": "425d1fc3-cdb0-4b77-9839-53c8b8ff6a77",
+      "position": 3,
+      "title": "Redis Cache Safety: Architecture Workshop operations note"
+    }
+  ],
+  "content_en": "Introduction\nRedis Cache Safety: Architecture Workshop introduces TTL, invalidation, and stale data; a design review with trade-offs, evidence, and rollback for Java 25 LTS enterprise services.\n\nLearning objectives\n- Explain TTL, invalidation, and stale data; a design review with trade-offs, evidence, and rollback and identify its boundary in a backend system.\n- Read and write maintainable Java with explicit failure and security boundaries.\n- Connect the example to tests, observability, and deployment decisions.\n\nPrerequisites\nComplete Module 18 and the previous lesson in this module.\n\nDetailed theory\nStudy a design review with trade-offs, evidence, and rollback for Redis Cache Safety. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.\n\nArchitecture explanation\nPlace this responsibility behind a small application boundary. Keep domain decisions independent from HTTP, database drivers, cloud SDKs, and framework annotations where practical. Document the owner, data flow, failure modes, authorization rule, and operational signal before implementation.\n\nJava syntax and example\nrecord Observation(String module, String focus, boolean safe) {}\n\nComplete source code\n```java\npublic final class Example1904 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"redis-caching-strategies\", \"a-design-review-with-trade-offs-evidence-and-rollback\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output\nObservation[module=redis-caching-strategies, focus=a-design-review-with-trade-offs-evidence-and-rollback, safe=true]\n\nLine-by-line explanation\nThe class provides a runnable entry point. Local variables make the important state visible. The central statement demonstrates the lesson topic, and the final output is deterministic so a learner can compare behavior. In a real service, replace console output with a tested application boundary and structured logs.\n\nCommon mistakes\n- Coupling business rules directly to controllers or framework globals.\n- Retrying non-idempotent writes without an idempotency key.\n- Logging tokens, passwords, private payloads, or stack traces to users.\n- Using dependency versions without checking Java and framework compatibility.\n\nSecurity considerations\nValidate untrusted input, authorize every protected operation, use parameterized SQL, keep secrets outside source control, limit resources, and return redacted errors. Do not execute arbitrary student code inside the API process.\n\nBest practices\nUse constructor injection, immutable values, focused tests, explicit transactions, timeouts, metrics, trace correlation, dependency scanning, and documented Java 25 toolchains.\n\nPractical exercises\n- Easy: reproduce the example and document its boundary.\n- Medium: add validation and a failure test.\n- Advanced: design an adapter, integration test, metric, and security control for the same use case.\n\nQuiz\n1. Which boundary should own authorization? The protected application operation, enforced server-side.\n2. True or false: framework compatibility should be recorded and tested. True.\n3. What makes a retry safer? Idempotency or a reliable idempotency key.\n4. What must not appear in user-facing errors? Secrets, SQL, internal topology, and raw stack traces.\n\nSummary\nYou can now explain TTL, invalidation, and stale data; a design review with trade-offs, evidence, and rollback and evaluate its reliability, security, and operational consequences.\n\nNext lesson\nMessaging with Kafka\n",
+  "content_file": "lessons/19-redis-cache-safety-architecture-workshop.json",
+  "content_mm": "Redis Cache Safety: Architecture Workshop သည် TTL, invalidation, and stale data; a design review with trade-offs, evidence, and rollback ကို Java enterprise backend အတွင်း လေ့လာသည့် reviewable lesson ဖြစ်သည်။\n\nRedis Cache Safety ၏ Architecture Workshop ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။\n\nJava example ကို compile/run လုပ်ပြီး validation၊ security၊ failure handling၊ testing နှင့် operational evidence ကို မှတ်တမ်းတင်ပါ။\n\n```java\npublic final class Example1904 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"redis-caching-strategies\", \"a-design-review-with-trade-offs-evidence-and-rollback\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output: Observation[module=redis-caching-strategies, focus=a-design-review-with-trade-offs-evidence-and-rollback, safe=true]",
+  "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+  "course_slug": "advanced-java",
+  "description": "Study a design review with trade-offs, evidence, and rollback for Redis Cache Safety. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement TTL, invalidation, and stale data; a design review with trade-offs, evidence, and rollback with a failure case, focused test, and operations note.",
+      "description_mm": "Redis Cache Safety ၏ Architecture Workshop ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။ failure case၊ focused test နှင့် operations note ထည့်ပြီး implement လုပ်ပါ။",
+      "difficulty": "advanced",
+      "id": "d59942ce-d6a0-4276-b294-e9277a0ac8e1",
+      "language": "java",
+      "lesson_id": "425d1fc3-cdb0-4b77-9839-53c8b8ff6a77",
+      "slug": "advanced-java-m19-4-redis-cache-safety-architecture-workshop",
+      "starter_code": "public final class Example1904 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"redis-caching-strategies\", \"a-design-review-with-trade-offs-evidence-and-rollback\", true);\n        System.out.println(value);\n    }\n}",
+      "tests": [],
+      "title": "Redis Cache Safety: Architecture Workshop lab"
+    }
+  ],
+  "id": "425d1fc3-cdb0-4b77-9839-53c8b8ff6a77",
+  "module_id": "10263981-ea58-4528-a125-0160515c09c3",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the boundary, failure behavior, security control, and evidence before retrying.",
+    "id": "e9244681-41ad-4cb8-9f0e-4ec4b9d6f5d5",
+    "questions": [
+      {
+        "explanation": "Explicit boundaries and tests make enterprise behavior reviewable.",
+        "id": "328b5e4c-1de2-4e7d-9372-f3903c1a3c6d",
+        "options": [
+          "Documented boundaries and tests",
+          "Global mutable state",
+          "Secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports TTL, invalidation, and stale data; a design review with trade-offs, evidence, and rollback?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authentication identifies a caller; authorization checks permission.",
+        "id": "e9dc25b1-7f5b-4302-943b-43878a76ec57",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: authentication and authorization are the same check.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Prepared statements keep values separate from SQL instructions.",
+        "id": "f67a0b50-0e82-47ff-bb8f-543da05cef8b",
+        "options": [
+          "Prepared statements",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for user input?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A declared compatibility matrix prevents unreliable builds.",
+        "id": "9260f00f-eafa-41b7-b62d-cac45c38e972",
+        "options": [
+          "Java and framework compatibility",
+          "Only its logo",
+          "No information"
+        ],
+        "position": 4,
+        "prompt": "What should be verified before using a framework dependency?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Redis Cache Safety: Architecture Workshop assessment"
+  },
+  "slug": "19-redis-cache-safety-architecture-workshop",
+  "syntax_reference_ids": [],
+  "title": "Redis Cache Safety: Architecture Workshop",
+  "translation": {
+    "english_available": true,
+    "english_length": 3641,
+    "myanmar_available": true,
+    "myanmar_length": 952
+  }
+}

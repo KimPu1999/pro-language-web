@@ -1,0 +1,78 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int width = 4;\n    int height = 3;\n    printf(\"area=%d\\n\", width * height);\n    return 0;\n}",
+      "description": "Expected output:\narea=12\n\nLine-by-line explanation:\nThe compiler checks the declarations and expression, links printf from the standard library, and the executable evaluates width multiplied by height.",
+      "filename": "main.c",
+      "id": "5d2d2c5c-9b2c-4821-a458-ac65268eb944",
+      "language": "c",
+      "lesson_id": "01621cbc-77f1-4248-857d-d029b9a6d085",
+      "position": 1,
+      "title": "Compiling and Running C Programs — complete example"
+    }
+  ],
+  "content_en": "Introduction\nA C build can be understood as preprocessing, compilation, assembly, and linking. The preprocessor expands directives such as `#include`; the compiler translates source into assembly or object code; the assembler creates machine-code object files; and the linker combines objects with libraries into an executable. One compiler command often performs all stages. `-std=c11` selects the language standard, `-Wall -Wextra -Wpedantic` enables useful diagnostics, and `-o` chooses the executable name. Run a local program with `./program` on macOS/Linux or `program.exe` on Windows.\n\nLearning objectives\n- Explain the role of the tools used to develop C programs.\n- Follow the setup and verification steps for the relevant operating system.\n- Compile, run, diagnose, and debug a small portable C program.\n\nPrerequisites\nComplete Module 1 and have access to a supported computer account where you can create a project folder. No administrator access is required for the source-code exercises.\n\nTechnical definitions\nA source file is human-readable C text. A compiler translates it. A linker combines object code and libraries. PATH is the list of directories a shell searches for commands. A debugger is a tool that pauses execution and exposes program state.\n\nStep-by-step setup\nSave the program as build.c. Run `gcc -std=c11 -Wall -Wextra -Wpedantic build.c -o build` or use clang in place of gcc. Execute `./build`, compare the output to the expected result, and only then change one line at a time. On Windows with MSYS2, the output may be build.exe and can be run as `./build.exe`.\n\nPortable VS Code workspace examples\nThese are valid JSON examples. They use the compiler name available on the current machine and workspace variables instead of a personal absolute path. On Windows, select the matching executable name in the debugger configuration.\n\n```json\n{\n  \"version\": \"2.0.0\",\n  \"tasks\": [\n    {\n      \"label\": \"build current C file\",\n      \"type\": \"shell\",\n      \"command\": \"gcc\",\n      \"args\": [\"-std=c11\", \"-Wall\", \"-Wextra\", \"-Wpedantic\", \"${file}\", \"-o\", \"${fileDirname}/${fileBasenameNoExtension}\"],\n      \"group\": {\"kind\": \"build\", \"isDefault\": true},\n      \"problemMatcher\": [\"$gcc\"]\n    }\n  ]\n}\n```\n\n```json\n{\n  \"version\": \"0.2.0\",\n  \"configurations\": [\n    {\n      \"name\": \"Debug current C program\",\n      \"type\": \"cppdbg\",\n      \"request\": \"launch\",\n      \"program\": \"${fileDirname}/${fileBasenameNoExtension}\",\n      \"cwd\": \"${fileDirname}\",\n      \"stopAtEntry\": false,\n      \"MIMode\": \"gdb\",\n      \"externalConsole\": false\n    }\n  ]\n}\n```\n\nComplete C example\n```c\n#include <stdio.h>\n\nint main(void) {\n    int width = 4;\n    int height = 3;\n    printf(\"area=%d\\n\", width * height);\n    return 0;\n}\n```\n\nExpected output\n```text\narea=12\n```\n\nLine-by-line explanation\nThe compiler checks the declarations and expression, links printf from the standard library, and the executable evaluates width multiplied by height. The example stays portable C11 so you can compare toolchains across Windows, macOS, and Linux.\n\nTroubleshooting\nA nonzero compiler exit status means no trustworthy executable was produced. A linker error such as an undefined reference usually means a definition or required library is missing. A successful compile followed by a wrong answer is a logic problem, not a compiler failure. Keep the first diagnostic and fix that before chasing later messages.\n\nCommon beginner mistakes\n- Running a compiler command from a different directory than the source file.\n- Copying an operating-system command into another operating system without adapting it.\n- Ignoring the first compiler diagnostic or hiding warnings instead of fixing the cause.\n- Using a hardcoded path from someone else's computer.\n\nExercises\n1. Compile the example with all three warning flags, run it, change width to 5, predict the output, and compile again.\n2. Repeat the verification command and write down the exact version reported by your toolchain.\n3. Change one safe line in the C example, predict the output, then rebuild with -std=c11 -Wall -Wextra -Wpedantic.\n\nMyanmar explanation\nC build အဆင့်များမှာ preprocessing၊ compilation၊ assembly နှင့် linking ဖြစ်သည်။ `-std=c11` သည် standard ကို ရွေးပြီး `-Wall -Wextra -Wpedantic` သည် warning များ ဖွင့်ပေးသည်။ macOS/Linux တွင် local executable ကို `./build` ဖြင့် run ပြီး Windows တွင် build.exe ဖြစ်နိုင်သည်။\n\nSummary\nYou practiced compiling and running c programs and can verify the toolchain, interpret its output, and choose a safe next troubleshooting step.\n",
+  "content_file": "lessons/02-compiling-and-running-c-programs.json",
+  "content_mm": "C build အဆင့်များမှာ preprocessing၊ compilation၊ assembly နှင့် linking ဖြစ်သည်။ `-std=c11` သည် standard ကို ရွေးပြီး `-Wall -Wextra -Wpedantic` သည် warning များ ဖွင့်ပေးသည်။ macOS/Linux တွင် local executable ကို `./build` ဖြင့် run ပြီး Windows တွင် build.exe ဖြစ်နိုင်သည်။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "A C build can be understood as preprocessing, compilation, assembly, and linking. The preprocessor expands directives such as `#include`; the compiler translates source into assembly or object code; the assembler creates machine-code object",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "01621cbc-77f1-4248-857d-d029b9a6d085",
+  "module_id": "d776a345-97fd-426b-a3f2-67edcb3b672e",
+  "order_index": 6,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the commands and diagnostics, then retry after completing the exercise.",
+    "id": "114005d0-ae4f-4322-8220-956c8d788b18",
+    "questions": [
+      {
+        "explanation": "The -std flag selects the language standard.",
+        "id": "03e12110-1ac0-41f8-9e17-2780027b2349",
+        "options": [
+          "-std=c11",
+          "-o",
+          "-Wall-only"
+        ],
+        "position": 1,
+        "prompt": "Which flag selects the C11 language standard?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The -o option is followed by the desired output name.",
+        "id": "7b6876df-a078-407e-8b99-0277e4cb186c",
+        "options": [
+          "-o",
+          "-std",
+          "-pedantic-only"
+        ],
+        "position": 2,
+        "prompt": "Which flag chooses the output executable name?",
+        "question_type": "code_output"
+      },
+      {
+        "explanation": "The multiplication expression is 4 * 3.",
+        "id": "861b2bc1-7cff-477e-ac5a-169c9dc09843",
+        "options": [
+          "area=12",
+          "area=7",
+          "area=43"
+        ],
+        "position": 3,
+        "prompt": "What is the output for width 4 and height 3?",
+        "question_type": "code_output"
+      }
+    ],
+    "title": "Review quiz: Compiling and Running C Programs"
+  },
+  "slug": "02-compiling-and-running-c-programs",
+  "syntax_reference_ids": [],
+  "title": "Compiling and Running C Programs",
+  "translation": {
+    "english_available": true,
+    "english_length": 4529,
+    "myanmar_available": true,
+    "myanmar_length": 274
+  }
+}

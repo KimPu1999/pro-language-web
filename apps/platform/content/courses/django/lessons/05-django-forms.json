@@ -1,0 +1,90 @@
+{
+  "code_examples": [
+    {
+      "code": "class CourseSearchForm(forms.Form):\n    query = forms.CharField(label=\"Search\", max_length=80, required=False)",
+      "description": "Expected output: The cleaned query is normalized and is at most 80 characters.\n\nRun only in an isolated local Django project.",
+      "filename": "courses/forms.py",
+      "id": "d3ba666b-6d42-4bac-9824-9aefdffc2c31",
+      "language": "python",
+      "lesson_id": "99ebe451-4972-43f4-9483-efdbd9837896",
+      "position": 1,
+      "title": "Django Forms example"
+    }
+  ],
+  "content_en": "# Django Forms\n\n## Introduction\nDjango Forms covers form classes, bound data, widgets, and validation lifecycle in a maintainable Django application.\n\n## Learning objectives\n- Explain the boundary and trade-offs of form classes, bound data, widgets, and validation lifecycle.\n- Build the smallest useful example and verify its expected behavior.\n- Identify validation, authorization, and operational risks before shipping.\n\n## Prerequisites\nComplete the earlier lessons in Module 5, then verify the previous exercise.\n\n## Detailed theory\nA Form class centralizes input fields, labels, widgets, and validation. An unbound form is for display; a bound form represents submitted data and can be valid or invalid. Keep field types and max lengths explicit so invalid input is rejected before business logic runs.\n\n## Core concepts\nThe framework feature is a boundary, not a substitute for domain rules. Keep inputs explicit, make server-side decisions authoritative, and record the assumptions that make the example reproducible.\n\n## Syntax and usage\n```text\nform = CourseSearchForm(request.GET or None)\nif form.is_valid():\n    query = form.cleaned_data[\"query\"]\n```\n\n## Practical code example\nFile: `courses/forms.py`\n```python\nclass CourseSearchForm(forms.Form):\n    query = forms.CharField(label=\"Search\", max_length=80, required=False)\n```\n\n## Setup and run\nUse an isolated virtual environment, install the project's pinned dependencies, and run `python manage.py check` before exercising the example. Use a disposable test database; never paste production credentials into a lesson or terminal.\n\n## Expected output\nThe cleaned query is normalized and is at most 80 characters.\n\n## Line-by-line explanation\n1. The first step establishes the Django boundary or input used by the example.\n2. The middle statements apply the feature and keep the decision explicit.\n3. The final statement returns, stores, or verifies the result described above.\nRead the first traceback line that points to your code when the result differs.\n\n## Common mistakes\n- Trusting browser-supplied identity, role, or publication fields.\n- Skipping CSRF, validation, authorization, or bounded query results.\n- Running outside the virtual environment or mixing local and production settings.\n\n## Best practices\n- Prefer named URLs, explicit allowlists, server-side authorization, and focused tests.\n- Measure database behavior before adding indexes, caches, or async complexity.\n- Keep secrets out of source, logs, examples, images, and uploaded files.\n\n## Practical exercises\nCreate a search form with a custom label and validate GET data without mutating the database.\n\n## Homework\nTest valid, blank, overlong, and whitespace-only values.\n\n## Knowledge quiz\n1. What is the main responsibility of the feature in this lesson? Explain it using the example above.\n2. Which trust boundary must be validated before the feature is used?\n3. True or false: a hidden UI control is sufficient server-side authorization. (Answer: False.)\n\n## Related references\n- Django documentation: https://docs.djangoproject.com/\n- Django security topics: https://docs.djangoproject.com/en/stable/topics/security/\n- Use the project's installed Django version and review release notes before copying an API.\n\n## Lesson summary\nYou can now apply form classes, bound data, widgets, and validation lifecycle, verify the output, and describe the security and operational boundary.\n\n## Next lesson\nContinue to the next lesson in this module.\n",
+  "content_file": "lessons/05-django-forms.json",
+  "content_mm": "# Django Forms\n\n## မိတ်ဆက်\nဤသင်ခန်းစာတွင် Form class သည် input field၊ label၊ widget နှင့် validation ကို စုစည်းပေးသည်။ Bound form သည် submit data ကို ကိုယ်စားပြုပြီး valid/invalid အခြေအနေ ရှိသည်။ Field type နှင့် max length ကို သတ်မှတ်ပါ။ ကို Django application အတွင်း လက်တွေ့လေ့လာပါမည်။\n\n## လေ့လာရမည့် ရည်မှန်းချက်များ\n- Form class သည် input field၊ label၊ widget နှင့် validation ကို စုစည်းပေးသည်။ Bound form သည် submit data ကို ကိုယ်စားပြုပြီး valid/invalid အခြေအနေ ရှိသည်။ Field type နှင့် max length ကို သတ်မှတ်ပါ။ ၏ အဓိပ္ပါယ်နှင့် boundary ကို ရှင်းပြနိုင်ရန်။\n- ဥပမာကို isolated environment တွင် run ပြီး result စစ်နိုင်ရန်။\n- Validation၊ authorization နှင့် production risk များကို ခွဲခြားနိုင်ရန်။\n\n## လိုအပ်သော ကြိုတင်သိထားရမည့်အရာ\nယခင် Django lesson များနှင့် Python၊ terminal အခြေခံများကို ပြန်လည်လေ့လာထားပါ။\n\n## အသေးစိတ်သီအိုရီ\nForm class သည် input field၊ label၊ widget နှင့် validation ကို စုစည်းပေးသည်။ Bound form သည် submit data ကို ကိုယ်စားပြုပြီး valid/invalid အခြေအနေ ရှိသည်။ Field type နှင့် max length ကို သတ်မှတ်ပါ။\n\n## အဓိကအယူအဆများ\nFramework feature သည် domain rule ကို အစားမထိုးပါ။ Input ကို စစ်ဆေးပြီး server-side ဆုံးဖြတ်ချက်ကို authoritative ထားကာ assumptions များကို မှတ်တမ်းတင်ပါ။\n\n## Syntax နှင့် အသုံးပြုပုံ\nExecutable keywords၊ Django API နှင့် CLI command များကို မူရင်းအတိုင်း ထားပါသည်။\n```text\nform = CourseSearchForm(request.GET or None)\nif form.is_valid():\n    query = form.cleaned_data[\"query\"]\n```\n\n## လက်တွေ့ code ဥပမာ\nFile: `courses/forms.py`\n```python\nclass CourseSearchForm(forms.Form):\n    query = forms.CharField(label=\"Search\", max_length=80, required=False)\n```\n\n## Setup နှင့် run\nVirtual environment သီးခြားဖန်တီးပြီး project ၏ pinned dependencies ကို install လုပ်ပါ။ `python manage.py check` ကို အရင် run လုပ်ပါ။ Production credential များကို lesson သို့ မထည့်ပါနှင့်။\n\n## မျှော်မှန်းရလဒ်\nThe cleaned query is normalized and is at most 80 characters.\n\n## Code ရှင်းလင်းချက်\nအစပိုင်းတွင် Django boundary သို့မဟုတ် input ကို သတ်မှတ်သည်။ အလယ်ပိုင်းတွင် feature ကို အသုံးပြုပြီး ဆုံးဖြတ်ချက်ကို ရှင်းလင်းစွာထားသည်။ နောက်ဆုံးတွင် result ကို ပြန်ပေး သို့မဟုတ် စစ်ဆေးသည်။ Error ဖြစ်ပါက ကိုယ်ရေးထားသော code ကိုညွှန်ပြသော ပထမဆုံး traceback ကို ဖတ်ပါ။\n\n## အများဆုံးမှားတတ်သောအချက်များ\n- Browser မှပို့သော identity၊ role သို့မဟုတ် publication field ကို ယုံခြင်း။\n- CSRF၊ validation၊ authorization သို့မဟုတ် query limit မထည့်ခြင်း။\n- Virtual environment မဖွင့်ဘဲ command run ခြင်း။\n\n## ကောင်းမွန်သောနည်းလမ်းများ\n- Named URL၊ explicit allowlist၊ server-side authorization နှင့် focused test သုံးပါ။\n- Index၊ cache သို့မဟုတ် async complexity မထည့်မီ အမှန်တကယ် တိုင်းတာပါ။\n- Secret များကို source၊ log၊ example နှင့် upload file ထဲ မထားပါနှင့်။\n\n## လက်တွေ့လေ့ကျင့်ခန်း\nCreate a search form with a custom label and validate GET data without mutating the database.\n\n## အိမ်စာ\nTest valid, blank, overlong, and whitespace-only values.\n\n## အသိပညာစစ်ဆေးရန်\n1. ဤ lesson မှ feature ၏ အဓိကတာဝန်ကို ဥပမာဖြင့် ရှင်းပြပါ။\n2. Feature ကို အသုံးမပြုမီ ဘယ် trust boundary ကို စစ်ရမလဲ။\n3. UI control ကို ဖျောက်ထားရုံဖြင့် server-side authorization ပြည့်စုံသည်။ (အဖြေ: မမှန်ပါ။)\n\n## ဆက်စပ်ရည်ညွှန်းချက်များ\n- Django documentation: https://docs.djangoproject.com/\n- Django security topics: https://docs.djangoproject.com/en/stable/topics/security/\n- Project ထဲတွင် install လုပ်ထားသော Django version နှင့် release notes ကို စစ်ပါ။\n\n## သင်ခန်းစာအနှစ်ချုပ်\nForm class သည် input field၊ label၊ widget နှင့် validation ကို စုစည်းပေးသည်။ Bound form သည် submit data ကို ကိုယ်စားပြုပြီး valid/invalid အခြေအနေ ရှိသည်။ Field type နှင့် max length ကို သတ်မှတ်ပါ။ ကို လက်တွေ့အသုံးပြုပြီး output၊ security နှင့် operational boundary ကို ရှင်းပြနိုင်ပါပြီ။\n\n## နောက် lesson\nနောက် lesson သို့ ဆက်လက်လေ့လာပါ။\n",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "form classes, bound data, widgets, and validation lifecycle",
+  "duration_minutes": 45,
+  "exercises": [
+    {
+      "description_en": "Create a search form with a custom label and validate GET data without mutating the database.",
+      "description_mm": "Form class သည် input field၊ label၊ widget နှင့် validation ကို စုစည်းပေးသည်။ Bound form သည် submit data ကို ကိုယ်စားပြုပြီး valid/invalid အခြေအနေ ရှိသည်။ Field type နှင့် max length ကို သတ်မှတ်ပါ။ ကို isolated Django project ထဲတွင် လက်တွေ့လေ့ကျင့်ပါ။",
+      "difficulty": "beginner",
+      "id": "340e41dd-632e-4ff6-a0f0-9a3efc64763a",
+      "language": "python",
+      "lesson_id": "99ebe451-4972-43f4-9483-efdbd9837896",
+      "slug": "django-05-django-forms-practice",
+      "starter_code": "# Implement the exercise in an isolated Django project.\n",
+      "tests": [],
+      "title": "Django Forms practice"
+    }
+  ],
+  "id": "99ebe451-4972-43f4-9483-efdbd9837896",
+  "module_id": "26c8ba95-7a6b-4625-a530-593895fc0c72",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the lesson and verify the trust boundary before retrying.",
+    "id": "687e4928-9fcb-40fd-9460-4840240922f5",
+    "questions": [
+      {
+        "explanation": "Django features still need explicit validation, authorization, and tests.",
+        "id": "372e9f72-008f-481d-b772-8b6d63328692",
+        "options": [
+          "Validate input and enforce the server-side boundary",
+          "Trust every browser field",
+          "Skip tests"
+        ],
+        "position": 1,
+        "prompt": "Which practice is most important when applying form classes, bound data, widgets, and validation lifecycle?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is the evidence for this lesson's local example.",
+        "id": "e26f0e48-2853-41ee-b341-9034ad2e0264",
+        "options": [
+          "The cleaned query is normalized and is at most 80 characters.",
+          "A production database deletion",
+          "A secret printed to logs"
+        ],
+        "position": 2,
+        "prompt": "What should a learner verify after running the example?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "872386a4-bafd-4e4f-930d-16f55de4ecdd",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "A hidden UI control is sufficient server-side authorization.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Django Forms knowledge check"
+  },
+  "slug": "05-django-forms",
+  "syntax_reference_ids": [],
+  "title": "Django Forms",
+  "translation": {
+    "english_available": true,
+    "english_length": 3483,
+    "myanmar_available": true,
+    "myanmar_length": 3708
+  }
+}

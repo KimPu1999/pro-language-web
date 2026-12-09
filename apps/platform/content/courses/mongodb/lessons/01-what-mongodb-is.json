@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "mongosh --nodb --eval 'printjson({course: 'mongodb', mode: 'simulation'})'",
+      "description": "Safe MongoDB example using isolated practice data; the Academy does not execute it against production.",
+      "filename": "javascript",
+      "id": "86ffa50c-b7ed-4b48-9fe6-5d6069fec235",
+      "language": "javascript",
+      "lesson_id": "194ae559-2805-44e3-8e44-39de85fea890",
+      "position": 1,
+      "title": "What MongoDB Is example"
+    }
+  ],
+  "content_en": "Introduction\nWhat MongoDB Is introduces documents, collections, BSON, and flexible data access through safe, reproducible MongoDB practice.\n\nLearning objectives\n- Explain documents, collections, BSON, and flexible data access and its place in a document database.\n- Choose fields, filters, indexes, and operations deliberately.\n- Keep all exercises inside isolated practice data.\n\nPrerequisites\nNo database experience is required; basic JSON is helpful.\n\nMongoDB architecture explanation\napplication/API -> driver -> database -> collection -> BSON document -> index/query plan\n\nDetailed theory\nMongoDB is a document database that stores BSON documents in collections. Flexible documents help model application access patterns, but flexibility does not mean the absence of design. Choose fields, validation, indexes, and ownership deliberately.\n\nmongosh and JSON/BSON examples\nmongosh --nodb --eval 'printjson({course: 'mongodb', mode: 'simulation'})'\n\nExpected output\nVerify returned documents, counts, fields, order, and write results. Exact formatting varies by mongosh version; never assume a mutation succeeded without checking it.\n\nStep-by-step implementation\n1. Select the isolated database and sample collection.\n2. Inspect a small document set.\n3. Apply a precise, allowlisted operation.\n4. Verify the result and reset disposable data.\n\nData modeling explanation\nStart with access patterns, document size, cardinality, consistency, validation, and indexes. Choose embedding or references intentionally instead of copying relational tables blindly.\n\nCommon errors\n- Running an empty update or delete filter.\n- Treating flexible schema as unplanned schema.\n- Exposing unrestricted query operators through a public API.\n- Returning secrets or unnecessary fields in projections.\n\nTroubleshooting\nCheck database/collection names, BSON types, filter shape, field paths, indexes, permissions, result counts, and the smallest reproducible sample. Reset the virtual database when a practice state is unclear.\n\nBest practices\n- Validate input, allowlist fields/operators, use precise filters, and paginate.\n- Add indexes from measured access patterns and inspect explain plans.\n- Keep credentials server-side and use TLS, RBAC, backups, and audit logs in real deployments.\n\nSecurity considerations\nThe Academy playground is isolated and in-memory. It never executes untrusted queries against platform PostgreSQL, a production database, or a student's MongoDB account. Do not place credentials in frontend code.\n\nHands-on exercise\nCompare a student profile document with a relational row and list the fields that should be validated.\n\nQuiz\nMongoDB သည် မည်သည့် data model ကို အသုံးပြုသနည်း?\nOptions: Document-oriented BSON data | Only flat CSV files | Only in-memory variables\nCorrect answer: Document-oriented BSON data\nExplanation: MongoDB stores documents in collections.\n\nMini project\nBuild a small virtual course catalog with sample documents, CRUD operations, an allowlisted search filter, projection, deterministic sorting, pagination, and a reset/cleanup note.\n\nSummary\nYou can now reason about documents, collections, BSON, and flexible data access with document modeling, precise queries, verification, and security boundaries.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nMongoDB သည် BSON document များကို collection များအတွင်း သိမ်းဆည်းသော document database ဖြစ်သည်။ Schema flexible ဖြစ်သော်လည်း data design မလိုအပ်တော့ခြင်းမဟုတ်ပါ။\n\nSafety note\nExamples are predefined educational content. No production database or untrusted query execution is available.\n",
+  "content_file": "lessons/01-what-mongodb-is.json",
+  "content_mm": "What MongoDB Is\n\nMongoDB သည် BSON document များကို collection များအတွင်း သိမ်းဆည်းသော document database ဖြစ်သည်။ Schema flexible ဖြစ်သော်လည်း data design မလိုအပ်တော့ခြင်းမဟုတ်ပါ။\n\nလေ့ကျင့်ခန်း\nCompare a student profile document with a relational row and list the fields that should be validated.",
+  "course_id": "b32920f2-bf00-4a7e-8582-9a470922ef7c",
+  "course_slug": "mongodb",
+  "description": "documents, collections, BSON, and flexible data access",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "194ae559-2805-44e3-8e44-39de85fea890",
+  "module_id": "34772498-f8db-43f0-bc87-c5872930b0e2",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review document modeling, precise filters, verification, and secure server-side boundaries before retrying.",
+    "id": "038a0c59-438b-4522-829d-8e24a08b5b90",
+    "questions": [
+      {
+        "explanation": "MongoDB stores documents in collections.",
+        "id": "df413c56-c420-4bb9-bf66-efafb2bf6408",
+        "options": [
+          "Document-oriented BSON data",
+          "Only flat CSV files",
+          "Only in-memory variables"
+        ],
+        "position": 1,
+        "prompt": "MongoDB သည် မည်သည့် data model ကို အသုံးပြုသနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The playground uses isolated in-memory simulation.",
+        "id": "1925f94e-1ea4-4228-a656-eb424c5471f8",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy playground executes student queries against platform PostgreSQL.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Safe database work combines scoped operations and server-side controls.",
+        "id": "977443fb-ae95-48ff-8d1f-1dc518c415fe",
+        "options": [
+          "Precise filters, validation, least privilege, and verified writes",
+          "Empty update filters",
+          "Direct browser database credentials"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects MongoDB data integrity?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "What MongoDB Is knowledge check"
+  },
+  "slug": "01-what-mongodb-is",
+  "syntax_reference_ids": [],
+  "title": "What MongoDB Is",
+  "translation": {
+    "english_available": true,
+    "english_length": 3592,
+    "myanmar_available": true,
+    "myanmar_length": 295
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "SET cache:course:42:title \"Redis\" EX 300\nTTL cache:course:42:title\nGET cache:course:42:title",
+      "description": "Safe Redis example with synthetic namespaced data; the Academy does not execute student commands.",
+      "filename": "commands.redis",
+      "id": "ad354cf5-084a-4985-9e34-809a4ba785ed",
+      "language": "redis",
+      "lesson_id": "bf345515-c005-4c43-bacf-56ace6947d09",
+      "position": 1,
+      "title": "Distributed Locks: Guided command workflow — redis example"
+    },
+    {
+      "code": "Verify key namespace, data type, value/stream reply, TTL, payload bound, ACL, memory, monitoring, and recovery evidence.",
+      "description": "Safe Redis example with synthetic namespaced data; the Academy does not execute student commands.",
+      "filename": "verification.txt",
+      "id": "8e858cd0-02f1-4422-83bf-3d6902fcf0f1",
+      "language": "text",
+      "lesson_id": "bf345515-c005-4c43-bacf-56ace6947d09",
+      "position": 2,
+      "title": "Distributed Locks: Guided command workflow — text example"
+    }
+  ],
+  "content_en": "# Distributed Locks: Guided command workflow\n\n## Introduction\nThis lesson develops a bounded Redis command workflow for distributed locks through a safe, bounded Redis workflow.\n\n## Learning objectives\n- Explain the Redis data structure, command, cache, or operational boundary involved.\n- Choose a key namespace, type, TTL, memory limit, and failure behavior explicitly.\n- Verify replies, security, persistence, performance, and recovery evidence.\n\n## Prerequisites\nComplete Module 1 and earlier Redis lessons. Use the Academy simulator or a disposable local instance with synthetic data only.\n\n## Detailed theory\nA bounded redis command workflow for is reliable only when key ownership, data type, command semantics, TTL, size limits, authoritative source, persistence, access control, and recovery behavior are explicit. Redis is often an optimization or coordination service; it does not automatically replace PostgreSQL durability or application authorization. Never send practice commands to platform infrastructure.\n\n## Redis example\n```redis\nSET cache:course:42:title \"Redis\" EX 300\nTTL cache:course:42:title\nGET cache:course:42:title\n```\n\n## Step-by-step workflow\n1. Define the key namespace, tenant/user boundary, data type, payload limit, and owner.\n2. Run a small deterministic sequence in an isolated simulator or disposable local environment.\n3. Verify value, type, membership, score, stream ID, affected count, and TTL.\n4. Model cache miss, invalidation, retry, reconnect, duplicate delivery, memory pressure, and failure behavior.\n5. Configure least-privilege ACLs, secret handling, TLS where appropriate, monitoring, backups, and rollback.\n6. Record latency, memory, hit/miss, throughput, error, and recovery evidence before production use.\n\n## Expected result\nThe example should return an inspectable Redis reply or architecture decision. Verify state and TTL rather than assuming the command succeeded.\n\n## Common mistakes\n- Running unbounded `KEYS *`, storing unbounded payloads, or using the wrong command for a data type.\n- Treating TTL, a hidden key, or a client check as authorization.\n- Using Redis as the only durable source without a reviewed persistence and recovery plan.\n- Exposing passwords, ACL credentials, or production endpoints in code or examples.\n\n## Security, performance, and operations\nUse namespaced keys, bounded values, explicit TTLs, least-privilege ACLs, secret managers, TLS where needed, slowlog/latency monitoring, memory policies, backups, replication or failover tests, and documented recovery and rollback triggers. Keep PostgreSQL or another authorized service authoritative when relational integrity matters.\n\n## Practical exercise\nDesign an isolated distributed locks experiment with a command sequence, expected replies, key/type/TTL contract, security control, memory or latency budget, failure behavior, and reset plan.\n\n## Mini project\nBuild a course-cache or event workflow with namespaced keys, hit/miss or consumer metrics, TTL/invalidation, bounded payloads, ACL notes, monitoring, and a recovery checklist.\n\n## Summary\nYou can now apply a bounded Redis command workflow for distributed locks with explicit data, expiry, security, durability, and operational boundaries.\n",
+  "content_file": "lessons/23-distributed-locks-guided-command-workflow.json",
+  "content_mm": "Distributed Locks: Guided command workflow\n\nဤသင်ခန်းစာတွင် Distributed Locks အတွက် a bounded Redis command workflow for ကို Redis simulator သို့မဟုတ် disposable local instance ဖြင့် လေ့လာမည်။ Key namespace၊ data type၊ TTL၊ payload limit၊ ACL၊ persistence၊ monitoring နှင့် recovery behavior ကို သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic data ဖြင့် command sequence တစ်ခုရေးပြီး expected reply၊ security control၊ memory/latency budget၊ failure behavior နှင့် reset plan ထည့်ပါ။ Academy သည် platform Redis နှင့် မချိတ်ဆက်ပါ။",
+  "course_id": "6c2899af-5ae7-4b68-a140-94c391b0ac60",
+  "course_slug": "redis",
+  "description": "a bounded Redis command workflow for distributed locks",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "bf345515-c005-4c43-bacf-56ace6947d09",
+  "module_id": "91152da5-c2fd-41e6-be5b-44d4a5a933fd",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Redis types, keys, TTL, authority, security, persistence, performance, and recovery boundaries.",
+    "id": "7e411d7e-7b84-443f-bfba-8f48a0452ddc",
+    "questions": [
+      {
+        "explanation": "Professional Redis work makes data and operational boundaries visible.",
+        "id": "feb33d65-a686-4057-ae2f-524a0590e817",
+        "options": [
+          "Key/type contract, TTL, authority, security, owner, and recovery plan",
+          "Only a copied command",
+          "A production password in a notebook"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before using Redis for distributed locks?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Expiration and naming control lifetime and organization; server-side authentication and authorization protect access.",
+        "id": "2fc7ea12-ec93-4bda-84d7-4150ffa28d4a",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a TTL or cache key is an authorization boundary.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Redis operations need limits, observability, security, and recovery evidence.",
+        "id": "26999655-f11f-428a-8ead-10ca74d2e770",
+        "options": [
+          "Bounded keys and values, explicit TTLs, metrics, backups, and tested recovery",
+          "Unbounded KEYS scans and unlimited payloads",
+          "Sharing ACL credentials in source control"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves Redis reliability?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Redis can accelerate access, but durability and integrity need an authoritative service.",
+        "id": "a0137371-638e-40fb-827c-7dd697047063",
+        "options": [
+          "An authorized PostgreSQL or other system-of-record service",
+          "An expiring cache key only",
+          "A client-provided value"
+        ],
+        "position": 4,
+        "prompt": "Where should durable authoritative data live when relational integrity matters?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Distributed Locks: Guided command workflow knowledge check"
+  },
+  "slug": "23-distributed-locks-guided-command-workflow",
+  "syntax_reference_ids": [],
+  "title": "Distributed Locks: Guided command workflow",
+  "translation": {
+    "english_available": true,
+    "english_length": 3234,
+    "myanmar_available": true,
+    "myanmar_length": 522
+  }
+}

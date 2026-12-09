@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "CREATE TABLE enrollments (\n  id BIGINT PRIMARY KEY,\n  user_id BIGINT NOT NULL,\n  course_id BIGINT NOT NULL\n);",
+      "description": "Safe SQL example for local study; the Academy does not execute student queries against production PostgreSQL.",
+      "filename": "sql",
+      "id": "eea98b12-ae5f-47fd-ba58-f17e684a1f85",
+      "language": "sql",
+      "lesson_id": "dbc9bc05-5bda-4d6b-97ab-297cdf5e23b1",
+      "position": 1,
+      "title": "Relational Tables and Keys query example"
+    },
+    {
+      "code": "Verify dialect, columns, parameters, predicates, joins, NULLs, affected rows, authorization, query plan, and rollback evidence.",
+      "description": "Safe SQL verification checklist.",
+      "filename": "verification.txt",
+      "id": "b567b9a1-fd5c-4496-ba7e-81057078c601",
+      "language": "text",
+      "lesson_id": "dbc9bc05-5bda-4d6b-97ab-297cdf5e23b1",
+      "position": 2,
+      "title": "Relational Tables and Keys verification"
+    }
+  ],
+  "content_en": "Introduction\nRelational Tables and Keys introduces entities, attributes, primary keys, foreign keys, and relationships through safe, dialect-labelled SQL practice.\n\nLearning objectives\n- Explain entities, attributes, primary keys, foreign keys, and relationships and its relational data boundary.\n- Write readable queries with validation, parameters, limits, and verification.\n- Keep experiments isolated from platform PostgreSQL and private data.\n\nPrerequisites\nComplete Module 1 lesson 1 first.\n\nDatabase architecture diagram\napplication/API -> parameterized SQL -> database planner -> tables/indexes -> transaction/log -> result\n\nDetailed theory\nTables model entities and columns model attributes. Primary keys identify rows; foreign keys protect references; unique and check constraints preserve invariants. Design around ownership, cardinality, access patterns, and the authoritative source of truth.\n\nSQL example (sql; confirm dialect)\nCREATE TABLE enrollments (\n  id BIGINT PRIMARY KEY,\n  user_id BIGINT NOT NULL,\n  course_id BIGINT NOT NULL\n);\n\nExpected query output\nExact rows, type names, timestamps, and error wording vary by engine. Verify columns, order, row counts, affected rows, transaction state, and null behavior.\n\nStep-by-step implementation\n1. Choose an isolated sample database and label its SQL dialect.\n2. Inspect a small known dataset and explicit schema.\n3. Use parameters, precise predicates, bounded output, and explicit columns.\n4. Verify results and authorization scope; test empty and error cases.\n5. Reset disposable data and document cleanup before trying mutations.\n\nInteractive visualizer\nUse the SQL playground, logical query visualizer, JOIN visualizer, ERD designer, normalization lab, transaction lab, and guided labs. They are deterministic simulations and never send student SQL to platform PostgreSQL.\n\nCommon SQL errors\n- Ambiguous column names after a join.\n- NULL compared with = instead of IS NULL.\n- Missing GROUP BY columns or an incorrect join condition.\n- UPDATE/DELETE without a precise predicate.\n- SQL injection from concatenated user input.\n\nTroubleshooting\nCheck table/column names, dialect syntax, data types, null behavior, join cardinality, parameters, indexes, locks, affected rows, and the smallest reproducible query. Reset the simulator when state is unclear.\n\nBest practices\n- Use explicit columns, parameters, constraints, least privilege, bounded pagination, transactions, stable ordering, tested migrations, and measured query plans.\n- Keep credentials server-side and treat PostgreSQL or another durable database as the platform source of truth.\n\nSecurity considerations\nThe Academy uses isolated sample data and deterministic simulations. It does not run arbitrary student SQL against platform PostgreSQL, expose credentials, connect to production databases, or provide unrestricted server-side query execution.\n\nHands-on exercise\nSketch users, courses, and enrollments with keys, uniqueness, and a foreign-key relationship.\n\nQuiz\nForeign key ၏ အဓိကတာဝန်က ဘာလဲ?\nOptions: Protect references between related tables | Encrypt every value | Create UI navigation\nCorrect answer: Protect references between related tables\nExplanation: Foreign keys preserve referential integrity.\n\nMini project\nBuild an isolated course-report schema with keys, a parameterized filter, a JOIN aggregate, stable pagination, an authorization note, expected output, and a reset plan.\n\nSummary\nYou can now reason about entities, attributes, primary keys, foreign keys, and relationships with schema, query, performance, security, and cleanup boundaries in view.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nTable သည် entity၊ column သည် attribute ဖြစ်ပြီး primary key က row ကိုခွဲခြားသည်။ Foreign key နှင့် constraint များက relationship/data integrity ကိုကာကွယ်သည်။\n",
+  "content_file": "lessons/01-relational-tables-and-keys.json",
+  "content_mm": "Relational Tables and Keys\n\nTable သည် entity၊ column သည် attribute ဖြစ်ပြီး primary key က row ကိုခွဲခြားသည်။ Foreign key နှင့် constraint များက relationship/data integrity ကိုကာကွယ်သည်။\n\nလေ့ကျင့်ခန်း\nSketch users, courses, and enrollments with keys, uniqueness, and a foreign-key relationship.",
+  "course_id": "a3172e5d-613b-40aa-8e23-bb16c91ac1ff",
+  "course_slug": "sql",
+  "description": "entities, attributes, primary keys, foreign keys, and relationships",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "dbc9bc05-5bda-4d6b-97ab-297cdf5e23b1",
+  "module_id": "0b772032-53a1-41c7-98d2-a8875e1bb4c6",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review query structure, schema, parameters, authorization, bounded output, and cleanup before retrying.",
+    "id": "dd4aae5d-5cbc-4b2e-acf3-4b4409c430d2",
+    "questions": [
+      {
+        "explanation": "Foreign keys preserve referential integrity.",
+        "id": "fde3078b-4d5f-4a95-b7bc-b5e2eff0f782",
+        "options": [
+          "Protect references between related tables",
+          "Encrypt every value",
+          "Create UI navigation"
+        ],
+        "position": 1,
+        "prompt": "Foreign key ၏ အဓိကတာဝန်က ဘာလဲ?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Parameters protect query structure; authorization still scopes the current user's access.",
+        "id": "e6f08ee2-ae95-45cc-aac0-7d082140173f",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: SQL parameters replace server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Practice queries must not touch platform or private data.",
+        "id": "0596348a-41b2-4784-a85e-f7a8fb28b691",
+        "options": [
+          "An isolated sample database or simulator",
+          "Platform production PostgreSQL",
+          "A public database with copied credentials"
+        ],
+        "position": 3,
+        "prompt": "Where should SQL practice run?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "SQL systems need reproducible, secure, correct, and observable evidence.",
+        "id": "8dee403d-e935-4743-acab-9b0aca92c9fe",
+        "options": [
+          "Constraints, parameters, tests, measured plans, least privilege, monitoring, and recovery evidence",
+          "Only a copied query",
+          "A credential committed to source"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional SQL workflow?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Relational Tables and Keys knowledge check"
+  },
+  "slug": "01-relational-tables-and-keys",
+  "syntax_reference_ids": [],
+  "title": "Relational Tables and Keys",
+  "translation": {
+    "english_available": true,
+    "english_length": 3832,
+    "myanmar_available": true,
+    "myanmar_length": 293
+  }
+}

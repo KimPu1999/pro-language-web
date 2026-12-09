@@ -1,0 +1,112 @@
+{
+  "code_examples": [
+    {
+      "code": "export const answer = 42;\n// import { answer } from './answer.js';\n",
+      "description": "Safe Node.js example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "service.mjs",
+      "id": "cc9204ec-539d-449e-97bf-d0cec1aa8aee",
+      "language": "javascript",
+      "lesson_id": "3689627f-a7d1-4661-8023-5924322054e8",
+      "position": 1,
+      "title": "CommonJS and ES Modules — javascript example"
+    },
+    {
+      "code": "Verify contract, status, error path, authorization, logs, metrics, and rollback evidence.",
+      "description": "Safe Node.js example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "verification.txt",
+      "id": "0f893da5-6309-4bd5-a6bc-03277a3fdfb7",
+      "language": "text",
+      "lesson_id": "3689627f-a7d1-4661-8023-5924322054e8",
+      "position": 2,
+      "title": "CommonJS and ES Modules — text example"
+    }
+  ],
+  "content_en": "# CommonJS and ES Modules\n\n## Introduction\nThis lesson develops module boundaries, exports, imports, and package type as part of a secure, observable Node.js service.\n\n## Prerequisites\nComplete the preceding lesson in Module 3; use a supported Node.js LTS version and a project lockfile.\n\n## Learning objectives\n- Explain module boundaries, exports, imports, and package type in a real Node.js application.\n- Build or inspect a bounded example with explicit inputs and outputs.\n- Identify async, data, security, testing, and operational risks.\n\n## Detailed theory\nCommonJS and ES Modules is useful only when its input contract, failure behavior, ownership, and runtime boundary are explicit. Keep credentials server-side, validate untrusted input, and separate tests from production data. A successful response is not proof that an API is secure or reliable.\n\n## Main concepts\nRuntime version, module boundary, request/response contract, timeout, cancellation, validation, authorization, structured errors, observability, and rollback are the core concepts.\n\n## Syntax / API / command\n```javascript\nexport const answer = 42;\n// import { answer } from './answer.js';\n```\n\n## Practical examples\n### Example 1 — inspect\nRun the safe example in an isolated local project and inspect its type, order, status, or schema.\n\n### Example 2 — extend\nChange one input or option, predict the result, and record the observed behavior. Add timeout or validation where the boundary is untrusted.\n\n### Example 3 — verify\nAdd an assertion, HTTP contract check, error-path test, or structured log field. Compare with the stated expectation.\n\n## Dataset and reproducibility notes\nUse synthetic records and local fixtures. Record Node.js version, package-lock version, command, input contract, expected output, and limitation. Never put tokens, database passwords, or personal data in examples or logs.\n\n## Expected output\nThe example should produce a small inspectable result related to module boundaries, exports, imports, and package type. Exact ordering or timing can vary; verify the contract, status, error behavior, and resource boundary instead of inventing a performance claim.\n\n## Line-by-line explanation\n1. The first lines import or define a bounded input.\n2. The central operation applies module boundaries, exports, imports, and package type without accessing host secrets or unrestricted files.\n3. The final statement prints or asserts a result that should be compared with the expectation.\n\n## Common mistakes\n- Forgetting to await promises or handling only the happy path.\n- Trusting client IDs, paths, headers, or query values without validation.\n- Leaking stack traces, tokens, SQL text, or personal data into responses/logs.\n- Blocking the event loop or retrying a non-idempotent operation blindly.\n\n## Best practices\n- Use supported LTS releases, lockfiles, schemas, parameterized queries, least privilege, and focused tests.\n- Define timeouts, rate limits, request IDs, metrics, health checks, and rollback criteria.\n- Keep configuration and secrets server-only; return stable error envelopes.\n\n## Security considerations\nThe Academy displays safe examples and does not execute arbitrary Node.js or shell code, access host files, or provide an unrestricted proxy. Apply authentication, authorization, input validation, redaction, and dependency review at every trust boundary.\n\n## Exercises\n1. Reproduce the example with synthetic input.\n2. Add one boundary or error case and predict the result before running it.\n3. Write one test and one security risk for this lesson.\n\n## Practical exercises\nBuild a small local service component for module boundaries, exports, imports, and package type. Include a contract, validation rule, expected response/error, focused test, and one limitation.\n\n## Homework\nWrite an implementation note with runtime/package versions, route or function contract, observed behavior, test evidence, and rollback or recovery plan.\n\n## Quiz\n1. What protects a private credential? Server-only configuration and server-side authorization.\n2. True or false: a 200 response alone proves production safety. False.\n3. What improves reproducibility? Versioned dependencies, deterministic fixtures, tests, and documented assumptions.\n\n## Mini project\nExtend a local courses API with safe validation, structured errors, authorization, tests, request IDs, health checks, and a deployment note. Do not connect private production data.\n\n## Summary\nYou can now apply module boundaries, exports, imports, and package type with explicit runtime, async, data, security, and operational boundaries.\n\n## Key takeaways\nReliable Node.js services make contracts, failures, permissions, tests, and observability visible.\n\n## References\n- Node.js documentation: https://nodejs.org/docs/latest/api/\n- Express documentation: https://expressjs.com/\n- OWASP API Security: https://owasp.org/www-project-api-security/\n\n## Next lesson\nnpm and package-lock\n",
+  "content_file": "lessons/03-commonjs-and-es-modules.json",
+  "content_mm": "# CommonJS and ES Modules\n\n## မိတ်ဆက်\nဤ lesson တွင် ES module boundary နှင့် import/export ကို ရှင်းလင်းစွာ သတ်မှတ်ပါ။ ကို secure၊ observable Node.js service အတွင်း လေ့လာပါမည်။\n\n## လိုအပ်ချက်\nModule CommonJS and ES Modules မတိုင်မီ lesson များကို ပြီးစီးထားပြီး supported Node.js LTS နှင့် lockfile သုံးပါ။\n\n## လေ့လာရမည့် ရည်မှန်းချက်များ\n- ES module boundary နှင့် import/export ကို ရှင်းလင်းစွာ သတ်မှတ်ပါ။ ကို real Node.js application ထဲတွင် ရှင်းပြနိုင်ရန်။\n- Bounded example ၏ input၊ output နှင့် failure ကို စစ်နိုင်ရန်။\n- Async၊ data၊ security၊ testing နှင့် operations risk ကို ဖော်ထုတ်နိုင်ရန်။\n\n## အသေးစိတ်သီအိုရီ\nES module boundary နှင့် import/export ကို ရှင်းလင်းစွာ သတ်မှတ်ပါ။ ကို အသုံးပြုရာတွင် input contract၊ failure behavior၊ ownership နှင့် runtime boundary ကို ရှင်းလင်းရပါမည်။ Credential ကို server-side ထားပြီး untrusted input ကို validate လုပ်ပါ။ Success response တစ်ခုတည်းဖြင့် API လုံခြုံ/ယုံကြည်ရသည်ဟု မဆိုနိုင်ပါ။\n\n## အဓိကအယူအဆများ\nRuntime version၊ module boundary၊ request/response contract၊ timeout၊ cancellation၊ validation၊ authorization၊ structured error၊ observability နှင့် rollback ကို မှတ်တမ်းတင်ပါ။\n\n## Syntax / API / command\n```javascript\nexport const answer = 42;\n// import { answer } from './answer.js';\n```\n\n## လက်တွေ့ဥပမာများ\nSynthetic input ဖြင့် example ကို run ပါ။ Parameter တစ်ခု ပြောင်းပြီး result ကို ကြိုခန့်မှန်းပါ။ နောက်ဆုံးတွင် assertion၊ contract check သို့မဟုတ် error-path test တစ်ခုထည့်ပါ။\n\n## Dataset နှင့် ပြန်လည်လုပ်ဆောင်နိုင်မှု\nLocal fixture နှင့် synthetic record သုံးပါ။ Node version၊ package lock၊ command၊ input contract၊ expected output နှင့် limitation ကို မှတ်တမ်းတင်ပါ။ Token၊ password နှင့် personal data မထည့်ပါနှင့်။\n\n## မျှော်မှန်းရလဒ်\nExample သည် ES module boundary နှင့် import/export ကို ရှင်းလင်းစွာ သတ်မှတ်ပါ။ နှင့် သက်ဆိုင်သော inspect လုပ်နိုင်သည့် result ကို ပေးရမည်။ Timing ကွာနိုင်သော်လည်း contract၊ status၊ error behavior နှင့် resource boundary ကို စစ်ပါ။\n\n## Code ရှင်းလင်းချက်\nအစတွင် bounded input သို့မဟုတ် module ကို သတ်မှတ်သည်။ အလယ်တွင် feature ကို အသုံးပြုပြီး host secret/file ကို မထိတွေ့စေပါ။ နောက်ဆုံးတွင် result ကို print/assert လုပ်သည်။\n\n## အများဆုံးမှားတတ်သောအချက်များ\n- Promise await/rejection မစီမံခြင်း။\n- Client ID၊ path၊ header နှင့် query ကို မစစ်ဘဲ ယုံခြင်း။\n- Stack trace၊ token၊ SQL နှင့် personal data ကို response/log ထဲ ဖော်ပြခြင်း။\n- Event loop ကို block လုပ်ခြင်း သို့မဟုတ် non-idempotent retry ပြုလုပ်ခြင်း။\n\n## ကောင်းမွန်သောနည်းလမ်းများ\nSupported LTS၊ lockfile၊ schema၊ parameterized query၊ least privilege၊ focused test၊ timeout၊ rate limit၊ request ID၊ metric၊ health check နှင့် rollback သုံးပါ။\n\n## Security considerations\nAcademy သည် arbitrary Node.js/shell code ကို execute မလုပ်ပါ။ Trust boundary တိုင်းတွင် authentication၊ authorization၊ validation၊ redaction နှင့် dependency review ထည့်ပါ။\n\n## လေ့ကျင့်ခန်း\n1. Synthetic input ဖြင့် example ကို ပြန်လုပ်ပါ။\n2. Boundary/error case တစ်ခု ထည့်ပြီး result ကို ကြိုခန့်မှန်းပါ။\n3. Test တစ်ခုနှင့် security risk တစ်ခု ရေးပါ။\n\n## Practical exercises\nmodule boundaries, exports, imports, and package type အတွက် local component တစ်ခု တည်ဆောက်ပြီး contract၊ validation၊ response/error၊ test နှင့် limitation ပါစေ။\n\n## အိမ်စာ\nRuntime/package version၊ contract၊ observed behavior၊ test evidence နှင့် recovery plan ပါသော implementation note ရေးပါ။\n\n## Quiz\n1. Private credential ကို ဘာက ကာကွယ်သနည်း။ Server-only configuration နှင့် server-side authorization ဖြစ်သည်။\n2. 200 response တစ်ခုတည်းဖြင့် production safety ကို အာမခံနိုင်သလား။ မနိုင်ပါ။\n3. Reproducibility အတွက် versioned dependency၊ deterministic fixture၊ test နှင့် assumption documentation လိုသည်။\n\n## Mini project\nLocal courses API တစ်ခုတွင် validation၊ structured error၊ authorization၊ test၊ request ID၊ health check နှင့် deployment note ထည့်ပါ။ Production private data မချိတ်ပါနှင့်။\n\n## အနှစ်ချုပ်\nES module boundary နှင့် import/export ကို ရှင်းလင်းစွာ သတ်မှတ်ပါ။ ကို runtime၊ async၊ data၊ security နှင့် operation boundary များဖြင့် အသုံးပြုနိုင်ပါပြီ။\n\n## Key takeaways\nReliable Node.js service သည် contract၊ failure၊ permission၊ test နှင့် observability ကို ရှင်းလင်းစွာ ဖော်ပြရသည်။\n\n## References\nNode.js၊ Express နှင့် OWASP API Security documentation ကို project version နှင့် ကိုက်ညီအောင် ဖတ်ပါ။\n\n## နောက် lesson\nnpm and package-lock\n",
+  "course_id": "7e411a0f-2209-4d9c-afb0-384a60397f22",
+  "course_slug": "node-js",
+  "description": "module boundaries, exports, imports, and package type",
+  "duration_minutes": 50,
+  "exercises": [
+    {
+      "description_en": "Practice module boundaries, exports, imports, and package type with a local synthetic fixture. Include validation, a focused test, safe error handling, and one limitation. Do not use private data.",
+      "description_mm": "ES module boundary နှင့် import/export ကို ရှင်းလင်းစွာ သတ်မှတ်ပါ။ ကို local synthetic fixture ဖြင့် လေ့ကျင့်ပါ။ Validation၊ focused test၊ safe error နှင့် limitation ထည့်ပါ။ Private data မသုံးပါနှင့်။",
+      "difficulty": "intermediate",
+      "id": "ecb6910f-2e6f-4d07-9a08-299f317d2e4c",
+      "language": "javascript",
+      "lesson_id": "3689627f-a7d1-4661-8023-5924322054e8",
+      "slug": "node-js-03-commonjs-and-es-modules-practice",
+      "starter_code": "// Work in an isolated local Node.js project.\n",
+      "tests": [],
+      "title": "CommonJS and ES Modules practice"
+    }
+  ],
+  "id": "3689627f-a7d1-4661-8023-5924322054e8",
+  "module_id": "7c2ac1c9-4eb1-4fd7-ab55-33ff7586331b",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review runtime, validation, security, testing, and operational boundaries before retrying.",
+    "id": "26f9a3c9-9afd-4587-92e5-064c21dd0ec3",
+    "questions": [
+      {
+        "explanation": "Reliable services make contracts and trust boundaries explicit.",
+        "id": "3eb197fd-d25e-4c51-bb3a-234bc5ed59d3",
+        "options": [
+          "Validate inputs, document the contract, and verify the result",
+          "Trust every client value",
+          "Hide all failures"
+        ],
+        "position": 1,
+        "prompt": "Which practice supports runtime, API, data, and operational concepts?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authorization, tests, monitoring, and recovery need separate evidence.",
+        "id": "949eee1b-87c4-458e-b452-1fd8e91ae1e7",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a 200 response alone proves production safety.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Credentials must not be exposed to clients or logs.",
+        "id": "d809acdb-edd7-46da-9a29-0b8c26306e9e",
+        "options": [
+          "Server-only configuration",
+          "Browser source",
+          "URL query string"
+        ],
+        "position": 3,
+        "prompt": "Where should a database credential remain?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Performance decisions need workload evidence.",
+        "id": "2f2129f0-beb5-47bd-a285-e987e23381ab",
+        "options": [
+          "Latency, errors, resource use, and workload shape",
+          "Only a developer's intuition",
+          "A random timeout"
+        ],
+        "position": 4,
+        "prompt": "What should be measured before a performance change?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "CommonJS and ES Modules knowledge check"
+  },
+  "slug": "03-commonjs-and-es-modules",
+  "syntax_reference_ids": [],
+  "title": "CommonJS and ES Modules",
+  "translation": {
+    "english_available": true,
+    "english_length": 4949,
+    "myanmar_available": true,
+    "myanmar_length": 4266
+  }
+}

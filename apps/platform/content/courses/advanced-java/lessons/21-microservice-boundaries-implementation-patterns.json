@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "public final class Example2102 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"microservices-architecture\", \"a-complete-java-implementation-with-a-testable-seam\", true);\n        System.out.println(value);\n    }\n}",
+      "description": "Reviewable Java example. Expected output: Observation[module=microservices-architecture, focus=a-complete-java-implementation-with-a-testable-seam, safe=true]",
+      "filename": "Example01.java",
+      "id": "9d537c44-8e53-4517-b224-84429474c72d",
+      "language": "java",
+      "lesson_id": "11081b50-c2b9-44a7-bab9-f7e8e0ece2e5",
+      "position": 1,
+      "title": "Microservice Boundaries: Implementation Patterns complete source"
+    },
+    {
+      "code": "public final class ValidationExample { public static void main(String[] args) { System.out.println(\"validate -> Microservice Boundaries\"); } }",
+      "description": "Reviewable Java example. Expected output: validate -> Microservice Boundaries",
+      "filename": "Example02.java",
+      "id": "5d67df88-fe77-47f1-b231-c395f332e3a7",
+      "language": "java",
+      "lesson_id": "11081b50-c2b9-44a7-bab9-f7e8e0ece2e5",
+      "position": 2,
+      "title": "Microservice Boundaries: Implementation Patterns validation"
+    },
+    {
+      "code": "public final class OperationsExample { public static void main(String[] args) { System.out.println(\"metrics=enabled; timeout=bounded; owner=assigned\"); } }",
+      "description": "Reviewable Java example. Expected output: metrics=enabled; timeout=bounded; owner=assigned",
+      "filename": "Example03.java",
+      "id": "99efb615-4f29-41d5-bab9-60cc9ade9202",
+      "language": "java",
+      "lesson_id": "11081b50-c2b9-44a7-bab9-f7e8e0ece2e5",
+      "position": 3,
+      "title": "Microservice Boundaries: Implementation Patterns operations note"
+    }
+  ],
+  "content_en": "Introduction\nMicroservice Boundaries: Implementation Patterns introduces service ownership and contracts; a complete Java implementation with a testable seam for Java 25 LTS enterprise services.\n\nLearning objectives\n- Explain service ownership and contracts; a complete Java implementation with a testable seam and identify its boundary in a backend system.\n- Read and write maintainable Java with explicit failure and security boundaries.\n- Connect the example to tests, observability, and deployment decisions.\n\nPrerequisites\nComplete Module 20 and the previous lesson in this module.\n\nDetailed theory\nStudy a complete Java implementation with a testable seam for Microservice Boundaries. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.\n\nArchitecture explanation\nPlace this responsibility behind a small application boundary. Keep domain decisions independent from HTTP, database drivers, cloud SDKs, and framework annotations where practical. Document the owner, data flow, failure modes, authorization rule, and operational signal before implementation.\n\nJava syntax and example\nrecord Observation(String module, String focus, boolean safe) {}\n\nComplete source code\n```java\npublic final class Example2102 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"microservices-architecture\", \"a-complete-java-implementation-with-a-testable-seam\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output\nObservation[module=microservices-architecture, focus=a-complete-java-implementation-with-a-testable-seam, safe=true]\n\nLine-by-line explanation\nThe class provides a runnable entry point. Local variables make the important state visible. The central statement demonstrates the lesson topic, and the final output is deterministic so a learner can compare behavior. In a real service, replace console output with a tested application boundary and structured logs.\n\nCommon mistakes\n- Coupling business rules directly to controllers or framework globals.\n- Retrying non-idempotent writes without an idempotency key.\n- Logging tokens, passwords, private payloads, or stack traces to users.\n- Using dependency versions without checking Java and framework compatibility.\n\nSecurity considerations\nValidate untrusted input, authorize every protected operation, use parameterized SQL, keep secrets outside source control, limit resources, and return redacted errors. Do not execute arbitrary student code inside the API process.\n\nBest practices\nUse constructor injection, immutable values, focused tests, explicit transactions, timeouts, metrics, trace correlation, dependency scanning, and documented Java 25 toolchains.\n\nPractical exercises\n- Easy: reproduce the example and document its boundary.\n- Medium: add validation and a failure test.\n- Advanced: design an adapter, integration test, metric, and security control for the same use case.\n\nQuiz\n1. Which boundary should own authorization? The protected application operation, enforced server-side.\n2. True or false: framework compatibility should be recorded and tested. True.\n3. What makes a retry safer? Idempotency or a reliable idempotency key.\n4. What must not appear in user-facing errors? Secrets, SQL, internal topology, and raw stack traces.\n\nSummary\nYou can now explain service ownership and contracts; a complete Java implementation with a testable seam and evaluate its reliability, security, and operational consequences.\n\nNext lesson\nMicroservice Boundaries: Failure, Security, and Operations\n",
+  "content_file": "lessons/21-microservice-boundaries-implementation-patterns.json",
+  "content_mm": "Microservice Boundaries: Implementation Patterns သည် service ownership and contracts; a complete Java implementation with a testable seam ကို Java enterprise backend အတွင်း လေ့လာသည့် reviewable lesson ဖြစ်သည်။\n\nMicroservice Boundaries ၏ Implementation Patterns ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။\n\nJava example ကို compile/run လုပ်ပြီး validation၊ security၊ failure handling၊ testing နှင့် operational evidence ကို မှတ်တမ်းတင်ပါ။\n\n```java\npublic final class Example2102 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"microservices-architecture\", \"a-complete-java-implementation-with-a-testable-seam\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output: Observation[module=microservices-architecture, focus=a-complete-java-implementation-with-a-testable-seam, safe=true]",
+  "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+  "course_slug": "advanced-java",
+  "description": "Study a complete Java implementation with a testable seam for Microservice Boundaries. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement service ownership and contracts; a complete Java implementation with a testable seam with a failure case, focused test, and operations note.",
+      "description_mm": "Microservice Boundaries ၏ Implementation Patterns ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။ failure case၊ focused test နှင့် operations note ထည့်ပြီး implement လုပ်ပါ။",
+      "difficulty": "advanced",
+      "id": "5873fbdc-caa0-4294-91b8-da159c7ba136",
+      "language": "java",
+      "lesson_id": "11081b50-c2b9-44a7-bab9-f7e8e0ece2e5",
+      "slug": "advanced-java-m21-2-microservice-boundaries-implementation-patterns",
+      "starter_code": "public final class Example2102 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"microservices-architecture\", \"a-complete-java-implementation-with-a-testable-seam\", true);\n        System.out.println(value);\n    }\n}",
+      "tests": [],
+      "title": "Microservice Boundaries: Implementation Patterns lab"
+    }
+  ],
+  "id": "11081b50-c2b9-44a7-bab9-f7e8e0ece2e5",
+  "module_id": "2227cc61-4956-4377-84d1-ad26e9a78013",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the boundary, failure behavior, security control, and evidence before retrying.",
+    "id": "dc28734a-373c-4ca9-a1d9-c7c364f5721c",
+    "questions": [
+      {
+        "explanation": "Explicit boundaries and tests make enterprise behavior reviewable.",
+        "id": "901e8bc2-9823-46e3-9284-d98edbb3f511",
+        "options": [
+          "Documented boundaries and tests",
+          "Global mutable state",
+          "Secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports service ownership and contracts; a complete Java implementation with a testable seam?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authentication identifies a caller; authorization checks permission.",
+        "id": "ed70d09e-a939-4eb2-8259-f8d28feb5ce1",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: authentication and authorization are the same check.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Prepared statements keep values separate from SQL instructions.",
+        "id": "1279c3fb-aa50-4b7a-aa11-0148cc51c076",
+        "options": [
+          "Prepared statements",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for user input?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A declared compatibility matrix prevents unreliable builds.",
+        "id": "d505a870-2d99-4a83-846b-fde4fde93203",
+        "options": [
+          "Java and framework compatibility",
+          "Only its logo",
+          "No information"
+        ],
+        "position": 4,
+        "prompt": "What should be verified before using a framework dependency?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Microservice Boundaries: Implementation Patterns assessment"
+  },
+  "slug": "21-microservice-boundaries-implementation-patterns",
+  "syntax_reference_ids": [],
+  "title": "Microservice Boundaries: Implementation Patterns",
+  "translation": {
+    "english_available": true,
+    "english_length": 3669,
+    "myanmar_available": true,
+    "myanmar_length": 960
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "code_examples": [
+    {
+      "code": "SECURE_HSTS_SECONDS = 31536000\nSECURE_CONTENT_TYPE_NOSNIFF = True\nSECURE_REFERRER_POLICY = \"same-origin\"",
+      "description": "Expected output: Deployment checks and secure response headers are reviewed before release.\n\nRun only in an isolated local Django project.",
+      "filename": "config/settings/production.py",
+      "id": "a3bd0e09-0cd9-46da-9bfd-806439a391f7",
+      "language": "python",
+      "lesson_id": "4d78fdb1-ad4d-447e-8b31-f3e37b126c59",
+      "position": 1,
+      "title": "Security Review Checklist example"
+    }
+  ],
+  "content_en": "# Security Review Checklist\n\n## Introduction\nSecurity Review Checklist covers headers, dependencies, secrets, logging, and incident readiness in a maintainable Django application.\n\n## Learning objectives\n- Explain the boundary and trade-offs of headers, dependencies, secrets, logging, and incident readiness.\n- Build the smallest useful example and verify its expected behavior.\n- Identify validation, authorization, and operational risks before shipping.\n\n## Prerequisites\nComplete the earlier lessons in Module 9, then verify the previous exercise.\n\n## Detailed theory\nA security review is a repeatable evidence exercise. Check dependency updates, secret handling, authentication and authorization, CSRF/XSS/SQL injection boundaries, secure headers, upload rules, rate limits, audit logs, backups, and incident response. Record unresolved risks instead of claiming perfect security.\n\n## Core concepts\nThe framework feature is a boundary, not a substitute for domain rules. Keep inputs explicit, make server-side decisions authoritative, and record the assumptions that make the example reproducible.\n\n## Syntax and usage\n```text\npython manage.py check --deploy\npip-audit\npython manage.py test\n```\n\n## Practical code example\nFile: `config/settings/production.py`\n```python\nSECURE_HSTS_SECONDS = 31536000\nSECURE_CONTENT_TYPE_NOSNIFF = True\nSECURE_REFERRER_POLICY = \"same-origin\"\n```\n\n## Setup and run\nUse an isolated virtual environment, install the project's pinned dependencies, and run `python manage.py check` before exercising the example. Use a disposable test database; never paste production credentials into a lesson or terminal.\n\n## Expected output\nDeployment checks and secure response headers are reviewed before release.\n\n## Line-by-line explanation\n1. The first step establishes the Django boundary or input used by the example.\n2. The middle statements apply the feature and keep the decision explicit.\n3. The final statement returns, stores, or verifies the result described above.\nRead the first traceback line that points to your code when the result differs.\n\n## Common mistakes\n- Trusting browser-supplied identity, role, or publication fields.\n- Skipping CSRF, validation, authorization, or bounded query results.\n- Running outside the virtual environment or mixing local and production settings.\n\n## Best practices\n- Prefer named URLs, explicit allowlists, server-side authorization, and focused tests.\n- Measure database behavior before adding indexes, caches, or async complexity.\n- Keep secrets out of source, logs, examples, images, and uploaded files.\n\n## Practical exercises\nRun deployment checks in an isolated configuration, inspect headers, and create a risk register with owner and due date.\n\n## Homework\nReview the Django course project against the checklist and attach test or configuration evidence for each item.\n\n## Knowledge quiz\n1. What is the main responsibility of the feature in this lesson? Explain it using the example above.\n2. Which trust boundary must be validated before the feature is used?\n3. True or false: a hidden UI control is sufficient server-side authorization. (Answer: False.)\n\n## Related references\n- Django documentation: https://docs.djangoproject.com/\n- Django security topics: https://docs.djangoproject.com/en/stable/topics/security/\n- Use the project's installed Django version and review release notes before copying an API.\n\n## Lesson summary\nYou can now apply headers, dependencies, secrets, logging, and incident readiness, verify the output, and describe the security and operational boundary.\n\n## Next lesson\nContinue to Module 10 after review.\n",
+  "content_file": "lessons/09-security-review-checklist.json",
+  "content_mm": "# Security Review Checklist\n\n## မိတ်ဆက်\nဤသင်ခန်းစာတွင် Security review သည် dependency၊ secret၊ auth၊ CSRF/XSS/SQLi၊ header၊ upload၊ rate limit၊ audit၊ backup နှင့် incident response evidence ကို စစ်သော repeatable process ဖြစ်သည်။ မဖြေရှင်းရသေးသော risk ကို မှတ်တမ်းတင်ပါ။ ကို Django application အတွင်း လက်တွေ့လေ့လာပါမည်။\n\n## လေ့လာရမည့် ရည်မှန်းချက်များ\n- Security review သည် dependency၊ secret၊ auth၊ CSRF/XSS/SQLi၊ header၊ upload၊ rate limit၊ audit၊ backup နှင့် incident response evidence ကို စစ်သော repeatable process ဖြစ်သည်။ မဖြေရှင်းရသေးသော risk ကို မှတ်တမ်းတင်ပါ။ ၏ အဓိပ္ပါယ်နှင့် boundary ကို ရှင်းပြနိုင်ရန်။\n- ဥပမာကို isolated environment တွင် run ပြီး result စစ်နိုင်ရန်။\n- Validation၊ authorization နှင့် production risk များကို ခွဲခြားနိုင်ရန်။\n\n## လိုအပ်သော ကြိုတင်သိထားရမည့်အရာ\nယခင် Django lesson များနှင့် Python၊ terminal အခြေခံများကို ပြန်လည်လေ့လာထားပါ။\n\n## အသေးစိတ်သီအိုရီ\nSecurity review သည် dependency၊ secret၊ auth၊ CSRF/XSS/SQLi၊ header၊ upload၊ rate limit၊ audit၊ backup နှင့် incident response evidence ကို စစ်သော repeatable process ဖြစ်သည်။ မဖြေရှင်းရသေးသော risk ကို မှတ်တမ်းတင်ပါ။\n\n## အဓိကအယူအဆများ\nFramework feature သည် domain rule ကို အစားမထိုးပါ။ Input ကို စစ်ဆေးပြီး server-side ဆုံးဖြတ်ချက်ကို authoritative ထားကာ assumptions များကို မှတ်တမ်းတင်ပါ။\n\n## Syntax နှင့် အသုံးပြုပုံ\nExecutable keywords၊ Django API နှင့် CLI command များကို မူရင်းအတိုင်း ထားပါသည်။\n```text\npython manage.py check --deploy\npip-audit\npython manage.py test\n```\n\n## လက်တွေ့ code ဥပမာ\nFile: `config/settings/production.py`\n```python\nSECURE_HSTS_SECONDS = 31536000\nSECURE_CONTENT_TYPE_NOSNIFF = True\nSECURE_REFERRER_POLICY = \"same-origin\"\n```\n\n## Setup နှင့် run\nVirtual environment သီးခြားဖန်တီးပြီး project ၏ pinned dependencies ကို install လုပ်ပါ။ `python manage.py check` ကို အရင် run လုပ်ပါ။ Production credential များကို lesson သို့ မထည့်ပါနှင့်။\n\n## မျှော်မှန်းရလဒ်\nDeployment checks and secure response headers are reviewed before release.\n\n## Code ရှင်းလင်းချက်\nအစပိုင်းတွင် Django boundary သို့မဟုတ် input ကို သတ်မှတ်သည်။ အလယ်ပိုင်းတွင် feature ကို အသုံးပြုပြီး ဆုံးဖြတ်ချက်ကို ရှင်းလင်းစွာထားသည်။ နောက်ဆုံးတွင် result ကို ပြန်ပေး သို့မဟုတ် စစ်ဆေးသည်။ Error ဖြစ်ပါက ကိုယ်ရေးထားသော code ကိုညွှန်ပြသော ပထမဆုံး traceback ကို ဖတ်ပါ။\n\n## အများဆုံးမှားတတ်သောအချက်များ\n- Browser မှပို့သော identity၊ role သို့မဟုတ် publication field ကို ယုံခြင်း။\n- CSRF၊ validation၊ authorization သို့မဟုတ် query limit မထည့်ခြင်း။\n- Virtual environment မဖွင့်ဘဲ command run ခြင်း။\n\n## ကောင်းမွန်သောနည်းလမ်းများ\n- Named URL၊ explicit allowlist၊ server-side authorization နှင့် focused test သုံးပါ။\n- Index၊ cache သို့မဟုတ် async complexity မထည့်မီ အမှန်တကယ် တိုင်းတာပါ။\n- Secret များကို source၊ log၊ example နှင့် upload file ထဲ မထားပါနှင့်။\n\n## လက်တွေ့လေ့ကျင့်ခန်း\nRun deployment checks in an isolated configuration, inspect headers, and create a risk register with owner and due date.\n\n## အိမ်စာ\nReview the Django course project against the checklist and attach test or configuration evidence for each item.\n\n## အသိပညာစစ်ဆေးရန်\n1. ဤ lesson မှ feature ၏ အဓိကတာဝန်ကို ဥပမာဖြင့် ရှင်းပြပါ။\n2. Feature ကို အသုံးမပြုမီ ဘယ် trust boundary ကို စစ်ရမလဲ။\n3. UI control ကို ဖျောက်ထားရုံဖြင့် server-side authorization ပြည့်စုံသည်။ (အဖြေ: မမှန်ပါ။)\n\n## ဆက်စပ်ရည်ညွှန်းချက်များ\n- Django documentation: https://docs.djangoproject.com/\n- Django security topics: https://docs.djangoproject.com/en/stable/topics/security/\n- Project ထဲတွင် install လုပ်ထားသော Django version နှင့် release notes ကို စစ်ပါ။\n\n## သင်ခန်းစာအနှစ်ချုပ်\nSecurity review သည် dependency၊ secret၊ auth၊ CSRF/XSS/SQLi၊ header၊ upload၊ rate limit၊ audit၊ backup နှင့် incident response evidence ကို စစ်သော repeatable process ဖြစ်သည်။ မဖြေရှင်းရသေးသော risk ကို မှတ်တမ်းတင်ပါ။ ကို လက်တွေ့အသုံးပြုပြီး output၊ security နှင့် operational boundary ကို ရှင်းပြနိုင်ပါပြီ။\n\n## နောက် lesson\nModule 10 သို့ reviewer စစ်ဆေးပြီး ဆက်ပါ။\n",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "headers, dependencies, secrets, logging, and incident readiness",
+  "duration_minutes": 45,
+  "exercises": [
+    {
+      "description_en": "Run deployment checks in an isolated configuration, inspect headers, and create a risk register with owner and due date.",
+      "description_mm": "Security review သည် dependency၊ secret၊ auth၊ CSRF/XSS/SQLi၊ header၊ upload၊ rate limit၊ audit၊ backup နှင့် incident response evidence ကို စစ်သော repeatable process ဖြစ်သည်။ မဖြေရှင်းရသေးသော risk ကို မှတ်တမ်းတင်ပါ။ ကို isolated Django project ထဲတွင် လက်တွေ့လေ့ကျင့်ပါ။",
+      "difficulty": "intermediate",
+      "id": "2cadfa9f-e761-4acb-b037-bc7314b9bc85",
+      "language": "python",
+      "lesson_id": "4d78fdb1-ad4d-447e-8b31-f3e37b126c59",
+      "slug": "django-09-security-review-checklist-practice",
+      "starter_code": "# Implement the exercise in an isolated Django project.\n",
+      "tests": [],
+      "title": "Security Review Checklist practice"
+    }
+  ],
+  "id": "4d78fdb1-ad4d-447e-8b31-f3e37b126c59",
+  "module_id": "154e618e-1abb-430b-bc85-1286c4ee8803",
+  "order_index": 6,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the lesson and verify the trust boundary before retrying.",
+    "id": "9f9bc60d-91fb-4bdf-b62a-cc6a5e23061a",
+    "questions": [
+      {
+        "explanation": "Django features still need explicit validation, authorization, and tests.",
+        "id": "d13c5719-9811-4609-872b-e1904b359be7",
+        "options": [
+          "Validate input and enforce the server-side boundary",
+          "Trust every browser field",
+          "Skip tests"
+        ],
+        "position": 1,
+        "prompt": "Which practice is most important when applying headers, dependencies, secrets, logging, and incident readiness?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is the evidence for this lesson's local example.",
+        "id": "4391f954-f027-4058-be69-01660712118c",
+        "options": [
+          "Deployment checks and secure response headers are reviewed before release.",
+          "A production database deletion",
+          "A secret printed to logs"
+        ],
+        "position": 2,
+        "prompt": "What should a learner verify after running the example?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "1c3eb20f-c30a-464c-9e3f-aee503c36e73",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "A hidden UI control is sufficient server-side authorization.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Security Review Checklist knowledge check"
+  },
+  "slug": "09-security-review-checklist",
+  "syntax_reference_ids": [],
+  "title": "Security Review Checklist",
+  "translation": {
+    "english_available": true,
+    "english_length": 3618,
+    "myanmar_available": true,
+    "myanmar_length": 3868
+  }
+}

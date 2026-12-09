@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "gofmt -w .\ngo test ./...\ngo vet ./...\ngo build ./...",
+      "description": "Read-only Go example. Run locally in an isolated workspace; the Academy does not execute code on its host.",
+      "filename": "terminal",
+      "id": "424f7d8d-ab42-4972-85e8-1e12eaccc80c",
+      "language": "bash",
+      "lesson_id": "441dd6f4-c9e3-4f77-b47a-1845f92f3f91",
+      "position": 1,
+      "title": "Your First Tested Go Workflow example"
+    }
+  ],
+  "content_en": "Introduction\nYour First Tested Go Workflow introduces gofmt, go test, and a small maintainable package through small, runnable Go examples.\n\nLearning objectives\n- Explain gofmt, go test, and a small maintainable package in your own words.\n- Predict the result before running the example.\n- Identify input, dependency, build, and security boundaries.\n\nPrerequisites\nComplete Module 1 lesson 7 first.\n\nGo architecture explanation\nsource files -> package -> module -> compiler/toolchain -> executable or test\n\nDetailed theory\nA professional Go loop formats code, runs tests, checks common mistakes, and builds an artifact. Tests should be deterministic and isolated. Do not treat a successful build as proof of authorization, security, or production readiness.\n\nStep-by-step code and commands\ngofmt -w .\ngo test ./...\ngo vet ./...\ngo build ./...\n\nFile paths and folder structure\nproject/\n  go.mod\n  main.go\n  internal/\n  tests/\n\nExpected output\nExact output depends on the Go version and local files. Verify the state with the relevant Go command instead of copying unverified output.\n\nCode explanation\nRead each declaration and command, identify its package and scope, then explain how data moves through the program. Keep examples in an isolated workspace.\n\nCommon errors\n- Running commands outside the module root.\n- Mixing package names in one directory.\n- Ignoring returned errors or using an unsafe type conversion.\n- Assuming a successful build proves runtime correctness.\n\nTroubleshooting\nCheck go version, go env, go mod tidy output, package names, compiler errors, and the smallest failing test. Preserve the error context before changing multiple files.\n\nBest practices\n- Format with gofmt, test with go test, inspect dependencies, and keep functions focused.\n- Validate external input and return explicit errors.\n- Keep secrets out of source, examples, logs, and committed configuration.\n\nSecurity considerations\nDo not hardcode credentials, execute untrusted code, or expose filesystem paths in an API response. Use least-privilege configuration and review dependencies.\n\nHands-on exercise\nCreate a checklist for a small package: format, test, vet, build, and review secrets before commit.\n\nQuiz\nGo code quality workflow တွင် ဘာကို အရင် run လုပ်သင့်သနည်း?\nOptions: gofmt and tests before build | A destructive cleanup | A production secret command\nCorrect answer: gofmt and tests before build\nExplanation: Formatting and tests provide early feedback before packaging.\n\nMini project\nCreate a small isolated Go package with a README, one focused function, a test, and a clean gofmt/go test workflow. Use placeholder data only.\n\nSummary\nYou can now reason about gofmt, go test, and a small maintainable package as a typed, testable Go program state transition.\n\nNext lesson\nNext: complete the first Go program lab and review the Module 1 assessment.\n\nMyanmar explanation\nProfessional Go workflow တွင် gofmt၊ go test၊ go vet နှင့် go build ပါဝင်သည်။ Test များသည် deterministic နှင့် isolated ဖြစ်သင့်သည်။\n\nSafety note\nThe Academy displays Go examples and does not execute untrusted code on its application host.\n",
+  "content_file": "lessons/01-your-first-tested-go-workflow.json",
+  "content_mm": "Your First Tested Go Workflow\n\nProfessional Go workflow တွင် gofmt၊ go test၊ go vet နှင့် go build ပါဝင်သည်။ Test များသည် deterministic နှင့် isolated ဖြစ်သင့်သည်။\n\nလေ့ကျင့်ခန်း\nCreate a checklist for a small package: format, test, vet, build, and review secrets before commit.",
+  "course_id": "42e48473-8424-497e-bbaa-92c39ba0af5a",
+  "course_slug": "go",
+  "description": "gofmt, go test, and a small maintainable package",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "441dd6f4-c9e3-4f77-b47a-1845f92f3f91",
+  "module_id": "52d23036-a07e-4fcd-ae64-02eaeaf227b8",
+  "order_index": 8,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the Go state transition and safety boundary before retrying.",
+    "id": "6498b66c-3592-4cf6-ab3c-8dc3b225b65c",
+    "questions": [
+      {
+        "explanation": "Formatting and tests provide early feedback before packaging.",
+        "id": "eb90adf3-38b4-4c8a-a37e-42d88e77f15d",
+        "options": [
+          "gofmt and tests before build",
+          "A destructive cleanup",
+          "A production secret command"
+        ],
+        "position": 1,
+        "prompt": "Go code quality workflow တွင် ဘာကို အရင် run လုပ်သင့်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Examples are displayed as read-only learning content.",
+        "id": "40039e1b-c1c9-4bb1-97ab-6b079112b4fb",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes arbitrary Go code on its application host.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Tooling, explicit errors, validation, and secret hygiene reduce risk.",
+        "id": "fea7571c-679d-4e47-ace9-dceb8018e321",
+        "options": [
+          "Format, test, validate inputs, and keep secrets out of source",
+          "Ignore errors and hardcode tokens",
+          "Run untrusted code in production"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves Go reliability?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Your First Tested Go Workflow knowledge check"
+  },
+  "slug": "01-your-first-tested-go-workflow",
+  "syntax_reference_ids": [],
+  "title": "Your First Tested Go Workflow",
+  "translation": {
+    "english_available": true,
+    "english_length": 3118,
+    "myanmar_available": true,
+    "myanmar_length": 277
+  }
+}

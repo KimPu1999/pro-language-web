@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "record LessonExample(String topic) {}\nvar example = new LessonExample(\"Java\");\nSystem.out.println(example.topic());",
+      "description": "Read-only Java example for a local Java 25 LTS project; the Academy does not execute code.",
+      "filename": "Main.java",
+      "id": "aa0a2a5a-e676-41df-9122-a1a9029596c2",
+      "language": "java",
+      "lesson_id": "f8358bf1-1a29-4cd0-bcfc-6c2050654388",
+      "position": 1,
+      "title": "Java Streams API: Testing, security, and performance — java example"
+    },
+    {
+      "code": "format -> test -> inspect dependencies -> review secrets -> document rollback",
+      "description": "Read-only Java example for a local Java 25 LTS project; the Academy does not execute code.",
+      "filename": "review-checklist.txt",
+      "id": "cf9b6101-96fe-487d-b24c-ed470159fe9f",
+      "language": "text",
+      "lesson_id": "f8358bf1-1a29-4cd0-bcfc-6c2050654388",
+      "position": 2,
+      "title": "Java Streams API: Testing, security, and performance — text example"
+    }
+  ],
+  "content_en": "Introduction\nJava Streams API: Testing, security, and performance develops failure handling, tests, resource safety, and security for java streams api using Modern Java targeting Java 25 LTS.\n\nLearning objectives\n- Explain the Java language, API, build, and runtime boundaries involved.\n- Implement a focused change with explicit types, errors, tests, and resource ownership.\n- Identify compatibility, dependency, concurrency, input-validation, and secret-handling risks.\n\nPrerequisites\nComplete Module 1 and the earlier Java lessons. Use an isolated Java 25 LTS project with placeholder configuration.\n\nCore model\nsource -> package/class -> compiler and dependencies -> tests -> artifact -> runtime evidence\n\nDetailed theory\nJava's type system, standard library, build tools, and testing conventions support maintainable applications when boundaries are explicit. Treat toolchain version, module dependencies, thread lifetime, database connections, HTTP input, configuration, logs, and deployment artifacts as part of the application contract. A successful compile or test proves only its configured scope.\n\nStep-by-step workflow\n1. Confirm the JDK version, project structure, package name, language level, and dependency source.\n2. Read the smallest relevant class and test before changing behavior.\n3. Implement one focused change with explicit failure handling and bounded resource use.\n4. Run formatting, focused tests, the full test suite, and static checks before review.\n5. Record security impact, compatibility assumptions, observability, rollback, and ownership.\n\nCode example\n```java\nrecord LessonExample(String topic) {}\nvar example = new LessonExample(\"Java\");\nSystem.out.println(example.topic());\n```\n\nExpected result\nYou should be able to explain the types, inputs, outputs, failure behavior, test evidence, and recovery path. Examples are read-only learning content and are not executed by the Academy.\n\nTroubleshooting\nCheck `java --version`, `javac --version`, package paths, dependency resolution, the first compiler diagnostic, test isolation, and resource shutdown. Preserve the original error before changing multiple variables.\n\nSecurity considerations\nNever hardcode credentials, trust unvalidated input, build SQL with string concatenation, expose stack traces, or log sensitive data. Use parameterized queries, context-appropriate validation, least-privilege identities, secure configuration, and redacted logs.\n\nPractice exercise\nDesign a small java streams api project with a package boundary, focused API, test plan, failure cases, compatibility note, and rollback procedure. Use placeholder data only.\n\nCommon mistakes\n- Using the wrong JDK, filename, package path, or dependency version.\n- Ignoring returned failures, leaking resources, or sharing mutable state without a contract.\n- Treating a green test as proof of overall security or production readiness.\n- Committing credentials or unreviewed generated artifacts.\n\nBest practices\nPrefer immutable values, cohesive classes, records for simple data, try-with-resources, prepared statements, explicit exceptions, tests, declared toolchains, and documented operational ownership.\n\nSummary\nYou can now apply testing, security, and performance to java streams api as a typed, tested, secure, and maintainable Java workflow.\n",
+  "content_file": "lessons/19-java-streams-api-testing-security-and-performance.json",
+  "content_mm": "Java Streams API: Testing, security, and performance ကို Java 25 LTS နှင့်အတူ လေ့လာနိုင်ပါသည်။ failure handling, tests, resource safety, and security for java streams api ကို type၊ error handling၊ testing၊ security နှင့် resource boundary များဖြင့် နားလည်ပါမည်။ Platform သည် untrusted Java code ကို မ run ပါ။",
+  "course_id": "e8ad4314-496a-426d-acb0-fa6b56b06996",
+  "course_slug": "java",
+  "description": "failure handling, tests, resource safety, and security for java streams api",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "f8358bf1-1a29-4cd0-bcfc-6c2050654388",
+  "module_id": "a291735d-825a-4752-9f95-0dfdf3f8afd5",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Java types, failure handling, tests, security, and resource ownership.",
+    "id": "b7f3570e-57d0-48f4-b54a-89eaadbe05cc",
+    "questions": [
+      {
+        "explanation": "Explicit boundaries make Java behavior reviewable.",
+        "id": "fa903a4e-686d-4064-99ab-5eb265f7977e",
+        "options": [
+          "Types, inputs, errors, tests, and resource ownership",
+          "Only the class color",
+          "A credential in source code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing testing, security, and performance?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Compilation proves syntax and type checks; tests, review, security, and operations need separate evidence.",
+        "id": "7cac73f7-c1f3-45cb-ae37-8efe23e5f2b8",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful Java compile proves that a service is secure and production-ready.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "These patterns reduce injection risk and make resource ownership visible.",
+        "id": "d497ed53-c4ca-46ec-998c-109f22edc944",
+        "options": [
+          "Prepared statements and try-with-resources",
+          "SQL string concatenation and leaked connections",
+          "Trust all external input"
+        ],
+        "position": 3,
+        "prompt": "Which practice is recommended for Java database code?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Clear boundaries and repeatable builds support reliable maintenance.",
+        "id": "da95b78c-f28f-4c7a-b841-2d027eca256b",
+        "options": [
+          "Focused classes, tests, explicit errors, and a declared toolchain",
+          "Broad silent catches and hidden configuration",
+          "Ignoring dependency versions"
+        ],
+        "position": 4,
+        "prompt": "What improves maintainability?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Java Streams API: Testing, security, and performance knowledge check"
+  },
+  "slug": "19-java-streams-api-testing-security-and-performance",
+  "syntax_reference_ids": [],
+  "title": "Java Streams API: Testing, security, and performance",
+  "translation": {
+    "english_available": true,
+    "english_length": 3305,
+    "myanmar_available": true,
+    "myanmar_length": 308
+  }
+}

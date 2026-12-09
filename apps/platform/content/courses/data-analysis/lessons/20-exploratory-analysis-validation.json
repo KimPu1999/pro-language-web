@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "import pandas as pd\n\ndf = pd.DataFrame({\n    'segment': ['A', 'B', 'A'],\n    'value': [10, 20, 15],\n})\n# Synthetic practice for validating data quality and findings for questions before modeling\nsummary = df.groupby('segment', as_index=False)['value'].agg(['count', 'sum', 'mean'])\nprint(summary)",
+      "description": "Synthetic educational data example. Hosted arbitrary Python and SQL execution is disabled.",
+      "filename": "analysis.py",
+      "id": "222b80f1-2c22-4702-a639-896a60dbfdda",
+      "language": "python",
+      "lesson_id": "5e2bff34-2e24-4fcb-8035-aec2ca7e894f",
+      "position": 1,
+      "title": "Exploratory Analysis: Validation — example 1"
+    },
+    {
+      "code": "# Example 2: synthetic analysis for validating data quality and findings for questions before modeling\nsummary = {'source': 'synthetic', 'validated': True}\nprint(summary)",
+      "description": "Synthetic educational data example. Hosted arbitrary Python and SQL execution is disabled.",
+      "filename": "analysis.py",
+      "id": "375d3e7e-8da4-48cb-a757-75db7f9033bf",
+      "language": "python",
+      "lesson_id": "5e2bff34-2e24-4fcb-8035-aec2ca7e894f",
+      "position": 2,
+      "title": "Exploratory Analysis: Validation — example 2"
+    },
+    {
+      "code": "# Example 3: synthetic analysis for validating data quality and findings for questions before modeling\nsummary = {'source': 'synthetic', 'validated': True}\nprint(summary)",
+      "description": "Synthetic educational data example. Hosted arbitrary Python and SQL execution is disabled.",
+      "filename": "analysis.py",
+      "id": "7748dbfc-e1a0-4068-bf40-e72178d09a29",
+      "language": "python",
+      "lesson_id": "5e2bff34-2e24-4fcb-8035-aec2ca7e894f",
+      "position": 3,
+      "title": "Exploratory Analysis: Validation — example 3"
+    }
+  ],
+  "content_en": "Introduction\nExploratory Analysis: Validation introduces validating data quality and findings for questions before modeling using synthetic, documented data.\n\nLearning objectives\n- Define the business question, grain, metric, and limitation for validating data quality and findings for questions before modeling.\n- Apply a reproducible analysis step with Python, SQL, or spreadsheet reasoning.\n- Interpret results without confusing correlation with causation.\n\nPrerequisites\nComplete the earlier lessons in Module 19.\n\nBusiness problem\nAn analyst must answer a narrow stakeholder question with evidence while making the dataset, time period, assumptions, and limitations visible.\n\nSample dataset\nThis lesson uses a small synthetic sales dataset with region, order_id, revenue, and order_date fields. It is for education only and is not real customer data.\n\nAnalysis methodology\nDefine the question, inspect row grain and missing values, clean only with documented rules, calculate a verified measure, visualize when useful, and write an interpretation with uncertainty.\n\nDetailed theory\nThis lesson applies validating data quality and findings for questions before modeling. Define the question, row grain, metric, denominator, source note, and limitation before calculating. Use synthetic data, preserve raw inputs, validate row counts and missing values, and separate description from causal claims.\n\nPython / SQL / Excel example\n```python\nimport pandas as pd\n\ndf = pd.DataFrame({\n    'segment': ['A', 'B', 'A'],\n    'value': [10, 20, 15],\n})\n# Synthetic practice for validating data quality and findings for questions before modeling\nsummary = df.groupby('segment', as_index=False)['value'].agg(['count', 'sum', 'mean'])\nprint(summary)\n```\n\nSyntax and formulas\n```text\ndf.groupby('category', as_index=False)['value'].agg(['count', 'sum', 'mean'])\n```\n\nExpected results\nThe example produces deterministic output from synthetic rows. Recalculate after changing the sample and check row counts, totals, and grouping grain.\n\nData visualization\nUse a labelled bar chart for category totals or a line chart for ordered dates. Include units, a meaningful title, and a source note; never use visual decoration to imply a larger effect.\n\nStep-by-step explanation\n1. Load or define the documented sample rows.\n2. Inspect field names, types, missing values, and duplicate keys.\n3. Apply one transparent transformation or aggregate.\n4. Compare the result with the question and state what it cannot prove.\n\nInterpretation of findings\nThe result describes this synthetic sample only. It does not establish causation, generalize to an unseen population, or justify a business decision without additional context.\n\nCommon mistakes\n- Changing the row grain during a join or aggregation without checking counts.\n- Presenting synthetic practice data as a real-world finding.\n- Omitting units, date ranges, denominators, or missing-value treatment.\n- Treating a correlation or chart pattern as proof of cause.\n\nBest practices\nKeep raw data immutable, document transformations, use parameterized read-only SQL, pin Python packages, validate file uploads, and make charts accessible with text summaries.\n\nSecurity considerations\nThe lab uses synthetic in-memory data. It does not connect to production databases or execute arbitrary SQL/Python. Never place credentials in notebooks, uploaded files, formulas, or client-side code.\n\nPractice exercises\n- Easy: reproduce the total and label its unit and time period.\n- Medium: group the sample by region and verify the row count before and after aggregation.\n- Challenge: add a limitation, a validation check, and a chart specification without claiming causation.\nHint: write down the grain and denominator before writing the formula.\nGuided solution: inspect -> clean -> calculate -> validate -> visualize -> interpret.\n\nQuiz\n1. What should be defined before choosing a chart? The business question, grain, metric, and audience.\n2. True or false: correlation alone proves causation. False.\n3. Which SQL clause filters rows? WHERE.\n4. What should a synthetic dataset be labelled as? Educational practice data, not real evidence.\n\nSummary\nYou can now apply validating data quality and findings for questions before modeling, document assumptions, and communicate a bounded finding.\n\nNext lesson\nContinue to the next lesson in this module.\n",
+  "content_file": "lessons/20-exploratory-analysis-validation.json",
+  "content_mm": "Exploratory Analysis: Validation ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nquestions before modeling အတွက် data quality၊ analysis method နှင့် limitation ကို လေ့လာပါမည်။",
+  "course_id": "ec645f85-af80-480d-853e-e1f453c94375",
+  "course_slug": "data-analysis",
+  "description": "This lesson applies validating data quality and findings for questions before modeling. Define the question, row grain, metric, denominator, source note, and limitation before calculating. Use synthetic data, preserve raw inputs, validate row counts and missing values, and separate description from causal claims.",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "5e2bff34-2e24-4fcb-8035-aec2ca7e894f",
+  "module_id": "05902555-dd5f-42d7-9684-d22f99159835",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review grain, metrics, validation, uncertainty, privacy, and communication.",
+    "id": "53ad832b-c6b4-4144-8243-4dd7ee94342c",
+    "questions": [
+      {
+        "explanation": "Reproducible analysis makes assumptions and checks visible.",
+        "id": "88ffbcda-f438-4935-aacf-6e1a7f93b37f",
+        "options": [
+          "Document grain and validation",
+          "Hide assumptions",
+          "Use production credentials in a notebook"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports validating data quality and findings for questions before modeling?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Charts describe patterns; causal claims require an appropriate design and evidence.",
+        "id": "40cdcb8d-4137-485b-9c2d-cd36646de855",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a chart pattern by itself proves causation.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "WHERE limits rows before later grouping or ordering.",
+        "id": "62c205b3-acc2-4b44-b72d-9c761e979c6c",
+        "options": [
+          "WHERE",
+          "GROUP BY",
+          "ORDER BY"
+        ],
+        "position": 3,
+        "prompt": "Which SQL clause filters rows?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The course sample is created for practice and is not real-world evidence.",
+        "id": "3c7a2cc5-d622-40fd-bd59-b4ffe6734a32",
+        "options": [
+          "Synthetic educational data",
+          "Verified customer data",
+          "Production data"
+        ],
+        "position": 4,
+        "prompt": "What is the correct label for the course sample?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Exploratory Analysis: Validation knowledge check"
+  },
+  "slug": "20-exploratory-analysis-validation",
+  "syntax_reference_ids": [],
+  "title": "Exploratory Analysis: Validation",
+  "translation": {
+    "english_available": true,
+    "english_length": 4366,
+    "myanmar_available": true,
+    "myanmar_length": 173
+  }
+}

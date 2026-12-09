@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "public final class Example2303 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"event-driven-architecture\", \"validation-failure-handling-observability-and-safe-defaults\", true);\n        System.out.println(value);\n    }\n}",
+      "description": "Reviewable Java example. Expected output: Observation[module=event-driven-architecture, focus=validation-failure-handling-observability-and-safe-defaults, safe=true]",
+      "filename": "Example01.java",
+      "id": "f47c0779-fd4d-4691-a258-24074f367fc1",
+      "language": "java",
+      "lesson_id": "f1c37a04-9f85-444f-8cee-423005adc422",
+      "position": 1,
+      "title": "Event-Driven Workflows: Failure, Security, and Operations complete source"
+    },
+    {
+      "code": "public final class ValidationExample { public static void main(String[] args) { System.out.println(\"validate -> Event-Driven Workflows\"); } }",
+      "description": "Reviewable Java example. Expected output: validate -> Event-Driven Workflows",
+      "filename": "Example02.java",
+      "id": "69c37cd9-e86b-4d44-8849-8ddd2418ec83",
+      "language": "java",
+      "lesson_id": "f1c37a04-9f85-444f-8cee-423005adc422",
+      "position": 2,
+      "title": "Event-Driven Workflows: Failure, Security, and Operations validation"
+    },
+    {
+      "code": "public final class OperationsExample { public static void main(String[] args) { System.out.println(\"metrics=enabled; timeout=bounded; owner=assigned\"); } }",
+      "description": "Reviewable Java example. Expected output: metrics=enabled; timeout=bounded; owner=assigned",
+      "filename": "Example03.java",
+      "id": "bfd85a3e-e5c0-402f-b088-35396c3a3b36",
+      "language": "java",
+      "lesson_id": "f1c37a04-9f85-444f-8cee-423005adc422",
+      "position": 3,
+      "title": "Event-Driven Workflows: Failure, Security, and Operations operations note"
+    }
+  ],
+  "content_en": "Introduction\nEvent-Driven Workflows: Failure, Security, and Operations introduces events and eventual consistency; validation, failure handling, observability, and safe defaults for Java 25 LTS enterprise services.\n\nLearning objectives\n- Explain events and eventual consistency; validation, failure handling, observability, and safe defaults and identify its boundary in a backend system.\n- Read and write maintainable Java with explicit failure and security boundaries.\n- Connect the example to tests, observability, and deployment decisions.\n\nPrerequisites\nComplete Module 22 and the previous lesson in this module.\n\nDetailed theory\nStudy validation, failure handling, observability, and safe defaults for Event-Driven Workflows. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.\n\nArchitecture explanation\nPlace this responsibility behind a small application boundary. Keep domain decisions independent from HTTP, database drivers, cloud SDKs, and framework annotations where practical. Document the owner, data flow, failure modes, authorization rule, and operational signal before implementation.\n\nJava syntax and example\nrecord Observation(String module, String focus, boolean safe) {}\n\nComplete source code\n```java\npublic final class Example2303 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"event-driven-architecture\", \"validation-failure-handling-observability-and-safe-defaults\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output\nObservation[module=event-driven-architecture, focus=validation-failure-handling-observability-and-safe-defaults, safe=true]\n\nLine-by-line explanation\nThe class provides a runnable entry point. Local variables make the important state visible. The central statement demonstrates the lesson topic, and the final output is deterministic so a learner can compare behavior. In a real service, replace console output with a tested application boundary and structured logs.\n\nCommon mistakes\n- Coupling business rules directly to controllers or framework globals.\n- Retrying non-idempotent writes without an idempotency key.\n- Logging tokens, passwords, private payloads, or stack traces to users.\n- Using dependency versions without checking Java and framework compatibility.\n\nSecurity considerations\nValidate untrusted input, authorize every protected operation, use parameterized SQL, keep secrets outside source control, limit resources, and return redacted errors. Do not execute arbitrary student code inside the API process.\n\nBest practices\nUse constructor injection, immutable values, focused tests, explicit transactions, timeouts, metrics, trace correlation, dependency scanning, and documented Java 25 toolchains.\n\nPractical exercises\n- Easy: reproduce the example and document its boundary.\n- Medium: add validation and a failure test.\n- Advanced: design an adapter, integration test, metric, and security control for the same use case.\n\nQuiz\n1. Which boundary should own authorization? The protected application operation, enforced server-side.\n2. True or false: framework compatibility should be recorded and tested. True.\n3. What makes a retry safer? Idempotency or a reliable idempotency key.\n4. What must not appear in user-facing errors? Secrets, SQL, internal topology, and raw stack traces.\n\nSummary\nYou can now explain events and eventual consistency; validation, failure handling, observability, and safe defaults and evaluate its reliability, security, and operational consequences.\n\nNext lesson\nEvent-Driven Workflows: Architecture Workshop\n",
+  "content_file": "lessons/23-event-driven-workflows-failure-security-and-operations.json",
+  "content_mm": "Event-Driven Workflows: Failure, Security, and Operations သည် events and eventual consistency; validation, failure handling, observability, and safe defaults ကို Java enterprise backend အတွင်း လေ့လာသည့် reviewable lesson ဖြစ်သည်။\n\nEvent-Driven Workflows ၏ Failure, Security, and Operations ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။\n\nJava example ကို compile/run လုပ်ပြီး validation၊ security၊ failure handling၊ testing နှင့် operational evidence ကို မှတ်တမ်းတင်ပါ။\n\n```java\npublic final class Example2303 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"event-driven-architecture\", \"validation-failure-handling-observability-and-safe-defaults\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output: Observation[module=event-driven-architecture, focus=validation-failure-handling-observability-and-safe-defaults, safe=true]",
+  "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+  "course_slug": "advanced-java",
+  "description": "Study validation, failure handling, observability, and safe defaults for Event-Driven Workflows. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement events and eventual consistency; validation, failure handling, observability, and safe defaults with a failure case, focused test, and operations note.",
+      "description_mm": "Event-Driven Workflows ၏ Failure, Security, and Operations ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။ failure case၊ focused test နှင့် operations note ထည့်ပြီး implement လုပ်ပါ။",
+      "difficulty": "advanced",
+      "id": "7f5f6912-fd64-4c53-a599-1c65db920779",
+      "language": "java",
+      "lesson_id": "f1c37a04-9f85-444f-8cee-423005adc422",
+      "slug": "advanced-java-m23-3-event-driven-workflows-failure-security-and-operations",
+      "starter_code": "public final class Example2303 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"event-driven-architecture\", \"validation-failure-handling-observability-and-safe-defaults\", true);\n        System.out.println(value);\n    }\n}",
+      "tests": [],
+      "title": "Event-Driven Workflows: Failure, Security, and Operations lab"
+    }
+  ],
+  "id": "f1c37a04-9f85-444f-8cee-423005adc422",
+  "module_id": "7622197a-b453-4678-8dc0-8925e4ddff65",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the boundary, failure behavior, security control, and evidence before retrying.",
+    "id": "a3a80c5a-47be-4861-93e0-e7eb8206ff3b",
+    "questions": [
+      {
+        "explanation": "Explicit boundaries and tests make enterprise behavior reviewable.",
+        "id": "4e2476e6-e62b-421e-93e8-2c7005634a9d",
+        "options": [
+          "Documented boundaries and tests",
+          "Global mutable state",
+          "Secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports events and eventual consistency; validation, failure handling, observability, and safe defaults?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authentication identifies a caller; authorization checks permission.",
+        "id": "a7f4b81b-961a-4809-868c-5d2c144ee149",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: authentication and authorization are the same check.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Prepared statements keep values separate from SQL instructions.",
+        "id": "e87d1928-785e-4e53-8099-c846928da1f0",
+        "options": [
+          "Prepared statements",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for user input?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A declared compatibility matrix prevents unreliable builds.",
+        "id": "98a6174e-ac4d-4d10-8b4c-f431f7610a5d",
+        "options": [
+          "Java and framework compatibility",
+          "Only its logo",
+          "No information"
+        ],
+        "position": 4,
+        "prompt": "What should be verified before using a framework dependency?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Event-Driven Workflows: Failure, Security, and Operations assessment"
+  },
+  "slug": "23-event-driven-workflows-failure-security-and-operations",
+  "syntax_reference_ids": [],
+  "title": "Event-Driven Workflows: Failure, Security, and Operations",
+  "translation": {
+    "english_available": true,
+    "english_length": 3722,
+    "myanmar_available": true,
+    "myanmar_length": 1003
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "code_examples": [
+    {
+      "code": "stat sample\ndf -T\n# use a disposable directory for writes",
+      "description": "Safe example for Top Halves and Deferred Work; capture actual output in an isolated environment.",
+      "filename": "top-halves-and-deferred-work.sh",
+      "id": "6cb9be39-f97b-45b7-aa52-699441265f54",
+      "language": "bash",
+      "lesson_id": "f8098614-93ae-4777-9b3b-918986bfc1f5",
+      "position": 1,
+      "title": "Top Halves and Deferred Work example"
+    },
+    {
+      "code": "Verify assumptions, platform/version, state transitions, invariants, failure behavior, actual output, and cleanup.",
+      "description": "Safe verification checklist; use a disposable VM or emulator for privileged experiments.",
+      "filename": "verification.txt",
+      "id": "67a64390-05dd-4e35-9833-7fa840e83ef9",
+      "language": "text",
+      "lesson_id": "f8098614-93ae-4777-9b3b-918986bfc1f5",
+      "position": 2,
+      "title": "Top Halves and Deferred Work verification checklist"
+    }
+  ],
+  "content_en": "Introduction\nTop Halves and Deferred Work develops practical understanding of top halves and deferred work within Interrupts and Device I/O.\n\nLearning objectives\n- Explain the abstraction, state, and ownership model behind top halves and deferred work.\n- Trace its kernel or systems boundary and identify a failure mode.\n- Verify behavior with a safe, reproducible observation.\n\nPrerequisites\nComplete the preceding lesson in this module, basic C or command-line work, and safe lab practice.\n\nDetailed theory\nTop halves and deferred work is a contract between programs, the operating system, and hardware. A professional design names the resource owner, validates inputs at the boundary, preserves invariants, handles partial or failed operations, and emits enough evidence to diagnose a fault. The same concept can be simulated in memory before it is attempted in a disposable VM.\n\nArchitecture explanation\napplication -> API/system call -> kernel subsystem -> resource or device -> observable result\n\nTerminology\n- Boundary: where authority, validation, or trust changes.\n- Invariant: a property that must remain true across transitions.\n- Backpressure: limiting producers when consumers or resources are full.\n\nPractical demonstration (bash)\n```bash\nstat sample\ndf -T\n# use a disposable directory for writes\n```\n\nExpected output\nMetadata and storage observations are recorded without host mutation. Exact identifiers and timings vary by platform; record actual output and environment instead of inventing results.\n\nStep-by-step explanation\n1. Define the resource, input, and safety boundary.\n2. Run the smallest deterministic or read-only example.\n3. Trace state, ownership, ordering, and permission checks.\n4. Compare observed behavior with the contract.\n5. Test one failure path and document cleanup.\n\nCommon mistakes\n- Assuming one Linux implementation or scheduler policy is universal.\n- Ignoring partial I/O, races, stale state, permissions, or resource limits.\n- Running privileged or destructive commands on a host OS.\n\nDebugging guidance\nCheck platform/version, arguments, permissions, resource state, logs, and the smallest reproducer. Use sanitizers for C, deterministic traces for simulators, and QEMU/xv6 or a disposable Linux VM for kernel and isolation labs.\n\nSecurity considerations\nDo not execute arbitrary student commands in the API process or modify the student's host operating system. Keep credentials out of code and logs. Use least privilege, bounded inputs, snapshots, and explicit teardown.\n\nExercise\nCreate a small, reviewable experiment for top halves and deferred work. Define inputs, state transitions, expected behavior, one failure case, and cleanup. Use a disposable VM/emulator whenever the experiment can affect kernel, storage, device, or namespace state.\n\nHomework\nWrite an evidence report with architecture, assumptions, observed output, one failure case, and a rollback or cleanup plan.\n\nQuiz\nWhich practice makes this lesson trustworthy?\nOptions: validated, observable, isolated experiment; bypassing checks; relying on an unverified guess\nCorrect answer: validated, observable, isolated experiment\nExplanation: Systems results require a defined boundary, evidence, and safe recovery.\n\nKey takeaways\n- Top halves and deferred work has a measurable contract and failure behavior.\n- Invariants, least privilege, and bounded resources reduce risk.\n- Reproducible evidence is more useful than an unsupported claim.\n\nNext lesson\nDevice Drivers and DMA\n\n\nSyntax and command notes\nUse the smallest valid syntax for Top Halves and Deferred Work; validate arguments, handle errors, and preserve cleanup boundaries.\n\nRelevant algorithms\nTrace Top Halves and Deferred Work as a state machine. Compare FIFO with a fair or priority policy where applicable, and record queue length, service time, failures, invariants, and cleanup state.\n\nPractical lab\nObjective: verify Top Halves and Deferred Work in a repeatable lab. Record tool versions, run the smallest example, capture stdout/stderr, vary one input, verify the invariant, then remove temporary state or destroy the VM snapshot. Troubleshoot permissions, limits, logs, and the exact command before changing multiple variables.\n\nBest practices\nPrefer least privilege, deterministic inputs, bounded resources, explicit ownership, reproducible tests, and disposable environments for risky experiments.\n\nAnswer explanation\nThe safe answer defines the boundary, records evidence, preserves invariants, and leaves a recovery path; unsafe alternatives hide failures or create unnecessary risk.",
+  "content_file": "lessons/14-top-halves-and-deferred-work.json",
+  "content_mm": "Top Halves and Deferred Work\n\nရည်ရွယ်ချက်\nTop Halves and Deferred Work ကို systems engineering အမြင်ဖြင့် လေ့လာပါမည်။\n\nလေ့ကျင့်ခန်း\nCreate a small, reviewable experiment for top halves and deferred work. Define inputs, state transitions, expected behavior, one failure case, and cleanup. Use a disposable VM/emulator whenever the experiment can affect kernel, storage, device, or namespace state.\n\nQuiz\nမှန်ကန်သောနည်းလမ်းမှာ validated၊ observable၊ isolated experiment ဖြစ်သည်။\n\nHost OS ကို မပြုပြင်ဘဲ VM/QEMU/xv6 ထဲတွင်သာ အဆင့်မြင့် lab များ ပြုလုပ်ပါ။\n\nလေ့ကျင့်ခန်းနှင့် Quiz\nInput ကို validate လုပ်ပြီး actual output ကို မှတ်တမ်းတင်ပါ။ အဖြေများကို reviewer စစ်ဆေးပြီးမှ publish လုပ်ပါ။",
+  "course_id": "fb072486-7549-4910-8986-f98211e18baf",
+  "course_slug": "operating-systems",
+  "description": "Top Halves and Deferred Work — Interrupts and Device I/O",
+  "duration_minutes": 50,
+  "exercises": [
+    {
+      "description_en": "Create a small, reviewable experiment for top halves and deferred work. Define inputs, state transitions, expected behavior, one failure case, and cleanup. Use a disposable VM/emulator whenever the experiment can affect kernel, storage, device, or namespace state.",
+      "description_mm": "Top Halves and Deferred Work ကို လုံခြုံသော lab ထဲတွင် လေ့ကျင့်ပါ။ Top Halves and Deferred Work ကို စစ်ဆေးပြီး cleanup လုပ်ပါ။",
+      "difficulty": "intermediate",
+      "id": "9b76c069-0140-4853-b23c-c040f297f26e",
+      "language": "bash",
+      "lesson_id": "f8098614-93ae-4777-9b3b-918986bfc1f5",
+      "slug": "os-top-halves-and-deferred-work",
+      "starter_code": "",
+      "tests": [],
+      "title": "Top Halves and Deferred Work lab"
+    }
+  ],
+  "id": "f8098614-93ae-4777-9b3b-918986bfc1f5",
+  "module_id": "0086d50e-0128-46c9-8c3b-0b9a35cbeb5d",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the contract, boundary, and failure behavior before continuing.",
+    "id": "826b2292-4858-4a98-8484-772ab1e618e9",
+    "questions": [
+      {
+        "explanation": "The first option is the safe, evidence-based systems approach.",
+        "id": "2a73c509-4c94-4d20-b547-98ad73f6f79c",
+        "options": [
+          "A validated, observable treatment of top halves and deferred work",
+          "Skip validation and trust the input",
+          "Change the host system first"
+        ],
+        "position": 1,
+        "prompt": "Which approach best demonstrates Top Halves and Deferred Work?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "OS behavior varies by implementation, configuration, and version.",
+        "id": "0ef9d381-5331-4a1b-9b5d-6fea7488985b",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a single platform observation proves every operating system behaves identically.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Snapshots and isolated environments reduce host impact.",
+        "id": "8227c426-3124-4501-bf82-8308003b43f5",
+        "options": [
+          "A disposable VM, emulator, or xv6 environment",
+          "The developer's primary host without a snapshot",
+          "An unknown production server"
+        ],
+        "position": 3,
+        "prompt": "Which lab boundary is safest for kernel, driver, or isolation experiments?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Reproducible evidence makes systems results reviewable.",
+        "id": "f9e53efc-e986-44f8-a06b-ee4b73f3ef12",
+        "options": [
+          "Inputs, environment, actual output, failure case, and cleanup evidence",
+          "Only an unsupported conclusion",
+          "A secret credential in logs"
+        ],
+        "position": 4,
+        "prompt": "What should a systems experiment record?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Top Halves and Deferred Work knowledge check"
+  },
+  "slug": "14-top-halves-and-deferred-work",
+  "syntax_reference_ids": [],
+  "title": "Top Halves and Deferred Work",
+  "translation": {
+    "english_available": true,
+    "english_length": 4571,
+    "myanmar_available": true,
+    "myanmar_length": 687
+  }
+}

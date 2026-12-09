@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "var status = 200;\nSystem.out.println(\"HTTP \" + status);\n// Validate input and return an explicit response contract.",
+      "description": "Read-only Java example for a local Java 25 LTS project; the Academy does not execute code.",
+      "filename": "Main.java",
+      "id": "67d528bf-7c93-448b-aac2-e7798cee31a0",
+      "language": "java",
+      "lesson_id": "5b49a8de-9d66-41bc-9a25-1cc8e8b97f32",
+      "position": 1,
+      "title": "Spring Boot Fundamentals: Guided implementation — java example"
+    },
+    {
+      "code": "format -> test -> inspect dependencies -> review secrets -> document rollback",
+      "description": "Read-only Java example for a local Java 25 LTS project; the Academy does not execute code.",
+      "filename": "review-checklist.txt",
+      "id": "31ed337f-b77f-4e92-9398-b09e8b366658",
+      "language": "text",
+      "lesson_id": "5b49a8de-9d66-41bc-9a25-1cc8e8b97f32",
+      "position": 2,
+      "title": "Spring Boot Fundamentals: Guided implementation — text example"
+    }
+  ],
+  "content_en": "Introduction\nSpring Boot Fundamentals: Guided implementation develops a small, testable implementation using spring boot fundamentals using Modern Java targeting Java 25 LTS.\n\nLearning objectives\n- Explain the Java language, API, build, and runtime boundaries involved.\n- Implement a focused change with explicit types, errors, tests, and resource ownership.\n- Identify compatibility, dependency, concurrency, input-validation, and secret-handling risks.\n\nPrerequisites\nComplete Module 1 and the earlier Java lessons. Use an isolated Java 25 LTS project with placeholder configuration.\n\nCore model\nsource -> package/class -> compiler and dependencies -> tests -> artifact -> runtime evidence\n\nDetailed theory\nJava's type system, standard library, build tools, and testing conventions support maintainable applications when boundaries are explicit. Treat toolchain version, module dependencies, thread lifetime, database connections, HTTP input, configuration, logs, and deployment artifacts as part of the application contract. A successful compile or test proves only its configured scope.\n\nStep-by-step workflow\n1. Confirm the JDK version, project structure, package name, language level, and dependency source.\n2. Read the smallest relevant class and test before changing behavior.\n3. Implement one focused change with explicit failure handling and bounded resource use.\n4. Run formatting, focused tests, the full test suite, and static checks before review.\n5. Record security impact, compatibility assumptions, observability, rollback, and ownership.\n\nCode example\n```java\nvar status = 200;\nSystem.out.println(\"HTTP \" + status);\n// Validate input and return an explicit response contract.\n```\n\nExpected result\nYou should be able to explain the types, inputs, outputs, failure behavior, test evidence, and recovery path. Examples are read-only learning content and are not executed by the Academy.\n\nTroubleshooting\nCheck `java --version`, `javac --version`, package paths, dependency resolution, the first compiler diagnostic, test isolation, and resource shutdown. Preserve the original error before changing multiple variables.\n\nSecurity considerations\nNever hardcode credentials, trust unvalidated input, build SQL with string concatenation, expose stack traces, or log sensitive data. Use parameterized queries, context-appropriate validation, least-privilege identities, secure configuration, and redacted logs.\n\nPractice exercise\nDesign a small spring boot fundamentals project with a package boundary, focused API, test plan, failure cases, compatibility note, and rollback procedure. Use placeholder data only.\n\nCommon mistakes\n- Using the wrong JDK, filename, package path, or dependency version.\n- Ignoring returned failures, leaking resources, or sharing mutable state without a contract.\n- Treating a green test as proof of overall security or production readiness.\n- Committing credentials or unreviewed generated artifacts.\n\nBest practices\nPrefer immutable values, cohesive classes, records for simple data, try-with-resources, prepared statements, explicit exceptions, tests, declared toolchains, and documented operational ownership.\n\nSummary\nYou can now apply guided implementation to spring boot fundamentals as a typed, tested, secure, and maintainable Java workflow.\n",
+  "content_file": "lessons/28-spring-boot-fundamentals-guided-implementation.json",
+  "content_mm": "Spring Boot Fundamentals: Guided implementation ကို Java 25 LTS နှင့်အတူ လေ့လာနိုင်ပါသည်။ a small, testable implementation using spring boot fundamentals ကို type၊ error handling၊ testing၊ security နှင့် resource boundary များဖြင့် နားလည်ပါမည်။ Platform သည် untrusted Java code ကို မ run ပါ။",
+  "course_id": "e8ad4314-496a-426d-acb0-fa6b56b06996",
+  "course_slug": "java",
+  "description": "a small, testable implementation using spring boot fundamentals",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "5b49a8de-9d66-41bc-9a25-1cc8e8b97f32",
+  "module_id": "061336f3-f68d-4fdb-9f54-440f36b7d58f",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Java types, failure handling, tests, security, and resource ownership.",
+    "id": "8b55625d-e284-4d63-8fed-ffda4e9c4afb",
+    "questions": [
+      {
+        "explanation": "Explicit boundaries make Java behavior reviewable.",
+        "id": "729ab91f-83d0-48fd-984a-896190acff64",
+        "options": [
+          "Types, inputs, errors, tests, and resource ownership",
+          "Only the class color",
+          "A credential in source code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing guided implementation?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Compilation proves syntax and type checks; tests, review, security, and operations need separate evidence.",
+        "id": "030a4ad6-4dc1-40e9-9e99-1986f02e34f8",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful Java compile proves that a service is secure and production-ready.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "These patterns reduce injection risk and make resource ownership visible.",
+        "id": "c9c850eb-1b86-4f73-871d-f7b02b5fc8c1",
+        "options": [
+          "Prepared statements and try-with-resources",
+          "SQL string concatenation and leaked connections",
+          "Trust all external input"
+        ],
+        "position": 3,
+        "prompt": "Which practice is recommended for Java database code?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Clear boundaries and repeatable builds support reliable maintenance.",
+        "id": "b8a2681d-7e05-405d-b778-a10e06f37788",
+        "options": [
+          "Focused classes, tests, explicit errors, and a declared toolchain",
+          "Broad silent catches and hidden configuration",
+          "Ignoring dependency versions"
+        ],
+        "position": 4,
+        "prompt": "What improves maintainability?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Spring Boot Fundamentals: Guided implementation knowledge check"
+  },
+  "slug": "28-spring-boot-fundamentals-guided-implementation",
+  "syntax_reference_ids": [],
+  "title": "Spring Boot Fundamentals: Guided implementation",
+  "translation": {
+    "english_available": true,
+    "english_length": 3291,
+    "myanmar_available": true,
+    "myanmar_length": 291
+  }
+}

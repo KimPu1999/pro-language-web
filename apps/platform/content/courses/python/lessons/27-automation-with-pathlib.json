@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Result:\n    value: str\n\nprint(Result('safe Python example'))",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "main.py",
+      "id": "37649d0c-3d44-4a98-8a63-6cfe4c5f0852",
+      "language": "python",
+      "lesson_id": "164d2b78-b941-4472-8104-3b98af45f7a2",
+      "position": 1,
+      "title": "Automation with pathlib — python example"
+    },
+    {
+      "code": "Verify inputs, return types, normal and error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "verification.txt",
+      "id": "e46772c4-e757-46dd-b725-ded99267ff47",
+      "language": "text",
+      "lesson_id": "164d2b78-b941-4472-8104-3b98af45f7a2",
+      "position": 2,
+      "title": "Automation with pathlib — text example"
+    },
+    {
+      "code": "Verify inputs, output, error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python verification checklist with synthetic data.",
+      "filename": "verification.txt",
+      "id": "cb38cdaf-d609-4b17-90ac-f0cdee268538",
+      "language": "text",
+      "lesson_id": "164d2b78-b941-4472-8104-3b98af45f7a2",
+      "position": 2,
+      "title": "Automation with pathlib verification"
+    }
+  ],
+  "content_en": "Introduction\nAutomation with pathlib introduces controlled file workflows through a deterministic Modern Python 3 example.\n\nLearning objectives\n- Explain controlled file workflows in your own words.\n- Write readable Python and predict its behavior.\n- Validate inputs and identify the correct failure boundary.\n\nPrerequisites\nComplete the earlier lessons in Module 26.\n\nDetailed theory\nThis lesson explains controlled file workflows and shows how it supports a reliable Python program. Python's standard library provides strong building blocks, but production code still needs explicit validation, tests, dependency control, and secure handling of files, network data, and credentials.\n\nPython syntax\nUse the Python feature deliberately: controlled file workflows.\n\nCode example\n```python\nfrom pathlib import Path\nfor path in Path('.').glob('*.py'):\n    print(path.name)\n```\n\nExpected output\nRun the example locally with Python 3. The example is deterministic where it prints output; filesystem, network, and browser examples require the matching local environment and should be reviewed before execution.\n\nLine-by-line explanation\nThe imports provide only the APIs used by the example. The declarations establish input or state, the central expression performs one focused operation, and the final statement exposes a result. Read the traceback from the exception type to the source line when behavior differs.\n\nCommon mistakes\n- Mixing tabs and spaces or using a variable before assigning it.\n- Mutating shared data unexpectedly or assuming input has the correct type.\n- Catching every exception and hiding the real failure.\n- Opening files, building SQL, or calling APIs without safe boundaries.\n\nBest practices\nUse four-space indentation, type hints where helpful, context managers for resources, parameterized SQL, explicit exception handling, environment-based configuration, tests, and small functions. Never put private credentials in source code.\n\nPractice exercises\n- Easy: reproduce the example and change one input.\n- Medium: validate a bad input and return a useful error.\n- Challenge: refactor the behavior into a tested function with a type hint.\nHints: identify inputs, transformations, outputs, and failure cases first.\nGuided solution: implement the smallest valid function, test the normal path, test an invalid path, then connect it to files or services.\n\nSummary\nYou can now explain controlled file workflows, write modern Python, predict output, and choose safer boundaries for real programs.\n\nNext lesson\nContinue with the next lesson.\n\nMyanmar explanation\nဒီ lesson တွင် Python feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။\n",
+  "content_file": "lessons/27-automation-with-pathlib.json",
+  "content_mm": "Automation with pathlib ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nဒီ lesson တွင် Python feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။",
+  "course_id": "53caa9ca-7dbb-41b0-baeb-0741012cd77a",
+  "course_slug": "python",
+  "description": "the core concepts, data flow, and failure boundaries behind automation & scripting",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "164d2b78-b941-4472-8104-3b98af45f7a2",
+  "module_id": "13af5d7d-bf14-4af9-b6ff-176728898f32",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanations and retry after studying missed concepts.",
+    "id": "8768c973-eba0-4fd3-bef4-9b5f8e06d286",
+    "questions": [
+      {
+        "explanation": "Clear boundaries and validation make Python programs easier to test and maintain.",
+        "id": "d03cf9cd-a488-47f0-92eb-467ed07537ea",
+        "options": [
+          "Use explicit validation and readable Python",
+          "Catch every error silently",
+          "Put secrets in source code"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports Automation & Scripting?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Indentation defines blocks in Python.",
+        "id": "2d6a83ce-8cb7-4666-b71e-eee72c020af5",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: indentation is part of Python syntax.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Parameterized queries keep values separate from SQL instructions.",
+        "id": "bc59b374-d80f-4d11-b08f-7be23d0b022b",
+        "options": [
+          "Use parameterized queries",
+          "Build SQL with string concatenation",
+          "Trust every input"
+        ],
+        "position": 3,
+        "prompt": "Which pattern is recommended for database values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Explicit error handling gives users and maintainers useful information.",
+        "id": "10667f10-e9b3-4650-a193-748622a472a1",
+        "options": [
+          "Handle them explicitly",
+          "Hide every exception",
+          "Ignore the traceback"
+        ],
+        "position": 4,
+        "prompt": "What should a reliable program do with expected failures?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Automation with pathlib knowledge check"
+  },
+  "slug": "27-automation-with-pathlib",
+  "syntax_reference_ids": [],
+  "title": "Automation with pathlib",
+  "translation": {
+    "english_available": true,
+    "english_length": 2657,
+    "myanmar_available": true,
+    "myanmar_length": 147
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "name: reviewable-workflow\non: [push, pull_request]\njobs:\n  checks:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: echo 'Example only: implementing SBOMs, signing, attestations, and trusted inputs with repeatable workflow boundaries'",
+      "description": "Read-only configuration example. The platform never executes learner workflow or shell content.",
+      "filename": "workflow.yml",
+      "id": "8af79717-fe88-4f3a-9dcc-3a881022bc9b",
+      "language": "yaml",
+      "lesson_id": "fadfcbda-686b-4374-b69d-504d15cb1174",
+      "position": 1,
+      "title": "Software Supply Chain: Implementation — example 1"
+    },
+    {
+      "code": "# Example 2: review implementing SBOMs, signing, attestations, and trusted inputs with repeatable workflow boundaries\n# Read-only configuration sketch; validate in a disposable repository.",
+      "description": "Read-only configuration example. The platform never executes learner workflow or shell content.",
+      "filename": "workflow.yml",
+      "id": "33867b2d-89cb-4070-b9c7-8076cf5a10c2",
+      "language": "yaml",
+      "lesson_id": "fadfcbda-686b-4374-b69d-504d15cb1174",
+      "position": 2,
+      "title": "Software Supply Chain: Implementation — example 2"
+    },
+    {
+      "code": "# Example 3: review implementing SBOMs, signing, attestations, and trusted inputs with repeatable workflow boundaries\n# Read-only configuration sketch; validate in a disposable repository.",
+      "description": "Read-only configuration example. The platform never executes learner workflow or shell content.",
+      "filename": "workflow.yml",
+      "id": "e09d480e-b7b0-4e0b-8e36-d7a2a14f7fcc",
+      "language": "yaml",
+      "lesson_id": "fadfcbda-686b-4374-b69d-504d15cb1174",
+      "position": 3,
+      "title": "Software Supply Chain: Implementation — example 3"
+    }
+  ],
+  "content_en": "Introduction\nSoftware Supply Chain: Implementation introduces implementing SBOMs, signing, attestations, and trusted inputs with repeatable workflow boundaries through a theory-first, read-only workflow. CodeMaster Academy displays configuration examples but never executes learner YAML, Bash, Docker, Kubernetes, Terraform, or cloud commands.\n\nLearning objectives\n- Explain implementing SBOMs, signing, attestations, and trusted inputs with repeatable workflow boundaries and its role in a delivery system.\n- Identify inputs, outputs, dependencies, failure behavior, and evidence.\n- Apply least privilege, secret protection, and rollback thinking.\n\nPrerequisites\nComplete the earlier lessons in Module 29.\n\nPipeline diagram\nsource -> lint -> test -> build -> security scan -> package -> publish -> staging -> approval -> production -> verify -> rollback\n\nTheory\nThis lesson applies implementing SBOMs, signing, attestations, and trusted inputs with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.\n\nYAML or script example\n```yaml\nname: reviewable-workflow\non: [push, pull_request]\njobs:\n  checks:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: echo 'Example only: implementing SBOMs, signing, attestations, and trusted inputs with repeatable workflow boundaries'\n```\nThis is a read-only example. Pin third-party actions to reviewed immutable references for production, and do not place secrets in source control.\n\nLine-by-line explanation\n- The trigger or input starts a bounded workflow.\n- Each job should have a clear dependency and least-privilege permission.\n- Outputs should be traceable artifacts or reviewable logs.\n- A failure must stop or route to an explicit recovery path.\n\nCLI commands\nUse local documentation and a disposable repository for commands. The platform does not execute untrusted scripts or contact external services.\n\nExpected logs/output\nExample only: a successful check reports its status and an artifact identifier; a failed check reports the stage and exit code. No displayed output is live.\n\nHands-on lab\nModel implementing SBOMs, signing, attestations, and trusted inputs with repeatable workflow boundaries using a local README and a simulated pipeline. Record the trigger, stage dependencies, artifact, approval gate, verification signal, and rollback action.\n\nVerification steps\n1. Confirm the workflow is syntactically valid with the relevant official tool locally.\n2. Check permissions and secret references.\n3. Trace one success and one failure path.\n4. Confirm the cleanup and rollback procedure.\n\nTroubleshooting\nRead the first failing stage, preserve logs, verify the working directory and dependency versions, then reproduce locally. Retry only idempotent steps; do not hide a failure with `|| true`.\n\nSecurity considerations\nUse least-privilege runner permissions, OIDC or short-lived credentials, protected environments, pinned dependencies, secret scanning, and redacted logs. Untrusted pull requests must not access privileged secrets.\n\nCost considerations\nHosted runners, artifact storage, registries, cloud services, and observability can incur charges. Review quotas, retention, concurrency, and cloud pricing before enabling a real pipeline.\n\nCleanup instructions\nThis lesson creates no external resource. Remove local containers, temporary artifacts, test credentials, and disposable branches after practice. Never delete shared production resources from a learning exercise.\n\nCommon mistakes\n- Treating a green unit test as proof of production readiness.\n- Giving every job administrator permissions.\n- Running untrusted pull-request code with deployment secrets.\n- Retrying non-idempotent deployment steps without review.\n\nBest practices\nKeep workflows small, observable, reproducible, reviewable, and reversible. Document ownership, artifact provenance, approval policy, and rollback signals.\n\nPractice exercises\n- Easy: label each pipeline stage and its output.\n- Medium: repair a workflow with an excessive permission and missing test dependency.\n- Challenge: design parallel test jobs followed by one protected deployment gate.\n\nQuiz\n1. What should protect production deployment? A policy-based approval and verification gate.\n2. True or false: pipeline simulation is an actual provider run. False.\n3. What should never be committed? Credentials and long-lived secrets.\n\nMini project\nCreate a local pipeline decision record for Software Supply Chain: Implementation with a diagram, sample configuration, security controls, cost risks, and rollback procedure.\n\nSummary\nYou can now reason about implementing SBOMs, signing, attestations, and trusted inputs with repeatable workflow boundaries as a verifiable delivery system instead of a collection of commands.\n\nNext lesson\nContinue to the next lesson in this module.",
+  "content_file": "lessons/30-software-supply-chain-implementation.json",
+  "content_mm": "Software Supply Chain: Implementation ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nSBOMs, signing, attestations, and trusted inputs အတွက် workflow၊ security၊ evidence နှင့် rollback ကို လေ့လာပါမည်။\n\nPlatform သည် YAML သို့မဟုတ် shell command များကို မ run ပါ။",
+  "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+  "course_slug": "ci-cd",
+  "description": "This lesson applies implementing SBOMs, signing, attestations, and trusted inputs with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "fadfcbda-686b-4374-b69d-504d15cb1174",
+  "module_id": "9c648d32-f475-4eee-851f-bef89eae4658",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review stage contracts, identity, secrets, evidence, cost, and rollback.",
+    "id": "10a16d15-1535-4bea-b89b-7df0145ea3be",
+    "questions": [
+      {
+        "explanation": "A stage needs a contract and evidence that can be inspected.",
+        "id": "bed8575c-7cff-45f5-8c94-f618e3dac3e1",
+        "options": [
+          "Explicit input, output, and evidence",
+          "Only a green icon",
+          "A shared root credential"
+        ],
+        "position": 1,
+        "prompt": "What makes a implementing SBOMs, signing, attestations, and trusted inputs with repeatable workflow boundaries stage reviewable?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The simulator models deterministic state transitions only.",
+        "id": "d0277626-2498-4597-b1e0-65c22d17bedc",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a simulated pipeline is an actual provider run.",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Short-lived access reduces exposure and supports auditable trust.",
+        "id": "383a4f9e-37ad-40df-b14b-7db3c2d011e7",
+        "options": [
+          "Short-lived identity or OIDC",
+          "A key committed to YAML",
+          "A shared root password"
+        ],
+        "position": 3,
+        "prompt": "Which credential pattern is preferred for cloud delivery?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Failure handling must be explicit and proportionate.",
+        "id": "1a004aa2-f530-43ef-8065-940469a792e3",
+        "options": [
+          "A tested rollback or recovery path",
+          "An ignored error",
+          "An automatic destructive retry"
+        ],
+        "position": 4,
+        "prompt": "What should a failed deployment have?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Software Supply Chain: Implementation knowledge check"
+  },
+  "slug": "30-software-supply-chain-implementation",
+  "syntax_reference_ids": [],
+  "title": "Software Supply Chain: Implementation",
+  "translation": {
+    "english_available": true,
+    "english_length": 4941,
+    "myanmar_available": true,
+    "myanmar_length": 259
+  }
+}

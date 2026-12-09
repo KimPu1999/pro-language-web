@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "type Course = { id: string; title: string };\n\nconst course: Course = { id: '1', title: 'TypeScript' };\nconsole.log(course);",
+      "description": "Read-only TypeScript example with local placeholders; hosted arbitrary runtime execution is disabled.",
+      "filename": "main.ts",
+      "id": "93e84738-48a0-48df-a1e1-951a0099c85d",
+      "language": "typescript",
+      "lesson_id": "76b80207-6aab-4ce4-b541-c8e2ef569962",
+      "position": 1,
+      "title": "tsconfig & Compiler Options: Professional TypeScript project — typescript example"
+    },
+    {
+      "code": "Verify strict compiler settings, runtime validation, emitted JavaScript, tests, API authorization, dependencies, and performance evidence.",
+      "description": "Read-only TypeScript example with local placeholders; hosted arbitrary runtime execution is disabled.",
+      "filename": "verification.txt",
+      "id": "181015e1-24af-4d9a-b43e-377e5ddd1f74",
+      "language": "text",
+      "lesson_id": "76b80207-6aab-4ce4-b541-c8e2ef569962",
+      "position": 2,
+      "title": "tsconfig & Compiler Options: Professional TypeScript project — text example"
+    }
+  ],
+  "content_en": "# tsconfig & Compiler Options: Professional TypeScript project\n\n## Introduction\nThis lesson develops a portfolio-ready TypeScript project applying tsconfig & compiler options using strict TypeScript and JavaScript runtime boundaries.\n\n## Learning objectives\n- Explain the type-system, compiler, module, framework, or runtime boundary involved.\n- Build a typed example with useful contracts and no unnecessary `any` or unsafe assertion.\n- Verify runtime input, emitted JavaScript, tests, security, and maintainability evidence.\n\n## Prerequisites\nComplete Module 1 and earlier TypeScript lessons. Use a disposable project, pinned compiler/runtime versions, and synthetic data.\n\n## Detailed theory\nA portfolio-ready typescript project applying is reliable only when static contracts, runtime validation, module configuration, emitted JavaScript, dependency versions, and ownership are explicit. TypeScript annotations and interfaces are erased at runtime; JSON, network, user, and database data still need validation. Strict mode improves compile-time evidence but does not replace tests or authorization.\n\n## TypeScript example\n```json\n{\n  \"compilerOptions\": {\n    \"strict\": true,\n    \"noEmit\": true,\n    \"module\": \"NodeNext\"\n  }\n}\n```\n\n## Step-by-step workflow\n1. Define the public type contract and identify what the runtime actually receives.\n2. Enable strict compiler checks and use inference for obvious local values.\n3. Prefer `unknown` at unvalidated boundaries, narrow with guards, and validate schemas before use.\n4. Keep modules small, imports explicit, async errors handled, and API data separate from UI assumptions.\n5. Run `tsc --noEmit`, tests, lint, build, and inspect emitted JavaScript or declarations.\n6. Review secrets, dependencies, authorization, bundle/runtime behavior, performance, and rollback before release.\n\n## Expected result\nThe example should type-check and produce an inspectable deterministic result in an approved local environment. Verify runtime behavior, invalid input, emitted output, and assumptions rather than copying compiler output blindly.\n\n## Common mistakes\n- Using `any` or assertions to silence an error, assuming types validate JSON, or ignoring `strictNullChecks`.\n- Mixing incompatible module/target settings, publishing declarations that do not match JavaScript, or hiding async errors.\n- Trusting client types for authorization, exposing secrets in browser bundles, or using unvalidated data in dangerous sinks.\n- Writing type-level complexity that makes the public API unreadable or slows the compiler without evidence.\n\n## Testing, security, and production\nUse strict mode, schema/runtime validation, focused type tests, behavioral tests, linting, lockfiles, dependency review, safe API boundaries, server-side authorization, source maps policy, bundle checks, and documented migration/rollback evidence. Measure build and runtime performance before optimizing.\n\n## Practical exercise\nDesign an isolated tsconfig & compiler options experiment with a type contract, runtime boundary, expected output, invalid-input case, compiler/test command, security control, and limitation.\n\n## Mini project\nBuild a typed TypeScript feature for React, Node.js, or a library with strict configuration, runtime validation, tests, safe API contracts, dependency notes, and a production build report.\n\n## Summary\nYou can now apply a portfolio-ready TypeScript project applying tsconfig & compiler options with explicit static, runtime, security, testing, and release boundaries.\n",
+  "content_file": "lessons/21-tsconfig-compiler-options-professional-typescript-project.json",
+  "content_mm": "tsconfig & Compiler Options: Professional TypeScript project\n\nဤသင်ခန်းစာတွင် tsconfig & Compiler Options အတွက် a portfolio-ready TypeScript project applying ကို strict TypeScript ဖြင့် လေ့လာမည်။ Type contract၊ runtime validation၊ compiler check၊ emitted JavaScript၊ test၊ security၊ dependency နှင့် performance ကို သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nDisposable project နှင့် synthetic data ဖြင့် feature တစ်ခုတည်ဆောက်ပြီး invalid input case၊ test command၊ security control နှင့် limitation ထည့်ပါ။",
+  "course_id": "d7136c36-9700-4527-a449-75065f542d29",
+  "course_slug": "typescript",
+  "description": "a portfolio-ready TypeScript project applying tsconfig & compiler options",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "76b80207-6aab-4ce4-b541-c8e2ef569962",
+  "module_id": "a861da10-823a-474f-bcd3-4551f45619b2",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review static types, runtime validation, compiler behavior, tests, security, and production boundaries.",
+    "id": "263dce16-6665-464c-8425-f6ce59522672",
+    "questions": [
+      {
+        "explanation": "Professional TypeScript makes compile-time and runtime boundaries visible.",
+        "id": "0d2d832d-8450-4799-9275-ac80d9983cfd",
+        "options": [
+          "Static contract, runtime validation, tests, security, owner, and rollback",
+          "Only a successful type-check",
+          "A secret in a public bundle"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping tsconfig & compiler options?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Types are erased; external data needs runtime validation.",
+        "id": "9031ebad-827e-451e-954d-c038026a5f67",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a TypeScript annotation validates arbitrary JSON at runtime.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Static and runtime evidence must work together.",
+        "id": "266fc313-9dbe-4247-8e2b-587ba18f201d",
+        "options": [
+          "Strict checks, unknown at untrusted boundaries, runtime validation, tests, and reviewed dependencies",
+          "Use any everywhere and skip tests",
+          "Ignore compiler diagnostics"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves TypeScript reliability?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Types alone do not validate network data or authorize actions.",
+        "id": "3ba10d26-2f2d-4e68-8b16-e8ffd60e1c92",
+        "options": [
+          "Validated input/output schemas, safe errors, authorization, and versioned contracts",
+          "Trust client types and expose secrets",
+          "Assertions without runtime checks"
+        ],
+        "position": 4,
+        "prompt": "What should a typed API boundary include?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "tsconfig & Compiler Options: Professional TypeScript project knowledge check"
+  },
+  "slug": "21-tsconfig-compiler-options-professional-typescript-project",
+  "syntax_reference_ids": [],
+  "title": "tsconfig & Compiler Options: Professional TypeScript project",
+  "translation": {
+    "english_available": true,
+    "english_length": 3514,
+    "myanmar_available": true,
+    "myanmar_length": 494
+  }
+}

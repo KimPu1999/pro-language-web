@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "SQLite: application -> local file\nPostgreSQL: application -> network server -> database",
+      "description": "Safe SQLite example for local study; the Academy does not execute student SQL against production PostgreSQL.",
+      "filename": "text",
+      "id": "9ee8ed38-99b5-4705-a44e-d3c02ba23b75",
+      "language": "text",
+      "lesson_id": "17d795ea-5237-4c05-a0a7-0d137d27b9af",
+      "position": 1,
+      "title": "SQLite Compared with Server Databases query example"
+    },
+    {
+      "code": "Verify SQLite version, pragmas, schema/foreign keys, parameters, results, affected rows, lock behavior, integrity, backup/restore, and permissions.",
+      "description": "Safe SQLite verification checklist.",
+      "filename": "verification.txt",
+      "id": "2b8d2be2-ff32-4f1c-8dbc-bed2d1c00227",
+      "language": "text",
+      "lesson_id": "17d795ea-5237-4c05-a0a7-0d137d27b9af",
+      "position": 2,
+      "title": "SQLite Compared with Server Databases verification"
+    }
+  ],
+  "content_en": "Introduction\nSQLite Compared with Server Databases introduces embedded files, client/server tradeoffs, and workload selection through safe, dialect-labelled SQLite practice.\n\nLearning objectives\n- Explain embedded files, client/server tradeoffs, and workload selection and its embedded database boundary.\n- Write queries and schema changes with parameters, constraints, and verification.\n- Keep experiments isolated from platform PostgreSQL and private database files.\n\nPrerequisites\nComplete Module 1 lesson 1 first.\n\nSQLite architecture diagram\napplication -> sqlite connection -> database file/:memory: -> tables/indexes -> journal/WAL -> result\n\nDetailed theory\nSQLite has no separate server process, which simplifies deployment and local development. PostgreSQL and MySQL provide stronger multi-client operational features and network service boundaries. Choose from measured concurrency, scale, backup, replication, authorization, and operational requirements rather than brand preference.\n\nSQLite example (text; SQLite syntax)\nSQLite: application -> local file\nPostgreSQL: application -> network server -> database\n\nExpected query output\nExact rows, affinity conversions, pragma values, and error wording vary by SQLite version and client. Verify schema, values, affected rows, transaction state, and integrity.\n\nStep-by-step implementation\n1. Use an isolated :memory: database or disposable local file.\n2. Inspect schema and enable required connection settings such as foreign_keys.\n3. Use parameters, explicit columns, constraints, bounded result sets, and precise predicates.\n4. Test empty, invalid, rollback, lock, and restore cases.\n5. Reset disposable state and document backup/cleanup before changing files.\n\nInteractive visualizer\nUse the SQLite playground, schema designer, query visualizer, index lab, transaction lab, ERD designer, and guided labs. They are deterministic simulations and never execute student SQL against platform PostgreSQL.\n\nCommon SQLite errors\n- Foreign keys silently not enforced because the connection pragma was not enabled.\n- Type affinity conversion differs from a server database expectation.\n- `database is locked` during concurrent writes.\n- Unsupported ALTER TABLE or dialect-specific syntax.\n- UPDATE/DELETE without a precise predicate.\n\nTroubleshooting\nCheck SQLite version, connection pragmas, file permissions, journal mode, busy timeout, schema, parameters, indexes, transaction state, and `PRAGMA integrity_check`. Reset the simulator when its state is unclear.\n\nBest practices\n- Use parameterized queries, constraints, foreign keys, strict tables where appropriate, least file permissions, WAL with a tested backup plan, migrations, bounded queries, and integrity checks.\n- Keep secrets server-side and do not replace the platform PostgreSQL source of truth with a course practice database.\n\nSecurity considerations\nThe Academy uses isolated sample data and deterministic SQLite simulations. It does not run arbitrary student SQL against platform PostgreSQL, open private files, expose credentials, or provide unrestricted server-side query execution.\n\nHands-on exercise\nBuild a comparison table for a mobile cache, analytics report, and multi-tenant API database.\n\nQuiz\nSQLite ကို ဘယ်လိုရွေးသင့်သနည်း?\nOptions: Match workload and operational requirements | Use it for every production database | Ignore concurrency and backups\nCorrect answer: Match workload and operational requirements\nExplanation: Database selection depends on workload and operational needs.\n\nMini project\nBuild an isolated SQLite course catalog with STRICT or documented affinity choices, keys, foreign keys, a JOIN report, a transaction, integrity check, backup note, and reset plan.\n\nSummary\nYou can now reason about embedded files, client/server tradeoffs, and workload selection with file, schema, query, transaction, security, and recovery boundaries in view.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nSQLite တွင် server process သီးသန့်မလိုဘဲ local file ကိုသုံးသည်။ PostgreSQL/MySQL သည် multi-client၊ network နှင့် operations အတွက်ပိုသင့်တော်နိုင်သည်။\n",
+  "content_file": "lessons/01-sqlite-compared-with-server-databases.json",
+  "content_mm": "SQLite Compared with Server Databases\n\nSQLite တွင် server process သီးသန့်မလိုဘဲ local file ကိုသုံးသည်။ PostgreSQL/MySQL သည် multi-client၊ network နှင့် operations အတွက်ပိုသင့်တော်နိုင်သည်။\n\nလေ့ကျင့်ခန်း\nBuild a comparison table for a mobile cache, analytics report, and multi-tenant API database.",
+  "course_id": "b9dcfc91-d3a8-4614-86cf-1b1bca26b0ea",
+  "course_slug": "sqlite",
+  "description": "embedded files, client/server tradeoffs, and workload selection",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "17d795ea-5237-4c05-a0a7-0d137d27b9af",
+  "module_id": "3b69d94d-0733-4bf8-bc90-b6ba40f45fc4",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review SQLite file boundaries, affinity, schema, joins, transactions, WAL, security, and cleanup before retrying.",
+    "id": "2a25afd9-bca5-4729-a3b1-c5d5515cd343",
+    "questions": [
+      {
+        "explanation": "Database selection depends on workload and operational needs.",
+        "id": "60692b11-bbf2-49e8-950f-c69aa492547d",
+        "options": [
+          "Match workload and operational requirements",
+          "Use it for every production database",
+          "Ignore concurrency and backups"
+        ],
+        "position": 1,
+        "prompt": "SQLite ကို ဘယ်လိုရွေးသင့်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Practice must use isolated SQLite memory or disposable files.",
+        "id": "d8bb3658-1432-4785-9bea-5f1b1df97ca1",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: SQLite practice should use the platform PostgreSQL database.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Safe database work combines query and operational controls.",
+        "id": "d6c47315-b241-4a94-919d-350cf3fa5370",
+        "options": [
+          "Parameters, constraints, scoped access, and isolated execution",
+          "A filename alone",
+          "A public database URL"
+        ],
+        "position": 3,
+        "prompt": "What protects a SQLite query boundary?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "SQLite systems need reproducible, secure, correct, and recoverable evidence.",
+        "id": "3fbc97e4-bfc8-4105-bec0-f4cfc5f9c66a",
+        "options": [
+          "Schema/pragma checks, tests, integrity, backup/restore, secure files, and recovery evidence",
+          "Only a copied query",
+          "A database file committed with secrets"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional SQLite workflow?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "SQLite Compared with Server Databases knowledge check"
+  },
+  "slug": "01-sqlite-compared-with-server-databases",
+  "syntax_reference_ids": [],
+  "title": "SQLite Compared with Server Databases",
+  "translation": {
+    "english_available": true,
+    "english_length": 4114,
+    "myanmar_available": true,
+    "myanmar_length": 296
+  }
+}

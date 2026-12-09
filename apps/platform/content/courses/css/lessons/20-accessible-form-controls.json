@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "<form class=\"form\"><label for=\"email\">Email</label><input id=\"email\" type=\"email\"><button type=\"submit\">Join</button></form>",
+      "description": "The semantic markup rendered by the CSS preview.",
+      "filename": "index.html",
+      "id": "beab1ae3-9ee2-491d-8c08-df5e90dbc465",
+      "language": "html",
+      "lesson_id": "2c556588-b3c7-4f03-baad-614deecaa887",
+      "position": 1,
+      "title": "Accessible Form Controls — HTML structure"
+    },
+    {
+      "code": ".form { display: grid; gap: .75rem; max-width: 28rem; }\n.form :focus-visible { outline: 3px solid #fbbf24; outline-offset: 2px; }",
+      "description": "The stylesheet applied inside the CSS preview.",
+      "filename": "styles.css",
+      "id": "6aca1a5c-1768-4fd3-85d5-b390ea3c5bfc",
+      "language": "css",
+      "lesson_id": "2c556588-b3c7-4f03-baad-614deecaa887",
+      "position": 2,
+      "title": "Accessible Form Controls — CSS stylesheet"
+    }
+  ],
+  "content_en": "Introduction\nAccessible Form Controls introduces focus, labels, and resilient controls through a small, inspectable component.\n\nLearning objectives\n- Explain focus, labels, and resilient controls in your own words.\n- Write readable CSS using modern, maintainable patterns.\n- Preview the result and check keyboard accessibility.\n\nPrerequisites\nComplete the earlier lessons in Module 19.\n\nDetailed theory\nThis lesson explains focus, labels, and resilient controls and shows how it supports a clear, resilient interface. CSS rules are matched against the HTML document tree. The browser resolves the cascade, computes values, and paints the result. Prefer semantic HTML, external stylesheets, logical properties, and progressive enhancement.\n\nCSS syntax\nUse the relevant CSS feature deliberately: focus, labels, and resilient controls.\n\nHTML example\n```html\n<form class=\"form\"><label for=\"email\">Email</label><input id=\"email\" type=\"email\"><button type=\"submit\">Join</button></form>\n```\n\nCSS example\n```css\n.form { display: grid; gap: .75rem; max-width: 28rem; }\n.form :focus-visible { outline: 3px solid #fbbf24; outline-offset: 2px; }\n```\n\nBrowser preview\nThe CSS playground renders the HTML and CSS inside a sandboxed iframe. Scripts are disabled and the preview cannot access the parent application.\n\nLine-by-line explanation\nThe HTML supplies the content and class hooks. The selector identifies the intended element. Each declaration names one property and value; the browser applies the winning declarations after resolving the cascade. Layout and spacing should be tested at more than one viewport width.\n\nVisual explanation\nHTML document → selector matching → cascade and inheritance → computed style → layout → paint. Use developer tools to inspect each stage rather than guessing.\n\nCommon mistakes\n- Writing a selector that does not match the intended element.\n- Using fixed pixels everywhere instead of scalable units and constraints.\n- Removing focus outlines or relying on hover for an essential action.\n- Creating animation without a reduced-motion alternative.\n\nBest practices\nUse semantic HTML, keep selectors focused, prefer class and component-level styles, use custom properties for repeated tokens, use logical properties for international layouts, and test keyboard navigation and contrast.\n\nPractice exercises\n- Easy: reproduce the example and change one property.\n- Medium: add a second component state and explain the cascade.\n- Challenge: make the component responsive and add a visible focus state.\nHints: inspect the matched rules first; change one declaration at a time.\nGuided solution: start with semantic HTML, add the smallest selector, preview at narrow and wide widths, then add the accessibility check.\n\nSummary\nYou can now explain focus, labels, and resilient controls, write the matching CSS, preview it safely, and evaluate its responsive and accessible behavior.\n\nNext lesson\nContinue with the next lesson.\n\nMyanmar explanation\nဒီ lesson တွင် CSS feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။\n",
+  "content_file": "lessons/20-accessible-form-controls.json",
+  "content_mm": "Accessible Form Controls ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nဒီ lesson တွင် CSS feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။",
+  "course_id": "322df06b-1cb9-4fae-b430-639cc1de6b23",
+  "course_slug": "css",
+  "description": "This lesson explains focus, labels, and resilient controls and shows how it supports a clear, resilient interface.",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "2c556588-b3c7-4f03-baad-614deecaa887",
+  "module_id": "2257caea-7ff8-40f7-b065-a2c9782d19f0",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanations and retry after studying missed concepts.",
+    "id": "b05823e7-63d0-413a-a555-3f2519383b53",
+    "questions": [
+      {
+        "explanation": "CSS is easier to maintain when its rules and layout choices have a clear purpose.",
+        "id": "c7754026-3c0d-441e-95a0-8f7d9409a596",
+        "options": [
+          "Use focus, labels, and resilient controls intentionally",
+          "Put every style inline",
+          "Ignore the cascade"
+        ],
+        "position": 1,
+        "prompt": "What is the main CSS idea in Accessible Form Controls?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Visible focus is an important accessibility requirement.",
+        "id": "30f9c2ea-65da-4602-86c7-5f16d9f32c5e",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a keyboard user should be able to see focus on interactive controls.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Semantic structure and focused rules support maintainability and accessibility.",
+        "id": "84da40ea-330f-49de-8f53-3d8c57df2864",
+        "options": [
+          "Use semantic HTML and focused CSS selectors",
+          "Remove focus outlines",
+          "Use fixed widths for every device"
+        ],
+        "position": 3,
+        "prompt": "Which pattern is recommended?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Users can request reduced motion, so non-essential motion should have a safe alternative.",
+        "id": "dfd4902e-a999-4e7e-bfd6-41ef3970136b",
+        "options": [
+          "Animations and transitions",
+          "Text content",
+          "HTML headings"
+        ],
+        "position": 4,
+        "prompt": "Which feature should respect reduced motion?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Accessible Form Controls knowledge check"
+  },
+  "slug": "20-accessible-form-controls",
+  "syntax_reference_ids": [],
+  "title": "Accessible Form Controls",
+  "translation": {
+    "english_available": true,
+    "english_length": 3040,
+    "myanmar_available": true,
+    "myanmar_length": 145
+  }
+}

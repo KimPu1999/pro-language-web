@@ -1,0 +1,90 @@
+{
+  "code_examples": [
+    {
+      "code": "python manage.py check\npython manage.py runserver 8000\n# In another terminal:\ncurl http://127.0.0.1:8000/",
+      "description": "Expected output: System check identified no issues. The local server returns an HTTP response.\n\nRead-only example. Run it in your local, isolated Django project.",
+      "filename": "terminal",
+      "id": "e8db4d2b-f9d4-4286-8c67-62db001a1b38",
+      "language": "python",
+      "lesson_id": "1915c0ec-af57-4789-8898-35df7c13aec5",
+      "position": 1,
+      "title": "Runserver and the Development Workflow example"
+    }
+  ],
+  "content_en": "Introduction\nRunserver and the Development Workflow introduces the edit-check-request loop and safe development settings and places it in a production-minded Django workflow.\n\nLearning objectives\n- Explain the edit-check-request loop and safe development settings in your own words.\n- Build and inspect the smallest useful Django example.\n- Identify the security and operational boundary involved.\n\nPrerequisites\nComplete Module 1 lesson 5 first.\n\nDjango architecture explanation\nA reliable Django workflow is small and repeatable: make one change, run manage.py check, run focused tests, request the page, inspect logs, and commit a coherent change. DEBUG may be useful locally but must not be enabled in production. Keep allowed hosts, secret keys, cookies, CSRF origins, and database settings environment-specific.\n\nStep-by-step example\n1. Activate the project virtual environment.\n2. Create or open the file shown below.\n3. Run the command or request described in Expected output.\n4. Change one small value and observe the result.\n\nFile path and code\n```text\nterminal\n```\n```python\npython manage.py check\npython manage.py runserver 8000\n# In another terminal:\ncurl http://127.0.0.1:8000/\n```\n\nCommands\nUse the project environment and run `python manage.py check` before starting the development server. Never paste real credentials into examples.\n\nExpected output\nSystem check identified no issues. The local server returns an HTTP response.\n\nCode explanation\nThe example keeps one responsibility per step: inputs enter through a framework boundary, application code makes an explicit decision, and Django returns a response. Read errors from the first traceback line that points to your code.\n\nCommon errors\n- Running a command outside the activated virtual environment.\n- Using the wrong project folder or forgetting to add an app to settings.\n- Hardcoding secrets, disabling validation, or trusting browser-supplied values.\n\nTroubleshooting\nRun `python manage.py check`, read the complete traceback, verify the current working directory, and compare the URL, view, template, and settings names character by character. Fix one cause at a time.\n\nBest practices\n- Keep configuration environment-specific and use named URLs.\n- Add focused tests for status codes, permissions, and important output.\n- Prefer small cohesive apps and explicit service boundaries.\n\nSecurity considerations\nUse CSRF protection for state-changing browser forms, Django's auto-escaping for template output, secure session/cookie settings in production, and server-side authorization for every protected record.\n\nHands-on exercise\nRun manage.py check, start the server on port 8000, request / with curl, and change one setting only after reading its documentation.\n\nMini project\nExtend the example into a tiny Course Welcome page with a named URL, a view, a template, one deterministic test, and a short README explaining the request flow. Do not add login or external integrations until the basics are verified.\n\nSummary\nYou can now explain the edit-check-request loop and safe development settings and verify it with a small repeatable example.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\n\n## Detailed theory\nA reliable Django workflow is small and repeatable: make one change, run manage.py check, run focused tests, request the page, inspect logs, and commit a coherent change. DEBUG may be useful locally but must not be enabled in production. Keep allowed hosts, secret keys, cookies, CSRF origins, and database settings environment-specific.\n\n## Core concepts\nThe request boundary, explicit validation, and server-side authorization are the core concepts for this lesson.\n\n## Syntax and usage\n```python\npython manage.py check\npython manage.py runserver 8000\n# In another terminal:\ncurl http://127.0.0.1:8000/\n```\n\n## Expected output\nSystem check identified no issues. The local server returns an HTTP response.\n\n## Line-by-line explanation\nRead the imports and declarations first, then trace the request or command into the application call, and finally compare the returned response with the expected output. Change one value at a time and rerun the focused check.\n\n## Common mistakes\n- Skipping the virtual environment or using the wrong project directory.\n- Trusting client input or putting secrets in a tutorial example.\n\n## Best practices\n- Use named routes, focused tests, explicit validation, and secure defaults.\n- Keep the example small and record the expected behavior before changing it.\n\n## Practical exercises\nRun manage.py check, start the server on port 8000, request / with curl, and change one setting only after reading its documentation.\n\n## Homework\nExtend the example with one focused test and document the input, output, and security boundary.\n\n## Related references\n- Django documentation: https://docs.djangoproject.com/\n- Django security topics: https://docs.djangoproject.com/en/stable/topics/security/\n\n## Key takeaways\nThe example is a starting point for a production-minded Django workflow; verify behavior with tests before adding complexity.\n",
+  "content_file": "lessons/01-runserver-and-the-development-workflow.json",
+  "content_mm": "Runserver and the Development Workflow\n\nDjango development workflow သည် change တစ်ခုလုပ်၊ manage.py check run၊ test run၊ browser/curl ဖြင့် request လုပ်၊ log စစ်ပြီးမှ commit လုပ်သော loop ဖြစ်သည်။ DEBUG နှင့် secret settings များကို production တွင် မဖွင့်ထားရပါ။\n\nလေ့ကျင့်ခန်း\nRun manage.py check, start the server on port 8000, request / with curl, and change one setting only after reading its documentation.\n\n## အသေးစိတ်သီအိုရီ\nDjango development workflow သည် change တစ်ခုလုပ်၊ manage.py check run၊ test run၊ browser/curl ဖြင့် request လုပ်၊ log စစ်ပြီးမှ commit လုပ်သော loop ဖြစ်သည်။ DEBUG နှင့် secret settings များကို production တွင် မဖွင့်ထားရပါ။\n\n## လက်တွေ့လေ့ကျင့်ခန်း\nRun manage.py check, start the server on port 8000, request / with curl, and change one setting only after reading its documentation.\n\n## အိမ်စာ\nဥပမာကို focused test တစ်ခုဖြင့် စစ်ပြီး input၊ output နှင့် security boundary ကို မှတ်တမ်းတင်ပါ။\n\n## ဆက်စပ်ရည်ညွှန်းချက်\nDjango documentation နှင့် Django security topics ကို project version နှင့် ကိုက်ညီအောင် ပြန်လည်ဖတ်ပါ။\n",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "the edit-check-request loop and safe development settings",
+  "duration_minutes": 35,
+  "exercises": [
+    {
+      "description_en": "Run manage.py check, start the server on port 8000, request / with curl, and change one setting only after reading its documentation.",
+      "description_mm": "Django development workflow သည် change တစ်ခုလုပ်၊ manage.py check run၊ test run၊ browser/curl ဖြင့် request လုပ်၊ log စစ်ပြီးမှ commit လုပ်သော loop ဖြစ်သည်။ DEBUG နှင့် secret settings များကို production တွင် မဖွင့်ထားရပါ။ ကို isolated Django project ထဲတွင် လက်တွေ့လေ့ကျင့်ပါ။",
+      "difficulty": "intermediate",
+      "id": "59b437ac-6cc5-4664-acf0-d17eb0fb30ba",
+      "language": "python",
+      "lesson_id": "1915c0ec-af57-4789-8898-35df7c13aec5",
+      "slug": "django-01-runserver-and-the-development-workflow-practice",
+      "starter_code": "# Implement the exercise in an isolated Django project.\n",
+      "tests": [],
+      "title": "Runserver and the Development Workflow practice"
+    }
+  ],
+  "id": "1915c0ec-af57-4789-8898-35df7c13aec5",
+  "module_id": "c591cc1e-68cc-4a45-851a-351538d3a4ac",
+  "order_index": 6,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the lesson, then retry to reinforce the request flow and security boundaries.",
+    "id": "b277c0fb-e8fc-4da4-845b-aa17cbe367b0",
+    "questions": [
+      {
+        "explanation": "The system check framework catches many setup problems early.",
+        "id": "b5543283-0c13-40f9-97b7-69fc97d416f9",
+        "options": [
+          "Finding configuration and model issues",
+          "Publishing secrets",
+          "Deleting users"
+        ],
+        "position": 1,
+        "prompt": "What is manage.py check useful for?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Production error pages must not disclose internals.",
+        "id": "de82884d-4229-4570-9ad1-436eedea5500",
+        "options": [
+          "DEBUG",
+          "LANGUAGE_CODE",
+          "TIME_ZONE"
+        ],
+        "position": 2,
+        "prompt": "Which setting should not expose detailed errors in production?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Small feedback loops reduce regressions and make failures easier to diagnose.",
+        "id": "015cec82-a7e6-471f-8116-1062be1b0e3c",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: focused tests should run before a broad deployment.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Runserver and the Development Workflow knowledge check"
+  },
+  "slug": "01-runserver-and-the-development-workflow",
+  "syntax_reference_ids": [],
+  "title": "Runserver and the Development Workflow",
+  "translation": {
+    "english_available": true,
+    "english_length": 5066,
+    "myanmar_available": true,
+    "myanmar_length": 1047
+  }
+}

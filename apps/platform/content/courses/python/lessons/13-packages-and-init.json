@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Result:\n    value: str\n\nprint(Result('safe Python example'))",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "main.py",
+      "id": "286fe248-2e7c-496b-8d2d-9208695cabce",
+      "language": "python",
+      "lesson_id": "00ef8688-02d9-4197-8c4a-351d16ac640d",
+      "position": 1,
+      "title": "Packages and __init__ — python example"
+    },
+    {
+      "code": "Verify inputs, return types, normal and error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "verification.txt",
+      "id": "c4453dd3-0945-42f9-ab45-91e8a95873df",
+      "language": "text",
+      "lesson_id": "00ef8688-02d9-4197-8c4a-351d16ac640d",
+      "position": 2,
+      "title": "Packages and __init__ — text example"
+    },
+    {
+      "code": "Verify inputs, output, error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python verification checklist with synthetic data.",
+      "filename": "verification.txt",
+      "id": "9091763e-9438-44aa-b371-dd36de993f1e",
+      "language": "text",
+      "lesson_id": "00ef8688-02d9-4197-8c4a-351d16ac640d",
+      "position": 2,
+      "title": "Packages and __init__ verification"
+    }
+  ],
+  "content_en": "Introduction\nPackages and __init__ introduces organizing a project through a deterministic Modern Python 3 example.\n\nLearning objectives\n- Explain organizing a project in your own words.\n- Write readable Python and predict its behavior.\n- Validate inputs and identify the correct failure boundary.\n\nPrerequisites\nComplete the earlier lessons in Module 12.\n\nDetailed theory\nThis lesson explains organizing a project and shows how it supports a reliable Python program. Python's standard library provides strong building blocks, but production code still needs explicit validation, tests, dependency control, and secure handling of files, network data, and credentials.\n\nPython syntax\nUse the Python feature deliberately: organizing a project.\n\nCode example\n```python\nfrom pathlib import Path\nprint(Path('package').name)\n```\n\nExpected output\nRun the example locally with Python 3. The example is deterministic where it prints output; filesystem, network, and browser examples require the matching local environment and should be reviewed before execution.\n\nLine-by-line explanation\nThe imports provide only the APIs used by the example. The declarations establish input or state, the central expression performs one focused operation, and the final statement exposes a result. Read the traceback from the exception type to the source line when behavior differs.\n\nCommon mistakes\n- Mixing tabs and spaces or using a variable before assigning it.\n- Mutating shared data unexpectedly or assuming input has the correct type.\n- Catching every exception and hiding the real failure.\n- Opening files, building SQL, or calling APIs without safe boundaries.\n\nBest practices\nUse four-space indentation, type hints where helpful, context managers for resources, parameterized SQL, explicit exception handling, environment-based configuration, tests, and small functions. Never put private credentials in source code.\n\nPractice exercises\n- Easy: reproduce the example and change one input.\n- Medium: validate a bad input and return a useful error.\n- Challenge: refactor the behavior into a tested function with a type hint.\nHints: identify inputs, transformations, outputs, and failure cases first.\nGuided solution: implement the smallest valid function, test the normal path, test an invalid path, then connect it to files or services.\n\nSummary\nYou can now explain organizing a project, write modern Python, predict output, and choose safer boundaries for real programs.\n\nNext lesson\nContinue with the next lesson.\n\nMyanmar explanation\nဒီ lesson တွင် Python feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။\n",
+  "content_file": "lessons/13-packages-and-init.json",
+  "content_mm": "Packages and __init__ ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nဒီ lesson တွင် Python feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။",
+  "course_id": "53caa9ca-7dbb-41b0-baeb-0741012cd77a",
+  "course_slug": "python",
+  "description": "a readable implementation with validation and tests for modules & packages",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "00ef8688-02d9-4197-8c4a-351d16ac640d",
+  "module_id": "22c2168d-4f52-42b3-a0a3-7b9259e9dbb3",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanations and retry after studying missed concepts.",
+    "id": "f66c4267-4840-48c0-b702-ec616ae04d48",
+    "questions": [
+      {
+        "explanation": "Clear boundaries and validation make Python programs easier to test and maintain.",
+        "id": "6c503fa8-7013-4e7a-9f67-030ac6e4f24a",
+        "options": [
+          "Use explicit validation and readable Python",
+          "Catch every error silently",
+          "Put secrets in source code"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports Modules & Packages?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Indentation defines blocks in Python.",
+        "id": "2a37ebd4-85b8-4f21-96db-e9adf7035e56",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: indentation is part of Python syntax.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Parameterized queries keep values separate from SQL instructions.",
+        "id": "5c9e2f96-802a-46a6-9f99-258f2fd2a5b7",
+        "options": [
+          "Use parameterized queries",
+          "Build SQL with string concatenation",
+          "Trust every input"
+        ],
+        "position": 3,
+        "prompt": "Which pattern is recommended for database values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Explicit error handling gives users and maintainers useful information.",
+        "id": "906f662b-d3f4-4703-8872-1138c75b4eca",
+        "options": [
+          "Handle them explicitly",
+          "Hide every exception",
+          "Ignore the traceback"
+        ],
+        "position": 4,
+        "prompt": "What should a reliable program do with expected failures?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Packages and __init__ knowledge check"
+  },
+  "slug": "13-packages-and-init",
+  "syntax_reference_ids": [],
+  "title": "Packages and __init__",
+  "translation": {
+    "english_available": true,
+    "english_length": 2601,
+    "myanmar_available": true,
+    "myanmar_length": 145
+  }
+}

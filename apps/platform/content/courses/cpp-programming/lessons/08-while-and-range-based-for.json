@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <iostream>\n#include <array>\n\nint main() {\n    std::array<int, 3> values{2, 4, 6};\n    for (int value : values) std::cout << value << \" \";\n    std::cout << \"\\n\";\n}",
+      "description": "",
+      "filename": null,
+      "id": "384c8254-07ff-4781-ac87-aa044699ae88",
+      "language": "cpp",
+      "lesson_id": "591573c6-cfa5-4a40-8bee-0a3c651977a2",
+      "position": 1,
+      "title": "while and Range-Based for — complete C++20 example"
+    }
+  ],
+  "content_en": "Introduction\nwhile and Range-Based for introduces loop choices through a complete, deterministic C++20 example.\n\nLearning objectives\n- Explain the purpose of loop choices.\n- Read and modify a complete C++20 program.\n- Predict behavior before compiling and test the result safely.\n\nPrerequisites\nComplete the earlier lessons in Module 7.\n\nDetailed theory\nwhile suits a condition-controlled loop; range-based for suits each element in a range. Prefer clear loop invariants over clever control flow. In real software, this idea helps developers make behavior explicit, testable, and easier to maintain.\n\nSyntax and best practices\nwhile (condition) { ... }; for (const auto& item : range) { ... } Prefer standard library types, const correctness, RAII, meaningful names, and compiler warnings.\n\nReal-world example\nThe example models a small, deterministic piece of a learning or application workflow so its output can be checked without relying on a particular machine.\n\nComplete C++20 example\n```cpp\n#include <iostream>\n#include <array>\n\nint main() {\n    std::array<int, 3> values{2, 4, 6};\n    for (int value : values) std::cout << value << \" \";\n    std::cout << \"\\n\";\n}\n```\n\nExpected output\n```text\n2 4 6\n```\n\nLine-by-line explanation\nThe include lines provide the declarations used by the program. main owns the execution flow. Each declaration creates or names data, each expression performs one deliberate operation, and the output statement makes the result observable. Compile it, compare the output, and inspect the line that produced each value.\n\nCommon beginner mistakes\n- Confusing assignment with comparison or forgetting a semicolon.\n- Ignoring compiler warnings or assuming that compilation proves the logic is correct.\n- Using a dangling pointer, unchecked input, or an out-of-range index.\n- Copying a solution without first predicting and testing its behavior.\n\nModern C++ best practices\n- Prefer std::string, std::vector, const, references, algorithms, and RAII.\n- Keep ownership explicit and avoid manual new/delete in beginner application code.\n- Keep functions focused and validate input at a clear boundary.\n\nPractice exercises\n1. Build a small loop choices example, change one input, predict the output, and compile it with -std=c++20 -Wall -Wextra -Wpedantic. Then explain why the result is correct.\n2. Add one validation or edge-case test and record the expected output.\n3. Explain one design choice to a study partner.\n\nSummary\nYou can now explain loop choices, read its C++20 syntax, and verify a complete program.\n\nNext lesson\nContinue with the next lesson in the curriculum.\n\nMyanmar explanation\nRange-based for သည် container ထဲက element တစ်ခုချင်းကို ရှင်းလင်းစွာ iterate လုပ်သည်။\n",
+  "content_file": "lessons/08-while-and-range-based-for.json",
+  "content_mm": "while and Range-Based for အကြောင်းကို English theory နှင့်အတူ ပြန်လည်လေ့လာနိုင်ပါသည်။\n\nRange-based for သည် container ထဲက element တစ်ခုချင်းကို ရှင်းလင်းစွာ iterate လုပ်သည်။",
+  "course_id": "cebae785-285d-4d76-a189-e9a5347e0561",
+  "course_slug": "cpp-programming",
+  "description": "while suits a condition-controlled loop; range-based for suits each element in a range. Prefer clear loop invariants over clever control flow.",
+  "duration_minutes": 25,
+  "exercises": [],
+  "id": "591573c6-cfa5-4a40-8bee-0a3c651977a2",
+  "module_id": "d4947057-6900-4a04-b02d-92d22015accd",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Answer all questions, review the explanations, and retry after studying any missed concept.",
+    "id": "3e820e10-5fca-4951-87b5-29416c8c327a",
+    "questions": [
+      {
+        "explanation": "The lesson defines the concept and demonstrates it in a complete program.",
+        "id": "0f7e0608-22b0-4cc1-bd32-733f39efab05",
+        "options": [
+          "Use loop choices deliberately",
+          "Ignore all types",
+          "Skip compilation"
+        ],
+        "position": 1,
+        "prompt": "What is the main idea of loop choices?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The standard and warning flags make the compiler check the intended language and common mistakes.",
+        "id": "2e2f62b6-0635-4ebc-b670-ca649b5493a3",
+        "options": [
+          "c++ -std=c++20 -Wall -Wextra -Wpedantic",
+          "run-cpp-now",
+          "c++ --delete"
+        ],
+        "position": 2,
+        "prompt": "Which command enables the course's C++20 warning flags?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Testing an additional case helps reveal assumptions and boundary mistakes.",
+        "id": "0aee2ae1-83f8-4b59-9700-71e7dbd28cbb",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: while and Range-Based for should be tested with more than one input or state.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "while and Range-Based for knowledge check"
+  },
+  "slug": "08-while-and-range-based-for",
+  "syntax_reference_ids": [],
+  "title": "while and Range-Based for",
+  "translation": {
+    "english_available": true,
+    "english_length": 2707,
+    "myanmar_available": true,
+    "myanmar_length": 172
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "code_examples": [
+    {
+      "code": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nUSER 10001\nCMD [\"gunicorn\", \"config.wsgi:application\"]",
+      "description": "Expected output: The container runs the Django process as a non-root numeric user.\n\nRun only in an isolated local Django project.",
+      "filename": "Dockerfile",
+      "id": "c0660621-b7da-441b-8713-43be0af561e2",
+      "language": "python",
+      "lesson_id": "1af369a9-0c87-4e5c-bebd-0ef2a88bf75f",
+      "position": 1,
+      "title": "Docker and CI/CD example"
+    }
+  ],
+  "content_en": "# Docker and CI/CD\n\n## Introduction\nDocker and CI/CD covers repeatable builds, non-root runtime, tests, and release gates in a maintainable Django application.\n\n## Learning objectives\n- Explain the boundary and trade-offs of repeatable builds, non-root runtime, tests, and release gates.\n- Build the smallest useful example and verify its expected behavior.\n- Identify validation, authorization, and operational risks before shipping.\n\n## Prerequisites\nComplete the earlier lessons in Module 10, then verify the previous exercise.\n\n## Detailed theory\nA production image should use a pinned base, a small build context, a non-root runtime user, and no secrets baked into layers. CI should run formatting, static checks, migrations checks, focused tests, and the full suite before an authorised deployment. Build once and promote the same artifact.\n\n## Core concepts\nThe framework feature is a boundary, not a substitute for domain rules. Keep inputs explicit, make server-side decisions authoritative, and record the assumptions that make the example reproducible.\n\n## Syntax and usage\n```text\ndocker build --pull --tag learn-coding-django:ci .\ndocker run --read-only --user 10001:10001 learn-coding-django:ci\n```\n\n## Practical code example\nFile: `Dockerfile`\n```python\nFROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nUSER 10001\nCMD [\"gunicorn\", \"config.wsgi:application\"]\n```\n\n## Setup and run\nUse an isolated virtual environment, install the project's pinned dependencies, and run `python manage.py check` before exercising the example. Use a disposable test database; never paste production credentials into a lesson or terminal.\n\n## Expected output\nThe container runs the Django process as a non-root numeric user.\n\n## Line-by-line explanation\n1. The first step establishes the Django boundary or input used by the example.\n2. The middle statements apply the feature and keep the decision explicit.\n3. The final statement returns, stores, or verifies the result described above.\nRead the first traceback line that points to your code when the result differs.\n\n## Common mistakes\n- Trusting browser-supplied identity, role, or publication fields.\n- Skipping CSRF, validation, authorization, or bounded query results.\n- Running outside the virtual environment or mixing local and production settings.\n\n## Best practices\n- Prefer named URLs, explicit allowlists, server-side authorization, and focused tests.\n- Measure database behavior before adding indexes, caches, or async complexity.\n- Keep secrets out of source, logs, examples, images, and uploaded files.\n\n## Practical exercises\nBuild a local image with a non-root user and add a CI job that runs Django checks and tests without deploying.\n\n## Homework\nWrite a release gate that blocks deployment on failed migrations, tests, or vulnerability findings.\n\n## Knowledge quiz\n1. What is the main responsibility of the feature in this lesson? Explain it using the example above.\n2. Which trust boundary must be validated before the feature is used?\n3. True or false: a hidden UI control is sufficient server-side authorization. (Answer: False.)\n\n## Related references\n- Django documentation: https://docs.djangoproject.com/\n- Django security topics: https://docs.djangoproject.com/en/stable/topics/security/\n- Use the project's installed Django version and review release notes before copying an API.\n\n## Lesson summary\nYou can now apply repeatable builds, non-root runtime, tests, and release gates, verify the output, and describe the security and operational boundary.\n\n## Next lesson\nContinue to the next lesson in this module.\n",
+  "content_file": "lessons/10-docker-and-ci-cd.json",
+  "content_mm": "# Docker and CI/CD\n\n## မိတ်ဆက်\nဤသင်ခန်းစာတွင် Production image တွင် pinned base၊ ကျဉ်းသော build context၊ non-root user နှင့် layer ထဲ secret မပါရပါ။ CI တွင် lint၊ static check၊ migration check နှင့် tests run ပြီး authorization ဖြင့် deploy လုပ်ပါ။ ကို Django application အတွင်း လက်တွေ့လေ့လာပါမည်။\n\n## လေ့လာရမည့် ရည်မှန်းချက်များ\n- Production image တွင် pinned base၊ ကျဉ်းသော build context၊ non-root user နှင့် layer ထဲ secret မပါရပါ။ CI တွင် lint၊ static check၊ migration check နှင့် tests run ပြီး authorization ဖြင့် deploy လုပ်ပါ။ ၏ အဓိပ္ပါယ်နှင့် boundary ကို ရှင်းပြနိုင်ရန်။\n- ဥပမာကို isolated environment တွင် run ပြီး result စစ်နိုင်ရန်။\n- Validation၊ authorization နှင့် production risk များကို ခွဲခြားနိုင်ရန်။\n\n## လိုအပ်သော ကြိုတင်သိထားရမည့်အရာ\nယခင် Django lesson များနှင့် Python၊ terminal အခြေခံများကို ပြန်လည်လေ့လာထားပါ။\n\n## အသေးစိတ်သီအိုရီ\nProduction image တွင် pinned base၊ ကျဉ်းသော build context၊ non-root user နှင့် layer ထဲ secret မပါရပါ။ CI တွင် lint၊ static check၊ migration check နှင့် tests run ပြီး authorization ဖြင့် deploy လုပ်ပါ။\n\n## အဓိကအယူအဆများ\nFramework feature သည် domain rule ကို အစားမထိုးပါ။ Input ကို စစ်ဆေးပြီး server-side ဆုံးဖြတ်ချက်ကို authoritative ထားကာ assumptions များကို မှတ်တမ်းတင်ပါ။\n\n## Syntax နှင့် အသုံးပြုပုံ\nExecutable keywords၊ Django API နှင့် CLI command များကို မူရင်းအတိုင်း ထားပါသည်။\n```text\ndocker build --pull --tag learn-coding-django:ci .\ndocker run --read-only --user 10001:10001 learn-coding-django:ci\n```\n\n## လက်တွေ့ code ဥပမာ\nFile: `Dockerfile`\n```python\nFROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nUSER 10001\nCMD [\"gunicorn\", \"config.wsgi:application\"]\n```\n\n## Setup နှင့် run\nVirtual environment သီးခြားဖန်တီးပြီး project ၏ pinned dependencies ကို install လုပ်ပါ။ `python manage.py check` ကို အရင် run လုပ်ပါ။ Production credential များကို lesson သို့ မထည့်ပါနှင့်။\n\n## မျှော်မှန်းရလဒ်\nThe container runs the Django process as a non-root numeric user.\n\n## Code ရှင်းလင်းချက်\nအစပိုင်းတွင် Django boundary သို့မဟုတ် input ကို သတ်မှတ်သည်။ အလယ်ပိုင်းတွင် feature ကို အသုံးပြုပြီး ဆုံးဖြတ်ချက်ကို ရှင်းလင်းစွာထားသည်။ နောက်ဆုံးတွင် result ကို ပြန်ပေး သို့မဟုတ် စစ်ဆေးသည်။ Error ဖြစ်ပါက ကိုယ်ရေးထားသော code ကိုညွှန်ပြသော ပထမဆုံး traceback ကို ဖတ်ပါ။\n\n## အများဆုံးမှားတတ်သောအချက်များ\n- Browser မှပို့သော identity၊ role သို့မဟုတ် publication field ကို ယုံခြင်း။\n- CSRF၊ validation၊ authorization သို့မဟုတ် query limit မထည့်ခြင်း။\n- Virtual environment မဖွင့်ဘဲ command run ခြင်း။\n\n## ကောင်းမွန်သောနည်းလမ်းများ\n- Named URL၊ explicit allowlist၊ server-side authorization နှင့် focused test သုံးပါ။\n- Index၊ cache သို့မဟုတ် async complexity မထည့်မီ အမှန်တကယ် တိုင်းတာပါ။\n- Secret များကို source၊ log၊ example နှင့် upload file ထဲ မထားပါနှင့်။\n\n## လက်တွေ့လေ့ကျင့်ခန်း\nBuild a local image with a non-root user and add a CI job that runs Django checks and tests without deploying.\n\n## အိမ်စာ\nWrite a release gate that blocks deployment on failed migrations, tests, or vulnerability findings.\n\n## အသိပညာစစ်ဆေးရန်\n1. ဤ lesson မှ feature ၏ အဓိကတာဝန်ကို ဥပမာဖြင့် ရှင်းပြပါ။\n2. Feature ကို အသုံးမပြုမီ ဘယ် trust boundary ကို စစ်ရမလဲ။\n3. UI control ကို ဖျောက်ထားရုံဖြင့် server-side authorization ပြည့်စုံသည်။ (အဖြေ: မမှန်ပါ။)\n\n## ဆက်စပ်ရည်ညွှန်းချက်များ\n- Django documentation: https://docs.djangoproject.com/\n- Django security topics: https://docs.djangoproject.com/en/stable/topics/security/\n- Project ထဲတွင် install လုပ်ထားသော Django version နှင့် release notes ကို စစ်ပါ။\n\n## သင်ခန်းစာအနှစ်ချုပ်\nProduction image တွင် pinned base၊ ကျဉ်းသော build context၊ non-root user နှင့် layer ထဲ secret မပါရပါ။ CI တွင် lint၊ static check၊ migration check နှင့် tests run ပြီး authorization ဖြင့် deploy လုပ်ပါ။ ကို လက်တွေ့အသုံးပြုပြီး output၊ security နှင့် operational boundary ကို ရှင်းပြနိုင်ပါပြီ။\n\n## နောက် lesson\nနောက် lesson သို့ ဆက်လက်လေ့လာပါ။\n",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "repeatable builds, non-root runtime, tests, and release gates",
+  "duration_minutes": 45,
+  "exercises": [
+    {
+      "description_en": "Build a local image with a non-root user and add a CI job that runs Django checks and tests without deploying.",
+      "description_mm": "Production image တွင် pinned base၊ ကျဉ်းသော build context၊ non-root user နှင့် layer ထဲ secret မပါရပါ။ CI တွင် lint၊ static check၊ migration check နှင့် tests run ပြီး authorization ဖြင့် deploy လုပ်ပါ။ ကို isolated Django project ထဲတွင် လက်တွေ့လေ့ကျင့်ပါ။",
+      "difficulty": "intermediate",
+      "id": "d7bd6408-5028-49ac-b437-10d28664af50",
+      "language": "python",
+      "lesson_id": "1af369a9-0c87-4e5c-bebd-0ef2a88bf75f",
+      "slug": "django-10-docker-and-ci-cd-practice",
+      "starter_code": "# Implement the exercise in an isolated Django project.\n",
+      "tests": [],
+      "title": "Docker and CI/CD practice"
+    }
+  ],
+  "id": "1af369a9-0c87-4e5c-bebd-0ef2a88bf75f",
+  "module_id": "abcb3905-5d38-449c-9bea-63c1ab13a9de",
+  "order_index": 5,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the lesson and verify the trust boundary before retrying.",
+    "id": "11747a3a-3b51-4676-adf8-5e23cfd50c26",
+    "questions": [
+      {
+        "explanation": "Django features still need explicit validation, authorization, and tests.",
+        "id": "fbcfffa6-8c06-4d4b-b8f6-5dc916c31e29",
+        "options": [
+          "Validate input and enforce the server-side boundary",
+          "Trust every browser field",
+          "Skip tests"
+        ],
+        "position": 1,
+        "prompt": "Which practice is most important when applying repeatable builds, non-root runtime, tests, and release gates?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is the evidence for this lesson's local example.",
+        "id": "ca6e8703-deea-44f3-81ca-49136772bfab",
+        "options": [
+          "The container runs the Django process as a non-root numeric user.",
+          "A production database deletion",
+          "A secret printed to logs"
+        ],
+        "position": 2,
+        "prompt": "What should a learner verify after running the example?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "be5d9cc1-efd4-4c42-a7c8-8079112ca81e",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "A hidden UI control is sufficient server-side authorization.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Docker and CI/CD knowledge check"
+  },
+  "slug": "10-docker-and-ci-cd",
+  "syntax_reference_ids": [],
+  "title": "Docker and CI/CD",
+  "translation": {
+    "english_available": true,
+    "english_length": 3656,
+    "myanmar_available": true,
+    "myanmar_length": 3869
+  }
+}

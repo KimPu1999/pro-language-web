@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "type Props = { label: string };\n\nexport function Action({ label }: Props) {\n  return <button type=\"button\" aria-label={label}>{label}</button>;\n}",
+      "description": "Safe React example with local placeholders; the Academy does not evaluate arbitrary JSX/TSX.",
+      "filename": "App.tsx",
+      "id": "28d705c1-7e11-4391-b148-d44dafcacd93",
+      "language": "tsx",
+      "lesson_id": "dc586161-41c4-44ca-9b5c-d531ccb7ce3b",
+      "position": 1,
+      "title": "Authentication & Protected UI: Concepts and boundaries — tsx example"
+    },
+    {
+      "code": "Verify component state, accessibility, API authorization, privacy, performance, and rollback evidence.",
+      "description": "Safe React example with local placeholders; the Academy does not evaluate arbitrary JSX/TSX.",
+      "filename": "verification.txt",
+      "id": "3f917d69-2295-43cc-8f81-2901671a7abf",
+      "language": "text",
+      "lesson_id": "dc586161-41c4-44ca-9b5c-d531ccb7ce3b",
+      "position": 2,
+      "title": "Authentication & Protected UI: Concepts and boundaries — text example"
+    }
+  ],
+  "content_en": "# Authentication & Protected UI: Concepts and boundaries\n\n## Introduction\nThis lesson develops the component, browser, data, and server concepts behind authentication & protected ui in a production-minded React workflow.\n\n## Learning objectives\n- Explain the component, browser, state, data, or server boundary involved.\n- Build a typed, accessible, responsive example with explicit assumptions.\n- Verify behavior, privacy, performance, and release evidence.\n\n## Prerequisites\nComplete Module 1 and earlier React lessons. Use a disposable Vite project, pinned dependencies, and approved test data.\n\n## Detailed theory\nThe component, browser, data, and server concepts behind is reliable only when component contracts, state transitions, API schemas, accessibility, browser behavior, privacy, and deployment ownership are explicit. A frontend route guard or hidden button does not provide authorization. Keep secrets outside browser bundles and validate untrusted responses.\n\n## React example\n```tsx\nconst response = await fetch(`${API_URL}/courses/${slug}`, {\n  credentials: 'include',\n});\nif (!response.ok) throw new Error('Request failed');\n```\n\n## Step-by-step workflow\n1. Define typed props, component state, route parameters, and the backend contract.\n2. Build semantic, keyboard-friendly UI with stable keys and explicit loading/error/empty states.\n3. Validate API responses and enforce authentication and object authorization on the server.\n4. Test responsive layout, keyboard navigation, screen readers, network failures, and browser differences.\n5. Measure rendering, bundle size, network, and interaction performance before optimizing.\n6. Check dependency, build, secret, deployment, monitoring, and rollback evidence before release.\n\n## Expected result\nThe example should produce an inspectable component, state, route, API, test, or build result. Verify labels, types, response handling, security boundaries, and assumptions locally.\n\n## Common mistakes\n- Mutating props or state, unstable list keys, unnecessary effects, or missing dependency handling.\n- Assuming a browser preview proves every environment or accessibility behavior.\n- Exposing API keys, private data, or authorization decisions in client code.\n- Shipping without loading, error, empty, keyboard, mobile, and rollback states.\n\n## Testing, security, and deployment\nUse typechecking, linting, component and end-to-end tests, semantic HTML, CSP and dependency review, HTTPS, redacted logs, server authorization, performance budgets, CI build checks, monitoring, staged rollout, and documented rollback triggers.\n\n## Practical exercise\nDesign an isolated authentication & protected ui feature with a component contract, accessibility checklist, API authorization boundary, test matrix, privacy control, performance budget, and rollback plan.\n\n## Mini project\nBuild an accessible React feature with typed components, routing, authenticated API loading, explicit data states, tests, performance evidence, and a production deployment checklist.\n\n## Summary\nYou can now apply the component, browser, data, and server concepts behind authentication & protected ui with explicit component, browser, backend, security, and release boundaries.\n",
+  "content_file": "lessons/25-authentication-protected-ui-concepts-and-boundaries.json",
+  "content_mm": "Authentication & Protected UI: Concepts and boundaries\n\nဤသင်ခန်းစာတွင် Authentication & Protected UI အတွက် the component, browser, data, and server concepts behind ကို React ဖြင့် လေ့လာမည်။ Typed component၊ accessibility၊ API authorization၊ error/loading state၊ privacy၊ performance နှင့် deployment verification ကို သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nခွင့်ပြုထားသော test data ဖြင့် feature တစ်ခုတည်ဆောက်ပြီး expected result၊ test၊ security control၊ performance budget နှင့် rollback plan ထည့်ပါ။",
+  "course_id": "55eb6c6b-c09b-4179-8fd1-8bdfeebebb63",
+  "course_slug": "react",
+  "description": "the component, browser, data, and server concepts behind authentication & protected ui",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "dc586161-41c4-44ca-9b5c-d531ccb7ce3b",
+  "module_id": "2fed0b7d-35f8-4d8c-ae84-872b0ab659de",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review component contracts, state, accessibility, authorization, testing, performance, and deployment safety.",
+    "id": "eb496002-7a8a-479e-a7fa-5b033e72f028",
+    "questions": [
+      {
+        "explanation": "Professional frontend work makes UI, backend, security, and release boundaries visible.",
+        "id": "9e7773e4-b66c-4281-8789-3443f3550d65",
+        "options": [
+          "Component contract, data state, accessibility, authorization, owner, and rollback",
+          "Only a screenshot",
+          "A private key in browser code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping authentication & protected ui?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authorization must be enforced by the server for the authenticated user and resource.",
+        "id": "64fa2e21-fb8a-4259-9f3b-240e0d6d7a89",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden button or client route guard proves that a protected action is authorized.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Reproducible releases need explicit dependencies, configuration, and evidence.",
+        "id": "f0cdb413-a55e-4322-be56-d2a994008a18",
+        "options": [
+          "Pinned dependencies, typecheck, tests, lockfile, and versioned builds",
+          "Manual unrecorded edits in production",
+          "Committing API secrets"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves frontend release reproducibility?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The browser handles UX while the server protects data and actions.",
+        "id": "07315f2f-7249-4d22-a4f7-942aeb11391a",
+        "options": [
+          "Response validation, loading/error states, server authorization, and safe logging",
+          "Trust every JSON field and log tokens",
+          "Use a public client key as authorization"
+        ],
+        "position": 4,
+        "prompt": "What should a React API boundary include?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Authentication & Protected UI: Concepts and boundaries knowledge check"
+  },
+  "slug": "25-authentication-protected-ui-concepts-and-boundaries",
+  "syntax_reference_ids": [],
+  "title": "Authentication & Protected UI: Concepts and boundaries",
+  "translation": {
+    "english_available": true,
+    "english_length": 3212,
+    "myanmar_available": true,
+    "myanmar_length": 493
+  }
+}

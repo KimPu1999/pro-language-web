@@ -1,0 +1,1698 @@
+{
+  "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+  "course_slug": "advanced-java",
+  "modules": [
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "",
+      "description_mm": "",
+      "id": "838354a4-8410-42b5-82b0-5ddfc86e5072",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/01-what-makes-java-enterprise.json",
+          "description": "Enterprise Java is not a single framework. It is a set of engineering practices for software that serves many users, integrates with other systems, protects data, and can be operated safely. A useful boundary separates HTTP delivery, application use cases, domain rules, persistence, and infrastructure. Java 25 LTS is the course target; Spring Boot 4.x examples require Java 17+ and should be checked against the selected Spring release before use.",
+          "id": "3545d04a-007b-48f9-b084-9b25f9274022",
+          "order_index": 1,
+          "slug": "01-what-makes-java-enterprise",
+          "title": "What Makes Java Enterprise?"
+        },
+        {
+          "content_file": "lessons/01-advanced-java-toolchain-and-compatibility.json",
+          "description": "A production repository declares its Java toolchain instead of depending on a developer's default JDK. Use Java 25 LTS for course examples. Spring Boot, Jakarta EE, Maven, Gradle, Hibernate, and database drivers each publish their own supported Java ranges; record those ranges in the README and CI configuration. Pin compatible dependency versions, run tests in CI, and avoid copying a version from an unrelated tutorial.",
+          "id": "f5365865-57e3-41d9-a622-df724b26c190",
+          "order_index": 2,
+          "slug": "01-advanced-java-toolchain-and-compatibility",
+          "title": "Advanced Java Toolchain and Compatibility"
+        },
+        {
+          "content_file": "lessons/01-layered-architecture-and-dependency-direction.json",
+          "description": "A layered design is useful when dependencies point toward stable business rules. Controllers translate transport data into commands. Application services coordinate a use case. Domain objects protect invariants. Repositories and clients are interfaces owned by the inner layer, with infrastructure implementations outside it. This makes tests faster and keeps framework details from becoming business rules.",
+          "id": "b5105a4c-b825-41b4-bf86-8ad42b883186",
+          "order_index": 3,
+          "slug": "01-layered-architecture-and-dependency-direction",
+          "title": "Layered Architecture and Dependency Direction"
+        },
+        {
+          "content_file": "lessons/01-dependency-injection-and-configuration.json",
+          "description": "Dependency injection supplies a class with the collaborators it needs rather than constructing global services inside the class. Configuration is externalized and validated at startup. Never place passwords or tokens in source code. In Spring, constructor injection is the default choice because required dependencies are visible and immutable.",
+          "id": "cb855c17-325f-4838-9a8c-1be1e5d18461",
+          "order_index": 4,
+          "slug": "01-dependency-injection-and-configuration",
+          "title": "Dependency Injection and Configuration"
+        },
+        {
+          "content_file": "lessons/01-transactions-and-failure-boundaries.json",
+          "description": "A transaction groups changes that must succeed or fail together. Keep transaction boundaries around a use case, not around every individual statement. Handle constraint violations and timeouts deliberately, and distinguish a business rejection from an infrastructure outage. A retry is safe only when the operation is idempotent or has a reliable idempotency key.",
+          "id": "227cc05b-78bf-4a64-a433-801938d06270",
+          "order_index": 5,
+          "slug": "01-transactions-and-failure-boundaries",
+          "title": "Transactions and Failure Boundaries"
+        },
+        {
+          "content_file": "lessons/01-secure-enterprise-api-boundaries.json",
+          "description": "An API boundary validates shape and size before application logic. Authentication identifies a caller; authorization checks whether that caller may perform the action. Return stable error codes without stack traces, secrets, SQL, or internal topology. Apply least privilege, request limits, audit events, and parameterized queries at the boundary where they belong.",
+          "id": "171e09a4-d7d0-453d-910e-9209804aca0a",
+          "order_index": 6,
+          "slug": "01-secure-enterprise-api-boundaries",
+          "title": "Secure Enterprise API Boundaries"
+        },
+        {
+          "content_file": "lessons/01-module-1-enterprise-architecture-assessment.json",
+          "description": "A reliable enterprise service has a documented boundary, a declared Java toolchain, explicit dependencies, controlled transactions, safe API errors, tests, and operational signals. Before adding a framework, write the use case, data ownership, failure modes, security rules, and compatibility matrix. This assessment prepares you for the Spring, persistence, messaging, and deployment modules.",
+          "id": "85839870-6824-4f66-9f18-174b6e555b28",
+          "order_index": 7,
+          "slug": "01-module-1-enterprise-architecture-assessment",
+          "title": "Module 1 Enterprise Architecture Assessment"
+        }
+      ],
+      "order_index": 1,
+      "title": "Advanced Java Overview",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Master professional object-oriented design, SOLID principles, composition, inheritance, polymorphism, design patterns, domain modeling, refactoring, and maintainable Java architecture.",
+      "description_mm": "",
+      "id": "abfd9337-ad57-48b0-bd13-73bf374af24d",
+      "learning_objectives": "Design encapsulated classes|Protect domain invariants|Apply immutability and polymorphism|Use composition and SOLID|Implement patterns|Build a testable enrollment domain",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/02-advanced-oop-with-solid.json",
+          "description": "A Student and Course model must reject invalid identity, protect enrollment state, and make equality safe for collections.",
+          "id": "2a8f3aed-9f2c-45c7-9890-7dc14003a898",
+          "order_index": 1,
+          "slug": "02-advanced-oop-with-solid",
+          "title": "Advanced OOP with SOLID"
+        },
+        {
+          "content_file": "lessons/02-inheritance-and-polymorphism.json",
+          "description": "A polymorphic education account hierarchy should make valid substitutions explicit and keep subclasses from weakening their contracts.",
+          "id": "9e9bedbe-ab26-48d4-8c5a-eb39819bb146",
+          "order_index": 2,
+          "slug": "02-inheritance-and-polymorphism",
+          "title": "Inheritance and Polymorphism"
+        },
+        {
+          "content_file": "lessons/02-composition-over-inheritance.json",
+          "description": "Student enrollment behavior is assembled from profile, pricing, notification, and repository collaborators instead of a fragile superclass tree.",
+          "id": "20141640-de32-4900-837f-8fe83ba35c47",
+          "order_index": 3,
+          "slug": "02-composition-over-inheritance",
+          "title": "Composition over Inheritance"
+        },
+        {
+          "content_file": "lessons/02-solid-part-1-srp-and-ocp.json",
+          "description": "A registration service is split into validation, persistence, notification, and tuition policy so a new discount does not require editing a god class.",
+          "id": "2c59295a-ab56-4dbb-baac-2d6ca15d059c",
+          "order_index": 4,
+          "slug": "02-solid-part-1-srp-and-ocp",
+          "title": "SOLID Part 1: SRP and OCP"
+        },
+        {
+          "content_file": "lessons/02-solid-part-2-lsp-isp-and-dip.json",
+          "description": "Enrollment application code depends on a small repository port and accepts a fake implementation without knowing persistence details.",
+          "id": "bdb9c0de-1d76-4f8d-b26e-6f1962c640c3",
+          "order_index": 5,
+          "slug": "02-solid-part-2-lsp-isp-and-dip",
+          "title": "SOLID Part 2: LSP, ISP and DIP"
+        },
+        {
+          "content_file": "lessons/02-creational-design-patterns.json",
+          "description": "Factories and builders are useful when construction rules vary, but a direct constructor remains clearer for a small stable value object.",
+          "id": "405415f5-8af9-44f4-8347-aa23ea4f2380",
+          "order_index": 6,
+          "slug": "02-creational-design-patterns",
+          "title": "Creational Design Patterns"
+        },
+        {
+          "content_file": "lessons/02-behavioral-design-patterns.json",
+          "description": "Tuition pricing, enrollment events, commands, and lifecycle transitions vary independently while the application service remains stable.",
+          "id": "8d9cbd3a-2a6f-4544-b865-09016bb09e74",
+          "order_index": 7,
+          "slug": "02-behavioral-design-patterns",
+          "title": "Behavioral Design Patterns"
+        },
+        {
+          "content_file": "lessons/02-structural-design-patterns.json",
+          "description": "External student APIs and legacy notification clients are wrapped behind stable ports, while decorators add logging without changing the core service.",
+          "id": "26fbd5b7-bb5f-4bbe-8543-c33c8ff6927b",
+          "order_index": 8,
+          "slug": "02-structural-design-patterns",
+          "title": "Structural Design Patterns"
+        },
+        {
+          "content_file": "lessons/02-domain-modeling.json",
+          "description": "Enrollment is modeled as an aggregate with protected invariants, value objects, a repository port, a domain event, and an application service.",
+          "id": "5dae6cff-fbc3-4891-956e-a5357020a692",
+          "order_index": 9,
+          "slug": "02-domain-modeling",
+          "title": "Domain Modeling"
+        },
+        {
+          "content_file": "lessons/02-refactoring-and-testing.json",
+          "description": "A legacy enrollment service is improved in small behavior-preserving steps, with tests guarding invariants before each structural change.",
+          "id": "9518d7ea-46fe-4d7b-bcf3-83b9821719ee",
+          "order_index": 10,
+          "slug": "02-refactoring-and-testing",
+          "title": "Refactoring and Testing"
+        }
+      ],
+      "order_index": 2,
+      "title": "Advanced OOP & Design Principles",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for type-safe data transformations.",
+      "description_mm": "",
+      "id": "b3f395cf-8ed1-452a-b322-a837b61d3bb6",
+      "learning_objectives": "Explain type-safe data transformations|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/03-collections-and-stream-pipelines-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for Collections and Stream Pipelines. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "cae18997-37ca-41b8-9426-94e996ddd147",
+          "order_index": 1,
+          "slug": "03-collections-and-stream-pipelines-core-concepts",
+          "title": "Collections and Stream Pipelines: Core Concepts"
+        },
+        {
+          "content_file": "lessons/03-collections-and-stream-pipelines-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for Collections and Stream Pipelines. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "1e13b477-9833-4791-99bf-cb9315e2e518",
+          "order_index": 2,
+          "slug": "03-collections-and-stream-pipelines-implementation-patterns",
+          "title": "Collections and Stream Pipelines: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/03-collections-and-stream-pipelines-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for Collections and Stream Pipelines. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "3506042c-34dc-44d1-b1cd-662abf1f190f",
+          "order_index": 3,
+          "slug": "03-collections-and-stream-pipelines-failure-security-and-operations",
+          "title": "Collections and Stream Pipelines: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/03-collections-and-stream-pipelines-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for Collections and Stream Pipelines. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "818bce4a-cf02-4442-9785-c5f6385fb5d5",
+          "order_index": 4,
+          "slug": "03-collections-and-stream-pipelines-architecture-workshop",
+          "title": "Collections and Stream Pipelines: Architecture Workshop"
+        }
+      ],
+      "order_index": 3,
+      "title": "Generics, Collections & Streams",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for pure functions and side-effect boundaries.",
+      "description_mm": "",
+      "id": "255c999a-14b4-45b6-8414-980e2a8eece2",
+      "learning_objectives": "Explain pure functions and side-effect boundaries|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/04-functional-composition-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for Functional Composition. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "e613c84c-305b-4513-80bb-038bb8a8040f",
+          "order_index": 1,
+          "slug": "04-functional-composition-core-concepts",
+          "title": "Functional Composition: Core Concepts"
+        },
+        {
+          "content_file": "lessons/04-functional-composition-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for Functional Composition. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "5bbba6ea-c0a3-41af-9f1f-7b53a8f6d80c",
+          "order_index": 2,
+          "slug": "04-functional-composition-implementation-patterns",
+          "title": "Functional Composition: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/04-functional-composition-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for Functional Composition. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "3bb2828c-6730-4eb4-a727-2860ca8bb9b4",
+          "order_index": 3,
+          "slug": "04-functional-composition-failure-security-and-operations",
+          "title": "Functional Composition: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/04-functional-composition-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for Functional Composition. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "04727b75-fdd3-467c-a08d-cb2893a14e33",
+          "order_index": 4,
+          "slug": "04-functional-composition-architecture-workshop",
+          "title": "Functional Composition: Architecture Workshop"
+        }
+      ],
+      "order_index": 4,
+      "title": "Functional Programming in Java",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for bounded concurrent work.",
+      "description_mm": "",
+      "id": "9fc637a5-210f-4ae2-988e-5809ef544a1d",
+      "learning_objectives": "Explain bounded concurrent work|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/05-virtual-threads-and-structured-concurrency-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for Virtual Threads and Structured Concurrency. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "1d890112-9a7c-4fce-bcf3-4065eaaa707b",
+          "order_index": 1,
+          "slug": "05-virtual-threads-and-structured-concurrency-core-concepts",
+          "title": "Virtual Threads and Structured Concurrency: Core Concepts"
+        },
+        {
+          "content_file": "lessons/05-virtual-threads-and-structured-concurrency-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for Virtual Threads and Structured Concurrency. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "506707c2-fd4b-417f-a2d3-5c841ab3d4a7",
+          "order_index": 2,
+          "slug": "05-virtual-threads-and-structured-concurrency-implementation-patterns",
+          "title": "Virtual Threads and Structured Concurrency: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/05-virtual-threads-and-structured-concurrency-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for Virtual Threads and Structured Concurrency. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "ca07bfdc-f2f2-499b-afb2-49cc42819df4",
+          "order_index": 3,
+          "slug": "05-virtual-threads-and-structured-concurrency-failure-security-and-operations",
+          "title": "Virtual Threads and Structured Concurrency: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/05-virtual-threads-and-structured-concurrency-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for Virtual Threads and Structured Concurrency. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "92d3a1d2-ac14-43b8-905f-8ba384dea560",
+          "order_index": 4,
+          "slug": "05-virtual-threads-and-structured-concurrency-architecture-workshop",
+          "title": "Virtual Threads and Structured Concurrency: Architecture Workshop"
+        }
+      ],
+      "order_index": 5,
+      "title": "Concurrency & Virtual Threads",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for heap, allocation, and latency measurement.",
+      "description_mm": "",
+      "id": "d400b5c8-7852-4f7d-8ff8-790231c1232c",
+      "learning_objectives": "Explain heap, allocation, and latency measurement|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/06-jvm-profiling-basics-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for JVM Profiling Basics. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "e6901481-b4c0-4de2-a780-c3956eded62e",
+          "order_index": 1,
+          "slug": "06-jvm-profiling-basics-core-concepts",
+          "title": "JVM Profiling Basics: Core Concepts"
+        },
+        {
+          "content_file": "lessons/06-jvm-profiling-basics-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for JVM Profiling Basics. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "852231cf-fea9-4deb-9ce9-6f8cf0536a18",
+          "order_index": 2,
+          "slug": "06-jvm-profiling-basics-implementation-patterns",
+          "title": "JVM Profiling Basics: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/06-jvm-profiling-basics-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for JVM Profiling Basics. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "3bc8f51c-f103-4898-ac84-bc48d8686fdf",
+          "order_index": 3,
+          "slug": "06-jvm-profiling-basics-failure-security-and-operations",
+          "title": "JVM Profiling Basics: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/06-jvm-profiling-basics-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for JVM Profiling Basics. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "6a5ea245-f74e-4045-8170-2732ef05e9ed",
+          "order_index": 4,
+          "slug": "06-jvm-profiling-basics-architecture-workshop",
+          "title": "JVM Profiling Basics: Architecture Workshop"
+        }
+      ],
+      "order_index": 6,
+      "title": "JVM Internals & Performance",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for declared toolchains and modules.",
+      "description_mm": "",
+      "id": "674391ad-9346-42c1-8b8f-076bdabda0b0",
+      "learning_objectives": "Explain declared toolchains and modules|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/07-reproducible-maven-and-gradle-builds-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for Reproducible Maven and Gradle Builds. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "c649bf37-b715-456b-966f-2ac39a0ef6cd",
+          "order_index": 1,
+          "slug": "07-reproducible-maven-and-gradle-builds-core-concepts",
+          "title": "Reproducible Maven and Gradle Builds: Core Concepts"
+        },
+        {
+          "content_file": "lessons/07-reproducible-maven-and-gradle-builds-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for Reproducible Maven and Gradle Builds. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "be0a67c7-830c-4477-8ada-cef2a5a3e4bc",
+          "order_index": 2,
+          "slug": "07-reproducible-maven-and-gradle-builds-implementation-patterns",
+          "title": "Reproducible Maven and Gradle Builds: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/07-reproducible-maven-and-gradle-builds-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for Reproducible Maven and Gradle Builds. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "2ed04c1a-e74b-4c83-b5ef-68fe7c7287b0",
+          "order_index": 3,
+          "slug": "07-reproducible-maven-and-gradle-builds-failure-security-and-operations",
+          "title": "Reproducible Maven and Gradle Builds: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/07-reproducible-maven-and-gradle-builds-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for Reproducible Maven and Gradle Builds. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "dd1ae17a-e71f-4707-9b61-8fb86c86546d",
+          "order_index": 4,
+          "slug": "07-reproducible-maven-and-gradle-builds-architecture-workshop",
+          "title": "Reproducible Maven and Gradle Builds: Architecture Workshop"
+        }
+      ],
+      "order_index": 7,
+      "title": "Maven, Gradle & Modular Projects",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for unit boundaries and test doubles.",
+      "description_mm": "",
+      "id": "f3e1ae97-89ef-4b59-ad31-acff104fcf4a",
+      "learning_objectives": "Explain unit boundaries and test doubles|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/08-junit-mockito-and-test-design-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for JUnit, Mockito, and Test Design. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "a91eb8b8-68ec-4edd-8144-49151e303674",
+          "order_index": 1,
+          "slug": "08-junit-mockito-and-test-design-core-concepts",
+          "title": "JUnit, Mockito, and Test Design: Core Concepts"
+        },
+        {
+          "content_file": "lessons/08-junit-mockito-and-test-design-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for JUnit, Mockito, and Test Design. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "1b028fcc-bf93-4f22-a6bb-19bd03ed950d",
+          "order_index": 2,
+          "slug": "08-junit-mockito-and-test-design-implementation-patterns",
+          "title": "JUnit, Mockito, and Test Design: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/08-junit-mockito-and-test-design-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for JUnit, Mockito, and Test Design. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "adb52088-6c55-4dc8-abe8-4fedcb11a572",
+          "order_index": 3,
+          "slug": "08-junit-mockito-and-test-design-failure-security-and-operations",
+          "title": "JUnit, Mockito, and Test Design: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/08-junit-mockito-and-test-design-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for JUnit, Mockito, and Test Design. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "01701f97-5cbe-4f00-b0d3-5734c47979a6",
+          "order_index": 4,
+          "slug": "08-junit-mockito-and-test-design-architecture-workshop",
+          "title": "JUnit, Mockito, and Test Design: Architecture Workshop"
+        }
+      ],
+      "order_index": 8,
+      "title": "Testing with JUnit & Mockito",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for parameterized SQL and transaction scope.",
+      "description_mm": "",
+      "id": "d8b88dd9-d3fe-442b-92d3-3f205894a48d",
+      "learning_objectives": "Explain parameterized SQL and transaction scope|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/09-jdbc-transactions-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for JDBC Transactions. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "39f270f8-7777-44cc-a3df-2e8859175d86",
+          "order_index": 1,
+          "slug": "09-jdbc-transactions-core-concepts",
+          "title": "JDBC Transactions: Core Concepts"
+        },
+        {
+          "content_file": "lessons/09-jdbc-transactions-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for JDBC Transactions. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "404863ed-6190-4190-bb66-2f69ec561e44",
+          "order_index": 2,
+          "slug": "09-jdbc-transactions-implementation-patterns",
+          "title": "JDBC Transactions: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/09-jdbc-transactions-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for JDBC Transactions. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "7afbb390-4154-4170-ac30-03ac0046edc7",
+          "order_index": 3,
+          "slug": "09-jdbc-transactions-failure-security-and-operations",
+          "title": "JDBC Transactions: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/09-jdbc-transactions-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for JDBC Transactions. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "3b24e436-41bc-4a17-bd1f-46899d8004e5",
+          "order_index": 4,
+          "slug": "09-jdbc-transactions-architecture-workshop",
+          "title": "JDBC Transactions: Architecture Workshop"
+        }
+      ],
+      "order_index": 9,
+      "title": "JDBC & Database Transactions",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for HTTP filters and request boundaries.",
+      "description_mm": "",
+      "id": "6b36614e-cea0-4d8c-a006-f10b9a9daa89",
+      "learning_objectives": "Explain HTTP filters and request boundaries|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/10-servlet-request-lifecycle-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for Servlet Request Lifecycle. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "4d4fd0e3-fdac-4948-bd11-7824a6482145",
+          "order_index": 1,
+          "slug": "10-servlet-request-lifecycle-core-concepts",
+          "title": "Servlet Request Lifecycle: Core Concepts"
+        },
+        {
+          "content_file": "lessons/10-servlet-request-lifecycle-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for Servlet Request Lifecycle. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "5f81d246-dbc0-452d-aa2c-d99bb7c54b0e",
+          "order_index": 2,
+          "slug": "10-servlet-request-lifecycle-implementation-patterns",
+          "title": "Servlet Request Lifecycle: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/10-servlet-request-lifecycle-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for Servlet Request Lifecycle. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "f7a18f85-5f1c-4132-a00b-ea954e9f5b77",
+          "order_index": 3,
+          "slug": "10-servlet-request-lifecycle-failure-security-and-operations",
+          "title": "Servlet Request Lifecycle: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/10-servlet-request-lifecycle-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for Servlet Request Lifecycle. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "baff09a7-0f00-4a77-8c70-119dc388a144",
+          "order_index": 4,
+          "slug": "10-servlet-request-lifecycle-architecture-workshop",
+          "title": "Servlet Request Lifecycle: Architecture Workshop"
+        }
+      ],
+      "order_index": 10,
+      "title": "Jakarta Servlet Fundamentals",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for entities, mappings, and transaction safety.",
+      "description_mm": "",
+      "id": "df4536ca-e7f2-487a-9cbd-472aab8506e2",
+      "learning_objectives": "Explain entities, mappings, and transaction safety|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/11-jpa-persistence-context-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for JPA Persistence Context. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "badccaf1-912c-4482-9daf-e608b88f3520",
+          "order_index": 1,
+          "slug": "11-jpa-persistence-context-core-concepts",
+          "title": "JPA Persistence Context: Core Concepts"
+        },
+        {
+          "content_file": "lessons/11-jpa-persistence-context-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for JPA Persistence Context. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "604d5880-114a-4888-be35-ca0eb101b4e1",
+          "order_index": 2,
+          "slug": "11-jpa-persistence-context-implementation-patterns",
+          "title": "JPA Persistence Context: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/11-jpa-persistence-context-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for JPA Persistence Context. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "2b1c5640-347f-4df7-baa0-a277f13cad6e",
+          "order_index": 3,
+          "slug": "11-jpa-persistence-context-failure-security-and-operations",
+          "title": "JPA Persistence Context: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/11-jpa-persistence-context-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for JPA Persistence Context. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "53fc458e-fcd4-423b-9069-e6f9086e784c",
+          "order_index": 4,
+          "slug": "11-jpa-persistence-context-architecture-workshop",
+          "title": "JPA Persistence Context: Architecture Workshop"
+        }
+      ],
+      "order_index": 11,
+      "title": "Jakarta Persistence & Hibernate",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for ports, adapters, and use cases.",
+      "description_mm": "",
+      "id": "2d9a3300-83bb-482b-84a1-1290675935aa",
+      "learning_objectives": "Explain ports, adapters, and use cases|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/12-enterprise-architecture-patterns-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for Enterprise Architecture Patterns. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "26efe21f-99e5-4722-9b42-d7ea08edc2f8",
+          "order_index": 1,
+          "slug": "12-enterprise-architecture-patterns-core-concepts",
+          "title": "Enterprise Architecture Patterns: Core Concepts"
+        },
+        {
+          "content_file": "lessons/12-enterprise-architecture-patterns-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for Enterprise Architecture Patterns. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "89470bcf-3390-47d5-971e-412842286f9f",
+          "order_index": 2,
+          "slug": "12-enterprise-architecture-patterns-implementation-patterns",
+          "title": "Enterprise Architecture Patterns: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/12-enterprise-architecture-patterns-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for Enterprise Architecture Patterns. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "3909b1ed-fab8-47ec-853c-cbe674d581d9",
+          "order_index": 3,
+          "slug": "12-enterprise-architecture-patterns-failure-security-and-operations",
+          "title": "Enterprise Architecture Patterns: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/12-enterprise-architecture-patterns-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for Enterprise Architecture Patterns. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "25a4d2a2-809b-4a8f-8f36-24279eef4ba4",
+          "order_index": 4,
+          "slug": "12-enterprise-architecture-patterns-architecture-workshop",
+          "title": "Enterprise Architecture Patterns: Architecture Workshop"
+        }
+      ],
+      "order_index": 12,
+      "title": "Enterprise Architecture Patterns",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for beans and constructor injection.",
+      "description_mm": "",
+      "id": "aa756674-3afa-4659-baae-bb25dce89fd5",
+      "learning_objectives": "Explain beans and constructor injection|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/13-spring-dependency-injection-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for Spring Dependency Injection. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "38bfa0ec-147a-49fd-a52f-2c6e9151e31c",
+          "order_index": 1,
+          "slug": "13-spring-dependency-injection-core-concepts",
+          "title": "Spring Dependency Injection: Core Concepts"
+        },
+        {
+          "content_file": "lessons/13-spring-dependency-injection-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for Spring Dependency Injection. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "7ad57b29-6928-4fd3-8dea-49642069a11b",
+          "order_index": 2,
+          "slug": "13-spring-dependency-injection-implementation-patterns",
+          "title": "Spring Dependency Injection: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/13-spring-dependency-injection-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for Spring Dependency Injection. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "799c1f3f-3ee7-4cfd-93d4-d8598be513cd",
+          "order_index": 3,
+          "slug": "13-spring-dependency-injection-failure-security-and-operations",
+          "title": "Spring Dependency Injection: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/13-spring-dependency-injection-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for Spring Dependency Injection. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "2cbcef17-a671-4c1e-9592-29066792ac3a",
+          "order_index": 4,
+          "slug": "13-spring-dependency-injection-architecture-workshop",
+          "title": "Spring Dependency Injection: Architecture Workshop"
+        }
+      ],
+      "order_index": 13,
+      "title": "Spring Core & Dependency Injection",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for profiles, health, and startup validation.",
+      "description_mm": "",
+      "id": "aa80e36a-06a9-4e6d-bb86-473e9b5de115",
+      "learning_objectives": "Explain profiles, health, and startup validation|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/14-spring-boot-configuration-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for Spring Boot Configuration. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "66330b48-86ac-4e59-842b-e73244559abc",
+          "order_index": 1,
+          "slug": "14-spring-boot-configuration-core-concepts",
+          "title": "Spring Boot Configuration: Core Concepts"
+        },
+        {
+          "content_file": "lessons/14-spring-boot-configuration-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for Spring Boot Configuration. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "507fdf71-cdb2-4fc7-8db9-54615ac120e1",
+          "order_index": 2,
+          "slug": "14-spring-boot-configuration-implementation-patterns",
+          "title": "Spring Boot Configuration: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/14-spring-boot-configuration-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for Spring Boot Configuration. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "067f9d52-31ce-48b3-8d3b-fb37d3314a19",
+          "order_index": 3,
+          "slug": "14-spring-boot-configuration-failure-security-and-operations",
+          "title": "Spring Boot Configuration: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/14-spring-boot-configuration-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for Spring Boot Configuration. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "6a9cc82d-24b1-4702-8e72-06b97fa4fad2",
+          "order_index": 4,
+          "slug": "14-spring-boot-configuration-architecture-workshop",
+          "title": "Spring Boot Configuration: Architecture Workshop"
+        }
+      ],
+      "order_index": 14,
+      "title": "Spring Boot Fundamentals",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for HTTP contracts and validation.",
+      "description_mm": "",
+      "id": "1f2fb2d1-c0af-47fc-a678-4dfc1af34625",
+      "learning_objectives": "Explain HTTP contracts and validation|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/15-rest-resources-and-errors-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for REST Resources and Errors. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "6815b135-e387-449f-82d1-9038e551e361",
+          "order_index": 1,
+          "slug": "15-rest-resources-and-errors-core-concepts",
+          "title": "REST Resources and Errors: Core Concepts"
+        },
+        {
+          "content_file": "lessons/15-rest-resources-and-errors-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for REST Resources and Errors. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "90e7a160-3cc0-438b-a783-a3a5c92b9a4a",
+          "order_index": 2,
+          "slug": "15-rest-resources-and-errors-implementation-patterns",
+          "title": "REST Resources and Errors: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/15-rest-resources-and-errors-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for REST Resources and Errors. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "72ee0308-7ad9-442f-b91e-ce3e6655a1b4",
+          "order_index": 3,
+          "slug": "15-rest-resources-and-errors-failure-security-and-operations",
+          "title": "REST Resources and Errors: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/15-rest-resources-and-errors-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for REST Resources and Errors. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "5ca1e0dd-58a1-439e-89b9-b19b6a31a83d",
+          "order_index": 4,
+          "slug": "15-rest-resources-and-errors-architecture-workshop",
+          "title": "REST Resources and Errors: Architecture Workshop"
+        }
+      ],
+      "order_index": 15,
+      "title": "REST API Development",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for repositories and migrations.",
+      "description_mm": "",
+      "id": "546d54ec-f651-4732-945f-d38256ef639f",
+      "learning_objectives": "Explain repositories and migrations|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/16-spring-data-with-postgresql-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for Spring Data with PostgreSQL. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "2443281d-13c5-4357-a228-8fa49020caac",
+          "order_index": 1,
+          "slug": "16-spring-data-with-postgresql-core-concepts",
+          "title": "Spring Data with PostgreSQL: Core Concepts"
+        },
+        {
+          "content_file": "lessons/16-spring-data-with-postgresql-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for Spring Data with PostgreSQL. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "dbcb6117-3236-4640-a11e-e575af2aff0f",
+          "order_index": 2,
+          "slug": "16-spring-data-with-postgresql-implementation-patterns",
+          "title": "Spring Data with PostgreSQL: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/16-spring-data-with-postgresql-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for Spring Data with PostgreSQL. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "38c63a92-286f-4652-9325-be28bbb628be",
+          "order_index": 3,
+          "slug": "16-spring-data-with-postgresql-failure-security-and-operations",
+          "title": "Spring Data with PostgreSQL: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/16-spring-data-with-postgresql-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for Spring Data with PostgreSQL. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "80690f46-e2ca-4f17-a85b-775396050fc5",
+          "order_index": 4,
+          "slug": "16-spring-data-with-postgresql-architecture-workshop",
+          "title": "Spring Data with PostgreSQL: Architecture Workshop"
+        }
+      ],
+      "order_index": 16,
+      "title": "Spring Data JPA & PostgreSQL",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for authentication and least privilege.",
+      "description_mm": "",
+      "id": "9ef27992-2fc9-4a1c-a2c7-3b24bee27a4c",
+      "learning_objectives": "Explain authentication and least privilege|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/17-spring-security-authorization-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for Spring Security Authorization. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "4a7dd588-2eae-44c6-8866-bdc9cfdec58f",
+          "order_index": 1,
+          "slug": "17-spring-security-authorization-core-concepts",
+          "title": "Spring Security Authorization: Core Concepts"
+        },
+        {
+          "content_file": "lessons/17-spring-security-authorization-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for Spring Security Authorization. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "b976e07e-3830-4f0a-8f6b-bc1337365b6f",
+          "order_index": 2,
+          "slug": "17-spring-security-authorization-implementation-patterns",
+          "title": "Spring Security Authorization: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/17-spring-security-authorization-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for Spring Security Authorization. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "1f9c69e7-f448-4285-9f51-7a3902351144",
+          "order_index": 3,
+          "slug": "17-spring-security-authorization-failure-security-and-operations",
+          "title": "Spring Security Authorization: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/17-spring-security-authorization-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for Spring Security Authorization. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "594a8a91-de53-4d94-aac1-a7c345ddfc14",
+          "order_index": 4,
+          "slug": "17-spring-security-authorization-architecture-workshop",
+          "title": "Spring Security Authorization: Architecture Workshop"
+        }
+      ],
+      "order_index": 17,
+      "title": "Spring Security Fundamentals",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for token validation and audience checks.",
+      "description_mm": "",
+      "id": "16067d75-9833-4cb6-97c0-3f03cf0ff819",
+      "learning_objectives": "Explain token validation and audience checks|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/18-oauth2-oidc-and-jwt-boundaries-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for OAuth2, OIDC, and JWT Boundaries. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "b71b328e-65bd-49f3-b417-2e8c43d29537",
+          "order_index": 1,
+          "slug": "18-oauth2-oidc-and-jwt-boundaries-core-concepts",
+          "title": "OAuth2, OIDC, and JWT Boundaries: Core Concepts"
+        },
+        {
+          "content_file": "lessons/18-oauth2-oidc-and-jwt-boundaries-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for OAuth2, OIDC, and JWT Boundaries. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "724b2509-6d1d-4614-9a59-ff07e8df9af6",
+          "order_index": 2,
+          "slug": "18-oauth2-oidc-and-jwt-boundaries-implementation-patterns",
+          "title": "OAuth2, OIDC, and JWT Boundaries: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/18-oauth2-oidc-and-jwt-boundaries-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for OAuth2, OIDC, and JWT Boundaries. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "c769b5b6-8686-4a03-849f-c7bbe67effcf",
+          "order_index": 3,
+          "slug": "18-oauth2-oidc-and-jwt-boundaries-failure-security-and-operations",
+          "title": "OAuth2, OIDC, and JWT Boundaries: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/18-oauth2-oidc-and-jwt-boundaries-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for OAuth2, OIDC, and JWT Boundaries. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "a6c8fd4e-8d98-4893-a40c-0d563e9fd833",
+          "order_index": 4,
+          "slug": "18-oauth2-oidc-and-jwt-boundaries-architecture-workshop",
+          "title": "OAuth2, OIDC, and JWT Boundaries: Architecture Workshop"
+        }
+      ],
+      "order_index": 18,
+      "title": "OAuth2, OIDC & JWT",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for TTL, invalidation, and stale data.",
+      "description_mm": "",
+      "id": "10263981-ea58-4528-a125-0160515c09c3",
+      "learning_objectives": "Explain TTL, invalidation, and stale data|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/19-redis-cache-safety-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for Redis Cache Safety. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "4bdf79ba-762e-46d4-9cea-e8495dfa95e0",
+          "order_index": 1,
+          "slug": "19-redis-cache-safety-core-concepts",
+          "title": "Redis Cache Safety: Core Concepts"
+        },
+        {
+          "content_file": "lessons/19-redis-cache-safety-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for Redis Cache Safety. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "a50284e6-85b7-422c-ab4f-3e1c7013d783",
+          "order_index": 2,
+          "slug": "19-redis-cache-safety-implementation-patterns",
+          "title": "Redis Cache Safety: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/19-redis-cache-safety-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for Redis Cache Safety. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "d4832115-036d-45ff-8308-9aabd3465995",
+          "order_index": 3,
+          "slug": "19-redis-cache-safety-failure-security-and-operations",
+          "title": "Redis Cache Safety: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/19-redis-cache-safety-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for Redis Cache Safety. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "425d1fc3-cdb0-4b77-9839-53c8b8ff6a77",
+          "order_index": 4,
+          "slug": "19-redis-cache-safety-architecture-workshop",
+          "title": "Redis Cache Safety: Architecture Workshop"
+        }
+      ],
+      "order_index": 19,
+      "title": "Redis & Caching Strategies",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for offsets, retries, and idempotency.",
+      "description_mm": "",
+      "id": "c2501f51-544b-46a6-a491-e9f58febc2b7",
+      "learning_objectives": "Explain offsets, retries, and idempotency|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/20-kafka-consumer-reliability-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for Kafka Consumer Reliability. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "9c5e0a56-922c-480c-9a4c-5dd679ca8aee",
+          "order_index": 1,
+          "slug": "20-kafka-consumer-reliability-core-concepts",
+          "title": "Kafka Consumer Reliability: Core Concepts"
+        },
+        {
+          "content_file": "lessons/20-kafka-consumer-reliability-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for Kafka Consumer Reliability. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "0ff74477-25eb-4095-97d4-4bf822f78695",
+          "order_index": 2,
+          "slug": "20-kafka-consumer-reliability-implementation-patterns",
+          "title": "Kafka Consumer Reliability: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/20-kafka-consumer-reliability-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for Kafka Consumer Reliability. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "de79f2be-6ead-4169-8912-7fa4d9822c3a",
+          "order_index": 3,
+          "slug": "20-kafka-consumer-reliability-failure-security-and-operations",
+          "title": "Kafka Consumer Reliability: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/20-kafka-consumer-reliability-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for Kafka Consumer Reliability. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "ea3aa09e-caac-4782-b868-6fd91c4c9d0a",
+          "order_index": 4,
+          "slug": "20-kafka-consumer-reliability-architecture-workshop",
+          "title": "Kafka Consumer Reliability: Architecture Workshop"
+        }
+      ],
+      "order_index": 20,
+      "title": "Messaging with Kafka",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for service ownership and contracts.",
+      "description_mm": "",
+      "id": "2227cc61-4956-4377-84d1-ad26e9a78013",
+      "learning_objectives": "Explain service ownership and contracts|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/21-microservice-boundaries-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for Microservice Boundaries. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "aedeb084-e049-402f-86d9-9212aacfc9af",
+          "order_index": 1,
+          "slug": "21-microservice-boundaries-core-concepts",
+          "title": "Microservice Boundaries: Core Concepts"
+        },
+        {
+          "content_file": "lessons/21-microservice-boundaries-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for Microservice Boundaries. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "11081b50-c2b9-44a7-bab9-f7e8e0ece2e5",
+          "order_index": 2,
+          "slug": "21-microservice-boundaries-implementation-patterns",
+          "title": "Microservice Boundaries: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/21-microservice-boundaries-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for Microservice Boundaries. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "a85ae5bd-c9e4-4674-9ac9-666c8f775be0",
+          "order_index": 3,
+          "slug": "21-microservice-boundaries-failure-security-and-operations",
+          "title": "Microservice Boundaries: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/21-microservice-boundaries-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for Microservice Boundaries. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "7e23a973-8f96-419a-b540-a313418d0e7f",
+          "order_index": 4,
+          "slug": "21-microservice-boundaries-architecture-workshop",
+          "title": "Microservice Boundaries: Architecture Workshop"
+        }
+      ],
+      "order_index": 21,
+      "title": "Microservices Architecture",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for timeouts, retries, and circuit breakers.",
+      "description_mm": "",
+      "id": "f0d43a26-7c9d-4dd9-9bd6-61c75c1ca5c4",
+      "learning_objectives": "Explain timeouts, retries, and circuit breakers|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/22-resilience-patterns-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for Resilience Patterns. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "dfcb7576-3719-4da2-9f25-94e153c82f38",
+          "order_index": 1,
+          "slug": "22-resilience-patterns-core-concepts",
+          "title": "Resilience Patterns: Core Concepts"
+        },
+        {
+          "content_file": "lessons/22-resilience-patterns-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for Resilience Patterns. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "dca445cb-fc20-4293-aba8-b04cb2ff327f",
+          "order_index": 2,
+          "slug": "22-resilience-patterns-implementation-patterns",
+          "title": "Resilience Patterns: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/22-resilience-patterns-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for Resilience Patterns. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "bd119268-88f9-4f9e-b103-83fcea88479a",
+          "order_index": 3,
+          "slug": "22-resilience-patterns-failure-security-and-operations",
+          "title": "Resilience Patterns: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/22-resilience-patterns-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for Resilience Patterns. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "bdf5e8bc-10ec-464e-a52c-c73805be84da",
+          "order_index": 4,
+          "slug": "22-resilience-patterns-architecture-workshop",
+          "title": "Resilience Patterns: Architecture Workshop"
+        }
+      ],
+      "order_index": 22,
+      "title": "Service Communication & Resilience",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for events and eventual consistency.",
+      "description_mm": "",
+      "id": "7622197a-b453-4678-8dc0-8925e4ddff65",
+      "learning_objectives": "Explain events and eventual consistency|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/23-event-driven-workflows-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for Event-Driven Workflows. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "6aaed35f-b1a4-4452-8ee5-5dda30e90476",
+          "order_index": 1,
+          "slug": "23-event-driven-workflows-core-concepts",
+          "title": "Event-Driven Workflows: Core Concepts"
+        },
+        {
+          "content_file": "lessons/23-event-driven-workflows-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for Event-Driven Workflows. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "37f238ff-86aa-4965-828a-a781a209a428",
+          "order_index": 2,
+          "slug": "23-event-driven-workflows-implementation-patterns",
+          "title": "Event-Driven Workflows: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/23-event-driven-workflows-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for Event-Driven Workflows. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "f1c37a04-9f85-444f-8cee-423005adc422",
+          "order_index": 3,
+          "slug": "23-event-driven-workflows-failure-security-and-operations",
+          "title": "Event-Driven Workflows: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/23-event-driven-workflows-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for Event-Driven Workflows. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "a6214dcd-ece8-4b1b-8f02-a491d8daa27a",
+          "order_index": 4,
+          "slug": "23-event-driven-workflows-architecture-workshop",
+          "title": "Event-Driven Workflows: Architecture Workshop"
+        }
+      ],
+      "order_index": 23,
+      "title": "Event-Driven Architecture",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for distributed transaction alternatives.",
+      "description_mm": "",
+      "id": "ec0c48d0-a76b-408e-8808-3c463f200d95",
+      "learning_objectives": "Explain distributed transaction alternatives|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/24-sagas-and-compensation-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for Sagas and Compensation. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "dfc1d8eb-1b8f-4410-850a-95b93cda6166",
+          "order_index": 1,
+          "slug": "24-sagas-and-compensation-core-concepts",
+          "title": "Sagas and Compensation: Core Concepts"
+        },
+        {
+          "content_file": "lessons/24-sagas-and-compensation-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for Sagas and Compensation. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "0df6e5a6-669a-477d-9e35-d6bde62afa21",
+          "order_index": 2,
+          "slug": "24-sagas-and-compensation-implementation-patterns",
+          "title": "Sagas and Compensation: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/24-sagas-and-compensation-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for Sagas and Compensation. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "60550e0a-3dd3-45fd-9b76-d0f7c39a0833",
+          "order_index": 3,
+          "slug": "24-sagas-and-compensation-failure-security-and-operations",
+          "title": "Sagas and Compensation: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/24-sagas-and-compensation-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for Sagas and Compensation. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "772c163a-3034-4f32-96be-02b9ff8185c9",
+          "order_index": 4,
+          "slug": "24-sagas-and-compensation-architecture-workshop",
+          "title": "Sagas and Compensation: Architecture Workshop"
+        }
+      ],
+      "order_index": 24,
+      "title": "Distributed Transactions & Sagas",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for real dependency verification.",
+      "description_mm": "",
+      "id": "20291d0d-f5db-4d00-8370-1723ebff9048",
+      "learning_objectives": "Explain real dependency verification|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/25-testcontainers-integration-tests-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for Testcontainers Integration Tests. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "1d643ec6-3caa-4f21-a2dc-142eea9d598f",
+          "order_index": 1,
+          "slug": "25-testcontainers-integration-tests-core-concepts",
+          "title": "Testcontainers Integration Tests: Core Concepts"
+        },
+        {
+          "content_file": "lessons/25-testcontainers-integration-tests-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for Testcontainers Integration Tests. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "6ea46578-81c3-42a1-9ed2-9c02e456aa2e",
+          "order_index": 2,
+          "slug": "25-testcontainers-integration-tests-implementation-patterns",
+          "title": "Testcontainers Integration Tests: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/25-testcontainers-integration-tests-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for Testcontainers Integration Tests. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "d791c3a1-6bb8-4797-a740-5301315aa94b",
+          "order_index": 3,
+          "slug": "25-testcontainers-integration-tests-failure-security-and-operations",
+          "title": "Testcontainers Integration Tests: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/25-testcontainers-integration-tests-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for Testcontainers Integration Tests. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "d8ffc2f5-dfc8-4125-95bf-e349c84725af",
+          "order_index": 4,
+          "slug": "25-testcontainers-integration-tests-architecture-workshop",
+          "title": "Testcontainers Integration Tests: Architecture Workshop"
+        }
+      ],
+      "order_index": 25,
+      "title": "Advanced Testing & Testcontainers",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for correlation and sensitive-data redaction.",
+      "description_mm": "",
+      "id": "cc672e67-85bc-4eb3-9658-96e86e466bb9",
+      "learning_objectives": "Explain correlation and sensitive-data redaction|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/26-metrics-logs-and-traces-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for Metrics, Logs, and Traces. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "5eca0b5b-d08e-4fe1-973b-f244da421ea3",
+          "order_index": 1,
+          "slug": "26-metrics-logs-and-traces-core-concepts",
+          "title": "Metrics, Logs, and Traces: Core Concepts"
+        },
+        {
+          "content_file": "lessons/26-metrics-logs-and-traces-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for Metrics, Logs, and Traces. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "2d91b9ac-0a35-4395-8402-10548ec86c0c",
+          "order_index": 2,
+          "slug": "26-metrics-logs-and-traces-implementation-patterns",
+          "title": "Metrics, Logs, and Traces: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/26-metrics-logs-and-traces-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for Metrics, Logs, and Traces. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "47b01478-263f-4535-9694-9fb9766a108e",
+          "order_index": 3,
+          "slug": "26-metrics-logs-and-traces-failure-security-and-operations",
+          "title": "Metrics, Logs, and Traces: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/26-metrics-logs-and-traces-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for Metrics, Logs, and Traces. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "bf83e1f5-618b-477e-bd76-18635a695102",
+          "order_index": 4,
+          "slug": "26-metrics-logs-and-traces-architecture-workshop",
+          "title": "Metrics, Logs, and Traces: Architecture Workshop"
+        }
+      ],
+      "order_index": 26,
+      "title": "Logging, Metrics & Tracing",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for threat modeling and defensive controls.",
+      "description_mm": "",
+      "id": "2f306fbd-7567-4ac0-9c57-0a760a148c38",
+      "learning_objectives": "Explain threat modeling and defensive controls|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/27-owasp-api-security-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for OWASP API Security. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "63be97f9-db48-4eb7-9806-62b826049ce9",
+          "order_index": 1,
+          "slug": "27-owasp-api-security-core-concepts",
+          "title": "OWASP API Security: Core Concepts"
+        },
+        {
+          "content_file": "lessons/27-owasp-api-security-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for OWASP API Security. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "25e2ef2a-ff28-489a-bb8f-450c7ae035b8",
+          "order_index": 2,
+          "slug": "27-owasp-api-security-implementation-patterns",
+          "title": "OWASP API Security: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/27-owasp-api-security-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for OWASP API Security. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "ea1a9f4b-577f-4cc9-95a0-831a66049938",
+          "order_index": 3,
+          "slug": "27-owasp-api-security-failure-security-and-operations",
+          "title": "OWASP API Security: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/27-owasp-api-security-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for OWASP API Security. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "fea3871b-e7ce-4da5-87be-070560882516",
+          "order_index": 4,
+          "slug": "27-owasp-api-security-architecture-workshop",
+          "title": "OWASP API Security: Architecture Workshop"
+        }
+      ],
+      "order_index": 27,
+      "title": "Application Security & OWASP",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for small images and non-root execution.",
+      "description_mm": "",
+      "id": "390fbbec-c7ff-47a5-95a8-b7502a997853",
+      "learning_objectives": "Explain small images and non-root execution|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/28-containerized-java-services-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for Containerized Java Services. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "eeac1185-23f2-4883-a901-ba90575b3bb5",
+          "order_index": 1,
+          "slug": "28-containerized-java-services-core-concepts",
+          "title": "Containerized Java Services: Core Concepts"
+        },
+        {
+          "content_file": "lessons/28-containerized-java-services-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for Containerized Java Services. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "b0958f97-6484-46fc-a0ab-658bbcc908dd",
+          "order_index": 2,
+          "slug": "28-containerized-java-services-implementation-patterns",
+          "title": "Containerized Java Services: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/28-containerized-java-services-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for Containerized Java Services. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "5dd76c9a-94ed-403a-a79b-5282c08ec96c",
+          "order_index": 3,
+          "slug": "28-containerized-java-services-failure-security-and-operations",
+          "title": "Containerized Java Services: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/28-containerized-java-services-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for Containerized Java Services. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "82063f7a-57db-46c4-860f-a1033a0eb1f9",
+          "order_index": 4,
+          "slug": "28-containerized-java-services-architecture-workshop",
+          "title": "Containerized Java Services: Architecture Workshop"
+        }
+      ],
+      "order_index": 28,
+      "title": "Docker & Containerization",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for health probes and resource limits.",
+      "description_mm": "",
+      "id": "ddc09a7e-ed6a-49ec-be0c-b9c06d69bfd2",
+      "learning_objectives": "Explain health probes and resource limits|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/29-kubernetes-deployment-basics-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for Kubernetes Deployment Basics. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "5a59e20f-c068-4412-a882-dde75d1cfe46",
+          "order_index": 1,
+          "slug": "29-kubernetes-deployment-basics-core-concepts",
+          "title": "Kubernetes Deployment Basics: Core Concepts"
+        },
+        {
+          "content_file": "lessons/29-kubernetes-deployment-basics-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for Kubernetes Deployment Basics. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "005239bb-221f-468e-92af-367ce596e0ac",
+          "order_index": 2,
+          "slug": "29-kubernetes-deployment-basics-implementation-patterns",
+          "title": "Kubernetes Deployment Basics: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/29-kubernetes-deployment-basics-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for Kubernetes Deployment Basics. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "7d934065-2893-4ad0-823b-693614250d55",
+          "order_index": 3,
+          "slug": "29-kubernetes-deployment-basics-failure-security-and-operations",
+          "title": "Kubernetes Deployment Basics: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/29-kubernetes-deployment-basics-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for Kubernetes Deployment Basics. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "9090d44c-73f4-4008-abc9-43935a750d23",
+          "order_index": 4,
+          "slug": "29-kubernetes-deployment-basics-architecture-workshop",
+          "title": "Kubernetes Deployment Basics: Architecture Workshop"
+        }
+      ],
+      "order_index": 29,
+      "title": "Kubernetes & Cloud Fundamentals",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for quality gates and rollback.",
+      "description_mm": "",
+      "id": "b5ec1a7c-8f1d-404a-89e8-97dc18d353e1",
+      "learning_objectives": "Explain quality gates and rollback|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/30-ci-cd-release-safety-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for CI/CD Release Safety. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "afbc8f32-7d7c-4703-bcd5-3ad8971f830f",
+          "order_index": 1,
+          "slug": "30-ci-cd-release-safety-core-concepts",
+          "title": "CI/CD Release Safety: Core Concepts"
+        },
+        {
+          "content_file": "lessons/30-ci-cd-release-safety-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for CI/CD Release Safety. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "816fc4db-bd7b-417f-bf2f-fa569b65d2d8",
+          "order_index": 2,
+          "slug": "30-ci-cd-release-safety-implementation-patterns",
+          "title": "CI/CD Release Safety: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/30-ci-cd-release-safety-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for CI/CD Release Safety. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "919f8525-f34f-4331-8289-fa49c62b9775",
+          "order_index": 3,
+          "slug": "30-ci-cd-release-safety-failure-security-and-operations",
+          "title": "CI/CD Release Safety: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/30-ci-cd-release-safety-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for CI/CD Release Safety. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "a1acc19a-d81f-4c0d-a8bc-7930223cb4ac",
+          "order_index": 4,
+          "slug": "30-ci-cd-release-safety-architecture-workshop",
+          "title": "CI/CD Release Safety: Architecture Workshop"
+        }
+      ],
+      "order_index": 30,
+      "title": "CI/CD & Production Deployment",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for documented stable interfaces.",
+      "description_mm": "",
+      "id": "09718d74-f619-4ee9-a9db-881a6e9c663c",
+      "learning_objectives": "Explain documented stable interfaces|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/31-openapi-contract-design-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for OpenAPI Contract Design. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "79e12ec3-37ef-45fa-b2bf-e4b85a2be672",
+          "order_index": 1,
+          "slug": "31-openapi-contract-design-core-concepts",
+          "title": "OpenAPI Contract Design: Core Concepts"
+        },
+        {
+          "content_file": "lessons/31-openapi-contract-design-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for OpenAPI Contract Design. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "d78b139e-67e9-4b77-a010-664d35e95f25",
+          "order_index": 2,
+          "slug": "31-openapi-contract-design-implementation-patterns",
+          "title": "OpenAPI Contract Design: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/31-openapi-contract-design-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for OpenAPI Contract Design. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "fd74c9e1-cd99-4899-bb01-ce2a932ccb6c",
+          "order_index": 3,
+          "slug": "31-openapi-contract-design-failure-security-and-operations",
+          "title": "OpenAPI Contract Design: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/31-openapi-contract-design-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for OpenAPI Contract Design. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "b69b3c36-7ef1-45fb-b73c-6fac777ff8da",
+          "order_index": 4,
+          "slug": "31-openapi-contract-design-architecture-workshop",
+          "title": "OpenAPI Contract Design: Architecture Workshop"
+        }
+      ],
+      "order_index": 31,
+      "title": "API Design & Documentation",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for capacity, consistency, and failure.",
+      "description_mm": "",
+      "id": "90c1e5a6-55bd-440f-ac2c-f1a706508733",
+      "learning_objectives": "Explain capacity, consistency, and failure|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/32-system-design-and-scalability-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for System Design and Scalability. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "e0314a6f-6d2c-4085-a807-8d5951df40d1",
+          "order_index": 1,
+          "slug": "32-system-design-and-scalability-core-concepts",
+          "title": "System Design and Scalability: Core Concepts"
+        },
+        {
+          "content_file": "lessons/32-system-design-and-scalability-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for System Design and Scalability. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "5400c763-6581-46c3-aeed-e00d6d678919",
+          "order_index": 2,
+          "slug": "32-system-design-and-scalability-implementation-patterns",
+          "title": "System Design and Scalability: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/32-system-design-and-scalability-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for System Design and Scalability. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "e80dd441-f1a7-4b97-ac4f-b49bd2f06749",
+          "order_index": 3,
+          "slug": "32-system-design-and-scalability-failure-security-and-operations",
+          "title": "System Design and Scalability: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/32-system-design-and-scalability-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for System Design and Scalability. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "cb4aa1ed-066e-42b8-b6bd-a0fbd065f96d",
+          "order_index": 4,
+          "slug": "32-system-design-and-scalability-architecture-workshop",
+          "title": "System Design and Scalability: Architecture Workshop"
+        }
+      ],
+      "order_index": 32,
+      "title": "System Design & Scalability",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for indexes and measured query plans.",
+      "description_mm": "",
+      "id": "5dc7a0cc-a60c-49ab-9780-46b398b365e4",
+      "learning_objectives": "Explain indexes and measured query plans|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/33-database-query-optimization-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for Database Query Optimization. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "820e5d47-eebd-49da-90e9-4b3976a01f7b",
+          "order_index": 1,
+          "slug": "33-database-query-optimization-core-concepts",
+          "title": "Database Query Optimization: Core Concepts"
+        },
+        {
+          "content_file": "lessons/33-database-query-optimization-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for Database Query Optimization. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "a8f70aa6-6e1b-4b73-a24c-3ee108694f1b",
+          "order_index": 2,
+          "slug": "33-database-query-optimization-implementation-patterns",
+          "title": "Database Query Optimization: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/33-database-query-optimization-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for Database Query Optimization. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "3615a101-4261-48bf-93e4-cb8aaffbe8bf",
+          "order_index": 3,
+          "slug": "33-database-query-optimization-failure-security-and-operations",
+          "title": "Database Query Optimization: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/33-database-query-optimization-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for Database Query Optimization. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "fb0205c4-ca5e-4ecf-9204-ef5894c28e59",
+          "order_index": 4,
+          "slug": "33-database-query-optimization-architecture-workshop",
+          "title": "Database Query Optimization: Architecture Workshop"
+        }
+      ],
+      "order_index": 33,
+      "title": "Database Optimization",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for delivery of a maintainable backend.",
+      "description_mm": "",
+      "id": "164b4825-e239-42d8-bee5-ac933bc76d53",
+      "learning_objectives": "Explain delivery of a maintainable backend|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/34-enterprise-project-architecture-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for Enterprise Project Architecture. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "921dce3c-973d-4276-bc91-6f335b442c25",
+          "order_index": 1,
+          "slug": "34-enterprise-project-architecture-core-concepts",
+          "title": "Enterprise Project Architecture: Core Concepts"
+        },
+        {
+          "content_file": "lessons/34-enterprise-project-architecture-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for Enterprise Project Architecture. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "fb4785f0-1216-49cb-876e-536ddfc80173",
+          "order_index": 2,
+          "slug": "34-enterprise-project-architecture-implementation-patterns",
+          "title": "Enterprise Project Architecture: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/34-enterprise-project-architecture-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for Enterprise Project Architecture. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "102c1070-2372-4f62-a541-5ca51559b2ff",
+          "order_index": 3,
+          "slug": "34-enterprise-project-architecture-failure-security-and-operations",
+          "title": "Enterprise Project Architecture: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/34-enterprise-project-architecture-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for Enterprise Project Architecture. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "dd8ee29e-7ad2-4435-91ba-8e373734ba0e",
+          "order_index": 4,
+          "slug": "34-enterprise-project-architecture-architecture-workshop",
+          "title": "Enterprise Project Architecture: Architecture Workshop"
+        }
+      ],
+      "order_index": 34,
+      "title": "Real-World Enterprise Projects",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for operability, recovery, and ownership.",
+      "description_mm": "",
+      "id": "3bfa5acb-045c-44d6-860e-a2b560e0f85c",
+      "learning_objectives": "Explain operability, recovery, and ownership|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/35-production-readiness-review-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for Production Readiness Review. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "9407e05d-b666-422e-8135-f4afb0ab1f3f",
+          "order_index": 1,
+          "slug": "35-production-readiness-review-core-concepts",
+          "title": "Production Readiness Review: Core Concepts"
+        },
+        {
+          "content_file": "lessons/35-production-readiness-review-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for Production Readiness Review. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "91ef1bd0-2420-4951-a644-25085f0beb2f",
+          "order_index": 2,
+          "slug": "35-production-readiness-review-implementation-patterns",
+          "title": "Production Readiness Review: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/35-production-readiness-review-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for Production Readiness Review. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "fd1249d9-fe63-4ec6-a637-0fbfba363c6c",
+          "order_index": 3,
+          "slug": "35-production-readiness-review-failure-security-and-operations",
+          "title": "Production Readiness Review: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/35-production-readiness-review-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for Production Readiness Review. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "9129f4f2-7f09-443f-82b1-956ed73dc905",
+          "order_index": 4,
+          "slug": "35-production-readiness-review-architecture-workshop",
+          "title": "Production Readiness Review: Architecture Workshop"
+        }
+      ],
+      "order_index": 35,
+      "title": "Production Readiness & Operations",
+      "title_mm": ""
+    },
+    {
+      "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+      "description": "Reviewable enterprise Java content for integrating an enterprise service.",
+      "description_mm": "",
+      "id": "94e09e57-e634-4c04-ad4a-f0653a519f82",
+      "learning_objectives": "Explain integrating an enterprise service|Implement a tested Java boundary|Handle failure and security|Document operational evidence",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/36-final-capstone-architecture-core-concepts.json",
+          "description": "Study vocabulary, boundaries, and the Java design decision for Final Capstone Architecture. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "491e3aae-c356-455d-8f01-7b0c7b7d3f35",
+          "order_index": 1,
+          "slug": "36-final-capstone-architecture-core-concepts",
+          "title": "Final Capstone Architecture: Core Concepts"
+        },
+        {
+          "content_file": "lessons/36-final-capstone-architecture-implementation-patterns.json",
+          "description": "Study a complete Java implementation with a testable seam for Final Capstone Architecture. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "96868d63-4078-4c51-88ce-a3eebae49699",
+          "order_index": 2,
+          "slug": "36-final-capstone-architecture-implementation-patterns",
+          "title": "Final Capstone Architecture: Implementation Patterns"
+        },
+        {
+          "content_file": "lessons/36-final-capstone-architecture-failure-security-and-operations.json",
+          "description": "Study validation, failure handling, observability, and safe defaults for Final Capstone Architecture. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "adc2ecf3-9850-46ca-b38f-9b4ac39d70b3",
+          "order_index": 3,
+          "slug": "36-final-capstone-architecture-failure-security-and-operations",
+          "title": "Final Capstone Architecture: Failure, Security, and Operations"
+        },
+        {
+          "content_file": "lessons/36-final-capstone-architecture-architecture-workshop.json",
+          "description": "Study a design review with trade-offs, evidence, and rollback for Final Capstone Architecture. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+          "id": "201ed9a2-454e-443a-a5c3-0433dda6a34d",
+          "order_index": 4,
+          "slug": "36-final-capstone-architecture-architecture-workshop",
+          "title": "Final Capstone Architecture: Architecture Workshop"
+        }
+      ],
+      "order_index": 36,
+      "title": "Final Enterprise Capstone",
+      "title_mm": ""
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int total = 0;\n    int first = 4;\n    int second = 6;\n\n    total = first + second;\n    printf(\"Total: %d\\n\", total);\n    return 0;\n}\n",
+      "description": "Expected output:\nTotal: 10\n\nLine-by-line explanation:\nThe include is present, so printf is declared. Every statement ends with a semicolon. Identifiers use consistent lowercase spelling. Both values are initialised before use. The %d conversion matches the int total. The program returns 0. There is no undefined behavior in this example, which makes it a safe baseline for experimenting with one error at a time.",
+      "filename": "main.c",
+      "id": "fb5363ef-1b54-46a6-b2f7-7dac4a01bda7",
+      "language": "c",
+      "lesson_id": "04a05ff1-082a-4019-baaa-d9d8347f69a1",
+      "position": 1,
+      "title": "Common Programming Errors — complete example"
+    }
+  ],
+  "content_en": "Introduction\nBeginners tend to make the same small set of mistakes repeatedly. The good news is that these mistakes are predictable, and most of them produce clear diagnostics once you know what to look for. This lesson groups errors by stage: syntax, compilation, linking, runtime, and logic, then gives you a repair checklist.\n\nLearning objectives\n- Classify an error as syntax, compile-time, linker, runtime, or logical.\n- Recognise missing semicolons, unbalanced braces, wrong case, and bad format specifiers.\n- Read the first compiler diagnostic and locate the likely cause.\n- Repair small broken programs and explain each repair.\n\nPrerequisites\nLesson 08 and experience compiling the previous examples.\n\nDetailed theory\nA syntax error violates the grammar of C. A missing semicolon, an unmatched parenthesis, or an unterminated string literal usually stops compilation. The reported line is not always the line you must edit: a missing semicolon at the end of one statement is often reported at the beginning of the next statement. Read the message, then look at the line before it as well.\n\nA name error occurs when the compiler sees an identifier it does not know. Common causes are a misspelled variable, a missing declaration, or wrong capitalisation. If you call printf without including <stdio.h>, a modern C compiler may warn about an implicit declaration or reject the call. The fix is the include, not a random cast or a new variable.\n\nA type or format error means a value is being used as the wrong kind of thing. Passing a double to %d, comparing incompatible pointer types, or assigning a string literal to a single char are examples. With -Wall -Wextra, the compiler usually points at the exact call. Fix the type or the format so they agree.\n\nA linker error happens after successful compilation. An undefined reference means a function or variable was declared and used but never defined, or the required library was not linked. A duplicate symbol means the same definition appears more than once. Read the symbol name carefully; it tells you what is missing.\n\nRuntime errors happen while the program runs. Division by zero for integers, reading outside an array, using an uninitialised value, or dereferencing an invalid pointer can crash the program or, worse, appear to work. These are not reliably caught by the compiler. A logical error is a program that runs and produces a wrong answer, such as using the wrong formula or the wrong boundary in a loop. Debugging and tests are the tools for runtime and logical errors.\n\nUse a repair checklist: compile the smallest version, read the first diagnostic, inspect the previous line, check spelling and case, count braces and parentheses, verify format specifiers, then rebuild. Change one thing at a time so you know which change fixed the problem.\n\nVisual explanation\nError stage checklist\n1. Syntax        missing ; { } ) or quote\n2. Compile       unknown name, wrong type, bad format\n3. Link          undefined reference, duplicate definition\n4. Runtime       crash, divide by zero, invalid memory access\n5. Logic         runs but produces the wrong answer\n\nBroken:  printf(\"Hi\\n\")\nFixed:   printf(\"Hi\\n\");\n\nKey definitions\n- Syntax error: a violation of C grammar detected by the compiler.\n- Compile-time error: a problem that prevents translation into an executable.\n- Linker error: a problem resolving symbols after compilation.\n- Runtime error: a failure that occurs while the program executes.\n- Logical error: a program that runs but produces an incorrect result.\n- Undefined behavior: an operation for which the C standard imposes no requirements on the result.\n\nSyntax example\n```c\n/* Broken: missing semicolon */\nprintf(\"Hello\\n\")\n\n/* Fixed */\nprintf(\"Hello\\n\");\n\n/* Broken: wrong case */\nInt main(void) { return 0; }\n\n/* Fixed */\nint main(void) { return 0; }\n```\n\nComplete C program — a clean program after repairing common mistakes\n```c\n#include <stdio.h>\n\nint main(void) {\n    int total = 0;\n    int first = 4;\n    int second = 6;\n\n    total = first + second;\n    printf(\"Total: %d\\n\", total);\n    return 0;\n}\n```\n\nExpected output\n```text\nTotal: 10\n```\n\nLine-by-line explanation\nThe include is present, so printf is declared. Every statement ends with a semicolon. Identifiers use consistent lowercase spelling. Both values are initialised before use. The %d conversion matches the int total. The program returns 0. There is no undefined behavior in this example, which makes it a safe baseline for experimenting with one error at a time.\n\nCommon mistakes\n- Changing many lines at once after a compiler error, which hides the real fix.\n- Ignoring the first diagnostic and reading only the last one.\n- Using a semicolon after a function header or after a closing brace.\n- Confusing = assignment with == comparison (covered in later modules).\n- Assuming an uninitialised local variable starts at zero.\n- Using a format specifier that does not match the argument.\n\nPractice exercises\n1. Fix the missing semicolon: printf(\"Ready\\n\") return 0;\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"Ready\\n\");\n    return 0;\n}\n```\n   Why it works: The semicolon after the printf call terminates the statement.\n\n2. Fix the wrong case: Int Main(void) { Return 0; }\n   Solution:\n```c\nint main(void) {\n    return 0;\n}\n```\n   Why it works: C keywords are lowercase, so int and return must be written exactly that way.\n\n3. Fix the format mismatch: printf(\"%d\\n\", 2.5);\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"%.1f\\n\", 2.5);\n    return 0;\n}\n```\n   Why it works: A double argument needs a floating-point conversion such as %.1f.\n\n4. Fix the unbalanced braces in this fragment: int main(void) { printf(\"Hi\\n\");\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"Hi\\n\");\n    return 0;\n}\n```\n   Why it works: The function body needs a closing brace, and main should return an int status.\n\n5. Fix the missing include that causes printf to be undeclared.\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"Declared!\\n\");\n    return 0;\n}\n```\n   Why it works: stdio.h supplies the declaration of printf, so the compiler can check the call.\n\nSummary\nMost beginner errors fall into a few groups. Read the first diagnostic, check the previous line, verify case and spelling, balance braces, match format specifiers, and change one thing at a time.\n\nNext lesson\nLesson 10 brings everything together in a practice set, a mini project, and a module assessment.\n",
+  "content_file": "lessons/03-common-c-programming-errors.json",
+  "content_mm": "C အမှားများကို syntax error၊ compile-time error၊ linker error၊ runtime error နှင့် logical error ဟူ၍ ခွဲနိုင်သည်။ Semicolon မပါခြင်း၊ brace မညီခြင်း၊ စာလုံးအကြီးအသေး မှားခြင်းနှင့် format specifier မကိုက်ညီခြင်းတို့သည် အဖြစ်များသည်။ Compiler က ပြသည့် ပထမဆုံး diagnostic ကို ဖတ်ပြီး ယင်းလိုင်းနှင့် ရှေ့လိုင်းကို စစ်ပါ။ Linker error တွင် symbol definition မတွေ့ခြင်းကို ရှာပါ။ Runtime နှင့် logical error များအတွက် test နှင့် debugger လိုအပ်သည်။ တစ်ကြိမ်လျှင် ပြောင်းလဲမှုတစ်ခုသာ လုပ်ပါ။ C keyword များနှင့် code ကို မပြောင်းလဲပါ။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "Beginners tend to make the same small set of mistakes repeatedly. The good news is that these mistakes are predictable, and most of them produce clear diagnostics once you know what to look for. This lesson groups errors by stage: syntax, c",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "04a05ff1-082a-4019-baaa-d9d8347f69a1",
+  "module_id": "b8f6bc69-e005-4618-bcce-e97bb4e91c43",
+  "order_index": 9,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Read each answer explanation, revisit the relevant section, and compile the example again before retrying.",
+    "id": "ed9b80f4-84f6-427c-981e-870227f188f4",
+    "questions": [
+      {
+        "explanation": "A missing semicolon violates C grammar, so compilation fails.",
+        "id": "be651feb-6e32-4b9c-9bdd-b94bcb22f57e",
+        "options": [
+          "A syntax error detected at compile time",
+          "A linker error",
+          "A logical error",
+          "A successful build"
+        ],
+        "position": 1,
+        "prompt": "What kind of error is a missing semicolon?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A logical error survives translation and execution but produces an incorrect result.",
+        "id": "56ad09bd-a067-4ee0-abc2-79505e5ed094",
+        "options": [
+          "It compiles and runs but prints the wrong total",
+          "It reports an undefined reference",
+          "It has an unmatched brace",
+          "It cannot find stdio.h"
+        ],
+        "position": 2,
+        "prompt": "Which program is most likely to be a logical error?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The floating-point argument should use a floating-point conversion. Casting changes the value and may not be intended.",
+        "id": "bcd859f0-1509-4f68-a43e-acee409dd6d1",
+        "options": [
+          "printf(\"%.1f\\n\", 2.5);",
+          "printf(\"%d\\n\", (int)2.5);",
+          "printf(\"%s\\n\", 2.5);",
+          "Remove the semicolon"
+        ],
+        "position": 3,
+        "prompt": "Which repair fixes printf(\"%d\\n\", 2.5); ?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The linker reports a symbol that was referenced but not resolved.",
+        "id": "0b89984f-cf4f-49c7-bda0-3d04d0719a75",
+        "options": [
+          "A missing definition or library at link time",
+          "A missing newline",
+          "A comment that is too long",
+          "A slow program"
+        ],
+        "position": 4,
+        "prompt": "What does an undefined reference usually indicate?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The first diagnostic usually identifies the root cause; later messages can be side effects.",
+        "id": "dd765a36-6849-42f6-a7a8-a8ce107882e3",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 5,
+        "prompt": "True or false: reading only the last compiler diagnostic is the best debugging strategy.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Module 3 review: Common Programming Errors"
+  },
+  "slug": "03-common-c-programming-errors",
+  "syntax_reference_ids": [],
+  "title": "Common Programming Errors",
+  "translation": {
+    "english_available": true,
+    "english_length": 6491,
+    "myanmar_available": true,
+    "myanmar_length": 529
+  }
+}

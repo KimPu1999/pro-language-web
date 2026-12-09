@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "record LessonExample(String topic) {}\nvar example = new LessonExample(\"Java\");\nSystem.out.println(example.topic());",
+      "description": "Read-only Java example for a local Java 25 LTS project; the Academy does not execute code.",
+      "filename": "Main.java",
+      "id": "720f0b1e-7f65-4718-bb7b-9910ae02fada",
+      "language": "java",
+      "lesson_id": "39866c38-56b1-45c5-8441-5af9acb9a028",
+      "position": 1,
+      "title": "Lambda Expressions: Professional project — java example"
+    },
+    {
+      "code": "format -> test -> inspect dependencies -> review secrets -> document rollback",
+      "description": "Read-only Java example for a local Java 25 LTS project; the Academy does not execute code.",
+      "filename": "review-checklist.txt",
+      "id": "6fcbf44d-fbbb-477b-af19-11a3f777d5ec",
+      "language": "text",
+      "lesson_id": "39866c38-56b1-45c5-8441-5af9acb9a028",
+      "position": 2,
+      "title": "Lambda Expressions: Professional project — text example"
+    }
+  ],
+  "content_en": "Introduction\nLambda Expressions: Professional project develops a portfolio-ready Java project applying lambda expressions using Modern Java targeting Java 25 LTS.\n\nLearning objectives\n- Explain the Java language, API, build, and runtime boundaries involved.\n- Implement a focused change with explicit types, errors, tests, and resource ownership.\n- Identify compatibility, dependency, concurrency, input-validation, and secret-handling risks.\n\nPrerequisites\nComplete Module 1 and the earlier Java lessons. Use an isolated Java 25 LTS project with placeholder configuration.\n\nCore model\nsource -> package/class -> compiler and dependencies -> tests -> artifact -> runtime evidence\n\nDetailed theory\nJava's type system, standard library, build tools, and testing conventions support maintainable applications when boundaries are explicit. Treat toolchain version, module dependencies, thread lifetime, database connections, HTTP input, configuration, logs, and deployment artifacts as part of the application contract. A successful compile or test proves only its configured scope.\n\nStep-by-step workflow\n1. Confirm the JDK version, project structure, package name, language level, and dependency source.\n2. Read the smallest relevant class and test before changing behavior.\n3. Implement one focused change with explicit failure handling and bounded resource use.\n4. Run formatting, focused tests, the full test suite, and static checks before review.\n5. Record security impact, compatibility assumptions, observability, rollback, and ownership.\n\nCode example\n```java\nrecord LessonExample(String topic) {}\nvar example = new LessonExample(\"Java\");\nSystem.out.println(example.topic());\n```\n\nExpected result\nYou should be able to explain the types, inputs, outputs, failure behavior, test evidence, and recovery path. Examples are read-only learning content and are not executed by the Academy.\n\nTroubleshooting\nCheck `java --version`, `javac --version`, package paths, dependency resolution, the first compiler diagnostic, test isolation, and resource shutdown. Preserve the original error before changing multiple variables.\n\nSecurity considerations\nNever hardcode credentials, trust unvalidated input, build SQL with string concatenation, expose stack traces, or log sensitive data. Use parameterized queries, context-appropriate validation, least-privilege identities, secure configuration, and redacted logs.\n\nPractice exercise\nDesign a small lambda expressions project with a package boundary, focused API, test plan, failure cases, compatibility note, and rollback procedure. Use placeholder data only.\n\nCommon mistakes\n- Using the wrong JDK, filename, package path, or dependency version.\n- Ignoring returned failures, leaking resources, or sharing mutable state without a contract.\n- Treating a green test as proof of overall security or production readiness.\n- Committing credentials or unreviewed generated artifacts.\n\nBest practices\nPrefer immutable values, cohesive classes, records for simple data, try-with-resources, prepared statements, explicit exceptions, tests, declared toolchains, and documented operational ownership.\n\nSummary\nYou can now apply professional project to lambda expressions as a typed, tested, secure, and maintainable Java workflow.\n",
+  "content_file": "lessons/18-lambda-expressions-professional-project.json",
+  "content_mm": "Lambda Expressions: Professional project ကို Java 25 LTS နှင့်အတူ လေ့လာနိုင်ပါသည်။ a portfolio-ready Java project applying lambda expressions ကို type၊ error handling၊ testing၊ security နှင့် resource boundary များဖြင့် နားလည်ပါမည်။ Platform သည် untrusted Java code ကို မ run ပါ။",
+  "course_id": "e8ad4314-496a-426d-acb0-fa6b56b06996",
+  "course_slug": "java",
+  "description": "a portfolio-ready Java project applying lambda expressions",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "39866c38-56b1-45c5-8441-5af9acb9a028",
+  "module_id": "f6a6e60b-4730-415b-b170-edb8e792f916",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Java types, failure handling, tests, security, and resource ownership.",
+    "id": "a9f75adf-62c9-40d6-9e34-ca9760a0686d",
+    "questions": [
+      {
+        "explanation": "Explicit boundaries make Java behavior reviewable.",
+        "id": "863e7281-8010-4c64-8089-b19c3f7df731",
+        "options": [
+          "Types, inputs, errors, tests, and resource ownership",
+          "Only the class color",
+          "A credential in source code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing professional project?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Compilation proves syntax and type checks; tests, review, security, and operations need separate evidence.",
+        "id": "27cb6558-f127-4e7a-8873-f165fa967671",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful Java compile proves that a service is secure and production-ready.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "These patterns reduce injection risk and make resource ownership visible.",
+        "id": "d72eebb0-f49e-480c-a3f5-b68491b23b17",
+        "options": [
+          "Prepared statements and try-with-resources",
+          "SQL string concatenation and leaked connections",
+          "Trust all external input"
+        ],
+        "position": 3,
+        "prompt": "Which practice is recommended for Java database code?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Clear boundaries and repeatable builds support reliable maintenance.",
+        "id": "2759ff62-5a2f-4e65-a40c-c4eea30ac874",
+        "options": [
+          "Focused classes, tests, explicit errors, and a declared toolchain",
+          "Broad silent catches and hidden configuration",
+          "Ignoring dependency versions"
+        ],
+        "position": 4,
+        "prompt": "What improves maintainability?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Lambda Expressions: Professional project knowledge check"
+  },
+  "slug": "18-lambda-expressions-professional-project",
+  "syntax_reference_ids": [],
+  "title": "Lambda Expressions: Professional project",
+  "translation": {
+    "english_available": true,
+    "english_length": 3266,
+    "myanmar_available": true,
+    "myanmar_length": 279
+  }
+}

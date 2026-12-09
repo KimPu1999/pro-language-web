@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "# AWS CloudFormation — Architecture Workshop\naws cloudformation list-stacks --max-items 5 --stack-status-filter CREATE_COMPLETE UPDATE_COMPLETE\n# Inspect output only; do not paste credentials or account data here.",
+      "description": "Read-only educational example. The platform does not execute AWS commands or access learner accounts.",
+      "filename": "aws-model.sh",
+      "id": "c478082c-b8f9-431a-8bbf-9ad11f990b46",
+      "language": "bash",
+      "lesson_id": "5db63227-87ad-4649-9cbb-07925faa97bf",
+      "position": 1,
+      "title": "CloudFormation: Architecture Workshop — read-only model"
+    },
+    {
+      "code": "response = {\"service\": 'CloudFormation: Architecture Workshop', \"observed\": \"record locally and redact identifiers\"}\nprint(response)",
+      "description": "Read-only educational example. The platform does not execute AWS commands or access learner accounts.",
+      "filename": "aws_model.py",
+      "id": "e565a4f8-be74-443a-9216-eb980b79ff8f",
+      "language": "python",
+      "lesson_id": "5db63227-87ad-4649-9cbb-07925faa97bf",
+      "position": 2,
+      "title": "CloudFormation: Architecture Workshop — Python response model"
+    },
+    {
+      "code": "identity: approved temporary access\nregion: confirmed\nbudget: reviewed\ncleanup_owner: assigned",
+      "description": "Read-only educational example. The platform does not execute AWS commands or access learner accounts.",
+      "filename": "verification.txt",
+      "id": "c344abc6-88c6-4819-9c1e-45ebd94b4788",
+      "language": "text",
+      "lesson_id": "5db63227-87ad-4649-9cbb-07925faa97bf",
+      "position": 3,
+      "title": "CloudFormation: Architecture Workshop — verification checklist"
+    }
+  ],
+  "content_en": "Introduction\nCloudFormation: Architecture Workshop introduces declarative infrastructure, change sets, and drift; a practical design review with evidence, trade-offs, and rollback using a provider-neutral mental model and AWS terminology. This is an educational, read-only lesson; no AWS resource is created by the platform.\n\nLearning objectives\n- Explain declarative infrastructure, change sets, and drift; a practical design review with evidence, trade-offs, and rollback in your own words.\n- Identify the security, reliability, and cost decisions involved.\n- Verify assumptions with documentation rather than fabricated account data.\n\nPrerequisites\nComplete the earlier lessons in Module 25.\n\nAWS service overview\nAWS services are building blocks with different management boundaries, failure modes, permissions, and pricing. Confirm the current service documentation and Region availability before applying an example.\n\nArchitecture diagram\nrequirements -> identity and network boundary -> AWS service -> logs, alerts, backup, and cleanup owner\n\nConsole walkthrough\nOpen the relevant AWS console only in your own account, confirm the account alias and Region, inspect the read-only overview, and record the setting you intend to verify. Do not share screenshots containing account identifiers or secrets.\n\nAWS CLI example\n```bash\n# AWS CloudFormation — Architecture Workshop\naws cloudformation list-stacks --max-items 5 --stack-status-filter CREATE_COMPLETE UPDATE_COMPLETE\n# Inspect output only; do not paste credentials or account data here.\n```\nThe command/output is an example. CodeMaster Academy does not execute it, access your AWS account, or display live account data.\n\nIAM permissions required\nUse the narrowest read-only permission needed for local inspection. Prefer a temporary role or approved identity provider. Never paste access keys, session tokens, or root credentials into the website.\n\nHands-on lab\nCreate a paper design or local checklist for declarative infrastructure, change sets, and drift; a practical design review with evidence, trade-offs, and rollback. Mark the identity, public/private boundary, logging, budget, verification, and cleanup owner. This lab is simulation/read-only and does not provision AWS infrastructure.\n\nExpected results and verification\nYou can explain the design, name the assumptions, identify the evidence needed, and state what would prove the result. Any displayed output is illustrative, not a live result.\n\nSecurity considerations\nUse MFA for privileged access, least privilege, encryption where appropriate, private networking by default, HTTPS, and redacted logs. Do not treat a client-side UI restriction as authorization.\n\nCost considerations\nAWS infrastructure may incur charges. Check current regional pricing, quotas, budgets, and free-tier terms before creating anything; free learning content does not make AWS usage universally free.\n\nCleanup instructions\nNo resource is created by this lesson. If you run an example locally in your account, list what was created, remove it deliberately, verify dependent resources, and review billing after cleanup.\n\nTroubleshooting\nIf a command fails, confirm the selected profile, Region, permission boundary, resource identifiers, service availability, and current AWS documentation. Never solve an AccessDenied error by attaching AdministratorAccess blindly.\n\nExercises\n- Easy: summarize the service boundary and identify one read-only check.\n- Medium: draw the data flow and mark public/private components.\n- Challenge: compare two designs and document security, availability, and cost trade-offs.\n\nQuiz\n1. Should example output be treated as live account data? No; it is illustrative.\n2. What is the safest default for credentials? Temporary, least-privilege access outside this platform.\n3. What must every lab include? Verification, cost warning, and cleanup.\n\nMini project\nWrite a one-page architecture decision record for CloudFormation: Architecture Workshop, including assumptions, controls, estimated cost risks, and a rollback/cleanup plan.\n\nSummary\nYou can now reason about declarative infrastructure, change sets, and drift; a practical design review with evidence, trade-offs, and rollback without confusing an architecture model with a deployed AWS resource.\n\nNext lesson\nContinue to the next AWS foundation.",
+  "content_file": "lessons/26-cloudformation-architecture-workshop.json",
+  "content_mm": "CloudFormation: Architecture Workshop ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nCloudFormation ၏ Architecture Workshop ကို လေ့လာပြီး identity၊ security၊ reliability၊ cost နှင့် cleanup ဆုံးဖြတ်ချက်များကို မှတ်တမ်းတင်ပါ။\n\nAWS resource များကို platform က မဖန်တီးပါ။ Cost နှင့် cleanup ကို အမြဲစစ်ဆေးပါ။",
+  "course_id": "2358692f-930e-4674-893b-e98c83630153",
+  "course_slug": "aws",
+  "description": "Study a practical design review with evidence, trade-offs, and rollback for CloudFormation. Map the service or architecture boundary, the identity that would be used, the expected evidence, the failure modes, and the cost or cleanup decision before considering a real AWS change.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "5db63227-87ad-4649-9cbb-07925faa97bf",
+  "module_id": "0e909e3a-4d06-458b-bee7-b693aefa9c06",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the security, cost, verification, and cleanup notes.",
+    "id": "ef66f45c-f8fe-424e-ab3d-e7f1bbc63015",
+    "questions": [
+      {
+        "explanation": "Reviewable evidence should come from an authorized environment and be redacted.",
+        "id": "89fb70e9-8e9c-44d8-af10-2e1435cf42d1",
+        "options": [
+          "Documented read-only inspection",
+          "A fabricated account screenshot",
+          "A shared root key"
+        ],
+        "position": 1,
+        "prompt": "Which evidence is appropriate when reviewing declarative infrastructure, change sets, and drift; a practical design review with evidence, trade-offs, and rollback?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "AWS usage can incur charges; pricing and cleanup must be checked.",
+        "id": "65e57e7a-1538-43fe-84a9-523e7f231c9a",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: free course content makes every AWS resource free.",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Cost and identity guardrails belong before provisioning.",
+        "id": "6c89e4f0-9f3c-4201-b329-34811a427c15",
+        "options": [
+          "Set a budget and understand cleanup",
+          "Paste credentials into the browser",
+          "Skip permissions review"
+        ],
+        "position": 3,
+        "prompt": "What should happen before a chargeable lab?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The platform never executes commands against learner accounts.",
+        "id": "6b815144-cde5-4db5-9d6f-38880446b5a5",
+        "options": [
+          "Only in an explicitly authorized local workflow",
+          "Inside the API worker",
+          "With root credentials"
+        ],
+        "position": 4,
+        "prompt": "Where should untrusted cloud commands run?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "CloudFormation: Architecture Workshop knowledge check"
+  },
+  "slug": "26-cloudformation-architecture-workshop",
+  "syntax_reference_ids": [],
+  "title": "CloudFormation: Architecture Workshop",
+  "translation": {
+    "english_available": true,
+    "english_length": 4333,
+    "myanmar_available": true,
+    "myanmar_length": 304
+  }
+}

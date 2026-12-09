@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "var status = 200;\nSystem.out.println(\"HTTP \" + status);\n// Validate input and return an explicit response contract.",
+      "description": "Read-only Java example for a local Java 25 LTS project; the Academy does not execute code.",
+      "filename": "Main.java",
+      "id": "e7715567-4870-4ee2-9c95-d38b748da849",
+      "language": "java",
+      "lesson_id": "3f0bbcfe-a17c-4082-9bc3-9e77ecbb4317",
+      "position": 1,
+      "title": "REST API Development: Testing, security, and performance — java example"
+    },
+    {
+      "code": "format -> test -> inspect dependencies -> review secrets -> document rollback",
+      "description": "Read-only Java example for a local Java 25 LTS project; the Academy does not execute code.",
+      "filename": "review-checklist.txt",
+      "id": "f97ca084-a73b-4a9a-9891-840d2a40b5e5",
+      "language": "text",
+      "lesson_id": "3f0bbcfe-a17c-4082-9bc3-9e77ecbb4317",
+      "position": 2,
+      "title": "REST API Development: Testing, security, and performance — text example"
+    }
+  ],
+  "content_en": "Introduction\nREST API Development: Testing, security, and performance develops failure handling, tests, resource safety, and security for rest api development using Modern Java targeting Java 25 LTS.\n\nLearning objectives\n- Explain the Java language, API, build, and runtime boundaries involved.\n- Implement a focused change with explicit types, errors, tests, and resource ownership.\n- Identify compatibility, dependency, concurrency, input-validation, and secret-handling risks.\n\nPrerequisites\nComplete Module 1 and the earlier Java lessons. Use an isolated Java 25 LTS project with placeholder configuration.\n\nCore model\nsource -> package/class -> compiler and dependencies -> tests -> artifact -> runtime evidence\n\nDetailed theory\nJava's type system, standard library, build tools, and testing conventions support maintainable applications when boundaries are explicit. Treat toolchain version, module dependencies, thread lifetime, database connections, HTTP input, configuration, logs, and deployment artifacts as part of the application contract. A successful compile or test proves only its configured scope.\n\nStep-by-step workflow\n1. Confirm the JDK version, project structure, package name, language level, and dependency source.\n2. Read the smallest relevant class and test before changing behavior.\n3. Implement one focused change with explicit failure handling and bounded resource use.\n4. Run formatting, focused tests, the full test suite, and static checks before review.\n5. Record security impact, compatibility assumptions, observability, rollback, and ownership.\n\nCode example\n```java\nvar status = 200;\nSystem.out.println(\"HTTP \" + status);\n// Validate input and return an explicit response contract.\n```\n\nExpected result\nYou should be able to explain the types, inputs, outputs, failure behavior, test evidence, and recovery path. Examples are read-only learning content and are not executed by the Academy.\n\nTroubleshooting\nCheck `java --version`, `javac --version`, package paths, dependency resolution, the first compiler diagnostic, test isolation, and resource shutdown. Preserve the original error before changing multiple variables.\n\nSecurity considerations\nNever hardcode credentials, trust unvalidated input, build SQL with string concatenation, expose stack traces, or log sensitive data. Use parameterized queries, context-appropriate validation, least-privilege identities, secure configuration, and redacted logs.\n\nPractice exercise\nDesign a small rest api development project with a package boundary, focused API, test plan, failure cases, compatibility note, and rollback procedure. Use placeholder data only.\n\nCommon mistakes\n- Using the wrong JDK, filename, package path, or dependency version.\n- Ignoring returned failures, leaking resources, or sharing mutable state without a contract.\n- Treating a green test as proof of overall security or production readiness.\n- Committing credentials or unreviewed generated artifacts.\n\nBest practices\nPrefer immutable values, cohesive classes, records for simple data, try-with-resources, prepared statements, explicit exceptions, tests, declared toolchains, and documented operational ownership.\n\nSummary\nYou can now apply testing, security, and performance to rest api development as a typed, tested, secure, and maintainable Java workflow.\n",
+  "content_file": "lessons/29-rest-api-development-testing-security-and-performance.json",
+  "content_mm": "REST API Development: Testing, security, and performance ကို Java 25 LTS နှင့်အတူ လေ့လာနိုင်ပါသည်။ failure handling, tests, resource safety, and security for rest api development ကို type၊ error handling၊ testing၊ security နှင့် resource boundary များဖြင့် နားလည်ပါမည်။ Platform သည် untrusted Java code ကို မ run ပါ။",
+  "course_id": "e8ad4314-496a-426d-acb0-fa6b56b06996",
+  "course_slug": "java",
+  "description": "failure handling, tests, resource safety, and security for rest api development",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "3f0bbcfe-a17c-4082-9bc3-9e77ecbb4317",
+  "module_id": "6fe21073-e2a7-43ba-8d75-a107c3e61cd2",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Java types, failure handling, tests, security, and resource ownership.",
+    "id": "04957a9d-0e15-4e1e-bdbd-5cae55c58f54",
+    "questions": [
+      {
+        "explanation": "Explicit boundaries make Java behavior reviewable.",
+        "id": "65eb546a-57ef-473f-83fd-033f8e2f47dd",
+        "options": [
+          "Types, inputs, errors, tests, and resource ownership",
+          "Only the class color",
+          "A credential in source code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing testing, security, and performance?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Compilation proves syntax and type checks; tests, review, security, and operations need separate evidence.",
+        "id": "9f0abbc1-8a71-4631-bb8c-1733d6057552",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful Java compile proves that a service is secure and production-ready.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "These patterns reduce injection risk and make resource ownership visible.",
+        "id": "ba6d41c8-5544-4c9c-a8c9-098ee5a73de5",
+        "options": [
+          "Prepared statements and try-with-resources",
+          "SQL string concatenation and leaked connections",
+          "Trust all external input"
+        ],
+        "position": 3,
+        "prompt": "Which practice is recommended for Java database code?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Clear boundaries and repeatable builds support reliable maintenance.",
+        "id": "c9d27cf5-d2e0-4e91-a4ed-c4d4f9f33bdf",
+        "options": [
+          "Focused classes, tests, explicit errors, and a declared toolchain",
+          "Broad silent catches and hidden configuration",
+          "Ignoring dependency versions"
+        ],
+        "position": 4,
+        "prompt": "What improves maintainability?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "REST API Development: Testing, security, and performance knowledge check"
+  },
+  "slug": "29-rest-api-development-testing-security-and-performance",
+  "syntax_reference_ids": [],
+  "title": "REST API Development: Testing, security, and performance",
+  "translation": {
+    "english_available": true,
+    "english_length": 3321,
+    "myanmar_available": true,
+    "myanmar_length": 316
+  }
+}

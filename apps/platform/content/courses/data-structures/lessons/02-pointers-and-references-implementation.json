@@ -1,0 +1,119 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int values[] = {10, 20, 30};\n    printf(\"%d\\n\", values[1]);\n    return 0;\n}",
+      "description": "Read-only implementation. Use local compiler instructions; hosted arbitrary execution is disabled.",
+      "filename": "main.c",
+      "id": "aa64461d-92b8-4b1c-9913-20613aa0699a",
+      "language": "c",
+      "lesson_id": "16d39d5c-df1d-44a5-83b7-cd39e817c619",
+      "position": 1,
+      "title": "Pointers and References: Implementation — c"
+    },
+    {
+      "code": "#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> values{10, 20, 30};\n    std::cout << values.at(1) << '\\n';\n}",
+      "description": "Read-only implementation. Use local compiler instructions; hosted arbitrary execution is disabled.",
+      "filename": "main.cpp",
+      "id": "154d0f7e-e678-40d4-95c0-8a197542c1cd",
+      "language": "cpp",
+      "lesson_id": "16d39d5c-df1d-44a5-83b7-cd39e817c619",
+      "position": 2,
+      "title": "Pointers and References: Implementation — cpp"
+    },
+    {
+      "code": "values = [10, 20, 30]\nprint(values[1])",
+      "description": "Read-only implementation. Use local compiler instructions; hosted arbitrary execution is disabled.",
+      "filename": "main.python",
+      "id": "a36e680a-cfc2-410b-b942-94721fb65635",
+      "language": "python",
+      "lesson_id": "16d39d5c-df1d-44a5-83b7-cd39e817c619",
+      "position": 3,
+      "title": "Pointers and References: Implementation — python"
+    },
+    {
+      "code": "import java.util.List;\n\nclass Main {\n    public static void main(String[] args) {\n        var values = List.of(10, 20, 30);\n        System.out.println(values.get(1));\n    }\n}",
+      "description": "Read-only implementation. Use local compiler instructions; hosted arbitrary execution is disabled.",
+      "filename": "main.java",
+      "id": "c977e1d2-5d1e-4821-ba19-1eba287c0e84",
+      "language": "java",
+      "lesson_id": "16d39d5c-df1d-44a5-83b7-cd39e817c619",
+      "position": 4,
+      "title": "Pointers and References: Implementation — java"
+    }
+  ],
+  "content_en": "Introduction\nPointers and References: Implementation introduces implementing safe address and reference reasoning with explicit state transitions through an inspectable, deterministic trace.\n\nLearning objectives\n- Define the structure, operations, and invariant for implementing safe address and reference reasoning with explicit state transitions.\n- Explain best, average, and worst-case behavior without overclaiming.\n- Compare safe implementations across C, C++, Python, and Java.\n\nPrerequisites\nComplete the earlier lessons in Module 1.\n\nData structure definition\nA data structure combines a representation, permitted operations, and invariants that must remain true after each operation.\n\nMemory or structure diagram\n`input -> representation -> operation -> new state`; ownership and references must be explicit for every mutable node or buffer.\n\nOperations and invariants\nState transitions are valid only when their preconditions hold. Record size, links, root/parent relationships, capacity, and empty-state behavior.\n\nStep-by-step visualization\nApply one operation at a time, capture the state before and after it, and check the invariant after each step. The course visualizer uses deterministic traces rather than decorative animation.\n\nPseudocode\n```text\ninspect state\nif operation precondition is false: report edge case\napply one mutation\ncheck invariant\nreport complexity\n```\n\nDetailed theory\nThis lesson applies implementing safe address and reference reasoning with explicit state transitions. Begin with the required operations, choose a representation, state the invariant, trace empty and boundary cases, then report time and auxiliary-space complexity. Compare language ownership and bounds behavior instead of comparing syntax alone.\n\nWorking implementations\n```python\nvalues = [3, 1, 2]\nvalues.sort()\nprint('implementing safe address and reference reasoning with explicit state transitions')\nprint(values)\n```\n\nExpected output\nThe example prints a deterministic result from a small in-memory input. Run each language locally with the documented compiler or interpreter.\n\nLine-by-line explanation\nThe declaration creates the representation, the operation changes or reads one state, and the final output exposes the result. Check the empty, singleton, duplicate, and boundary cases before generalizing.\n\nTime complexity\nState the operation-specific cost. Complexity depends on the representation and workload; an average-case claim is not a worst-case guarantee. Include auxiliary space separately from input storage.\n\nBest / average / worst cases\nBest case may stop early, average case depends on a stated model, and worst case must include the maximum valid input. Mention amortized analysis when occasional resizing or rebuilding occurs.\n\nCommon mistakes\n- Forgetting empty and singleton cases.\n- Updating one link or index without preserving the invariant.\n- Claiming O(1) for an operation that scans or shifts elements.\n- Confusing a reference/alias with an independent copy.\n\nBest practices\nUse bounds checks, explicit ownership, RAII or managed collections where appropriate, deterministic tests, and operation traces. Document the chosen complexity and its assumptions.\n\nSecurity considerations\nThe web lesson is read-only. Arbitrary C/C++/Python/Java code is not executed in FastAPI workers, and hidden production services are never exposed. Use isolated runners with resource limits before enabling execution.\n\nPractice exercises\n- Easy: trace the structure for three valid operations.\n- Medium: add an empty-state guard and state the resulting complexity.\n- Challenge: implement the same contract in two supported languages and compare memory ownership.\nHints: write the invariant first, then test the smallest and largest valid states.\nGuided solution: define -> trace -> mutate -> validate -> measure -> explain.\n\nQuiz\n1. What must remain true after a valid operation? The data structure invariant.\n2. True or false: average-case O(1) always means worst-case O(1). False.\n3. What should be tested first? Empty, singleton, boundary, and duplicate cases.\n4. Which language concern is especially explicit in C/C++? Allocation, ownership, and bounds safety.\n\nSummary\nYou can now reason about implementing safe address and reference reasoning with explicit state transitions, trace real state changes, and communicate complexity with its assumptions.\n\nNext lesson\nContinue to the next lesson in this module.\n",
+  "content_file": "lessons/02-pointers-and-references-implementation.json",
+  "content_mm": "Pointers and References: Implementation ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nsafe address and reference reasoning အတွက် state၊ invariant၊ edge case နှင့် complexity ကို လေ့လာပါမည်။",
+  "course_id": "65fd3b78-5cd9-4de2-afba-82f8ea20631e",
+  "course_slug": "data-structures",
+  "description": "This lesson applies implementing safe address and reference reasoning with explicit state transitions. Begin with the required operations, choose a representation, state the invariant, trace empty and boundary cases, then report time and auxiliary-space complexity. Compare language ownership and bounds behavior instead of comparing syntax alone.",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "16d39d5c-df1d-44a5-83b7-cd39e817c619",
+  "module_id": "ae8e8135-42f7-498e-aff5-95f58668cb3e",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review representation, invariants, edge cases, complexity, and language safety.",
+    "id": "26a9c867-2dba-4976-b89e-d4b83875b1d0",
+    "questions": [
+      {
+        "explanation": "An invariant describes the state that must remain valid.",
+        "id": "b05f481f-64b1-4ad0-bc9b-8e1ceb474290",
+        "options": [
+          "An invariant",
+          "Only a visual animation",
+          "An unbounded loop"
+        ],
+        "position": 1,
+        "prompt": "What is essential when implementing implementing safe address and reference reasoning with explicit state transitions?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Average and worst cases are different claims.",
+        "id": "95b5ac6f-4b39-4130-be02-47d41f80607a",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: average-case complexity is automatically a worst-case guarantee.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Boundary tests expose missing preconditions and invalid indexing.",
+        "id": "f1665933-40df-4a8d-bfab-8eeaebf7d350",
+        "options": [
+          "Empty and boundary states",
+          "Only a typical state",
+          "No states"
+        ],
+        "position": 3,
+        "prompt": "Which edge cases should be tested?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Untrusted code requires a strongly isolated runner.",
+        "id": "aa748603-c988-4db7-80c1-8f45a836dc61",
+        "options": [
+          "Execute arbitrary student code",
+          "Display read-only code",
+          "Explain local commands"
+        ],
+        "position": 4,
+        "prompt": "What is unsafe to do in the API process?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Pointers and References: Implementation knowledge check"
+  },
+  "slug": "02-pointers-and-references-implementation",
+  "syntax_reference_ids": [],
+  "title": "Pointers and References: Implementation",
+  "translation": {
+    "english_available": true,
+    "english_length": 4437,
+    "myanmar_available": true,
+    "myanmar_length": 189
+  }
+}

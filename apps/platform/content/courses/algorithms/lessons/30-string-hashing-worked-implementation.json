@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "def solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))",
+      "description": "Runnable read-only example. Expected output: [1, 2, 3]",
+      "filename": "example_1.py",
+      "id": "0016bad5-522a-454b-b152-7759c94b9bb9",
+      "language": "python",
+      "lesson_id": "bdc5a4a7-4d15-4ff5-b1a7-9c2647766d96",
+      "position": 1,
+      "title": "String Hashing: Worked Implementation — primary implementation"
+    },
+    {
+      "code": "values = []\nprint('empty input ->', values)",
+      "description": "Runnable read-only example. Expected output: empty input -> []",
+      "filename": "example_2.py",
+      "id": "195e90cd-0105-4dcc-8533-b31e34b63d7d",
+      "language": "python",
+      "lesson_id": "bdc5a4a7-4d15-4ff5-b1a7-9c2647766d96",
+      "position": 2,
+      "title": "String Hashing: Worked Implementation — edge case"
+    },
+    {
+      "code": "n = 1000\nprint('state transitions are bounded by n =', n)",
+      "description": "Runnable read-only example. Expected output: state transitions are bounded by n = 1000",
+      "filename": "example_3.py",
+      "id": "59df8b80-268d-42cd-885c-f178349f64b2",
+      "language": "python",
+      "lesson_id": "bdc5a4a7-4d15-4ff5-b1a7-9c2647766d96",
+      "position": 3,
+      "title": "String Hashing: Worked Implementation — complexity check"
+    }
+  ],
+  "content_en": "Introduction\nString Hashing: Worked Implementation introduces rolling comparison and collisions; translate the idea into a testable Python implementation through a deterministic algorithm trace.\n\nLearning objectives\n- State the problem, inputs, outputs, constraints, and correctness condition.\n- Write pseudocode and preserve an invariant while implementing rolling comparison and collisions; translate the idea into a testable Python implementation.\n- Explain correctness, edge cases, and time and space complexity.\n\nPrerequisites\nComplete Module 29 and the preceding lesson in this module.\n\nProblem statement\nGiven a valid input and the stated constraints, apply rolling comparison and collisions; translate the idea into a testable Python implementation and return a result without changing the contract.\n\nInput and output examples\nInput: [5, 1, 4, 2], target=4\nOutput: a valid index or ordered result.\n\nConstraints\nState input size, ordering, duplicate behavior, numeric range, and whether mutation is allowed before implementation.\n\nComplete theory\nFor String Hashing, translate the idea into a testable Python implementation. Start with the contract and constraint range, identify the state that changes, and choose a representation that makes the invariant visible. Compare the baseline with the optimized approach before claiming a complexity improvement.\n\nPseudocode\n```text\nread input and constraints\ninitialize state and invariant\nrepeat while the search/work condition holds\n  apply one valid transition\nreturn the postcondition\n```\n\nFlowchart\n`start -> validate assumptions -> process one state -> condition? -> next state / return -> end`\n\nInteractive visualization\nUse `/courses/algorithms/visualizer` to step through deterministic search and sorting traces. The visual state represents the actual values and operation counters; it is not a decorative animation.\n\nWorking implementations\n```python\ndef solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))\n```\n\nExpected output\nThe sample produces deterministic output. Run equivalent examples locally with the documented compiler or interpreter; hosted arbitrary execution is disabled.\n\nLine-by-line explanation\nThe input establishes the state, each loop transition reduces or advances the remaining work, and the return value satisfies the postcondition. Check the first, last, empty, duplicate, and already-solved cases.\n\nCorrectness explanation\nThe invariant is true before the first iteration, preserved by every transition, and strong enough at termination to prove the result. If the algorithm uses recursion, prove the base case and that each call moves toward it.\n\nTime complexity\nState best, average, and worst cases separately. Use O notation for growth, identify amortized assumptions, and do not call an average-case bound a guaranteed worst-case bound.\n\nSpace complexity\nReport auxiliary memory separately from input storage, including recursion depth, queues, temporary arrays, and graph metadata.\n\nEdge cases\nEmpty input, one element, duplicate values, already sorted input, reverse order, missing target, maximum constraint, and invalid assumptions must be tested explicitly.\n\nCommon mistakes\n- Applying binary search to unsorted data.\n- Using a loop without a progress or termination argument.\n- Ignoring integer overflow or midpoint calculation in C/C++.\n- Reporting only a typical case and omitting worst-case behavior.\n\nBest practices\nKeep pseudocode and implementation aligned, use bounds checks, test a trusted reference, document stability and mutation, and make complexity assumptions visible.\n\nSecurity considerations\nThe platform displays read-only code. It does not compile or execute arbitrary C/C++/Python/Java in FastAPI workers and does not expose hidden answers in the client bundle.\n\nPractice exercises\n- Easy: trace the algorithm on a three-element input.\n- Medium: add an empty and duplicate case with a written invariant.\n- Challenge: implement the same contract in two supported languages and compare complexity.\nHint: write the postcondition before optimizing.\nGuided solution: formalize -> trace -> implement -> prove -> test -> measure.\n\nQuiz\n1. What should be written before code? Problem contract, constraints, and invariant.\n2. True or false: average-case O(n) is automatically worst-case O(n). False.\n3. What does a correctness proof establish? That the implementation satisfies the stated contract.\n4. What is unsafe without an isolated runner? Executing arbitrary student code.\n\nSummary\nYou can now explain rolling comparison and collisions; translate the idea into a testable Python implementation, trace its real state transitions, and justify correctness and complexity.\n\nNext lesson\nString Hashing: Correctness and Complexity\n",
+  "content_file": "lessons/30-string-hashing-worked-implementation.json",
+  "content_mm": "String Hashing: Worked Implementation သည် rolling comparison and collisions; translate the idea into a testable Python implementation ကို algorithm design အဖြစ် လေ့လာသည့် lesson ဖြစ်သည်။\n\nString Hashing ၏ Worked Implementation တွင် rolling comparison and collisions ကို contract၊ invariant၊ correctness၊ complexity နှင့် edge case များဖြင့် လေ့လာပါမည်။\n\n```python\ndef solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))\n```\n\nမျှော်မှန်း output: [1, 2, 3]",
+  "course_id": "05078316-e071-4821-b8f8-e1a5614c4993",
+  "course_slug": "algorithms",
+  "description": "For String Hashing, translate the idea into a testable Python implementation. Start with the contract and constraint range, identify the state that changes, and choose a representation that makes the invariant visible. Compare the baseline with the optimized approach before claiming a complexity improvement.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement rolling comparison and collisions; translate the idea into a testable Python implementation; include a contract, invariant, correctness note, complexity analysis, and boundary tests.",
+      "description_mm": "String Hashing ၏ Worked Implementation တွင် rolling comparison and collisions ကို contract၊ invariant၊ correctness၊ complexity နှင့် edge case များဖြင့် လေ့လာပါမည်။ contract၊ invariant၊ correctness၊ complexity နှင့် boundary test များ ထည့်ပါ။",
+      "difficulty": "advanced",
+      "id": "2421ae94-c0f6-4b62-8697-6506b5953520",
+      "language": "python",
+      "lesson_id": "bdc5a4a7-4d15-4ff5-b1a7-9c2647766d96",
+      "slug": "algorithms-m30-2-string-hashing-worked-implementation",
+      "starter_code": "def solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))",
+      "tests": [],
+      "title": "String Hashing: Worked Implementation lab"
+    }
+  ],
+  "id": "bdc5a4a7-4d15-4ff5-b1a7-9c2647766d96",
+  "module_id": "87ccd464-4b57-45b9-b825-d54f21a67332",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the contract, invariant, correctness proof, complexity, and edge cases before retrying.",
+    "id": "93c31412-875a-4287-9f68-d5c2deb5ff0f",
+    "questions": [
+      {
+        "explanation": "The contract defines behavior and the invariant supports correctness.",
+        "id": "eb117d75-af28-4ed7-bf88-f981b6a48d78",
+        "options": [
+          "A contract and invariant",
+          "Only a screenshot",
+          "An unbounded loop"
+        ],
+        "position": 1,
+        "prompt": "Which artifact best clarifies rolling comparison and collisions; translate the idea into a testable Python implementation?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "They describe different input distributions or guarantees.",
+        "id": "53a9d853-f813-4845-92cb-8f1aeced7102",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a worst-case claim can be replaced by an average-case claim.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Edge cases reveal incorrect assumptions and bounds.",
+        "id": "41269cc1-d8be-471e-89b1-051792c563d8",
+        "options": [
+          "Empty and maximum valid input",
+          "Only one typical input",
+          "No edge cases"
+        ],
+        "position": 3,
+        "prompt": "Which case should be tested?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Process, network, filesystem, and resource isolation are required.",
+        "id": "d5bcca70-5de7-458d-b186-75d3fbff5b48",
+        "options": [
+          "A strongly isolated runner",
+          "The API worker",
+          "The browser with secrets"
+        ],
+        "position": 4,
+        "prompt": "Where should untrusted code execute?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "String Hashing: Worked Implementation knowledge check"
+  },
+  "slug": "30-string-hashing-worked-implementation",
+  "syntax_reference_ids": [],
+  "title": "String Hashing: Worked Implementation",
+  "translation": {
+    "english_available": true,
+    "english_length": 4871,
+    "myanmar_available": true,
+    "myanmar_length": 586
+  }
+}

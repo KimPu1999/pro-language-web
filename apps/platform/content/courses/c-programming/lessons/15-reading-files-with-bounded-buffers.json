@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    FILE *file = fopen(\"notes.txt\", \"r\");\n    char line[80];\n    if (file == NULL) return 1;\n    if (fgets(line, sizeof line, file) != NULL) printf(\"%s\", line);\n    fclose(file);\n    return 0;\n}",
+      "description": "Expected output:\nFor a file containing C notes: C notes\n\nLine-by-line explanation:\nfgets writes at most sizeof line - 1 characters and returns a pointer when a line is read.",
+      "filename": "main.c",
+      "id": "e44d0ee0-72fc-4f2b-8cee-28b4ea283c8c",
+      "language": "c",
+      "lesson_id": "2c58f300-b7ed-40ea-bef2-5da87cdb37b6",
+      "position": 1,
+      "title": "Reading Files with Bounded Buffers — complete example"
+    }
+  ],
+  "content_en": "Introduction\nRead text with fgets into a fixed-size buffer. Its size argument prevents the library from writing past the array. Check the return value and distinguish end-of-file or failure from a successfully read line. Always close the stream when finished.\n\nLearning objectives\n- Explain reading files with bounded buffers using correct C terminology.\n- Read, modify, compile, and test a complete portable C11 program.\n- Predict output and identify a boundary or failure case.\n\nPrerequisites\nComplete the earlier lessons in Module 15 and use a compiler with -std=c11 -Wall -Wextra -Wpedantic.\n\nDetailed theory and syntax\nRead text with fgets into a fixed-size buffer. Its size argument prevents the library from writing past the array. Check the return value and distinguish end-of-file or failure from a successfully read line. Always close the stream when finished.\n\nThe syntax in this lesson is shown by the complete program below. Prefer explicit names, checked return values, bounded storage, and one responsibility per function.\n\nComplete C example\n```c\n#include <stdio.h>\n\nint main(void) {\n    FILE *file = fopen(\"notes.txt\", \"r\");\n    char line[80];\n    if (file == NULL) return 1;\n    if (fgets(line, sizeof line, file) != NULL) printf(\"%s\", line);\n    fclose(file);\n    return 0;\n}\n```\n\nExpected output\n```text\nFor a file containing C notes: C notes\n```\n\nLine-by-line explanation\nfgets writes at most sizeof line - 1 characters and returns a pointer when a line is read. The include lines declare the standard operations used by the example; main controls execution; each statement has a deliberate role; and return 0 reports success.\n\nCommon beginner mistakes\n- Ignoring compiler warnings or changing many lines before retesting.\n- Using an object outside its lifetime or outside an array's valid bounds.\n- Assuming input, allocation, or file operations cannot fail.\n- Copying an example without explaining its assumptions and expected output.\n\nPractice exercises\n1. Re-type and compile the example, then change one input or constant and predict the new output.\n2. Explain the boundary or failure case implied by reading files with bounded buffers and write a test for it.\n3. Add one clear comment explaining why the program is safe and rerun the strict compiler command.\n\nMyanmar explanation\nFile ဖတ်ရာတွင် bounded buffer နှင့် fgets သုံးပြီး return value စစ်ပါ။ File မရှိနိုင်သည့်အခြေအနေကိုလည်း ကိုင်တွယ်ပါ။\n\nSummary\nYou practiced reading files with bounded buffers with a complete C example, expected output, testing guidance, and a safety-focused explanation.\n\nNext lesson\nFile Errors and Portable Paths\n",
+  "content_file": "lessons/15-reading-files-with-bounded-buffers.json",
+  "content_mm": "File ဖတ်ရာတွင် bounded buffer နှင့် fgets သုံးပြီး return value စစ်ပါ။ File မရှိနိုင်သည့်အခြေအနေကိုလည်း ကိုင်တွယ်ပါ။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "Read text with fgets into a fixed-size buffer. Its size argument prevents the library from writing past the array. Check the return value and distinguish end-of-file or failure from a successfully read line. Always close the stream when fin",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "2c58f300-b7ed-40ea-bef2-5da87cdb37b6",
+  "module_id": "4f2da113-6b63-46de-9d7f-2260b6ec5f83",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the answer explanations and compile the example again before retrying.",
+    "id": "072ac28e-a954-45a2-8e2b-1bb0f42748c9",
+    "questions": [
+      {
+        "explanation": "reading a bounded line is the focus of this lesson.",
+        "id": "41574541-ce37-4a37-87c2-555c8e2f333c",
+        "options": [
+          "reading a bounded line",
+          "Assuming a file always exists",
+          "Ignoring program output"
+        ],
+        "position": 1,
+        "prompt": "Which idea is central to reading files with bounded buffers?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is shown before the program runs so it can be checked after compilation.",
+        "id": "9088e7cc-c03d-4cd5-a9e5-9fe046ff54c7",
+        "options": [
+          "For a file containing C notes: C notes",
+          "No output",
+          "A compiler command"
+        ],
+        "position": 2,
+        "prompt": "What does this lesson's example print?",
+        "question_type": "code_output"
+      },
+      {
+        "explanation": "Warnings provide useful feedback while learning and maintaining C code.",
+        "id": "8281a063-e244-4bc9-9027-3aa118afb29f",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: The example should be compiled with warnings enabled.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Module 15 review: Reading Files with Bounded Buffers"
+  },
+  "slug": "15-reading-files-with-bounded-buffers",
+  "syntax_reference_ids": [],
+  "title": "Reading Files with Bounded Buffers",
+  "translation": {
+    "english_available": true,
+    "english_length": 2622,
+    "myanmar_available": true,
+    "myanmar_length": 116
+  }
+}

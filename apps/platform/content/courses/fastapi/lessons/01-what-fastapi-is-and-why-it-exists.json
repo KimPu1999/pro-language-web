@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "from fastapi import FastAPI\n\napp = FastAPI(title=\"Learning API\")\n\n@app.get(\"/health\")\ndef health():\n    return {\"status\": \"ok\"}",
+      "description": "Read-only FastAPI example. Run only in a disposable local Python project; the Academy does not execute student code.",
+      "filename": "app/main.py",
+      "id": "691a8f3b-64ca-47ac-8f1b-d9c253484b9c",
+      "language": "python",
+      "lesson_id": "cef22ed3-c911-473d-9f8d-451a20641fbc",
+      "position": 1,
+      "title": "What FastAPI Is and Why It Exists example"
+    }
+  ],
+  "content_en": "Introduction\nWhat FastAPI Is and Why It Exists introduces typed Python APIs built on ASGI, Starlette, and Pydantic through a production-minded FastAPI workflow.\n\nLearning objectives\n- Explain typed Python APIs built on ASGI, Starlette, and Pydantic in your own words.\n- Build a small, typed, testable FastAPI example.\n- Identify validation, authorization, persistence, and security boundaries.\n\nPrerequisites\nNo FastAPI experience is required; basic Python and terminal familiarity are helpful.\n\nArchitecture explanation\nClient → ASGI server → FastAPI route → dependencies → validation → service/data boundary → response model\n\nDetailed theory\nFastAPI is a Python framework for building APIs with typed declarations, automatic OpenAPI documentation, and validation through Pydantic. It builds on ASGI-compatible components for web handling. The framework accelerates development, but authentication, authorization, database transactions, rate limits, and safe error responses remain application responsibilities.\n\nStep-by-step Python example\n1. Create or open the file shown below.\n2. Activate the isolated Python environment.\n3. Run the command or request described in Expected API response.\n4. Change one input and inspect the status code and JSON shape.\n\nFile path\n```text\napp/main.py\n```\n\nCode\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI(title=\"Learning API\")\n\n@app.get(\"/health\")\ndef health():\n    return {\"status\": \"ok\"}\n```\n\nCommands\nUse `uvicorn app.main:app --reload` only for local development. Never put credentials in examples, request bodies, or source control.\n\nExpected API response\nThe example should return a predictable local response or a structured validation error. Verify the response model and status code rather than trusting a client display.\n\nCode explanation\nThe request enters through an ASGI boundary, FastAPI resolves dependencies and validates declared inputs, application code makes an explicit decision, and the response model controls public serialization.\n\nCommon errors\n- Running uvicorn from the wrong working directory or using the wrong import path.\n- Forgetting to install dependencies in the active virtual environment.\n- Confusing validation with authentication or authorization.\n- Returning ORM objects with private fields through an overly broad response model.\n\nTroubleshooting\nRead the first traceback frame in your code, inspect the method/path/body, verify the import path, and reproduce with a local request. Log structured metadata but redact tokens, passwords, cookies, and personal data.\n\nBest practices\n- Keep route handlers thin and move business rules into services.\n- Validate path, query, body, and headers before database access.\n- Use response models, bounded pagination, typed settings, tests, and explicit errors.\n\nSecurity considerations\nUse parameterized queries, secure password hashing, server-side authorization, rate limits, safe cookies, and generic public errors. Do not execute user code or build an unrestricted URL proxy.\n\nHands-on exercise\nExplain why a health endpoint should not expose credentials or database internals. Sketch a request-to-response flow.\n\nQuiz\nFastAPI ၏ အဓိကအားသာချက်က ဘာလဲ?\nOptions: Typed validation and automatic API documentation | Replacing every database | Executing browser JavaScript\n\nMini project\nBuild a small `/api/v1/courses` endpoint with Pydantic input/output models, a dependency for settings, one service boundary, safe errors, and a test plan. Document the folder structure and security checklist.\n\nSummary\nYou can now reason about typed Python APIs built on ASGI, Starlette, and Pydantic as a typed backend boundary rather than a collection of decorators.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nFastAPI သည် type declaration၊ Pydantic validation နှင့် OpenAPI documentation အလိုအလျောက်ရရှိသော Python API framework ဖြစ်သည်။ Framework က development ကို မြန်စေသော်လည်း authentication၊ authorization၊ transaction နှင့် security ကို application က စီမံရမည်။\n\nSafety note\nRun examples only in your own isolated local project; the Academy does not execute learner code.\n",
+  "content_file": "lessons/01-what-fastapi-is-and-why-it-exists.json",
+  "content_mm": "What FastAPI Is and Why It Exists\n\nFastAPI သည် type declaration၊ Pydantic validation နှင့် OpenAPI documentation အလိုအလျောက်ရရှိသော Python API framework ဖြစ်သည်။ Framework က development ကို မြန်စေသော်လည်း authentication၊ authorization၊ transaction နှင့် security ကို application က စီမံရမည်။\n\nလေ့ကျင့်ခန်း\nExplain why a health endpoint should not expose credentials or database internals. Sketch a request-to-response flow.",
+  "course_id": "9fa60474-4191-4d2a-8fa7-2bfaf5531682",
+  "course_slug": "fastapi",
+  "description": "typed Python APIs built on ASGI, Starlette, and Pydantic",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "cef22ed3-c911-473d-9f8d-451a20641fbc",
+  "module_id": "c524745f-fd4b-436b-a6a4-8410b96e6031",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the request lifecycle and retry after explaining the validation and authorization boundary.",
+    "id": "ab739743-b71a-46d0-ba28-2a6523e41fe3",
+    "questions": [
+      {
+        "explanation": "FastAPI uses Python type declarations to validate and document API contracts.",
+        "id": "b845959d-e067-4f3e-a06a-cc2b857e8cb1",
+        "options": [
+          "Typed validation and automatic API documentation",
+          "Replacing every database",
+          "Executing browser JavaScript"
+        ],
+        "position": 1,
+        "prompt": "FastAPI ၏ အဓိကအားသာချက်က ဘာလဲ?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Examples are displayed as read-only learning content.",
+        "id": "e3f39008-1306-45fe-b667-bf96719c949d",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes student FastAPI code on its application host.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Backend boundaries must validate and authorize independently of the browser.",
+        "id": "dfe76601-6f60-478f-958d-d2b5b3c6a9a7",
+        "options": [
+          "Validate input and authorize records server-side",
+          "Trust a client owner_id",
+          "Return tracebacks publicly"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a FastAPI endpoint?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "What FastAPI Is and Why It Exists knowledge check"
+  },
+  "slug": "01-what-fastapi-is-and-why-it-exists",
+  "syntax_reference_ids": [],
+  "title": "What FastAPI Is and Why It Exists",
+  "translation": {
+    "english_available": true,
+    "english_length": 4113,
+    "myanmar_available": true,
+    "myanmar_length": 422
+  }
+}

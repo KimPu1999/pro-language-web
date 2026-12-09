@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "export function CourseCard({ title }: { title: string }) {\n  return <article aria-label={title}>{title}</article>;\n}",
+      "description": "Safe React example for local study; the Academy does not evaluate arbitrary JSX/TSX.",
+      "filename": "tsx",
+      "id": "f52a4a60-14f7-4094-8c9d-91a3e70edc62",
+      "language": "tsx",
+      "lesson_id": "e427fd50-cfb9-4050-aae3-30654415ca9e",
+      "position": 1,
+      "title": "JSX and Component Syntax example"
+    },
+    {
+      "code": "Verify component state, accessibility, API authorization, privacy, performance, and rollback evidence.",
+      "description": "Safe React verification checklist.",
+      "filename": "verification.txt",
+      "id": "d8418f6a-b8b0-4783-a267-a1773f5bab8a",
+      "language": "text",
+      "lesson_id": "e427fd50-cfb9-4050-aae3-30654415ca9e",
+      "position": 2,
+      "title": "JSX and Component Syntax verification"
+    }
+  ],
+  "content_en": "Introduction\nJSX and Component Syntax introduces JSX expressions, fragments, attributes, and readable component boundaries through a safe React UI workflow.\n\nLearning objectives\n- Explain JSX expressions, fragments, attributes, and readable component boundaries and its role in a React application.\n- Use typed components, explicit state, accessible UI, and predictable data flow.\n- Separate browser interaction from server-side authorization and private data.\n\nPrerequisites\nComplete Module 1 lesson 2 first.\n\nReact architecture diagram\nroute -> component tree -> props/state -> event -> render -> API boundary -> server authorization\n\nDetailed theory\nJSX is syntax that describes elements and expressions for a renderer. Keep components focused, use semantic HTML, type props, and avoid injecting untrusted HTML. JSX is compiled; it is not a template that grants security privileges.\n\nJSX/TSX example (tsx)\nexport function CourseCard({ title }: { title: string }) {\n  return <article aria-label={title}>{title}</article>;\n}\n\nComponent structure\nAppShell -> DashboardPage -> CourseList -> CourseCard -> ResumeButton\n\nExpected UI output\nVerify semantic markup, keyboard interaction, loading/error/empty states, and responsive layout. Exact API data depends on the authenticated response and must be runtime-validated.\n\nStep-by-step implementation\n1. Define the component and prop contract.\n2. Keep state at the smallest owner that needs it.\n3. Render explicit loading, error, empty, and success states.\n4. Validate API data and keep protected decisions server-side.\n5. Run lint, typecheck, tests, and a production build.\n\nInteractive visualizer\nUse the React visualizer to step through component tree, props, state, effects, and rendering. It is a conceptual simulation and does not evaluate arbitrary student code.\n\nCommon errors\n- Mutating props or arrays instead of creating new state.\n- Using array index as a key for reordered data.\n- Missing effect dependencies or creating unnecessary effects.\n- Treating a hidden button or route guard as authorization.\n\nTroubleshooting\nCheck component props, state transitions, browser console, network response shape, effect dependencies, key stability, TypeScript errors, and the smallest reproducible component. Keep secrets out of public environment variables.\n\nBest practices\n- Prefer semantic HTML, typed props, small components, explicit states, stable keys, focused hooks, accessible labels, and measured memoization.\n- Use a server-authorized API, validate untrusted JSON, handle errors deliberately, and test user-visible behavior.\n\nSecurity considerations\nThe Academy playground uses predefined examples and simulated previews. It does not evaluate arbitrary JSX/TSX in the privileged platform context, expose cookies or internal APIs, or provide secrets. Frontend guards never replace server-side authorization.\n\nHands-on exercise\nBuild an accessible CourseCard with a typed title, progress label, and keyboard-operable resume action.\n\nQuiz\nJSX props ကို ဘာအတွက်သုံးသနည်း?\nOptions: Pass data and configuration into a component | Store database credentials | Authorize a server request\nCorrect answer: Pass data and configuration into a component\nExplanation: Props are inputs to a component; authorization remains server-side.\n\nMini project\nBuild an accessible typed course dashboard with a component tree, search control, local state, explicit data states, secure API boundary, and tests. Keep protected actions authorized by the server.\n\nSummary\nYou can now reason about JSX expressions, fragments, attributes, and readable component boundaries using component, state, rendering, accessibility, and security boundaries.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nJSX သည် renderer အတွက် element နှင့် expression များကို ဖော်ပြသော syntax ဖြစ်သည်။ Semantic HTML၊ typed props နှင့် safe text rendering သုံးပါ။\n",
+  "content_file": "lessons/01-jsx-and-component-syntax.json",
+  "content_mm": "JSX and Component Syntax\n\nJSX သည် renderer အတွက် element နှင့် expression များကို ဖော်ပြသော syntax ဖြစ်သည်။ Semantic HTML၊ typed props နှင့် safe text rendering သုံးပါ။\n\nလေ့ကျင့်ခန်း\nBuild an accessible CourseCard with a typed title, progress label, and keyboard-operable resume action.",
+  "course_id": "55eb6c6b-c09b-4179-8fd1-8bdfeebebb63",
+  "course_slug": "react",
+  "description": "JSX expressions, fragments, attributes, and readable component boundaries",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "e427fd50-cfb9-4050-aae3-30654415ca9e",
+  "module_id": "68cbdcfe-0fa4-47b5-8387-298690d2a90b",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review component contracts, state ownership, rendering, accessibility, and server boundaries before retrying.",
+    "id": "3db895d4-a7bd-425a-84bc-626fb64593c8",
+    "questions": [
+      {
+        "explanation": "Props are inputs to a component; authorization remains server-side.",
+        "id": "bc77174a-3710-494d-ab12-641dad2eca5d",
+        "options": [
+          "Pass data and configuration into a component",
+          "Store database credentials",
+          "Authorize a server request"
+        ],
+        "position": 1,
+        "prompt": "JSX props ကို ဘာအတွက်သုံးသနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The playground uses predefined examples and simulated previews.",
+        "id": "8fe9930c-1ed4-4ce5-8e92-ae97ffaa6990",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy evaluates arbitrary student JSX/TSX in the production application context.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Frontend UX controls do not replace server authorization.",
+        "id": "eba457ba-d4e3-4691-b23c-f49c9bba97bb",
+        "options": [
+          "Server-side authorization and user-scoped API data",
+          "A hidden button",
+          "A public environment variable"
+        ],
+        "position": 3,
+        "prompt": "Which boundary protects a private course action?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "React releases need reproducible, secure, accessible, and observable evidence.",
+        "id": "8819d67a-dba9-4da9-8c0d-cc67dfc8d557",
+        "options": [
+          "Tests, accessibility checks, secure configuration, monitoring, and rollback evidence",
+          "Only a screenshot",
+          "A credential committed to source"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional React release?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "JSX and Component Syntax knowledge check"
+  },
+  "slug": "01-jsx-and-component-syntax",
+  "syntax_reference_ids": [],
+  "title": "JSX and Component Syntax",
+  "translation": {
+    "english_available": true,
+    "english_length": 3891,
+    "myanmar_available": true,
+    "myanmar_length": 286
+  }
+}

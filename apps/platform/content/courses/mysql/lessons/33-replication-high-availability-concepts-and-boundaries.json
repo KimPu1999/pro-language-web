@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "mysqldump --single-transaction --routines --triggers academy > academy.sql\n# Store encrypted backup metadata and test a restore separately.\nSHOW REPLICA STATUS\\G;",
+      "description": "Safe MySQL example with placeholders and synthetic data; the Academy does not execute it against production or student databases.",
+      "filename": "query.sql",
+      "id": "b36f17ed-8176-43f9-a93a-fba7688f252e",
+      "language": "sql",
+      "lesson_id": "5a2abbfa-a9db-494f-a9a0-9d65b7a58e21",
+      "position": 1,
+      "title": "Replication & High Availability: Concepts and boundaries — sql example"
+    },
+    {
+      "code": "Expected result: verify scope, columns, counts, order, warnings, and rollback/restore evidence.",
+      "description": "Safe MySQL example with placeholders and synthetic data; the Academy does not execute it against production or student databases.",
+      "filename": "verification.txt",
+      "id": "43816e57-b941-4328-91ea-9ca382cc37db",
+      "language": "text",
+      "lesson_id": "5a2abbfa-a9db-494f-a9a0-9d65b7a58e21",
+      "position": 2,
+      "title": "Replication & High Availability: Concepts and boundaries — text example"
+    }
+  ],
+  "content_en": "# Replication & High Availability: Concepts and boundaries\n\n## Introduction\nThis lesson develops the SQL, schema, and operational concepts behind replication & high availability through safe, reproducible MySQL practice.\n\n## Learning objectives\n- Explain the SQL, schema, transaction, security, or operations boundary involved.\n- Design a precise, parameterized operation around a real application access pattern.\n- Verify results with evidence and describe performance, privacy, and recovery limits.\n\n## Prerequisites\nComplete Module 1 and the earlier MySQL lessons. Use the isolated Academy playground or an approved disposable database with synthetic data.\n\n## Core model\napplication/API -> parameterized driver -> MySQL server -> database -> tables -> indexes/constraints -> transaction log -> verified result\n\n## Detailed theory\nThe sql, schema, and operational concepts behind replication & high availability requires an explicit data contract, correct types, keys, constraints, ownership, access patterns, and transaction boundaries. SQL syntax alone does not prove correctness: a query can return rows while using the wrong scope, expose private data, or perform poorly. Separate schema design, query construction, authorization, observability, backup, and recovery responsibilities.\n\n## MySQL example\n```sql\nmysqldump --single-transaction --routines --triggers academy > academy.sql\n# Store encrypted backup metadata and test a restore separately.\nSHOW REPLICA STATUS\\G;\n```\n\n## Step-by-step workflow\n1. Select the approved database and inspect a small sample with explicit columns.\n2. Confirm table names, types, constraints, permissions, expected row count, and transaction state.\n3. Apply a parameterized and precisely scoped operation with bounded results.\n4. Verify returned rows, affected-row counts, execution plan, logs, or backup evidence.\n5. Roll back disposable changes or record the restore and recovery evidence for a real environment.\n\n## Expected result\nThe example should produce a small, inspectable result related to the SQL, schema, and operational concepts behind replication & high availability. Exact rows and formatting vary by MySQL version and dataset; verify columns, counts, order, warnings, and write outcomes instead of assuming success.\n\n## Common mistakes\n- Running UPDATE or DELETE without a precise WHERE clause.\n- Concatenating user input into SQL or returning unneeded columns.\n- Adding indexes without checking selectivity, write cost, and EXPLAIN output.\n- Treating a successful command as proof that authorization, backup, or recovery works.\n\n## Troubleshooting\nCheck the database and table names, SQL mode, data types, NULL behavior, constraint errors, affected-row counts, locks, permissions, connection limits, and the smallest reproducible query. Use EXPLAIN for query shape and server logs for operational failures.\n\n## Security, performance, and recovery\nUse prepared statements, least-privilege accounts, TLS, secret managers, private networking, redacted logs, bounded pagination, tested backups, and restore drills. Keep passwords out of frontend code and source control. Measure before changing indexes, isolation levels, topology, or capacity.\n\n## Practical exercise\nDesign a disposable replication & high availability workflow with a schema/query contract, parameterized SQL, expected result, verification step, security control, performance signal, and rollback plan. Use placeholders only.\n\n## Mini project\nBuild a virtual course catalog with normalized tables, keys, constraints, CRUD, joins, transactions, an indexed search, a server-side API boundary, backup notes, and a documented restore procedure.\n\n## Summary\nYou can now apply concepts and boundaries to replication & high availability with explicit schema design, verified SQL, and operational safeguards.\n",
+  "content_file": "lessons/33-replication-high-availability-concepts-and-boundaries.json",
+  "content_mm": "Replication & High Availability: Concepts and boundaries\n\nဤသင်ခန်းစာတွင် the SQL, schema, and operational concepts behind replication & high availability ကို MySQL schema၊ SQL query၊ constraint၊ transaction၊ security၊ performance နှင့် recovery evidence များဖြင့် လက်တွေ့လေ့လာမည်။ Parameterized query သုံးပြီး result နှင့် affected-row count ကို အမြဲစစ်ပါ။\n\nလေ့ကျင့်ခန်း\nDisposable data ဖြင့် Replication & High Availability workflow တစ်ခုကို design လုပ်ပါ။ Query scope၊ မျှော်မှန်းရလဒ်၊ security control၊ performance စစ်ဆေးမှုနှင့် rollback အဆင့်ကို ရေးပါ။\n\nPlatform သည် real MySQL server သို့ မချိတ်ဆက်ဘဲ isolated educational simulation ကိုသာ အသုံးပြုသည်။",
+  "course_id": "a70d0ed2-62f9-41a1-946d-26cbdb103a9f",
+  "course_slug": "mysql",
+  "description": "the SQL, schema, and operational concepts behind replication & high availability",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "5a2abbfa-a9db-494f-a9a0-9d65b7a58e21",
+  "module_id": "77154479-911c-4ba2-9588-cf5c908bf6fb",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review schema design, precise SQL, security, performance, and recovery.",
+    "id": "84780351-94cf-4645-9444-722df22a20f1",
+    "questions": [
+      {
+        "explanation": "Reliable MySQL work makes data and operational boundaries visible.",
+        "id": "a8dcee46-03ee-4f69-8679-e5b1bc1e457d",
+        "options": [
+          "Scope, schema/SQL contract, security, evidence, and recovery",
+          "Only the database color",
+          "A credential in browser code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before applying concepts and boundaries?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authorization, monitoring, backups, and restore tests need separate evidence.",
+        "id": "b0ac12b4-070d-4d86-9c80-bddf6744e4c4",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful SQL command proves that security and recovery are fully handled.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Scoped server-side query construction reduces injection and data exposure.",
+        "id": "0f87096f-fe56-4516-817b-24528abf336e",
+        "options": [
+          "Parameterized SQL, allowlisted inputs, least privilege, and bounded results",
+          "Concatenate every browser value",
+          "Use an unrestricted DELETE"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a MySQL API?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Indexes improve selected reads while adding storage and write cost.",
+        "id": "b23ccb31-8143-48dd-969b-1c23c8fe3059",
+        "options": [
+          "After measuring an access pattern and checking EXPLAIN and write cost",
+          "For every column automatically",
+          "Without checking workload"
+        ],
+        "position": 4,
+        "prompt": "When should an index be added?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Replication & High Availability: Concepts and boundaries knowledge check"
+  },
+  "slug": "33-replication-high-availability-concepts-and-boundaries",
+  "syntax_reference_ids": [],
+  "title": "Replication & High Availability: Concepts and boundaries",
+  "translation": {
+    "english_available": true,
+    "english_length": 3826,
+    "myanmar_available": true,
+    "myanmar_length": 657
+  }
+}

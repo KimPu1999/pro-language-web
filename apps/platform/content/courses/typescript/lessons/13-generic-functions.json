@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "type Course = { id: string; title: string };\n\nconst course: Course = { id: '1', title: 'TypeScript' };\nconsole.log(course);",
+      "description": "Read-only TypeScript example with local placeholders; hosted arbitrary runtime execution is disabled.",
+      "filename": "main.ts",
+      "id": "b7a6f8bb-b6ae-4c88-babb-c01abcf564dd",
+      "language": "typescript",
+      "lesson_id": "f7fb5d36-c814-4fe2-b2ff-51a45becf8a0",
+      "position": 1,
+      "title": "Generic Functions — typescript example"
+    },
+    {
+      "code": "Verify strict compiler settings, runtime validation, emitted JavaScript, tests, API authorization, dependencies, and performance evidence.",
+      "description": "Read-only TypeScript example with local placeholders; hosted arbitrary runtime execution is disabled.",
+      "filename": "verification.txt",
+      "id": "6d9c05f9-b6fa-44c1-98fe-5fef6936a2dc",
+      "language": "text",
+      "lesson_id": "f7fb5d36-c814-4fe2-b2ff-51a45becf8a0",
+      "position": 2,
+      "title": "Generic Functions — text example"
+    }
+  ],
+  "content_en": "Introduction\nGeneric Functions introduces reusable type-safe behavior with modern TypeScript and JavaScript runtime behavior.\n\nLearning objectives\n- Explain reusable type-safe behavior and distinguish static checks from runtime behavior.\n- Read and write strict TypeScript with useful contracts and safe boundaries.\n- Inspect compiler diagnostics and understand the emitted JavaScript.\n\nPrerequisites\nComplete the earlier lessons in Module 12.\n\nDetailed theory\nThis foundation lesson explains reusable type-safe behavior. Apply the concept to a small strict TypeScript feature, then check both compiler diagnostics and runtime behavior.\n\nTypeScript syntax\nconst value: Type = expression;\n\nWorking code example\n```typescript\nconst status: string = \"generic-functions ready\";\nconsole.log(status);\n```\n\nExpected output\nThe program prints the documented deterministic result after compiling and running the emitted JavaScript.\n\nType-checking explanation\nRun `tsc --noEmit` to check types without producing files. A successful type check does not validate network data, user input, or business rules at runtime. Use schemas and tests at those boundaries.\n\nJavaScript transpiled output\nType annotations, interfaces, and type aliases are erased. The emitted JavaScript keeps executable statements and uses the configured target/module settings. Inspect actual compiler output rather than assuming every target emits the same syntax.\n\nLine-by-line explanation\nThe type or signature describes a contract. The implementation performs runtime work. The final statement demonstrates output. Compiler diagnostics should be fixed at the smallest responsible line instead of silenced with an unsafe assertion.\n\nJavaScript vs TypeScript\nJavaScript executes directly in a runtime. TypeScript adds compile-time analysis and emits JavaScript; it cannot enforce types after data crosses a network or JSON boundary.\n\nCommon mistakes\n- Using any or an assertion to hide an unresolved design problem.\n- Assuming a type annotation validates runtime input.\n- Ignoring strictNullChecks or compiler diagnostics.\n- Publishing declarations that do not match the JavaScript implementation.\n\nBest practices\nUse strict mode, infer obvious locals, type public boundaries, prefer unknown over any, validate external data, keep modules small, and test runtime behavior as well as compiler behavior.\n\nPractice exercises\n- Easy: reproduce the example and introduce one intentional type error.\n- Medium: fix it without using any or an unsafe assertion.\n- Challenge: add runtime validation and a behavioral test for invalid input.\nHints: identify what the compiler knows, what the runtime receives, and where validation belongs.\nGuided solution: run the checker first, inspect the error, then add the smallest explicit contract or guard.\n\nQuiz\n1. What does TypeScript emit? JavaScript.\n2. True or false: a type annotation validates JSON at runtime. False.\n3. Which type is safer for unknown input? unknown.\n4. What does strict mode provide? Stronger compile-time checks.\n\nSummary\nYou can now explain reusable type-safe behavior, interpret diagnostics, and separate static guarantees from runtime validation.\n\nNext lesson\nContinue to the next lesson.\n",
+  "content_file": "lessons/13-generic-functions.json",
+  "content_mm": "Generic Functions ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nဤ lesson တွင် reusable type-safe behavior ကို strict TypeScript ဖြင့် လေ့လာပါမည်။",
+  "course_id": "d7136c36-9700-4527-a449-75065f542d29",
+  "course_slug": "typescript",
+  "description": "the type-system and JavaScript runtime concepts behind generics fundamentals",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "f7fb5d36-c814-4fe2-b2ff-51a45becf8a0",
+  "module_id": "5d135954-1b9e-419f-b5a0-94ae5e0a8e22",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the type-system explanation and retry missed concepts.",
+    "id": "0103b13a-4943-4c17-96af-f3e17f359e1b",
+    "questions": [
+      {
+        "explanation": "Professional TypeScript makes compile-time and runtime boundaries visible.",
+        "id": "9b48634b-ec1d-4807-919f-3c53204be5af",
+        "options": [
+          "Static contract, runtime validation, tests, security, owner, and rollback",
+          "Only a successful type-check",
+          "A secret in a public bundle"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping generics fundamentals?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Types are erased; external data needs runtime validation.",
+        "id": "87839dbe-d2b6-4761-bfa5-541d0c5efac2",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a TypeScript annotation validates arbitrary JSON at runtime.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Static and runtime evidence must work together.",
+        "id": "e1f504e2-a053-40b7-97af-bc7f383eb690",
+        "options": [
+          "Strict checks, unknown at untrusted boundaries, runtime validation, tests, and reviewed dependencies",
+          "Use any everywhere and skip tests",
+          "Ignore compiler diagnostics"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves TypeScript reliability?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Types alone do not validate network data or authorize actions.",
+        "id": "bc2a40c7-401e-4c65-b656-c2bbc92c2b31",
+        "options": [
+          "Validated input/output schemas, safe errors, authorization, and versioned contracts",
+          "Trust client types and expose secrets",
+          "Assertions without runtime checks"
+        ],
+        "position": 4,
+        "prompt": "What should a typed API boundary include?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Generic Functions knowledge check"
+  },
+  "slug": "13-generic-functions",
+  "syntax_reference_ids": [],
+  "title": "Generic Functions",
+  "translation": {
+    "english_available": true,
+    "english_length": 3211,
+    "myanmar_available": true,
+    "myanmar_length": 145
+  }
+}

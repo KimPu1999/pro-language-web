@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "START TRANSACTION; UPDATE courses SET title = 'MySQL Basics' WHERE id = 1; COMMIT;",
+      "description": "Safe MySQL example using isolated practice data; the Academy does not execute it against production.",
+      "filename": "sql",
+      "id": "e8c2e5c0-f76d-4ac1-927c-5b225ca927ac",
+      "language": "sql",
+      "lesson_id": "7852db14-68fc-4eda-89fb-3448cacba30d",
+      "position": 1,
+      "title": "First Safe SQL Workflow example"
+    }
+  ],
+  "content_en": "Introduction\nFirst Safe SQL Workflow introduces CRUD verification, transactions, cleanup, and application boundaries through safe, reproducible MySQL practice.\n\nLearning objectives\n- Explain CRUD verification, transactions, cleanup, and application boundaries and its place in relational database design.\n- Write precise SQL with constraints, parameters, filters, and verification.\n- Keep all exercises inside isolated practice data.\n\nPrerequisites\nComplete Module 1 lesson 7 first.\n\nRelational architecture explanation\napplication/API -> prepared statement -> MySQL server -> database -> tables -> indexes/constraints -> transaction log\n\nDetailed theory\nA safe workflow uses isolated practice tables, explicit columns, precise WHERE clauses, prepared statements, transaction boundaries, expected results, and cleanup. The Academy playground simulates SQL in memory and never sends student queries to platform PostgreSQL.\n\nMySQL SQL examples\nSTART TRANSACTION; UPDATE courses SET title = 'MySQL Basics' WHERE id = 1; COMMIT;\n\nExpected results\nVerify returned rows, columns, order, affected-row counts, and transaction state. Exact formatting varies by MySQL client version; never assume a mutation succeeded without checking it.\n\nStep-by-step implementation\n1. Select the isolated database and practice tables.\n2. Inspect a small, known dataset.\n3. Apply a parameterized and precisely filtered operation.\n4. Verify the result and reset disposable data.\n\nER and schema explanation\nStart with entities, attributes, keys, cardinality, constraints, access patterns, and transaction boundaries. Normalize repeated facts where appropriate and denormalize only for a measured requirement.\n\nCommon errors\n- Running UPDATE or DELETE without a precise WHERE clause.\n- Comparing NULL with = instead of IS NULL.\n- Concatenating user input into SQL.\n- Returning unnecessary columns or unbounded result sets.\n\nTroubleshooting\nCheck database/table names, column types, NULL behavior, constraint errors, affected-row counts, indexes, locks, permissions, and the smallest reproducible query. Reset the virtual database when a practice state is unclear.\n\nBest practices\n- Use prepared statements, least-privilege users, explicit columns, bounded pagination, and transactions.\n- Add constraints and indexes from real access patterns.\n- Keep credentials server-side and use TLS, backups, audit logs, and restore tests.\n\nSecurity considerations\nThe Academy playground is isolated and in-memory. It never executes untrusted SQL against platform PostgreSQL, a production database, or a student's MySQL server. Never place database credentials in frontend code.\n\nHands-on exercise\nComplete the SQL playground CRUD challenge and record the query, expected result, and reset step.\n\nQuiz\nAcademy SQL playground သည် ဘာကိုအသုံးပြုသနည်း?\nOptions: An isolated in-memory simulation | Production PostgreSQL | A student's real MySQL server\nCorrect answer: An isolated in-memory simulation\nExplanation: The simulator protects platform and student data.\n\nMini project\nBuild a small virtual course catalog with tables, keys, constraints, CRUD operations, a parameterized filter, deterministic sorting, pagination, and a reset/cleanup note.\n\nSummary\nYou can now reason about CRUD verification, transactions, cleanup, and application boundaries with relational modeling, precise SQL, verification, and security boundaries.\n\nNext lesson\nNext: open the SQL playground and complete the first CRUD lab.\n\nMyanmar explanation\nSafe SQL workflow တွင် isolated data၊ explicit column၊ precise WHERE၊ prepared statement၊ transaction နှင့် cleanup ပါဝင်သည်။ Academy playground သည် in-memory simulation ဖြစ်သည်။\n\nSafety note\nExamples are predefined educational content. No production database or untrusted SQL execution is available.\n",
+  "content_file": "lessons/01-first-safe-sql-workflow.json",
+  "content_mm": "First Safe SQL Workflow\n\nSafe SQL workflow တွင် isolated data၊ explicit column၊ precise WHERE၊ prepared statement၊ transaction နှင့် cleanup ပါဝင်သည်။ Academy playground သည် in-memory simulation ဖြစ်သည်။\n\nလေ့ကျင့်ခန်း\nComplete the SQL playground CRUD challenge and record the query, expected result, and reset step.",
+  "course_id": "a70d0ed2-62f9-41a1-946d-26cbdb103a9f",
+  "course_slug": "mysql",
+  "description": "CRUD verification, transactions, cleanup, and application boundaries",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "7852db14-68fc-4eda-89fb-3448cacba30d",
+  "module_id": "39ed8dbe-2933-45a9-82cd-7f5566498d4c",
+  "order_index": 8,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review schema design, precise SQL, verification, and secure server-side boundaries before retrying.",
+    "id": "d2b907e1-8fd2-434b-a9da-3c77ec80b15b",
+    "questions": [
+      {
+        "explanation": "The simulator protects platform and student data.",
+        "id": "a54599e5-ff0d-4dcd-95aa-7e854ecd3089",
+        "options": [
+          "An isolated in-memory simulation",
+          "Production PostgreSQL",
+          "A student's real MySQL server"
+        ],
+        "position": 1,
+        "prompt": "Academy SQL playground သည် ဘာကိုအသုံးပြုသနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The playground uses isolated in-memory simulation.",
+        "id": "e4372f1b-472a-401d-a675-e7b821bdf394",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy playground executes student SQL against platform PostgreSQL.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Safe database work combines schema and application controls.",
+        "id": "9d08e499-47ea-44be-ad72-1b6c9709b885",
+        "options": [
+          "Constraints, prepared statements, precise filters, and verified writes",
+          "Empty update filters",
+          "Direct browser database credentials"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects relational data integrity?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "First Safe SQL Workflow knowledge check"
+  },
+  "slug": "01-first-safe-sql-workflow",
+  "syntax_reference_ids": [],
+  "title": "First Safe SQL Workflow",
+  "translation": {
+    "english_available": true,
+    "english_length": 3782,
+    "myanmar_available": true,
+    "myanmar_length": 315
+  }
+}

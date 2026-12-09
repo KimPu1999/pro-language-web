@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "def solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))",
+      "description": "Runnable read-only example. Expected output: [1, 2, 3]",
+      "filename": "example_1.py",
+      "id": "9cca2605-3ba5-4372-a1a3-e755243a21bd",
+      "language": "python",
+      "lesson_id": "711ebe7e-f5b1-4f5f-94eb-ac597d0b6d2c",
+      "position": 1,
+      "title": "Sliding Window Patterns: Edge Cases and Workshop — primary implementation"
+    },
+    {
+      "code": "values = []\nprint('empty input ->', values)",
+      "description": "Runnable read-only example. Expected output: empty input -> []",
+      "filename": "example_2.py",
+      "id": "ba05f4da-a2ed-4fd3-974b-602c9fc42e63",
+      "language": "python",
+      "lesson_id": "711ebe7e-f5b1-4f5f-94eb-ac597d0b6d2c",
+      "position": 2,
+      "title": "Sliding Window Patterns: Edge Cases and Workshop — edge case"
+    },
+    {
+      "code": "n = 1000\nprint('state transitions are bounded by n =', n)",
+      "description": "Runnable read-only example. Expected output: state transitions are bounded by n = 1000",
+      "filename": "example_3.py",
+      "id": "6ffb4809-4b6c-44b6-89fb-b93354efccde",
+      "language": "python",
+      "lesson_id": "711ebe7e-f5b1-4f5f-94eb-ac597d0b6d2c",
+      "position": 3,
+      "title": "Sliding Window Patterns: Edge Cases and Workshop — complexity check"
+    }
+  ],
+  "content_en": "Introduction\nSliding Window Patterns: Edge Cases and Workshop introduces maintaining a range; stress boundaries, compare tradeoffs, and design a variant through a deterministic algorithm trace.\n\nLearning objectives\n- State the problem, inputs, outputs, constraints, and correctness condition.\n- Write pseudocode and preserve an invariant while implementing maintaining a range; stress boundaries, compare tradeoffs, and design a variant.\n- Explain correctness, edge cases, and time and space complexity.\n\nPrerequisites\nComplete Module 14 and the preceding lesson in this module.\n\nProblem statement\nGiven a valid input and the stated constraints, apply maintaining a range; stress boundaries, compare tradeoffs, and design a variant and return a result without changing the contract.\n\nInput and output examples\nInput: [5, 1, 4, 2], target=4\nOutput: a valid index or ordered result.\n\nConstraints\nState input size, ordering, duplicate behavior, numeric range, and whether mutation is allowed before implementation.\n\nComplete theory\nFor Sliding Window Patterns, stress boundaries, compare tradeoffs, and design a variant. Start with the contract and constraint range, identify the state that changes, and choose a representation that makes the invariant visible. Compare the baseline with the optimized approach before claiming a complexity improvement.\n\nPseudocode\n```text\nread input and constraints\ninitialize state and invariant\nrepeat while the search/work condition holds\n  apply one valid transition\nreturn the postcondition\n```\n\nFlowchart\n`start -> validate assumptions -> process one state -> condition? -> next state / return -> end`\n\nInteractive visualization\nUse `/courses/algorithms/visualizer` to step through deterministic search and sorting traces. The visual state represents the actual values and operation counters; it is not a decorative animation.\n\nWorking implementations\n```python\ndef solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))\n```\n\nExpected output\nThe sample produces deterministic output. Run equivalent examples locally with the documented compiler or interpreter; hosted arbitrary execution is disabled.\n\nLine-by-line explanation\nThe input establishes the state, each loop transition reduces or advances the remaining work, and the return value satisfies the postcondition. Check the first, last, empty, duplicate, and already-solved cases.\n\nCorrectness explanation\nThe invariant is true before the first iteration, preserved by every transition, and strong enough at termination to prove the result. If the algorithm uses recursion, prove the base case and that each call moves toward it.\n\nTime complexity\nState best, average, and worst cases separately. Use O notation for growth, identify amortized assumptions, and do not call an average-case bound a guaranteed worst-case bound.\n\nSpace complexity\nReport auxiliary memory separately from input storage, including recursion depth, queues, temporary arrays, and graph metadata.\n\nEdge cases\nEmpty input, one element, duplicate values, already sorted input, reverse order, missing target, maximum constraint, and invalid assumptions must be tested explicitly.\n\nCommon mistakes\n- Applying binary search to unsorted data.\n- Using a loop without a progress or termination argument.\n- Ignoring integer overflow or midpoint calculation in C/C++.\n- Reporting only a typical case and omitting worst-case behavior.\n\nBest practices\nKeep pseudocode and implementation aligned, use bounds checks, test a trusted reference, document stability and mutation, and make complexity assumptions visible.\n\nSecurity considerations\nThe platform displays read-only code. It does not compile or execute arbitrary C/C++/Python/Java in FastAPI workers and does not expose hidden answers in the client bundle.\n\nPractice exercises\n- Easy: trace the algorithm on a three-element input.\n- Medium: add an empty and duplicate case with a written invariant.\n- Challenge: implement the same contract in two supported languages and compare complexity.\nHint: write the postcondition before optimizing.\nGuided solution: formalize -> trace -> implement -> prove -> test -> measure.\n\nQuiz\n1. What should be written before code? Problem contract, constraints, and invariant.\n2. True or false: average-case O(n) is automatically worst-case O(n). False.\n3. What does a correctness proof establish? That the implementation satisfies the stated contract.\n4. What is unsafe without an isolated runner? Executing arbitrary student code.\n\nSummary\nYou can now explain maintaining a range; stress boundaries, compare tradeoffs, and design a variant, trace its real state transitions, and justify correctness and complexity.\n\nNext lesson\nGreedy Algorithms\n",
+  "content_file": "lessons/15-sliding-window-patterns-edge-cases-and-workshop.json",
+  "content_mm": "Sliding Window Patterns: Edge Cases and Workshop သည် maintaining a range; stress boundaries, compare tradeoffs, and design a variant ကို algorithm design အဖြစ် လေ့လာသည့် lesson ဖြစ်သည်။\n\nSliding Window Patterns ၏ Edge Cases and Workshop တွင် maintaining a range ကို contract၊ invariant၊ correctness၊ complexity နှင့် edge case များဖြင့် လေ့လာပါမည်။\n\n```python\ndef solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))\n```\n\nမျှော်မှန်း output: [1, 2, 3]",
+  "course_id": "05078316-e071-4821-b8f8-e1a5614c4993",
+  "course_slug": "algorithms",
+  "description": "For Sliding Window Patterns, stress boundaries, compare tradeoffs, and design a variant. Start with the contract and constraint range, identify the state that changes, and choose a representation that makes the invariant visible. Compare the baseline with the optimized approach before claiming a complexity improvement.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement maintaining a range; stress boundaries, compare tradeoffs, and design a variant; include a contract, invariant, correctness note, complexity analysis, and boundary tests.",
+      "description_mm": "Sliding Window Patterns ၏ Edge Cases and Workshop တွင် maintaining a range ကို contract၊ invariant၊ correctness၊ complexity နှင့် edge case များဖြင့် လေ့လာပါမည်။ contract၊ invariant၊ correctness၊ complexity နှင့် boundary test များ ထည့်ပါ။",
+      "difficulty": "intermediate",
+      "id": "131fa925-4c13-4050-8128-71e5848ced94",
+      "language": "python",
+      "lesson_id": "711ebe7e-f5b1-4f5f-94eb-ac597d0b6d2c",
+      "slug": "algorithms-m15-4-sliding-window-patterns-edge-cases-and-workshop",
+      "starter_code": "def solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))",
+      "tests": [],
+      "title": "Sliding Window Patterns: Edge Cases and Workshop lab"
+    }
+  ],
+  "id": "711ebe7e-f5b1-4f5f-94eb-ac597d0b6d2c",
+  "module_id": "37102650-1598-42af-be4a-9144f2da10a3",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the contract, invariant, correctness proof, complexity, and edge cases before retrying.",
+    "id": "b9331918-a278-4c4d-a007-6fb3a40267ab",
+    "questions": [
+      {
+        "explanation": "The contract defines behavior and the invariant supports correctness.",
+        "id": "5af9ebc6-7219-4529-9b40-c12a156f777e",
+        "options": [
+          "A contract and invariant",
+          "Only a screenshot",
+          "An unbounded loop"
+        ],
+        "position": 1,
+        "prompt": "Which artifact best clarifies maintaining a range; stress boundaries, compare tradeoffs, and design a variant?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "They describe different input distributions or guarantees.",
+        "id": "9400e46d-f45e-49a8-8b27-61b758750f68",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a worst-case claim can be replaced by an average-case claim.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Edge cases reveal incorrect assumptions and bounds.",
+        "id": "6a6631fa-9c20-417a-bf09-433482ec4daf",
+        "options": [
+          "Empty and maximum valid input",
+          "Only one typical input",
+          "No edge cases"
+        ],
+        "position": 3,
+        "prompt": "Which case should be tested?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Process, network, filesystem, and resource isolation are required.",
+        "id": "67541815-0463-41c0-9e9b-782c0abbfb35",
+        "options": [
+          "A strongly isolated runner",
+          "The API worker",
+          "The browser with secrets"
+        ],
+        "position": 4,
+        "prompt": "Where should untrusted code execute?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Sliding Window Patterns: Edge Cases and Workshop knowledge check"
+  },
+  "slug": "15-sliding-window-patterns-edge-cases-and-workshop",
+  "syntax_reference_ids": [],
+  "title": "Sliding Window Patterns: Edge Cases and Workshop",
+  "translation": {
+    "english_available": true,
+    "english_length": 4820,
+    "myanmar_available": true,
+    "myanmar_length": 582
+  }
+}

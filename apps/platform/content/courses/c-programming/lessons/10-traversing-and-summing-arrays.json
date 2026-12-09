@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int values[] = {2, 4, 6};\n    int total = 0;\n    size_t length = sizeof values / sizeof values[0];\n    for (size_t i = 0; i < length; i++) total += values[i];\n    printf(\"total=%d\\n\", total);\n    return 0;\n}",
+      "description": "Expected output:\ntotal=12\n\nLine-by-line explanation:\nsizeof values divided by sizeof one element gives the number of elements in this scope.",
+      "filename": "main.c",
+      "id": "70600c77-3537-4e3e-9304-96309b1f7d44",
+      "language": "c",
+      "lesson_id": "65bad317-9e1c-4b14-acdb-7f85319846fa",
+      "position": 1,
+      "title": "Traversing and Summing Arrays — complete example"
+    }
+  ],
+  "content_en": "Introduction\nA loop can visit each array element exactly once. Keep the length alongside the array because a function parameter that receives an array does not automatically carry its element count. Use size_t for indexes when comparing with a size returned by sizeof.\n\nLearning objectives\n- Explain traversing and summing arrays using correct C terminology.\n- Read, modify, compile, and test a complete portable C11 program.\n- Predict output and identify a boundary or failure case.\n\nPrerequisites\nComplete the earlier lessons in Module 10 and use a compiler with -std=c11 -Wall -Wextra -Wpedantic.\n\nDetailed theory and syntax\nA loop can visit each array element exactly once. Keep the length alongside the array because a function parameter that receives an array does not automatically carry its element count. Use size_t for indexes when comparing with a size returned by sizeof.\n\nThe syntax in this lesson is shown by the complete program below. Prefer explicit names, checked return values, bounded storage, and one responsibility per function.\n\nComplete C example\n```c\n#include <stdio.h>\n\nint main(void) {\n    int values[] = {2, 4, 6};\n    int total = 0;\n    size_t length = sizeof values / sizeof values[0];\n    for (size_t i = 0; i < length; i++) total += values[i];\n    printf(\"total=%d\\n\", total);\n    return 0;\n}\n```\n\nExpected output\n```text\ntotal=12\n```\n\nLine-by-line explanation\nsizeof values divided by sizeof one element gives the number of elements in this scope. The include lines declare the standard operations used by the example; main controls execution; each statement has a deliberate role; and return 0 reports success.\n\nCommon beginner mistakes\n- Ignoring compiler warnings or changing many lines before retesting.\n- Using an object outside its lifetime or outside an array's valid bounds.\n- Assuming input, allocation, or file operations cannot fail.\n- Copying an example without explaining its assumptions and expected output.\n\nPractice exercises\n1. Re-type and compile the example, then change one input or constant and predict the new output.\n2. Explain the boundary or failure case implied by traversing and summing arrays and write a test for it.\n3. Add one clear comment explaining why the program is safe and rerun the strict compiler command.\n\nMyanmar explanation\nArray ကို loop ဖြင့် traverse လုပ်ရာတွင် length ကို ထိန်းထားပါ။ `sizeof array / sizeof array[0]` သည် array တစ်ခု၏ scope အတွင်း element count ရနိုင်သည်။\n\nSummary\nYou practiced traversing and summing arrays with a complete C example, expected output, testing guidance, and a safety-focused explanation.\n\nNext lesson\nTwo-Dimensional Arrays\n",
+  "content_file": "lessons/10-traversing-and-summing-arrays.json",
+  "content_mm": "Array ကို loop ဖြင့် traverse လုပ်ရာတွင် length ကို ထိန်းထားပါ။ `sizeof array / sizeof array[0]` သည် array တစ်ခု၏ scope အတွင်း element count ရနိုင်သည်။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "A loop can visit each array element exactly once. Keep the length alongside the array because a function parameter that receives an array does not automatically carry its element count. Use size_t for indexes when comparing with a size retu",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "65bad317-9e1c-4b14-acdb-7f85319846fa",
+  "module_id": "4732c9d6-2b8e-46a9-a6c0-458618bbfcb0",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the answer explanations and compile the example again before retrying.",
+    "id": "53a41296-3679-4840-a7af-d22898cb997a",
+    "questions": [
+      {
+        "explanation": "walking every element safely is the focus of this lesson.",
+        "id": "64207ad3-ab54-4f2e-abc6-9094bb3f0009",
+        "options": [
+          "walking every element safely",
+          "Hardcoding a length after the array changes",
+          "Ignoring program output"
+        ],
+        "position": 1,
+        "prompt": "Which idea is central to traversing and summing arrays?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is shown before the program runs so it can be checked after compilation.",
+        "id": "b30853e4-3419-49b7-9966-c8c62240f1ad",
+        "options": [
+          "total=12",
+          "No output",
+          "A compiler command"
+        ],
+        "position": 2,
+        "prompt": "What does this lesson's example print?",
+        "question_type": "code_output"
+      },
+      {
+        "explanation": "Warnings provide useful feedback while learning and maintaining C code.",
+        "id": "422bff96-9100-4538-abdb-320dbf42a3da",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: The example should be compiled with warnings enabled.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Module 10 review: Traversing and Summing Arrays"
+  },
+  "slug": "10-traversing-and-summing-arrays",
+  "syntax_reference_ids": [],
+  "title": "Traversing and Summing Arrays",
+  "translation": {
+    "english_available": true,
+    "english_length": 2636,
+    "myanmar_available": true,
+    "myanmar_length": 151
+  }
+}

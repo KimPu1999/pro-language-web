@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "# Amazon DynamoDB — Architecture Workshop\naws dynamodb list-tables --limit 5\n# Inspect output only; do not paste credentials or account data here.",
+      "description": "Read-only educational example. The platform does not execute AWS commands or access learner accounts.",
+      "filename": "aws-model.sh",
+      "id": "3fbef886-ccbf-4cbd-aee5-c7cf27a90811",
+      "language": "bash",
+      "lesson_id": "3d839915-0c73-4ffd-8032-89da169ce8c4",
+      "position": 1,
+      "title": "DynamoDB: Architecture Workshop — read-only model"
+    },
+    {
+      "code": "response = {\"service\": 'DynamoDB: Architecture Workshop', \"observed\": \"record locally and redact identifiers\"}\nprint(response)",
+      "description": "Read-only educational example. The platform does not execute AWS commands or access learner accounts.",
+      "filename": "aws_model.py",
+      "id": "138db687-46dc-4bb6-b410-485c982094f7",
+      "language": "python",
+      "lesson_id": "3d839915-0c73-4ffd-8032-89da169ce8c4",
+      "position": 2,
+      "title": "DynamoDB: Architecture Workshop — Python response model"
+    },
+    {
+      "code": "identity: approved temporary access\nregion: confirmed\nbudget: reviewed\ncleanup_owner: assigned",
+      "description": "Read-only educational example. The platform does not execute AWS commands or access learner accounts.",
+      "filename": "verification.txt",
+      "id": "baa523ca-7d4f-471a-a90b-988ece36e81c",
+      "language": "text",
+      "lesson_id": "3d839915-0c73-4ffd-8032-89da169ce8c4",
+      "position": 3,
+      "title": "DynamoDB: Architecture Workshop — verification checklist"
+    }
+  ],
+  "content_en": "Introduction\nDynamoDB: Architecture Workshop introduces keys, indexes, capacity modes, and access patterns; a practical design review with evidence, trade-offs, and rollback using a provider-neutral mental model and AWS terminology. This is an educational, read-only lesson; no AWS resource is created by the platform.\n\nLearning objectives\n- Explain keys, indexes, capacity modes, and access patterns; a practical design review with evidence, trade-offs, and rollback in your own words.\n- Identify the security, reliability, and cost decisions involved.\n- Verify assumptions with documentation rather than fabricated account data.\n\nPrerequisites\nComplete the earlier lessons in Module 18.\n\nAWS service overview\nAWS services are building blocks with different management boundaries, failure modes, permissions, and pricing. Confirm the current service documentation and Region availability before applying an example.\n\nArchitecture diagram\nrequirements -> identity and network boundary -> AWS service -> logs, alerts, backup, and cleanup owner\n\nConsole walkthrough\nOpen the relevant AWS console only in your own account, confirm the account alias and Region, inspect the read-only overview, and record the setting you intend to verify. Do not share screenshots containing account identifiers or secrets.\n\nAWS CLI example\n```bash\n# Amazon DynamoDB — Architecture Workshop\naws dynamodb list-tables --limit 5\n# Inspect output only; do not paste credentials or account data here.\n```\nThe command/output is an example. CodeMaster Academy does not execute it, access your AWS account, or display live account data.\n\nIAM permissions required\nUse the narrowest read-only permission needed for local inspection. Prefer a temporary role or approved identity provider. Never paste access keys, session tokens, or root credentials into the website.\n\nHands-on lab\nCreate a paper design or local checklist for keys, indexes, capacity modes, and access patterns; a practical design review with evidence, trade-offs, and rollback. Mark the identity, public/private boundary, logging, budget, verification, and cleanup owner. This lab is simulation/read-only and does not provision AWS infrastructure.\n\nExpected results and verification\nYou can explain the design, name the assumptions, identify the evidence needed, and state what would prove the result. Any displayed output is illustrative, not a live result.\n\nSecurity considerations\nUse MFA for privileged access, least privilege, encryption where appropriate, private networking by default, HTTPS, and redacted logs. Do not treat a client-side UI restriction as authorization.\n\nCost considerations\nAWS infrastructure may incur charges. Check current regional pricing, quotas, budgets, and free-tier terms before creating anything; free learning content does not make AWS usage universally free.\n\nCleanup instructions\nNo resource is created by this lesson. If you run an example locally in your account, list what was created, remove it deliberately, verify dependent resources, and review billing after cleanup.\n\nTroubleshooting\nIf a command fails, confirm the selected profile, Region, permission boundary, resource identifiers, service availability, and current AWS documentation. Never solve an AccessDenied error by attaching AdministratorAccess blindly.\n\nExercises\n- Easy: summarize the service boundary and identify one read-only check.\n- Medium: draw the data flow and mark public/private components.\n- Challenge: compare two designs and document security, availability, and cost trade-offs.\n\nQuiz\n1. Should example output be treated as live account data? No; it is illustrative.\n2. What is the safest default for credentials? Temporary, least-privilege access outside this platform.\n3. What must every lab include? Verification, cost warning, and cleanup.\n\nMini project\nWrite a one-page architecture decision record for DynamoDB: Architecture Workshop, including assumptions, controls, estimated cost risks, and a rollback/cleanup plan.\n\nSummary\nYou can now reason about keys, indexes, capacity modes, and access patterns; a practical design review with evidence, trade-offs, and rollback without confusing an architecture model with a deployed AWS resource.\n\nNext lesson\nContinue to the next AWS foundation.",
+  "content_file": "lessons/19-dynamodb-architecture-workshop.json",
+  "content_mm": "DynamoDB: Architecture Workshop ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nDynamoDB ၏ Architecture Workshop ကို လေ့လာပြီး identity၊ security၊ reliability၊ cost နှင့် cleanup ဆုံးဖြတ်ချက်များကို မှတ်တမ်းတင်ပါ။\n\nAWS resource များကို platform က မဖန်တီးပါ။ Cost နှင့် cleanup ကို အမြဲစစ်ဆေးပါ။",
+  "course_id": "2358692f-930e-4674-893b-e98c83630153",
+  "course_slug": "aws",
+  "description": "Study a practical design review with evidence, trade-offs, and rollback for DynamoDB. Map the service or architecture boundary, the identity that would be used, the expected evidence, the failure modes, and the cost or cleanup decision before considering a real AWS change.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "3d839915-0c73-4ffd-8032-89da169ce8c4",
+  "module_id": "feb39178-9f3d-480c-8f18-cc45a8c4ae4f",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the security, cost, verification, and cleanup notes.",
+    "id": "f2056b5e-0cc4-488b-8687-035f02da0416",
+    "questions": [
+      {
+        "explanation": "Reviewable evidence should come from an authorized environment and be redacted.",
+        "id": "95019707-283e-4757-9a0b-e3cf71c30cac",
+        "options": [
+          "Documented read-only inspection",
+          "A fabricated account screenshot",
+          "A shared root key"
+        ],
+        "position": 1,
+        "prompt": "Which evidence is appropriate when reviewing keys, indexes, capacity modes, and access patterns; a practical design review with evidence, trade-offs, and rollback?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "AWS usage can incur charges; pricing and cleanup must be checked.",
+        "id": "2d1eb900-fa74-4fba-8655-7beb050318fc",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: free course content makes every AWS resource free.",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Cost and identity guardrails belong before provisioning.",
+        "id": "a786fbbe-54d1-4164-ae49-c4e64be11246",
+        "options": [
+          "Set a budget and understand cleanup",
+          "Paste credentials into the browser",
+          "Skip permissions review"
+        ],
+        "position": 3,
+        "prompt": "What should happen before a chargeable lab?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The platform never executes commands against learner accounts.",
+        "id": "d2d5ca5a-ce59-40a4-b48d-d44cc10ec5ef",
+        "options": [
+          "Only in an explicitly authorized local workflow",
+          "Inside the API worker",
+          "With root credentials"
+        ],
+        "position": 4,
+        "prompt": "Where should untrusted cloud commands run?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "DynamoDB: Architecture Workshop knowledge check"
+  },
+  "slug": "19-dynamodb-architecture-workshop",
+  "syntax_reference_ids": [],
+  "title": "DynamoDB: Architecture Workshop",
+  "translation": {
+    "english_available": true,
+    "english_length": 4254,
+    "myanmar_available": true,
+    "myanmar_length": 292
+  }
+}

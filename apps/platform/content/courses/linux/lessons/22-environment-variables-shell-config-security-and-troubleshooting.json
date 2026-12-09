@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "set -euo pipefail\ninput=${1:-sample}\nprintf '%s\\n' \"$input\"\n# Quote variables and validate external input",
+      "description": "Read-only Linux example with placeholders. Use an isolated lab; the Academy does not execute commands.",
+      "filename": "admin-workflow.sh",
+      "id": "ea173cdd-ac69-418f-bf02-4384d255c9af",
+      "language": "bash",
+      "lesson_id": "a65b94dc-21e6-42d8-9dba-b3dad60807d9",
+      "position": 1,
+      "title": "Environment Variables & Shell Config: Security and troubleshooting — bash example"
+    },
+    {
+      "code": "[linux-training]\n\tenvironment = isolated-lab\n\tpolicy = inspect-review-recover\n\tprivilege = least",
+      "description": "Read-only Linux example with placeholders. Use an isolated lab; the Academy does not execute commands.",
+      "filename": "linux-lab.ini",
+      "id": "a9b22b9f-c62b-466a-8401-386ec59c15df",
+      "language": "ini",
+      "lesson_id": "a65b94dc-21e6-42d8-9dba-b3dad60807d9",
+      "position": 2,
+      "title": "Environment Variables & Shell Config: Security and troubleshooting — ini example"
+    }
+  ],
+  "content_en": "Introduction\nEnvironment Variables & Shell Config: Security and troubleshooting develops permissions, failure evidence, recovery, and security for environment variables & shell config through safe, observable Linux administration practice.\n\nLearning objectives\n- Explain the system, process, filesystem, network, privilege, or delivery boundary involved.\n- Predict command effects and capture evidence before changing shared state.\n- Design a workflow with least privilege, failure handling, monitoring, and recovery.\n\nPrerequisites\nComplete Module 1 and the earlier Linux lessons. Use a disposable VM or approved container with a documented snapshot and network boundary.\n\nCore model\noperator -> shell/tool -> process/service -> kernel/resource -> logs/metrics -> recovery evidence\n\nDetailed theory\nLinux administration is state management. Commands can change files, permissions, processes, services, network exposure, storage, packages, or deployment artifacts. Distribution defaults differ, and a successful command or service status proves only a narrow condition. Always identify the target, privilege, side effect, evidence, and rollback path.\n\nStep-by-step workflow\n1. Confirm hostname, user, current path, distribution, environment, and approved scope.\n2. Inspect configuration, ownership, process state, logs, network listeners, or storage before mutation.\n3. Apply one narrow, reversible change with the least privilege required.\n4. Verify state and behavior using independent evidence such as logs, status, checksums, or a test request.\n5. Record the change, security impact, monitoring signal, and recovery procedure.\n\nCommand example\n```bash\nset -euo pipefail\ninput=${1:-sample}\nprintf '%s\\n' \"$input\"\n# Quote variables and validate external input\n```\n\nConfiguration example\n```ini\n[linux-training]\n\tenvironment = isolated-lab\n\tpolicy = inspect-review-recover\n\tprivilege = least\n```\n\nExpected result\nYou should be able to explain which resource changed, which identity performed the action, which evidence supports success, and how to recover. The Academy displays Linux commands and does not execute arbitrary shell commands on its application host.\n\nTroubleshooting\nStart with `pwd`, `whoami`, `id`, `uname -a`, `cat /etc/os-release`, `command -v`, `systemctl status`, relevant logs, and the smallest reproducible check. Preserve evidence before changing permissions, services, storage, firewall rules, or packages.\n\nSecurity considerations\nNever run destructive commands on production or student data. Protect SSH keys and secrets, use least-privilege sudo, restrict file permissions, verify package sources, avoid broad globs, redact logs, and isolate practice environments.\n\nPractice exercise\nDesign a disposable environment variables & shell config workflow with a scope statement, pre-change evidence, one reversible action, verification command, alert or log signal, and rollback plan. Use placeholder hosts and credentials only.\n\nCommon mistakes\n- Operating on the wrong host, directory, device, service, or environment.\n- Using sudo, root shells, wildcards, or force flags without reviewing the target.\n- Treating a green command exit status as proof of service health or security.\n- Committing secrets, copying private logs, or changing production without a recovery plan.\n\nBest practices\nUse idempotent automation, explicit paths, least privilege, immutable or versioned configuration, health checks, checksums, centralized logs, backups, and documented ownership.\n\nSummary\nYou can now apply security and troubleshooting to environment variables & shell config as a reviewable Linux state transition with evidence and recovery.\n",
+  "content_file": "lessons/22-environment-variables-shell-config-security-and-troubleshooting.json",
+  "content_mm": "Environment Variables & Shell Config: Security and troubleshooting ကို Linux administration နှင့် DevOps workflow အဖြစ် လေ့လာနိုင်ပါသည်။ permissions, failure evidence, recovery, and security for environment variables & shell config ကို scope၊ privilege၊ evidence၊ security နှင့် recovery boundary များဖြင့် နားလည်ပါမည်။ Platform သည် arbitrary shell command များကို မ run ပါ။",
+  "course_id": "b6a8629a-665d-4493-8e6b-74d9c340d24c",
+  "course_slug": "linux",
+  "description": "permissions, failure evidence, recovery, and security for environment variables & shell config",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "a65b94dc-21e6-42d8-9dba-b3dad60807d9",
+  "module_id": "2ace7875-bfce-4bc5-ac8a-046ac11f9ada",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review scope, privilege, evidence, security, and recovery before retrying.",
+    "id": "ac9df17e-ca07-42c5-9320-d02385b42cd8",
+    "questions": [
+      {
+        "explanation": "Safe administration makes scope and recovery visible.",
+        "id": "8ea6c4e9-f36d-4e6a-8fac-ed49b98b2990",
+        "options": [
+          "Target, identity, side effect, evidence, and recovery",
+          "Only the command color",
+          "A shared root password"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before applying security and troubleshooting?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Exit status is one signal; inspect behavior, logs, metrics, and security separately.",
+        "id": "eace892c-89a8-4672-931c-897464739849",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful command exit status proves that a production service is healthy.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Narrow privileges and evidence reduce accidental impact.",
+        "id": "69832a0e-7719-463f-9a02-094e84432f69",
+        "options": [
+          "Least privilege, inspection, verification, and documented rollback",
+          "Run every command as root",
+          "Publish SSH private keys"
+        ],
+        "position": 3,
+        "prompt": "Which Linux practice reduces operational risk?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Isolation limits the impact of mistakes.",
+        "id": "8f3ef5ea-44dc-4cc0-b703-214a206597b1",
+        "options": [
+          "An isolated, approved lab",
+          "An unknown production host",
+          "A shared secrets directory"
+        ],
+        "position": 4,
+        "prompt": "Where should destructive administration practice happen?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Environment Variables & Shell Config: Security and troubleshooting knowledge check"
+  },
+  "slug": "22-environment-variables-shell-config-security-and-troubleshooting",
+  "syntax_reference_ids": [],
+  "title": "Environment Variables & Shell Config: Security and troubleshooting",
+  "translation": {
+    "english_available": true,
+    "english_length": 3654,
+    "myanmar_available": true,
+    "myanmar_length": 374
+  }
+}

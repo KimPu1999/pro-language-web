@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"metrics-logs-and-traces boundary ready\");\n    }\n}",
+      "description": "Read-only source viewer. Hosted execution is disabled until an isolated, verified enterprise Java runner is configured.",
+      "filename": "Main.java",
+      "id": "030c2415-5388-46b7-b220-bd577eb15d36",
+      "language": "java",
+      "lesson_id": "5eca0b5b-d08e-4fe1-973b-f244da421ea3",
+      "position": 1,
+      "title": "Metrics, Logs, and Traces example"
+    },
+    {
+      "code": "public final class ValidationExample { public static void main(String[] args) { System.out.println(\"validate -> Metrics, Logs, and Traces\"); } }",
+      "description": "Reviewable Java example. Expected output: validate -> Metrics, Logs, and Traces",
+      "filename": "Example02.java",
+      "id": "ffddf3a8-89e8-4216-86ff-19e3b6940b62",
+      "language": "java",
+      "lesson_id": "5eca0b5b-d08e-4fe1-973b-f244da421ea3",
+      "position": 2,
+      "title": "Metrics, Logs, and Traces: Core Concepts validation"
+    },
+    {
+      "code": "public final class OperationsExample { public static void main(String[] args) { System.out.println(\"metrics=enabled; timeout=bounded; owner=assigned\"); } }",
+      "description": "Reviewable Java example. Expected output: metrics=enabled; timeout=bounded; owner=assigned",
+      "filename": "Example03.java",
+      "id": "2039f193-e81a-466b-b928-e165e0ea1171",
+      "language": "java",
+      "lesson_id": "5eca0b5b-d08e-4fe1-973b-f244da421ea3",
+      "position": 3,
+      "title": "Metrics, Logs, and Traces: Core Concepts operations note"
+    }
+  ],
+  "content_en": "Introduction\nMetrics, Logs, and Traces: Core Concepts introduces correlation and sensitive-data redaction; vocabulary, boundaries, and the Java design decision for Java 25 LTS enterprise services.\n\nLearning objectives\n- Explain correlation and sensitive-data redaction; vocabulary, boundaries, and the Java design decision and identify its boundary in a backend system.\n- Read and write maintainable Java with explicit failure and security boundaries.\n- Connect the example to tests, observability, and deployment decisions.\n\nPrerequisites\nComplete Module 25 and the previous lesson in this module.\n\nDetailed theory\nStudy vocabulary, boundaries, and the Java design decision for Metrics, Logs, and Traces. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.\n\nArchitecture explanation\nPlace this responsibility behind a small application boundary. Keep domain decisions independent from HTTP, database drivers, cloud SDKs, and framework annotations where practical. Document the owner, data flow, failure modes, authorization rule, and operational signal before implementation.\n\nJava syntax and example\nrecord Observation(String module, String focus, boolean safe) {}\n\nComplete source code\n```java\npublic final class Example2601 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"logging-metrics-tracing\", \"vocabulary-boundaries-and-the-java-design-decision\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output\nObservation[module=logging-metrics-tracing, focus=vocabulary-boundaries-and-the-java-design-decision, safe=true]\n\nLine-by-line explanation\nThe class provides a runnable entry point. Local variables make the important state visible. The central statement demonstrates the lesson topic, and the final output is deterministic so a learner can compare behavior. In a real service, replace console output with a tested application boundary and structured logs.\n\nCommon mistakes\n- Coupling business rules directly to controllers or framework globals.\n- Retrying non-idempotent writes without an idempotency key.\n- Logging tokens, passwords, private payloads, or stack traces to users.\n- Using dependency versions without checking Java and framework compatibility.\n\nSecurity considerations\nValidate untrusted input, authorize every protected operation, use parameterized SQL, keep secrets outside source control, limit resources, and return redacted errors. Do not execute arbitrary student code inside the API process.\n\nBest practices\nUse constructor injection, immutable values, focused tests, explicit transactions, timeouts, metrics, trace correlation, dependency scanning, and documented Java 25 toolchains.\n\nPractical exercises\n- Easy: reproduce the example and document its boundary.\n- Medium: add validation and a failure test.\n- Advanced: design an adapter, integration test, metric, and security control for the same use case.\n\nQuiz\n1. Which boundary should own authorization? The protected application operation, enforced server-side.\n2. True or false: framework compatibility should be recorded and tested. True.\n3. What makes a retry safer? Idempotency or a reliable idempotency key.\n4. What must not appear in user-facing errors? Secrets, SQL, internal topology, and raw stack traces.\n\nSummary\nYou can now explain correlation and sensitive-data redaction; vocabulary, boundaries, and the Java design decision and evaluate its reliability, security, and operational consequences.\n\nNext lesson\nMetrics, Logs, and Traces: Implementation Patterns\n",
+  "content_file": "lessons/26-metrics-logs-and-traces-core-concepts.json",
+  "content_mm": "Metrics, Logs, and Traces: Core Concepts သည် correlation and sensitive-data redaction; vocabulary, boundaries, and the Java design decision ကို Java enterprise backend အတွင်း လေ့လာသည့် reviewable lesson ဖြစ်သည်။\n\nMetrics, Logs, and Traces ၏ Core Concepts ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။\n\nJava example ကို compile/run လုပ်ပြီး validation၊ security၊ failure handling၊ testing နှင့် operational evidence ကို မှတ်တမ်းတင်ပါ။\n\n```java\npublic final class Example2601 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"logging-metrics-tracing\", \"vocabulary-boundaries-and-the-java-design-decision\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output: Observation[module=logging-metrics-tracing, focus=vocabulary-boundaries-and-the-java-design-decision, safe=true]",
+  "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+  "course_slug": "advanced-java",
+  "description": "Study vocabulary, boundaries, and the Java design decision for Metrics, Logs, and Traces. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement correlation and sensitive-data redaction; vocabulary, boundaries, and the Java design decision with a failure case, focused test, and operations note.",
+      "description_mm": "Metrics, Logs, and Traces ၏ Core Concepts ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။ failure case၊ focused test နှင့် operations note ထည့်ပြီး implement လုပ်ပါ။",
+      "difficulty": "advanced",
+      "id": "4ffcf1a1-335a-41a5-b4ed-6a11e17b39f4",
+      "language": "java",
+      "lesson_id": "5eca0b5b-d08e-4fe1-973b-f244da421ea3",
+      "slug": "advanced-java-m26-1-metrics-logs-and-traces-core-concepts",
+      "starter_code": "public final class Example2601 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"logging-metrics-tracing\", \"vocabulary-boundaries-and-the-java-design-decision\", true);\n        System.out.println(value);\n    }\n}",
+      "tests": [],
+      "title": "Metrics, Logs, and Traces: Core Concepts lab"
+    }
+  ],
+  "id": "5eca0b5b-d08e-4fe1-973b-f244da421ea3",
+  "module_id": "cc672e67-85bc-4eb3-9658-96e86e466bb9",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the architecture and security explanations, then retry missed concepts.",
+    "id": "60885212-2b8f-4667-8d7d-54e4a405ab71",
+    "questions": [
+      {
+        "explanation": "Explicit boundaries and tests make enterprise behavior reviewable.",
+        "id": "811e75fa-6a63-4878-b756-74f27d91a190",
+        "options": [
+          "Documented boundaries and tests",
+          "Global mutable state",
+          "Secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports correlation and sensitive-data redaction?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authentication identifies a caller; authorization checks permission.",
+        "id": "4298bedc-fa72-4bdf-8600-ac3fcc5141dd",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: authentication and authorization are the same check.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Prepared statements keep values separate from SQL instructions.",
+        "id": "82e65e1f-8078-4c8d-838c-bb4213016375",
+        "options": [
+          "Prepared statements",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for user input?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A declared compatibility matrix prevents unreliable builds.",
+        "id": "4449a63e-d369-49ee-8e80-1765805b3505",
+        "options": [
+          "Java and framework compatibility",
+          "Only its logo",
+          "No information"
+        ],
+        "position": 4,
+        "prompt": "What should be verified before using a framework dependency?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Metrics, Logs, and Traces knowledge check"
+  },
+  "slug": "26-metrics-logs-and-traces-core-concepts",
+  "syntax_reference_ids": [],
+  "title": "Metrics, Logs, and Traces: Core Concepts",
+  "translation": {
+    "english_available": true,
+    "english_length": 3678,
+    "myanmar_available": true,
+    "myanmar_length": 946
+  }
+}

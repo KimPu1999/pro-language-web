@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"enterprise-project-architecture boundary ready\");\n    }\n}",
+      "description": "Read-only source viewer. Hosted execution is disabled until an isolated, verified enterprise Java runner is configured.",
+      "filename": "Main.java",
+      "id": "30cd4460-91b4-48b1-ab8f-8447e3352774",
+      "language": "java",
+      "lesson_id": "921dce3c-973d-4276-bc91-6f335b442c25",
+      "position": 1,
+      "title": "Enterprise Project Architecture example"
+    },
+    {
+      "code": "public final class ValidationExample { public static void main(String[] args) { System.out.println(\"validate -> Enterprise Project Architecture\"); } }",
+      "description": "Reviewable Java example. Expected output: validate -> Enterprise Project Architecture",
+      "filename": "Example02.java",
+      "id": "ed9bf622-9910-4056-b8d3-642f4e9bae1d",
+      "language": "java",
+      "lesson_id": "921dce3c-973d-4276-bc91-6f335b442c25",
+      "position": 2,
+      "title": "Enterprise Project Architecture: Core Concepts validation"
+    },
+    {
+      "code": "public final class OperationsExample { public static void main(String[] args) { System.out.println(\"metrics=enabled; timeout=bounded; owner=assigned\"); } }",
+      "description": "Reviewable Java example. Expected output: metrics=enabled; timeout=bounded; owner=assigned",
+      "filename": "Example03.java",
+      "id": "2bf691bc-3416-4db9-94f2-f22b6fad5f91",
+      "language": "java",
+      "lesson_id": "921dce3c-973d-4276-bc91-6f335b442c25",
+      "position": 3,
+      "title": "Enterprise Project Architecture: Core Concepts operations note"
+    }
+  ],
+  "content_en": "Introduction\nEnterprise Project Architecture: Core Concepts introduces delivery of a maintainable backend; vocabulary, boundaries, and the Java design decision for Java 25 LTS enterprise services.\n\nLearning objectives\n- Explain delivery of a maintainable backend; vocabulary, boundaries, and the Java design decision and identify its boundary in a backend system.\n- Read and write maintainable Java with explicit failure and security boundaries.\n- Connect the example to tests, observability, and deployment decisions.\n\nPrerequisites\nComplete Module 33 and the previous lesson in this module.\n\nDetailed theory\nStudy vocabulary, boundaries, and the Java design decision for Enterprise Project Architecture. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.\n\nArchitecture explanation\nPlace this responsibility behind a small application boundary. Keep domain decisions independent from HTTP, database drivers, cloud SDKs, and framework annotations where practical. Document the owner, data flow, failure modes, authorization rule, and operational signal before implementation.\n\nJava syntax and example\nrecord Observation(String module, String focus, boolean safe) {}\n\nComplete source code\n```java\npublic final class Example3401 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"real-world-enterprise-projects\", \"vocabulary-boundaries-and-the-java-design-decision\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output\nObservation[module=real-world-enterprise-projects, focus=vocabulary-boundaries-and-the-java-design-decision, safe=true]\n\nLine-by-line explanation\nThe class provides a runnable entry point. Local variables make the important state visible. The central statement demonstrates the lesson topic, and the final output is deterministic so a learner can compare behavior. In a real service, replace console output with a tested application boundary and structured logs.\n\nCommon mistakes\n- Coupling business rules directly to controllers or framework globals.\n- Retrying non-idempotent writes without an idempotency key.\n- Logging tokens, passwords, private payloads, or stack traces to users.\n- Using dependency versions without checking Java and framework compatibility.\n\nSecurity considerations\nValidate untrusted input, authorize every protected operation, use parameterized SQL, keep secrets outside source control, limit resources, and return redacted errors. Do not execute arbitrary student code inside the API process.\n\nBest practices\nUse constructor injection, immutable values, focused tests, explicit transactions, timeouts, metrics, trace correlation, dependency scanning, and documented Java 25 toolchains.\n\nPractical exercises\n- Easy: reproduce the example and document its boundary.\n- Medium: add validation and a failure test.\n- Advanced: design an adapter, integration test, metric, and security control for the same use case.\n\nQuiz\n1. Which boundary should own authorization? The protected application operation, enforced server-side.\n2. True or false: framework compatibility should be recorded and tested. True.\n3. What makes a retry safer? Idempotency or a reliable idempotency key.\n4. What must not appear in user-facing errors? Secrets, SQL, internal topology, and raw stack traces.\n\nSummary\nYou can now explain delivery of a maintainable backend; vocabulary, boundaries, and the Java design decision and evaluate its reliability, security, and operational consequences.\n\nNext lesson\nEnterprise Project Architecture: Implementation Patterns\n",
+  "content_file": "lessons/34-enterprise-project-architecture-core-concepts.json",
+  "content_mm": "Enterprise Project Architecture: Core Concepts သည် delivery of a maintainable backend; vocabulary, boundaries, and the Java design decision ကို Java enterprise backend အတွင်း လေ့လာသည့် reviewable lesson ဖြစ်သည်။\n\nEnterprise Project Architecture ၏ Core Concepts ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။\n\nJava example ကို compile/run လုပ်ပြီး validation၊ security၊ failure handling၊ testing နှင့် operational evidence ကို မှတ်တမ်းတင်ပါ။\n\n```java\npublic final class Example3401 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"real-world-enterprise-projects\", \"vocabulary-boundaries-and-the-java-design-decision\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output: Observation[module=real-world-enterprise-projects, focus=vocabulary-boundaries-and-the-java-design-decision, safe=true]",
+  "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+  "course_slug": "advanced-java",
+  "description": "Study vocabulary, boundaries, and the Java design decision for Enterprise Project Architecture. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement delivery of a maintainable backend; vocabulary, boundaries, and the Java design decision with a failure case, focused test, and operations note.",
+      "description_mm": "Enterprise Project Architecture ၏ Core Concepts ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။ failure case၊ focused test နှင့် operations note ထည့်ပြီး implement လုပ်ပါ။",
+      "difficulty": "advanced",
+      "id": "f2be8a84-b98d-4a93-9166-894b57be8137",
+      "language": "java",
+      "lesson_id": "921dce3c-973d-4276-bc91-6f335b442c25",
+      "slug": "advanced-java-m34-1-enterprise-project-architecture-core-concepts",
+      "starter_code": "public final class Example3401 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"real-world-enterprise-projects\", \"vocabulary-boundaries-and-the-java-design-decision\", true);\n        System.out.println(value);\n    }\n}",
+      "tests": [],
+      "title": "Enterprise Project Architecture: Core Concepts lab"
+    }
+  ],
+  "id": "921dce3c-973d-4276-bc91-6f335b442c25",
+  "module_id": "164b4825-e239-42d8-bee5-ac933bc76d53",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the architecture and security explanations, then retry missed concepts.",
+    "id": "bf0fcc2b-111d-4f6c-84a1-197d4b953022",
+    "questions": [
+      {
+        "explanation": "Explicit boundaries and tests make enterprise behavior reviewable.",
+        "id": "6ebb0966-c388-4c09-92b4-d63108c3cfcf",
+        "options": [
+          "Documented boundaries and tests",
+          "Global mutable state",
+          "Secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports delivery of a maintainable backend?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authentication identifies a caller; authorization checks permission.",
+        "id": "3344b01b-8f93-45b0-9397-6ed033a779f4",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: authentication and authorization are the same check.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Prepared statements keep values separate from SQL instructions.",
+        "id": "52729089-bf08-4478-996d-ff9f3207240d",
+        "options": [
+          "Prepared statements",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for user input?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A declared compatibility matrix prevents unreliable builds.",
+        "id": "9fae4ec6-85b6-4e95-8094-3894afb50ec6",
+        "options": [
+          "Java and framework compatibility",
+          "Only its logo",
+          "No information"
+        ],
+        "position": 4,
+        "prompt": "What should be verified before using a framework dependency?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Enterprise Project Architecture knowledge check"
+  },
+  "slug": "34-enterprise-project-architecture-core-concepts",
+  "syntax_reference_ids": [],
+  "title": "Enterprise Project Architecture: Core Concepts",
+  "translation": {
+    "english_available": true,
+    "english_length": 3692,
+    "myanmar_available": true,
+    "myanmar_length": 966
+  }
+}

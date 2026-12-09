@@ -1,0 +1,112 @@
+{
+  "code_examples": [
+    {
+      "code": "problem -> data -> features -> model -> evaluation\nimport math\nprint(math.sqrt(16))",
+      "description": "Safe synthetic-data AI example; the Academy does not execute arbitrary code or load untrusted artifacts.",
+      "filename": "python",
+      "id": "bb5c23f4-40db-42e9-a7bb-6659852eebd3",
+      "language": "python",
+      "lesson_id": "c300d0b9-a51e-4eeb-975d-8617dfa61aa4",
+      "position": 1,
+      "title": "What Python for AI Means example"
+    },
+    {
+      "code": "Verify provenance, input/output schema, evaluation context, privacy, safety, resource use, monitoring, and rollback.",
+      "description": "Safe AI verification checklist with synthetic data.",
+      "filename": "verification.txt",
+      "id": "0da26104-415f-4859-97bc-6fd072ce5ac3",
+      "language": "text",
+      "lesson_id": "c300d0b9-a51e-4eeb-975d-8617dfa61aa4",
+      "position": 2,
+      "title": "What Python for AI Means verification"
+    }
+  ],
+  "content_en": "Introduction\nWhat Python for AI Means introduces Python as a readable language, scientific ecosystem, and model-development tool in a reproducible, responsible AI workflow.\n\nLearning objectives\n- Explain Python as a readable language, scientific ecosystem, and model-development tool and its role in an AI pipeline.\n- Use explicit data, code, evaluation, and deployment boundaries.\n- Identify leakage, privacy, safety, and reproducibility risks.\n\nPrerequisites\nBasic Python and high-school mathematics are helpful.\n\nAI architecture diagram\nproblem -> dataset contract -> features/labels -> train -> evaluate -> deploy -> monitor -> review\n\nDetailed theory\nPython is used across data preparation, numerical computing, machine learning, deep learning, and AI services. A Python library does not guarantee a correct model: data contracts, evaluation, privacy, reproducibility, and deployment context still matter.\n\nPython AI example (python)\nproblem -> data -> features -> model -> evaluation\nimport math\nprint(math.sqrt(16))\n\nMathematical intuition\nAI systems optimize an objective using evidence. A metric is a summary of chosen outcomes, not a guarantee of truth. State the target, assumptions, scale, split, and uncertainty before comparing results.\n\nExpected output\nExact output depends on Python and library versions. Verify shapes, dtypes, metrics, random seeds, and dataset assumptions rather than copying an unexplained number.\n\nStep-by-step implementation\n1. Define a measurable problem and intended use.\n2. Document data source, license, feature/label contract, and missingness.\n3. Build a small deterministic transformation or baseline.\n4. Split data before fitting choices that could leak information.\n5. Evaluate with task-appropriate metrics and document limitations.\n6. Plan monitoring, human review, privacy, and rollback before deployment.\n\nArchitecture explanation\nPython code -> NumPy/Pandas transformation -> model -> evaluation -> FastAPI inference boundary -> monitored service\n\nCommon errors\n- Training on future information or tuning on the final test set.\n- Reporting accuracy without class balance or error cost.\n- Loading private data or model artifacts without authorization.\n- Treating a high score as proof of fairness, safety, or generalization.\n\nTroubleshooting\nCheck Python/package versions, array shapes, dtypes, missing values, split sizes, random seeds, warnings, and the smallest reproducible example. Preserve the dataset and metric context before changing code.\n\nBest practices\n- Use synthetic or approved data, pinned dependencies, deterministic seeds, dataset cards, baseline comparisons, subgroup analysis, and reproducible tests.\n- Keep credentials server-side; use bounded inference, rate limits, content safeguards, and rollback.\n- Report uncertainty, limitations, and intended use next to model results.\n\nAI safety considerations\nThe Academy playground displays safe examples and deterministic simulations. It does not execute arbitrary Python, load untrusted model artifacts, expose private data, or require paid API credentials. Protect prompts, outputs, embeddings, and user data.\n\nHands-on exercise\nDraw an AI workflow from a measurable problem to deployment and label where data leakage, privacy, and human review belong.\n\nQuiz\nAI အတွက် Python ၏ အခန်းကဏ္ဍက ဘာလဲ?\nOptions: Data, models, evaluation, and services ကိုချိတ်ဆက်ပေးခြင်း | Guarantee truth | Replace all human decisions\nCorrect answer: Data, models, evaluation, and services ကိုချိတ်ဆက်ပေးခြင်း\nExplanation: Python is a tool in an evidence-based AI workflow.\n\nMini project\nBuild a reproducible synthetic-data baseline with a dataset contract, train/test split, metric table, model card, error analysis, safety review, and rollback plan.\n\nSummary\nYou can now reason about Python as a readable language, scientific ecosystem, and model-development tool using data, model, evaluation, safety, and operations boundaries.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nPython သည် data preparation၊ numerical computing၊ machine learning နှင့် AI service များအတွက်အသုံးများသည်။ Library သုံးရုံဖြင့် model မှန်ကန်မည်မဟုတ်ပါ။\n\n\n## Detailed theory\nPython is used across data preparation, numerical computing, machine learning, deep learning, and AI services. A Python library does not guarantee a correct model: data contracts, evaluation, privacy, reproducibility, and deployment context still matter.\n\n## Core concepts\nThe input contract, reproducible transformation, evaluation evidence, and responsible-use boundary are the core concepts for this lesson.\n\n## Syntax and usage\n```python\nproblem -> data -> features -> model -> evaluation\nimport math\nprint(math.sqrt(16))\n```\n\n## Expected output\nInspect the command output and verify the stated shape, type, workflow step, or environment result. Exact values can vary by Python and package version.\n\n## Line-by-line explanation\nRead imports and declarations first, trace the input through the transformation or workflow boundary, and compare the returned result with the expectation. Change one value at a time and rerun the focused check.\n\n## Common mistakes\n- Fitting transformations on evaluation data or treating a score as proof of safety.\n- Ignoring types, shapes, missingness, package versions, or access control.\n- Loading untrusted artifacts or placing private records and credentials in notebooks or logs.\n\n## Best practices\n- Use typed functions, explicit data contracts, deterministic seeds, baselines, tests, and model cards.\n- Report limitations, uncertainty, subgroup behavior, privacy, fairness, and rollback criteria.\n\n## Practical exercises\nDraw an AI workflow from a measurable problem to deployment and label where data leakage, privacy, and human review belong.\n\n## Homework\nCreate an experiment note with data source, setup versions, expected and observed behavior, evidence, safety boundary, and one limitation.\n\n## Related references\n- Python documentation: https://docs.python.org/3/\n- scikit-learn User Guide: https://scikit-learn.org/stable/user_guide.html\n- PyTorch documentation: https://pytorch.org/docs/stable/\n\n## Key takeaways\nAI results are evidence for a bounded question; reliable work keeps data, evaluation, privacy, and deployment boundaries explicit.\n",
+  "content_file": "lessons/01-what-python-for-ai-means.json",
+  "content_mm": "What Python for AI Means\n\nPython သည် data preparation၊ numerical computing၊ machine learning နှင့် AI service များအတွက်အသုံးများသည်။ Library သုံးရုံဖြင့် model မှန်ကန်မည်မဟုတ်ပါ။\n\nလေ့ကျင့်ခန်း\nDraw an AI workflow from a measurable problem to deployment and label where data leakage, privacy, and human review belong.\n\n## အသေးစိတ်သီအိုရီ\nPython သည် data preparation၊ numerical computing၊ machine learning နှင့် AI service များအတွက်အသုံးများသည်။ Library သုံးရုံဖြင့် model မှန်ကန်မည်မဟုတ်ပါ။\n\n## လက်တွေ့လေ့ကျင့်ခန်း\nDraw an AI workflow from a measurable problem to deployment and label where data leakage, privacy, and human review belong.\n\n## အိမ်စာ\nData source၊ setup version၊ expected/observed result၊ evidence၊ safety boundary နှင့် limitation ပါသော experiment note တစ်စောင်ရေးပါ။\n\n## ဆက်စပ်ရည်ညွှန်းချက်\nPython၊ scikit-learn နှင့် PyTorch documentation ကို project version နှင့် ကိုက်ညီအောင် ဖတ်ပါ။\n",
+  "course_id": "49719af9-d8d6-4dbc-afbf-eafcc6b3a762",
+  "course_slug": "python-for-ai",
+  "description": "Python as a readable language, scientific ecosystem, and model-development tool",
+  "duration_minutes": 55,
+  "exercises": [
+    {
+      "description_en": "Use synthetic or approved data to practice Draw an AI workflow from a measurable problem to deployment and label where data leakage, privacy, and human review belong.. Record setup, expected behavior, observed result, evaluation evidence, and one limitation. Do not upload private data.",
+      "description_mm": "Synthetic သို့မဟုတ် approved data ဖြင့် Python သည် data preparation၊ numerical computing၊ machine learning နှင့် AI service များအတွက်အသုံးများသည်။ Library သုံးရုံဖြင့် model မှန်ကန်မည်မဟုတ်ပါ။ ကို isolated Python AI project ထဲတွင် လက်တွေ့လေ့ကျင့်ပါ။ ကို လေ့ကျင့်ပါ။ Setup၊ expected/observed result၊ evidence နှင့် limitation ကို မှတ်တမ်းတင်ပါ။ Private data မတင်ပါနှင့်။",
+      "difficulty": "intermediate",
+      "id": "a3375a5e-30d2-42fb-a94d-6c4f84a702dc",
+      "language": "python",
+      "lesson_id": "c300d0b9-a51e-4eeb-975d-8617dfa61aa4",
+      "slug": "python-ai-01-what-python-for-ai-means-practice",
+      "starter_code": "# Work in an isolated local environment.\n",
+      "tests": [],
+      "title": "What Python for AI Means practice"
+    }
+  ],
+  "id": "c300d0b9-a51e-4eeb-975d-8617dfa61aa4",
+  "module_id": "f30bd97c-8cfe-4de0-a608-ba24eb603cfc",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review data contracts, evaluation evidence, reproducibility, privacy, and safety before retrying.",
+    "id": "fb3a48e3-944c-4179-ad5d-7c783fcab180",
+    "questions": [
+      {
+        "explanation": "Python is a tool in an evidence-based AI workflow.",
+        "id": "260d729a-b69f-4690-a77d-dac433d2e5a1",
+        "options": [
+          "Data, models, evaluation, and services ကိုချိတ်ဆက်ပေးခြင်း",
+          "Guarantee truth",
+          "Replace all human decisions"
+        ],
+        "position": 1,
+        "prompt": "AI အတွက် Python ၏ အခန်းကဏ္ဍက ဘာလဲ?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Examples are displayed as safe content and simulations.",
+        "id": "6802f3fe-eba3-4242-b0aa-1aa0bd6b6b56",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes arbitrary student Python or loads untrusted model artifacts.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Reliable evaluation needs separation, provenance, and context.",
+        "id": "3d037d1a-d4c0-415e-8e86-1116166ea1a3",
+        "options": [
+          "Hold out evaluation data and document provenance and limitations",
+          "Tune on the final test repeatedly",
+          "Use private records without authorization"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves ML evidence quality?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A useful AI result needs reproducible context, safety boundaries, and operational evidence.",
+        "id": "13f1ad4a-a124-4b06-a4b0-8b8d70fb23fc",
+        "options": [
+          "Metric context, provenance, limitations, privacy, and rollback evidence",
+          "Only a copied score",
+          "An exposed secret"
+        ],
+        "position": 4,
+        "prompt": "Which evidence should accompany a responsible Python AI result?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "What Python for AI Means knowledge check"
+  },
+  "slug": "01-what-python-for-ai-means",
+  "syntax_reference_ids": [],
+  "title": "What Python for AI Means",
+  "translation": {
+    "english_available": true,
+    "english_length": 6266,
+    "myanmar_available": true,
+    "myanmar_length": 902
+  }
+}

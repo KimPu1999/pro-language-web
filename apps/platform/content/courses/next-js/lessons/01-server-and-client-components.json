@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "export default async function Page() { const data = await getCourses(); return <CourseList data={data} />; }\\n// Add 'use client' only to interactive components",
+      "description": "Safe Next.js example for an isolated project; the Academy does not execute arbitrary code.",
+      "filename": "tsx",
+      "id": "5469d3c0-c0fd-43f3-890e-086be090d7d3",
+      "language": "tsx",
+      "lesson_id": "06ffb58d-7604-498c-8ecb-6d8fe9af2dba",
+      "position": 1,
+      "title": "Server and Client Components example"
+    }
+  ],
+  "content_en": "Introduction\nServer and Client Components introduces use client, serialization, hooks, and secure server boundaries through an App Router workflow.\n\nLearning objectives\n- Explain use client, serialization, hooks, and secure server boundaries and its place in a full-stack Next.js application.\n- Choose server/client, route, data, and UI boundaries deliberately.\n- Keep secrets, authorization, and untrusted input on safe server boundaries.\n\nPrerequisites\nComplete Module 1 lesson 5 first.\n\nNext.js architecture explanation\nbrowser -> route segment -> server/client component boundary -> FastAPI/database -> rendered UI\n\nDetailed theory\nServer Components can access server-side data and keep secrets out of the client bundle. Client Components provide state, event handlers, and browser APIs. Client Components may still be pre-rendered, so the boundary is about capabilities and bundling, not a promise that no HTML is produced on the server.\n\nTypeScript/TSX and folder examples\nexport default async function Page() { const data = await getCourses(); return <CourseList data={data} />; }\\n// Add 'use client' only to interactive components\n\nExpected UI output\nVerify route structure, rendered states, accessible labels, and data boundaries. Exact output depends on the project version and API response; never assume external data is valid without runtime validation.\n\nStep-by-step implementation\n1. Identify the route and layout boundary.\n2. Define a typed data contract and loading/error/empty states.\n3. Keep server-only fetching and credentials on the server.\n4. Add client behavior only where state, events, or browser APIs require it.\n5. Verify authorization, accessibility, and tests.\n\nArchitecture diagram\nbrowser -> Next.js App Router -> server component/route handler -> FastAPI -> PostgreSQL\n\nCommon errors\n- Adding 'use client' to a whole route unnecessarily.\n- Exposing secrets through public environment variables.\n- Trusting client-supplied user IDs or unvalidated JSON.\n- Omitting loading, error, not-found, or empty states.\n\nTroubleshooting\nCheck route segment names, params, server logs, API response shape, serialization boundaries, environment variables, network errors, and the smallest reproducible component. Confirm that the authenticated user is scoped server-side.\n\nBest practices\n- Keep server data access close to server components or route handlers.\n- Use runtime validation, least privilege, secure sessions, and explicit cache/revalidation choices.\n- Prefer accessible semantic HTML, responsive states, tests, and small client boundaries.\n\nSecurity considerations\nThe Academy playground uses predefined examples and simulated output. It does not execute arbitrary student code, access host filesystems, or expose server secrets. Never put database credentials or private API tokens in client bundles.\n\nHands-on exercise\nSplit a search page into a server data loader and a client search control with a typed serializable prop.\n\nQuiz\nClient Component လိုအပ်သည့်အခါက ဘယ်အချိန်လဲ?\nOptions: State, event handlers, or browser APIs လိုအပ်သောအခါ | Every static heading အတွက် | Database credential အတွက်\nCorrect answer: State, event handlers, or browser APIs လိုအပ်သောအခါ\nExplanation: Client components are for browser-interactive capabilities.\n\nMini project\nBuild a small typed course route with a nested layout, server-side data boundary, client search control, loading/error/empty states, and an authorization checklist. Do not execute untrusted code on the Academy host.\n\nSummary\nYou can now reason about use client, serialization, hooks, and secure server boundaries using explicit App Router, rendering, data, security, and UI boundaries.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nServer Component သည် server-side data access လုပ်နိုင်ပြီး secret ကို client bundle မှကာကွယ်သည်။ Client Component သည် state၊ event handler နှင့် browser API အတွက်သုံးသည်။\n\nSafety note\nExamples are predefined educational content. No arbitrary TypeScript/TSX execution is available.\n",
+  "content_file": "lessons/01-server-and-client-components.json",
+  "content_mm": "Server and Client Components\n\nServer Component သည် server-side data access လုပ်နိုင်ပြီး secret ကို client bundle မှကာကွယ်သည်။ Client Component သည် state၊ event handler နှင့် browser API အတွက်သုံးသည်။\n\nလေ့ကျင့်ခန်း\nSplit a search page into a server data loader and a client search control with a typed serializable prop.",
+  "course_id": "2aae0ba2-a7ba-492c-8d46-c3c6437e431a",
+  "course_slug": "next-js",
+  "description": "use client, serialization, hooks, and secure server boundaries",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "06ffb58d-7604-498c-8ecb-6d8fe9af2dba",
+  "module_id": "0afe6dfd-bad7-447a-ab4d-3a6f8a7724e3",
+  "order_index": 6,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review route boundaries, server/client capabilities, authorization, and validation before retrying.",
+    "id": "ec109b69-2810-4c0d-902c-7d1aa9604f37",
+    "questions": [
+      {
+        "explanation": "Client components are for browser-interactive capabilities.",
+        "id": "500f6d83-c039-4dc8-a065-751cb46dc916",
+        "options": [
+          "State, event handlers, or browser APIs လိုအပ်သောအခါ",
+          "Every static heading အတွက်",
+          "Database credential အတွက်"
+        ],
+        "position": 1,
+        "prompt": "Client Component လိုအပ်သည့်အခါက ဘယ်အချိန်လဲ?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The playground displays predefined examples and simulated output.",
+        "id": "c6cc6378-b6ab-420b-8d9c-f29c822f5c9c",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes arbitrary student TSX on the production host.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Security boundaries must remain server-side.",
+        "id": "0293af45-9380-482e-948e-9a7450d17f50",
+        "options": [
+          "Server-side authorization and keeping secrets out of client bundles",
+          "Trusting a client user ID",
+          "Putting tokens in public environment variables"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a Next.js full-stack route?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Server and Client Components knowledge check"
+  },
+  "slug": "01-server-and-client-components",
+  "syntax_reference_ids": [],
+  "title": "Server and Client Components",
+  "translation": {
+    "english_available": true,
+    "english_length": 4019,
+    "myanmar_available": true,
+    "myanmar_length": 320
+  }
+}

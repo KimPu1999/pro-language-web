@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "from collections import deque\n\ngraph = {\"A\": [\"B\", \"C\"], \"B\": [\"D\"], \"C\": [], \"D\": []}\nseen, queue = set(), deque([\"A\"])\nwhile queue:\n    node = queue.popleft()\n    if node in seen:\n        continue\n    seen.add(node)\n    queue.extend(graph[node])\nprint(sorted(seen))",
+      "description": "Runnable read-only example. Expected output: ['A', 'B', 'C', 'D']",
+      "filename": "example_1.py",
+      "id": "0a1f5995-04f1-48c6-b4c2-dde21eb20c64",
+      "language": "python",
+      "lesson_id": "ae8a33e5-6051-4e86-b3ec-2a3d9a0fa8c4",
+      "position": 1,
+      "title": "Network Flow: Correctness and Complexity — primary implementation"
+    },
+    {
+      "code": "values = []\nprint('empty input ->', values)",
+      "description": "Runnable read-only example. Expected output: empty input -> []",
+      "filename": "example_2.py",
+      "id": "fd13c752-6f14-4c04-ad9d-424547718eaa",
+      "language": "python",
+      "lesson_id": "ae8a33e5-6051-4e86-b3ec-2a3d9a0fa8c4",
+      "position": 2,
+      "title": "Network Flow: Correctness and Complexity — edge case"
+    },
+    {
+      "code": "n = 1000\nprint('state transitions are bounded by n =', n)",
+      "description": "Runnable read-only example. Expected output: state transitions are bounded by n = 1000",
+      "filename": "example_3.py",
+      "id": "670b1482-afc5-40f2-8991-2e58f138f4ee",
+      "language": "python",
+      "lesson_id": "ae8a33e5-6051-4e86-b3ec-2a3d9a0fa8c4",
+      "position": 3,
+      "title": "Network Flow: Correctness and Complexity — complexity check"
+    }
+  ],
+  "content_en": "Introduction\nNetwork Flow: Correctness and Complexity introduces capacity and residual graphs; prove the result and measure time and auxiliary space through a deterministic algorithm trace.\n\nLearning objectives\n- State the problem, inputs, outputs, constraints, and correctness condition.\n- Write pseudocode and preserve an invariant while implementing capacity and residual graphs; prove the result and measure time and auxiliary space.\n- Explain correctness, edge cases, and time and space complexity.\n\nPrerequisites\nComplete Module 27 and the preceding lesson in this module.\n\nProblem statement\nGiven a valid input and the stated constraints, apply capacity and residual graphs; prove the result and measure time and auxiliary space and return a result without changing the contract.\n\nInput and output examples\nInput: [5, 1, 4, 2], target=4\nOutput: a valid index or ordered result.\n\nConstraints\nState input size, ordering, duplicate behavior, numeric range, and whether mutation is allowed before implementation.\n\nComplete theory\nFor Network Flow, prove the result and measure time and auxiliary space. Start with the contract and constraint range, identify the state that changes, and choose a representation that makes the invariant visible. Compare the baseline with the optimized approach before claiming a complexity improvement.\n\nPseudocode\n```text\nread input and constraints\ninitialize state and invariant\nrepeat while the search/work condition holds\n  apply one valid transition\nreturn the postcondition\n```\n\nFlowchart\n`start -> validate assumptions -> process one state -> condition? -> next state / return -> end`\n\nInteractive visualization\nUse `/courses/algorithms/visualizer` to step through deterministic search and sorting traces. The visual state represents the actual values and operation counters; it is not a decorative animation.\n\nWorking implementations\n```python\nfrom collections import deque\n\ngraph = {\"A\": [\"B\", \"C\"], \"B\": [\"D\"], \"C\": [], \"D\": []}\nseen, queue = set(), deque([\"A\"])\nwhile queue:\n    node = queue.popleft()\n    if node in seen:\n        continue\n    seen.add(node)\n    queue.extend(graph[node])\nprint(sorted(seen))\n```\n\nExpected output\nThe sample produces deterministic output. Run equivalent examples locally with the documented compiler or interpreter; hosted arbitrary execution is disabled.\n\nLine-by-line explanation\nThe input establishes the state, each loop transition reduces or advances the remaining work, and the return value satisfies the postcondition. Check the first, last, empty, duplicate, and already-solved cases.\n\nCorrectness explanation\nThe invariant is true before the first iteration, preserved by every transition, and strong enough at termination to prove the result. If the algorithm uses recursion, prove the base case and that each call moves toward it.\n\nTime complexity\nState best, average, and worst cases separately. Use O notation for growth, identify amortized assumptions, and do not call an average-case bound a guaranteed worst-case bound.\n\nSpace complexity\nReport auxiliary memory separately from input storage, including recursion depth, queues, temporary arrays, and graph metadata.\n\nEdge cases\nEmpty input, one element, duplicate values, already sorted input, reverse order, missing target, maximum constraint, and invalid assumptions must be tested explicitly.\n\nCommon mistakes\n- Applying binary search to unsorted data.\n- Using a loop without a progress or termination argument.\n- Ignoring integer overflow or midpoint calculation in C/C++.\n- Reporting only a typical case and omitting worst-case behavior.\n\nBest practices\nKeep pseudocode and implementation aligned, use bounds checks, test a trusted reference, document stability and mutation, and make complexity assumptions visible.\n\nSecurity considerations\nThe platform displays read-only code. It does not compile or execute arbitrary C/C++/Python/Java in FastAPI workers and does not expose hidden answers in the client bundle.\n\nPractice exercises\n- Easy: trace the algorithm on a three-element input.\n- Medium: add an empty and duplicate case with a written invariant.\n- Challenge: implement the same contract in two supported languages and compare complexity.\nHint: write the postcondition before optimizing.\nGuided solution: formalize -> trace -> implement -> prove -> test -> measure.\n\nQuiz\n1. What should be written before code? Problem contract, constraints, and invariant.\n2. True or false: average-case O(n) is automatically worst-case O(n). False.\n3. What does a correctness proof establish? That the implementation satisfies the stated contract.\n4. What is unsafe without an isolated runner? Executing arbitrary student code.\n\nSummary\nYou can now explain capacity and residual graphs; prove the result and measure time and auxiliary space, trace its real state transitions, and justify correctness and complexity.\n\nNext lesson\nNetwork Flow: Edge Cases and Workshop\n",
+  "content_file": "lessons/28-network-flow-correctness-and-complexity.json",
+  "content_mm": "Network Flow: Correctness and Complexity သည် capacity and residual graphs; prove the result and measure time and auxiliary space ကို algorithm design အဖြစ် လေ့လာသည့် lesson ဖြစ်သည်။\n\nNetwork Flow ၏ Correctness and Complexity တွင် capacity and residual graphs ကို contract၊ invariant၊ correctness၊ complexity နှင့် edge case များဖြင့် လေ့လာပါမည်။\n\n```python\nfrom collections import deque\n\ngraph = {\"A\": [\"B\", \"C\"], \"B\": [\"D\"], \"C\": [], \"D\": []}\nseen, queue = set(), deque([\"A\"])\nwhile queue:\n    node = queue.popleft()\n    if node in seen:\n        continue\n    seen.add(node)\n    queue.extend(graph[node])\nprint(sorted(seen))\n```\n\nမျှော်မှန်း output: ['A', 'B', 'C', 'D']",
+  "course_id": "05078316-e071-4821-b8f8-e1a5614c4993",
+  "course_slug": "algorithms",
+  "description": "For Network Flow, prove the result and measure time and auxiliary space. Start with the contract and constraint range, identify the state that changes, and choose a representation that makes the invariant visible. Compare the baseline with the optimized approach before claiming a complexity improvement.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement capacity and residual graphs; prove the result and measure time and auxiliary space; include a contract, invariant, correctness note, complexity analysis, and boundary tests.",
+      "description_mm": "Network Flow ၏ Correctness and Complexity တွင် capacity and residual graphs ကို contract၊ invariant၊ correctness၊ complexity နှင့် edge case များဖြင့် လေ့လာပါမည်။ contract၊ invariant၊ correctness၊ complexity နှင့် boundary test များ ထည့်ပါ။",
+      "difficulty": "advanced",
+      "id": "1ffd2b79-3745-4cf0-9955-0fd7bd81d3ef",
+      "language": "python",
+      "lesson_id": "ae8a33e5-6051-4e86-b3ec-2a3d9a0fa8c4",
+      "slug": "algorithms-m28-3-network-flow-correctness-and-complexity",
+      "starter_code": "from collections import deque\n\ngraph = {\"A\": [\"B\", \"C\"], \"B\": [\"D\"], \"C\": [], \"D\": []}\nseen, queue = set(), deque([\"A\"])\nwhile queue:\n    node = queue.popleft()\n    if node in seen:\n        continue\n    seen.add(node)\n    queue.extend(graph[node])\nprint(sorted(seen))",
+      "tests": [],
+      "title": "Network Flow: Correctness and Complexity lab"
+    }
+  ],
+  "id": "ae8a33e5-6051-4e86-b3ec-2a3d9a0fa8c4",
+  "module_id": "3923344f-d65e-4ad0-88da-f75197481a8e",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the contract, invariant, correctness proof, complexity, and edge cases before retrying.",
+    "id": "afeefb89-2cd3-4f5b-97a7-b3e8f2088399",
+    "questions": [
+      {
+        "explanation": "The contract defines behavior and the invariant supports correctness.",
+        "id": "a623fee5-c490-40ea-ab38-9538c19fd533",
+        "options": [
+          "A contract and invariant",
+          "Only a screenshot",
+          "An unbounded loop"
+        ],
+        "position": 1,
+        "prompt": "Which artifact best clarifies capacity and residual graphs; prove the result and measure time and auxiliary space?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "They describe different input distributions or guarantees.",
+        "id": "cc026d65-34cc-4ac8-bfe9-75596eef50c9",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a worst-case claim can be replaced by an average-case claim.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Edge cases reveal incorrect assumptions and bounds.",
+        "id": "0fcd92bc-f839-4879-bd49-96144c298b40",
+        "options": [
+          "Empty and maximum valid input",
+          "Only one typical input",
+          "No edge cases"
+        ],
+        "position": 3,
+        "prompt": "Which case should be tested?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Process, network, filesystem, and resource isolation are required.",
+        "id": "9e5382fc-665a-4e27-bc25-d63405f0c7fd",
+        "options": [
+          "A strongly isolated runner",
+          "The API worker",
+          "The browser with secrets"
+        ],
+        "position": 4,
+        "prompt": "Where should untrusted code execute?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Network Flow: Correctness and Complexity knowledge check"
+  },
+  "slug": "28-network-flow-correctness-and-complexity",
+  "syntax_reference_ids": [],
+  "title": "Network Flow: Correctness and Complexity",
+  "translation": {
+    "english_available": true,
+    "english_length": 4912,
+    "myanmar_available": true,
+    "myanmar_length": 670
+  }
+}

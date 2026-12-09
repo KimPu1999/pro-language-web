@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int items = 3;\n    double price = 2.50;\n    printf(\"items=%d price=%.2f\\n\", items, price);\n    return 0;\n}",
+      "description": "Expected output:\nitems=3 price=2.50\n\nLine-by-line explanation:\nThe two format specifiers match the int and double arguments.",
+      "filename": "main.c",
+      "id": "3fec823c-5082-48a7-bbdc-fd3414010741",
+      "language": "c",
+      "lesson_id": "7e691cc9-98aa-4a38-9145-900974064bc7",
+      "position": 1,
+      "title": "Formatted Output with printf — complete example"
+    }
+  ],
+  "content_en": "Introduction\nprintf combines a format string with arguments. Each conversion specifier must match the argument type: %d for int, %f for a floating-point value, %c for char, and %s for a C string. A mismatch is not a harmless formatting choice; it can produce undefined behavior.\n\nLearning objectives\n- Explain formatted output with printf using correct C terminology.\n- Read, modify, compile, and test a complete portable C11 program.\n- Predict output and identify a boundary or failure case.\n\nPrerequisites\nComplete the earlier lessons in Module 5 and use a compiler with -std=c11 -Wall -Wextra -Wpedantic.\n\nDetailed theory and syntax\nprintf combines a format string with arguments. Each conversion specifier must match the argument type: %d for int, %f for a floating-point value, %c for char, and %s for a C string. A mismatch is not a harmless formatting choice; it can produce undefined behavior.\n\nThe syntax in this lesson is shown by the complete program below. Prefer explicit names, checked return values, bounded storage, and one responsibility per function.\n\nComplete C example\n```c\n#include <stdio.h>\n\nint main(void) {\n    int items = 3;\n    double price = 2.50;\n    printf(\"items=%d price=%.2f\\n\", items, price);\n    return 0;\n}\n```\n\nExpected output\n```text\nitems=3 price=2.50\n```\n\nLine-by-line explanation\nThe two format specifiers match the int and double arguments. The include lines declare the standard operations used by the example; main controls execution; each statement has a deliberate role; and return 0 reports success.\n\nCommon beginner mistakes\n- Ignoring compiler warnings or changing many lines before retesting.\n- Using an object outside its lifetime or outside an array's valid bounds.\n- Assuming input, allocation, or file operations cannot fail.\n- Copying an example without explaining its assumptions and expected output.\n\nPractice exercises\n1. Re-type and compile the example, then change one input or constant and predict the new output.\n2. Explain the boundary or failure case implied by formatted output with printf and write a test for it.\n3. Add one clear comment explaining why the program is safe and rerun the strict compiler command.\n\nMyanmar explanation\nprintf သည် format string နှင့် argument များကို ပေါင်းစပ်ပြီး output ထုတ်သည်။ `%d` သည် int၊ `%.2f` သည် decimal နှစ်နေရာပါသော floating-point output ဖြစ်သည်။\n\nSummary\nYou practiced formatted output with printf with a complete C example, expected output, testing guidance, and a safety-focused explanation.\n\nNext lesson\nReading Validated Numeric Input\n",
+  "content_file": "lessons/05-formatted-output-with-printf.json",
+  "content_mm": "printf သည် format string နှင့် argument များကို ပေါင်းစပ်ပြီး output ထုတ်သည်။ `%d` သည် int၊ `%.2f` သည် decimal နှစ်နေရာပါသော floating-point output ဖြစ်သည်။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "printf combines a format string with arguments. Each conversion specifier must match the argument type: %d for int, %f for a floating-point value, %c for char, and %s for a C string. A mismatch is not a harmless formatting choice; it can pr",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "7e691cc9-98aa-4a38-9145-900974064bc7",
+  "module_id": "f87adffc-7220-4276-937b-1228d9bbb5d2",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the answer explanations and compile the example again before retrying.",
+    "id": "c2e82bd7-5ed9-4dbf-891e-0911368a89ef",
+    "questions": [
+      {
+        "explanation": "matching printf conversions is the focus of this lesson.",
+        "id": "2a85c9e2-84c9-4394-9876-39593b7f25e5",
+        "options": [
+          "matching printf conversions",
+          "Using %d for a double",
+          "Ignoring program output"
+        ],
+        "position": 1,
+        "prompt": "Which idea is central to formatted output with printf?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is shown before the program runs so it can be checked after compilation.",
+        "id": "a6cf1e07-45fb-4dfb-a2af-bfad2c71ca53",
+        "options": [
+          "items=3 price=2.50",
+          "No output",
+          "A compiler command"
+        ],
+        "position": 2,
+        "prompt": "What does this lesson's example print?",
+        "question_type": "code_output"
+      },
+      {
+        "explanation": "Warnings provide useful feedback while learning and maintaining C code.",
+        "id": "3a24a25c-3e8b-4bb3-90f9-8ec968bb7cd4",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: The example should be compiled with warnings enabled.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Module 5 review: Formatted Output with printf"
+  },
+  "slug": "05-formatted-output-with-printf",
+  "syntax_reference_ids": [],
+  "title": "Formatted Output with printf",
+  "translation": {
+    "english_available": true,
+    "english_length": 2548,
+    "myanmar_available": true,
+    "myanmar_length": 155
+  }
+}

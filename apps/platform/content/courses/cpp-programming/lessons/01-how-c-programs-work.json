@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <iostream>\n\nint main() {\n    std::cout << \"Source -> compiler -> executable -> output\\n\";\n}",
+      "description": "",
+      "filename": null,
+      "id": "9b2d2d5e-ddb3-48a9-a21f-6723febe90b3",
+      "language": "cpp",
+      "lesson_id": "6f0a6f3a-f8c2-49ed-bf50-43f4b49f59af",
+      "position": 1,
+      "title": "How C++ Programs Work — complete C++20 example"
+    }
+  ],
+  "content_en": "Introduction\nHow C++ Programs Work introduces source, compiler, linker, and runtime through a complete, deterministic C++20 example.\n\nLearning objectives\n- Explain the purpose of source, compiler, linker, and runtime.\n- Read and modify a complete C++20 program.\n- Predict behavior before compiling and test the result safely.\n\nPrerequisites\nNo programming experience is required.\n\nDetailed theory\nA C++ program begins as source text. The preprocessor handles directives, the compiler translates source into object code, the linker combines object code and libraries, and the operating system starts the executable. In real software, this idea helps developers make behavior explicit, testable, and easier to maintain.\n\nSyntax and best practices\npreprocess -> compile -> link -> run Prefer standard library types, const correctness, RAII, meaningful names, and compiler warnings.\n\nReal-world example\nThe example models a small, deterministic piece of a learning or application workflow so its output can be checked without relying on a particular machine.\n\nComplete C++20 example\n```cpp\n#include <iostream>\n\nint main() {\n    std::cout << \"Source -> compiler -> executable -> output\\n\";\n}\n```\n\nExpected output\n```text\nSource -> compiler -> executable -> output\n```\n\nLine-by-line explanation\nThe include lines provide the declarations used by the program. main owns the execution flow. Each declaration creates or names data, each expression performs one deliberate operation, and the output statement makes the result observable. Compile it, compare the output, and inspect the line that produced each value.\n\nCommon beginner mistakes\n- Confusing assignment with comparison or forgetting a semicolon.\n- Ignoring compiler warnings or assuming that compilation proves the logic is correct.\n- Using a dangling pointer, unchecked input, or an out-of-range index.\n- Copying a solution without first predicting and testing its behavior.\n\nModern C++ best practices\n- Prefer std::string, std::vector, const, references, algorithms, and RAII.\n- Keep ownership explicit and avoid manual new/delete in beginner application code.\n- Keep functions focused and validate input at a clear boundary.\n\nPractice exercises\n1. Build a small source, compiler, linker, and runtime example, change one input, predict the output, and compile it with -std=c++20 -Wall -Wextra -Wpedantic. Then explain why the result is correct.\n2. Add one validation or edge-case test and record the expected output.\n3. Explain one design choice to a study partner.\n\nSummary\nYou can now explain source, compiler, linker, and runtime, read its C++20 syntax, and verify a complete program.\n\nNext lesson\nContinue with the next lesson in the curriculum.\n\nMyanmar explanation\nC++ program သည် source text မှ preprocess၊ compile၊ link အဆင့်များဖြတ်ပြီး executable ဖြစ်လာသည်။\n",
+  "content_file": "lessons/01-how-c-programs-work.json",
+  "content_mm": "How C++ Programs Work အကြောင်းကို English theory နှင့်အတူ ပြန်လည်လေ့လာနိုင်ပါသည်။\n\nC++ program သည် source text မှ preprocess၊ compile၊ link အဆင့်များဖြတ်ပြီး executable ဖြစ်လာသည်။",
+  "course_id": "cebae785-285d-4d76-a189-e9a5347e0561",
+  "course_slug": "cpp-programming",
+  "description": "A C++ program begins as source text. The preprocessor handles directives, the compiler translates source into object code, the linker combines object code and libraries, and the operating system starts the executable.",
+  "duration_minutes": 25,
+  "exercises": [],
+  "id": "6f0a6f3a-f8c2-49ed-bf50-43f4b49f59af",
+  "module_id": "b755acc2-d030-48fa-96f3-3bcb3faee625",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Answer all questions, review the explanations, and retry after studying any missed concept.",
+    "id": "ae860608-92a0-4f94-9ca6-c919f4eab234",
+    "questions": [
+      {
+        "explanation": "The linker combines compiled pieces into an executable.",
+        "id": "ded581e7-f912-4320-9c97-311a010ba67b",
+        "options": [
+          "Linking",
+          "Typing",
+          "Scrolling"
+        ],
+        "position": 1,
+        "prompt": "Which stage combines object code and libraries?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The usual workflow produces an executable before runtime.",
+        "id": "55213ef1-2a05-44f4-8bec-57011af56b70",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: The operating system runs C++ source text directly in the normal compiled workflow.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "The developer starts with human-readable source text.",
+        "id": "0b3f30f9-cf08-440a-9186-9ba325e41f62",
+        "options": [
+          "Source code",
+          "A CPU register",
+          "A hidden binary"
+        ],
+        "position": 3,
+        "prompt": "What is the first artifact a developer edits?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "How C++ Programs Work knowledge check"
+  },
+  "slug": "01-how-c-programs-work",
+  "syntax_reference_ids": [],
+  "title": "How C++ Programs Work",
+  "translation": {
+    "english_available": true,
+    "english_length": 2823,
+    "myanmar_available": true,
+    "myanmar_length": 179
+  }
+}

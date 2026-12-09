@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "public final class Example1304 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"spring-core-dependency-injection\", \"a-design-review-with-trade-offs-evidence-and-rollback\", true);\n        System.out.println(value);\n    }\n}",
+      "description": "Reviewable Java example. Expected output: Observation[module=spring-core-dependency-injection, focus=a-design-review-with-trade-offs-evidence-and-rollback, safe=true]",
+      "filename": "Example01.java",
+      "id": "7c25b992-141d-442e-906d-d837811f06a5",
+      "language": "java",
+      "lesson_id": "2cbcef17-a671-4c1e-9592-29066792ac3a",
+      "position": 1,
+      "title": "Spring Dependency Injection: Architecture Workshop complete source"
+    },
+    {
+      "code": "public final class ValidationExample { public static void main(String[] args) { System.out.println(\"validate -> Spring Dependency Injection\"); } }",
+      "description": "Reviewable Java example. Expected output: validate -> Spring Dependency Injection",
+      "filename": "Example02.java",
+      "id": "2ad93b66-9dfa-4d47-9954-73693be8c931",
+      "language": "java",
+      "lesson_id": "2cbcef17-a671-4c1e-9592-29066792ac3a",
+      "position": 2,
+      "title": "Spring Dependency Injection: Architecture Workshop validation"
+    },
+    {
+      "code": "public final class OperationsExample { public static void main(String[] args) { System.out.println(\"metrics=enabled; timeout=bounded; owner=assigned\"); } }",
+      "description": "Reviewable Java example. Expected output: metrics=enabled; timeout=bounded; owner=assigned",
+      "filename": "Example03.java",
+      "id": "cda93fad-6c3a-4e9a-9bce-a81289d5940c",
+      "language": "java",
+      "lesson_id": "2cbcef17-a671-4c1e-9592-29066792ac3a",
+      "position": 3,
+      "title": "Spring Dependency Injection: Architecture Workshop operations note"
+    }
+  ],
+  "content_en": "Introduction\nSpring Dependency Injection: Architecture Workshop introduces beans and constructor injection; a design review with trade-offs, evidence, and rollback for Java 25 LTS enterprise services.\n\nLearning objectives\n- Explain beans and constructor injection; a design review with trade-offs, evidence, and rollback and identify its boundary in a backend system.\n- Read and write maintainable Java with explicit failure and security boundaries.\n- Connect the example to tests, observability, and deployment decisions.\n\nPrerequisites\nComplete Module 12 and the previous lesson in this module.\n\nDetailed theory\nStudy a design review with trade-offs, evidence, and rollback for Spring Dependency Injection. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.\n\nArchitecture explanation\nPlace this responsibility behind a small application boundary. Keep domain decisions independent from HTTP, database drivers, cloud SDKs, and framework annotations where practical. Document the owner, data flow, failure modes, authorization rule, and operational signal before implementation.\n\nJava syntax and example\nrecord Observation(String module, String focus, boolean safe) {}\n\nComplete source code\n```java\npublic final class Example1304 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"spring-core-dependency-injection\", \"a-design-review-with-trade-offs-evidence-and-rollback\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output\nObservation[module=spring-core-dependency-injection, focus=a-design-review-with-trade-offs-evidence-and-rollback, safe=true]\n\nLine-by-line explanation\nThe class provides a runnable entry point. Local variables make the important state visible. The central statement demonstrates the lesson topic, and the final output is deterministic so a learner can compare behavior. In a real service, replace console output with a tested application boundary and structured logs.\n\nCommon mistakes\n- Coupling business rules directly to controllers or framework globals.\n- Retrying non-idempotent writes without an idempotency key.\n- Logging tokens, passwords, private payloads, or stack traces to users.\n- Using dependency versions without checking Java and framework compatibility.\n\nSecurity considerations\nValidate untrusted input, authorize every protected operation, use parameterized SQL, keep secrets outside source control, limit resources, and return redacted errors. Do not execute arbitrary student code inside the API process.\n\nBest practices\nUse constructor injection, immutable values, focused tests, explicit transactions, timeouts, metrics, trace correlation, dependency scanning, and documented Java 25 toolchains.\n\nPractical exercises\n- Easy: reproduce the example and document its boundary.\n- Medium: add validation and a failure test.\n- Advanced: design an adapter, integration test, metric, and security control for the same use case.\n\nQuiz\n1. Which boundary should own authorization? The protected application operation, enforced server-side.\n2. True or false: framework compatibility should be recorded and tested. True.\n3. What makes a retry safer? Idempotency or a reliable idempotency key.\n4. What must not appear in user-facing errors? Secrets, SQL, internal topology, and raw stack traces.\n\nSummary\nYou can now explain beans and constructor injection; a design review with trade-offs, evidence, and rollback and evaluate its reliability, security, and operational consequences.\n\nNext lesson\nSpring Boot Fundamentals\n",
+  "content_file": "lessons/13-spring-dependency-injection-architecture-workshop.json",
+  "content_mm": "Spring Dependency Injection: Architecture Workshop သည် beans and constructor injection; a design review with trade-offs, evidence, and rollback ကို Java enterprise backend အတွင်း လေ့လာသည့် reviewable lesson ဖြစ်သည်။\n\nSpring Dependency Injection ၏ Architecture Workshop ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။\n\nJava example ကို compile/run လုပ်ပြီး validation၊ security၊ failure handling၊ testing နှင့် operational evidence ကို မှတ်တမ်းတင်ပါ။\n\n```java\npublic final class Example1304 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"spring-core-dependency-injection\", \"a-design-review-with-trade-offs-evidence-and-rollback\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output: Observation[module=spring-core-dependency-injection, focus=a-design-review-with-trade-offs-evidence-and-rollback, safe=true]",
+  "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+  "course_slug": "advanced-java",
+  "description": "Study a design review with trade-offs, evidence, and rollback for Spring Dependency Injection. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement beans and constructor injection; a design review with trade-offs, evidence, and rollback with a failure case, focused test, and operations note.",
+      "description_mm": "Spring Dependency Injection ၏ Architecture Workshop ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။ failure case၊ focused test နှင့် operations note ထည့်ပြီး implement လုပ်ပါ။",
+      "difficulty": "advanced",
+      "id": "619c80b3-84c3-4d21-b01c-f9f96b8a4f2d",
+      "language": "java",
+      "lesson_id": "2cbcef17-a671-4c1e-9592-29066792ac3a",
+      "slug": "advanced-java-m13-4-spring-dependency-injection-architecture-workshop",
+      "starter_code": "public final class Example1304 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"spring-core-dependency-injection\", \"a-design-review-with-trade-offs-evidence-and-rollback\", true);\n        System.out.println(value);\n    }\n}",
+      "tests": [],
+      "title": "Spring Dependency Injection: Architecture Workshop lab"
+    }
+  ],
+  "id": "2cbcef17-a671-4c1e-9592-29066792ac3a",
+  "module_id": "aa756674-3afa-4659-baae-bb25dce89fd5",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the boundary, failure behavior, security control, and evidence before retrying.",
+    "id": "5cc2a92c-0799-4942-9998-092510a0505e",
+    "questions": [
+      {
+        "explanation": "Explicit boundaries and tests make enterprise behavior reviewable.",
+        "id": "0d3a8f6f-c738-47c7-b47b-4df09175e1b1",
+        "options": [
+          "Documented boundaries and tests",
+          "Global mutable state",
+          "Secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports beans and constructor injection; a design review with trade-offs, evidence, and rollback?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authentication identifies a caller; authorization checks permission.",
+        "id": "8aa5efff-ad89-4e98-a8a6-f311cf0c43da",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: authentication and authorization are the same check.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Prepared statements keep values separate from SQL instructions.",
+        "id": "e743ef97-a50c-445e-81bd-867ec27eeb6c",
+        "options": [
+          "Prepared statements",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for user input?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A declared compatibility matrix prevents unreliable builds.",
+        "id": "5213fa1d-6b30-4540-9d7c-e3300ec2f569",
+        "options": [
+          "Java and framework compatibility",
+          "Only its logo",
+          "No information"
+        ],
+        "position": 4,
+        "prompt": "What should be verified before using a framework dependency?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Spring Dependency Injection: Architecture Workshop assessment"
+  },
+  "slug": "13-spring-dependency-injection-architecture-workshop",
+  "syntax_reference_ids": [],
+  "title": "Spring Dependency Injection: Architecture Workshop",
+  "translation": {
+    "english_available": true,
+    "english_length": 3673,
+    "myanmar_available": true,
+    "myanmar_length": 984
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int age = 20;\n    int has_id = 1;\n    int allowed = age >= 18 && has_id != 0;\n    printf(\"allowed=%d\\n\", allowed);\n    return 0;\n}",
+      "description": "Expected output:\nallowed=1\n\nLine-by-line explanation:\nBoth conditions are true, so logical AND produces 1.",
+      "filename": "main.c",
+      "id": "d3976c4a-7983-4803-9b63-c9c9adba0e7f",
+      "language": "c",
+      "lesson_id": "c66a0ac5-0e4d-4dff-8848-39f997b56b99",
+      "position": 1,
+      "title": "Comparison and Logical Expressions — complete example"
+    }
+  ],
+  "content_en": "Introduction\nComparisons produce an int value of 1 for true or 0 for false. Combine conditions with &&, ||, and !. The operators short-circuit: && stops when the left side is false, while || stops when the left side is true. Use parentheses when they make a condition easier to audit.\n\nLearning objectives\n- Explain comparison and logical expressions using correct C terminology.\n- Read, modify, compile, and test a complete portable C11 program.\n- Predict output and identify a boundary or failure case.\n\nPrerequisites\nComplete the earlier lessons in Module 6 and use a compiler with -std=c11 -Wall -Wextra -Wpedantic.\n\nDetailed theory and syntax\nComparisons produce an int value of 1 for true or 0 for false. Combine conditions with &&, ||, and !. The operators short-circuit: && stops when the left side is false, while || stops when the left side is true. Use parentheses when they make a condition easier to audit.\n\nThe syntax in this lesson is shown by the complete program below. Prefer explicit names, checked return values, bounded storage, and one responsibility per function.\n\nComplete C example\n```c\n#include <stdio.h>\n\nint main(void) {\n    int age = 20;\n    int has_id = 1;\n    int allowed = age >= 18 && has_id != 0;\n    printf(\"allowed=%d\\n\", allowed);\n    return 0;\n}\n```\n\nExpected output\n```text\nallowed=1\n```\n\nLine-by-line explanation\nBoth conditions are true, so logical AND produces 1. The include lines declare the standard operations used by the example; main controls execution; each statement has a deliberate role; and return 0 reports success.\n\nCommon beginner mistakes\n- Ignoring compiler warnings or changing many lines before retesting.\n- Using an object outside its lifetime or outside an array's valid bounds.\n- Assuming input, allocation, or file operations cannot fail.\n- Copying an example without explaining its assumptions and expected output.\n\nPractice exercises\n1. Re-type and compile the example, then change one input or constant and predict the new output.\n2. Explain the boundary or failure case implied by comparison and logical expressions and write a test for it.\n3. Add one clear comment explaining why the program is safe and rerun the strict compiler command.\n\nMyanmar explanation\nComparison များသည် true အတွက် 1 နှင့် false အတွက် 0 ထုတ်ပေးသည်။ `&&`, `||`, `!` ဖြင့် condition များကို ပေါင်းစပ်နိုင်သည်။\n\nSummary\nYou practiced comparison and logical expressions with a complete C example, expected output, testing guidance, and a safety-focused explanation.\n\nNext lesson\nAssignment, Increment, and Conditional Expressions\n",
+  "content_file": "lessons/06-comparison-and-logical-expressions.json",
+  "content_mm": "Comparison များသည် true အတွက် 1 နှင့် false အတွက် 0 ထုတ်ပေးသည်။ `&&`, `||`, `!` ဖြင့် condition များကို ပေါင်းစပ်နိုင်သည်။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "Comparisons produce an int value of 1 for true or 0 for false. Combine conditions with &&, ||, and !. The operators short-circuit: && stops when the left side is false, while || stops when the left side is true. Use parentheses when they ma",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "c66a0ac5-0e4d-4dff-8848-39f997b56b99",
+  "module_id": "a281abc6-e608-4891-9ebe-8d72ac60421f",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the answer explanations and compile the example again before retrying.",
+    "id": "e3041c82-e036-4049-a7ff-57747942334d",
+    "questions": [
+      {
+        "explanation": "combining conditions safely is the focus of this lesson.",
+        "id": "5c0df7b6-f51a-4faa-ae0c-e2518d125088",
+        "options": [
+          "combining conditions safely",
+          "Using = when == was intended",
+          "Ignoring program output"
+        ],
+        "position": 1,
+        "prompt": "Which idea is central to comparison and logical expressions?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is shown before the program runs so it can be checked after compilation.",
+        "id": "dd760325-f382-46af-911a-a6e54c1cd52a",
+        "options": [
+          "allowed=1",
+          "No output",
+          "A compiler command"
+        ],
+        "position": 2,
+        "prompt": "What does this lesson's example print?",
+        "question_type": "code_output"
+      },
+      {
+        "explanation": "Warnings provide useful feedback while learning and maintaining C code.",
+        "id": "b4d6b8e8-a658-4d01-8680-c4393cc8297b",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: The example should be compiled with warnings enabled.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Module 6 review: Comparison and Logical Expressions"
+  },
+  "slug": "06-comparison-and-logical-expressions",
+  "syntax_reference_ids": [],
+  "title": "Comparison and Logical Expressions",
+  "translation": {
+    "english_available": true,
+    "english_length": 2570,
+    "myanmar_available": true,
+    "myanmar_length": 122
+  }
+}

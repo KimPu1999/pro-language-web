@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "def solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))",
+      "description": "Runnable read-only example. Expected output: [1, 2, 3]",
+      "filename": "example_1.py",
+      "id": "0c652361-821c-4fd0-9d59-2a0707108354",
+      "language": "python",
+      "lesson_id": "be907170-05f4-4df8-9401-a2fdf3560447",
+      "position": 1,
+      "title": "Two Pointer Patterns: Worked Implementation — primary implementation"
+    },
+    {
+      "code": "values = []\nprint('empty input ->', values)",
+      "description": "Runnable read-only example. Expected output: empty input -> []",
+      "filename": "example_2.py",
+      "id": "815e2731-2861-4f6a-b75c-8a4365535806",
+      "language": "python",
+      "lesson_id": "be907170-05f4-4df8-9401-a2fdf3560447",
+      "position": 2,
+      "title": "Two Pointer Patterns: Worked Implementation — edge case"
+    },
+    {
+      "code": "n = 1000\nprint('state transitions are bounded by n =', n)",
+      "description": "Runnable read-only example. Expected output: state transitions are bounded by n = 1000",
+      "filename": "example_3.py",
+      "id": "2283d82f-a45e-472b-8d38-7c8d3ab18331",
+      "language": "python",
+      "lesson_id": "be907170-05f4-4df8-9401-a2fdf3560447",
+      "position": 3,
+      "title": "Two Pointer Patterns: Worked Implementation — complexity check"
+    }
+  ],
+  "content_en": "Introduction\nTwo Pointer Patterns: Worked Implementation introduces moving boundaries; translate the idea into a testable Python implementation through a deterministic algorithm trace.\n\nLearning objectives\n- State the problem, inputs, outputs, constraints, and correctness condition.\n- Write pseudocode and preserve an invariant while implementing moving boundaries; translate the idea into a testable Python implementation.\n- Explain correctness, edge cases, and time and space complexity.\n\nPrerequisites\nComplete Module 13 and the preceding lesson in this module.\n\nProblem statement\nGiven a valid input and the stated constraints, apply moving boundaries; translate the idea into a testable Python implementation and return a result without changing the contract.\n\nInput and output examples\nInput: [5, 1, 4, 2], target=4\nOutput: a valid index or ordered result.\n\nConstraints\nState input size, ordering, duplicate behavior, numeric range, and whether mutation is allowed before implementation.\n\nComplete theory\nFor Two Pointer Patterns, translate the idea into a testable Python implementation. Start with the contract and constraint range, identify the state that changes, and choose a representation that makes the invariant visible. Compare the baseline with the optimized approach before claiming a complexity improvement.\n\nPseudocode\n```text\nread input and constraints\ninitialize state and invariant\nrepeat while the search/work condition holds\n  apply one valid transition\nreturn the postcondition\n```\n\nFlowchart\n`start -> validate assumptions -> process one state -> condition? -> next state / return -> end`\n\nInteractive visualization\nUse `/courses/algorithms/visualizer` to step through deterministic search and sorting traces. The visual state represents the actual values and operation counters; it is not a decorative animation.\n\nWorking implementations\n```python\ndef solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))\n```\n\nExpected output\nThe sample produces deterministic output. Run equivalent examples locally with the documented compiler or interpreter; hosted arbitrary execution is disabled.\n\nLine-by-line explanation\nThe input establishes the state, each loop transition reduces or advances the remaining work, and the return value satisfies the postcondition. Check the first, last, empty, duplicate, and already-solved cases.\n\nCorrectness explanation\nThe invariant is true before the first iteration, preserved by every transition, and strong enough at termination to prove the result. If the algorithm uses recursion, prove the base case and that each call moves toward it.\n\nTime complexity\nState best, average, and worst cases separately. Use O notation for growth, identify amortized assumptions, and do not call an average-case bound a guaranteed worst-case bound.\n\nSpace complexity\nReport auxiliary memory separately from input storage, including recursion depth, queues, temporary arrays, and graph metadata.\n\nEdge cases\nEmpty input, one element, duplicate values, already sorted input, reverse order, missing target, maximum constraint, and invalid assumptions must be tested explicitly.\n\nCommon mistakes\n- Applying binary search to unsorted data.\n- Using a loop without a progress or termination argument.\n- Ignoring integer overflow or midpoint calculation in C/C++.\n- Reporting only a typical case and omitting worst-case behavior.\n\nBest practices\nKeep pseudocode and implementation aligned, use bounds checks, test a trusted reference, document stability and mutation, and make complexity assumptions visible.\n\nSecurity considerations\nThe platform displays read-only code. It does not compile or execute arbitrary C/C++/Python/Java in FastAPI workers and does not expose hidden answers in the client bundle.\n\nPractice exercises\n- Easy: trace the algorithm on a three-element input.\n- Medium: add an empty and duplicate case with a written invariant.\n- Challenge: implement the same contract in two supported languages and compare complexity.\nHint: write the postcondition before optimizing.\nGuided solution: formalize -> trace -> implement -> prove -> test -> measure.\n\nQuiz\n1. What should be written before code? Problem contract, constraints, and invariant.\n2. True or false: average-case O(n) is automatically worst-case O(n). False.\n3. What does a correctness proof establish? That the implementation satisfies the stated contract.\n4. What is unsafe without an isolated runner? Executing arbitrary student code.\n\nSummary\nYou can now explain moving boundaries; translate the idea into a testable Python implementation, trace its real state transitions, and justify correctness and complexity.\n\nNext lesson\nTwo Pointer Patterns: Correctness and Complexity\n",
+  "content_file": "lessons/14-two-pointer-patterns-worked-implementation.json",
+  "content_mm": "Two Pointer Patterns: Worked Implementation သည် moving boundaries; translate the idea into a testable Python implementation ကို algorithm design အဖြစ် လေ့လာသည့် lesson ဖြစ်သည်။\n\nTwo Pointer Patterns ၏ Worked Implementation တွင် moving boundaries ကို contract၊ invariant၊ correctness၊ complexity နှင့် edge case များဖြင့် လေ့လာပါမည်။\n\n```python\ndef solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))\n```\n\nမျှော်မှန်း output: [1, 2, 3]",
+  "course_id": "05078316-e071-4821-b8f8-e1a5614c4993",
+  "course_slug": "algorithms",
+  "description": "For Two Pointer Patterns, translate the idea into a testable Python implementation. Start with the contract and constraint range, identify the state that changes, and choose a representation that makes the invariant visible. Compare the baseline with the optimized approach before claiming a complexity improvement.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement moving boundaries; translate the idea into a testable Python implementation; include a contract, invariant, correctness note, complexity analysis, and boundary tests.",
+      "description_mm": "Two Pointer Patterns ၏ Worked Implementation တွင် moving boundaries ကို contract၊ invariant၊ correctness၊ complexity နှင့် edge case များဖြင့် လေ့လာပါမည်။ contract၊ invariant၊ correctness၊ complexity နှင့် boundary test များ ထည့်ပါ။",
+      "difficulty": "intermediate",
+      "id": "4956335d-976a-4140-91a1-3027c6d7328b",
+      "language": "python",
+      "lesson_id": "be907170-05f4-4df8-9401-a2fdf3560447",
+      "slug": "algorithms-m14-2-two-pointer-patterns-worked-implementation",
+      "starter_code": "def solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))",
+      "tests": [],
+      "title": "Two Pointer Patterns: Worked Implementation lab"
+    }
+  ],
+  "id": "be907170-05f4-4df8-9401-a2fdf3560447",
+  "module_id": "4c1c399c-1628-4b84-9c9c-30f14ec1ff5c",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the contract, invariant, correctness proof, complexity, and edge cases before retrying.",
+    "id": "dca5e51b-1eee-4d86-8c5d-568bd6bfdf98",
+    "questions": [
+      {
+        "explanation": "The contract defines behavior and the invariant supports correctness.",
+        "id": "f29ce17d-83f0-40ca-902a-c778ab78be01",
+        "options": [
+          "A contract and invariant",
+          "Only a screenshot",
+          "An unbounded loop"
+        ],
+        "position": 1,
+        "prompt": "Which artifact best clarifies moving boundaries; translate the idea into a testable Python implementation?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "They describe different input distributions or guarantees.",
+        "id": "452ae8f1-9830-4665-ae5c-7eaff9a165f8",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a worst-case claim can be replaced by an average-case claim.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Edge cases reveal incorrect assumptions and bounds.",
+        "id": "6f7c8bab-5c78-4280-a18a-7097582209b4",
+        "options": [
+          "Empty and maximum valid input",
+          "Only one typical input",
+          "No edge cases"
+        ],
+        "position": 3,
+        "prompt": "Which case should be tested?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Process, network, filesystem, and resource isolation are required.",
+        "id": "5570a399-7d87-464c-9cd8-2425cbf697b1",
+        "options": [
+          "A strongly isolated runner",
+          "The API worker",
+          "The browser with secrets"
+        ],
+        "position": 4,
+        "prompt": "Where should untrusted code execute?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Two Pointer Patterns: Worked Implementation knowledge check"
+  },
+  "slug": "14-two-pointer-patterns-worked-implementation",
+  "syntax_reference_ids": [],
+  "title": "Two Pointer Patterns: Worked Implementation",
+  "translation": {
+    "english_available": true,
+    "english_length": 4825,
+    "myanmar_available": true,
+    "myanmar_length": 566
+  }
+}

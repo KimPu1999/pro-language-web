@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "scope = {'target': 'local-training-app', 'authorized': True}\nassert scope['authorized']\nprint('defensive review only')",
+      "description": "Defensive static example for an authorized local environment; the Academy does not execute attacks or scan public systems.",
+      "filename": "defensive_check.py",
+      "id": "3dc5fb4d-4e98-422c-968f-8e7ee7d6a355",
+      "language": "python",
+      "lesson_id": "9dbf6cc9-c5da-4a20-adc3-882a69b1f746",
+      "position": 1,
+      "title": "SAST, DAST & Dependency Scanning: Threat and trust boundaries — python example"
+    },
+    {
+      "code": "Verify scope/authorization, trust boundary, root cause, server-side fix, positive/negative/regression tests, safe logs, dependencies, monitoring, and residual risk.",
+      "description": "Defensive static example for an authorized local environment; the Academy does not execute attacks or scan public systems.",
+      "filename": "verification.txt",
+      "id": "244bf947-b094-47a7-92b6-9cf7ca33a124",
+      "language": "text",
+      "lesson_id": "9dbf6cc9-c5da-4a20-adc3-882a69b1f746",
+      "position": 2,
+      "title": "SAST, DAST & Dependency Scanning: Threat and trust boundaries — text example"
+    }
+  ],
+  "content_en": "# SAST, DAST & Dependency Scanning: Threat and trust boundaries\n\n## Introduction\nThis lesson develops the assets, actors, data flows, and trust concepts behind sast, dast & dependency scanning through authorized, defensive web security practice.\n\n## Learning objectives\n- Explain the asset, actor, trust boundary, vulnerability cause, or defensive control involved.\n- Apply a server-side mitigation and a safe local verification workflow.\n- Produce evidence, regression tests, residual risk, monitoring, and reporting notes.\n\n## Prerequisites\nComplete Module 1 and earlier Web Application Security lessons. Use synthetic data, a local training app, or an explicitly authorized environment only.\n\n## Detailed theory\nThe assets, actors, data flows, and trust concepts behind is reliable only when scope, consent, assets, identity, object ownership, dangerous sinks, mitigations, and evidence are explicit. Client validation or hidden UI is not authorization. A scanner or one passing test does not prove security. Keep examples defensive and route real findings through an authorized disclosure or incident process.\n\n## Defensive example\n```python\nassert response.status_code in {200, 403, 404}\n# Add positive, negative, authorization, and regression cases.\n```\n\n## Step-by-step workflow\n1. Write rules of engagement: target, time window, allowed tools, prohibited actions, and reporting owner.\n2. Map assets, actors, entry points, trust boundaries, data flows, and likely impact.\n3. Reproduce only with synthetic data in an authorized local lab and capture minimal non-sensitive evidence.\n4. Fix the root cause using validation, context-aware encoding, authentication, authorization, secure cookies, least privilege, or safe configuration.\n5. Add positive, negative, cross-user, regression, dependency, and monitoring checks.\n6. Document residual risk, affected versions, safe errors, incident escalation, and rollback.\n\n## Expected secure behavior\nMalformed input is rejected, unauthorized access is denied without unnecessary disclosure, data is separated from commands/markup, secrets are protected, and logs contain useful evidence without credentials.\n\n## Common mistakes\n- Testing public targets without permission or expanding scope during a reproduction.\n- Treating client checks, CORS, hidden buttons, or route names as authorization.\n- Logging passwords/tokens, publishing exploit details without remediation, or using context-inappropriate encoding.\n- Claiming a heuristic scan proves complete security or skipping regression verification.\n\n## Testing, remediation, and operations\nUse threat models, secure defaults, least privilege, typed validation, parameterized queries, secure cookies, rate limits, dependency review, authorized SAST/DAST, regression tests, redacted logs, alert ownership, incident playbooks, secret rotation, and rollback triggers.\n\n## Practical exercise\nDesign an authorized local sast, dast & dependency scanning review with scope, asset/threat map, safe reproduction, root cause, defensive fix, test evidence, residual risk, and incident or rollback plan.\n\n## Mini project\nBuild a local web feature threat model and remediation package with server-side controls, regression tests, safe evidence, monitoring, and a professional report. Do not target public systems.\n\n## Summary\nYou can now apply the assets, actors, data flows, and trust concepts behind sast, dast & dependency scanning with explicit scope, cause, mitigation, evidence, residual risk, and operational boundaries.\n",
+  "content_file": "lessons/32-sast-dast-dependency-scanning-threat-and-trust-boundaries.json",
+  "content_mm": "SAST, DAST & Dependency Scanning: Threat and trust boundaries\n\nဤသင်ခန်းစာတွင် SAST, DAST & Dependency Scanning အတွက် the assets, actors, data flows, and trust concepts behind ကို authorized local defensive lab ဖြင့် လေ့လာမည်။ Scope၊ consent၊ asset၊ actor၊ trust boundary၊ root cause၊ server-side fix၊ regression test၊ monitoring နှင့် residual risk ကို သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nLocal training app အတွင်း safe reproduction ပြုလုပ်ပြီး remediation၊ evidence၊ regression test၊ limitation နှင့် incident/rollback plan ထည့်ပါ။ Public target များကို မစမ်းသပ်ပါနှင့်။",
+  "course_id": "2f675a75-782c-4747-9e7a-d0c8b4cc1494",
+  "course_slug": "web-security",
+  "description": "the assets, actors, data flows, and trust concepts behind sast, dast & dependency scanning",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "9dbf6cc9-c5da-4a20-adc3-882a69b1f746",
+  "module_id": "69eb5208-0aaf-4bb6-8a9a-bbbe55bf60fc",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review scope, root cause, remediation, authorization, evidence, and responsible testing boundaries.",
+    "id": "89596366-99cd-4756-9cb0-f5da418f3a26",
+    "questions": [
+      {
+        "explanation": "Responsible web security starts with consent, scope, and reviewable evidence.",
+        "id": "b838111d-b207-425c-9271-94a35a71a343",
+        "options": [
+          "Authorization, scope, assets, trust boundaries, mitigation, evidence, and owner",
+          "Only a public URL",
+          "A copied credential"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before testing or shipping sast, dast & dependency scanning?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Protected resources and actions must be authorized on the server.",
+        "id": "97490859-e84b-4500-9b19-2450287d0aca",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: client-side validation or a hidden button replaces server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Security needs prevention, verification, operations, and responsible scope.",
+        "id": "bd0643c8-52b1-48c5-880a-50f81a9b70a0",
+        "options": [
+          "Root-cause fixes, regression tests, least privilege, dependency review, monitoring, and rollback",
+          "Publish exploit strings without scope",
+          "Log passwords for debugging"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves defensive security reliability?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Useful findings communicate evidence, limitations, and a path to a verified fix.",
+        "id": "61907159-c21b-491b-8915-01de63655e01",
+        "options": [
+          "Impact, scope, safe evidence, root cause, remediation, residual risk, and authorized disclosure path",
+          "A claim of complete security",
+          "A scan of an unrelated public target"
+        ],
+        "position": 4,
+        "prompt": "What should a security finding include?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "SAST, DAST & Dependency Scanning: Threat and trust boundaries knowledge check"
+  },
+  "slug": "32-sast-dast-dependency-scanning-threat-and-trust-boundaries",
+  "syntax_reference_ids": [],
+  "title": "SAST, DAST & Dependency Scanning: Threat and trust boundaries",
+  "translation": {
+    "english_available": true,
+    "english_length": 3515,
+    "myanmar_available": true,
+    "myanmar_length": 567
+  }
+}

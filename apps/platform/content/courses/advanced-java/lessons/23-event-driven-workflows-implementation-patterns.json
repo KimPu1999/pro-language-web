@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "public final class Example2302 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"event-driven-architecture\", \"a-complete-java-implementation-with-a-testable-seam\", true);\n        System.out.println(value);\n    }\n}",
+      "description": "Reviewable Java example. Expected output: Observation[module=event-driven-architecture, focus=a-complete-java-implementation-with-a-testable-seam, safe=true]",
+      "filename": "Example01.java",
+      "id": "661b0067-0464-4e33-a5c9-6a7850477c45",
+      "language": "java",
+      "lesson_id": "37f238ff-86aa-4965-828a-a781a209a428",
+      "position": 1,
+      "title": "Event-Driven Workflows: Implementation Patterns complete source"
+    },
+    {
+      "code": "public final class ValidationExample { public static void main(String[] args) { System.out.println(\"validate -> Event-Driven Workflows\"); } }",
+      "description": "Reviewable Java example. Expected output: validate -> Event-Driven Workflows",
+      "filename": "Example02.java",
+      "id": "49f4f8d0-bf1f-4cb8-a9a6-1e90487001ec",
+      "language": "java",
+      "lesson_id": "37f238ff-86aa-4965-828a-a781a209a428",
+      "position": 2,
+      "title": "Event-Driven Workflows: Implementation Patterns validation"
+    },
+    {
+      "code": "public final class OperationsExample { public static void main(String[] args) { System.out.println(\"metrics=enabled; timeout=bounded; owner=assigned\"); } }",
+      "description": "Reviewable Java example. Expected output: metrics=enabled; timeout=bounded; owner=assigned",
+      "filename": "Example03.java",
+      "id": "84937739-592e-4756-ab93-9295916cb227",
+      "language": "java",
+      "lesson_id": "37f238ff-86aa-4965-828a-a781a209a428",
+      "position": 3,
+      "title": "Event-Driven Workflows: Implementation Patterns operations note"
+    }
+  ],
+  "content_en": "Introduction\nEvent-Driven Workflows: Implementation Patterns introduces events and eventual consistency; a complete Java implementation with a testable seam for Java 25 LTS enterprise services.\n\nLearning objectives\n- Explain events and eventual consistency; a complete Java implementation with a testable seam and identify its boundary in a backend system.\n- Read and write maintainable Java with explicit failure and security boundaries.\n- Connect the example to tests, observability, and deployment decisions.\n\nPrerequisites\nComplete Module 22 and the previous lesson in this module.\n\nDetailed theory\nStudy a complete Java implementation with a testable seam for Event-Driven Workflows. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.\n\nArchitecture explanation\nPlace this responsibility behind a small application boundary. Keep domain decisions independent from HTTP, database drivers, cloud SDKs, and framework annotations where practical. Document the owner, data flow, failure modes, authorization rule, and operational signal before implementation.\n\nJava syntax and example\nrecord Observation(String module, String focus, boolean safe) {}\n\nComplete source code\n```java\npublic final class Example2302 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"event-driven-architecture\", \"a-complete-java-implementation-with-a-testable-seam\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output\nObservation[module=event-driven-architecture, focus=a-complete-java-implementation-with-a-testable-seam, safe=true]\n\nLine-by-line explanation\nThe class provides a runnable entry point. Local variables make the important state visible. The central statement demonstrates the lesson topic, and the final output is deterministic so a learner can compare behavior. In a real service, replace console output with a tested application boundary and structured logs.\n\nCommon mistakes\n- Coupling business rules directly to controllers or framework globals.\n- Retrying non-idempotent writes without an idempotency key.\n- Logging tokens, passwords, private payloads, or stack traces to users.\n- Using dependency versions without checking Java and framework compatibility.\n\nSecurity considerations\nValidate untrusted input, authorize every protected operation, use parameterized SQL, keep secrets outside source control, limit resources, and return redacted errors. Do not execute arbitrary student code inside the API process.\n\nBest practices\nUse constructor injection, immutable values, focused tests, explicit transactions, timeouts, metrics, trace correlation, dependency scanning, and documented Java 25 toolchains.\n\nPractical exercises\n- Easy: reproduce the example and document its boundary.\n- Medium: add validation and a failure test.\n- Advanced: design an adapter, integration test, metric, and security control for the same use case.\n\nQuiz\n1. Which boundary should own authorization? The protected application operation, enforced server-side.\n2. True or false: framework compatibility should be recorded and tested. True.\n3. What makes a retry safer? Idempotency or a reliable idempotency key.\n4. What must not appear in user-facing errors? Secrets, SQL, internal topology, and raw stack traces.\n\nSummary\nYou can now explain events and eventual consistency; a complete Java implementation with a testable seam and evaluate its reliability, security, and operational consequences.\n\nNext lesson\nEvent-Driven Workflows: Failure, Security, and Operations\n",
+  "content_file": "lessons/23-event-driven-workflows-implementation-patterns.json",
+  "content_mm": "Event-Driven Workflows: Implementation Patterns သည် events and eventual consistency; a complete Java implementation with a testable seam ကို Java enterprise backend အတွင်း လေ့လာသည့် reviewable lesson ဖြစ်သည်။\n\nEvent-Driven Workflows ၏ Implementation Patterns ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။\n\nJava example ကို compile/run လုပ်ပြီး validation၊ security၊ failure handling၊ testing နှင့် operational evidence ကို မှတ်တမ်းတင်ပါ။\n\n```java\npublic final class Example2302 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"event-driven-architecture\", \"a-complete-java-implementation-with-a-testable-seam\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output: Observation[module=event-driven-architecture, focus=a-complete-java-implementation-with-a-testable-seam, safe=true]",
+  "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+  "course_slug": "advanced-java",
+  "description": "Study a complete Java implementation with a testable seam for Event-Driven Workflows. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement events and eventual consistency; a complete Java implementation with a testable seam with a failure case, focused test, and operations note.",
+      "description_mm": "Event-Driven Workflows ၏ Implementation Patterns ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။ failure case၊ focused test နှင့် operations note ထည့်ပြီး implement လုပ်ပါ။",
+      "difficulty": "advanced",
+      "id": "aaa02a66-a416-418d-bde6-835dcfae97b4",
+      "language": "java",
+      "lesson_id": "37f238ff-86aa-4965-828a-a781a209a428",
+      "slug": "advanced-java-m23-2-event-driven-workflows-implementation-patterns",
+      "starter_code": "public final class Example2302 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"event-driven-architecture\", \"a-complete-java-implementation-with-a-testable-seam\", true);\n        System.out.println(value);\n    }\n}",
+      "tests": [],
+      "title": "Event-Driven Workflows: Implementation Patterns lab"
+    }
+  ],
+  "id": "37f238ff-86aa-4965-828a-a781a209a428",
+  "module_id": "7622197a-b453-4678-8dc0-8925e4ddff65",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the boundary, failure behavior, security control, and evidence before retrying.",
+    "id": "66332075-8d65-4a38-95f4-cd0fe65fded8",
+    "questions": [
+      {
+        "explanation": "Explicit boundaries and tests make enterprise behavior reviewable.",
+        "id": "eb5c1799-9ee0-40e7-a5da-e3d5849c3bf5",
+        "options": [
+          "Documented boundaries and tests",
+          "Global mutable state",
+          "Secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports events and eventual consistency; a complete Java implementation with a testable seam?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authentication identifies a caller; authorization checks permission.",
+        "id": "e4ff05c6-16b7-4a22-958b-5cbd4469530d",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: authentication and authorization are the same check.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Prepared statements keep values separate from SQL instructions.",
+        "id": "2776c31c-006a-4eed-9082-7d3de2229e0b",
+        "options": [
+          "Prepared statements",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for user input?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A declared compatibility matrix prevents unreliable builds.",
+        "id": "444a3f0a-70ad-425b-ad2d-e2af31a52f5d",
+        "options": [
+          "Java and framework compatibility",
+          "Only its logo",
+          "No information"
+        ],
+        "position": 4,
+        "prompt": "What should be verified before using a framework dependency?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Event-Driven Workflows: Implementation Patterns assessment"
+  },
+  "slug": "23-event-driven-workflows-implementation-patterns",
+  "syntax_reference_ids": [],
+  "title": "Event-Driven Workflows: Implementation Patterns",
+  "translation": {
+    "english_available": true,
+    "english_length": 3664,
+    "myanmar_available": true,
+    "myanmar_length": 956
+  }
+}

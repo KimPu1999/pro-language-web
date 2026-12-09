@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "import express from 'express';\n\nconst app = express();\napp.use(express.json());\napp.get('/health', (_request, response) => response.json({ topic: 'implementing-api-architecture-design-patterns-in-a-small-express-service', status: 'ok' }));\nexport default app;",
+      "description": "Read-only Express.js example. Use a disposable local Node.js project; the platform does not execute it.",
+      "filename": "server.js",
+      "id": "6b3fade7-c997-4757-a53d-a3b4d937a372",
+      "language": "javascript",
+      "lesson_id": "8430386e-523c-45b9-ab3e-15cb46772726",
+      "position": 1,
+      "title": "API Architecture & Design Patterns: Implementation — javascript example"
+    },
+    {
+      "code": "{\n  \"status\": \"ok\",\n  \"source\": \"synthetic-example\"\n}",
+      "description": "Read-only Express.js example. Use a disposable local Node.js project; the platform does not execute it.",
+      "filename": "response.json",
+      "id": "28ae0d2c-7ed2-4c28-9745-1303aee3e8cf",
+      "language": "json",
+      "lesson_id": "8430386e-523c-45b9-ab3e-15cb46772726",
+      "position": 2,
+      "title": "API Architecture & Design Patterns: Implementation — json example"
+    }
+  ],
+  "content_en": "# API Architecture & Design Patterns: Implementation\n\n## Introduction\nThis lesson covers implementing api architecture & design patterns in a small Express service through a production-minded Express.js workflow.\n\n## Learning objectives\n- Explain the HTTP, Node.js, middleware, data, or deployment boundary.\n- Build a small testable example with explicit input and output contracts.\n- Identify validation, authentication, authorization, logging, and recovery risks.\n\n## Prerequisites\nComplete the earlier Express.js modules and use a disposable local Node.js project with a lockfile.\n\n## Request architecture\nClient -> HTTP request -> middleware -> router -> controller -> service -> data boundary -> response\n\n## Detailed theory\nThis lesson applies implementing api architecture & design patterns in a small Express service. Keep transport code thin, validate path/query/body inputs before using them, enforce authorization on the server, return deliberate status codes, and forward asynchronous errors to one safe error boundary. Keep secrets and personal data out of logs and examples.\n\n## JavaScript example\n```javascript\nimport express from 'express';\n\nconst app = express();\napp.use(express.json());\napp.get('/health', (_request, response) => response.json({ topic: 'implementing-api-architecture-design-patterns-in-a-small-express-service', status: 'ok' }));\nexport default app;\n```\n\n## JSON contract example\n```json\n{\n  \"status\": \"ok\",\n  \"source\": \"synthetic-example\"\n}\n```\n\n## Expected output\nA local authorized request returns a small JSON response with synthetic metadata. CodeMaster Academy displays examples and never executes learner Express.js code.\n\n## Line-by-line explanation\nThe app is created once, JSON parsing is registered before routes, and the route returns a bounded response. A real feature must add its own validation, authentication, authorization, persistence policy, tests, and safe error handling.\n\n## Troubleshooting\nCheck the Node.js version, current project directory, package-lock.json, middleware order, request method/path, and the first useful stack frame. Redact tokens, cookies, passwords, and personal data from logs.\n\n## Security considerations\nUse parameterized queries, secure password hashing, safe cookies, CSRF defenses for cookie-authenticated browser flows, rate limits, bounded pagination, generic public errors, and server-side ownership checks. Never evaluate user code or create an unrestricted proxy.\n\n## Practice exercise\nCreate a local Express route for implementing api architecture & design patterns in a small Express service. Write a request contract, validate one invalid input, add a focused test, document the permission boundary, and define cleanup or rollback behavior.\n\n## Common mistakes\n- Trusting a client-supplied user id or role.\n- Registering middleware after the route that depends on it.\n- Sending a response twice or swallowing rejected promises.\n- Logging authorization headers or returning stack traces publicly.\n\n## Best practices\nUse project-local dependencies, stable API versions, thin routes, service boundaries, structured redacted logs, health checks, bounded resources, and a reproducible deployment artifact.\n\n## Summary\nYou can now apply implementing api architecture & design patterns in a small Express service as a testable Express.js backend boundary.\n",
+  "content_file": "lessons/33-api-architecture-design-patterns-implementation.json",
+  "content_mm": "API Architecture & Design Patterns: Implementation ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\napi architecture & design patterns အတွက် routing၊ middleware၊ validation၊ security နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။",
+  "course_id": "7bce1d69-5d57-4aec-9de1-5a1eb3e63509",
+  "course_slug": "express-js",
+  "description": "This lesson applies implementing api architecture & design patterns in a small Express service. Keep transport code thin, validate path/query/body inputs before using them, enforce authorization on the server, return deliberate status codes, and forward asynchronous errors to one safe error boundary. Keep secrets and personal data out of logs and examples.",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "8430386e-523c-45b9-ab3e-15cb46772726",
+  "module_id": "61a2cfa0-b52a-4a3c-8d2b-35ea18c2b3fe",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review HTTP contracts, validation, authorization, errors, observability, and delivery.",
+    "id": "7be9d15a-afdd-4f8f-afb8-c8228cca20c4",
+    "questions": [
+      {
+        "explanation": "A clear backend contract makes behavior and trust boundaries reviewable.",
+        "id": "718260fa-8b94-482a-9097-808287d66395",
+        "options": [
+          "Input, output, validation, and authorization",
+          "Only a browser label",
+          "A shared root credential"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing implementing api architecture & design patterns in a small Express service?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "372aa447-86ed-4547-a16e-32eb4f48792c",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden UI control is server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Validation and safe errors limit misuse and information disclosure.",
+        "id": "be3f7a94-b38c-4b74-9611-2bd7eb1cf2cf",
+        "options": [
+          "Validate input and use safe error boundaries",
+          "Return stack traces publicly",
+          "Trust client-supplied ownership"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a production Express API?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "API Architecture & Design Patterns: Implementation knowledge check"
+  },
+  "slug": "33-api-architecture-design-patterns-implementation",
+  "syntax_reference_ids": [],
+  "title": "API Architecture & Design Patterns: Implementation",
+  "translation": {
+    "english_available": true,
+    "english_length": 3344,
+    "myanmar_available": true,
+    "myanmar_length": 262
+  }
+}

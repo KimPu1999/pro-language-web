@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "EXPLAIN SELECT id, title FROM courses\nWHERE published = TRUE AND category_id = ?\nORDER BY created_at DESC\nLIMIT 20;\n-- Add an index only after measuring the real workload.",
+      "description": "Safe MySQL example with placeholders and synthetic data; the Academy does not execute it against production or student databases.",
+      "filename": "query.sql",
+      "id": "c2ac44c5-81b8-4b25-b6dd-5ea303212b39",
+      "language": "sql",
+      "lesson_id": "526122bd-5abf-4b35-a2d5-2d6828cd3004",
+      "position": 1,
+      "title": "Indexes Fundamentals: Concepts and boundaries — sql example"
+    },
+    {
+      "code": "Expected result: verify scope, columns, counts, order, warnings, and rollback/restore evidence.",
+      "description": "Safe MySQL example with placeholders and synthetic data; the Academy does not execute it against production or student databases.",
+      "filename": "verification.txt",
+      "id": "fcc0d609-47df-48ed-8d81-1008c8b4857f",
+      "language": "text",
+      "lesson_id": "526122bd-5abf-4b35-a2d5-2d6828cd3004",
+      "position": 2,
+      "title": "Indexes Fundamentals: Concepts and boundaries — text example"
+    }
+  ],
+  "content_en": "# Indexes Fundamentals: Concepts and boundaries\n\n## Introduction\nThis lesson develops the SQL, schema, and operational concepts behind indexes fundamentals through safe, reproducible MySQL practice.\n\n## Learning objectives\n- Explain the SQL, schema, transaction, security, or operations boundary involved.\n- Design a precise, parameterized operation around a real application access pattern.\n- Verify results with evidence and describe performance, privacy, and recovery limits.\n\n## Prerequisites\nComplete Module 1 and the earlier MySQL lessons. Use the isolated Academy playground or an approved disposable database with synthetic data.\n\n## Core model\napplication/API -> parameterized driver -> MySQL server -> database -> tables -> indexes/constraints -> transaction log -> verified result\n\n## Detailed theory\nThe sql, schema, and operational concepts behind indexes fundamentals requires an explicit data contract, correct types, keys, constraints, ownership, access patterns, and transaction boundaries. SQL syntax alone does not prove correctness: a query can return rows while using the wrong scope, expose private data, or perform poorly. Separate schema design, query construction, authorization, observability, backup, and recovery responsibilities.\n\n## MySQL example\n```sql\nEXPLAIN SELECT id, title FROM courses\nWHERE published = TRUE AND category_id = ?\nORDER BY created_at DESC\nLIMIT 20;\n-- Add an index only after measuring the real workload.\n```\n\n## Step-by-step workflow\n1. Select the approved database and inspect a small sample with explicit columns.\n2. Confirm table names, types, constraints, permissions, expected row count, and transaction state.\n3. Apply a parameterized and precisely scoped operation with bounded results.\n4. Verify returned rows, affected-row counts, execution plan, logs, or backup evidence.\n5. Roll back disposable changes or record the restore and recovery evidence for a real environment.\n\n## Expected result\nThe example should produce a small, inspectable result related to the SQL, schema, and operational concepts behind indexes fundamentals. Exact rows and formatting vary by MySQL version and dataset; verify columns, counts, order, warnings, and write outcomes instead of assuming success.\n\n## Common mistakes\n- Running UPDATE or DELETE without a precise WHERE clause.\n- Concatenating user input into SQL or returning unneeded columns.\n- Adding indexes without checking selectivity, write cost, and EXPLAIN output.\n- Treating a successful command as proof that authorization, backup, or recovery works.\n\n## Troubleshooting\nCheck the database and table names, SQL mode, data types, NULL behavior, constraint errors, affected-row counts, locks, permissions, connection limits, and the smallest reproducible query. Use EXPLAIN for query shape and server logs for operational failures.\n\n## Security, performance, and recovery\nUse prepared statements, least-privilege accounts, TLS, secret managers, private networking, redacted logs, bounded pagination, tested backups, and restore drills. Keep passwords out of frontend code and source control. Measure before changing indexes, isolation levels, topology, or capacity.\n\n## Practical exercise\nDesign a disposable indexes fundamentals workflow with a schema/query contract, parameterized SQL, expected result, verification step, security control, performance signal, and rollback plan. Use placeholders only.\n\n## Mini project\nBuild a virtual course catalog with normalized tables, keys, constraints, CRUD, joins, transactions, an indexed search, a server-side API boundary, backup notes, and a documented restore procedure.\n\n## Summary\nYou can now apply concepts and boundaries to indexes fundamentals with explicit schema design, verified SQL, and operational safeguards.\n",
+  "content_file": "lessons/27-indexes-fundamentals-concepts-and-boundaries.json",
+  "content_mm": "Indexes Fundamentals: Concepts and boundaries\n\nဤသင်ခန်းစာတွင် the SQL, schema, and operational concepts behind indexes fundamentals ကို MySQL schema၊ SQL query၊ constraint၊ transaction၊ security၊ performance နှင့် recovery evidence များဖြင့် လက်တွေ့လေ့လာမည်။ Parameterized query သုံးပြီး result နှင့် affected-row count ကို အမြဲစစ်ပါ။\n\nလေ့ကျင့်ခန်း\nDisposable data ဖြင့် Indexes Fundamentals workflow တစ်ခုကို design လုပ်ပါ။ Query scope၊ မျှော်မှန်းရလဒ်၊ security control၊ performance စစ်ဆေးမှုနှင့် rollback အဆင့်ကို ရေးပါ။\n\nPlatform သည် real MySQL server သို့ မချိတ်ဆက်ဘဲ isolated educational simulation ကိုသာ အသုံးပြုသည်။",
+  "course_id": "a70d0ed2-62f9-41a1-946d-26cbdb103a9f",
+  "course_slug": "mysql",
+  "description": "the SQL, schema, and operational concepts behind indexes fundamentals",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "526122bd-5abf-4b35-a2d5-2d6828cd3004",
+  "module_id": "cb5ee22b-0b83-4c37-82dd-1fe9e4fa1cf6",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review schema design, precise SQL, security, performance, and recovery.",
+    "id": "8c7678d7-ffcc-45df-81c5-0cbe99fbaccf",
+    "questions": [
+      {
+        "explanation": "Reliable MySQL work makes data and operational boundaries visible.",
+        "id": "4bbe2f2a-a244-4856-83cf-491628e373aa",
+        "options": [
+          "Scope, schema/SQL contract, security, evidence, and recovery",
+          "Only the database color",
+          "A credential in browser code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before applying concepts and boundaries?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authorization, monitoring, backups, and restore tests need separate evidence.",
+        "id": "0a774600-0452-44cd-9025-ba5a3c4f9e7f",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful SQL command proves that security and recovery are fully handled.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Scoped server-side query construction reduces injection and data exposure.",
+        "id": "0032ec59-05a1-4913-85ba-89fae253ee2e",
+        "options": [
+          "Parameterized SQL, allowlisted inputs, least privilege, and bounded results",
+          "Concatenate every browser value",
+          "Use an unrestricted DELETE"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a MySQL API?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Indexes improve selected reads while adding storage and write cost.",
+        "id": "f1326777-ebf5-42b6-bdcf-72ce0e816f85",
+        "options": [
+          "After measuring an access pattern and checking EXPLAIN and write cost",
+          "For every column automatically",
+          "Without checking workload"
+        ],
+        "position": 4,
+        "prompt": "When should an index be added?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Indexes Fundamentals: Concepts and boundaries knowledge check"
+  },
+  "slug": "27-indexes-fundamentals-concepts-and-boundaries",
+  "syntax_reference_ids": [],
+  "title": "Indexes Fundamentals: Concepts and boundaries",
+  "translation": {
+    "english_available": true,
+    "english_length": 3769,
+    "myanmar_available": true,
+    "myanmar_length": 624
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "from django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'implementing-case-studies-review-evidence-and-maintainable-releases-in-a-small-django-feature', 'status': 'ok'})",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "views.py",
+      "id": "4054fee4-be14-4b39-b693-f21d11998d38",
+      "language": "python",
+      "lesson_id": "f1dde59b-8a9a-4e21-804f-5ead3b01fd15",
+      "position": 1,
+      "title": "Django Production Portfolio: Implementation — python example"
+    },
+    {
+      "code": "<h1>{{ status }}</h1>\n<!-- Render only escaped, validated context. -->",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "health.html",
+      "id": "1c2dc4f8-dc65-4603-8a8e-79380f9a8db5",
+      "language": "html",
+      "lesson_id": "f1dde59b-8a9a-4e21-804f-5ead3b01fd15",
+      "position": 2,
+      "title": "Django Production Portfolio: Implementation — html example"
+    }
+  ],
+  "content_en": "# Django Production Portfolio: Implementation\n\n## Introduction\nThis lesson covers implementing case studies, review evidence, and maintainable releases in a small Django feature in a production-minded Django application.\n\n## Learning objectives\n- Explain the framework boundary and its trade-offs.\n- Build a small, testable example with explicit validation.\n- Identify authorization, privacy, deployment, and recovery concerns.\n\n## Prerequisites\nComplete the earlier Django modules and use an isolated project with pinned dependencies.\n\n## Detailed theory\nImplementing case studies, review evidence, and maintainable releases in a small django feature requires a clear contract between the request, application code, database or external service, and response. Keep server-side decisions authoritative, validate untrusted input, and document failure behavior before adding complexity.\n\n## Code example\n```python\nfrom django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'implementing-case-studies-review-evidence-and-maintainable-releases-in-a-small-django-feature', 'status': 'ok'})\n```\n\n## Expected output\nAn authorized local request returns a small JSON health response with synthetic lesson metadata. This platform does not execute learner code.\n\n## Line-by-line explanation\nThe view receives a request, performs one bounded deterministic operation, and returns a response. In a real application, add authentication and authorization where the resource is protected, then test success and failure paths.\n\n## Practical exercise\nCreate a local Django app for implementing case studies, review evidence, and maintainable releases in a small Django feature, write a request test, and document its input, output, validation, permission boundary, and cleanup steps.\n\n## Testing and troubleshooting\nRun `python manage.py check` and focused tests first. Inspect the first traceback line in project code, verify settings and URL names, and reproduce one failure at a time.\n\n## Security considerations\nUse CSRF protection, auto-escaping, secure cookies, least privilege, bounded queries, redacted logs, environment-based secrets, and server-side authorization. Never expose credentials or personal data in examples.\n\n## Best practices\nKeep the feature small, make errors deliberate, pin dependencies, add observability, and document rollback or recovery before deployment.\n\n## Summary\nYou can now apply implementing case studies, review evidence, and maintainable releases in a small Django feature with an explicit Django contract and a reviewable test plan.\n",
+  "content_file": "lessons/39-django-production-portfolio-implementation.json",
+  "content_mm": "Django Production Portfolio: Implementation ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\ncase studies, review evidence, and maintainable releases အတွက် validation၊ authorization၊ testing နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "Review implementing case studies, review evidence, and maintainable releases in a small Django feature with a safe Django boundary.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "f1dde59b-8a9a-4e21-804f-5ead3b01fd15",
+  "module_id": "e5cdaa8f-e2ce-47d8-a080-fd7b62938321",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review contracts, validation, authorization, testing, and operations.",
+    "id": "319ed8e3-1eeb-41b8-be8a-267cd26f72b7",
+    "questions": [
+      {
+        "explanation": "A clear contract makes behavior and trust boundaries reviewable.",
+        "id": "82390106-48ec-4ab9-a72d-e68b9e5b11e9",
+        "options": [
+          "Input, output, validation, and authorization",
+          "Only the button color",
+          "A shared root password"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing implementing case studies, review evidence, and maintainable releases in a small Django feature?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "2b0e24c9-f505-4ae0-a669-b10e0f55f6a8",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden UI control is server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "The system check framework catches many configuration problems early.",
+        "id": "b250acf4-7ffd-45c0-8f51-1ff51a33cfcb",
+        "options": [
+          "python manage.py check",
+          "python manage.py expose-secrets",
+          "python manage.py skip-tests"
+        ],
+        "position": 3,
+        "prompt": "Which command checks a Django project configuration?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Django Production Portfolio: Implementation knowledge check"
+  },
+  "slug": "39-django-production-portfolio-implementation",
+  "syntax_reference_ids": [],
+  "title": "Django Production Portfolio: Implementation",
+  "translation": {
+    "english_available": true,
+    "english_length": 2589,
+    "myanmar_available": true,
+    "myanmar_length": 270
+  }
+}

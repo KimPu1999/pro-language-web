@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "printf 'validate input + authorize action + protect secrets + log outcome\\n'",
+      "description": "Defensive example for an authorized local environment; the Academy does not execute it.",
+      "filename": "bash",
+      "id": "a1917e33-b9e4-4940-b6b0-6cf003226554",
+      "language": "bash",
+      "lesson_id": "2ceaa72a-4091-4e22-95f2-7d52679db92f",
+      "position": 1,
+      "title": "Security Principles and Defense in Depth example"
+    },
+    {
+      "code": "Verify scope/authorization, trust boundary, root cause, server-side fix, positive/negative/regression tests, safe logs, dependencies, monitoring, and residual risk.",
+      "description": "Defensive web security verification checklist.",
+      "filename": "verification.txt",
+      "id": "2171e9b4-4ba2-4ead-954b-430996b5aa3e",
+      "language": "text",
+      "lesson_id": "2ceaa72a-4091-4e22-95f2-7d52679db92f",
+      "position": 2,
+      "title": "Security Principles and Defense in Depth verification"
+    }
+  ],
+  "content_en": "Introduction\nSecurity Principles and Defense in Depth introduces least privilege, fail-safe defaults, validation, and layered controls through authorized defensive practice.\n\nLearning objectives\n- Explain least privilege, fail-safe defaults, validation, and layered controls and its place in a secure web architecture.\n- Identify trust boundaries, root causes, and safe remediation.\n- Keep all testing inside an authorized local training environment.\n\nPrerequisites\nComplete Module 1 lesson 3 first.\n\nSecurity architecture explanation\nbrowser -> TLS/HTTP boundary -> application/API -> authorization -> data store -> audit and monitoring\n\nDetailed theory\nDefense in depth combines independent controls: input validation, output encoding, authentication, authorization, secure defaults, secret management, rate limits, monitoring, and recovery. One control should not be treated as a complete security boundary.\n\nSafe code and command examples\nprintf 'validate input + authorize action + protect secrets + log outcome\\n'\n\nExpected results\nUse the local simulator or a disposable training app. Expected output should show the security decision, validation result, or remediation state; do not test public websites.\n\nRoot cause analysis\nDescribe which trust boundary failed, what the attacker-controlled input or identity could influence, why existing controls were insufficient, and which server-side control closes the gap.\n\nSecure implementation\nUse allowlists and context-aware encoding, parameterized database queries, server-side authorization, secure cookies, safe errors, secret managers, dependency updates, and regression tests.\n\nCommon mistakes\n- Treating client-side checks or hidden buttons as authorization.\n- Testing public targets without written permission.\n- Logging passwords, tokens, or sensitive request bodies.\n- Copying exploit payloads without understanding scope and remediation.\n\nTroubleshooting\nConfirm the local app, test account, scope, browser origin, request method, server logs, and expected security policy. Minimize reproduction and remove sensitive evidence before sharing.\n\nBest practices\n- Define scope and rules of engagement before testing.\n- Use least privilege, secure defaults, defense in depth, and threat modeling.\n- Fix root causes and add a regression test after each finding.\n\nPrevention and remediation\nReview the secure code path, validate on the server, authorize the requested object/action, encode output for its context, rotate or revoke secrets, and monitor the outcome.\n\nSecurity and ethics\nThe Academy does not scan external targets, execute arbitrary student code, access host filesystems, or collect credentials. Practice only on local or explicitly authorized environments.\n\nHands-on exercise\nMap four independent controls to a password-reset feature and explain what each controls.\n\nQuiz\nDefense in depth ဆိုသည်မှာ ဘာလဲ?\nOptions: Multiple complementary controls across layers | One hidden URL | Disabling all logs\nCorrect answer: Multiple complementary controls across layers\nExplanation: Layered controls reduce single-point failure.\n\nMini project\nCreate a local feature threat model, document one safe reproduction, implement a defensive fix, add a regression test, and write a remediation report. Do not target any public system.\n\nSummary\nYou can now approach web security as authorized risk reduction: scope, evidence, root cause, remediation, and verification.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nDefense in depth သည် validation၊ encoding၊ authentication၊ authorization၊ secrets၊ rate limit နှင့် monitoring ကို layer များအဖြစ်သုံးသည်။\n\nSafety note\nExamples are defensive and predefined. Never use them to test systems without explicit authorization.\n",
+  "content_file": "lessons/01-security-principles-and-defense-in-depth.json",
+  "content_mm": "Security Principles and Defense in Depth\n\nDefense in depth သည် validation၊ encoding၊ authentication၊ authorization၊ secrets၊ rate limit နှင့် monitoring ကို layer များအဖြစ်သုံးသည်။\n\nလေ့ကျင့်ခန်း\nMap four independent controls to a password-reset feature and explain what each controls.",
+  "course_id": "2f675a75-782c-4747-9e7a-d0c8b4cc1494",
+  "course_slug": "web-security",
+  "description": "least privilege, fail-safe defaults, validation, and layered controls",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "2ceaa72a-4091-4e22-95f2-7d52679db92f",
+  "module_id": "c9190612-5bb1-465b-8fd4-68dcfbe8aa8c",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review authorization, root cause, remediation, and safe testing boundaries before retrying.",
+    "id": "0586a7fd-f86b-4a0a-b441-7e529f03bdda",
+    "questions": [
+      {
+        "explanation": "Layered controls reduce single-point failure.",
+        "id": "888a6ce0-996c-4662-b0db-f8be43f8ab52",
+        "options": [
+          "Multiple complementary controls across layers",
+          "One hidden URL",
+          "Disabling all logs"
+        ],
+        "position": 1,
+        "prompt": "Defense in depth ဆိုသည်မှာ ဘာလဲ?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Practice is limited to local or explicitly authorized environments.",
+        "id": "9c9a9cd7-6e6c-4c32-a327-81d5985ff36b",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy authorizes testing public websites by default.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Server-side remediation and verification provide durable protection.",
+        "id": "6a1f6709-3884-49a5-b48f-854b54064060",
+        "options": [
+          "Fix the root cause and add a regression test",
+          "Hide the button only",
+          "Publish a credential"
+        ],
+        "position": 3,
+        "prompt": "Which response best closes a web security finding?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Security work needs authorized, scoped, reproducible, and operational evidence.",
+        "id": "6d564258-8f1b-4c1a-a58b-0298c173eed0",
+        "options": [
+          "Authorized scope, threat model, root-cause fix, regression tests, monitoring, and rollback evidence",
+          "Only a scanner screenshot",
+          "A public target list"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional web security release?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Security Principles and Defense in Depth knowledge check"
+  },
+  "slug": "01-security-principles-and-defense-in-depth",
+  "syntax_reference_ids": [],
+  "title": "Security Principles and Defense in Depth",
+  "translation": {
+    "english_available": true,
+    "english_length": 3749,
+    "myanmar_available": true,
+    "myanmar_length": 284
+  }
+}

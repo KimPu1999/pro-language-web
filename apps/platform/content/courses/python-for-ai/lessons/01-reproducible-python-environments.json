@@ -1,0 +1,112 @@
+{
+  "code_examples": [
+    {
+      "code": "python -m venv .venv\npython -m pip install numpy pandas scikit-learn\npython -c \"import sys; print(sys.version)\"",
+      "description": "Safe synthetic-data AI example; the Academy does not execute arbitrary code or load untrusted artifacts.",
+      "filename": "bash",
+      "id": "46b5644a-46e2-431e-9aa6-205700568275",
+      "language": "bash",
+      "lesson_id": "7f1062f9-66ea-41bb-ab22-8ffc4924f5dc",
+      "position": 1,
+      "title": "Reproducible Python Environments example"
+    },
+    {
+      "code": "Verify provenance, input/output schema, evaluation context, privacy, safety, resource use, monitoring, and rollback.",
+      "description": "Safe AI verification checklist with synthetic data.",
+      "filename": "verification.txt",
+      "id": "6f28cfd9-ea43-4d22-ae01-4429c6a238ba",
+      "language": "text",
+      "lesson_id": "7f1062f9-66ea-41bb-ab22-8ffc4924f5dc",
+      "position": 2,
+      "title": "Reproducible Python Environments verification"
+    }
+  ],
+  "content_en": "Introduction\nReproducible Python Environments introduces virtual environments, pinned packages, seeds, notebooks, and project structure in a reproducible, responsible AI workflow.\n\nLearning objectives\n- Explain virtual environments, pinned packages, seeds, notebooks, and project structure and its role in an AI pipeline.\n- Use explicit data, code, evaluation, and deployment boundaries.\n- Identify leakage, privacy, safety, and reproducibility risks.\n\nPrerequisites\nComplete Module 1 lesson 1 first.\n\nAI architecture diagram\nproblem -> dataset contract -> features/labels -> train -> evaluate -> deploy -> monitor -> review\n\nDetailed theory\nReproducibility depends on code, package versions, data provenance, random seeds, and documented hardware or runtime assumptions. Use an isolated environment and keep credentials out of notebooks, source control, and client bundles.\n\nPython AI example (bash)\npython -m venv .venv\npython -m pip install numpy pandas scikit-learn\npython -c \"import sys; print(sys.version)\"\n\nMathematical intuition\nAI systems optimize an objective using evidence. A metric is a summary of chosen outcomes, not a guarantee of truth. State the target, assumptions, scale, split, and uncertainty before comparing results.\n\nExpected output\nExact output depends on Python and library versions. Verify shapes, dtypes, metrics, random seeds, and dataset assumptions rather than copying an unexplained number.\n\nStep-by-step implementation\n1. Define a measurable problem and intended use.\n2. Document data source, license, feature/label contract, and missingness.\n3. Build a small deterministic transformation or baseline.\n4. Split data before fitting choices that could leak information.\n5. Evaluate with task-appropriate metrics and document limitations.\n6. Plan monitoring, human review, privacy, and rollback before deployment.\n\nArchitecture explanation\nPython code -> NumPy/Pandas transformation -> model -> evaluation -> FastAPI inference boundary -> monitored service\n\nCommon errors\n- Training on future information or tuning on the final test set.\n- Reporting accuracy without class balance or error cost.\n- Loading private data or model artifacts without authorization.\n- Treating a high score as proof of fairness, safety, or generalization.\n\nTroubleshooting\nCheck Python/package versions, array shapes, dtypes, missing values, split sizes, random seeds, warnings, and the smallest reproducible example. Preserve the dataset and metric context before changing code.\n\nBest practices\n- Use synthetic or approved data, pinned dependencies, deterministic seeds, dataset cards, baseline comparisons, subgroup analysis, and reproducible tests.\n- Keep credentials server-side; use bounded inference, rate limits, content safeguards, and rollback.\n- Report uncertainty, limitations, and intended use next to model results.\n\nAI safety considerations\nThe Academy playground displays safe examples and deterministic simulations. It does not execute arbitrary Python, load untrusted model artifacts, expose private data, or require paid API credentials. Protect prompts, outputs, embeddings, and user data.\n\nHands-on exercise\nCreate an environment checklist with Python version, dependency lock, dataset source, random seed, and intended use.\n\nQuiz\nReproducible AI setup တွင် ဘာတွေလိုအပ်သနည်း?\nOptions: Isolated environment, versions, data provenance, and seeds | Only a notebook | A production API key\nCorrect answer: Isolated environment, versions, data provenance, and seeds\nExplanation: Reproducibility requires both software and data context.\n\nMini project\nBuild a reproducible synthetic-data baseline with a dataset contract, train/test split, metric table, model card, error analysis, safety review, and rollback plan.\n\nSummary\nYou can now reason about virtual environments, pinned packages, seeds, notebooks, and project structure using data, model, evaluation, safety, and operations boundaries.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nReproducibility အတွက် code၊ package version၊ data provenance၊ seed နှင့် runtime assumption ကို မှတ်တမ်းတင်ရသည်။ Virtual environment သုံးပြီး secret မထည့်ပါနှင့်။\n\n\n## Detailed theory\nReproducibility depends on code, package versions, data provenance, random seeds, and documented hardware or runtime assumptions. Use an isolated environment and keep credentials out of notebooks, source control, and client bundles.\n\n## Core concepts\nThe input contract, reproducible transformation, evaluation evidence, and responsible-use boundary are the core concepts for this lesson.\n\n## Syntax and usage\n```python\npython -m venv .venv\npython -m pip install numpy pandas scikit-learn\npython -c \"import sys; print(sys.version)\"\n```\n\n## Expected output\nInspect the command output and verify the stated shape, type, workflow step, or environment result. Exact values can vary by Python and package version.\n\n## Line-by-line explanation\nRead imports and declarations first, trace the input through the transformation or workflow boundary, and compare the returned result with the expectation. Change one value at a time and rerun the focused check.\n\n## Common mistakes\n- Fitting transformations on evaluation data or treating a score as proof of safety.\n- Ignoring types, shapes, missingness, package versions, or access control.\n- Loading untrusted artifacts or placing private records and credentials in notebooks or logs.\n\n## Best practices\n- Use typed functions, explicit data contracts, deterministic seeds, baselines, tests, and model cards.\n- Report limitations, uncertainty, subgroup behavior, privacy, fairness, and rollback criteria.\n\n## Practical exercises\nCreate an environment checklist with Python version, dependency lock, dataset source, random seed, and intended use.\n\n## Homework\nCreate an experiment note with data source, setup versions, expected and observed behavior, evidence, safety boundary, and one limitation.\n\n## Related references\n- Python documentation: https://docs.python.org/3/\n- scikit-learn User Guide: https://scikit-learn.org/stable/user_guide.html\n- PyTorch documentation: https://pytorch.org/docs/stable/\n\n## Key takeaways\nAI results are evidence for a bounded question; reliable work keeps data, evaluation, privacy, and deployment boundaries explicit.\n",
+  "content_file": "lessons/01-reproducible-python-environments.json",
+  "content_mm": "Reproducible Python Environments\n\nReproducibility အတွက် code၊ package version၊ data provenance၊ seed နှင့် runtime assumption ကို မှတ်တမ်းတင်ရသည်။ Virtual environment သုံးပြီး secret မထည့်ပါနှင့်။\n\nလေ့ကျင့်ခန်း\nCreate an environment checklist with Python version, dependency lock, dataset source, random seed, and intended use.\n\n## အသေးစိတ်သီအိုရီ\nReproducibility အတွက် code၊ package version၊ data provenance၊ seed နှင့် runtime assumption ကို မှတ်တမ်းတင်ရသည်။ Virtual environment သုံးပြီး secret မထည့်ပါနှင့်။\n\n## လက်တွေ့လေ့ကျင့်ခန်း\nCreate an environment checklist with Python version, dependency lock, dataset source, random seed, and intended use.\n\n## အိမ်စာ\nData source၊ setup version၊ expected/observed result၊ evidence၊ safety boundary နှင့် limitation ပါသော experiment note တစ်စောင်ရေးပါ။\n\n## ဆက်စပ်ရည်ညွှန်းချက်\nPython၊ scikit-learn နှင့် PyTorch documentation ကို project version နှင့် ကိုက်ညီအောင် ဖတ်ပါ။\n",
+  "course_id": "49719af9-d8d6-4dbc-afbf-eafcc6b3a762",
+  "course_slug": "python-for-ai",
+  "description": "virtual environments, pinned packages, seeds, notebooks, and project structure",
+  "duration_minutes": 55,
+  "exercises": [
+    {
+      "description_en": "Use synthetic or approved data to practice Create an environment checklist with Python version, dependency lock, dataset source, random seed, and intended use.. Record setup, expected behavior, observed result, evaluation evidence, and one limitation. Do not upload private data.",
+      "description_mm": "Synthetic သို့မဟုတ် approved data ဖြင့် Reproducibility အတွက် code၊ package version၊ data provenance၊ seed နှင့် runtime assumption ကို မှတ်တမ်းတင်ရသည်။ Virtual environment သုံးပြီး secret မထည့်ပါနှင့်။ ကို isolated Python AI project ထဲတွင် လက်တွေ့လေ့ကျင့်ပါ။ ကို လေ့ကျင့်ပါ။ Setup၊ expected/observed result၊ evidence နှင့် limitation ကို မှတ်တမ်းတင်ပါ။ Private data မတင်ပါနှင့်။",
+      "difficulty": "intermediate",
+      "id": "f4af5128-4a3a-4121-9fe9-bc5635c3cf00",
+      "language": "python",
+      "lesson_id": "7f1062f9-66ea-41bb-ab22-8ffc4924f5dc",
+      "slug": "python-ai-01-reproducible-python-environments-practice",
+      "starter_code": "# Work in an isolated local environment.\n",
+      "tests": [],
+      "title": "Reproducible Python Environments practice"
+    }
+  ],
+  "id": "7f1062f9-66ea-41bb-ab22-8ffc4924f5dc",
+  "module_id": "f30bd97c-8cfe-4de0-a608-ba24eb603cfc",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review data contracts, evaluation evidence, reproducibility, privacy, and safety before retrying.",
+    "id": "d290b56b-30d5-434b-a1f3-8bf8b0da85ec",
+    "questions": [
+      {
+        "explanation": "Reproducibility requires both software and data context.",
+        "id": "54d66212-f705-41a6-bde9-f85c0775bf0f",
+        "options": [
+          "Isolated environment, versions, data provenance, and seeds",
+          "Only a notebook",
+          "A production API key"
+        ],
+        "position": 1,
+        "prompt": "Reproducible AI setup တွင် ဘာတွေလိုအပ်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Examples are displayed as safe content and simulations.",
+        "id": "31dbab97-b799-428a-9191-9f9b3c063830",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes arbitrary student Python or loads untrusted model artifacts.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Reliable evaluation needs separation, provenance, and context.",
+        "id": "0d9e1aae-b29b-4162-939e-05835d40445c",
+        "options": [
+          "Hold out evaluation data and document provenance and limitations",
+          "Tune on the final test repeatedly",
+          "Use private records without authorization"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves ML evidence quality?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A useful AI result needs reproducible context, safety boundaries, and operational evidence.",
+        "id": "5490ccb1-926f-470f-b3bb-892d32e5d50e",
+        "options": [
+          "Metric context, provenance, limitations, privacy, and rollback evidence",
+          "Only a copied score",
+          "An exposed secret"
+        ],
+        "position": 4,
+        "prompt": "Which evidence should accompany a responsible Python AI result?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Reproducible Python Environments knowledge check"
+  },
+  "slug": "01-reproducible-python-environments",
+  "syntax_reference_ids": [],
+  "title": "Reproducible Python Environments",
+  "translation": {
+    "english_available": true,
+    "english_length": 6266,
+    "myanmar_available": true,
+    "myanmar_length": 916
+  }
+}

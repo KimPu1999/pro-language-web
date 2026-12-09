@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "PRAGMA foreign_keys = ON;\nSELECT id, title\nFROM courses\nWHERE published = :published\nORDER BY id\nLIMIT :limit;",
+      "description": "Safe SQLite example with parameters and synthetic data; the Academy does not execute student queries against production databases.",
+      "filename": "query.sql",
+      "id": "8cefc21f-a54a-4330-9683-79c540658456",
+      "language": "sql",
+      "lesson_id": "734be57f-484a-46e8-86a0-f9b98debcad1",
+      "position": 1,
+      "title": "JSON & Full-Text Search: Concepts and file boundaries — sql example"
+    },
+    {
+      "code": "Verify SQLite version, pragmas, schema/foreign keys, parameters, results, affected rows, lock behavior, integrity, backup/restore, and permissions.",
+      "description": "Safe SQLite example with parameters and synthetic data; the Academy does not execute student queries against production databases.",
+      "filename": "verification.txt",
+      "id": "94f3fb87-2f24-465b-98d0-30cf69aa6b2a",
+      "language": "text",
+      "lesson_id": "734be57f-484a-46e8-86a0-f9b98debcad1",
+      "position": 2,
+      "title": "JSON & Full-Text Search: Concepts and file boundaries — text example"
+    }
+  ],
+  "content_en": "# JSON & Full-Text Search: Concepts and file boundaries\n\n## Introduction\nThis lesson develops the embedded database, schema, and file concepts behind json & full-text search through safe, disposable SQLite practice.\n\n## Learning objectives\n- Explain the embedded database, schema, query, file, or operational boundary involved.\n- Build a parameterized SQLite example with explicit affinity, constraints, transactions, or cleanup.\n- Verify integrity, locking, performance, backup, security, and restore evidence.\n\n## Prerequisites\nComplete Module 1 and earlier SQLite lessons. Use an `:memory:` database or a disposable local file with synthetic data only.\n\n## Detailed theory\nThe embedded database, schema, and file concepts behind is reliable only when schema constraints, foreign keys, type affinity or STRICT choices, file permissions, connection pragmas, transaction state, lock behavior, backup strategy, and migration ownership are explicit. SQLite file access is not automatically authorization, and local database convenience does not remove the need for validation and secure boundaries.\n\n## SQLite example\n```sql\nSELECT id, json_extract(metadata, '$.level') AS level\nFROM courses_fts\nWHERE courses_fts MATCH :query;\n```\n\n## Step-by-step workflow\n1. Define the SQLite version, file or memory target, schema contract, and connection settings.\n2. Enable required pragmas such as foreign keys deliberately and use parameters and precise predicates.\n3. Test empty, duplicate, invalid, rollback, lock, restore, and migration cases.\n4. Use transactions for related writes and verify affected rows, integrity, and journal state.\n5. Measure query plans, indexes, WAL behavior, memory, file size, and busy timeouts before optimizing.\n6. Review file permissions, backup/restore, migrations, redacted logs, monitoring, and rollback before release.\n\n## Expected result\nThe example should return an inspectable row, plan, pragma value, affected count, or integrity result in an approved disposable environment. Verify schema, values, transaction state, and assumptions rather than copying output blindly.\n\n## Common SQLite mistakes\n- Forgetting `PRAGMA foreign_keys = ON`, confusing type affinity, or relying on unsupported dialect syntax.\n- Updating or deleting without a precise predicate, unbounded results, or ignoring `database is locked`.\n- Treating a filename or client-side check as authorization or exposing the database file and secrets.\n- Backing up without a restore test, changing schema without migrations, or enabling WAL without a recovery plan.\n\n## Integrity, security, and operations\nUse parameters, constraints, foreign keys, STRICT tables where appropriate, least file permissions, WAL with tested backup/restore, busy timeouts, migrations, integrity checks, bounded queries, redacted logs, and documented rollback triggers. Keep protected platform data and credentials outside course files.\n\n## Practical exercise\nDesign an isolated json & full-text search experiment with schema/pragma contract, expected output, transaction and lock behavior, security control, file/performance budget, restore test, and reset plan.\n\n## Mini project\nBuild a course catalog with keys, foreign keys, documented affinity or STRICT choices, JOIN report, transaction, index plan, integrity check, backup note, tests, and migration/recovery checklist.\n\n## Summary\nYou can now apply the embedded database, schema, and file concepts behind json & full-text search with explicit file, schema, query, transaction, security, performance, and recovery boundaries.\n",
+  "content_file": "lessons/27-json-full-text-search-concepts-and-file-boundaries.json",
+  "content_mm": "JSON & Full-Text Search: Concepts and file boundaries\n\nဤသင်ခန်းစာတွင် JSON & Full-Text Search အတွက် the embedded database, schema, and file concepts behind ကို disposable SQLite `:memory:` database သို့မဟုတ် local file ဖြင့် လေ့လာမည်။ Schema၊ foreign key၊ affinity/STRICT၊ pragma၊ transaction၊ lock၊ backup၊ restore နှင့် security ကို သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic data ဖြင့် feature တစ်ခုရေးပြီး expected output၊ lock/transaction behavior၊ file permission၊ performance budget၊ restore test နှင့် reset plan ထည့်ပါ။",
+  "course_id": "b9dcfc91-d3a8-4614-86cf-1b1bca26b0ea",
+  "course_slug": "sqlite",
+  "description": "the embedded database, schema, and file concepts behind json & full-text search",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "734be57f-484a-46e8-86a0-f9b98debcad1",
+  "module_id": "f0c4e925-e3aa-48f9-9298-0260f59d1264",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review SQLite files, pragmas, affinity, schema, joins, transactions, WAL, security, backup, and cleanup boundaries.",
+    "id": "e4c09211-7612-42f2-88df-2a7db9212e75",
+    "questions": [
+      {
+        "explanation": "Professional SQLite work makes file, data, access, and recovery boundaries visible.",
+        "id": "79b69b9b-4f1c-421a-902a-ad453b69b546",
+        "options": [
+          "Schema/pragma contract, file boundary, parameters, integrity, owner, and restore plan",
+          "Only a successful local query",
+          "A database file with no permissions"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping json & full-text search?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "File and integrity controls are different from authentication and authorization.",
+        "id": "d55e97d6-6e6c-408b-bad6-834d65a1850f",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a SQLite filename or foreign key pragma replaces authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Embedded databases need integrity, concurrency, security, and recovery evidence.",
+        "id": "add7102c-4b6a-4760-9be8-82f48da50e2a",
+        "options": [
+          "Constraints, foreign keys, transactions, integrity checks, WAL testing, backups, and restore drills",
+          "Ignoring locks and copying the database file once",
+          "Concatenating user input into SQL"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves SQLite reliability?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The application must protect queries, files, data, and operational behavior.",
+        "id": "c7ca4945-0dcd-43c2-808f-d72076a798b7",
+        "options": [
+          "Parameters, validation, scoped file access, bounded queries, safe errors, and metrics",
+          "Trust every local path and log secrets",
+          "A public database file URL"
+        ],
+        "position": 4,
+        "prompt": "What should a SQLite application boundary include?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "JSON & Full-Text Search: Concepts and file boundaries knowledge check"
+  },
+  "slug": "27-json-full-text-search-concepts-and-file-boundaries",
+  "syntax_reference_ids": [],
+  "title": "JSON & Full-Text Search: Concepts and file boundaries",
+  "translation": {
+    "english_available": true,
+    "english_length": 3554,
+    "myanmar_available": true,
+    "myanmar_length": 527
+  }
+}

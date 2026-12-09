@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "Checklist:\n- Test keyboard and empty states.\n- Confirm untrusted values render as text.\n- Verify success and failure behavior.",
+      "description": "Beginner explanation: start with one selector and one visible result. The ready handler runs after the document can be queried; text() inserts a value as text instead of interpreting it as HTML. Expected result: the selected element changes safely. Practice: alter the selector and test an empty collection.",
+      "filename": "verification.txt",
+      "id": "7314e242-4f22-4c75-b99c-693ad5d520e5",
+      "language": "text",
+      "lesson_id": "2f30568b-cc6d-4d2d-b38f-022b97f66972",
+      "position": 1,
+      "title": "DOM Manipulation: Security and testing — Beginner"
+    },
+    {
+      "code": "$(function () {\n  $(\"#demo\").trigger(\"focus\");\n});",
+      "description": "Intermediate explanation: use a stable data boundary, a small traversal, and a namespaced handler. This keeps dynamic UI behavior testable and makes cleanup explicit. Expected result: repeated initialization does not duplicate events. Practice: add keyboard support and an empty state.",
+      "filename": "practice.js",
+      "id": "80d100ea-ed36-46b8-bad3-a0a516caccd7",
+      "language": "jquery",
+      "lesson_id": "2f30568b-cc6d-4d2d-b38f-022b97f66972",
+      "position": 2,
+      "title": "DOM Manipulation: Security and testing — Intermediate"
+    },
+    {
+      "code": "$(function () {\n  const $root = $(\"[data-course-root]\");\n  $root.off(\"click.jqueryCourse\").on(\"click.jqueryCourse\", \"[data-action='load']\", function () {\n    const $status = $root.find(\"[data-status]\").text(\"Loading…\");\n    $.ajax({ url: \"/api/courses\", method: \"GET\" })\n      .done(function (data) { $status.text(\"Loaded \" + (data.items || []).length + \" courses\"); })\n      .fail(function () { $status.text(\"Unable to load courses\"); });\n  });\n});",
+      "description": "Advanced explanation: compose the jQuery behavior with loading, success, failure, accessibility, security, and cleanup states. Validate response data, render untrusted values with text(), and protect state-changing requests server-side. Expected result: predictable behavior under slow, empty, and failed requests. Practice: add a reduced-motion branch and an automated browser test.",
+      "filename": "advanced.js",
+      "id": "645a9450-6647-4a28-83de-edff7566885e",
+      "language": "jquery",
+      "lesson_id": "2f30568b-cc6d-4d2d-b38f-022b97f66972",
+      "position": 3,
+      "title": "DOM Manipulation: Security and testing — Advanced"
+    }
+  ],
+  "content_en": "Introduction\nDOM Manipulation: Security and testing introduces dom manipulation through security and testing with modern jQuery 4.x syntax and a compatibility note for maintained jQuery 3.x applications.\n\nLearning objectives\n- Explain dom manipulation through security and testing and identify the browser boundary involved.\n- Read and write jQuery with safe text handling, accessible state, and predictable cleanup.\n- Compare the jQuery approach with the underlying browser API when choosing an implementation.\n\nPrerequisites\nComplete the earlier lessons in Module 6.\n\nDetailed theory\nThis applied lesson connects dom manipulation with security and testing. Keep untrusted values as text, protect state-changing requests, and verify both behavior and failure paths. Start with a small fixture, inspect the DOM and network states, then test an empty or repeated interaction before integrating it into a larger page.\n\njQuery syntax\n$(function () { /* initialize, update, and clean up one component */ });\n\nHTML/CSS/JavaScript example\n```javascript\n$(\"#message\").text(serverMessage);\n// Assert the text, loading state, and failed request in a browser test.\n```\n\nExpected result\nThe example updates only the intended element or reports the documented local state. Use a real browser page with the pinned, reviewed jQuery version to observe the interaction.\n\nLive preview\nHosted arbitrary JavaScript execution is disabled until an isolated preview is configured and verified. Copy the example into a local test page using a pinned jQuery build; never load unknown scripts or put secrets in browser code.\n\nLine-by-line explanation\nThe selector identifies a small DOM boundary. The jQuery method performs one focused operation, and the event or callback controls when it runs. Read the DOM state after each line and verify the result with browser developer tools.\n\nVanilla JavaScript comparison\nThe equivalent browser API may use querySelector, addEventListener, classList, textContent, fetch, or closest. jQuery is useful in existing applications and WordPress themes; choose native APIs for new code when they provide the same clarity without adding a dependency.\n\nCommon mistakes\n- Running initialization before the document exists.\n- Using html() with untrusted input instead of text().\n- Binding the same handler repeatedly after partial page updates.\n- Relying on fragile selectors or ignoring empty collections.\n- Treating jQuery 3.x compatibility as automatic without migration testing.\n\nSecurity considerations\nValidate server responses, use text() for untrusted strings, protect state-changing requests with server-side CSRF controls, avoid secrets in browser code, and keep preview execution out of the parent application.\n\nBest practices\nPin and audit the jQuery version, use namespaced handlers, support keyboard interaction, honor prefers-reduced-motion, handle AJAX failures, clean up handlers, and document browser compatibility.\n\nPractice exercises\n- Easy: reproduce the example and change one selector.\n- Medium: add an empty-state message and keyboard support.\n- Challenge: implement the same behavior with a native browser API and compare trade-offs.\nHints: identify the DOM boundary, input trust level, event lifecycle, and failure state before coding.\nGuided solution: start with one element, test missing elements, then add repeated and keyboard interactions.\n\nQuiz\n1. Which method is safer for untrusted text? text().\n2. True or false: jQuery should be loaded from an unknown unpinned URL. False.\n3. What should AJAX code handle? Success, failure, timeout, and loading states.\n4. Why compare vanilla APIs? To choose the smallest clear dependency for the project.\n\nSummary\nYou can now explain dom manipulation through security and testing, apply safe jQuery patterns, and compare them with native browser APIs.\n\nNext lesson\nContinue to the next lesson or project.\n",
+  "content_file": "lessons/06-dom-manipulation-security-and-testing.json",
+  "content_mm": "DOM Manipulation: Security and testing ကို လက်တွေ့လေ့လာနိုင်ပါသည်။\n\nDOM Manipulation အတွင်း Security and testing ကို လက်တွေ့အသုံးချပြီး empty state၊ error state နှင့် accessibility ကို စစ်ဆေးပါမည်။",
+  "course_id": "7c55cbc9-0b91-4804-b6df-3ecb545baca6",
+  "course_slug": "jquery",
+  "description": "This applied lesson connects dom manipulation with security and testing. Keep untrusted values as text, protect state-changing requests, and verify both behavior and failure paths. Start with a small fixture, inspect the DOM and network states, then test an empty or repeated interaction before integrating it into a larger page.",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "2f30568b-cc6d-4d2d-b38f-022b97f66972",
+  "module_id": "4a206895-5860-45a0-9009-f55ed3f5afd8",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanation and retry after studying missed concepts.",
+    "id": "b92f767c-6d0f-4815-ae4e-407dc65a0741",
+    "questions": [
+      {
+        "explanation": "Small boundaries are easier to test, clean up, and make accessible.",
+        "id": "c181ffcc-f17f-4456-8aa2-515a0aaebd99",
+        "options": [
+          "Small selectors and explicit states",
+          "Global handlers everywhere",
+          "Unknown library versions"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports DOM Manipulation: Security and testing?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "text() does not interpret the value as HTML markup.",
+        "id": "176d1989-5e73-4b5a-9994-6024d19f46e3",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: text() is preferred for untrusted user text.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Network and server failures are normal application states.",
+        "id": "d8a4f134-1779-49cc-bd19-5b4d55349893",
+        "options": [
+          "Success and failure states",
+          "Only success",
+          "Passwords in browser source"
+        ],
+        "position": 3,
+        "prompt": "What must AJAX code handle?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Pinning makes behavior and security reviewable.",
+        "id": "f85e4dd9-7ca3-4a98-b965-db5279b506cd",
+        "options": [
+          "The jQuery version and dependencies",
+          "Any URL without a checksum",
+          "Nothing"
+        ],
+        "position": 4,
+        "prompt": "What should be pinned and reviewed?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "DOM Manipulation: Security and testing knowledge check"
+  },
+  "slug": "06-dom-manipulation-security-and-testing",
+  "syntax_reference_ids": [],
+  "title": "DOM Manipulation: Security and testing",
+  "translation": {
+    "english_available": true,
+    "english_length": 3881,
+    "myanmar_available": true,
+    "myanmar_length": 197
+  }
+}

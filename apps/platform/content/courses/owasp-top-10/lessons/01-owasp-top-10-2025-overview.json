@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "A01 Broken Access Control\nA02 Security Misconfiguration\nA03 Software Supply Chain Failures\nA04 Cryptographic Failures\nA05 Injection\nA06 Insecure Design\nA07 Authentication Failures\nA08 Software or Data Integrity Failures\nA09 Security Logging and Alerting Failures\nA10 Mishandling of Exceptional Conditions",
+      "description": "Safe synthetic security example; the Academy does not execute arbitrary code or attack live targets.",
+      "filename": "text",
+      "id": "197f3392-428d-474d-ac11-b0ed5c17e36d",
+      "language": "text",
+      "lesson_id": "7517bf2b-065f-43bc-b1be-f46c1732e53e",
+      "position": 1,
+      "title": "OWASP Top 10:2025 Overview defensive example"
+    }
+  ],
+  "content_en": "Introduction\nOWASP Top 10:2025 Overview introduces the 2025 awareness categories and how they differ from historical lists with an authorized, defensive learning scope.\n\nLearning objectives\n- Explain the 2025 awareness categories and how they differ from historical lists and connect it to a security control.\n- Identify root cause, risk, impact, detection, and remediation.\n- Separate client hints from server-side security decisions.\n\nPrerequisites\nComplete Module 1 lesson 5 first.\n\nOfficial reference\nOWASP Top 10:2025: https://top10.owasp.org/2025/\nThis lesson uses the 2025 categories and explicitly distinguishes them from historical 2021 names.\n\nDetailed theory\nOWASP Top 10:2025 is an awareness document, not a complete security standard. The 2025 list uses updated category names and must be distinguished from the 2021 list. Always read the official category guidance and apply it to the application's context.\n\nSecurity architecture diagram\nasset -> entry point -> trust boundary -> control -> telemetry -> response\n\nRoot cause, risk, and impact\nRoot cause is the design or implementation decision that permits the weakness. Risk depends on likelihood, exposure, and impact. Impact can include unauthorized data access, integrity loss, service disruption, privacy harm, and recovery cost; validate claims with evidence.\n\nSafe scenario\nA synthetic Academy API receives a request from one student for another student's progress. The server derives the authenticated identity, checks ownership, records a redacted decision, and returns a safe denial.\n\nVulnerable concept and secure example (text)\nA01 Broken Access Control\nA02 Security Misconfiguration\nA03 Software Supply Chain Failures\nA04 Cryptographic Failures\nA05 Injection\nA06 Insecure Design\nA07 Authentication Failures\nA08 Software or Data Integrity Failures\nA09 Security Logging and Alerting Failures\nA10 Mishandling of Exceptional Conditions\n\nSecure prevention guidance\nUse server-side authorization, validation, least privilege, safe defaults, parameterized queries, secure session handling, dependency review, redacted structured logs, and tested recovery. Do not rely on hidden UI controls.\n\nDetection guidance\nAdd deterministic tests, structured security events without secrets, anomaly review, dependency checks, and explicit owner/action/resource evidence. A tool result is not automatically a confirmed vulnerability.\n\nRemediation checklist\n1. Confirm scope and authorization.\n2. Reproduce only with synthetic data in an isolated environment.\n3. Fix the server-side control and add a regression test.\n4. Review logs, privacy, and related endpoints.\n5. Record residual risk, owner, verification, and recovery.\n\nHands-on exercise\nCreate a mapping table that labels a finding as 2025 category, historical 2021 category, or context-dependent.\n\nQuiz\nOWASP Top 10:2025 တွင် A03 ၏အမည်က ဘာလဲ?\nOptions: Software Supply Chain Failures | Sensitive Data Exposure | Broken Authentication\nCorrect answer: Software Supply Chain Failures\nExplanation: A03:2025 is Software Supply Chain Failures.\n\nInteractive visualizer\nUse the OWASP visualizer to step through identity, policy, validation, telemetry, and remediation. It is a conceptual simulation and does not attack a live target.\n\nMini project\nWrite a defensive review for OWASP Top 10:2025 Overview: asset, trust boundaries, root cause, impact, secure fix, detection evidence, test cases, cleanup, and responsible-disclosure path.\n\nCommon errors\n- Treating client-side hiding as access control.\n- Testing public or unauthorized systems.\n- Collecting real credentials or sensitive personal data.\n- Publishing exploit details before owner coordination.\n\nTroubleshooting\nCheck the local scope, synthetic inputs, server logs, response status, validation schema, authorization policy, dependency versions, and redaction. Stop if an action could affect a system outside the approved lab.\n\nBest practices\nUse least privilege, secure defaults, explicit ownership, reproducible tests, privacy minimization, clear evidence, and responsible disclosure. Keep security controls close to the server boundary.\n\nSecurity ethics\nOnly test systems you own or have explicit permission to assess. The Academy never scans public targets, collects credentials, executes arbitrary code, or provides an unrestricted proxy.\n\nSummary\nYou can now analyze the 2025 awareness categories and how they differ from historical lists by root cause, risk, impact, prevention, detection, and remediation.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nOWASP Top 10:2025 သည် awareness document ဖြစ်ပြီး complete security standard မဟုတ်ပါ။ 2025 category name များကို 2021 နှင့် မရောပါနှင့်။\n",
+  "content_file": "lessons/01-owasp-top-10-2025-overview.json",
+  "content_mm": "OWASP Top 10:2025 Overview\n\nOWASP Top 10:2025 သည် awareness document ဖြစ်ပြီး complete security standard မဟုတ်ပါ။ 2025 category name များကို 2021 နှင့် မရောပါနှင့်။\n\nလေ့ကျင့်ခန်း\nCreate a mapping table that labels a finding as 2025 category, historical 2021 category, or context-dependent.",
+  "course_id": "a31de619-f918-44f5-b50a-70a8a33d0468",
+  "course_slug": "owasp-top-10",
+  "description": "the 2025 awareness categories and how they differ from historical lists",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "7517bf2b-065f-43bc-b1be-f46c1732e53e",
+  "module_id": "c7a1447f-b683-4b9c-8676-6a0f6e4b7706",
+  "order_index": 6,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review scope, trust boundaries, server-side controls, evidence, and responsible disclosure before retrying.",
+    "id": "9bb0ff2e-9ed0-4a64-aee5-2fce5c0bc119",
+    "questions": [
+      {
+        "explanation": "A03:2025 is Software Supply Chain Failures.",
+        "id": "70134268-524a-40ee-a8ce-630e4d6b5066",
+        "options": [
+          "Software Supply Chain Failures",
+          "Sensitive Data Exposure",
+          "Broken Authentication"
+        ],
+        "position": 1,
+        "prompt": "OWASP Top 10:2025 တွင် A03 ၏အမည်က ဘာလဲ?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authorization must be enforced server-side for the action and resource.",
+        "id": "786a485d-ffe2-4493-afef-7ad8bf293362",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden client button is sufficient authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Defensive testing must be authorized and bounded.",
+        "id": "988a7964-88ea-4421-b7c2-cf5e8628ebca",
+        "options": [
+          "Explicit scope and authorization",
+          "A copied production token",
+          "An unknown public target"
+        ],
+        "position": 3,
+        "prompt": "Which practice is required before a security lab?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "OWASP Top 10:2025 Overview knowledge check"
+  },
+  "slug": "01-owasp-top-10-2025-overview",
+  "syntax_reference_ids": [],
+  "title": "OWASP Top 10:2025 Overview",
+  "translation": {
+    "english_available": true,
+    "english_length": 4692,
+    "myanmar_available": true,
+    "myanmar_length": 289
+  }
+}

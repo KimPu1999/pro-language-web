@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Result:\n    value: str\n\nprint(Result('safe synthetic AI result'))",
+      "description": "Safe synthetic-data AI example with placeholders; the Academy does not execute arbitrary code or load untrusted artifacts.",
+      "filename": "main.py",
+      "id": "678353c1-98ed-483d-8da1-8c5e8146f298",
+      "language": "python",
+      "lesson_id": "b654628c-0fde-4346-94e2-3da11bd59df2",
+      "position": 1,
+      "title": "PyTorch Fundamentals: Safety, performance, and MLOps — python example"
+    },
+    {
+      "code": "Verify data provenance, split/evaluation, output schema, privacy, artifact version, latency, monitoring, and rollback evidence.",
+      "description": "Safe synthetic-data AI example with placeholders; the Academy does not execute arbitrary code or load untrusted artifacts.",
+      "filename": "verification.txt",
+      "id": "f255ebab-c496-492f-bb06-46a5c269c8c4",
+      "language": "text",
+      "lesson_id": "b654628c-0fde-4346-94e2-3da11bd59df2",
+      "position": 2,
+      "title": "PyTorch Fundamentals: Safety, performance, and MLOps — text example"
+    }
+  ],
+  "content_en": "# PyTorch Fundamentals: Safety, performance, and MLOps\n\n## Introduction\nThis lesson develops privacy, evaluation, observability, resource use, and lifecycle concerns for pytorch fundamentals within a reproducible and responsible AI workflow.\n\n## Learning objectives\n- Explain the data, model, evaluation, safety, or service boundary involved.\n- Build a small typed or deterministic example with explicit assumptions.\n- Evaluate quality, privacy, resource use, limitations, and rollback evidence.\n\n## Prerequisites\nComplete Module 1 and earlier Python AI lessons. Use synthetic or approved data, a pinned environment, and a local or isolated lab.\n\n## Detailed theory\nPrivacy, evaluation, observability, resource use, and lifecycle concerns for is reliable only when the problem, dataset contract, intended use, feature/label or prompt boundary, metric, uncertainty, privacy, and deployment owner are explicit. A library call or high score does not prove generalization, fairness, safety, or production readiness. Keep data preparation separate from evaluation and protect model artifacts and credentials.\n\n## Python AI example\n```python\nimport torch\n\nx = torch.tensor([[1.0, 2.0]])\nprint(x.shape)\n```\n\n## Step-by-step workflow\n1. Define the measurable task, intended use, and prohibited or high-risk use.\n2. Record data provenance, license, privacy status, schema, split, and random seed.\n3. Implement the smallest deterministic baseline with input and output validation.\n4. Evaluate with task-appropriate metrics, error analysis, subgroup context, and uncertainty.\n5. Document artifact version, dependencies, latency/resource budget, monitoring, human review, and rollback.\n\n## Expected result\nThe example should return a small inspectable result related to privacy, evaluation, observability, resource use, and lifecycle concerns for pytorch fundamentals. Verify shapes, types, counts, status, metrics, and assumptions instead of copying an unexplained number.\n\n## Common mistakes\n- Leakage from future information, prompt context, or preprocessing fitted on test data.\n- Reporting one metric without a baseline, error cost, subgroup analysis, or limitations.\n- Loading private data or untrusted model files without authorization or verification.\n- Deploying an AI response without validation, rate limits, human escalation, and rollback.\n\n## Safety, performance, and MLOps\nUse pinned dependencies, checksums, model cards, dataset cards, secret managers, access controls, redacted logs, rate limits, timeouts, drift and quality monitoring, evaluation gates, human review, and rollback triggers. Measure latency, memory, cost, and error rates with representative synthetic workloads.\n\n## Practical exercise\nDesign an isolated pytorch fundamentals experiment with a dataset or prompt contract, expected result, evaluation metric, privacy control, resource budget, human review point, and rollback plan.\n\n## Mini project\nBuild a small AI feature with reproducible preprocessing, a baseline model or deterministic service, evaluation report, FastAPI boundary, tests, model/data documentation, monitoring, and safe deployment notes.\n\n## Summary\nYou can now apply privacy, evaluation, observability, resource use, and lifecycle concerns for pytorch fundamentals with explicit data, evaluation, safety, service, and lifecycle boundaries.\n",
+  "content_file": "lessons/21-pytorch-fundamentals-safety-performance-and-mlops.json",
+  "content_mm": "PyTorch Fundamentals: Safety, performance, and MLOps\n\nဤသင်ခန်းစာတွင် PyTorch Fundamentals အတွက် privacy, evaluation, observability, resource use, and lifecycle concerns for ကို reproducible နှင့် responsible AI workflow ဖြင့် လေ့လာမည်။ Dataset/prompt contract၊ provenance၊ metric၊ privacy၊ human review၊ monitoring နှင့် rollback ကို ရှင်းလင်းစွာ သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic သို့မဟုတ် ခွင့်ပြုထားသော data ဖြင့် experiment တစ်ခုရေးပြီး expected result၊ evaluation၊ safety control၊ resource budget နှင့် rollback plan ထည့်ပါ။\n\nAcademy သည် arbitrary Python သို့မဟုတ် untrusted model artifact ကို execute/load မလုပ်ပါ။",
+  "course_id": "49719af9-d8d6-4dbc-afbf-eafcc6b3a762",
+  "course_slug": "python-for-ai",
+  "description": "privacy, evaluation, observability, resource use, and lifecycle concerns for pytorch fundamentals",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "b654628c-0fde-4346-94e2-3da11bd59df2",
+  "module_id": "3463714c-d9dc-4e2f-8c95-caf2e1662e2a",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review data contracts, evaluation, reproducibility, privacy, safety, and deployment boundaries.",
+    "id": "da8c57b2-98e9-42f1-af9c-9923cbfcbde7",
+    "questions": [
+      {
+        "explanation": "Responsible AI makes assumptions and operational boundaries visible.",
+        "id": "b1c78fd1-638e-451e-8c68-46c09301db4b",
+        "options": [
+          "Problem, data/prompt contract, metric, safety, owner, and rollback",
+          "Only the highest score",
+          "A private credential in a notebook"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before applying pytorch fundamentals?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Context, subgroup behavior, privacy, human review, and limitations need separate evidence.",
+        "id": "13d46638-af3f-4200-b344-03b6781eb99f",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a high evaluation score proves an AI system is safe and fair in every context.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Reproducibility requires software, data, and experiment context.",
+        "id": "fd2fefbf-ce87-4809-8c61-38087564d0be",
+        "options": [
+          "Pinned dependencies, provenance, deterministic seeds, documented splits, and versioned artifacts",
+          "Tune on the final test repeatedly",
+          "Hide the dataset source"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves reproducibility?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "AI services need normal application controls plus model-specific evaluation.",
+        "id": "cb4f6857-8658-4308-a1e9-348f53573954",
+        "options": [
+          "Input validation, authorization, rate limits, output checks, monitoring, and rollback",
+          "Unbounded prompts and no logging",
+          "Secrets in client code"
+        ],
+        "position": 4,
+        "prompt": "What belongs at an AI inference boundary?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "PyTorch Fundamentals: Safety, performance, and MLOps knowledge check"
+  },
+  "slug": "21-pytorch-fundamentals-safety-performance-and-mlops",
+  "syntax_reference_ids": [],
+  "title": "PyTorch Fundamentals: Safety, performance, and MLOps",
+  "translation": {
+    "english_available": true,
+    "english_length": 3332,
+    "myanmar_available": true,
+    "myanmar_length": 628
+  }
+}

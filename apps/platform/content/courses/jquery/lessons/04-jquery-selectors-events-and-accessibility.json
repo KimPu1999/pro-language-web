@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "Checklist:\n- Test keyboard and empty states.\n- Confirm untrusted values render as text.\n- Verify success and failure behavior.",
+      "description": "Beginner explanation: start with one selector and one visible result. The ready handler runs after the document can be queried; text() inserts a value as text instead of interpreting it as HTML. Expected result: the selected element changes safely. Practice: alter the selector and test an empty collection.",
+      "filename": "verification.txt",
+      "id": "4822b9b7-5623-417f-93fe-6fba403e008d",
+      "language": "text",
+      "lesson_id": "7d049b62-6357-4ec8-99e4-4749d32de132",
+      "position": 1,
+      "title": "jQuery Selectors: Events and accessibility — Beginner"
+    },
+    {
+      "code": "$(function () {\n  $(\"#demo\").trigger(\"focus\");\n});",
+      "description": "Intermediate explanation: use a stable data boundary, a small traversal, and a namespaced handler. This keeps dynamic UI behavior testable and makes cleanup explicit. Expected result: repeated initialization does not duplicate events. Practice: add keyboard support and an empty state.",
+      "filename": "practice.js",
+      "id": "fd51b205-c115-44ef-9e75-fced7c34ce01",
+      "language": "jquery",
+      "lesson_id": "7d049b62-6357-4ec8-99e4-4749d32de132",
+      "position": 2,
+      "title": "jQuery Selectors: Events and accessibility — Intermediate"
+    },
+    {
+      "code": "$(function () {\n  const $root = $(\"[data-course-root]\");\n  $root.off(\"click.jqueryCourse\").on(\"click.jqueryCourse\", \"[data-action='load']\", function () {\n    const $status = $root.find(\"[data-status]\").text(\"Loading…\");\n    $.ajax({ url: \"/api/courses\", method: \"GET\" })\n      .done(function (data) { $status.text(\"Loaded \" + (data.items || []).length + \" courses\"); })\n      .fail(function () { $status.text(\"Unable to load courses\"); });\n  });\n});",
+      "description": "Advanced explanation: compose the jQuery behavior with loading, success, failure, accessibility, security, and cleanup states. Validate response data, render untrusted values with text(), and protect state-changing requests server-side. Expected result: predictable behavior under slow, empty, and failed requests. Practice: add a reduced-motion branch and an automated browser test.",
+      "filename": "advanced.js",
+      "id": "daa72383-78be-49a5-86a0-f8da7419e935",
+      "language": "jquery",
+      "lesson_id": "7d049b62-6357-4ec8-99e4-4749d32de132",
+      "position": 3,
+      "title": "jQuery Selectors: Events and accessibility — Advanced"
+    }
+  ],
+  "content_en": "Introduction\njQuery Selectors: Events and accessibility introduces jquery selectors through events and accessibility with modern jQuery 4.x syntax and a compatibility note for maintained jQuery 3.x applications.\n\nLearning objectives\n- Explain jquery selectors through events and accessibility and identify the browser boundary involved.\n- Read and write jQuery with safe text handling, accessible state, and predictable cleanup.\n- Compare the jQuery approach with the underlying browser API when choosing an implementation.\n\nPrerequisites\nComplete the earlier lessons in Module 4.\n\nDetailed theory\nThis applied lesson connects jquery selectors with events and accessibility. Bind keyboard and pointer behavior together, preserve focus, and announce important state changes. Start with a small fixture, inspect the DOM and network states, then test an empty or repeated interaction before integrating it into a larger page.\n\njQuery syntax\n$(function () { /* initialize, update, and clean up one component */ });\n\nHTML/CSS/JavaScript example\n```javascript\n$(document).on(\"click.jquery-course keydown.jquery-course\", \"[data-action='resume']\", function (event) {\n  if (event.type === \"click\" || event.key === \"Enter\") $(this).attr(\"aria-busy\", \"true\");\n});\n```\n\nExpected result\nThe example updates only the intended element or reports the documented local state. Use a real browser page with the pinned, reviewed jQuery version to observe the interaction.\n\nLive preview\nHosted arbitrary JavaScript execution is disabled until an isolated preview is configured and verified. Copy the example into a local test page using a pinned jQuery build; never load unknown scripts or put secrets in browser code.\n\nLine-by-line explanation\nThe selector identifies a small DOM boundary. The jQuery method performs one focused operation, and the event or callback controls when it runs. Read the DOM state after each line and verify the result with browser developer tools.\n\nVanilla JavaScript comparison\nThe equivalent browser API may use querySelector, addEventListener, classList, textContent, fetch, or closest. jQuery is useful in existing applications and WordPress themes; choose native APIs for new code when they provide the same clarity without adding a dependency.\n\nCommon mistakes\n- Running initialization before the document exists.\n- Using html() with untrusted input instead of text().\n- Binding the same handler repeatedly after partial page updates.\n- Relying on fragile selectors or ignoring empty collections.\n- Treating jQuery 3.x compatibility as automatic without migration testing.\n\nSecurity considerations\nValidate server responses, use text() for untrusted strings, protect state-changing requests with server-side CSRF controls, avoid secrets in browser code, and keep preview execution out of the parent application.\n\nBest practices\nPin and audit the jQuery version, use namespaced handlers, support keyboard interaction, honor prefers-reduced-motion, handle AJAX failures, clean up handlers, and document browser compatibility.\n\nPractice exercises\n- Easy: reproduce the example and change one selector.\n- Medium: add an empty-state message and keyboard support.\n- Challenge: implement the same behavior with a native browser API and compare trade-offs.\nHints: identify the DOM boundary, input trust level, event lifecycle, and failure state before coding.\nGuided solution: start with one element, test missing elements, then add repeated and keyboard interactions.\n\nQuiz\n1. Which method is safer for untrusted text? text().\n2. True or false: jQuery should be loaded from an unknown unpinned URL. False.\n3. What should AJAX code handle? Success, failure, timeout, and loading states.\n4. Why compare vanilla APIs? To choose the smallest clear dependency for the project.\n\nSummary\nYou can now explain jquery selectors through events and accessibility, apply safe jQuery patterns, and compare them with native browser APIs.\n\nNext lesson\nContinue to the next lesson or project.\n",
+  "content_file": "lessons/04-jquery-selectors-events-and-accessibility.json",
+  "content_mm": "jQuery Selectors: Events and accessibility ကို လက်တွေ့လေ့လာနိုင်ပါသည်။\n\njQuery Selectors အတွင်း Events and accessibility ကို လက်တွေ့အသုံးချပြီး empty state၊ error state နှင့် accessibility ကို စစ်ဆေးပါမည်။",
+  "course_id": "7c55cbc9-0b91-4804-b6df-3ecb545baca6",
+  "course_slug": "jquery",
+  "description": "This applied lesson connects jquery selectors with events and accessibility. Bind keyboard and pointer behavior together, preserve focus, and announce important state changes. Start with a small fixture, inspect the DOM and network states, then test an empty or repeated interaction before integrating it into a larger page.",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "7d049b62-6357-4ec8-99e4-4749d32de132",
+  "module_id": "13e3c86a-f8eb-4107-be7e-3194a140bbee",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanation and retry after studying missed concepts.",
+    "id": "bdb2849d-1eae-4dc6-8ed0-32e3665383d3",
+    "questions": [
+      {
+        "explanation": "Small boundaries are easier to test, clean up, and make accessible.",
+        "id": "4f1384a5-d88e-4820-991a-0074040c7f53",
+        "options": [
+          "Small selectors and explicit states",
+          "Global handlers everywhere",
+          "Unknown library versions"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports jQuery Selectors: Events and accessibility?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "text() does not interpret the value as HTML markup.",
+        "id": "9ee122ee-da10-4eef-bfb5-7787780be63b",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: text() is preferred for untrusted user text.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Network and server failures are normal application states.",
+        "id": "5debdafd-fe0d-4539-97d3-c7a558cb020c",
+        "options": [
+          "Success and failure states",
+          "Only success",
+          "Passwords in browser source"
+        ],
+        "position": 3,
+        "prompt": "What must AJAX code handle?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Pinning makes behavior and security reviewable.",
+        "id": "b36c6e75-ea22-4dd0-ae54-b94debd5cb8c",
+        "options": [
+          "The jQuery version and dependencies",
+          "Any URL without a checksum",
+          "Nothing"
+        ],
+        "position": 4,
+        "prompt": "What should be pinned and reviewed?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "jQuery Selectors: Events and accessibility knowledge check"
+  },
+  "slug": "04-jquery-selectors-events-and-accessibility",
+  "syntax_reference_ids": [],
+  "title": "jQuery Selectors: Events and accessibility",
+  "translation": {
+    "english_available": true,
+    "english_length": 3983,
+    "myanmar_available": true,
+    "myanmar_length": 205
+  }
+}

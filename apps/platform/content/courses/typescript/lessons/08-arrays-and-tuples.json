@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "type Course = { id: string; title: string };\n\nconst course: Course = { id: '1', title: 'TypeScript' };\nconsole.log(course);",
+      "description": "Read-only TypeScript example with local placeholders; hosted arbitrary runtime execution is disabled.",
+      "filename": "main.ts",
+      "id": "ff06a804-e9f1-4a8c-ba02-198efbb9c66b",
+      "language": "typescript",
+      "lesson_id": "f1bb11e1-bf94-4670-bd06-eb42659b276a",
+      "position": 1,
+      "title": "Arrays and Tuples — typescript example"
+    },
+    {
+      "code": "Verify strict compiler settings, runtime validation, emitted JavaScript, tests, API authorization, dependencies, and performance evidence.",
+      "description": "Read-only TypeScript example with local placeholders; hosted arbitrary runtime execution is disabled.",
+      "filename": "verification.txt",
+      "id": "b3e2bf19-dc09-4e9d-9fe8-8f4bc36e56dc",
+      "language": "text",
+      "lesson_id": "f1bb11e1-bf94-4670-bd06-eb42659b276a",
+      "position": 2,
+      "title": "Arrays and Tuples — text example"
+    }
+  ],
+  "content_en": "Introduction\nArrays and Tuples introduces ordered data with fixed shapes with modern TypeScript and JavaScript runtime behavior.\n\nLearning objectives\n- Explain ordered data with fixed shapes and distinguish static checks from runtime behavior.\n- Read and write strict TypeScript with useful contracts and safe boundaries.\n- Inspect compiler diagnostics and understand the emitted JavaScript.\n\nPrerequisites\nComplete the earlier lessons in Module 7.\n\nDetailed theory\nThis foundation lesson explains ordered data with fixed shapes. Apply the concept to a small strict TypeScript feature, then check both compiler diagnostics and runtime behavior.\n\nTypeScript syntax\nconst value: Type = expression;\n\nWorking code example\n```typescript\nconst status: string = \"arrays-and-tuples ready\";\nconsole.log(status);\n```\n\nExpected output\nThe program prints the documented deterministic result after compiling and running the emitted JavaScript.\n\nType-checking explanation\nRun `tsc --noEmit` to check types without producing files. A successful type check does not validate network data, user input, or business rules at runtime. Use schemas and tests at those boundaries.\n\nJavaScript transpiled output\nType annotations, interfaces, and type aliases are erased. The emitted JavaScript keeps executable statements and uses the configured target/module settings. Inspect actual compiler output rather than assuming every target emits the same syntax.\n\nLine-by-line explanation\nThe type or signature describes a contract. The implementation performs runtime work. The final statement demonstrates output. Compiler diagnostics should be fixed at the smallest responsible line instead of silenced with an unsafe assertion.\n\nJavaScript vs TypeScript\nJavaScript executes directly in a runtime. TypeScript adds compile-time analysis and emits JavaScript; it cannot enforce types after data crosses a network or JSON boundary.\n\nCommon mistakes\n- Using any or an assertion to hide an unresolved design problem.\n- Assuming a type annotation validates runtime input.\n- Ignoring strictNullChecks or compiler diagnostics.\n- Publishing declarations that do not match the JavaScript implementation.\n\nBest practices\nUse strict mode, infer obvious locals, type public boundaries, prefer unknown over any, validate external data, keep modules small, and test runtime behavior as well as compiler behavior.\n\nPractice exercises\n- Easy: reproduce the example and introduce one intentional type error.\n- Medium: fix it without using any or an unsafe assertion.\n- Challenge: add runtime validation and a behavioral test for invalid input.\nHints: identify what the compiler knows, what the runtime receives, and where validation belongs.\nGuided solution: run the checker first, inspect the error, then add the smallest explicit contract or guard.\n\nQuiz\n1. What does TypeScript emit? JavaScript.\n2. True or false: a type annotation validates JSON at runtime. False.\n3. Which type is safer for unknown input? unknown.\n4. What does strict mode provide? Stronger compile-time checks.\n\nSummary\nYou can now explain ordered data with fixed shapes, interpret diagnostics, and separate static guarantees from runtime validation.\n\nNext lesson\nContinue to the next lesson.\n",
+  "content_file": "lessons/08-arrays-and-tuples.json",
+  "content_mm": "Arrays and Tuples ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nဤ lesson တွင် ordered data with fixed shapes ကို strict TypeScript ဖြင့် လေ့လာပါမည်။",
+  "course_id": "d7136c36-9700-4527-a449-75065f542d29",
+  "course_slug": "typescript",
+  "description": "the type-system and JavaScript runtime concepts behind arrays, tuples & readonly",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "f1bb11e1-bf94-4670-bd06-eb42659b276a",
+  "module_id": "c55b084b-25a8-43ce-b2e9-13923bfbf61d",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the type-system explanation and retry missed concepts.",
+    "id": "8ed3c58f-52eb-43cd-90d6-b2ba6abcec04",
+    "questions": [
+      {
+        "explanation": "Professional TypeScript makes compile-time and runtime boundaries visible.",
+        "id": "fa78359b-2535-4235-a856-b79b81b8b031",
+        "options": [
+          "Static contract, runtime validation, tests, security, owner, and rollback",
+          "Only a successful type-check",
+          "A secret in a public bundle"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping arrays, tuples & readonly?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Types are erased; external data needs runtime validation.",
+        "id": "a0514b77-810d-4566-879e-cb512702d09d",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a TypeScript annotation validates arbitrary JSON at runtime.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Static and runtime evidence must work together.",
+        "id": "30635b91-af35-4139-a64e-aa99f15fad00",
+        "options": [
+          "Strict checks, unknown at untrusted boundaries, runtime validation, tests, and reviewed dependencies",
+          "Use any everywhere and skip tests",
+          "Ignore compiler diagnostics"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves TypeScript reliability?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Types alone do not validate network data or authorize actions.",
+        "id": "0639517c-faa9-45b4-ac8c-297e00340ef0",
+        "options": [
+          "Validated input/output schemas, safe errors, authorization, and versioned contracts",
+          "Trust client types and expose secrets",
+          "Assertions without runtime checks"
+        ],
+        "position": 4,
+        "prompt": "What should a typed API boundary include?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Arrays and Tuples knowledge check"
+  },
+  "slug": "08-arrays-and-tuples",
+  "syntax_reference_ids": [],
+  "title": "Arrays and Tuples",
+  "translation": {
+    "english_available": true,
+    "english_length": 3222,
+    "myanmar_available": true,
+    "myanmar_length": 148
+  }
+}

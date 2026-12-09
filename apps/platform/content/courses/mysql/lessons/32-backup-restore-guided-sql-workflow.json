@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "mysqldump --single-transaction --routines --triggers academy > academy.sql\n# Store encrypted backup metadata and test a restore separately.\nSHOW REPLICA STATUS\\G;",
+      "description": "Safe MySQL example with placeholders and synthetic data; the Academy does not execute it against production or student databases.",
+      "filename": "query.sql",
+      "id": "b75dc6d0-e9a9-4d26-8e4f-0f226e2f8536",
+      "language": "sql",
+      "lesson_id": "0980f857-3c96-4fd0-b9ca-a300ae4b870b",
+      "position": 1,
+      "title": "Backup & Restore: Guided SQL workflow — sql example"
+    },
+    {
+      "code": "Expected result: verify scope, columns, counts, order, warnings, and rollback/restore evidence.",
+      "description": "Safe MySQL example with placeholders and synthetic data; the Academy does not execute it against production or student databases.",
+      "filename": "verification.txt",
+      "id": "514f8cdc-ba08-4a3e-8e64-466b688a4192",
+      "language": "text",
+      "lesson_id": "0980f857-3c96-4fd0-b9ca-a300ae4b870b",
+      "position": 2,
+      "title": "Backup & Restore: Guided SQL workflow — text example"
+    }
+  ],
+  "content_en": "# Backup & Restore: Guided SQL workflow\n\n## Introduction\nThis lesson develops a safe, verified workflow for practicing backup & restore through safe, reproducible MySQL practice.\n\n## Learning objectives\n- Explain the SQL, schema, transaction, security, or operations boundary involved.\n- Design a precise, parameterized operation around a real application access pattern.\n- Verify results with evidence and describe performance, privacy, and recovery limits.\n\n## Prerequisites\nComplete Module 1 and the earlier MySQL lessons. Use the isolated Academy playground or an approved disposable database with synthetic data.\n\n## Core model\napplication/API -> parameterized driver -> MySQL server -> database -> tables -> indexes/constraints -> transaction log -> verified result\n\n## Detailed theory\nA safe, verified workflow for practicing backup & restore requires an explicit data contract, correct types, keys, constraints, ownership, access patterns, and transaction boundaries. SQL syntax alone does not prove correctness: a query can return rows while using the wrong scope, expose private data, or perform poorly. Separate schema design, query construction, authorization, observability, backup, and recovery responsibilities.\n\n## MySQL example\n```sql\nmysqldump --single-transaction --routines --triggers academy > academy.sql\n# Store encrypted backup metadata and test a restore separately.\nSHOW REPLICA STATUS\\G;\n```\n\n## Step-by-step workflow\n1. Select the approved database and inspect a small sample with explicit columns.\n2. Confirm table names, types, constraints, permissions, expected row count, and transaction state.\n3. Apply a parameterized and precisely scoped operation with bounded results.\n4. Verify returned rows, affected-row counts, execution plan, logs, or backup evidence.\n5. Roll back disposable changes or record the restore and recovery evidence for a real environment.\n\n## Expected result\nThe example should produce a small, inspectable result related to a safe, verified workflow for practicing backup & restore. Exact rows and formatting vary by MySQL version and dataset; verify columns, counts, order, warnings, and write outcomes instead of assuming success.\n\n## Common mistakes\n- Running UPDATE or DELETE without a precise WHERE clause.\n- Concatenating user input into SQL or returning unneeded columns.\n- Adding indexes without checking selectivity, write cost, and EXPLAIN output.\n- Treating a successful command as proof that authorization, backup, or recovery works.\n\n## Troubleshooting\nCheck the database and table names, SQL mode, data types, NULL behavior, constraint errors, affected-row counts, locks, permissions, connection limits, and the smallest reproducible query. Use EXPLAIN for query shape and server logs for operational failures.\n\n## Security, performance, and recovery\nUse prepared statements, least-privilege accounts, TLS, secret managers, private networking, redacted logs, bounded pagination, tested backups, and restore drills. Keep passwords out of frontend code and source control. Measure before changing indexes, isolation levels, topology, or capacity.\n\n## Practical exercise\nDesign a disposable backup & restore workflow with a schema/query contract, parameterized SQL, expected result, verification step, security control, performance signal, and rollback plan. Use placeholders only.\n\n## Mini project\nBuild a virtual course catalog with normalized tables, keys, constraints, CRUD, joins, transactions, an indexed search, a server-side API boundary, backup notes, and a documented restore procedure.\n\n## Summary\nYou can now apply guided sql workflow to backup & restore with explicit schema design, verified SQL, and operational safeguards.\n",
+  "content_file": "lessons/32-backup-restore-guided-sql-workflow.json",
+  "content_mm": "Backup & Restore: Guided SQL workflow\n\nဤသင်ခန်းစာတွင် a safe, verified workflow for practicing backup & restore ကို MySQL schema၊ SQL query၊ constraint၊ transaction၊ security၊ performance နှင့် recovery evidence များဖြင့် လက်တွေ့လေ့လာမည်။ Parameterized query သုံးပြီး result နှင့် affected-row count ကို အမြဲစစ်ပါ။\n\nလေ့ကျင့်ခန်း\nDisposable data ဖြင့် Backup & Restore workflow တစ်ခုကို design လုပ်ပါ။ Query scope၊ မျှော်မှန်းရလဒ်၊ security control၊ performance စစ်ဆေးမှုနှင့် rollback အဆင့်ကို ရေးပါ။\n\nPlatform သည် real MySQL server သို့ မချိတ်ဆက်ဘဲ isolated educational simulation ကိုသာ အသုံးပြုသည်။",
+  "course_id": "a70d0ed2-62f9-41a1-946d-26cbdb103a9f",
+  "course_slug": "mysql",
+  "description": "a safe, verified workflow for practicing backup & restore",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "0980f857-3c96-4fd0-b9ca-a300ae4b870b",
+  "module_id": "eec6a741-11ff-442e-bce7-b4dd0df6eae1",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review schema design, precise SQL, security, performance, and recovery.",
+    "id": "3e1ca18e-9a04-48ed-be20-62d3790c2690",
+    "questions": [
+      {
+        "explanation": "Reliable MySQL work makes data and operational boundaries visible.",
+        "id": "c22eab83-45dd-41dc-8c95-e2188fcc38c2",
+        "options": [
+          "Scope, schema/SQL contract, security, evidence, and recovery",
+          "Only the database color",
+          "A credential in browser code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before applying guided sql workflow?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authorization, monitoring, backups, and restore tests need separate evidence.",
+        "id": "bb5f4060-5ed6-41db-9ea2-31e9d318685c",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful SQL command proves that security and recovery are fully handled.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Scoped server-side query construction reduces injection and data exposure.",
+        "id": "53a01f4d-e6aa-427d-9286-27e9f93bbb34",
+        "options": [
+          "Parameterized SQL, allowlisted inputs, least privilege, and bounded results",
+          "Concatenate every browser value",
+          "Use an unrestricted DELETE"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a MySQL API?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Indexes improve selected reads while adding storage and write cost.",
+        "id": "93bb63c9-bc09-4804-8d9f-7f1493d33ce6",
+        "options": [
+          "After measuring an access pattern and checking EXPLAIN and write cost",
+          "For every column automatically",
+          "Without checking workload"
+        ],
+        "position": 4,
+        "prompt": "When should an index be added?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Backup & Restore: Guided SQL workflow knowledge check"
+  },
+  "slug": "32-backup-restore-guided-sql-workflow",
+  "syntax_reference_ids": [],
+  "title": "Backup & Restore: Guided SQL workflow",
+  "translation": {
+    "english_available": true,
+    "english_length": 3704,
+    "myanmar_available": true,
+    "myanmar_length": 600
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "# Advanced AWS Storage — Architecture Workshop\naws ec2 describe-volumes --max-results 5 --query 'Volumes[].[VolumeId,State,Size]'\n# Inspect output only; do not paste credentials or account data here.",
+      "description": "Read-only educational example. The platform does not execute AWS commands or access learner accounts.",
+      "filename": "aws-model.sh",
+      "id": "2c2fadb8-d49a-49d6-842f-5e310c2b8210",
+      "language": "bash",
+      "lesson_id": "d8363698-b5c6-4ee3-9f73-68d3c493cae0",
+      "position": 1,
+      "title": "Advanced Storage Choices: Architecture Workshop — read-only model"
+    },
+    {
+      "code": "response = {\"service\": 'Advanced Storage Choices: Architecture Workshop', \"observed\": \"record locally and redact identifiers\"}\nprint(response)",
+      "description": "Read-only educational example. The platform does not execute AWS commands or access learner accounts.",
+      "filename": "aws_model.py",
+      "id": "37c7ee32-98d8-4b06-9c2b-7c14a7104cb3",
+      "language": "python",
+      "lesson_id": "d8363698-b5c6-4ee3-9f73-68d3c493cae0",
+      "position": 2,
+      "title": "Advanced Storage Choices: Architecture Workshop — Python response model"
+    },
+    {
+      "code": "identity: approved temporary access\nregion: confirmed\nbudget: reviewed\ncleanup_owner: assigned",
+      "description": "Read-only educational example. The platform does not execute AWS commands or access learner accounts.",
+      "filename": "verification.txt",
+      "id": "166b896d-3433-4cb3-83e9-dc472014c3a0",
+      "language": "text",
+      "lesson_id": "d8363698-b5c6-4ee3-9f73-68d3c493cae0",
+      "position": 3,
+      "title": "Advanced Storage Choices: Architecture Workshop — verification checklist"
+    }
+  ],
+  "content_en": "Introduction\nAdvanced Storage Choices: Architecture Workshop introduces EBS, EFS, S3 tiers, and durability trade-offs; a practical design review with evidence, trade-offs, and rollback using a provider-neutral mental model and AWS terminology. This is an educational, read-only lesson; no AWS resource is created by the platform.\n\nLearning objectives\n- Explain EBS, EFS, S3 tiers, and durability trade-offs; a practical design review with evidence, trade-offs, and rollback in your own words.\n- Identify the security, reliability, and cost decisions involved.\n- Verify assumptions with documentation rather than fabricated account data.\n\nPrerequisites\nComplete the earlier lessons in Module 10.\n\nAWS service overview\nAWS services are building blocks with different management boundaries, failure modes, permissions, and pricing. Confirm the current service documentation and Region availability before applying an example.\n\nArchitecture diagram\nrequirements -> identity and network boundary -> AWS service -> logs, alerts, backup, and cleanup owner\n\nConsole walkthrough\nOpen the relevant AWS console only in your own account, confirm the account alias and Region, inspect the read-only overview, and record the setting you intend to verify. Do not share screenshots containing account identifiers or secrets.\n\nAWS CLI example\n```bash\n# Advanced AWS Storage — Architecture Workshop\naws ec2 describe-volumes --max-results 5 --query 'Volumes[].[VolumeId,State,Size]'\n# Inspect output only; do not paste credentials or account data here.\n```\nThe command/output is an example. CodeMaster Academy does not execute it, access your AWS account, or display live account data.\n\nIAM permissions required\nUse the narrowest read-only permission needed for local inspection. Prefer a temporary role or approved identity provider. Never paste access keys, session tokens, or root credentials into the website.\n\nHands-on lab\nCreate a paper design or local checklist for EBS, EFS, S3 tiers, and durability trade-offs; a practical design review with evidence, trade-offs, and rollback. Mark the identity, public/private boundary, logging, budget, verification, and cleanup owner. This lab is simulation/read-only and does not provision AWS infrastructure.\n\nExpected results and verification\nYou can explain the design, name the assumptions, identify the evidence needed, and state what would prove the result. Any displayed output is illustrative, not a live result.\n\nSecurity considerations\nUse MFA for privileged access, least privilege, encryption where appropriate, private networking by default, HTTPS, and redacted logs. Do not treat a client-side UI restriction as authorization.\n\nCost considerations\nAWS infrastructure may incur charges. Check current regional pricing, quotas, budgets, and free-tier terms before creating anything; free learning content does not make AWS usage universally free.\n\nCleanup instructions\nNo resource is created by this lesson. If you run an example locally in your account, list what was created, remove it deliberately, verify dependent resources, and review billing after cleanup.\n\nTroubleshooting\nIf a command fails, confirm the selected profile, Region, permission boundary, resource identifiers, service availability, and current AWS documentation. Never solve an AccessDenied error by attaching AdministratorAccess blindly.\n\nExercises\n- Easy: summarize the service boundary and identify one read-only check.\n- Medium: draw the data flow and mark public/private components.\n- Challenge: compare two designs and document security, availability, and cost trade-offs.\n\nQuiz\n1. Should example output be treated as live account data? No; it is illustrative.\n2. What is the safest default for credentials? Temporary, least-privilege access outside this platform.\n3. What must every lab include? Verification, cost warning, and cleanup.\n\nMini project\nWrite a one-page architecture decision record for Advanced Storage Choices: Architecture Workshop, including assumptions, controls, estimated cost risks, and a rollback/cleanup plan.\n\nSummary\nYou can now reason about EBS, EFS, S3 tiers, and durability trade-offs; a practical design review with evidence, trade-offs, and rollback without confusing an architecture model with a deployed AWS resource.\n\nNext lesson\nContinue to the next AWS foundation.",
+  "content_file": "lessons/11-advanced-storage-choices-architecture-workshop.json",
+  "content_mm": "Advanced Storage Choices: Architecture Workshop ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nAdvanced Storage Choices ၏ Architecture Workshop ကို လေ့လာပြီး identity၊ security၊ reliability၊ cost နှင့် cleanup ဆုံးဖြတ်ချက်များကို မှတ်တမ်းတင်ပါ။\n\nAWS resource များကို platform က မဖန်တီးပါ။ Cost နှင့် cleanup ကို အမြဲစစ်ဆေးပါ။",
+  "course_id": "2358692f-930e-4674-893b-e98c83630153",
+  "course_slug": "aws",
+  "description": "Study a practical design review with evidence, trade-offs, and rollback for Advanced Storage Choices. Map the service or architecture boundary, the identity that would be used, the expected evidence, the failure modes, and the cost or cleanup decision before considering a real AWS change.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "d8363698-b5c6-4ee3-9f73-68d3c493cae0",
+  "module_id": "bf485788-cf20-421b-8f2f-bf302a94aca5",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the security, cost, verification, and cleanup notes.",
+    "id": "cab54bb8-3e12-45de-950b-e726ef10ed17",
+    "questions": [
+      {
+        "explanation": "Reviewable evidence should come from an authorized environment and be redacted.",
+        "id": "e9c54f66-705a-42c8-b637-902657dea831",
+        "options": [
+          "Documented read-only inspection",
+          "A fabricated account screenshot",
+          "A shared root key"
+        ],
+        "position": 1,
+        "prompt": "Which evidence is appropriate when reviewing EBS, EFS, S3 tiers, and durability trade-offs; a practical design review with evidence, trade-offs, and rollback?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "AWS usage can incur charges; pricing and cleanup must be checked.",
+        "id": "8c1f0df0-1629-460f-9f71-7dbf832173b3",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: free course content makes every AWS resource free.",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Cost and identity guardrails belong before provisioning.",
+        "id": "26f3f148-4ca9-47ed-9e99-5ea8f372cd5c",
+        "options": [
+          "Set a budget and understand cleanup",
+          "Paste credentials into the browser",
+          "Skip permissions review"
+        ],
+        "position": 3,
+        "prompt": "What should happen before a chargeable lab?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The platform never executes commands against learner accounts.",
+        "id": "c7f635e6-54f5-4baa-b07d-ff8f8a91ac65",
+        "options": [
+          "Only in an explicitly authorized local workflow",
+          "Inside the API worker",
+          "With root credentials"
+        ],
+        "position": 4,
+        "prompt": "Where should untrusted cloud commands run?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Advanced Storage Choices: Architecture Workshop knowledge check"
+  },
+  "slug": "11-advanced-storage-choices-architecture-workshop",
+  "syntax_reference_ids": [],
+  "title": "Advanced Storage Choices: Architecture Workshop",
+  "translation": {
+    "english_available": true,
+    "english_length": 4319,
+    "myanmar_available": true,
+    "myanmar_length": 324
+  }
+}

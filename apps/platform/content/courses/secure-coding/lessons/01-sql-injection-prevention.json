@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "# Safe parameterized query\nstmt = text(\"SELECT id, title FROM courses WHERE slug = :slug\")\ndb.execute(stmt, {\"slug\": slug})",
+      "description": "Static security example for authorized study; the Academy does not execute vulnerable code.",
+      "filename": "python",
+      "id": "a5f2fadb-fa7a-45bc-b4ac-d6e17e55e48c",
+      "language": "python",
+      "lesson_id": "af374b11-adba-48ef-9f29-63007ab8877d",
+      "position": 1,
+      "title": "SQL Injection Prevention secure example"
+    },
+    {
+      "code": "Verify input boundary, exact output context, authentication, object authorization, secrets, dependencies, regression evidence, logging, and residual risk.",
+      "description": "Static secure coding verification checklist.",
+      "filename": "verification.txt",
+      "id": "430aa4b8-0a9e-4574-85f4-fa12c59733cc",
+      "language": "text",
+      "lesson_id": "af374b11-adba-48ef-9f29-63007ab8877d",
+      "position": 2,
+      "title": "SQL Injection Prevention verification"
+    }
+  ],
+  "content_en": "Introduction\nSQL Injection Prevention introduces parameterized queries, least privilege, and safe query composition through authorized, synthetic security practice.\n\nLearning objectives\n- Explain parameterized queries, least privilege, and safe query composition, the trust boundary, and the likely failure mode.\n- Compare insecure and secure patterns without executing an attack.\n- Produce a mitigation, verification step, and security checklist item.\n\nPrerequisites\nComplete Module 1 lesson 5 first.\n\nSecure architecture diagram\nbrowser/client -> authenticated API -> validation/authorization -> safe service/database -> audit evidence\n\nDetailed theory\nSQL injection occurs when data changes the structure of a query. Use ORM query builders or parameterized statements, allowlist dynamic identifiers such as sort fields, limit database permissions, and test rejection and authorization. Do not include a live exploit or connect exercises to platform PostgreSQL.\n\nInsecure pattern (static educational example)\n# Safe parameterized query\nstmt = text(\"SELECT id, title FROM courses WHERE slug = :slug\")\ndb.execute(stmt, {\"slug\": slug})\n\nRoot cause analysis\nThe risk appears when untrusted data, identity, or control flow crosses a boundary without a context-appropriate control. Review the source, sink, assumptions, impact, and missing evidence.\n\nSecure implementation guidance\nUse typed contracts, allowlists, context-specific encoding, parameterized queries, server-side authorization, safe errors, least privilege, secure secrets, and regression tests. Keep all vulnerable examples isolated and non-executable.\n\nExpected secure behavior\nMalformed input is rejected, unauthorized access is denied without unnecessary disclosure, data remains separate from commands or markup, and logs contain useful evidence without secrets.\n\nStep-by-step implementation\n1. Identify assets, actors, entry points, trust boundaries, and dangerous sinks.\n2. Reproduce the issue only with synthetic data in an authorized local diagram or static simulator.\n3. Apply the smallest appropriate mitigation at the server boundary.\n4. Add positive, negative, authorization, and regression tests.\n5. Review dependencies, secrets, logging, deployment, and recovery assumptions.\n\nInteractive visualizer\nUse the secure code playground, vulnerability lab, threat modeling, code review, checklist, and labs. They are educational simulations, not comprehensive security verification or public attack tools.\n\nCommon mistakes\n- Treating client validation or hidden UI as authorization.\n- Using one encoder for every output context.\n- Concatenating SQL, shell, HTML, or JavaScript with untrusted values.\n- Logging passwords, tokens, or sensitive personal data.\n- Claiming a heuristic check proves an application is secure.\n\nTroubleshooting\nCheck the exact context, identity and object scope, validation order, error behavior, dependency version, test fixture, and evidence. Keep findings reproducible and scoped to the authorized synthetic lab.\n\nBest practices\n- Deny by default, minimize privileges, use secure framework defaults, rotate secrets, patch dependencies, log security events safely, and test both allow and deny paths.\n- Document residual risk and route real findings through an authorized disclosure or incident process.\n\nSecurity checklist\nInput boundary ✓  Output context ✓  Authentication ✓  Authorization ✓  Secrets ✓  Dependencies ✓  Regression evidence ✓\n\nHands-on exercise\nRewrite an unsafe string-built query as a parameterized query and add an authorization predicate.\n\nQuiz\nSQL injection ကို ဘယ်လိုကာကွယ်သနည်း?\nOptions: Parameterized queries and validated dynamic parts | String concatenation | Hiding the error only\nCorrect answer: Parameterized queries and validated dynamic parts\nExplanation: Parameters keep data separate from SQL structure.\n\nMini project\nBuild a synthetic secure endpoint review: map the trust boundary, show an insecure static snippet, write the secure version, define an authorization and validation test, and document limitations.\n\nSummary\nYou can now reason about parameterized queries, least privilege, and safe query composition with vulnerability cause, mitigation, evidence, and scope in view.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nSQL injection သည် data က query structure ကိုပြောင်းလဲသောအခါဖြစ်သည်။ ORM သို့မဟုတ် parameterized statement၊ dynamic identifier allowlist နှင့် least privilege သုံးပါ။\n",
+  "content_file": "lessons/01-sql-injection-prevention.json",
+  "content_mm": "SQL Injection Prevention\n\nSQL injection သည် data က query structure ကိုပြောင်းလဲသောအခါဖြစ်သည်။ ORM သို့မဟုတ် parameterized statement၊ dynamic identifier allowlist နှင့် least privilege သုံးပါ။\n\nလေ့ကျင့်ခန်း\nRewrite an unsafe string-built query as a parameterized query and add an authorization predicate.",
+  "course_id": "ae4f7cb9-456d-42d1-94ec-2a4284381ff4",
+  "course_slug": "secure-coding",
+  "description": "parameterized queries, least privilege, and safe query composition",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "af374b11-adba-48ef-9f29-63007ab8877d",
+  "module_id": "f3433f55-58c3-4b04-8829-8b9b0444c019",
+  "order_index": 6,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the trust boundary, secure fix, verification evidence, and remaining scope before retrying.",
+    "id": "723ed18b-b962-49c7-b12a-aa08caf9fa33",
+    "questions": [
+      {
+        "explanation": "Parameters keep data separate from SQL structure.",
+        "id": "534b4140-fa7b-45ea-afe7-a242ea724c74",
+        "options": [
+          "Parameterized queries and validated dynamic parts",
+          "String concatenation",
+          "Hiding the error only"
+        ],
+        "position": 1,
+        "prompt": "SQL injection ကို ဘယ်လိုကာကွယ်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Clients are untrusted; authorization must be enforced server-side for each object and action.",
+        "id": "f68c6aeb-db40-4c1f-ad34-c119b25863de",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: client-side validation replaces server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Training must not target public or production systems.",
+        "id": "15e3f8e3-3c04-495a-bb0c-a574b5408205",
+        "options": [
+          "An authorized isolated synthetic lab",
+          "A public target",
+          "Production infrastructure"
+        ],
+        "position": 3,
+        "prompt": "Where should vulnerability exercises run?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Secure releases need reproducible, scoped, tested, and observable evidence.",
+        "id": "a8f97bc9-1bd4-4c39-bac7-5017d8e89026",
+        "options": [
+          "Threat model, context-specific controls, tests, dependency review, monitoring, and rollback evidence",
+          "Only a scanner screenshot",
+          "A credential committed to source"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional secure coding release?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "SQL Injection Prevention knowledge check"
+  },
+  "slug": "01-sql-injection-prevention",
+  "syntax_reference_ids": [],
+  "title": "SQL Injection Prevention",
+  "translation": {
+    "english_available": true,
+    "english_length": 4451,
+    "myanmar_available": true,
+    "myanmar_length": 303
+  }
+}

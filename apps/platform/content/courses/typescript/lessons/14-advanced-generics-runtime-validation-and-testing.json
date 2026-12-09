@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "type Course = { id: string; title: string };\n\nconst course: Course = { id: '1', title: 'TypeScript' };\nconsole.log(course);",
+      "description": "Read-only TypeScript example with local placeholders; hosted arbitrary runtime execution is disabled.",
+      "filename": "main.ts",
+      "id": "cd09a505-e2e1-41ae-8588-3fe53cd4b9a9",
+      "language": "typescript",
+      "lesson_id": "ace2c613-cdb2-4cd5-9989-5894b0c7a12b",
+      "position": 1,
+      "title": "Advanced Generics: Runtime validation and testing — typescript example"
+    },
+    {
+      "code": "Verify strict compiler settings, runtime validation, emitted JavaScript, tests, API authorization, dependencies, and performance evidence.",
+      "description": "Read-only TypeScript example with local placeholders; hosted arbitrary runtime execution is disabled.",
+      "filename": "verification.txt",
+      "id": "0534cef1-d573-4fcc-b258-a2d465a95a83",
+      "language": "text",
+      "lesson_id": "ace2c613-cdb2-4cd5-9989-5894b0c7a12b",
+      "position": 2,
+      "title": "Advanced Generics: Runtime validation and testing — text example"
+    }
+  ],
+  "content_en": "# Advanced Generics: Runtime validation and testing\n\n## Introduction\nThis lesson develops validation, diagnostics, testing, security, and maintenance concerns for advanced generics using strict TypeScript and JavaScript runtime boundaries.\n\n## Learning objectives\n- Explain the type-system, compiler, module, framework, or runtime boundary involved.\n- Build a typed example with useful contracts and no unnecessary `any` or unsafe assertion.\n- Verify runtime input, emitted JavaScript, tests, security, and maintainability evidence.\n\n## Prerequisites\nComplete Module 1 and earlier TypeScript lessons. Use a disposable project, pinned compiler/runtime versions, and synthetic data.\n\n## Detailed theory\nValidation, diagnostics, testing, security, and maintenance concerns for is reliable only when static contracts, runtime validation, module configuration, emitted JavaScript, dependency versions, and ownership are explicit. TypeScript annotations and interfaces are erased at runtime; JSON, network, user, and database data still need validation. Strict mode improves compile-time evidence but does not replace tests or authorization.\n\n## TypeScript example\n```typescript\ntype Lesson = { id: string; title: string };\n\nfunction summarize(lesson: Lesson): string {\n  return `${lesson.id}: ${lesson.title}`;\n}\n\nconsole.log(summarize({ id: 'ts-1', title: 'Types' }));\n```\n\n## Step-by-step workflow\n1. Define the public type contract and identify what the runtime actually receives.\n2. Enable strict compiler checks and use inference for obvious local values.\n3. Prefer `unknown` at unvalidated boundaries, narrow with guards, and validate schemas before use.\n4. Keep modules small, imports explicit, async errors handled, and API data separate from UI assumptions.\n5. Run `tsc --noEmit`, tests, lint, build, and inspect emitted JavaScript or declarations.\n6. Review secrets, dependencies, authorization, bundle/runtime behavior, performance, and rollback before release.\n\n## Expected result\nThe example should type-check and produce an inspectable deterministic result in an approved local environment. Verify runtime behavior, invalid input, emitted output, and assumptions rather than copying compiler output blindly.\n\n## Common mistakes\n- Using `any` or assertions to silence an error, assuming types validate JSON, or ignoring `strictNullChecks`.\n- Mixing incompatible module/target settings, publishing declarations that do not match JavaScript, or hiding async errors.\n- Trusting client types for authorization, exposing secrets in browser bundles, or using unvalidated data in dangerous sinks.\n- Writing type-level complexity that makes the public API unreadable or slows the compiler without evidence.\n\n## Testing, security, and production\nUse strict mode, schema/runtime validation, focused type tests, behavioral tests, linting, lockfiles, dependency review, safe API boundaries, server-side authorization, source maps policy, bundle checks, and documented migration/rollback evidence. Measure build and runtime performance before optimizing.\n\n## Practical exercise\nDesign an isolated advanced generics experiment with a type contract, runtime boundary, expected output, invalid-input case, compiler/test command, security control, and limitation.\n\n## Mini project\nBuild a typed TypeScript feature for React, Node.js, or a library with strict configuration, runtime validation, tests, safe API contracts, dependency notes, and a production build report.\n\n## Summary\nYou can now apply validation, diagnostics, testing, security, and maintenance concerns for advanced generics with explicit static, runtime, security, testing, and release boundaries.\n",
+  "content_file": "lessons/14-advanced-generics-runtime-validation-and-testing.json",
+  "content_mm": "Advanced Generics: Runtime validation and testing\n\nဤသင်ခန်းစာတွင် Advanced Generics အတွက် validation, diagnostics, testing, security, and maintenance concerns for ကို strict TypeScript ဖြင့် လေ့လာမည်။ Type contract၊ runtime validation၊ compiler check၊ emitted JavaScript၊ test၊ security၊ dependency နှင့် performance ကို သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nDisposable project နှင့် synthetic data ဖြင့် feature တစ်ခုတည်ဆောက်ပြီး invalid input case၊ test command၊ security control နှင့် limitation ထည့်ပါ။",
+  "course_id": "d7136c36-9700-4527-a449-75065f542d29",
+  "course_slug": "typescript",
+  "description": "validation, diagnostics, testing, security, and maintenance concerns for advanced generics",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "ace2c613-cdb2-4cd5-9989-5894b0c7a12b",
+  "module_id": "d29d0cad-fae5-44b5-8fd3-100e6008f338",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review static types, runtime validation, compiler behavior, tests, security, and production boundaries.",
+    "id": "fde03133-6985-401e-ae0f-21255fd692af",
+    "questions": [
+      {
+        "explanation": "Professional TypeScript makes compile-time and runtime boundaries visible.",
+        "id": "73cb1a05-c86b-4546-881a-cee7460ed1d0",
+        "options": [
+          "Static contract, runtime validation, tests, security, owner, and rollback",
+          "Only a successful type-check",
+          "A secret in a public bundle"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping advanced generics?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Types are erased; external data needs runtime validation.",
+        "id": "0cd25697-6332-496b-8e00-d7d86622d976",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a TypeScript annotation validates arbitrary JSON at runtime.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Static and runtime evidence must work together.",
+        "id": "19a08357-60c0-41c2-8210-7e22e2e523f3",
+        "options": [
+          "Strict checks, unknown at untrusted boundaries, runtime validation, tests, and reviewed dependencies",
+          "Use any everywhere and skip tests",
+          "Ignore compiler diagnostics"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves TypeScript reliability?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Types alone do not validate network data or authorize actions.",
+        "id": "74c5fd08-8372-4c7f-b1f3-58d98771b916",
+        "options": [
+          "Validated input/output schemas, safe errors, authorization, and versioned contracts",
+          "Trust client types and expose secrets",
+          "Assertions without runtime checks"
+        ],
+        "position": 4,
+        "prompt": "What should a typed API boundary include?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Advanced Generics: Runtime validation and testing knowledge check"
+  },
+  "slug": "14-advanced-generics-runtime-validation-and-testing",
+  "syntax_reference_ids": [],
+  "title": "Advanced Generics: Runtime validation and testing",
+  "translation": {
+    "english_available": true,
+    "english_length": 3656,
+    "myanmar_available": true,
+    "myanmar_length": 500
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"spring-boot-configuration boundary ready\");\n    }\n}",
+      "description": "Read-only source viewer. Hosted execution is disabled until an isolated, verified enterprise Java runner is configured.",
+      "filename": "Main.java",
+      "id": "fe17253a-b5d5-487c-96f7-71419525a699",
+      "language": "java",
+      "lesson_id": "66330b48-86ac-4e59-842b-e73244559abc",
+      "position": 1,
+      "title": "Spring Boot Configuration example"
+    },
+    {
+      "code": "public final class ValidationExample { public static void main(String[] args) { System.out.println(\"validate -> Spring Boot Configuration\"); } }",
+      "description": "Reviewable Java example. Expected output: validate -> Spring Boot Configuration",
+      "filename": "Example02.java",
+      "id": "c32f87f0-67bc-4901-a0e2-42751779ae4c",
+      "language": "java",
+      "lesson_id": "66330b48-86ac-4e59-842b-e73244559abc",
+      "position": 2,
+      "title": "Spring Boot Configuration: Core Concepts validation"
+    },
+    {
+      "code": "public final class OperationsExample { public static void main(String[] args) { System.out.println(\"metrics=enabled; timeout=bounded; owner=assigned\"); } }",
+      "description": "Reviewable Java example. Expected output: metrics=enabled; timeout=bounded; owner=assigned",
+      "filename": "Example03.java",
+      "id": "721e6a1a-a155-45ac-98ff-01fcad36b20e",
+      "language": "java",
+      "lesson_id": "66330b48-86ac-4e59-842b-e73244559abc",
+      "position": 3,
+      "title": "Spring Boot Configuration: Core Concepts operations note"
+    }
+  ],
+  "content_en": "Introduction\nSpring Boot Configuration: Core Concepts introduces profiles, health, and startup validation; vocabulary, boundaries, and the Java design decision for Java 25 LTS enterprise services.\n\nLearning objectives\n- Explain profiles, health, and startup validation; vocabulary, boundaries, and the Java design decision and identify its boundary in a backend system.\n- Read and write maintainable Java with explicit failure and security boundaries.\n- Connect the example to tests, observability, and deployment decisions.\n\nPrerequisites\nComplete Module 13 and the previous lesson in this module.\n\nDetailed theory\nStudy vocabulary, boundaries, and the Java design decision for Spring Boot Configuration. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.\n\nArchitecture explanation\nPlace this responsibility behind a small application boundary. Keep domain decisions independent from HTTP, database drivers, cloud SDKs, and framework annotations where practical. Document the owner, data flow, failure modes, authorization rule, and operational signal before implementation.\n\nJava syntax and example\nrecord Observation(String module, String focus, boolean safe) {}\n\nComplete source code\n```java\npublic final class Example1401 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"spring-boot-fundamentals\", \"vocabulary-boundaries-and-the-java-design-decision\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output\nObservation[module=spring-boot-fundamentals, focus=vocabulary-boundaries-and-the-java-design-decision, safe=true]\n\nLine-by-line explanation\nThe class provides a runnable entry point. Local variables make the important state visible. The central statement demonstrates the lesson topic, and the final output is deterministic so a learner can compare behavior. In a real service, replace console output with a tested application boundary and structured logs.\n\nCommon mistakes\n- Coupling business rules directly to controllers or framework globals.\n- Retrying non-idempotent writes without an idempotency key.\n- Logging tokens, passwords, private payloads, or stack traces to users.\n- Using dependency versions without checking Java and framework compatibility.\n\nSecurity considerations\nValidate untrusted input, authorize every protected operation, use parameterized SQL, keep secrets outside source control, limit resources, and return redacted errors. Do not execute arbitrary student code inside the API process.\n\nBest practices\nUse constructor injection, immutable values, focused tests, explicit transactions, timeouts, metrics, trace correlation, dependency scanning, and documented Java 25 toolchains.\n\nPractical exercises\n- Easy: reproduce the example and document its boundary.\n- Medium: add validation and a failure test.\n- Advanced: design an adapter, integration test, metric, and security control for the same use case.\n\nQuiz\n1. Which boundary should own authorization? The protected application operation, enforced server-side.\n2. True or false: framework compatibility should be recorded and tested. True.\n3. What makes a retry safer? Idempotency or a reliable idempotency key.\n4. What must not appear in user-facing errors? Secrets, SQL, internal topology, and raw stack traces.\n\nSummary\nYou can now explain profiles, health, and startup validation; vocabulary, boundaries, and the Java design decision and evaluate its reliability, security, and operational consequences.\n\nNext lesson\nSpring Boot Configuration: Implementation Patterns\n",
+  "content_file": "lessons/14-spring-boot-configuration-core-concepts.json",
+  "content_mm": "Spring Boot Configuration: Core Concepts သည် profiles, health, and startup validation; vocabulary, boundaries, and the Java design decision ကို Java enterprise backend အတွင်း လေ့လာသည့် reviewable lesson ဖြစ်သည်။\n\nSpring Boot Configuration ၏ Core Concepts ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။\n\nJava example ကို compile/run လုပ်ပြီး validation၊ security၊ failure handling၊ testing နှင့် operational evidence ကို မှတ်တမ်းတင်ပါ။\n\n```java\npublic final class Example1401 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"spring-boot-fundamentals\", \"vocabulary-boundaries-and-the-java-design-decision\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output: Observation[module=spring-boot-fundamentals, focus=vocabulary-boundaries-and-the-java-design-decision, safe=true]",
+  "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+  "course_slug": "advanced-java",
+  "description": "Study vocabulary, boundaries, and the Java design decision for Spring Boot Configuration. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement profiles, health, and startup validation; vocabulary, boundaries, and the Java design decision with a failure case, focused test, and operations note.",
+      "description_mm": "Spring Boot Configuration ၏ Core Concepts ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။ failure case၊ focused test နှင့် operations note ထည့်ပြီး implement လုပ်ပါ။",
+      "difficulty": "advanced",
+      "id": "d6400dba-59df-4ca1-a511-e14abfd1c562",
+      "language": "java",
+      "lesson_id": "66330b48-86ac-4e59-842b-e73244559abc",
+      "slug": "advanced-java-m14-1-spring-boot-configuration-core-concepts",
+      "starter_code": "public final class Example1401 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"spring-boot-fundamentals\", \"vocabulary-boundaries-and-the-java-design-decision\", true);\n        System.out.println(value);\n    }\n}",
+      "tests": [],
+      "title": "Spring Boot Configuration: Core Concepts lab"
+    }
+  ],
+  "id": "66330b48-86ac-4e59-842b-e73244559abc",
+  "module_id": "aa80e36a-06a9-4e6d-bb86-473e9b5de115",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the architecture and security explanations, then retry missed concepts.",
+    "id": "37fd7aef-ea2c-444d-9195-cb5b557778f4",
+    "questions": [
+      {
+        "explanation": "Explicit boundaries and tests make enterprise behavior reviewable.",
+        "id": "428873ba-4a84-4b23-8433-830b497a9c3c",
+        "options": [
+          "Documented boundaries and tests",
+          "Global mutable state",
+          "Secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports profiles, health, and startup validation?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authentication identifies a caller; authorization checks permission.",
+        "id": "bd9f28d1-59f5-4140-9cd7-b718ae3515fc",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: authentication and authorization are the same check.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Prepared statements keep values separate from SQL instructions.",
+        "id": "6e3964b3-2424-4fdc-81a4-d389e0241622",
+        "options": [
+          "Prepared statements",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for user input?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A declared compatibility matrix prevents unreliable builds.",
+        "id": "a1116ab5-2a30-4ce0-8529-d3e1906a45c4",
+        "options": [
+          "Java and framework compatibility",
+          "Only its logo",
+          "No information"
+        ],
+        "position": 4,
+        "prompt": "What should be verified before using a framework dependency?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Spring Boot Configuration knowledge check"
+  },
+  "slug": "14-spring-boot-configuration-core-concepts",
+  "syntax_reference_ids": [],
+  "title": "Spring Boot Configuration: Core Concepts",
+  "translation": {
+    "english_available": true,
+    "english_length": 3680,
+    "myanmar_available": true,
+    "myanmar_length": 948
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass ModelEvidence:\n    metric: float\n    data_version: str\n    limitation: str\n\nevidence = ModelEvidence(0.0, \"synthetic-v1\", \"Educational example only\")\nprint(evidence)",
+      "description": "Synthetic-data ML example with explicit provenance and limitations. The Academy does not execute code.",
+      "filename": "lesson.py",
+      "id": "cacc0895-0eb2-4ab1-a4cc-754e30aba9e9",
+      "language": "python",
+      "lesson_id": "32f34ea1-79a3-4adf-ab5e-3d7bfe46583c",
+      "position": 1,
+      "title": "Random Forest & Ensemble Learning: Guided implementation — python example"
+    },
+    {
+      "code": "data_version: synthetic-v1\nseed: 42\nmetric: documented\nproduction_ready: false",
+      "description": "Synthetic-data ML example with explicit provenance and limitations. The Academy does not execute code.",
+      "filename": "experiment.yaml",
+      "id": "564822c6-9d65-4af9-936e-dae4cde20470",
+      "language": "yaml",
+      "lesson_id": "32f34ea1-79a3-4adf-ab5e-3d7bfe46583c",
+      "position": 2,
+      "title": "Random Forest & Ensemble Learning: Guided implementation — yaml example"
+    }
+  ],
+  "content_en": "# Random Forest & Ensemble Learning: Guided implementation\n\n## Introduction\nThis lesson develops a small, reproducible implementation using random forest & ensemble learning as part of a professional, reproducible ML engineering workflow.\n\n## Prerequisites\nComplete the earlier modules and use an isolated Python environment with recorded package versions and synthetic or approved public data.\n\n## Learning objectives\n- Explain a small, reproducible implementation using random forest & ensemble learning and its place in a production ML system.\n- Build a small, testable example with explicit data and evaluation boundaries.\n- Identify leakage, privacy, fairness, reliability, deployment, and rollback risks.\n\n## Detailed theory\nRandom Forest & Ensemble Learning: Guided implementation is useful only when the data contract, target or transformation, evaluation evidence, model version, operational owner, and limitations are explicit. Separate training, validation, and test evidence. A score, explanation, or health signal is evidence for a bounded question and does not guarantee safe real-world behavior.\n\n## Main workflow\nproblem -> approved data -> feature/target contract -> reproducible training -> evaluation -> review -> deployment -> monitoring -> rollback\n\n## Python example\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass ModelEvidence:\n    metric: float\n    data_version: str\n    limitation: str\n\nevidence = ModelEvidence(0.0, \"synthetic-v1\", \"Educational example only\")\nprint(evidence)\n```\n\n## Practical examples\n1. Reproduce the synthetic example with recorded Python and library versions.\n2. Change one input or parameter and predict the direction before running it.\n3. Add a schema, shape, metric, latency, or artifact-provenance assertion.\n\n## Expected output\nThe example should produce a small inspectable result related to a small, reproducible implementation using random forest & ensemble learning. Verify assumptions, shape, direction, and evidence rather than inventing a metric or claiming production readiness.\n\n## Evaluation and data notes\nRecord source, license, row meaning, feature and target definitions, split strategy, seed, package lock, metric, subgroup behavior, uncertainty, and known limitations. Keep private records and secrets out of notebooks, logs, artifacts, and examples.\n\n## Common mistakes\n- Tuning on the final test set or fitting preprocessing outside the training boundary.\n- Confusing correlation, feature importance, or model output with causation.\n- Ignoring drift, class imbalance, temporal ordering, privacy, or human oversight.\n- Loading untrusted artifacts or deploying without health checks and rollback evidence.\n\n## Security and responsible ML\nUse approved data, least privilege, redacted logs, signed or provenance-tracked artifacts, dependency review, input validation, authorization, and explicit human review for consequential decisions. Document intended use, prohibited use, fairness limits, and incident response.\n\n## Practical exercise\nDesign a synthetic random forest & ensemble learning experiment with a baseline, validation plan, failure cases, monitoring signal, model card entry, and rollback owner. Use placeholders only.\n\n## Mini project\nAdd the concept to a reproducible ML service or notebook. Include tests for data contracts, a task-appropriate metric, error analysis, an experiment record, and one limitation that would block production release.\n\n## Summary\nYou can now apply guided implementation to random forest & ensemble learning with reproducible evidence, responsible-use boundaries, and an operational recovery plan.\n",
+  "content_file": "lessons/21-random-forest-ensemble-learning-guided-implementation.json",
+  "content_mm": "Random Forest & Ensemble Learning: Guided implementation ကို a small, reproducible implementation using random forest & ensemble learning အဖြစ် လေ့လာပါမည်။ Data contract၊ evaluation၊ reproducibility၊ privacy၊ fairness၊ monitoring နှင့် rollback evidence များကို ရှင်းလင်းစွာ မှတ်တမ်းတင်ပြီး synthetic/approved data ဖြင့်သာ လေ့ကျင့်ပါ။ Platform သည် untrusted code သို့မဟုတ် model artifact ကို မ run ပါ။",
+  "course_id": "4ca523a8-98bc-41d5-8856-7c9c5e1d9d60",
+  "course_slug": "machine-learning",
+  "description": "a small, reproducible implementation using random forest & ensemble learning",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "32f34ea1-79a3-4adf-ab5e-3d7bfe46583c",
+  "module_id": "09dbd6d8-8540-4bb5-a626-d39df7e1d048",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review data contracts, evaluation evidence, responsible ML, and operations.",
+    "id": "7b6382e7-2f41-4a7f-a419-02db3ec3f63b",
+    "questions": [
+      {
+        "explanation": "Professional ML work makes evidence and operational ownership visible.",
+        "id": "0b6d300a-2891-469f-9c31-eb1d0b9576b2",
+        "options": [
+          "Data contract, evaluation, ownership, limitations, and recovery",
+          "Only the best score",
+          "A private credential in a notebook"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit in guided implementation?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Deployment also needs privacy, fairness, security, monitoring, authorization, and rollback evidence.",
+        "id": "1a562064-437e-4d50-8519-cdabc9f328f5",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a model metric alone proves that deployment is safe.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Reproducible experiments require recorded inputs and decisions.",
+        "id": "707ac5ec-c612-4d2c-a86c-e14fd80afc88",
+        "options": [
+          "Version data/code/environment, record seeds and metrics",
+          "Tune on the final test set",
+          "Hide the dataset source"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects reproducibility?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Random Forest & Ensemble Learning: Guided implementation knowledge check"
+  },
+  "slug": "21-random-forest-ensemble-learning-guided-implementation",
+  "syntax_reference_ids": [],
+  "title": "Random Forest & Ensemble Learning: Guided implementation",
+  "translation": {
+    "english_available": true,
+    "english_length": 3623,
+    "myanmar_available": true,
+    "myanmar_length": 401
+  }
+}

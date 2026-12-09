@@ -1,0 +1,119 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int values[] = {10, 20, 30};\n    printf(\"%d\\n\", values[1]);\n    return 0;\n}",
+      "description": "Read-only implementation. Use local compiler instructions; hosted arbitrary execution is disabled.",
+      "filename": "main.c",
+      "id": "262c34ab-2e86-4e74-a606-73f7c14ad969",
+      "language": "c",
+      "lesson_id": "d3252ec9-35a0-425a-8864-12900cf393d4",
+      "position": 1,
+      "title": "Memory Optimization — c"
+    },
+    {
+      "code": "#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> values{10, 20, 30};\n    std::cout << values.at(1) << '\\n';\n}",
+      "description": "Read-only implementation. Use local compiler instructions; hosted arbitrary execution is disabled.",
+      "filename": "main.cpp",
+      "id": "ab14cfd8-fd94-4590-9573-5ffedb4b5104",
+      "language": "cpp",
+      "lesson_id": "d3252ec9-35a0-425a-8864-12900cf393d4",
+      "position": 2,
+      "title": "Memory Optimization — cpp"
+    },
+    {
+      "code": "values = [10, 20, 30]\nprint(values[1])",
+      "description": "Read-only implementation. Use local compiler instructions; hosted arbitrary execution is disabled.",
+      "filename": "main.python",
+      "id": "58de069c-9013-4297-a30a-bb1321606ede",
+      "language": "python",
+      "lesson_id": "d3252ec9-35a0-425a-8864-12900cf393d4",
+      "position": 3,
+      "title": "Memory Optimization — python"
+    },
+    {
+      "code": "import java.util.List;\n\nclass Main {\n    public static void main(String[] args) {\n        var values = List.of(10, 20, 30);\n        System.out.println(values.get(1));\n    }\n}",
+      "description": "Read-only implementation. Use local compiler instructions; hosted arbitrary execution is disabled.",
+      "filename": "main.java",
+      "id": "21c6f421-9f82-4fa7-8a71-84b454f76b6f",
+      "language": "java",
+      "lesson_id": "d3252ec9-35a0-425a-8864-12900cf393d4",
+      "position": 4,
+      "title": "Memory Optimization — java"
+    }
+  ],
+  "content_en": "Introduction\nMemory Optimization introduces measurement and locality, representation, operations, and invariants through an inspectable, deterministic trace.\n\nLearning objectives\n- Define the structure, operations, and invariant for measurement and locality, representation, operations, and invariants.\n- Explain best, average, and worst-case behavior without overclaiming.\n- Compare safe implementations across C, C++, Python, and Java.\n\nPrerequisites\nComplete the earlier lessons in Module 34.\n\nData structure definition\nA data structure combines a representation, permitted operations, and invariants that must remain true after each operation.\n\nMemory or structure diagram\n`input -> representation -> operation -> new state`; ownership and references must be explicit for every mutable node or buffer.\n\nOperations and invariants\nState transitions are valid only when their preconditions hold. Record size, links, root/parent relationships, capacity, and empty-state behavior.\n\nStep-by-step visualization\nApply one operation at a time, capture the state before and after it, and check the invariant after each step. The course visualizer uses deterministic traces rather than decorative animation.\n\nPseudocode\n```text\ninspect state\nif operation precondition is false: report edge case\napply one mutation\ncheck invariant\nreport complexity\n```\n\nDetailed theory\nThis lesson applies measurement and locality, representation, operations, and invariants. Begin with the required operations, choose a representation, state the invariant, trace empty and boundary cases, then report time and auxiliary-space complexity. Compare language ownership and bounds behavior instead of comparing syntax alone.\n\nWorking implementations\n```python\nvalues = [3, 1, 2]\nvalues.sort()\nprint('measurement and locality, representation, operations, and invariants')\nprint(values)\n```\n\nExpected output\nThe example prints a deterministic result from a small in-memory input. Run each language locally with the documented compiler or interpreter.\n\nLine-by-line explanation\nThe declaration creates the representation, the operation changes or reads one state, and the final output exposes the result. Check the empty, singleton, duplicate, and boundary cases before generalizing.\n\nTime complexity\nState the operation-specific cost. Complexity depends on the representation and workload; an average-case claim is not a worst-case guarantee. Include auxiliary space separately from input storage.\n\nBest / average / worst cases\nBest case may stop early, average case depends on a stated model, and worst case must include the maximum valid input. Mention amortized analysis when occasional resizing or rebuilding occurs.\n\nCommon mistakes\n- Forgetting empty and singleton cases.\n- Updating one link or index without preserving the invariant.\n- Claiming O(1) for an operation that scans or shifts elements.\n- Confusing a reference/alias with an independent copy.\n\nBest practices\nUse bounds checks, explicit ownership, RAII or managed collections where appropriate, deterministic tests, and operation traces. Document the chosen complexity and its assumptions.\n\nSecurity considerations\nThe web lesson is read-only. Arbitrary C/C++/Python/Java code is not executed in FastAPI workers, and hidden production services are never exposed. Use isolated runners with resource limits before enabling execution.\n\nPractice exercises\n- Easy: trace the structure for three valid operations.\n- Medium: add an empty-state guard and state the resulting complexity.\n- Challenge: implement the same contract in two supported languages and compare memory ownership.\nHints: write the invariant first, then test the smallest and largest valid states.\nGuided solution: define -> trace -> mutate -> validate -> measure -> explain.\n\nQuiz\n1. What must remain true after a valid operation? The data structure invariant.\n2. True or false: average-case O(1) always means worst-case O(1). False.\n3. What should be tested first? Empty, singleton, boundary, and duplicate cases.\n4. Which language concern is especially explicit in C/C++? Allocation, ownership, and bounds safety.\n\nSummary\nYou can now reason about measurement and locality, representation, operations, and invariants, trace real state changes, and communicate complexity with its assumptions.\n\nNext lesson\nContinue to the next lesson in this module.\n",
+  "content_file": "lessons/35-memory-optimization.json",
+  "content_mm": "Memory Optimization ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nmeasurement and locality အတွက် state၊ invariant၊ edge case နှင့် complexity ကို လေ့လာပါမည်။",
+  "course_id": "65fd3b78-5cd9-4de2-afba-82f8ea20631e",
+  "course_slug": "data-structures",
+  "description": "This lesson applies measurement and locality, representation, operations, and invariants. Begin with the required operations, choose a representation, state the invariant, trace empty and boundary cases, then report time and auxiliary-space complexity. Compare language ownership and bounds behavior instead of comparing syntax alone.",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "d3252ec9-35a0-425a-8864-12900cf393d4",
+  "module_id": "0ad4365b-a590-4eee-8598-54e0ecdfd806",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the invariant and complexity notes, then retry missed concepts.",
+    "id": "719de38f-4eb7-4e71-a501-c86d5b7d523b",
+    "questions": [
+      {
+        "explanation": "An invariant describes the state that must remain valid.",
+        "id": "14784e4e-8bf9-457f-a0b2-38f153e9d4ff",
+        "options": [
+          "An invariant",
+          "Only a visual animation",
+          "An unbounded loop"
+        ],
+        "position": 1,
+        "prompt": "What is essential when implementing measurement and locality, representation, operations, and invariants?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Average and worst cases are different claims.",
+        "id": "669169bb-2120-43d9-9af4-4436b4d2300b",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: average-case complexity is automatically a worst-case guarantee.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Boundary tests expose missing preconditions and invalid indexing.",
+        "id": "4eac5d8c-043c-4ee1-800a-26e49c8d32f3",
+        "options": [
+          "Empty and boundary states",
+          "Only a typical state",
+          "No states"
+        ],
+        "position": 3,
+        "prompt": "Which edge cases should be tested?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Untrusted code requires a strongly isolated runner.",
+        "id": "1e7c7ea0-796a-400d-b310-28adc7613510",
+        "options": [
+          "Execute arbitrary student code",
+          "Display read-only code",
+          "Explain local commands"
+        ],
+        "position": 4,
+        "prompt": "What is unsafe to do in the API process?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Memory Optimization knowledge check"
+  },
+  "slug": "35-memory-optimization",
+  "syntax_reference_ids": [],
+  "title": "Memory Optimization",
+  "translation": {
+    "english_available": true,
+    "english_length": 4353,
+    "myanmar_available": true,
+    "myanmar_length": 157
+  }
+}

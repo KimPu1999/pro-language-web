@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <iostream>\n\nenum class Status { draft, published };\nint main() { Status status{Status::published}; if (status == Status::published) std::cout << \"Live\\n\"; }",
+      "description": "",
+      "filename": null,
+      "id": "437bdd1a-e1cd-4991-910c-8dfcfc104e88",
+      "language": "cpp",
+      "lesson_id": "58fc666d-8ac5-4ff6-9e95-962e23a0b07e",
+      "position": 1,
+      "title": "enum class for Named States — complete C++20 example"
+    }
+  ],
+  "content_en": "Introduction\nenum class for Named States introduces enumerations through a complete, deterministic C++20 example.\n\nLearning objectives\n- Explain the purpose of enumerations.\n- Read and modify a complete C++20 program.\n- Predict behavior before compiling and test the result safely.\n\nPrerequisites\nComplete the earlier lessons in Module 12.\n\nDetailed theory\nenum class provides scoped named values and avoids accidental implicit conversion to integers. In real software, this idea helps developers make behavior explicit, testable, and easier to maintain.\n\nSyntax and best practices\nenum class Name { first, second }; Name::first Prefer standard library types, const correctness, RAII, meaningful names, and compiler warnings.\n\nReal-world example\nThe example models a small, deterministic piece of a learning or application workflow so its output can be checked without relying on a particular machine.\n\nComplete C++20 example\n```cpp\n#include <iostream>\n\nenum class Status { draft, published };\nint main() { Status status{Status::published}; if (status == Status::published) std::cout << \"Live\\n\"; }\n```\n\nExpected output\n```text\nLive\n```\n\nLine-by-line explanation\nThe include lines provide the declarations used by the program. main owns the execution flow. Each declaration creates or names data, each expression performs one deliberate operation, and the output statement makes the result observable. Compile it, compare the output, and inspect the line that produced each value.\n\nCommon beginner mistakes\n- Confusing assignment with comparison or forgetting a semicolon.\n- Ignoring compiler warnings or assuming that compilation proves the logic is correct.\n- Using a dangling pointer, unchecked input, or an out-of-range index.\n- Copying a solution without first predicting and testing its behavior.\n\nModern C++ best practices\n- Prefer std::string, std::vector, const, references, algorithms, and RAII.\n- Keep ownership explicit and avoid manual new/delete in beginner application code.\n- Keep functions focused and validate input at a clear boundary.\n\nPractice exercises\n1. Build a small enumerations example, change one input, predict the output, and compile it with -std=c++20 -Wall -Wextra -Wpedantic. Then explain why the result is correct.\n2. Add one validation or edge-case test and record the expected output.\n3. Explain one design choice to a study partner.\n\nSummary\nYou can now explain enumerations, read its C++20 syntax, and verify a complete program.\n\nNext lesson\nContinue with the next lesson in the curriculum.\n\nMyanmar explanation\nenum class သည် named states များကို type-safe ဖြစ်စေသည်။\n",
+  "content_file": "lessons/13-enum-class-for-named-states.json",
+  "content_mm": "enum class for Named States အကြောင်းကို English theory နှင့်အတူ ပြန်လည်လေ့လာနိုင်ပါသည်။\n\nenum class သည် named states များကို type-safe ဖြစ်စေသည်။",
+  "course_id": "cebae785-285d-4d76-a189-e9a5347e0561",
+  "course_slug": "cpp-programming",
+  "description": "enum class provides scoped named values and avoids accidental implicit conversion to integers.",
+  "duration_minutes": 25,
+  "exercises": [],
+  "id": "58fc666d-8ac5-4ff6-9e95-962e23a0b07e",
+  "module_id": "0a03e3e4-17ef-4ef5-89ec-75f4c298c8c5",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Answer all questions, review the explanations, and retry after studying any missed concept.",
+    "id": "51a84e29-fd85-4d63-ac9d-2809236cea94",
+    "questions": [
+      {
+        "explanation": "The lesson defines the concept and demonstrates it in a complete program.",
+        "id": "283ac2cf-19bd-4698-9162-bf9715f96bc9",
+        "options": [
+          "Use enumerations deliberately",
+          "Ignore all types",
+          "Skip compilation"
+        ],
+        "position": 1,
+        "prompt": "What is the main idea of enumerations?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The standard and warning flags make the compiler check the intended language and common mistakes.",
+        "id": "2fd7658c-d5bb-4a45-84ae-bd35f7e499f4",
+        "options": [
+          "c++ -std=c++20 -Wall -Wextra -Wpedantic",
+          "run-cpp-now",
+          "c++ --delete"
+        ],
+        "position": 2,
+        "prompt": "Which command enables the course's C++20 warning flags?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Testing an additional case helps reveal assumptions and boundary mistakes.",
+        "id": "b75de95c-03a5-448d-86bd-8f899ae3708d",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: enum class for Named States should be tested with more than one input or state.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "enum class for Named States knowledge check"
+  },
+  "slug": "13-enum-class-for-named-states",
+  "syntax_reference_ids": [],
+  "title": "enum class for Named States",
+  "translation": {
+    "english_available": true,
+    "english_length": 2607,
+    "myanmar_available": true,
+    "myanmar_length": 145
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "# Build and inspect the production bundle\nnpm run build\nnpm run start\n# Keep secrets in the platform secret manager and expose health metrics safely.",
+      "description": "Safe Next.js example with placeholders and synthetic data; the Academy does not execute arbitrary code.",
+      "filename": "production-checklist.sh",
+      "id": "14b62a50-4bae-4c98-ace3-ff26c0d2b42c",
+      "language": "bash",
+      "lesson_id": "4b14ca71-5317-4cfe-84f0-f886ae9c3cc4",
+      "position": 1,
+      "title": "Monitoring, Debugging & Architecture: Professional project — bash example"
+    },
+    {
+      "code": "Verify route output, status, accessibility, authorization, cache behavior, and error states.",
+      "description": "Safe Next.js example with placeholders and synthetic data; the Academy does not execute arbitrary code.",
+      "filename": "verification.txt",
+      "id": "fe548a76-3fd9-4402-af64-a7144fc6f903",
+      "language": "text",
+      "lesson_id": "4b14ca71-5317-4cfe-84f0-f886ae9c3cc4",
+      "position": 2,
+      "title": "Monitoring, Debugging & Architecture: Professional project — text example"
+    }
+  ],
+  "content_en": "# Monitoring, Debugging & Architecture: Professional project\n\n## Introduction\nThis lesson develops a portfolio-ready Next.js project applying monitoring, debugging & architecture through a safe, reproducible Next.js App Router workflow.\n\n## Learning objectives\n- Explain the route, component, data, rendering, or production boundary involved.\n- Implement a typed workflow with explicit loading, error, empty, and authorization states.\n- Verify behavior with accessibility, performance, security, and test evidence.\n\n## Prerequisites\nComplete Module 1 and the earlier Next.js lessons. Use a local disposable project or the Academy's predefined simulation; never place real credentials in examples.\n\n## Core architecture\nbrowser -> App Router -> server/client component boundary -> server action or route handler -> FastAPI/database -> rendered accessible UI\n\n## Detailed theory\nA portfolio-ready next.js project applying monitoring, debugging & architecture requires deliberate separation between browser capabilities and server responsibilities. TypeScript communicates compile-time contracts but cannot validate untrusted JSON. A rendered page is not proof of authorization, cache freshness, accessibility, or production readiness. Decide data ownership, invalidation, error behavior, and security at each boundary.\n\n## TypeScript/TSX example\n```bash\n# Build and inspect the production bundle\nnpm run build\nnpm run start\n# Keep secrets in the platform secret manager and expose health metrics safely.\n```\n\n## Step-by-step implementation\n1. Identify the URL, layout, component, and server boundary involved.\n2. Define a narrow TypeScript contract and validate external data at runtime.\n3. Keep credentials and privileged database/API calls on the server.\n4. Add interactive client code only for state, events, or browser APIs.\n5. Verify loading, error, not-found, empty, keyboard, responsive, and authorization behavior.\n\n## Expected result\nThe example should produce a small, inspectable UI or server response related to a portfolio-ready Next.js project applying monitoring, debugging & architecture. Exact behavior varies by Next.js version and API data; verify route output, status codes, cache behavior, and accessible names rather than assuming success.\n\n## Common mistakes\n- Adding `use client` to a whole route when only one control needs interactivity.\n- Exposing secrets through public environment variables or serialized props.\n- Trusting a client-supplied user ID, role, locale, or redirect target.\n- Omitting loading, error, not-found, empty, keyboard, or mobile states.\n- Treating a successful build as proof of runtime authorization and observability.\n\n## Troubleshooting\nCheck route segment names, server/client imports, serializable props, environment loading, network status, cache and revalidation settings, runtime validation errors, browser console output, and server logs. Reproduce with synthetic data and the smallest route or component.\n\n## Security, performance, and accessibility\nUse server-side authorization on every protected request, signed sessions, CSRF protections where applicable, input validation, safe redirects, secret managers, CSP, rate limits, cache discipline, optimized images/fonts, semantic HTML, keyboard support, focus states, and automated checks. Measure before changing rendering or caching strategy.\n\n## Practical exercise\nDesign a disposable monitoring, debugging & architecture workflow with a typed contract, route/component boundary, expected UI or HTTP result, loading/error state, security control, accessibility check, performance signal, and test case.\n\n## Mini project\nBuild a professional course dashboard with App Router layouts, dynamic routes, server-side API integration, client search, authentication and RBAC, responsive accessible UI, tests, SEO, monitoring, and deployment configuration.\n\n## Summary\nYou can now apply professional project to monitoring, debugging & architecture with explicit full-stack boundaries, verified UI behavior, and production safeguards.\n",
+  "content_file": "lessons/38-monitoring-debugging-architecture-professional-project.json",
+  "content_mm": "Monitoring, Debugging & Architecture: Professional project\n\nဤသင်ခန်းစာတွင် a portfolio-ready Next.js project applying monitoring, debugging & architecture ကို Next.js App Router၊ React၊ TypeScript၊ server/client boundary၊ API၊ security၊ performance နှင့် accessibility များဖြင့် လက်တွေ့လေ့လာမည်။ External data ကို runtime validate လုပ်ပြီး protected request တိုင်းတွင် server-side authorization ပြုလုပ်ပါ။\n\nလေ့ကျင့်ခန်း\nMonitoring, Debugging & Architecture အတွက် typed contract၊ route/component boundary၊ loading/error state၊ security control၊ accessibility check နှင့် test case ပါသော project workflow တစ်ခုရေးပါ။\n\nPlatform သည် arbitrary TypeScript/TSX ကို production host ပေါ်တွင် execute မလုပ်ပါ။",
+  "course_id": "2aae0ba2-a7ba-492c-8d46-c3c6437e431a",
+  "course_slug": "next-js",
+  "description": "a portfolio-ready Next.js project applying monitoring, debugging & architecture",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "4b14ca71-5317-4cfe-84f0-f886ae9c3cc4",
+  "module_id": "af44a91f-7db5-42d9-a3dc-adf379c92ed4",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review route boundaries, rendering, validation, authorization, accessibility, and deployment.",
+    "id": "27c449d9-2f03-40f8-8b40-85885f5aba4d",
+    "questions": [
+      {
+        "explanation": "Reliable Next.js work makes full-stack boundaries visible.",
+        "id": "0d4dbcd7-e3b6-47f9-bc85-b4113c204e06",
+        "options": [
+          "Route/data boundary, validation, authorization, UI states, and verification",
+          "Only the page color",
+          "A credential in client props"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before implementing professional project?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "External data needs runtime validation.",
+        "id": "92e86b07-0f9f-4267-9dc8-d181a591bf0f",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a TypeScript type validates untrusted JSON at runtime.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "The server remains the security boundary.",
+        "id": "db70a2a3-fcd4-4e87-8a9e-617f20193016",
+        "options": [
+          "Server-side authorization and keeping secrets out of client bundles",
+          "Trusting a client role",
+          "Putting tokens in public environment variables"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a Next.js full-stack route?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Rendering and caching are product and operational decisions.",
+        "id": "6470c56b-5fe6-4019-b370-8af404e97dad",
+        "options": [
+          "After measuring freshness, latency, correctness, and workload needs",
+          "Automatically for every route",
+          "Without testing production behavior"
+        ],
+        "position": 4,
+        "prompt": "When should rendering or caching strategy change?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Monitoring, Debugging & Architecture: Professional project knowledge check"
+  },
+  "slug": "38-monitoring-debugging-architecture-professional-project",
+  "syntax_reference_ids": [],
+  "title": "Monitoring, Debugging & Architecture: Professional project",
+  "translation": {
+    "english_available": true,
+    "english_length": 4035,
+    "myanmar_available": true,
+    "myanmar_length": 699
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "def solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))",
+      "description": "Runnable read-only example. Expected output: [1, 2, 3]",
+      "filename": "example_1.py",
+      "id": "edce1c82-f778-42ce-9dad-8f5f8704652c",
+      "language": "python",
+      "lesson_id": "c3bc36bf-5bed-46d8-93ad-028fd351317f",
+      "position": 1,
+      "title": "Project Architecture: Worked Implementation — primary implementation"
+    },
+    {
+      "code": "values = []\nprint('empty input ->', values)",
+      "description": "Runnable read-only example. Expected output: empty input -> []",
+      "filename": "example_2.py",
+      "id": "c3ba7875-f995-42af-a2d9-9c51b48d11c4",
+      "language": "python",
+      "lesson_id": "c3bc36bf-5bed-46d8-93ad-028fd351317f",
+      "position": 2,
+      "title": "Project Architecture: Worked Implementation — edge case"
+    },
+    {
+      "code": "n = 1000\nprint('state transitions are bounded by n =', n)",
+      "description": "Runnable read-only example. Expected output: state transitions are bounded by n = 1000",
+      "filename": "example_3.py",
+      "id": "94c935eb-2208-4c82-b8c2-17ac29327703",
+      "language": "python",
+      "lesson_id": "c3bc36bf-5bed-46d8-93ad-028fd351317f",
+      "position": 3,
+      "title": "Project Architecture: Worked Implementation — complexity check"
+    }
+  ],
+  "content_en": "Introduction\nProject Architecture: Worked Implementation introduces algorithmic systems; translate the idea into a testable Python implementation through a deterministic algorithm trace.\n\nLearning objectives\n- State the problem, inputs, outputs, constraints, and correctness condition.\n- Write pseudocode and preserve an invariant while implementing algorithmic systems; translate the idea into a testable Python implementation.\n- Explain correctness, edge cases, and time and space complexity.\n\nPrerequisites\nComplete Module 39 and the preceding lesson in this module.\n\nProblem statement\nGiven a valid input and the stated constraints, apply algorithmic systems; translate the idea into a testable Python implementation and return a result without changing the contract.\n\nInput and output examples\nInput: [5, 1, 4, 2], target=4\nOutput: a valid index or ordered result.\n\nConstraints\nState input size, ordering, duplicate behavior, numeric range, and whether mutation is allowed before implementation.\n\nComplete theory\nFor Project Architecture, translate the idea into a testable Python implementation. Start with the contract and constraint range, identify the state that changes, and choose a representation that makes the invariant visible. Compare the baseline with the optimized approach before claiming a complexity improvement.\n\nPseudocode\n```text\nread input and constraints\ninitialize state and invariant\nrepeat while the search/work condition holds\n  apply one valid transition\nreturn the postcondition\n```\n\nFlowchart\n`start -> validate assumptions -> process one state -> condition? -> next state / return -> end`\n\nInteractive visualization\nUse `/courses/algorithms/visualizer` to step through deterministic search and sorting traces. The visual state represents the actual values and operation counters; it is not a decorative animation.\n\nWorking implementations\n```python\ndef solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))\n```\n\nExpected output\nThe sample produces deterministic output. Run equivalent examples locally with the documented compiler or interpreter; hosted arbitrary execution is disabled.\n\nLine-by-line explanation\nThe input establishes the state, each loop transition reduces or advances the remaining work, and the return value satisfies the postcondition. Check the first, last, empty, duplicate, and already-solved cases.\n\nCorrectness explanation\nThe invariant is true before the first iteration, preserved by every transition, and strong enough at termination to prove the result. If the algorithm uses recursion, prove the base case and that each call moves toward it.\n\nTime complexity\nState best, average, and worst cases separately. Use O notation for growth, identify amortized assumptions, and do not call an average-case bound a guaranteed worst-case bound.\n\nSpace complexity\nReport auxiliary memory separately from input storage, including recursion depth, queues, temporary arrays, and graph metadata.\n\nEdge cases\nEmpty input, one element, duplicate values, already sorted input, reverse order, missing target, maximum constraint, and invalid assumptions must be tested explicitly.\n\nCommon mistakes\n- Applying binary search to unsorted data.\n- Using a loop without a progress or termination argument.\n- Ignoring integer overflow or midpoint calculation in C/C++.\n- Reporting only a typical case and omitting worst-case behavior.\n\nBest practices\nKeep pseudocode and implementation aligned, use bounds checks, test a trusted reference, document stability and mutation, and make complexity assumptions visible.\n\nSecurity considerations\nThe platform displays read-only code. It does not compile or execute arbitrary C/C++/Python/Java in FastAPI workers and does not expose hidden answers in the client bundle.\n\nPractice exercises\n- Easy: trace the algorithm on a three-element input.\n- Medium: add an empty and duplicate case with a written invariant.\n- Challenge: implement the same contract in two supported languages and compare complexity.\nHint: write the postcondition before optimizing.\nGuided solution: formalize -> trace -> implement -> prove -> test -> measure.\n\nQuiz\n1. What should be written before code? Problem contract, constraints, and invariant.\n2. True or false: average-case O(n) is automatically worst-case O(n). False.\n3. What does a correctness proof establish? That the implementation satisfies the stated contract.\n4. What is unsafe without an isolated runner? Executing arbitrary student code.\n\nSummary\nYou can now explain algorithmic systems; translate the idea into a testable Python implementation, trace its real state transitions, and justify correctness and complexity.\n\nNext lesson\nProject Architecture: Correctness and Complexity\n",
+  "content_file": "lessons/40-project-architecture-worked-implementation.json",
+  "content_mm": "Project Architecture: Worked Implementation သည် algorithmic systems; translate the idea into a testable Python implementation ကို algorithm design အဖြစ် လေ့လာသည့် lesson ဖြစ်သည်။\n\nProject Architecture ၏ Worked Implementation တွင် algorithmic systems ကို contract၊ invariant၊ correctness၊ complexity နှင့် edge case များဖြင့် လေ့လာပါမည်။\n\n```python\ndef solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))\n```\n\nမျှော်မှန်း output: [1, 2, 3]",
+  "course_id": "05078316-e071-4821-b8f8-e1a5614c4993",
+  "course_slug": "algorithms",
+  "description": "For Project Architecture, translate the idea into a testable Python implementation. Start with the contract and constraint range, identify the state that changes, and choose a representation that makes the invariant visible. Compare the baseline with the optimized approach before claiming a complexity improvement.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement algorithmic systems; translate the idea into a testable Python implementation; include a contract, invariant, correctness note, complexity analysis, and boundary tests.",
+      "description_mm": "Project Architecture ၏ Worked Implementation တွင် algorithmic systems ကို contract၊ invariant၊ correctness၊ complexity နှင့် edge case များဖြင့် လေ့လာပါမည်။ contract၊ invariant၊ correctness၊ complexity နှင့် boundary test များ ထည့်ပါ။",
+      "difficulty": "advanced",
+      "id": "464a3330-452a-4a1d-8019-4b10f52e231e",
+      "language": "python",
+      "lesson_id": "c3bc36bf-5bed-46d8-93ad-028fd351317f",
+      "slug": "algorithms-m40-2-project-architecture-worked-implementation",
+      "starter_code": "def solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))",
+      "tests": [],
+      "title": "Project Architecture: Worked Implementation lab"
+    }
+  ],
+  "id": "c3bc36bf-5bed-46d8-93ad-028fd351317f",
+  "module_id": "62b42e81-4221-42a7-9613-4887a33439b2",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the contract, invariant, correctness proof, complexity, and edge cases before retrying.",
+    "id": "891e1bad-d299-43bf-b5f3-172f045986f8",
+    "questions": [
+      {
+        "explanation": "The contract defines behavior and the invariant supports correctness.",
+        "id": "c19e5e4a-4fc6-4bc4-a0ac-62505cce68b6",
+        "options": [
+          "A contract and invariant",
+          "Only a screenshot",
+          "An unbounded loop"
+        ],
+        "position": 1,
+        "prompt": "Which artifact best clarifies algorithmic systems; translate the idea into a testable Python implementation?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "They describe different input distributions or guarantees.",
+        "id": "1dc11d88-2a9b-44e5-8802-5f0b7105cc35",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a worst-case claim can be replaced by an average-case claim.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Edge cases reveal incorrect assumptions and bounds.",
+        "id": "b72931e6-62a7-4ebe-8455-143de36b54f3",
+        "options": [
+          "Empty and maximum valid input",
+          "Only one typical input",
+          "No edge cases"
+        ],
+        "position": 3,
+        "prompt": "Which case should be tested?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Process, network, filesystem, and resource isolation are required.",
+        "id": "04b5e3d3-3432-423b-911e-afa63eebd682",
+        "options": [
+          "A strongly isolated runner",
+          "The API worker",
+          "The browser with secrets"
+        ],
+        "position": 4,
+        "prompt": "Where should untrusted code execute?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Project Architecture: Worked Implementation knowledge check"
+  },
+  "slug": "40-project-architecture-worked-implementation",
+  "syntax_reference_ids": [],
+  "title": "Project Architecture: Worked Implementation",
+  "translation": {
+    "english_available": true,
+    "english_length": 4833,
+    "myanmar_available": true,
+    "myanmar_length": 570
+  }
+}

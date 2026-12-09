@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\nclass Health(BaseModel):\n    status: str\n\napp = FastAPI()\n\n@app.get('/health', response_model=Health)\ndef health() -> Health:\n    return Health(status='ok')",
+      "description": "Read-only FastAPI example. Use a disposable local Python project; the platform does not execute it.",
+      "filename": "main.py",
+      "id": "aafb66e2-4d4e-4124-9241-9ead936bb3d0",
+      "language": "python",
+      "lesson_id": "daeadd7e-0f52-478b-be22-edf0a54e7d5c",
+      "position": 1,
+      "title": "Monitoring & Observability: Foundations — python example"
+    },
+    {
+      "code": "{\n  \"openapi\": \"3.1.0\",\n  \"info\": {\"title\": \"Learning API\", \"version\": \"1.0.0\"}\n}",
+      "description": "Read-only FastAPI example. Use a disposable local Python project; the platform does not execute it.",
+      "filename": "openapi.json",
+      "id": "d26387a8-cb51-4a19-bcd9-95d0a63bd6b0",
+      "language": "json",
+      "lesson_id": "daeadd7e-0f52-478b-be22-edf0a54e7d5c",
+      "position": 2,
+      "title": "Monitoring & Observability: Foundations — json example"
+    }
+  ],
+  "content_en": "# Monitoring & Observability: Foundations\n\n## Introduction\nThis lesson covers monitoring & observability, contracts, boundaries, and core concepts through a production-minded FastAPI workflow.\n\n## Learning objectives\n- Explain the ASGI, routing, validation, data, or deployment boundary.\n- Build a small typed and testable API example.\n- Identify authentication, authorization, privacy, observability, and recovery risks.\n\n## Prerequisites\nComplete the earlier FastAPI modules and use a disposable local Python environment with pinned dependencies.\n\n## Request architecture\nClient -> ASGI server -> FastAPI route -> dependencies -> Pydantic validation -> service/data boundary -> response model\n\n## Detailed theory\nThis lesson applies monitoring & observability, contracts, boundaries, and core concepts. Keep route handlers thin, declare typed input and output contracts, validate before data access, enforce authorization at the service boundary, and return deliberate status codes. Treat network, file, JSON, and database input as untrusted.\n\n## Python example\n```python\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel\n\nclass Health(BaseModel):\n    status: str\n\napp = FastAPI()\n\n@app.get('/health', response_model=Health)\ndef health() -> Health:\n    return Health(status='ok')\n```\n\n## OpenAPI contract example\n```json\n{\n  \"openapi\": \"3.1.0\",\n  \"info\": {\"title\": \"Learning API\", \"version\": \"1.0.0\"}\n}\n```\n\n## Expected output\nA local authorized request returns a typed JSON response or a structured validation error. CodeMaster Academy displays examples and never executes learner FastAPI code.\n\n## Line-by-line explanation\nThe application declares a response model, the route returns a value matching that contract, and FastAPI serializes the result. A real feature must add its own database policy, permission checks, tests, timeout behavior, and safe error boundary.\n\n## Troubleshooting\nCheck the Python version, active virtual environment, import path, dependency versions, request method/path/body, and the first useful traceback frame. Redact tokens, cookies, passwords, and personal data from logs.\n\n## Security considerations\nUse parameterized queries, secure password hashing, server-side authorization, bounded pagination, rate limits, safe cookies, CSRF defenses for cookie-authenticated browser flows, generic public errors, and environment-based secrets. Never execute user code or create an unrestricted URL proxy.\n\n## Practice exercise\nCreate a local FastAPI route for monitoring & observability, contracts, boundaries, and core concepts. Define Pydantic input/output models, validate one invalid input, add a focused TestClient test, document the permission boundary, and define cleanup or rollback behavior.\n\n## Common mistakes\n- Confusing validation with authentication or authorization.\n- Returning ORM objects with private fields through a broad response model.\n- Blocking the event loop with synchronous heavy work inside an async handler.\n- Logging authorization headers or returning tracebacks publicly.\n\n## Best practices\nUse typed settings, dependency overrides in tests, bounded queries, response models, structured redacted logs, health checks, explicit timeouts, and reproducible deployment artifacts.\n\n## Summary\nYou can now apply monitoring & observability, contracts, boundaries, and core concepts as a typed, testable FastAPI backend boundary.\n",
+  "content_file": "lessons/37-monitoring-observability-foundations.json",
+  "content_mm": "Monitoring & Observability: Foundations ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nmonitoring & observability အတွက် routing၊ Pydantic validation၊ security၊ testing နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။",
+  "course_id": "9fa60474-4191-4d2a-8fa7-2bfaf5531682",
+  "course_slug": "fastapi",
+  "description": "This lesson applies monitoring & observability, contracts, boundaries, and core concepts. Keep route handlers thin, declare typed input and output contracts, validate before data access, enforce authorization at the service boundary, and return deliberate status codes. Treat network, file, JSON, and database input as untrusted.",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "daeadd7e-0f52-478b-be22-edf0a54e7d5c",
+  "module_id": "fb58391f-e78c-4be0-81af-4f00539a446a",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review typed contracts, validation, authorization, errors, observability, and delivery.",
+    "id": "52577876-ecbd-492f-a621-9d8ecd15bdb6",
+    "questions": [
+      {
+        "explanation": "A clear API contract makes behavior and trust boundaries reviewable.",
+        "id": "b95089cb-dd2c-4e66-866a-d34a8bb78bd2",
+        "options": [
+          "Input, output, validation, and authorization",
+          "Only a frontend label",
+          "A shared database password"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing monitoring & observability, contracts, boundaries, and core concepts?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A valid input may still belong to a user who lacks permission.",
+        "id": "b2509dbb-d40a-4bf7-9e77-d800e6ab3e2a",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: validation automatically grants authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Explicit output and safe errors reduce accidental disclosure.",
+        "id": "717e1c0f-c427-4d7b-a68c-9f13f6233c7a",
+        "options": [
+          "Use response models and safe error boundaries",
+          "Return tracebacks publicly",
+          "Trust client-supplied owner_id"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a production FastAPI endpoint?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Monitoring & Observability: Foundations knowledge check"
+  },
+  "slug": "37-monitoring-observability-foundations",
+  "syntax_reference_ids": [],
+  "title": "Monitoring & Observability: Foundations",
+  "translation": {
+    "english_available": true,
+    "english_length": 3388,
+    "myanmar_available": true,
+    "myanmar_length": 249
+  }
+}

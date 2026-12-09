@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "public final class Example3302 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"database-optimization\", \"a-complete-java-implementation-with-a-testable-seam\", true);\n        System.out.println(value);\n    }\n}",
+      "description": "Reviewable Java example. Expected output: Observation[module=database-optimization, focus=a-complete-java-implementation-with-a-testable-seam, safe=true]",
+      "filename": "Example01.java",
+      "id": "5942c01e-61d6-469d-9044-7b8eadbe5e48",
+      "language": "java",
+      "lesson_id": "a8f70aa6-6e1b-4b73-a24c-3ee108694f1b",
+      "position": 1,
+      "title": "Database Query Optimization: Implementation Patterns complete source"
+    },
+    {
+      "code": "public final class ValidationExample { public static void main(String[] args) { System.out.println(\"validate -> Database Query Optimization\"); } }",
+      "description": "Reviewable Java example. Expected output: validate -> Database Query Optimization",
+      "filename": "Example02.java",
+      "id": "fa3fc079-0a18-4d95-a0f7-df7e0719a13e",
+      "language": "java",
+      "lesson_id": "a8f70aa6-6e1b-4b73-a24c-3ee108694f1b",
+      "position": 2,
+      "title": "Database Query Optimization: Implementation Patterns validation"
+    },
+    {
+      "code": "public final class OperationsExample { public static void main(String[] args) { System.out.println(\"metrics=enabled; timeout=bounded; owner=assigned\"); } }",
+      "description": "Reviewable Java example. Expected output: metrics=enabled; timeout=bounded; owner=assigned",
+      "filename": "Example03.java",
+      "id": "7a4e781c-f7a7-4aff-abc9-4e72c7440515",
+      "language": "java",
+      "lesson_id": "a8f70aa6-6e1b-4b73-a24c-3ee108694f1b",
+      "position": 3,
+      "title": "Database Query Optimization: Implementation Patterns operations note"
+    }
+  ],
+  "content_en": "Introduction\nDatabase Query Optimization: Implementation Patterns introduces indexes and measured query plans; a complete Java implementation with a testable seam for Java 25 LTS enterprise services.\n\nLearning objectives\n- Explain indexes and measured query plans; a complete Java implementation with a testable seam and identify its boundary in a backend system.\n- Read and write maintainable Java with explicit failure and security boundaries.\n- Connect the example to tests, observability, and deployment decisions.\n\nPrerequisites\nComplete Module 32 and the previous lesson in this module.\n\nDetailed theory\nStudy a complete Java implementation with a testable seam for Database Query Optimization. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.\n\nArchitecture explanation\nPlace this responsibility behind a small application boundary. Keep domain decisions independent from HTTP, database drivers, cloud SDKs, and framework annotations where practical. Document the owner, data flow, failure modes, authorization rule, and operational signal before implementation.\n\nJava syntax and example\nrecord Observation(String module, String focus, boolean safe) {}\n\nComplete source code\n```java\npublic final class Example3302 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"database-optimization\", \"a-complete-java-implementation-with-a-testable-seam\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output\nObservation[module=database-optimization, focus=a-complete-java-implementation-with-a-testable-seam, safe=true]\n\nLine-by-line explanation\nThe class provides a runnable entry point. Local variables make the important state visible. The central statement demonstrates the lesson topic, and the final output is deterministic so a learner can compare behavior. In a real service, replace console output with a tested application boundary and structured logs.\n\nCommon mistakes\n- Coupling business rules directly to controllers or framework globals.\n- Retrying non-idempotent writes without an idempotency key.\n- Logging tokens, passwords, private payloads, or stack traces to users.\n- Using dependency versions without checking Java and framework compatibility.\n\nSecurity considerations\nValidate untrusted input, authorize every protected operation, use parameterized SQL, keep secrets outside source control, limit resources, and return redacted errors. Do not execute arbitrary student code inside the API process.\n\nBest practices\nUse constructor injection, immutable values, focused tests, explicit transactions, timeouts, metrics, trace correlation, dependency scanning, and documented Java 25 toolchains.\n\nPractical exercises\n- Easy: reproduce the example and document its boundary.\n- Medium: add validation and a failure test.\n- Advanced: design an adapter, integration test, metric, and security control for the same use case.\n\nQuiz\n1. Which boundary should own authorization? The protected application operation, enforced server-side.\n2. True or false: framework compatibility should be recorded and tested. True.\n3. What makes a retry safer? Idempotency or a reliable idempotency key.\n4. What must not appear in user-facing errors? Secrets, SQL, internal topology, and raw stack traces.\n\nSummary\nYou can now explain indexes and measured query plans; a complete Java implementation with a testable seam and evaluate its reliability, security, and operational consequences.\n\nNext lesson\nDatabase Query Optimization: Failure, Security, and Operations\n",
+  "content_file": "lessons/33-database-query-optimization-implementation-patterns.json",
+  "content_mm": "Database Query Optimization: Implementation Patterns သည် indexes and measured query plans; a complete Java implementation with a testable seam ကို Java enterprise backend အတွင်း လေ့လာသည့် reviewable lesson ဖြစ်သည်။\n\nDatabase Query Optimization ၏ Implementation Patterns ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။\n\nJava example ကို compile/run လုပ်ပြီး validation၊ security၊ failure handling၊ testing နှင့် operational evidence ကို မှတ်တမ်းတင်ပါ။\n\n```java\npublic final class Example3302 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"database-optimization\", \"a-complete-java-implementation-with-a-testable-seam\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output: Observation[module=database-optimization, focus=a-complete-java-implementation-with-a-testable-seam, safe=true]",
+  "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+  "course_slug": "advanced-java",
+  "description": "Study a complete Java implementation with a testable seam for Database Query Optimization. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement indexes and measured query plans; a complete Java implementation with a testable seam with a failure case, focused test, and operations note.",
+      "description_mm": "Database Query Optimization ၏ Implementation Patterns ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။ failure case၊ focused test နှင့် operations note ထည့်ပြီး implement လုပ်ပါ။",
+      "difficulty": "advanced",
+      "id": "533adc1d-af77-476e-a09a-60fb7b38eb58",
+      "language": "java",
+      "lesson_id": "a8f70aa6-6e1b-4b73-a24c-3ee108694f1b",
+      "slug": "advanced-java-m33-2-database-query-optimization-implementation-patterns",
+      "starter_code": "public final class Example3302 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"database-optimization\", \"a-complete-java-implementation-with-a-testable-seam\", true);\n        System.out.println(value);\n    }\n}",
+      "tests": [],
+      "title": "Database Query Optimization: Implementation Patterns lab"
+    }
+  ],
+  "id": "a8f70aa6-6e1b-4b73-a24c-3ee108694f1b",
+  "module_id": "5dc7a0cc-a60c-49ab-9780-46b398b365e4",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the boundary, failure behavior, security control, and evidence before retrying.",
+    "id": "29139636-05c9-42e3-a815-fdd022c93b22",
+    "questions": [
+      {
+        "explanation": "Explicit boundaries and tests make enterprise behavior reviewable.",
+        "id": "c09a3d98-593b-437e-acb1-f80ffd1f4c07",
+        "options": [
+          "Documented boundaries and tests",
+          "Global mutable state",
+          "Secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports indexes and measured query plans; a complete Java implementation with a testable seam?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authentication identifies a caller; authorization checks permission.",
+        "id": "666f7997-0d18-457f-a044-28cc2ae936e6",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: authentication and authorization are the same check.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Prepared statements keep values separate from SQL instructions.",
+        "id": "3d8c1a1e-387c-40fe-9360-de401d11dda9",
+        "options": [
+          "Prepared statements",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for user input?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A declared compatibility matrix prevents unreliable builds.",
+        "id": "446095d0-0138-43a6-9329-492faa083809",
+        "options": [
+          "Java and framework compatibility",
+          "Only its logo",
+          "No information"
+        ],
+        "position": 4,
+        "prompt": "What should be verified before using a framework dependency?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Database Query Optimization: Implementation Patterns assessment"
+  },
+  "slug": "33-database-query-optimization-implementation-patterns",
+  "syntax_reference_ids": [],
+  "title": "Database Query Optimization: Implementation Patterns",
+  "translation": {
+    "english_available": true,
+    "english_length": 3674,
+    "myanmar_available": true,
+    "myanmar_length": 959
+  }
+}

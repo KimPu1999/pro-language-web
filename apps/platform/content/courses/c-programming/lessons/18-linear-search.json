@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int values[] = {4, 8, 15};\n    int target = 8;\n    int found = 0;\n    for (size_t i = 0; i < 3; i++) if (values[i] == target) found = 1;\n    printf(\"found=%d\\n\", found);\n    return 0;\n}",
+      "description": "Expected output:\nfound=1\n\nLine-by-line explanation:\nThe loop finds target at index 1 and records a successful match.",
+      "filename": "main.c",
+      "id": "fadfd8d7-3281-4739-8551-c72045c92f33",
+      "language": "c",
+      "lesson_id": "aff2a1db-2b01-492c-8ea9-347232228d9d",
+      "position": 1,
+      "title": "Linear Search — complete example"
+    }
+  ],
+  "content_en": "Introduction\nAn algorithm is a repeatable procedure. Linear search checks each array element from left to right until it finds the target or reaches the length. Its worst-case work grows proportionally with the number of elements, commonly described as O(n).\n\nLearning objectives\n- Explain linear search using correct C terminology.\n- Read, modify, compile, and test a complete portable C11 program.\n- Predict output and identify a boundary or failure case.\n\nPrerequisites\nComplete the earlier lessons in Module 18 and use a compiler with -std=c11 -Wall -Wextra -Wpedantic.\n\nDetailed theory and syntax\nAn algorithm is a repeatable procedure. Linear search checks each array element from left to right until it finds the target or reaches the length. Its worst-case work grows proportionally with the number of elements, commonly described as O(n).\n\nThe syntax in this lesson is shown by the complete program below. Prefer explicit names, checked return values, bounded storage, and one responsibility per function.\n\nComplete C example\n```c\n#include <stdio.h>\n\nint main(void) {\n    int values[] = {4, 8, 15};\n    int target = 8;\n    int found = 0;\n    for (size_t i = 0; i < 3; i++) if (values[i] == target) found = 1;\n    printf(\"found=%d\\n\", found);\n    return 0;\n}\n```\n\nExpected output\n```text\nfound=1\n```\n\nLine-by-line explanation\nThe loop finds target at index 1 and records a successful match. The include lines declare the standard operations used by the example; main controls execution; each statement has a deliberate role; and return 0 reports success.\n\nCommon beginner mistakes\n- Ignoring compiler warnings or changing many lines before retesting.\n- Using an object outside its lifetime or outside an array's valid bounds.\n- Assuming input, allocation, or file operations cannot fail.\n- Copying an example without explaining its assumptions and expected output.\n\nPractice exercises\n1. Re-type and compile the example, then change one input or constant and predict the new output.\n2. Explain the boundary or failure case implied by linear search and write a test for it.\n3. Add one clear comment explaining why the program is safe and rerun the strict compiler command.\n\nMyanmar explanation\nLinear search သည် element တစ်ခုချင်းစီကို အစမှ အဆုံး စစ်ပြီး target ရှာသည်။ Input အရွယ်အစားကြီးလာလျှင် လုပ်ဆောင်ရမည့်အလုပ်လည်း ကြီးလာသည်။\n\nSummary\nYou practiced linear search with a complete C example, expected output, testing guidance, and a safety-focused explanation.\n\nNext lesson\nSelection Sort and Invariants\n",
+  "content_file": "lessons/18-linear-search.json",
+  "content_mm": "Linear search သည် element တစ်ခုချင်းစီကို အစမှ အဆုံး စစ်ပြီး target ရှာသည်။ Input အရွယ်အစားကြီးလာလျှင် လုပ်ဆောင်ရမည့်အလုပ်လည်း ကြီးလာသည်။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "An algorithm is a repeatable procedure. Linear search checks each array element from left to right until it finds the target or reaches the length. Its worst-case work grows proportionally with the number of elements, commonly described as ",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "aff2a1db-2b01-492c-8ea9-347232228d9d",
+  "module_id": "cb8bdaec-512d-4968-bd6b-e14ebbfe3282",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the answer explanations and compile the example again before retrying.",
+    "id": "1175f641-0098-49eb-b376-884f2c7f1dab",
+    "questions": [
+      {
+        "explanation": "searching a bounded array is the focus of this lesson.",
+        "id": "ae6d0d89-0645-449d-ba49-89778bdfea10",
+        "options": [
+          "searching a bounded array",
+          "Returning the first element without checking it",
+          "Ignoring program output"
+        ],
+        "position": 1,
+        "prompt": "Which idea is central to linear search?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is shown before the program runs so it can be checked after compilation.",
+        "id": "92d9eaec-0f80-40ea-8b2b-417ba89fbaf6",
+        "options": [
+          "found=1",
+          "No output",
+          "A compiler command"
+        ],
+        "position": 2,
+        "prompt": "What does this lesson's example print?",
+        "question_type": "code_output"
+      },
+      {
+        "explanation": "Warnings provide useful feedback while learning and maintaining C code.",
+        "id": "2dd475f1-7dca-4dda-a4af-94c30fc54c1f",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: The example should be compiled with warnings enabled.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Module 18 review: Linear Search"
+  },
+  "slug": "18-linear-search",
+  "syntax_reference_ids": [],
+  "title": "Linear Search",
+  "translation": {
+    "english_available": true,
+    "english_length": 2515,
+    "myanmar_available": true,
+    "myanmar_length": 137
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "from django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'frontend-api-boundaries-csrf-cors-and-deployment-contracts-concepts-and-boundaries', 'status': 'ok'})",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "views.py",
+      "id": "b3189f3f-b4ea-484e-b1a0-f5c38bc388d9",
+      "language": "python",
+      "lesson_id": "6db3ec9d-6fa5-41e0-84d5-a7d336232ea9",
+      "position": 1,
+      "title": "React & Django Integration: Foundations — python example"
+    },
+    {
+      "code": "<h1>{{ status }}</h1>\n<!-- Render only escaped, validated context. -->",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "health.html",
+      "id": "d6f1f6ac-7811-4b7b-add2-6ef4367ca58b",
+      "language": "html",
+      "lesson_id": "6db3ec9d-6fa5-41e0-84d5-a7d336232ea9",
+      "position": 2,
+      "title": "React & Django Integration: Foundations — html example"
+    }
+  ],
+  "content_en": "# React & Django Integration: Foundations\n\n## Introduction\nThis lesson covers frontend API boundaries, CSRF, CORS, and deployment contracts, concepts, and boundaries in a production-minded Django application.\n\n## Learning objectives\n- Explain the framework boundary and its trade-offs.\n- Build a small, testable example with explicit validation.\n- Identify authorization, privacy, deployment, and recovery concerns.\n\n## Prerequisites\nComplete the earlier Django modules and use an isolated project with pinned dependencies.\n\n## Detailed theory\nFrontend api boundaries, csrf, cors, and deployment contracts, concepts, and boundaries requires a clear contract between the request, application code, database or external service, and response. Keep server-side decisions authoritative, validate untrusted input, and document failure behavior before adding complexity.\n\n## Code example\n```python\nfrom django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'frontend-api-boundaries-csrf-cors-and-deployment-contracts-concepts-and-boundaries', 'status': 'ok'})\n```\n\n## Expected output\nAn authorized local request returns a small JSON health response with synthetic lesson metadata. This platform does not execute learner code.\n\n## Line-by-line explanation\nThe view receives a request, performs one bounded deterministic operation, and returns a response. In a real application, add authentication and authorization where the resource is protected, then test success and failure paths.\n\n## Practical exercise\nCreate a local Django app for frontend API boundaries, CSRF, CORS, and deployment contracts, concepts, and boundaries, write a request test, and document its input, output, validation, permission boundary, and cleanup steps.\n\n## Testing and troubleshooting\nRun `python manage.py check` and focused tests first. Inspect the first traceback line in project code, verify settings and URL names, and reproduce one failure at a time.\n\n## Security considerations\nUse CSRF protection, auto-escaping, secure cookies, least privilege, bounded queries, redacted logs, environment-based secrets, and server-side authorization. Never expose credentials or personal data in examples.\n\n## Best practices\nKeep the feature small, make errors deliberate, pin dependencies, add observability, and document rollback or recovery before deployment.\n\n## Summary\nYou can now apply frontend API boundaries, CSRF, CORS, and deployment contracts, concepts, and boundaries with an explicit Django contract and a reviewable test plan.\n",
+  "content_file": "lessons/26-react-django-integration-foundations.json",
+  "content_mm": "React & Django Integration: Foundations ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nfrontend API boundaries, CSRF, CORS, and deployment contracts အတွက် validation၊ authorization၊ testing နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "Review frontend API boundaries, CSRF, CORS, and deployment contracts, concepts, and boundaries with a safe Django boundary.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "6db3ec9d-6fa5-41e0-84d5-a7d336232ea9",
+  "module_id": "c612922f-0453-44cb-b2a1-e1a71a344ef5",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review contracts, validation, authorization, testing, and operations.",
+    "id": "0a40fa02-2641-4737-ab1b-21705a004a02",
+    "questions": [
+      {
+        "explanation": "A clear contract makes behavior and trust boundaries reviewable.",
+        "id": "e176e6ad-b763-41f0-aae8-2dfd25b7effe",
+        "options": [
+          "Input, output, validation, and authorization",
+          "Only the button color",
+          "A shared root password"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing frontend API boundaries, CSRF, CORS, and deployment contracts, concepts, and boundaries?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "534f130d-0c07-459a-a00b-4df80dd296a5",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden UI control is server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "The system check framework catches many configuration problems early.",
+        "id": "4951b5bd-4f1e-43e8-988b-3ea0535b447e",
+        "options": [
+          "python manage.py check",
+          "python manage.py expose-secrets",
+          "python manage.py skip-tests"
+        ],
+        "position": 3,
+        "prompt": "Which command checks a Django project configuration?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "React & Django Integration: Foundations knowledge check"
+  },
+  "slug": "26-react-django-integration-foundations",
+  "syntax_reference_ids": [],
+  "title": "React & Django Integration: Foundations",
+  "translation": {
+    "english_available": true,
+    "english_length": 2542,
+    "myanmar_available": true,
+    "myanmar_length": 271
+  }
+}

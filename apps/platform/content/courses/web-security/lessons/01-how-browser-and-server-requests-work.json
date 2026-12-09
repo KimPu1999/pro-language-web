@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "curl -I https://example.invalid # Inspect only an approved endpoint",
+      "description": "Defensive example for an authorized local environment; the Academy does not execute it.",
+      "filename": "bash",
+      "id": "33579dca-5886-4c50-9b77-681bbaac9b3c",
+      "language": "bash",
+      "lesson_id": "96e08bb1-722b-42b0-998f-8381d434f374",
+      "position": 1,
+      "title": "How Browser and Server Requests Work example"
+    },
+    {
+      "code": "Verify scope/authorization, trust boundary, root cause, server-side fix, positive/negative/regression tests, safe logs, dependencies, monitoring, and residual risk.",
+      "description": "Defensive web security verification checklist.",
+      "filename": "verification.txt",
+      "id": "904be286-73f8-4a6a-9104-0045fb952e6b",
+      "language": "text",
+      "lesson_id": "96e08bb1-722b-42b0-998f-8381d434f374",
+      "position": 2,
+      "title": "How Browser and Server Requests Work verification"
+    }
+  ],
+  "content_en": "Introduction\nHow Browser and Server Requests Work introduces HTTP methods, headers, cookies, origins, and responses through authorized defensive practice.\n\nLearning objectives\n- Explain HTTP methods, headers, cookies, origins, and responses and its place in a secure web architecture.\n- Identify trust boundaries, root causes, and safe remediation.\n- Keep all testing inside an authorized local training environment.\n\nPrerequisites\nComplete Module 1 lesson 1 first.\n\nSecurity architecture explanation\nbrowser -> TLS/HTTP boundary -> application/API -> authorization -> data store -> audit and monitoring\n\nDetailed theory\nA browser sends a request containing a method, URL, headers, and sometimes a body. The server returns a status, headers, and content. Cookies, origins, redirects, caching, and content types affect security. In the Academy, use simulated examples or your own local application.\n\nSafe code and command examples\ncurl -I https://example.invalid # Inspect only an approved endpoint\n\nExpected results\nUse the local simulator or a disposable training app. Expected output should show the security decision, validation result, or remediation state; do not test public websites.\n\nRoot cause analysis\nDescribe which trust boundary failed, what the attacker-controlled input or identity could influence, why existing controls were insufficient, and which server-side control closes the gap.\n\nSecure implementation\nUse allowlists and context-aware encoding, parameterized database queries, server-side authorization, secure cookies, safe errors, secret managers, dependency updates, and regression tests.\n\nCommon mistakes\n- Treating client-side checks or hidden buttons as authorization.\n- Testing public targets without written permission.\n- Logging passwords, tokens, or sensitive request bodies.\n- Copying exploit payloads without understanding scope and remediation.\n\nTroubleshooting\nConfirm the local app, test account, scope, browser origin, request method, server logs, and expected security policy. Minimize reproduction and remove sensitive evidence before sharing.\n\nBest practices\n- Define scope and rules of engagement before testing.\n- Use least privilege, secure defaults, defense in depth, and threat modeling.\n- Fix root causes and add a regression test after each finding.\n\nPrevention and remediation\nReview the secure code path, validate on the server, authorize the requested object/action, encode output for its context, rotate or revoke secrets, and monitor the outcome.\n\nSecurity and ethics\nThe Academy does not scan external targets, execute arbitrary student code, access host filesystems, or collect credentials. Practice only on local or explicitly authorized environments.\n\nHands-on exercise\nLabel a sample login request and response, then identify which values are sensitive and why.\n\nQuiz\nHTTP request တွင် ဘာတွေပါနိုင်သနည်း?\nOptions: Method, URL, headers, and an optional body | Only a password | A database connection\nCorrect answer: Method, URL, headers, and an optional body\nExplanation: Understanding the request boundary enables secure validation.\n\nMini project\nCreate a local feature threat model, document one safe reproduction, implement a defensive fix, add a regression test, and write a remediation report. Do not target any public system.\n\nSummary\nYou can now approach web security as authorized risk reduction: scope, evidence, root cause, remediation, and verification.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nBrowser သည် method၊ URL၊ headers နှင့် body ပါသော request ပို့ပြီး server က status၊ headers နှင့် content ပြန်ပေးသည်။ Cookie၊ origin နှင့် redirect များက security ကို သက်ရောက်သည်။\n\nSafety note\nExamples are defensive and predefined. Never use them to test systems without explicit authorization.\n",
+  "content_file": "lessons/01-how-browser-and-server-requests-work.json",
+  "content_mm": "How Browser and Server Requests Work\n\nBrowser သည် method၊ URL၊ headers နှင့် body ပါသော request ပို့ပြီး server က status၊ headers နှင့် content ပြန်ပေးသည်။ Cookie၊ origin နှင့် redirect များက security ကို သက်ရောက်သည်။\n\nလေ့ကျင့်ခန်း\nLabel a sample login request and response, then identify which values are sensitive and why.",
+  "course_id": "2f675a75-782c-4747-9e7a-d0c8b4cc1494",
+  "course_slug": "web-security",
+  "description": "HTTP methods, headers, cookies, origins, and responses",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "96e08bb1-722b-42b0-998f-8381d434f374",
+  "module_id": "c9190612-5bb1-465b-8fd4-68dcfbe8aa8c",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review authorization, root cause, remediation, and safe testing boundaries before retrying.",
+    "id": "343ac94a-aa85-4731-988e-b4ae11117ab6",
+    "questions": [
+      {
+        "explanation": "Understanding the request boundary enables secure validation.",
+        "id": "89ce8fa2-ae3c-4274-95da-120209707329",
+        "options": [
+          "Method, URL, headers, and an optional body",
+          "Only a password",
+          "A database connection"
+        ],
+        "position": 1,
+        "prompt": "HTTP request တွင် ဘာတွေပါနိုင်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Practice is limited to local or explicitly authorized environments.",
+        "id": "285af4c6-1a09-43c7-ba33-761f18c24af3",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy authorizes testing public websites by default.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Server-side remediation and verification provide durable protection.",
+        "id": "732440ea-ea28-4afd-a659-86f689fcef6d",
+        "options": [
+          "Fix the root cause and add a regression test",
+          "Hide the button only",
+          "Publish a credential"
+        ],
+        "position": 3,
+        "prompt": "Which response best closes a web security finding?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Security work needs authorized, scoped, reproducible, and operational evidence.",
+        "id": "c381d2d6-a83d-483a-a2ca-d5eaca5b8870",
+        "options": [
+          "Authorized scope, threat model, root-cause fix, regression tests, monitoring, and rollback evidence",
+          "Only a scanner screenshot",
+          "A public target list"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional web security release?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "How Browser and Server Requests Work knowledge check"
+  },
+  "slug": "01-how-browser-and-server-requests-work",
+  "syntax_reference_ids": [],
+  "title": "How Browser and Server Requests Work",
+  "translation": {
+    "english_available": true,
+    "english_length": 3789,
+    "myanmar_available": true,
+    "myanmar_length": 324
+  }
+}

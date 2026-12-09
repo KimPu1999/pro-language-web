@@ -1,0 +1,90 @@
+{
+  "code_examples": [
+    {
+      "code": "from django.http import HttpResponse\n\ndef home(request):\n    return HttpResponse(\"CodeMaster Academy\")",
+      "description": "Expected output: A browser request to / returns: CodeMaster Academy\n\nRead-only example. Run it in your local, isolated Django project.",
+      "filename": "learning/views.py",
+      "id": "0e8befa2-c630-4cb0-91ac-8d58c4942194",
+      "language": "python",
+      "lesson_id": "8775523d-c028-4265-af23-229d489c2ba2",
+      "position": 1,
+      "title": "What Django Is and Why It Exists example"
+    }
+  ],
+  "content_en": "Introduction\nWhat Django Is and Why It Exists introduces Django's purpose, batteries-included design, and request-driven web applications and places it in a production-minded Django workflow.\n\nLearning objectives\n- Explain Django's purpose, batteries-included design, and request-driven web applications in your own words.\n- Build and inspect the smallest useful Django example.\n- Identify the security and operational boundary involved.\n\nPrerequisites\nNo Django experience is required; basic Python and terminal familiarity are helpful.\n\nDjango architecture explanation\nDjango is a Python web framework for building maintainable server-rendered sites and APIs. It provides conventions for URLs, views, templates, models, forms, authentication, security middleware, and administration. The framework does not remove design decisions: a production application still needs clear boundaries, validation, tests, observability, and safe deployment.\n\nStep-by-step example\n1. Activate the project virtual environment.\n2. Create or open the file shown below.\n3. Run the command or request described in Expected output.\n4. Change one small value and observe the result.\n\nFile path and code\n```text\nlearning/views.py\n```\n```python\nfrom django.http import HttpResponse\n\ndef home(request):\n    return HttpResponse(\"CodeMaster Academy\")\n```\n\nCommands\nUse the project environment and run `python manage.py check` before starting the development server. Never paste real credentials into examples.\n\nExpected output\nA browser request to / returns: CodeMaster Academy\n\nCode explanation\nThe example keeps one responsibility per step: inputs enter through a framework boundary, application code makes an explicit decision, and Django returns a response. Read errors from the first traceback line that points to your code.\n\nCommon errors\n- Running a command outside the activated virtual environment.\n- Using the wrong project folder or forgetting to add an app to settings.\n- Hardcoding secrets, disabling validation, or trusting browser-supplied values.\n\nTroubleshooting\nRun `python manage.py check`, read the complete traceback, verify the current working directory, and compare the URL, view, template, and settings names character by character. Fix one cause at a time.\n\nBest practices\n- Keep configuration environment-specific and use named URLs.\n- Add focused tests for status codes, permissions, and important output.\n- Prefer small cohesive apps and explicit service boundaries.\n\nSecurity considerations\nUse CSRF protection for state-changing browser forms, Django's auto-escaping for template output, secure session/cookie settings in production, and server-side authorization for every protected record.\n\nHands-on exercise\nIn your notes, compare a Django view with a normal Python function. Identify its input, response, and the URL that should call it.\n\nMini project\nExtend the example into a tiny Course Welcome page with a named URL, a view, a template, one deterministic test, and a short README explaining the request flow. Do not add login or external integrations until the basics are verified.\n\nSummary\nYou can now explain Django's purpose, batteries-included design, and request-driven web applications and verify it with a small repeatable example.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\n\n## Detailed theory\nDjango is a Python web framework for building maintainable server-rendered sites and APIs. It provides conventions for URLs, views, templates, models, forms, authentication, security middleware, and administration. The framework does not remove design decisions: a production application still needs clear boundaries, validation, tests, observability, and safe deployment.\n\n## Core concepts\nThe request boundary, explicit validation, and server-side authorization are the core concepts for this lesson.\n\n## Syntax and usage\n```python\nfrom django.http import HttpResponse\n\ndef home(request):\n    return HttpResponse(\"CodeMaster Academy\")\n```\n\n## Expected output\nA browser request to / returns: CodeMaster Academy\n\n## Line-by-line explanation\nRead the imports and declarations first, then trace the request or command into the application call, and finally compare the returned response with the expected output. Change one value at a time and rerun the focused check.\n\n## Common mistakes\n- Skipping the virtual environment or using the wrong project directory.\n- Trusting client input or putting secrets in a tutorial example.\n\n## Best practices\n- Use named routes, focused tests, explicit validation, and secure defaults.\n- Keep the example small and record the expected behavior before changing it.\n\n## Practical exercises\nIn your notes, compare a Django view with a normal Python function. Identify its input, response, and the URL that should call it.\n\n## Homework\nExtend the example with one focused test and document the input, output, and security boundary.\n\n## Related references\n- Django documentation: https://docs.djangoproject.com/\n- Django security topics: https://docs.djangoproject.com/en/stable/topics/security/\n\n## Key takeaways\nThe example is a starting point for a production-minded Django workflow; verify behavior with tests before adding complexity.\n",
+  "content_file": "lessons/01-what-django-is-and-why-it-exists.json",
+  "content_mm": "What Django Is and Why It Exists\n\nDjango သည် Python ဖြင့် maintainable website နှင့် API များတည်ဆောက်ရန် အသုံးပြုသော web framework ဖြစ်သည်။ URL၊ view၊ template၊ model၊ form၊ authentication နှင့် security middleware များအတွက် အဆင်သင့်စနစ်များ ပေးထားသော်လည်း validation၊ testing နှင့် secure deployment ကို developer က စီမံရမည်။\n\nလေ့ကျင့်ခန်း\nIn your notes, compare a Django view with a normal Python function. Identify its input, response, and the URL that should call it.\n\n## အသေးစိတ်သီအိုရီ\nDjango သည် Python ဖြင့် maintainable website နှင့် API များတည်ဆောက်ရန် အသုံးပြုသော web framework ဖြစ်သည်။ URL၊ view၊ template၊ model၊ form၊ authentication နှင့် security middleware များအတွက် အဆင်သင့်စနစ်များ ပေးထားသော်လည်း validation၊ testing နှင့် secure deployment ကို developer က စီမံရမည်။\n\n## လက်တွေ့လေ့ကျင့်ခန်း\nIn your notes, compare a Django view with a normal Python function. Identify its input, response, and the URL that should call it.\n\n## အိမ်စာ\nဥပမာကို focused test တစ်ခုဖြင့် စစ်ပြီး input၊ output နှင့် security boundary ကို မှတ်တမ်းတင်ပါ။\n\n## ဆက်စပ်ရည်ညွှန်းချက်\nDjango documentation နှင့် Django security topics ကို project version နှင့် ကိုက်ညီအောင် ပြန်လည်ဖတ်ပါ။\n",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "Django's purpose, batteries-included design, and request-driven web applications",
+  "duration_minutes": 35,
+  "exercises": [
+    {
+      "description_en": "In your notes, compare a Django view with a normal Python function. Identify its input, response, and the URL that should call it.",
+      "description_mm": "Django သည် Python ဖြင့် maintainable website နှင့် API များတည်ဆောက်ရန် အသုံးပြုသော web framework ဖြစ်သည်။ URL၊ view၊ template၊ model၊ form၊ authentication နှင့် security middleware များအတွက် အဆင်သင့်စနစ်များ ပေးထားသော်လည်း validation၊ testing နှင့် secure deployment ကို developer က စီမံရမည်။ ကို isolated Django project ထဲတွင် လက်တွေ့လေ့ကျင့်ပါ။",
+      "difficulty": "beginner",
+      "id": "21797b69-6431-4c6f-ac62-e53ed5351d69",
+      "language": "python",
+      "lesson_id": "8775523d-c028-4265-af23-229d489c2ba2",
+      "slug": "django-01-what-django-is-and-why-it-exists-practice",
+      "starter_code": "# Implement the exercise in an isolated Django project.\n",
+      "tests": [],
+      "title": "What Django Is and Why It Exists practice"
+    }
+  ],
+  "id": "8775523d-c028-4265-af23-229d489c2ba2",
+  "module_id": "c591cc1e-68cc-4a45-851a-351538d3a4ac",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the lesson, then retry to reinforce the request flow and security boundaries.",
+    "id": "a8f22f5a-bfce-4f40-a1be-7cb774ff2e92",
+    "questions": [
+      {
+        "explanation": "Django supplies conventions and reusable web components around Python.",
+        "id": "23cd4869-b2c7-46d1-a8be-6f1cc6d9bef8",
+        "options": [
+          "Building maintainable web applications",
+          "Compiling C programs",
+          "Editing images"
+        ],
+        "position": 1,
+        "prompt": "What problem does Django primarily solve?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Applications still need explicit validation at every trust boundary.",
+        "id": "b10c1d9a-b0cf-4d65-ad7c-63fb8dc58d60",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: Django removes the need for input validation.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "A view receives the request and returns an HTTP response.",
+        "id": "c71d59e1-0e2a-484b-8fc9-91c0f00ade9c",
+        "options": [
+          "request",
+          "database_password",
+          "package-lock"
+        ],
+        "position": 3,
+        "prompt": "Which object commonly receives an HTTP request in a Django view?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "What Django Is and Why It Exists knowledge check"
+  },
+  "slug": "01-what-django-is-and-why-it-exists",
+  "syntax_reference_ids": [],
+  "title": "What Django Is and Why It Exists",
+  "translation": {
+    "english_available": true,
+    "english_length": 5193,
+    "myanmar_available": true,
+    "myanmar_length": 1175
+  }
+}

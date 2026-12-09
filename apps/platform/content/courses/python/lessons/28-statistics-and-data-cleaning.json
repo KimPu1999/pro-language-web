@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Result:\n    value: str\n\nprint(Result('safe Python example'))",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "main.py",
+      "id": "4c7c6c51-de54-47f4-b75d-eee84d47eed6",
+      "language": "python",
+      "lesson_id": "a8363937-1199-434b-bfdb-7bba4600460f",
+      "position": 1,
+      "title": "Statistics and Data Cleaning — python example"
+    },
+    {
+      "code": "Verify inputs, return types, normal and error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "verification.txt",
+      "id": "4ab62727-b6ee-45bb-9a4e-ea69500c5c37",
+      "language": "text",
+      "lesson_id": "a8363937-1199-434b-bfdb-7bba4600460f",
+      "position": 2,
+      "title": "Statistics and Data Cleaning — text example"
+    },
+    {
+      "code": "Verify inputs, output, error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python verification checklist with synthetic data.",
+      "filename": "verification.txt",
+      "id": "fbae7bbc-eddb-4adf-a28f-8e3bbda0b078",
+      "language": "text",
+      "lesson_id": "a8363937-1199-434b-bfdb-7bba4600460f",
+      "position": 2,
+      "title": "Statistics and Data Cleaning verification"
+    }
+  ],
+  "content_en": "Introduction\nStatistics and Data Cleaning introduces safe analysis inputs through a deterministic Modern Python 3 example.\n\nLearning objectives\n- Explain safe analysis inputs in your own words.\n- Write readable Python and predict its behavior.\n- Validate inputs and identify the correct failure boundary.\n\nPrerequisites\nComplete the earlier lessons in Module 27.\n\nDetailed theory\nThis lesson explains safe analysis inputs and shows how it supports a reliable Python program. Python's standard library provides strong building blocks, but production code still needs explicit validation, tests, dependency control, and secure handling of files, network data, and credentials.\n\nPython syntax\nUse the Python feature deliberately: safe analysis inputs.\n\nCode example\n```python\nvalues = [10, 20, 30]\nprint(sum(values) / len(values))\n```\n\nExpected output\nRun the example locally with Python 3. The example is deterministic where it prints output; filesystem, network, and browser examples require the matching local environment and should be reviewed before execution.\n\nLine-by-line explanation\nThe imports provide only the APIs used by the example. The declarations establish input or state, the central expression performs one focused operation, and the final statement exposes a result. Read the traceback from the exception type to the source line when behavior differs.\n\nCommon mistakes\n- Mixing tabs and spaces or using a variable before assigning it.\n- Mutating shared data unexpectedly or assuming input has the correct type.\n- Catching every exception and hiding the real failure.\n- Opening files, building SQL, or calling APIs without safe boundaries.\n\nBest practices\nUse four-space indentation, type hints where helpful, context managers for resources, parameterized SQL, explicit exception handling, environment-based configuration, tests, and small functions. Never put private credentials in source code.\n\nPractice exercises\n- Easy: reproduce the example and change one input.\n- Medium: validate a bad input and return a useful error.\n- Challenge: refactor the behavior into a tested function with a type hint.\nHints: identify inputs, transformations, outputs, and failure cases first.\nGuided solution: implement the smallest valid function, test the normal path, test an invalid path, then connect it to files or services.\n\nSummary\nYou can now explain safe analysis inputs, write modern Python, predict output, and choose safer boundaries for real programs.\n\nNext lesson\nContinue with the next lesson.\n\nMyanmar explanation\nဒီ lesson တွင် Python feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။\n",
+  "content_file": "lessons/28-statistics-and-data-cleaning.json",
+  "content_mm": "Statistics and Data Cleaning ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nဒီ lesson တွင် Python feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။",
+  "course_id": "53caa9ca-7dbb-41b0-baeb-0741012cd77a",
+  "course_slug": "python",
+  "description": "a readable implementation with validation and tests for data analysis foundations",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "a8363937-1199-434b-bfdb-7bba4600460f",
+  "module_id": "3b3b3042-2e61-40b7-bb5c-d831ca805222",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanations and retry after studying missed concepts.",
+    "id": "aab470c5-882f-4244-ad71-68be741ef7fd",
+    "questions": [
+      {
+        "explanation": "Clear boundaries and validation make Python programs easier to test and maintain.",
+        "id": "7360b60e-20a4-43af-9834-bbe9e61f55f5",
+        "options": [
+          "Use explicit validation and readable Python",
+          "Catch every error silently",
+          "Put secrets in source code"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports Data Analysis Foundations?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Indentation defines blocks in Python.",
+        "id": "4b3a9acc-ae60-4213-9372-074f7fd1a7f8",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: indentation is part of Python syntax.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Parameterized queries keep values separate from SQL instructions.",
+        "id": "1ddbdd92-4779-4ee1-ba42-ffaf8ea11cc8",
+        "options": [
+          "Use parameterized queries",
+          "Build SQL with string concatenation",
+          "Trust every input"
+        ],
+        "position": 3,
+        "prompt": "Which pattern is recommended for database values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Explicit error handling gives users and maintainers useful information.",
+        "id": "ca775b25-f675-464a-993d-662a58a6f731",
+        "options": [
+          "Handle them explicitly",
+          "Hide every exception",
+          "Ignore the traceback"
+        ],
+        "position": 4,
+        "prompt": "What should a reliable program do with expected failures?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Statistics and Data Cleaning knowledge check"
+  },
+  "slug": "28-statistics-and-data-cleaning",
+  "syntax_reference_ids": [],
+  "title": "Statistics and Data Cleaning",
+  "translation": {
+    "english_available": true,
+    "english_length": 2610,
+    "myanmar_available": true,
+    "myanmar_length": 152
+  }
+}

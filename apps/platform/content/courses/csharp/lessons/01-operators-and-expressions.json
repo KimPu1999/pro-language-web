@@ -1,0 +1,89 @@
+{
+  "code_examples": [
+    {
+      "code": "decimal subtotal = 12.50m;\ndecimal tax = 0.05m;\ndecimal total = subtotal * (1 + tax);\nConsole.WriteLine(total.ToString(\"F2\"));",
+      "description": "Read-only C# example. Use a local supported .NET SDK; hosted arbitrary execution is disabled.",
+      "filename": "Program.cs",
+      "id": "5d044338-8570-4d89-801a-42cb9f7ffcea",
+      "language": "csharp",
+      "lesson_id": "54f6aab2-da8b-4a14-8dbd-4e19cbfa9dbe",
+      "position": 1,
+      "title": "Operators and Expressions example"
+    }
+  ],
+  "content_en": "Introduction\nOperators and Expressions introduces typed evaluation and predictable calculations using modern C# and a supported .NET SDK.\n\nLearning objectives\n- Explain typed evaluation and predictable calculations and identify its compile-time or runtime boundary.\n- Read and write C# with nullable awareness, explicit contracts, and safe failures.\n- Connect the example to APIs, databases, testing, security, and deployment choices.\n\nPrerequisites\nBasic programming and a terminal. Use a supported .NET SDK.\n\nChosen compatibility\nUse a supported .NET SDK documented by the project, enable nullable analysis and analyzers, and declare the target framework in the .csproj. Verify the exact SDK, ASP.NET Core, EF Core, and database-provider versions before running framework examples.\n\nDetailed theory\nUse the type that matches the domain: decimal is often appropriate for monetary values, while double is useful for many measurements. Parenthesize business calculations and avoid implicit narrowing conversions that conceal loss of precision.\n\nC# syntax\ndecimal total = subtotal * (1 + tax);\n\nWorking code example\n```csharp\ndecimal subtotal = 12.50m;\ndecimal tax = 0.05m;\ndecimal total = subtotal * (1 + tax);\nConsole.WriteLine(total.ToString(\"F2\"));\n```\n\nExpected output\nRun the example with `dotnet run` in a local project using the documented SDK. The shown input produces deterministic output.\n\nLine-by-line explanation\nThe using directive or project context supplies APIs. Declarations establish compile-time types. The central statement performs one focused operation, and the final statement exposes a result. Read compiler diagnostics from the first reported line before changing unrelated code.\n\nCompiler error explanation\nCommon diagnostics include assigning a value of the wrong type, possible null dereference, missing namespace/reference, and invalid overload arguments. Fix the underlying contract or guard instead of suppressing the warning globally.\n\nCommon mistakes\n- Running a project with an unsupported SDK or target framework.\n- Disabling nullable warnings instead of handling a possible null.\n- Blocking on async work with .Result or .Wait in server code.\n- Building SQL by concatenation or logging secrets and tokens.\n\nBest practices\nEnable nullable reference types, use analyzers, prefer immutable records where appropriate, validate external input, use parameterized SQL, dispose resources with using, add cancellation and timeouts, test behavior, and document runtime compatibility.\n\nSecurity considerations\nNever execute arbitrary C# inside FastAPI workers. A runner must isolate processes, network, filesystem, CPU, memory, output, concurrency, and cleanup. Enforce authentication and authorization server-side and keep secrets outside source code.\n\nPractice exercises\n- Easy: reproduce the example and introduce one intentional compiler error.\n- Medium: fix it without suppressing the diagnostic.\n- Challenge: add validation, cancellation, or a database boundary appropriate to the topic.\nHints: identify what the compiler proves, what runtime input can violate, and where the boundary should validate.\nGuided solution: run `dotnet build`, fix the first diagnostic, then add a focused test for the failure case.\n\nQuiz\n1. What should be enabled for null analysis? Nullable reference types.\n2. True or false: the client may decide whether a server request is authorized. False.\n3. Which SQL approach is recommended? Parameterized commands.\n4. What must a code runner isolate? Process, network, filesystem, and resources.\n\nSummary\nYou can now explain typed evaluation and predictable calculations, interpret C# diagnostics, and separate compile-time checks from runtime validation.\n\nNext lesson\nContinue to the next lesson.\n",
+  "content_file": "lessons/01-operators-and-expressions.json",
+  "content_mm": "Operators and Expressions ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nOperator နှင့် expression များတွင် domain နှင့်ကိုက်ညီသော type နှင့် explicit calculation ကို အသုံးပြုပါ။",
+  "course_id": "f325565d-0623-4dc8-8b3a-48950f3fb559",
+  "course_slug": "csharp",
+  "description": "Use the type that matches the domain: decimal is often appropriate for monetary values, while double is useful for many measurements. Parenthesize business calculations and avoid implicit narrowing conversions that conceal loss of precision.",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "54f6aab2-da8b-4a14-8dbd-4e19cbfa9dbe",
+  "module_id": "2934835d-e097-482b-9b9c-e5adbfebfd52",
+  "order_index": 5,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the C# and security explanations, then retry missed concepts.",
+    "id": "21d0b587-59e3-4b7c-a551-46026e5ba854",
+    "questions": [
+      {
+        "explanation": "Compiler analysis is useful when contracts and runtime validation are both respected.",
+        "id": "14b1c627-d8b1-41cd-af7a-43e6724d8f82",
+        "options": [
+          "Nullable analysis and explicit contracts",
+          "Suppressing all warnings",
+          "Trusting client flags"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports typed evaluation and predictable calculations?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Blocking can cause poor throughput and deadlocks; await asynchronously with cancellation.",
+        "id": "32a71a0b-4fcd-44fd-b6fe-21749f1988c9",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: async server code should block on .Result by default.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Parameters keep values separate from SQL instructions.",
+        "id": "a2f79e12-c820-4f32-a977-72dbd2f6b785",
+        "options": [
+          "Parameterized commands",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Declared compatibility makes builds repeatable.",
+        "id": "ae72d3e2-544b-4ddf-9696-8d66f426058a",
+        "options": [
+          "SDK and package compatibility",
+          "Only a logo",
+          "No version information"
+        ],
+        "position": 4,
+        "prompt": "What should be documented for framework lessons?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Operators and Expressions knowledge check"
+  },
+  "slug": "01-operators-and-expressions",
+  "syntax_reference_ids": [],
+  "title": "Operators and Expressions",
+  "translation": {
+    "english_available": true,
+    "english_length": 3750,
+    "myanmar_available": true,
+    "myanmar_length": 177
+  }
+}

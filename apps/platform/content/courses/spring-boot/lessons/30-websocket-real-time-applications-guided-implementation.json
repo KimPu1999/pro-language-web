@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "public record CourseDto(String title) {}\n\nSystem.out.println(new CourseDto(\"safe example\"));",
+      "description": "Safe Spring Boot example with local placeholders; the Academy does not execute arbitrary Java.",
+      "filename": "Example.java",
+      "id": "3208a926-7f3a-4fde-ab30-0f960e184647",
+      "language": "java",
+      "lesson_id": "df59f86d-9de2-47e0-8757-6c8baea4933b",
+      "position": 1,
+      "title": "WebSocket & Real-Time Applications: Guided implementation — java example"
+    },
+    {
+      "code": "Verify DTO/input contract, authorization, transaction, tests, dependency versions, secrets, health, metrics, and rollback evidence.",
+      "description": "Safe Spring Boot example with local placeholders; the Academy does not execute arbitrary Java.",
+      "filename": "verification.txt",
+      "id": "88f5a008-a5ad-4880-8968-f43dc83f035d",
+      "language": "text",
+      "lesson_id": "df59f86d-9de2-47e0-8757-6c8baea4933b",
+      "position": 2,
+      "title": "WebSocket & Real-Time Applications: Guided implementation — text example"
+    }
+  ],
+  "content_en": "# WebSocket & Real-Time Applications: Guided implementation\n\n## Introduction\nThis lesson develops a typed, validated Spring Boot implementation for websocket & real-time applications in a secure, testable Spring Boot service.\n\n## Learning objectives\n- Explain the Spring, Java, API, persistence, security, or operations boundary involved.\n- Build a typed implementation with DTOs, validation, explicit errors, and bounded work.\n- Verify authorization, tests, observability, dependency safety, and deployment evidence.\n\n## Prerequisites\nComplete Module 1 and earlier Spring Boot lessons. Use a disposable local project, supported JDK, pinned dependencies, and synthetic data.\n\n## Detailed theory\nA typed, validated spring boot implementation for is reliable only when request contracts, bean ownership, transaction boundaries, persistence identity, authorization, dependency versions, and operational ownership are explicit. Spring auto-configuration accelerates setup but does not replace validation, object authorization, secure secrets, tests, or rollback planning. Keep the platform FastAPI backend separate from student Spring applications.\n\n## Spring Boot example\n```java\nrecord Event(String id, String type) {}\n// Make consumers idempotent and bound retries/timeouts.\n```\n\n## Step-by-step workflow\n1. Define the API or service contract, DTOs, validation, ownership, and failure cases.\n2. Use constructor injection and keep Controller-Service-Repository responsibilities explicit.\n3. Enforce authentication, object authorization, parameterized data access, transactions, and safe errors server-side.\n4. Add unit, MVC, integration, contract, security, and migration tests using disposable dependencies.\n5. Measure query, memory, latency, retry, and resource behavior before optimization.\n6. Review dependency changes, secrets, health checks, monitoring, staged rollout, and rollback before release.\n\n## Expected result\nThe example should produce an inspectable typed response, test result, query plan, event, health signal, or build result. Verify status, response shape, authorization, transaction behavior, and assumptions locally.\n\n## Common mistakes\n- Returning persistence entities directly, trusting frontend guards, or skipping DTO validation.\n- Missing transaction boundaries, N+1 queries, unbounded pagination, or non-idempotent retries.\n- Hardcoding secrets, exposing stack traces, accepting invalid tokens, or logging private data.\n- Changing schemas destructively or deploying without health, metrics, dependency, and rollback evidence.\n\n## Security, testing, and operations\nUse constructor injection, Bean Validation, least privilege, secure password hashing, server-side RBAC/object authorization, parameterized queries, additive migrations, dependency review, deterministic tests, structured logs, safe health checks, metrics/traces, secret managers, and rollback triggers.\n\n## Practical exercise\nDesign an isolated websocket & real-time applications feature with a typed contract, validation, authorization matrix, test plan, migration or dependency note, observability signal, and recovery plan.\n\n## Mini project\nBuild a small Spring Boot backend feature with DTOs, Controller-Service-Repository layers, secure API behavior, persistence or messaging boundaries, tests, health checks, and a production handoff runbook.\n\n## Summary\nYou can now apply a typed, validated Spring Boot implementation for websocket & real-time applications with explicit Java, Spring, data, security, testing, and operational boundaries.\n",
+  "content_file": "lessons/30-websocket-real-time-applications-guided-implementation.json",
+  "content_mm": "WebSocket & Real-Time Applications: Guided implementation\n\nဤသင်ခန်းစာတွင် WebSocket & Real-Time Applications အတွက် a typed, validated Spring Boot implementation for ကို Spring Boot ဖြင့် လေ့လာမည်။ DTO၊ validation၊ constructor injection၊ authorization၊ transaction၊ test၊ dependency၊ secret၊ observability နှင့် rollback ကို ရှင်းလင်းစွာ သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nDisposable Spring Boot project နှင့် synthetic data ဖြင့် feature တစ်ခုတည်ဆောက်ပြီး expected result၊ authorization matrix၊ test plan၊ migration/dependency note၊ monitoring signal နှင့် recovery plan ထည့်ပါ။",
+  "course_id": "e60520bf-4ea9-4108-b15f-1d140f43b8b3",
+  "course_slug": "spring-boot",
+  "description": "a typed, validated Spring Boot implementation for websocket & real-time applications",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "df59f86d-9de2-47e0-8757-6c8baea4933b",
+  "module_id": "ad6e2141-b295-4f75-a5c9-42086902f06a",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Spring contracts, validation, authorization, persistence, testing, observability, and deployment boundaries.",
+    "id": "c1c698d8-5328-4251-bab9-2637261f7f38",
+    "questions": [
+      {
+        "explanation": "Professional Spring services make data and operational boundaries visible.",
+        "id": "e8752625-750e-4cba-9f2e-bb8f8f5e87c2",
+        "options": [
+          "Contract, validation, authorization, tests, owner, and rollback",
+          "Only a successful local start",
+          "A secret in application.properties"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping websocket & real-time applications?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authorization must be enforced server-side for every protected object and action.",
+        "id": "55178414-dd85-4376-b355-acaaaaa672f2",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a frontend route guard replaces Spring Security authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Backend reliability needs explicit contracts, security, testing, and observability.",
+        "id": "68a150e8-9854-4682-ad5b-1a68e665b352",
+        "options": [
+          "DTOs, bounded queries, transactions, tests, dependency review, health checks, and metrics",
+          "Return entities and trust all client IDs",
+          "Log tokens for debugging"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves Spring Boot reliability?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Secrets belong in controlled configuration and must not be exposed to clients.",
+        "id": "91804d87-fdff-4795-8fdf-7f1552e1b97a",
+        "options": [
+          "Externalized server-side secret configuration",
+          "Source code or public application properties",
+          "A DTO returned to the browser"
+        ],
+        "position": 4,
+        "prompt": "Where should Spring credentials be stored?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "WebSocket & Real-Time Applications: Guided implementation knowledge check"
+  },
+  "slug": "30-websocket-real-time-applications-guided-implementation",
+  "syntax_reference_ids": [],
+  "title": "WebSocket & Real-Time Applications: Guided implementation",
+  "translation": {
+    "english_available": true,
+    "english_length": 3535,
+    "myanmar_available": true,
+    "myanmar_length": 575
+  }
+}

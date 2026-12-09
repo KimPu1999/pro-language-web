@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "SET cache:course:42:title \"Redis\" EX 300\nTTL cache:course:42:title\nGET cache:course:42:title",
+      "description": "Safe Redis example with synthetic namespaced data; the Academy does not execute student commands.",
+      "filename": "commands.redis",
+      "id": "8f060272-3536-4f4b-8aa6-6a3c0864a4db",
+      "language": "redis",
+      "lesson_id": "67301fa3-7ef8-4c15-9c70-ab7a5f51116c",
+      "position": 1,
+      "title": "Redis Persistence: Concepts and data boundaries — redis example"
+    },
+    {
+      "code": "Verify key namespace, data type, value/stream reply, TTL, payload bound, ACL, memory, monitoring, and recovery evidence.",
+      "description": "Safe Redis example with synthetic namespaced data; the Academy does not execute student commands.",
+      "filename": "verification.txt",
+      "id": "f88c232d-a304-461e-8ab8-304e34ad27fc",
+      "language": "text",
+      "lesson_id": "67301fa3-7ef8-4c15-9c70-ab7a5f51116c",
+      "position": 2,
+      "title": "Redis Persistence: Concepts and data boundaries — text example"
+    }
+  ],
+  "content_en": "# Redis Persistence: Concepts and data boundaries\n\n## Introduction\nThis lesson develops the data structure, command, and operational concepts behind redis persistence through a safe, bounded Redis workflow.\n\n## Learning objectives\n- Explain the Redis data structure, command, cache, or operational boundary involved.\n- Choose a key namespace, type, TTL, memory limit, and failure behavior explicitly.\n- Verify replies, security, persistence, performance, and recovery evidence.\n\n## Prerequisites\nComplete Module 1 and earlier Redis lessons. Use the Academy simulator or a disposable local instance with synthetic data only.\n\n## Detailed theory\nThe data structure, command, and operational concepts behind is reliable only when key ownership, data type, command semantics, TTL, size limits, authoritative source, persistence, access control, and recovery behavior are explicit. Redis is often an optimization or coordination service; it does not automatically replace PostgreSQL durability or application authorization. Never send practice commands to platform infrastructure.\n\n## Redis example\n```redis\nSET cache:course:42:title \"Redis\" EX 300\nTTL cache:course:42:title\nGET cache:course:42:title\n```\n\n## Step-by-step workflow\n1. Define the key namespace, tenant/user boundary, data type, payload limit, and owner.\n2. Run a small deterministic sequence in an isolated simulator or disposable local environment.\n3. Verify value, type, membership, score, stream ID, affected count, and TTL.\n4. Model cache miss, invalidation, retry, reconnect, duplicate delivery, memory pressure, and failure behavior.\n5. Configure least-privilege ACLs, secret handling, TLS where appropriate, monitoring, backups, and rollback.\n6. Record latency, memory, hit/miss, throughput, error, and recovery evidence before production use.\n\n## Expected result\nThe example should return an inspectable Redis reply or architecture decision. Verify state and TTL rather than assuming the command succeeded.\n\n## Common mistakes\n- Running unbounded `KEYS *`, storing unbounded payloads, or using the wrong command for a data type.\n- Treating TTL, a hidden key, or a client check as authorization.\n- Using Redis as the only durable source without a reviewed persistence and recovery plan.\n- Exposing passwords, ACL credentials, or production endpoints in code or examples.\n\n## Security, performance, and operations\nUse namespaced keys, bounded values, explicit TTLs, least-privilege ACLs, secret managers, TLS where needed, slowlog/latency monitoring, memory policies, backups, replication or failover tests, and documented recovery and rollback triggers. Keep PostgreSQL or another authorized service authoritative when relational integrity matters.\n\n## Practical exercise\nDesign an isolated redis persistence experiment with a command sequence, expected replies, key/type/TTL contract, security control, memory or latency budget, failure behavior, and reset plan.\n\n## Mini project\nBuild a course-cache or event workflow with namespaced keys, hit/miss or consumer metrics, TTL/invalidation, bounded payloads, ACL notes, monitoring, and a recovery checklist.\n\n## Summary\nYou can now apply the data structure, command, and operational concepts behind redis persistence with explicit data, expiry, security, durability, and operational boundaries.\n",
+  "content_file": "lessons/28-redis-persistence-concepts-and-data-boundaries.json",
+  "content_mm": "Redis Persistence: Concepts and data boundaries\n\nဤသင်ခန်းစာတွင် Redis Persistence အတွက် the data structure, command, and operational concepts behind ကို Redis simulator သို့မဟုတ် disposable local instance ဖြင့် လေ့လာမည်။ Key namespace၊ data type၊ TTL၊ payload limit၊ ACL၊ persistence၊ monitoring နှင့် recovery behavior ကို သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic data ဖြင့် command sequence တစ်ခုရေးပြီး expected reply၊ security control၊ memory/latency budget၊ failure behavior နှင့် reset plan ထည့်ပါ။ Academy သည် platform Redis နှင့် မချိတ်ဆက်ပါ။",
+  "course_id": "6c2899af-5ae7-4b68-a140-94c391b0ac60",
+  "course_slug": "redis",
+  "description": "the data structure, command, and operational concepts behind redis persistence",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "67301fa3-7ef8-4c15-9c70-ab7a5f51116c",
+  "module_id": "d6b25d33-1e7d-417e-9acd-6f5fd4bc5acc",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Redis types, keys, TTL, authority, security, persistence, performance, and recovery boundaries.",
+    "id": "02cf348c-1547-4654-be60-58eadab145e0",
+    "questions": [
+      {
+        "explanation": "Professional Redis work makes data and operational boundaries visible.",
+        "id": "cd5571f0-dbfc-4599-9c1e-865621f474c1",
+        "options": [
+          "Key/type contract, TTL, authority, security, owner, and recovery plan",
+          "Only a copied command",
+          "A production password in a notebook"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before using Redis for redis persistence?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Expiration and naming control lifetime and organization; server-side authentication and authorization protect access.",
+        "id": "1a3cab56-d4fe-423a-9165-69b6c22ba5f1",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a TTL or cache key is an authorization boundary.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Redis operations need limits, observability, security, and recovery evidence.",
+        "id": "00459b01-2e10-46bd-a457-3b7012de1839",
+        "options": [
+          "Bounded keys and values, explicit TTLs, metrics, backups, and tested recovery",
+          "Unbounded KEYS scans and unlimited payloads",
+          "Sharing ACL credentials in source control"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves Redis reliability?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Redis can accelerate access, but durability and integrity need an authoritative service.",
+        "id": "ce46409f-5d0c-47f1-b31c-171cc3815dff",
+        "options": [
+          "An authorized PostgreSQL or other system-of-record service",
+          "An expiring cache key only",
+          "A client-provided value"
+        ],
+        "position": 4,
+        "prompt": "Where should durable authoritative data live when relational integrity matters?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Redis Persistence: Concepts and data boundaries knowledge check"
+  },
+  "slug": "28-redis-persistence-concepts-and-data-boundaries",
+  "syntax_reference_ids": [],
+  "title": "Redis Persistence: Concepts and data boundaries",
+  "translation": {
+    "english_available": true,
+    "english_length": 3311,
+    "myanmar_available": true,
+    "myanmar_length": 551
+  }
+}

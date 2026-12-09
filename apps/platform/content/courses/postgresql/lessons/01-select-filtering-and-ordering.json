@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "SELECT id, title\nFROM courses\nWHERE published = true\nORDER BY title\nLIMIT 10;",
+      "description": "Safe PostgreSQL example for an isolated learning database; never run it against platform production data.",
+      "filename": "sql",
+      "id": "bb7885bd-0312-49a1-9456-96d58e3d73ca",
+      "language": "sql",
+      "lesson_id": "c4d57037-645c-40c9-b79c-95a475207f2e",
+      "position": 1,
+      "title": "SELECT, Filtering, and Ordering SQL example"
+    },
+    {
+      "code": "Verify database identity, role, scope, columns, counts, query plan, permissions, and rollback/restore evidence.",
+      "description": "Safe PostgreSQL verification checklist with synthetic data.",
+      "filename": "verification.txt",
+      "id": "4329af26-00d6-4dda-b6c9-d50e5b84e4af",
+      "language": "text",
+      "lesson_id": "c4d57037-645c-40c9-b79c-95a475207f2e",
+      "position": 2,
+      "title": "SELECT, Filtering, and Ordering verification"
+    }
+  ],
+  "content_en": "Introduction\nSELECT, Filtering, and Ordering introduces projection, WHERE, ORDER BY, limits, and safe parameterization through a safe, reproducible database workflow.\n\nLearning objectives\n- Explain projection, WHERE, ORDER BY, limits, and safe parameterization and its role in PostgreSQL.\n- Design explicit schema, query, transaction, and verification boundaries.\n- Keep credentials, production data, and unsafe execution outside the learning environment.\n\nPrerequisites\nComplete Module 1 lesson 6 first.\n\nOfficial database boundary\nThe Academy playground is a deterministic in-memory simulation. It never executes student SQL against platform PostgreSQL or exposes production tables.\n\nDetailed theory\nA SELECT should request only needed columns and rows. WHERE filters, ORDER BY makes ordering deterministic, and LIMIT bounds the result. Use parameters from application code instead of concatenating user input into SQL.\n\nSchema diagram\ncourses (id PK) 1 ---- * lessons (id PK, course_id FK)\nusers (id PK)   1 ---- * enrollments (student_id FK, course_id FK)\n\nSQL example (sql)\nSELECT id, title\nFROM courses\nWHERE published = true\nORDER BY title\nLIMIT 10;\n\nExpected query result\nOutput depends on the disposable local dataset. Verify database name, role, affected rows, constraints, and result ordering; never assume an empty or missing result is a server failure.\n\nStep-by-step implementation\n1. Confirm the isolated target database and role.\n2. Define or inspect the schema and constraints.\n3. Use parameterized values and a bounded query.\n4. Verify expected results and transaction behavior.\n5. Commit only after review, then document cleanup and recovery.\n\nCode explanation\nSeparate schema definition, query intent, parameters, result interpretation, and operational evidence. PostgreSQL constraints protect invariants even when multiple application clients write concurrently.\n\nCommon errors\n- Running DDL or DELETE against the wrong database.\n- Omitting a WHERE clause or deterministic ORDER BY.\n- Treating application validation as a database constraint.\n- Exposing connection strings or using platform tables in a playground.\n\nTroubleshooting\nCheck connection identity, schema search path, role privileges, data types, constraints, locks, transaction state, and the exact query plan. Reproduce with synthetic data and reset disposable state before retrying.\n\nBest practices\n- Use migrations, explicit columns, parameterized queries, least-privilege roles, backups, bounded reads, indexes based on evidence, and tested recovery.\n- Prefer transactions for related writes and verify affected rows.\n- Keep database secrets server-side and use TLS for remote connections.\n\nSecurity considerations\nStudent SQL must never run against the Academy production database. Use the in-memory simulator or an isolated disposable database with restrictions, timeouts, and no platform-data access.\n\nHands-on exercise\nAdd a stable secondary sort to a paginated course query and explain what happens when titles are equal.\n\nQuiz\nPagination query တွင် ဘာထည့်သင့်သနည်း?\nOptions: Deterministic ORDER BY and bounded LIMIT | Only SELECT * | A password\nCorrect answer: Deterministic ORDER BY and bounded LIMIT\nExplanation: Stable ordering and bounds make pagination predictable.\n\nMini project\nDesign a small course database with an ERD, constraints, migration plan, two verified queries, one transaction, test data, rollback steps, and a least-privilege role plan.\n\nSummary\nYou can now reason about projection, WHERE, ORDER BY, limits, and safe parameterization using schema, query, transaction, security, and operations boundaries.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nSELECT တွင် လိုအပ်သော column/row ပဲယူပြီး WHERE၊ ORDER BY နှင့် LIMIT ကို သုံးပါ။ User input ကို SQL string ထဲ မပေါင်းပါနှင့်။\n",
+  "content_file": "lessons/01-select-filtering-and-ordering.json",
+  "content_mm": "SELECT, Filtering, and Ordering\n\nSELECT တွင် လိုအပ်သော column/row ပဲယူပြီး WHERE၊ ORDER BY နှင့် LIMIT ကို သုံးပါ။ User input ကို SQL string ထဲ မပေါင်းပါနှင့်။\n\nလေ့ကျင့်ခန်း\nAdd a stable secondary sort to a paginated course query and explain what happens when titles are equal.",
+  "course_id": "e52a6353-b5be-44c1-90b7-e085d1d0a1e9",
+  "course_slug": "postgresql",
+  "description": "projection, WHERE, ORDER BY, limits, and safe parameterization",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "c4d57037-645c-40c9-b79c-95a475207f2e",
+  "module_id": "687e290d-4e32-42df-9274-71636612d638",
+  "order_index": 7,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review target database identity, schema constraints, parameterization, transactions, and cleanup before retrying.",
+    "id": "9f5e92f2-5f70-44b5-8eed-b47dfb678610",
+    "questions": [
+      {
+        "explanation": "Stable ordering and bounds make pagination predictable.",
+        "id": "23066ca3-5653-4e55-bdc8-9ca874baac08",
+        "options": [
+          "Deterministic ORDER BY and bounded LIMIT",
+          "Only SELECT *",
+          "A password"
+        ],
+        "position": 1,
+        "prompt": "Pagination query တွင် ဘာထည့်သင့်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The playground uses deterministic in-memory state.",
+        "id": "15755a58-5ef1-4c7a-b538-dfcd82fae047",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy playground executes student SQL against production PostgreSQL.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Safe database work is explicit, bounded, and isolated.",
+        "id": "a2062596-566c-4414-9d3f-e0601b6447e9",
+        "options": [
+          "Verify target, use parameters, and use a deliberate transaction",
+          "Run DELETE without a WHERE clause",
+          "Embed credentials in frontend code"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a database write workflow?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Database tuning needs workload evidence and trade-off analysis.",
+        "id": "10faf7d0-bf00-432f-aa81-effa4f9e97a0",
+        "options": [
+          "After measuring workload, EXPLAIN output, correctness, and write cost",
+          "For every column automatically",
+          "Without checking the workload"
+        ],
+        "position": 4,
+        "prompt": "When should a PostgreSQL performance change be made?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "SELECT, Filtering, and Ordering knowledge check"
+  },
+  "slug": "01-select-filtering-and-ordering",
+  "syntax_reference_ids": [],
+  "title": "SELECT, Filtering, and Ordering",
+  "translation": {
+    "english_available": true,
+    "english_length": 3816,
+    "myanmar_available": true,
+    "myanmar_length": 277
+  }
+}

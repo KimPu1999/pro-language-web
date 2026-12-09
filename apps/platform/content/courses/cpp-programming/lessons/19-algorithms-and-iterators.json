@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <algorithm>\n#include <array>\n#include <iostream>\n\nint main() { std::array<int, 4> values{4, 1, 3, 2}; std::sort(values.begin(), values.end()); for (int value : values) std::cout << value << \" \"; }",
+      "description": "",
+      "filename": null,
+      "id": "93d2a69b-8077-4c8c-97ed-a02c360a5b7c",
+      "language": "cpp",
+      "lesson_id": "1612cca2-637a-4a60-8bf9-d72bbafbc927",
+      "position": 1,
+      "title": "Algorithms and Iterators — complete C++20 example"
+    }
+  ],
+  "content_en": "Introduction\nAlgorithms and Iterators introduces standard algorithms through a complete, deterministic C++20 example.\n\nLearning objectives\n- Explain the purpose of standard algorithms.\n- Read and modify a complete C++20 program.\n- Predict behavior before compiling and test the result safely.\n\nPrerequisites\nComplete the earlier lessons in Module 18.\n\nDetailed theory\nThe standard library provides tested algorithms. Iterators describe positions in a range; containers own the data. In real software, this idea helps developers make behavior explicit, testable, and easier to maintain.\n\nSyntax and best practices\nstd::sort(begin, end); std::find(begin, end, value) Prefer standard library types, const correctness, RAII, meaningful names, and compiler warnings.\n\nReal-world example\nThe example models a small, deterministic piece of a learning or application workflow so its output can be checked without relying on a particular machine.\n\nComplete C++20 example\n```cpp\n#include <algorithm>\n#include <array>\n#include <iostream>\n\nint main() { std::array<int, 4> values{4, 1, 3, 2}; std::sort(values.begin(), values.end()); for (int value : values) std::cout << value << \" \"; }\n```\n\nExpected output\n```text\n1 2 3 4\n```\n\nLine-by-line explanation\nThe include lines provide the declarations used by the program. main owns the execution flow. Each declaration creates or names data, each expression performs one deliberate operation, and the output statement makes the result observable. Compile it, compare the output, and inspect the line that produced each value.\n\nCommon beginner mistakes\n- Confusing assignment with comparison or forgetting a semicolon.\n- Ignoring compiler warnings or assuming that compilation proves the logic is correct.\n- Using a dangling pointer, unchecked input, or an out-of-range index.\n- Copying a solution without first predicting and testing its behavior.\n\nModern C++ best practices\n- Prefer std::string, std::vector, const, references, algorithms, and RAII.\n- Keep ownership explicit and avoid manual new/delete in beginner application code.\n- Keep functions focused and validate input at a clear boundary.\n\nPractice exercises\n1. Build a small standard algorithms example, change one input, predict the output, and compile it with -std=c++20 -Wall -Wextra -Wpedantic. Then explain why the result is correct.\n2. Add one validation or edge-case test and record the expected output.\n3. Explain one design choice to a study partner.\n\nSummary\nYou can now explain standard algorithms, read its C++20 syntax, and verify a complete program.\n\nNext lesson\nContinue with the next lesson in the curriculum.\n\nMyanmar explanation\nStandard algorithm များသည် tested ဖြစ်ပြီး container data ကို ပြန်သုံးနိုင်သည်။\n",
+  "content_file": "lessons/19-algorithms-and-iterators.json",
+  "content_mm": "Algorithms and Iterators အကြောင်းကို English theory နှင့်အတူ ပြန်လည်လေ့လာနိုင်ပါသည်။\n\nStandard algorithm များသည် tested ဖြစ်ပြီး container data ကို ပြန်သုံးနိုင်သည်။",
+  "course_id": "cebae785-285d-4d76-a189-e9a5347e0561",
+  "course_slug": "cpp-programming",
+  "description": "The standard library provides tested algorithms. Iterators describe positions in a range; containers own the data.",
+  "duration_minutes": 25,
+  "exercises": [],
+  "id": "1612cca2-637a-4a60-8bf9-d72bbafbc927",
+  "module_id": "a33435d2-3c9a-4b53-aff4-08b186b22394",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Answer all questions, review the explanations, and retry after studying any missed concept.",
+    "id": "4531ac2f-46a9-4d5c-bec5-0f8378d0c5b3",
+    "questions": [
+      {
+        "explanation": "The lesson defines the concept and demonstrates it in a complete program.",
+        "id": "07a1b1cf-366b-40c1-a738-74d19f4a348a",
+        "options": [
+          "Use standard algorithms deliberately",
+          "Ignore all types",
+          "Skip compilation"
+        ],
+        "position": 1,
+        "prompt": "What is the main idea of standard algorithms?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The standard and warning flags make the compiler check the intended language and common mistakes.",
+        "id": "b193e2cd-f5b9-4d88-bee2-43d76a7429c2",
+        "options": [
+          "c++ -std=c++20 -Wall -Wextra -Wpedantic",
+          "run-cpp-now",
+          "c++ --delete"
+        ],
+        "position": 2,
+        "prompt": "Which command enables the course's C++20 warning flags?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Testing an additional case helps reveal assumptions and boundary mistakes.",
+        "id": "967deb92-f7ce-4f3b-8413-49a87ff66cb6",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: Algorithms and Iterators should be tested with more than one input or state.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Algorithms and Iterators knowledge check"
+  },
+  "slug": "19-algorithms-and-iterators",
+  "syntax_reference_ids": [],
+  "title": "Algorithms and Iterators",
+  "translation": {
+    "english_available": true,
+    "english_length": 2723,
+    "myanmar_available": true,
+    "myanmar_length": 165
+  }
+}

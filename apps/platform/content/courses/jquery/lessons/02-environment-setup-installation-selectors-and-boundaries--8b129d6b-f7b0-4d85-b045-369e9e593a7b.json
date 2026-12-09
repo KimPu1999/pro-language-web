@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "Checklist:\n- Test keyboard and empty states.\n- Confirm untrusted values render as text.\n- Verify success and failure behavior.",
+      "description": "Beginner explanation: start with one selector and one visible result. The ready handler runs after the document can be queried; text() inserts a value as text instead of interpreting it as HTML. Expected result: the selected element changes safely. Practice: alter the selector and test an empty collection.",
+      "filename": "verification.txt",
+      "id": "d942c73f-6971-4059-8028-8e8a6a1dde85",
+      "language": "text",
+      "lesson_id": "8b129d6b-f7b0-4d85-b045-369e9e593a7b",
+      "position": 1,
+      "title": "Environment Setup & Installation: Selectors and boundaries — Beginner"
+    },
+    {
+      "code": "$(function () {\n  $(\"#demo\").trigger(\"focus\");\n});",
+      "description": "Intermediate explanation: use a stable data boundary, a small traversal, and a namespaced handler. This keeps dynamic UI behavior testable and makes cleanup explicit. Expected result: repeated initialization does not duplicate events. Practice: add keyboard support and an empty state.",
+      "filename": "practice.js",
+      "id": "e12d289c-43a8-47fb-8990-78fe4b187e56",
+      "language": "jquery",
+      "lesson_id": "8b129d6b-f7b0-4d85-b045-369e9e593a7b",
+      "position": 2,
+      "title": "Environment Setup & Installation: Selectors and boundaries — Intermediate"
+    },
+    {
+      "code": "$(function () {\n  const $root = $(\"[data-course-root]\");\n  $root.off(\"click.jqueryCourse\").on(\"click.jqueryCourse\", \"[data-action='load']\", function () {\n    const $status = $root.find(\"[data-status]\").text(\"Loading…\");\n    $.ajax({ url: \"/api/courses\", method: \"GET\" })\n      .done(function (data) { $status.text(\"Loaded \" + (data.items || []).length + \" courses\"); })\n      .fail(function () { $status.text(\"Unable to load courses\"); });\n  });\n});",
+      "description": "Advanced explanation: compose the jQuery behavior with loading, success, failure, accessibility, security, and cleanup states. Validate response data, render untrusted values with text(), and protect state-changing requests server-side. Expected result: predictable behavior under slow, empty, and failed requests. Practice: add a reduced-motion branch and an automated browser test.",
+      "filename": "advanced.js",
+      "id": "90654d4f-04a7-4534-b1e9-96c8a30090b5",
+      "language": "jquery",
+      "lesson_id": "8b129d6b-f7b0-4d85-b045-369e9e593a7b",
+      "position": 3,
+      "title": "Environment Setup & Installation: Selectors and boundaries — Advanced"
+    }
+  ],
+  "content_en": "Introduction\nEnvironment Setup & Installation: Selectors and boundaries introduces environment setup & installation through selectors and boundaries with modern jQuery 4.x syntax and a compatibility note for maintained jQuery 3.x applications.\n\nLearning objectives\n- Explain environment setup & installation through selectors and boundaries and identify the browser boundary involved.\n- Read and write jQuery with safe text handling, accessible state, and predictable cleanup.\n- Compare the jQuery approach with the underlying browser API when choosing an implementation.\n\nPrerequisites\nComplete the earlier lessons in Module 2.\n\nDetailed theory\nThis applied lesson connects environment setup & installation with selectors and boundaries. Use stable IDs, classes, and data attributes to keep a component's DOM boundary small. Start with a small fixture, inspect the DOM and network states, then test an empty or repeated interaction before integrating it into a larger page.\n\njQuery syntax\n$(function () { /* initialize, update, and clean up one component */ });\n\nHTML/CSS/JavaScript example\n```javascript\n$(\"[data-course-id]\").first().attr(\"data-course-id\");\n```\n\nExpected result\nThe example updates only the intended element or reports the documented local state. Use a real browser page with the pinned, reviewed jQuery version to observe the interaction.\n\nLive preview\nHosted arbitrary JavaScript execution is disabled until an isolated preview is configured and verified. Copy the example into a local test page using a pinned jQuery build; never load unknown scripts or put secrets in browser code.\n\nLine-by-line explanation\nThe selector identifies a small DOM boundary. The jQuery method performs one focused operation, and the event or callback controls when it runs. Read the DOM state after each line and verify the result with browser developer tools.\n\nVanilla JavaScript comparison\nThe equivalent browser API may use querySelector, addEventListener, classList, textContent, fetch, or closest. jQuery is useful in existing applications and WordPress themes; choose native APIs for new code when they provide the same clarity without adding a dependency.\n\nCommon mistakes\n- Running initialization before the document exists.\n- Using html() with untrusted input instead of text().\n- Binding the same handler repeatedly after partial page updates.\n- Relying on fragile selectors or ignoring empty collections.\n- Treating jQuery 3.x compatibility as automatic without migration testing.\n\nSecurity considerations\nValidate server responses, use text() for untrusted strings, protect state-changing requests with server-side CSRF controls, avoid secrets in browser code, and keep preview execution out of the parent application.\n\nBest practices\nPin and audit the jQuery version, use namespaced handlers, support keyboard interaction, honor prefers-reduced-motion, handle AJAX failures, clean up handlers, and document browser compatibility.\n\nPractice exercises\n- Easy: reproduce the example and change one selector.\n- Medium: add an empty-state message and keyboard support.\n- Challenge: implement the same behavior with a native browser API and compare trade-offs.\nHints: identify the DOM boundary, input trust level, event lifecycle, and failure state before coding.\nGuided solution: start with one element, test missing elements, then add repeated and keyboard interactions.\n\nQuiz\n1. Which method is safer for untrusted text? text().\n2. True or false: jQuery should be loaded from an unknown unpinned URL. False.\n3. What should AJAX code handle? Success, failure, timeout, and loading states.\n4. Why compare vanilla APIs? To choose the smallest clear dependency for the project.\n\nSummary\nYou can now explain environment setup & installation through selectors and boundaries, apply safe jQuery patterns, and compare them with native browser APIs.\n\nNext lesson\nContinue to the next lesson or project.\n",
+  "content_file": "lessons/02-environment-setup-installation-selectors-and-boundaries--8b129d6b-f7b0-4d85-b045-369e9e593a7b.json",
+  "content_mm": "Environment Setup & Installation: Selectors and boundaries ကို လက်တွေ့လေ့လာနိုင်ပါသည်။\n\nEnvironment Setup & Installation အတွင်း Selectors and boundaries ကို လက်တွေ့အသုံးချပြီး empty state၊ error state နှင့် accessibility ကို စစ်ဆေးပါမည်။",
+  "course_id": "7c55cbc9-0b91-4804-b6df-3ecb545baca6",
+  "course_slug": "jquery",
+  "description": "This applied lesson connects environment setup & installation with selectors and boundaries. Use stable IDs, classes, and data attributes to keep a component's DOM boundary small. Start with a small fixture, inspect the DOM and network states, then test an empty or repeated interaction before integrating it into a larger page.",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "8b129d6b-f7b0-4d85-b045-369e9e593a7b",
+  "module_id": "9fda1e52-64c2-45d8-acd0-05fc4b553252",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanation and retry after studying missed concepts.",
+    "id": "4297f26f-d1f6-43fa-8f63-8db2ac8a37f1",
+    "questions": [
+      {
+        "explanation": "Small boundaries are easier to test, clean up, and make accessible.",
+        "id": "a1f7e6e5-d23f-409b-a731-fc8856df6f68",
+        "options": [
+          "Small selectors and explicit states",
+          "Global handlers everywhere",
+          "Unknown library versions"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports Environment Setup & Installation: Selectors and boundaries?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "text() does not interpret the value as HTML markup.",
+        "id": "f579b6d2-f540-47de-bd8d-f60a8166acc1",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: text() is preferred for untrusted user text.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Network and server failures are normal application states.",
+        "id": "c7905498-55ff-433f-85c6-b477ab11e573",
+        "options": [
+          "Success and failure states",
+          "Only success",
+          "Passwords in browser source"
+        ],
+        "position": 3,
+        "prompt": "What must AJAX code handle?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Pinning makes behavior and security reviewable.",
+        "id": "19740a74-1c58-4877-ab34-dcfc11c68a43",
+        "options": [
+          "The jQuery version and dependencies",
+          "Any URL without a checksum",
+          "Nothing"
+        ],
+        "position": 4,
+        "prompt": "What should be pinned and reviewed?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Environment Setup & Installation: Selectors and boundaries knowledge check"
+  },
+  "slug": "02-environment-setup-installation-selectors-and-boundaries",
+  "syntax_reference_ids": [],
+  "title": "Environment Setup & Installation: Selectors and boundaries",
+  "translation": {
+    "english_available": true,
+    "english_length": 3906,
+    "myanmar_available": true,
+    "myanmar_length": 237
+  }
+}

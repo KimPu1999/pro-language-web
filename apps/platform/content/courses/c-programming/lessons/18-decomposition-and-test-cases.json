@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nstatic int larger(int left, int right) {\n    return left > right ? left : right;\n}\n\nint main(void) {\n    printf(\"larger=%d\\n\", larger(8, 3));\n    return 0;\n}",
+      "description": "Expected output:\nlarger=8\n\nLine-by-line explanation:\nThe problem is decomposed into a small function and a caller that supplies one test case.",
+      "filename": "main.c",
+      "id": "d7da57a1-1a73-49ae-ad8e-54c1f9c00a2a",
+      "language": "c",
+      "lesson_id": "40ec90fa-12d3-4c8b-a278-59b44a77dc12",
+      "position": 1,
+      "title": "Decomposition and Test Cases — complete example"
+    }
+  ],
+  "content_en": "Introduction\nSolve a problem by defining inputs, outputs, constraints, and edge cases before writing code. Decompose a large task into functions with one responsibility. Test normal, boundary, empty, and invalid cases; a single successful example is not proof of correctness.\n\nLearning objectives\n- Explain decomposition and test cases using correct C terminology.\n- Read, modify, compile, and test a complete portable C11 program.\n- Predict output and identify a boundary or failure case.\n\nPrerequisites\nComplete the earlier lessons in Module 18 and use a compiler with -std=c11 -Wall -Wextra -Wpedantic.\n\nDetailed theory and syntax\nSolve a problem by defining inputs, outputs, constraints, and edge cases before writing code. Decompose a large task into functions with one responsibility. Test normal, boundary, empty, and invalid cases; a single successful example is not proof of correctness.\n\nThe syntax in this lesson is shown by the complete program below. Prefer explicit names, checked return values, bounded storage, and one responsibility per function.\n\nComplete C example\n```c\n#include <stdio.h>\n\nstatic int larger(int left, int right) {\n    return left > right ? left : right;\n}\n\nint main(void) {\n    printf(\"larger=%d\\n\", larger(8, 3));\n    return 0;\n}\n```\n\nExpected output\n```text\nlarger=8\n```\n\nLine-by-line explanation\nThe problem is decomposed into a small function and a caller that supplies one test case. The include lines declare the standard operations used by the example; main controls execution; each statement has a deliberate role; and return 0 reports success.\n\nCommon beginner mistakes\n- Ignoring compiler warnings or changing many lines before retesting.\n- Using an object outside its lifetime or outside an array's valid bounds.\n- Assuming input, allocation, or file operations cannot fail.\n- Copying an example without explaining its assumptions and expected output.\n\nPractice exercises\n1. Re-type and compile the example, then change one input or constant and predict the new output.\n2. Explain the boundary or failure case implied by decomposition and test cases and write a test for it.\n3. Add one clear comment explaining why the program is safe and rerun the strict compiler command.\n\nMyanmar explanation\nProblem မရေးခင် input၊ output၊ constraint နှင့် edge case များသတ်မှတ်ပါ။ Function သေးသေးများခွဲပြီး normal/boundary/invalid case များ စမ်းပါ။\n\nSummary\nYou practiced decomposition and test cases with a complete C example, expected output, testing guidance, and a safety-focused explanation.\n\nNext lesson\nContinue to the next module.\n",
+  "content_file": "lessons/18-decomposition-and-test-cases.json",
+  "content_mm": "Problem မရေးခင် input၊ output၊ constraint နှင့် edge case များသတ်မှတ်ပါ။ Function သေးသေးများခွဲပြီး normal/boundary/invalid case များ စမ်းပါ။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "Solve a problem by defining inputs, outputs, constraints, and edge cases before writing code. Decompose a large task into functions with one responsibility. Test normal, boundary, empty, and invalid cases; a single successful example is not",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "40ec90fa-12d3-4c8b-a278-59b44a77dc12",
+  "module_id": "cb8bdaec-512d-4968-bd6b-e14ebbfe3282",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the answer explanations and compile the example again before retrying.",
+    "id": "322e60ed-e76b-4bba-93ee-e286eb0d4710",
+    "questions": [
+      {
+        "explanation": "turning requirements into testable steps is the focus of this lesson.",
+        "id": "c79f90f7-5e9f-4e02-a717-264034927ae8",
+        "options": [
+          "turning requirements into testable steps",
+          "Testing only the happy path",
+          "Ignoring program output"
+        ],
+        "position": 1,
+        "prompt": "Which idea is central to decomposition and test cases?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is shown before the program runs so it can be checked after compilation.",
+        "id": "e5217d8c-30de-434d-b9e1-192dfb747a69",
+        "options": [
+          "larger=8",
+          "No output",
+          "A compiler command"
+        ],
+        "position": 2,
+        "prompt": "What does this lesson's example print?",
+        "question_type": "code_output"
+      },
+      {
+        "explanation": "Warnings provide useful feedback while learning and maintaining C code.",
+        "id": "a850f60e-13bc-4c74-99ac-3c5a809af835",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: The example should be compiled with warnings enabled.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Module 18 review: Decomposition and Test Cases"
+  },
+  "slug": "18-decomposition-and-test-cases",
+  "syntax_reference_ids": [],
+  "title": "Decomposition and Test Cases",
+  "translation": {
+    "english_available": true,
+    "english_length": 2574,
+    "myanmar_available": true,
+    "myanmar_length": 141
+  }
+}

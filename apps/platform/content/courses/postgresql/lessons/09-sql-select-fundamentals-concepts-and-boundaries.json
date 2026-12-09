@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "SELECT id, title, published FROM courses WHERE published = $1 ORDER BY title, id LIMIT 20;",
+      "description": "Safe PostgreSQL example with placeholders and synthetic data; the Academy does not execute it against production.",
+      "filename": "query.sql",
+      "id": "94bfbc27-54b0-4fda-9ba4-4c62f53f474b",
+      "language": "sql",
+      "lesson_id": "dc05a29e-6d1b-4db5-b6fb-35f2cb3556e4",
+      "position": 1,
+      "title": "SQL SELECT Fundamentals: Concepts and boundaries — sql example"
+    },
+    {
+      "code": "Verify database identity, role, scope, columns, counts, query plan, permissions, and rollback/restore evidence.",
+      "description": "Safe PostgreSQL example with placeholders and synthetic data; the Academy does not execute it against production.",
+      "filename": "verification.txt",
+      "id": "44bb4a31-6062-487c-94e5-cdebfc412efa",
+      "language": "text",
+      "lesson_id": "dc05a29e-6d1b-4db5-b6fb-35f2cb3556e4",
+      "position": 2,
+      "title": "SQL SELECT Fundamentals: Concepts and boundaries — text example"
+    }
+  ],
+  "content_en": "# SQL SELECT Fundamentals: Concepts and boundaries\n\n## Introduction\nThis lesson develops the SQL, schema, transaction, and operational concepts behind sql select fundamentals through safe, reproducible PostgreSQL practice.\n\n## Learning objectives\n- Explain the schema, SQL, transaction, security, performance, or operations boundary involved.\n- Write a precise, parameterized workflow with explicit expected results.\n- Verify correctness, permissions, performance, backup, and recovery evidence.\n\n## Prerequisites\nComplete Module 1 and earlier PostgreSQL lessons. Use the Academy simulator or an approved disposable database with synthetic data.\n\n## Detailed theory\nThe sql, schema, transaction, and operational concepts behind requires an explicit data contract, types, constraints, ownership, access pattern, transaction boundary, and recovery plan. SQL syntax alone does not prove correctness: the target database, role, search path, isolation behavior, query plan, and result scope must be verified. Separate schema migrations, application authorization, operational monitoring, and backup responsibilities.\n\n## PostgreSQL example\n```sql\nSELECT id, title, published\nFROM courses\nWHERE published = $1\nORDER BY title ASC, id ASC\nLIMIT 20;\n```\n\n## Step-by-step workflow\n1. Confirm `current_database()`, role, schema, migration version, and approved scope.\n2. Inspect a small dataset with explicit columns and check constraints and indexes.\n3. Apply a parameterized, bounded query or transaction using synthetic data.\n4. Verify rows, affected-row counts, constraints, locks, EXPLAIN output, logs, or backup evidence.\n5. Commit only after review, or roll back and document cleanup and restore evidence.\n\n## Expected result\nThe example should produce a small, inspectable result related to the SQL, schema, transaction, and operational concepts behind sql select fundamentals. Exact rows and plans vary by PostgreSQL version and dataset; verify identity, columns, counts, order, warnings, and transaction state instead of assuming success.\n\n## Common mistakes\n- Running DDL, UPDATE, or DELETE against the wrong database or schema.\n- Omitting a precise WHERE clause or deterministic ORDER BY.\n- Adding indexes without checking selectivity, write cost, and EXPLAIN output.\n- Treating application validation as a replacement for database constraints or RLS.\n- Declaring backup, replication, or recovery success without a tested restore.\n\n## Troubleshooting\nCheck connection identity, `search_path`, SQL mode and types, constraints, role grants, locks, transaction state, pool limits, WAL/replication state, and the smallest reproducible query. Use EXPLAIN for query shape and redacted logs for operational failures.\n\n## Security, performance, and recovery\nUse parameterized statements, least-privilege roles, TLS, secret managers, RLS where appropriate, bounded pagination, measured indexes, redacted logs, encrypted backups, restore drills, and documented recovery objectives. Never place credentials in frontend code or source control.\n\n## Practical exercise\nDesign a disposable sql select fundamentals workflow with a schema/query contract, expected result, verification evidence, security control, performance signal, and rollback or restore plan.\n\n## Mini project\nBuild a course database with normalized tables, constraints, migrations, safe CRUD, joins, transactions, indexes, an application integration, roles/RLS, backup evidence, monitoring, and a documented restore procedure.\n\n## Summary\nYou can now apply the SQL, schema, transaction, and operational concepts behind sql select fundamentals with explicit PostgreSQL schema, SQL, security, performance, and recovery boundaries.\n",
+  "content_file": "lessons/09-sql-select-fundamentals-concepts-and-boundaries.json",
+  "content_mm": "SQL SELECT Fundamentals: Concepts and boundaries\n\nဤသင်ခန်းစာတွင် SQL SELECT Fundamentals အတွက် the SQL, schema, transaction, and operational concepts behind ကို PostgreSQL schema၊ SQL၊ transaction၊ security၊ performance နှင့် recovery evidence များဖြင့် လေ့လာမည်။ `current_database()` နှင့် role ကိုစစ်ပြီး parameterized query၊ least privilege၊ backup နှင့် restore test ကို အသုံးပြုပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic data ဖြင့် disposable workflow တစ်ခုရေးပြီး expected result၊ verification၊ security control နှင့် rollback/restore plan ထည့်ပါ။\n\nAcademy သည် student SQL ကို platform production PostgreSQL တွင် မ execute လုပ်ပါ။",
+  "course_id": "e52a6353-b5be-44c1-90b7-e085d1d0a1e9",
+  "course_slug": "postgresql",
+  "description": "the SQL, schema, transaction, and operational concepts behind sql select fundamentals",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "dc05a29e-6d1b-4db5-b6fb-35f2cb3556e4",
+  "module_id": "01c5f57b-9f87-477c-8c07-369d9928ca22",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review database identity, schema, parameterization, transactions, security, performance, and recovery.",
+    "id": "2e729a46-3a86-412a-8970-28662232c9f9",
+    "questions": [
+      {
+        "explanation": "Reliable PostgreSQL work makes data and operational boundaries visible.",
+        "id": "16ea4ed3-8715-4f37-9166-70efcef5af8b",
+        "options": [
+          "Target, role, schema/query contract, security, evidence, and recovery",
+          "Only the database color",
+          "A credential in frontend code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before applying sql select fundamentals?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Permissions, backup, monitoring, and restore tests need separate evidence.",
+        "id": "dacf93f5-fd36-4904-a69f-5ab141cccbac",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful SQL command proves backup and authorization are fully handled.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Scoped server-side query construction reduces injection and data exposure.",
+        "id": "4e8140a0-8e24-4f99-b08a-b9e7d499cc17",
+        "options": [
+          "Parameterized values, least privilege, bounded results, and verified scope",
+          "String concatenation and SELECT *",
+          "An unrestricted DELETE"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a PostgreSQL application query?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Database performance changes need evidence and trade-off analysis.",
+        "id": "88a7cbc4-d662-49d2-b2d9-5df3dde70b79",
+        "options": [
+          "After measuring workload, EXPLAIN output, correctness, and write cost",
+          "For every column automatically",
+          "Without checking production-like data"
+        ],
+        "position": 4,
+        "prompt": "When should an index or tuning change be made?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "SQL SELECT Fundamentals: Concepts and boundaries knowledge check"
+  },
+  "slug": "09-sql-select-fundamentals-concepts-and-boundaries",
+  "syntax_reference_ids": [],
+  "title": "SQL SELECT Fundamentals: Concepts and boundaries",
+  "translation": {
+    "english_available": true,
+    "english_length": 3684,
+    "myanmar_available": true,
+    "myanmar_length": 628
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "# unsafe concept\nGET /api/users/{id}/progress\n# secure concept: derive current_user and check ownership",
+      "description": "Safe synthetic security example; the Academy does not execute arbitrary code or attack live targets.",
+      "filename": "python",
+      "id": "1fbc5f96-e5e1-4032-8b38-a6ca3fda3b36",
+      "language": "python",
+      "lesson_id": "25990be9-38d9-49d7-9cc1-39d626c869f3",
+      "position": 1,
+      "title": "Broken Access Control Scenario defensive example"
+    }
+  ],
+  "content_en": "Introduction\nBroken Access Control Scenario introduces object-level authorization, least privilege, and safe remediation with an authorized, defensive learning scope.\n\nLearning objectives\n- Explain object-level authorization, least privilege, and safe remediation and connect it to a security control.\n- Identify root cause, risk, impact, detection, and remediation.\n- Separate client hints from server-side security decisions.\n\nPrerequisites\nComplete Module 1 lesson 6 first.\n\nOfficial reference\nOWASP Top 10:2025: https://top10.owasp.org/2025/\nThis lesson uses the 2025 categories and explicitly distinguishes them from historical 2021 names.\n\nDetailed theory\nBroken access control occurs when a server lets a subject perform an action or access an object outside its policy. A secure implementation derives the current identity from the session, checks role and ownership on the server, and returns a safe denial without leaking records.\n\nSecurity architecture diagram\nasset -> entry point -> trust boundary -> control -> telemetry -> response\n\nRoot cause, risk, and impact\nRoot cause is the design or implementation decision that permits the weakness. Risk depends on likelihood, exposure, and impact. Impact can include unauthorized data access, integrity loss, service disruption, privacy harm, and recovery cost; validate claims with evidence.\n\nSafe scenario\nA synthetic Academy API receives a request from one student for another student's progress. The server derives the authenticated identity, checks ownership, records a redacted decision, and returns a safe denial.\n\nVulnerable concept and secure example (python)\n# unsafe concept\nGET /api/users/{id}/progress\n# secure concept: derive current_user and check ownership\n\nSecure prevention guidance\nUse server-side authorization, validation, least privilege, safe defaults, parameterized queries, secure session handling, dependency review, redacted structured logs, and tested recovery. Do not rely on hidden UI controls.\n\nDetection guidance\nAdd deterministic tests, structured security events without secrets, anomaly review, dependency checks, and explicit owner/action/resource evidence. A tool result is not automatically a confirmed vulnerability.\n\nRemediation checklist\n1. Confirm scope and authorization.\n2. Reproduce only with synthetic data in an isolated environment.\n3. Fix the server-side control and add a regression test.\n4. Review logs, privacy, and related endpoints.\n5. Record residual risk, owner, verification, and recovery.\n\nHands-on exercise\nReview a synthetic progress endpoint and write three server-side authorization tests: owner allowed, other student denied, admin policy explicit.\n\nQuiz\nIDOR ကာကွယ်ရန် အကောင်းဆုံး control က ဘာလဲ?\nOptions: Server-side object ownership authorization | Hide the link | Trust the path ID\nCorrect answer: Server-side object ownership authorization\nExplanation: A hidden link is not an authorization control.\n\nInteractive visualizer\nUse the OWASP visualizer to step through identity, policy, validation, telemetry, and remediation. It is a conceptual simulation and does not attack a live target.\n\nMini project\nWrite a defensive review for Broken Access Control Scenario: asset, trust boundaries, root cause, impact, secure fix, detection evidence, test cases, cleanup, and responsible-disclosure path.\n\nCommon errors\n- Treating client-side hiding as access control.\n- Testing public or unauthorized systems.\n- Collecting real credentials or sensitive personal data.\n- Publishing exploit details before owner coordination.\n\nTroubleshooting\nCheck the local scope, synthetic inputs, server logs, response status, validation schema, authorization policy, dependency versions, and redaction. Stop if an action could affect a system outside the approved lab.\n\nBest practices\nUse least privilege, secure defaults, explicit ownership, reproducible tests, privacy minimization, clear evidence, and responsible disclosure. Keep security controls close to the server boundary.\n\nSecurity ethics\nOnly test systems you own or have explicit permission to assess. The Academy never scans public targets, collects credentials, executes arbitrary code, or provides an unrestricted proxy.\n\nSummary\nYou can now analyze object-level authorization, least privilege, and safe remediation by root cause, risk, impact, prevention, detection, and remediation.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nBroken Access Control သည် user တစ်ဦးက policy မခွင့်ပြုသော action/resource ကို ရနိုင်ခြင်းဖြစ်သည်။ Current identity၊ role နှင့် ownership ကို server တွင် စစ်ပါ။\n",
+  "content_file": "lessons/01-broken-access-control-scenario.json",
+  "content_mm": "Broken Access Control Scenario\n\nBroken Access Control သည် user တစ်ဦးက policy မခွင့်ပြုသော action/resource ကို ရနိုင်ခြင်းဖြစ်သည်။ Current identity၊ role နှင့် ownership ကို server တွင် စစ်ပါ။\n\nလေ့ကျင့်ခန်း\nReview a synthetic progress endpoint and write three server-side authorization tests: owner allowed, other student denied, admin policy explicit.",
+  "course_id": "a31de619-f918-44f5-b50a-70a8a33d0468",
+  "course_slug": "owasp-top-10",
+  "description": "object-level authorization, least privilege, and safe remediation",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "25990be9-38d9-49d7-9cc1-39d626c869f3",
+  "module_id": "c7a1447f-b683-4b9c-8676-6a0f6e4b7706",
+  "order_index": 7,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review scope, trust boundaries, server-side controls, evidence, and responsible disclosure before retrying.",
+    "id": "22a8fd40-2d8b-4aaa-9037-b55a721654d4",
+    "questions": [
+      {
+        "explanation": "A hidden link is not an authorization control.",
+        "id": "9ccf1c30-21f2-4261-ae0a-c915b8dcf6d0",
+        "options": [
+          "Server-side object ownership authorization",
+          "Hide the link",
+          "Trust the path ID"
+        ],
+        "position": 1,
+        "prompt": "IDOR ကာကွယ်ရန် အကောင်းဆုံး control က ဘာလဲ?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authorization must be enforced server-side for the action and resource.",
+        "id": "37c118c0-7d8b-477d-8a66-d1672a5e3353",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden client button is sufficient authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Defensive testing must be authorized and bounded.",
+        "id": "901ebc5e-8254-4318-84df-77f5a15a9cf1",
+        "options": [
+          "Explicit scope and authorization",
+          "A copied production token",
+          "An unknown public target"
+        ],
+        "position": 3,
+        "prompt": "Which practice is required before a security lab?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Broken Access Control Scenario knowledge check"
+  },
+  "slug": "01-broken-access-control-scenario",
+  "syntax_reference_ids": [],
+  "title": "Broken Access Control Scenario",
+  "translation": {
+    "english_available": true,
+    "english_length": 4584,
+    "myanmar_available": true,
+    "myanmar_length": 351
+  }
+}

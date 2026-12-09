@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int values[] = {4, 8, 15};\n    int *cursor = values;\n    printf(\"first=%d second=%d\\n\", *cursor, *(cursor + 1));\n    return 0;\n}",
+      "description": "Expected output:\nfirst=4 second=8\n\nLine-by-line explanation:\ncursor points to values[0], and cursor + 1 points to values[1].",
+      "filename": "main.c",
+      "id": "90628fa5-fce0-4e59-82cb-5afa03f25419",
+      "language": "c",
+      "lesson_id": "a69464c1-7fec-460b-9672-7aa5146b8cf0",
+      "position": 1,
+      "title": "Pointers and Arrays — complete example"
+    }
+  ],
+  "content_en": "Introduction\nIn many expressions an array converts to a pointer to its first element. Pointer arithmetic moves by elements of the pointed-to type, not by arbitrary bytes. Array indexing and pointer notation are related, but both are valid only within the array object or one position past its end for comparison.\n\nLearning objectives\n- Explain pointers and arrays using correct C terminology.\n- Read, modify, compile, and test a complete portable C11 program.\n- Predict output and identify a boundary or failure case.\n\nPrerequisites\nComplete the earlier lessons in Module 12 and use a compiler with -std=c11 -Wall -Wextra -Wpedantic.\n\nDetailed theory and syntax\nIn many expressions an array converts to a pointer to its first element. Pointer arithmetic moves by elements of the pointed-to type, not by arbitrary bytes. Array indexing and pointer notation are related, but both are valid only within the array object or one position past its end for comparison.\n\nThe syntax in this lesson is shown by the complete program below. Prefer explicit names, checked return values, bounded storage, and one responsibility per function.\n\nComplete C example\n```c\n#include <stdio.h>\n\nint main(void) {\n    int values[] = {4, 8, 15};\n    int *cursor = values;\n    printf(\"first=%d second=%d\\n\", *cursor, *(cursor + 1));\n    return 0;\n}\n```\n\nExpected output\n```text\nfirst=4 second=8\n```\n\nLine-by-line explanation\ncursor points to values[0], and cursor + 1 points to values[1]. The include lines declare the standard operations used by the example; main controls execution; each statement has a deliberate role; and return 0 reports success.\n\nCommon beginner mistakes\n- Ignoring compiler warnings or changing many lines before retesting.\n- Using an object outside its lifetime or outside an array's valid bounds.\n- Assuming input, allocation, or file operations cannot fail.\n- Copying an example without explaining its assumptions and expected output.\n\nPractice exercises\n1. Re-type and compile the example, then change one input or constant and predict the new output.\n2. Explain the boundary or failure case implied by pointers and arrays and write a test for it.\n3. Add one clear comment explaining why the program is safe and rerun the strict compiler command.\n\nMyanmar explanation\nArray နှင့် pointer ဆက်စပ်မှုရှိသော်လည်း bounds မကျော်ရပါ။ Pointer arithmetic သည် pointed-to type ၏ element အရွယ်အစားအလိုက် ရွှေ့သည်။\n\nSummary\nYou practiced pointers and arrays with a complete C example, expected output, testing guidance, and a safety-focused explanation.\n\nNext lesson\nPointers as Function Arguments\n",
+  "content_file": "lessons/12-pointers-and-arrays.json",
+  "content_mm": "Array နှင့် pointer ဆက်စပ်မှုရှိသော်လည်း bounds မကျော်ရပါ။ Pointer arithmetic သည် pointed-to type ၏ element အရွယ်အစားအလိုက် ရွှေ့သည်။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "In many expressions an array converts to a pointer to its first element. Pointer arithmetic moves by elements of the pointed-to type, not by arbitrary bytes. Array indexing and pointer notation are related, but both are valid only within th",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "a69464c1-7fec-460b-9672-7aa5146b8cf0",
+  "module_id": "b45d192b-281e-453d-9533-daaeaa204d11",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the answer explanations and compile the example again before retrying.",
+    "id": "227b20eb-97c2-43a1-9db2-46a0b0e302ae",
+    "questions": [
+      {
+        "explanation": "traversing an array with a pointer is the focus of this lesson.",
+        "id": "40a4934a-68e4-4b2e-9eba-74babd8eac8b",
+        "options": [
+          "traversing an array with a pointer",
+          "Adding bytes without understanding element size",
+          "Ignoring program output"
+        ],
+        "position": 1,
+        "prompt": "Which idea is central to pointers and arrays?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is shown before the program runs so it can be checked after compilation.",
+        "id": "85ff1ba6-bd07-4043-8fc7-cd5e6ff9e851",
+        "options": [
+          "first=4 second=8",
+          "No output",
+          "A compiler command"
+        ],
+        "position": 2,
+        "prompt": "What does this lesson's example print?",
+        "question_type": "code_output"
+      },
+      {
+        "explanation": "Warnings provide useful feedback while learning and maintaining C code.",
+        "id": "59c73323-afe2-4888-a45f-19235e53c149",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: The example should be compiled with warnings enabled.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Module 12 review: Pointers and Arrays"
+  },
+  "slug": "12-pointers-and-arrays",
+  "syntax_reference_ids": [],
+  "title": "Pointers and Arrays",
+  "translation": {
+    "english_available": true,
+    "english_length": 2589,
+    "myanmar_available": true,
+    "myanmar_length": 133
+  }
+}

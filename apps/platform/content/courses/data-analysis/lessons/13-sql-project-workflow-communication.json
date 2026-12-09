@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "import pandas as pd\n\ndf = pd.DataFrame({\n    'segment': ['A', 'B', 'A'],\n    'value': [10, 20, 15],\n})\n# Synthetic practice for communicating results and limitations for query notes and validation\nsummary = df.groupby('segment', as_index=False)['value'].agg(['count', 'sum', 'mean'])\nprint(summary)",
+      "description": "Synthetic educational data example. Hosted arbitrary Python and SQL execution is disabled.",
+      "filename": "analysis.py",
+      "id": "a1b7f05b-a205-49b5-b57f-c7cca4d53d94",
+      "language": "python",
+      "lesson_id": "f75832e6-1f05-4199-9dce-6ad75dd76dcd",
+      "position": 1,
+      "title": "SQL Project Workflow: Communication — example 1"
+    },
+    {
+      "code": "# Example 2: synthetic analysis for communicating results and limitations for query notes and validation\nsummary = {'source': 'synthetic', 'validated': True}\nprint(summary)",
+      "description": "Synthetic educational data example. Hosted arbitrary Python and SQL execution is disabled.",
+      "filename": "analysis.py",
+      "id": "cf816e96-c1ee-4d89-9b0c-f1273bcc939f",
+      "language": "python",
+      "lesson_id": "f75832e6-1f05-4199-9dce-6ad75dd76dcd",
+      "position": 2,
+      "title": "SQL Project Workflow: Communication — example 2"
+    },
+    {
+      "code": "# Example 3: synthetic analysis for communicating results and limitations for query notes and validation\nsummary = {'source': 'synthetic', 'validated': True}\nprint(summary)",
+      "description": "Synthetic educational data example. Hosted arbitrary Python and SQL execution is disabled.",
+      "filename": "analysis.py",
+      "id": "e9bccc05-312b-43b9-a65e-556f581a7e0f",
+      "language": "python",
+      "lesson_id": "f75832e6-1f05-4199-9dce-6ad75dd76dcd",
+      "position": 3,
+      "title": "SQL Project Workflow: Communication — example 3"
+    }
+  ],
+  "content_en": "Introduction\nSQL Project Workflow: Communication introduces communicating results and limitations for query notes and validation using synthetic, documented data.\n\nLearning objectives\n- Define the business question, grain, metric, and limitation for communicating results and limitations for query notes and validation.\n- Apply a reproducible analysis step with Python, SQL, or spreadsheet reasoning.\n- Interpret results without confusing correlation with causation.\n\nPrerequisites\nComplete the earlier lessons in Module 12.\n\nBusiness problem\nAn analyst must answer a narrow stakeholder question with evidence while making the dataset, time period, assumptions, and limitations visible.\n\nSample dataset\nThis lesson uses a small synthetic sales dataset with region, order_id, revenue, and order_date fields. It is for education only and is not real customer data.\n\nAnalysis methodology\nDefine the question, inspect row grain and missing values, clean only with documented rules, calculate a verified measure, visualize when useful, and write an interpretation with uncertainty.\n\nDetailed theory\nThis lesson applies communicating results and limitations for query notes and validation. Define the question, row grain, metric, denominator, source note, and limitation before calculating. Use synthetic data, preserve raw inputs, validate row counts and missing values, and separate description from causal claims.\n\nPython / SQL / Excel example\n```python\nimport pandas as pd\n\ndf = pd.DataFrame({\n    'segment': ['A', 'B', 'A'],\n    'value': [10, 20, 15],\n})\n# Synthetic practice for communicating results and limitations for query notes and validation\nsummary = df.groupby('segment', as_index=False)['value'].agg(['count', 'sum', 'mean'])\nprint(summary)\n```\n\nSyntax and formulas\n```text\ndf.groupby('category', as_index=False)['value'].agg(['count', 'sum', 'mean'])\n```\n\nExpected results\nThe example produces deterministic output from synthetic rows. Recalculate after changing the sample and check row counts, totals, and grouping grain.\n\nData visualization\nUse a labelled bar chart for category totals or a line chart for ordered dates. Include units, a meaningful title, and a source note; never use visual decoration to imply a larger effect.\n\nStep-by-step explanation\n1. Load or define the documented sample rows.\n2. Inspect field names, types, missing values, and duplicate keys.\n3. Apply one transparent transformation or aggregate.\n4. Compare the result with the question and state what it cannot prove.\n\nInterpretation of findings\nThe result describes this synthetic sample only. It does not establish causation, generalize to an unseen population, or justify a business decision without additional context.\n\nCommon mistakes\n- Changing the row grain during a join or aggregation without checking counts.\n- Presenting synthetic practice data as a real-world finding.\n- Omitting units, date ranges, denominators, or missing-value treatment.\n- Treating a correlation or chart pattern as proof of cause.\n\nBest practices\nKeep raw data immutable, document transformations, use parameterized read-only SQL, pin Python packages, validate file uploads, and make charts accessible with text summaries.\n\nSecurity considerations\nThe lab uses synthetic in-memory data. It does not connect to production databases or execute arbitrary SQL/Python. Never place credentials in notebooks, uploaded files, formulas, or client-side code.\n\nPractice exercises\n- Easy: reproduce the total and label its unit and time period.\n- Medium: group the sample by region and verify the row count before and after aggregation.\n- Challenge: add a limitation, a validation check, and a chart specification without claiming causation.\nHint: write down the grain and denominator before writing the formula.\nGuided solution: inspect -> clean -> calculate -> validate -> visualize -> interpret.\n\nQuiz\n1. What should be defined before choosing a chart? The business question, grain, metric, and audience.\n2. True or false: correlation alone proves causation. False.\n3. Which SQL clause filters rows? WHERE.\n4. What should a synthetic dataset be labelled as? Educational practice data, not real evidence.\n\nSummary\nYou can now apply communicating results and limitations for query notes and validation, document assumptions, and communicate a bounded finding.\n\nNext lesson\nContinue to the next module.\n",
+  "content_file": "lessons/13-sql-project-workflow-communication.json",
+  "content_mm": "SQL Project Workflow: Communication ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nquery notes and validation အတွက် data quality၊ analysis method နှင့် limitation ကို လေ့လာပါမည်။",
+  "course_id": "ec645f85-af80-480d-853e-e1f453c94375",
+  "course_slug": "data-analysis",
+  "description": "This lesson applies communicating results and limitations for query notes and validation. Define the question, row grain, metric, denominator, source note, and limitation before calculating. Use synthetic data, preserve raw inputs, validate row counts and missing values, and separate description from causal claims.",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "f75832e6-1f05-4199-9dce-6ad75dd76dcd",
+  "module_id": "62d03473-c4d8-4701-8da2-5d873c271f1f",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review grain, metrics, validation, uncertainty, privacy, and communication.",
+    "id": "7a63f7c9-d8d0-48ab-a3c8-7d74b9c0e3a6",
+    "questions": [
+      {
+        "explanation": "Reproducible analysis makes assumptions and checks visible.",
+        "id": "5165d253-8c73-4243-9b58-9bcf6fc0e020",
+        "options": [
+          "Document grain and validation",
+          "Hide assumptions",
+          "Use production credentials in a notebook"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports communicating results and limitations for query notes and validation?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Charts describe patterns; causal claims require an appropriate design and evidence.",
+        "id": "9f46e299-398e-43af-a446-2a84968d6ece",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a chart pattern by itself proves causation.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "WHERE limits rows before later grouping or ordering.",
+        "id": "094f7480-f06c-4b64-93e5-576baf497dfa",
+        "options": [
+          "WHERE",
+          "GROUP BY",
+          "ORDER BY"
+        ],
+        "position": 3,
+        "prompt": "Which SQL clause filters rows?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The course sample is created for practice and is not real-world evidence.",
+        "id": "b47c55ae-fc50-4e31-b34d-d3d745d60ec2",
+        "options": [
+          "Synthetic educational data",
+          "Verified customer data",
+          "Production data"
+        ],
+        "position": 4,
+        "prompt": "What is the correct label for the course sample?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "SQL Project Workflow: Communication knowledge check"
+  },
+  "slug": "13-sql-project-workflow-communication",
+  "syntax_reference_ids": [],
+  "title": "SQL Project Workflow: Communication",
+  "translation": {
+    "english_available": true,
+    "english_length": 4364,
+    "myanmar_available": true,
+    "myanmar_length": 177
+  }
+}

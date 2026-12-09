@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "$(function () {\n  $(\"#demo\").text(\"forms-and-validation ready\");\n});",
+      "description": "Beginner explanation: start with one selector and one visible result. The ready handler runs after the document can be queried; text() inserts a value as text instead of interpreting it as HTML. Expected result: the selected element changes safely. Practice: alter the selector and test an empty collection.",
+      "filename": "app.js",
+      "id": "f0f10045-be17-4de0-a7ce-14e239821d74",
+      "language": "jquery",
+      "lesson_id": "74049011-61a3-490c-8760-2a94a756d833",
+      "position": 1,
+      "title": "Forms and Validation — Beginner"
+    },
+    {
+      "code": "$(function () {\n  const $root = $(\"[data-course-root]\");\n  $root.on(\"click.jqueryCourse\", \"[data-action='toggle']\", function () {\n    $(this).closest(\"[data-course-root]\").toggleClass(\"is-open\");\n  });\n});",
+      "description": "Intermediate explanation: use a stable data boundary, a small traversal, and a namespaced handler. This keeps dynamic UI behavior testable and makes cleanup explicit. Expected result: repeated initialization does not duplicate events. Practice: add keyboard support and an empty state.",
+      "filename": "practice.js",
+      "id": "6404971b-b316-4924-8dfc-513f04fc7684",
+      "language": "jquery",
+      "lesson_id": "74049011-61a3-490c-8760-2a94a756d833",
+      "position": 2,
+      "title": "Forms and Validation — Intermediate"
+    },
+    {
+      "code": "$(function () {\n  const $root = $(\"[data-course-root]\");\n  $root.off(\"click.jqueryCourse\").on(\"click.jqueryCourse\", \"[data-action='load']\", function () {\n    const $status = $root.find(\"[data-status]\").text(\"Loading…\");\n    $.ajax({ url: \"/api/courses\", method: \"GET\" })\n      .done(function (data) { $status.text(\"Loaded \" + (data.items || []).length + \" courses\"); })\n      .fail(function () { $status.text(\"Unable to load courses\"); });\n  });\n});",
+      "description": "Advanced explanation: compose the jQuery behavior with loading, success, failure, accessibility, security, and cleanup states. Validate response data, render untrusted values with text(), and protect state-changing requests server-side. Expected result: predictable behavior under slow, empty, and failed requests. Practice: add a reduced-motion branch and an automated browser test.",
+      "filename": "advanced.js",
+      "id": "c9c67cf6-e8f2-4685-9199-1057010bd93b",
+      "language": "jquery",
+      "lesson_id": "74049011-61a3-490c-8760-2a94a756d833",
+      "position": 3,
+      "title": "Forms and Validation — Advanced"
+    }
+  ],
+  "content_en": "Introduction\nForms and Validation introduces input boundaries with modern jQuery 4.x syntax and a compatibility note for maintained jQuery 3.x applications.\n\nLearning objectives\n- Explain input boundaries and identify the browser boundary involved.\n- Read and write jQuery with safe text handling, accessible state, and predictable cleanup.\n- Compare the jQuery approach with the underlying browser API when choosing an implementation.\n\nPrerequisites\nComplete the earlier lessons in Module 10.\n\nDetailed theory\nThis foundation lesson explains input boundaries. Apply the pattern to a small accessible feature, then test it with missing data, keyboard input, and network failure where relevant.\n\njQuery syntax\n$(function () { /* initialize a component */ });\n\nHTML/CSS/JavaScript example\n```javascript\n$(function () {\n  $(\"#demo\").text(\"forms-and-validation ready\");\n});\n```\n\nExpected result\nThe example updates only the intended element or reports the documented local state. Use a real browser page with the pinned, reviewed jQuery version to observe the interaction.\n\nLive preview\nHosted arbitrary JavaScript execution is disabled until an isolated preview is configured and verified. Copy the example into a local test page using a pinned jQuery build; never load unknown scripts or put secrets in browser code.\n\nLine-by-line explanation\nThe selector identifies a small DOM boundary. The jQuery method performs one focused operation, and the event or callback controls when it runs. Read the DOM state after each line and verify the result with browser developer tools.\n\nVanilla JavaScript comparison\nThe equivalent browser API may use querySelector, addEventListener, classList, textContent, fetch, or closest. jQuery is useful in existing applications and WordPress themes; choose native APIs for new code when they provide the same clarity without adding a dependency.\n\nCommon mistakes\n- Running initialization before the document exists.\n- Using html() with untrusted input instead of text().\n- Binding the same handler repeatedly after partial page updates.\n- Relying on fragile selectors or ignoring empty collections.\n- Treating jQuery 3.x compatibility as automatic without migration testing.\n\nSecurity considerations\nValidate server responses, use text() for untrusted strings, protect state-changing requests with server-side CSRF controls, avoid secrets in browser code, and keep preview execution out of the parent application.\n\nBest practices\nPin and audit the jQuery version, use namespaced handlers, support keyboard interaction, honor prefers-reduced-motion, handle AJAX failures, clean up handlers, and document browser compatibility.\n\nPractice exercises\n- Easy: reproduce the example and change one selector.\n- Medium: add an empty-state message and keyboard support.\n- Challenge: implement the same behavior with a native browser API and compare trade-offs.\nHints: identify the DOM boundary, input trust level, event lifecycle, and failure state before coding.\nGuided solution: start with one element, test missing elements, then add repeated and keyboard interactions.\n\nQuiz\n1. Which method is safer for untrusted text? text().\n2. True or false: jQuery should be loaded from an unknown unpinned URL. False.\n3. What should AJAX code handle? Success, failure, timeout, and loading states.\n4. Why compare vanilla APIs? To choose the smallest clear dependency for the project.\n\nSummary\nYou can now explain input boundaries, apply safe jQuery patterns, and compare them with native browser APIs.\n\nNext lesson\nContinue to the next lesson.\n",
+  "content_file": "lessons/11-forms-and-validation.json",
+  "content_mm": "Forms and Validation ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nဤ lesson တွင် input boundaries ကို လေ့လာပြီး accessible feature အဖြစ် အသုံးချပါမည်။",
+  "course_id": "7c55cbc9-0b91-4804-b6df-3ecb545baca6",
+  "course_slug": "jquery",
+  "description": "This foundation lesson explains input boundaries. Apply the pattern to a small accessible feature, then test it with missing data, keyboard input, and network failure where relevant.",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "74049011-61a3-490c-8760-2a94a756d833",
+  "module_id": "c88c7062-971c-4598-ae0d-ba23964f1a37",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanation and retry after studying missed concepts.",
+    "id": "6760d0b4-970d-4d5e-8ef2-34483fed5f57",
+    "questions": [
+      {
+        "explanation": "Small boundaries are easier to test, clean up, and make accessible.",
+        "id": "7ab56c46-74aa-41ac-b404-b47ef41ca180",
+        "options": [
+          "Small selectors and explicit states",
+          "Global handlers everywhere",
+          "Unknown library versions"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports Forms and Validation?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "text() does not interpret the value as HTML markup.",
+        "id": "b9afddc8-2d04-4709-b51b-9a8e5112cd3a",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: text() is preferred for untrusted user text.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Network and server failures are normal application states.",
+        "id": "8b00e1f0-0249-4e97-bfcd-c845e067ec55",
+        "options": [
+          "Success and failure states",
+          "Only success",
+          "Passwords in browser source"
+        ],
+        "position": 3,
+        "prompt": "What must AJAX code handle?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Pinning makes behavior and security reviewable.",
+        "id": "e9bbac11-15f9-4c27-96ee-72dbe835b4aa",
+        "options": [
+          "The jQuery version and dependencies",
+          "Any URL without a checksum",
+          "Nothing"
+        ],
+        "position": 4,
+        "prompt": "What should be pinned and reviewed?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Forms and Validation knowledge check"
+  },
+  "slug": "11-forms-and-validation",
+  "syntax_reference_ids": [],
+  "title": "Forms and Validation",
+  "translation": {
+    "english_available": true,
+    "english_length": 3556,
+    "myanmar_available": true,
+    "myanmar_length": 150
+  }
+}

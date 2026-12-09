@@ -1,0 +1,100 @@
+{
+  "code_examples": [
+    {
+      "code": "import path from 'node:path';\nconst file = path.join(process.cwd(), 'data', 'items.json');\nconsole.log(file);",
+      "description": "Safe Node.js example for local study; the Academy does not execute arbitrary code.",
+      "filename": "js",
+      "id": "5d150761-c104-4c70-b9ee-955af99096c4",
+      "language": "js",
+      "lesson_id": "da4df463-2aca-4145-99a9-d7830ab40939",
+      "position": 1,
+      "title": "Node.js Core APIs example"
+    },
+    {
+      "code": "Verify contract, status, error path, authorization, logs, metrics, and rollback evidence.",
+      "description": "Safe verification checklist for a Node.js lesson.",
+      "filename": "verification.txt",
+      "id": "f40b289c-a3ed-4b66-9a70-e756bac9a364",
+      "language": "text",
+      "lesson_id": "da4df463-2aca-4145-99a9-d7830ab40939",
+      "position": 2,
+      "title": "Node.js Core APIs verification"
+    }
+  ],
+  "content_en": "Introduction\nNode.js Core APIs introduces node:fs, node:path, process, URL, and safe standard-library usage in a safe Node.js backend workflow.\n\nLearning objectives\n- Explain node:fs, node:path, process, URL, and safe standard-library usage and its place in an API service.\n- Select explicit runtime, module, async, and HTTP boundaries.\n- Validate input, handle errors, and keep secrets server-side.\n\nPrerequisites\nComplete Module 1 lesson 5 first.\n\nNode.js architecture explanation\nbrowser -> HTTP server -> route/service boundary -> database or external API -> response\n\nDetailed theory\nCore APIs are available without third-party packages. Prefer platform-aware path utilities, explicit encodings, and asynchronous APIs for I/O. Validate paths and never let user input select arbitrary server files.\n\nJavaScript/TypeScript example (js)\nimport path from 'node:path';\nconst file = path.join(process.cwd(), 'data', 'items.json');\nconsole.log(file);\n\nExpected terminal/API output\nThe exact version and port may differ locally. Verify the documented response and inspect errors without exposing secrets.\n\nStep-by-step implementation\n1. Define the request and response contract.\n2. Keep asynchronous work explicit and bounded.\n3. Validate external input before filesystem, database, or network work.\n4. Return safe errors and log server-side diagnostic context.\n5. Add an automated test and verify authorization for protected data.\n\nArchitecture diagram\nclient -> Node.js runtime -> router -> service -> repository -> PostgreSQL/MongoDB\n\nCommon errors\n- Blocking the event loop with long synchronous work.\n- Mixing CommonJS and ES Module assumptions.\n- Forgetting to await a promise or handle rejection.\n- Trusting a client-supplied user ID or path.\n\nTroubleshooting\nCheck the Node version, package type, lockfile, import path, port ownership, response status, server logs, and smallest reproducible example. Never paste credentials into logs or client code.\n\nBest practices\n- Prefer supported LTS releases, lockfiles, structured errors, validation, least privilege, and bounded concurrency.\n- Keep configuration server-only and make health checks deterministic.\n- Use semantic HTTP statuses, accessible documentation, tests, and observable request IDs.\n\nSecurity considerations\nExamples and playground output are predefined or simulated. The Academy does not execute arbitrary Node.js, JavaScript, or shell code, access host files, or provide an unrestricted URL proxy. Never commit tokens or database credentials.\n\nHands-on exercise\nBuild a safe path for a known uploads directory and reject traversal-like input before any I/O.\n\nQuiz\nPath ကို platform-independent တည်ဆောက်ရန် ဘာသုံးသင့်သနည်း?\nOptions: node:path | String concatenation only | SQL only\nCorrect answer: node:path\nExplanation: node:path handles platform path rules.\n\nMini project\nCreate a local, disposable health-and-courses API plan with an explicit route table, validation rules, safe error shape, and tests. Run commands only on your own machine.\n\nSummary\nYou can now reason about node:fs, node:path, process, URL, and safe standard-library usage using runtime, async, HTTP, data, and security boundaries.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nCore API များကို package မထည့်ဘဲ သုံးနိုင်သည်။ Path ကို utility ဖြင့်တည်ဆောက်ပြီး user input ဖြင့် arbitrary server file မဖတ်ပါနှင့်။\n\n\n## Detailed theory\nCore APIs are available without third-party packages. Prefer platform-aware path utilities, explicit encodings, and asynchronous APIs for I/O. Validate paths and never let user input select arbitrary server files.\n\n## Core concepts\nRuntime behavior, explicit contracts, validation, authorization, observability, and recovery are the core concepts for this lesson.\n\n## Syntax and usage\n```javascript\nimport path from 'node:path';\nconst file = path.join(process.cwd(), 'data', 'items.json');\nconsole.log(file);\n```\n\n## Expected output\nInspect the response, order, status, or runtime result and verify it against the contract. Timing can vary by environment.\n\n## Line-by-line explanation\nRead imports and declarations first, trace the input through the Node.js boundary, and compare the result with the expectation. Change one value at a time.\n\n## Common mistakes\n- Forgetting to await promises or trusting client-controlled values.\n- Leaking secrets, stack traces, SQL, or personal data.\n- Blocking the event loop or retrying non-idempotent operations blindly.\n\n## Best practices\n- Use LTS versions, lockfiles, schemas, parameterized queries, least privilege, tests, request IDs, and health checks.\n- Define timeouts, rate limits, redaction, monitoring, and rollback criteria.\n\n## Practical exercises\nBuild a safe path for a known uploads directory and reject traversal-like input before any I/O.\n\n## Homework\nWrite an implementation note with runtime versions, contract, observed behavior, test evidence, security boundary, and recovery plan.\n\n## Related references\n- Node.js documentation: https://nodejs.org/docs/latest/api/\n- Express documentation: https://expressjs.com/\n- OWASP API Security: https://owasp.org/www-project-api-security/\n\n## Key takeaways\nReliable Node.js services make contracts, failures, permissions, tests, and observability visible.\n",
+  "content_file": "lessons/01-node-js-core-apis.json",
+  "content_mm": "Node.js Core APIs\n\nCore API များကို package မထည့်ဘဲ သုံးနိုင်သည်။ Path ကို utility ဖြင့်တည်ဆောက်ပြီး user input ဖြင့် arbitrary server file မဖတ်ပါနှင့်။\n\nလေ့ကျင့်ခန်း\nBuild a safe path for a known uploads directory and reject traversal-like input before any I/O.\n\n## အသေးစိတ်သီအိုရီ\nCore API များကို package မထည့်ဘဲ သုံးနိုင်သည်။ Path ကို utility ဖြင့်တည်ဆောက်ပြီး user input ဖြင့် arbitrary server file မဖတ်ပါနှင့်။\n\n## လက်တွေ့လေ့ကျင့်ခန်း\nBuild a safe path for a known uploads directory and reject traversal-like input before any I/O.\n\n## အိမ်စာ\nRuntime version၊ contract၊ observed behavior၊ test evidence၊ security boundary နှင့် recovery plan ကို မှတ်တမ်းတင်ပါ။\n\n## ဆက်စပ်ရည်ညွှန်းချက်\nNode.js၊ Express နှင့် OWASP API Security documentation ကို project version နှင့် ကိုက်ညီအောင် ဖတ်ပါ။\n",
+  "course_id": "7e411a0f-2209-4d9c-afb0-384a60397f22",
+  "course_slug": "node-js",
+  "description": "node:fs, node:path, process, URL, and safe standard-library usage",
+  "duration_minutes": 45,
+  "exercises": [
+    {
+      "description_en": "Practice Build a safe path for a known uploads directory and reject traversal-like input before any I/O. with a local synthetic fixture. Include validation, a focused test, safe error handling, and one limitation. Do not use private data.",
+      "description_mm": "Core API များကို package မထည့်ဘဲ သုံးနိုင်သည်။ Path ကို utility ဖြင့်တည်ဆောက်ပြီး user input ဖြင့် arbitrary server file မဖတ်ပါနှင့်။ ကို isolated Node.js project ထဲတွင် လက်တွေ့လေ့ကျင့်ပါ။ ကို local synthetic fixture ဖြင့် လေ့ကျင့်ပါ။ Validation၊ focused test၊ safe error နှင့် limitation ထည့်ပါ။ Private data မသုံးပါနှင့်။",
+      "difficulty": "intermediate",
+      "id": "b4efd40f-4db2-47a7-8143-afe885e5ab39",
+      "language": "javascript",
+      "lesson_id": "da4df463-2aca-4145-99a9-d7830ab40939",
+      "slug": "node-js-01-node-js-core-apis-practice",
+      "starter_code": "// Work in an isolated local Node.js project.\n",
+      "tests": [],
+      "title": "Node.js Core APIs practice"
+    }
+  ],
+  "id": "da4df463-2aca-4145-99a9-d7830ab40939",
+  "module_id": "d02190c5-0a4c-4473-9f3f-80749924084c",
+  "order_index": 6,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the runtime boundary, async behavior, validation, and security notes before retrying.",
+    "id": "cf7a982b-c963-4ddd-b2b2-1c7dde746738",
+    "questions": [
+      {
+        "explanation": "node:path handles platform path rules.",
+        "id": "bd09ac16-8665-4672-b200-da2e0e1b9da4",
+        "options": [
+          "node:path",
+          "String concatenation only",
+          "SQL only"
+        ],
+        "position": 1,
+        "prompt": "Path ကို platform-independent တည်ဆောက်ရန် ဘာသုံးသင့်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The playground is predefined and simulated.",
+        "id": "49a48d3e-6f58-472e-a922-e8b593309843",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes arbitrary student Node.js code on the production host.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Credentials and authorization must remain on the server.",
+        "id": "1581e6fa-6dcd-4ece-9f77-8e6b3a0f45aa",
+        "options": [
+          "Server-only configuration and server-side authorization",
+          "A hidden client button",
+          "A URL query parameter"
+        ],
+        "position": 3,
+        "prompt": "Which boundary protects a private database credential?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Node.js Core APIs knowledge check"
+  },
+  "slug": "01-node-js-core-apis",
+  "syntax_reference_ids": [],
+  "title": "Node.js Core APIs",
+  "translation": {
+    "english_available": true,
+    "english_length": 5257,
+    "myanmar_available": true,
+    "myanmar_length": 792
+  }
+}

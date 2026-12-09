@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "flutter --version\ndart --version\nflutter doctor\nflutter create flutter_learning\ncd flutter_learning\nflutter run",
+      "description": "Read-only Flutter/Dart example. Run only in your own local project; the Academy does not execute learner code.",
+      "filename": "terminal",
+      "id": "a04f064b-b848-401f-a875-85d40590323a",
+      "language": "dart",
+      "lesson_id": "040828e3-e569-410d-acdb-c4efa4d7bd23",
+      "position": 1,
+      "title": "Install Flutter and Verify the Toolchain example"
+    }
+  ],
+  "content_en": "Introduction\nInstall Flutter and Verify the Toolchain introduces Flutter SDK, Dart SDK, device targets, and reproducible setup through a production-minded Flutter workflow.\n\nLearning objectives\n- Explain Flutter SDK, Dart SDK, device targets, and reproducible setup in your own words.\n- Build a small, readable Dart/Flutter example.\n- Identify widget, state, responsive layout, and security boundaries.\n\nPrerequisites\nComplete Module 1 lesson 1 first.\n\nFlutter architecture explanation\nUser interaction → widget tree → state change → rebuild → platform/rendering output\n\nComplete theory\nInstall Flutter using the official channel for your operating system and use flutter doctor to inspect missing dependencies. A project includes the Dart SDK constraints and platform folders. Keep SDK versions documented for a team, and never copy private signing keys or service-account files into the application repository.\n\nStep-by-step Dart example\n1. Create or open the file shown below.\n2. Run it on your own local emulator/device or review the widget tree.\n3. Change one property and observe the expected UI.\n4. Verify narrow layout, dark mode, and accessibility behavior.\n\nFile path and folder structure\n```text\nterminal\n```\n\nCode\n```dart\nflutter --version\ndart --version\nflutter doctor\nflutter create flutter_learning\ncd flutter_learning\nflutter run\n```\n\nCommands\nUse `flutter pub get`, `flutter analyze`, and `flutter test` in your local project. The Academy does not execute learner Flutter/Dart code.\n\nExpected UI/output\nThe example should render a predictable local widget state or print the described value. Verify behavior on a real target rather than treating a browser simulation as Flutter execution.\n\nWidget tree explanation\nThe root widget owns app configuration, screen widgets compose layout, and leaf widgets render text or controls. State should live at the smallest scope that owns the behavior; shared state should use a deliberate architecture.\n\nCommon errors\n- Flutter SDK or device setup is incomplete.\n- A Row/Column overflows at a narrow width.\n- State changes without setState or a chosen state-management solution.\n- Client validation is mistaken for backend authorization.\n\nTroubleshooting\nRun `flutter doctor`, `flutter analyze`, and the smallest relevant test. Inspect the widget tree, check constraints, verify controller lifecycle, and reproduce on a narrow target with larger text.\n\nBest practices\n- Keep screens composable, use theme tokens, dispose controllers, and model loading/error/empty states explicitly.\n- Treat client code as untrusted and keep server-owned permissions on FastAPI.\n- Prefer typed models, secure storage, retries with limits, and tests around state transitions.\n\nSecurity considerations\nNever embed PostgreSQL credentials, Firebase service-account keys, or long-lived secrets in a Flutter client. Use authenticated backend APIs, secure token storage, certificate/platform guidance where appropriate, and server-side authorization.\n\nHands-on exercise\nCreate a disposable Flutter project, run flutter doctor, and record which local target you will use for the remaining Module 1 lessons.\n\nQuiz\nToolchain အခြေအနေစစ်ရန် ဘာကိုသုံးသနည်း?\nOptions: flutter doctor | flutter delete-everything | pub expose-secrets\n\nMini project\nBuild a small Learning Welcome screen with a theme, responsive widget tree, one validated form, explicit loading/error states, and a test plan. Document which data must come from a FastAPI backend.\n\nSummary\nYou can now reason about Flutter SDK, Dart SDK, device targets, and reproducible setup as a widget and application boundary rather than a collection of visual snippets.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nOfficial Flutter SDK ကို install လုပ်ပြီး flutter doctor ဖြင့် toolchain ကို စစ်ပါ။ Project ထဲတွင် Dart SDK constraint နှင့် platform folder များ ပါသည်။ Signing key နှင့် service-account file များကို repository ထဲ မထည့်ပါနှင့်။\n\nSafety note\nThe Academy provides commands for local learning and does not run Flutter builds on its server.\n",
+  "content_file": "lessons/01-install-flutter-and-verify-the-toolchain.json",
+  "content_mm": "Install Flutter and Verify the Toolchain\n\nOfficial Flutter SDK ကို install လုပ်ပြီး flutter doctor ဖြင့် toolchain ကို စစ်ပါ။ Project ထဲတွင် Dart SDK constraint နှင့် platform folder များ ပါသည်။ Signing key နှင့် service-account file များကို repository ထဲ မထည့်ပါနှင့်။\n\nလေ့ကျင့်ခန်း\nCreate a disposable Flutter project, run flutter doctor, and record which local target you will use for the remaining Module 1 lessons.",
+  "course_id": "42c1f71a-63ba-45ac-b306-079275e2fe30",
+  "course_slug": "flutter",
+  "description": "Flutter SDK, Dart SDK, device targets, and reproducible setup",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "040828e3-e569-410d-acdb-c4efa4d7bd23",
+  "module_id": "7500bac4-f63d-4250-9454-85d76812918f",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the widget tree and retry after explaining the state and security boundary.",
+    "id": "34b9afef-37e8-4674-bed3-fe9086be6511",
+    "questions": [
+      {
+        "explanation": "flutter doctor reports SDK, platform, and dependency setup issues.",
+        "id": "ea9b8da6-c67f-4360-b755-2ff6af4a88ca",
+        "options": [
+          "flutter doctor",
+          "flutter delete-everything",
+          "pub expose-secrets"
+        ],
+        "position": 1,
+        "prompt": "Toolchain အခြေအနေစစ်ရန် ဘာကိုသုံးသနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Examples are displayed as read-only learning content.",
+        "id": "3e3ed75a-f813-4fdb-a5e8-1725abd043eb",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes student Flutter code on its application host.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Client code is inspectable; sensitive access decisions belong to the backend.",
+        "id": "eb2c0efe-bf70-4dfd-a02b-98362eda7303",
+        "options": [
+          "Keep secrets out of the client and authorize on the server",
+          "Embed a PostgreSQL password",
+          "Trust client validation alone"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a Flutter application?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Install Flutter and Verify the Toolchain knowledge check"
+  },
+  "slug": "01-install-flutter-and-verify-the-toolchain",
+  "syntax_reference_ids": [],
+  "title": "Install Flutter and Verify the Toolchain",
+  "translation": {
+    "english_available": true,
+    "english_length": 4056,
+    "myanmar_available": true,
+    "myanmar_length": 419
+  }
+}

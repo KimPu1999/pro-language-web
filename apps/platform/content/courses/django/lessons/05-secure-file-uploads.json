@@ -1,0 +1,90 @@
+{
+  "code_examples": [
+    {
+      "code": "class DocumentForm(forms.Form):\n    document = forms.FileField()\n\n    def clean_document(self):\n        document = self.cleaned_data[\"document\"]\n        if document.size > 10 * 1024 * 1024:\n            raise forms.ValidationError(\"File is too large.\")\n        return document",
+      "description": "Expected output: Files above 10 MiB are rejected before storage.\n\nRun only in an isolated local Django project.",
+      "filename": "courses/forms.py",
+      "id": "2f9a8028-63c2-491e-99df-918b1b345c98",
+      "language": "python",
+      "lesson_id": "82ebcc0a-d092-4585-a39e-215ffaac5172",
+      "position": 1,
+      "title": "Secure File Uploads example"
+    }
+  ],
+  "content_en": "# Secure File Uploads\n\n## Introduction\nSecure File Uploads covers uploaded files, content limits, names, and storage isolation in a maintainable Django application.\n\n## Learning objectives\n- Explain the boundary and trade-offs of uploaded files, content limits, names, and storage isolation.\n- Build the smallest useful example and verify its expected behavior.\n- Identify validation, authorization, and operational risks before shipping.\n\n## Prerequisites\nComplete the earlier lessons in Module 5, then verify the previous exercise.\n\n## Detailed theory\nUploaded files are untrusted input. Validate size, extension, content type, and authorization; generate server-side names; store outside executable code paths; and serve with safe content-disposition headers where appropriate. Do not trust a browser MIME type and do not process arbitrary archives in the web request.\n\n## Core concepts\nThe framework feature is a boundary, not a substitute for domain rules. Keep inputs explicit, make server-side decisions authoritative, and record the assumptions that make the example reproducible.\n\n## Syntax and usage\n```text\nfile = forms.FileField(max_length=10 * 1024 * 1024)\nrequest.FILES.get(\"document\")\n```\n\n## Practical code example\nFile: `courses/forms.py`\n```python\nclass DocumentForm(forms.Form):\n    document = forms.FileField()\n\n    def clean_document(self):\n        document = self.cleaned_data[\"document\"]\n        if document.size > 10 * 1024 * 1024:\n            raise forms.ValidationError(\"File is too large.\")\n        return document\n```\n\n## Setup and run\nUse an isolated virtual environment, install the project's pinned dependencies, and run `python manage.py check` before exercising the example. Use a disposable test database; never paste production credentials into a lesson or terminal.\n\n## Expected output\nFiles above 10 MiB are rejected before storage.\n\n## Line-by-line explanation\n1. The first step establishes the Django boundary or input used by the example.\n2. The middle statements apply the feature and keep the decision explicit.\n3. The final statement returns, stores, or verifies the result described above.\nRead the first traceback line that points to your code when the result differs.\n\n## Common mistakes\n- Trusting browser-supplied identity, role, or publication fields.\n- Skipping CSRF, validation, authorization, or bounded query results.\n- Running outside the virtual environment or mixing local and production settings.\n\n## Best practices\n- Prefer named URLs, explicit allowlists, server-side authorization, and focused tests.\n- Measure database behavior before adding indexes, caches, or async complexity.\n- Keep secrets out of source, logs, examples, images, and uploaded files.\n\n## Practical exercises\nAdd a size-limited upload form and test an oversized file using an in-memory upload.\n\n## Homework\nWrite an upload threat model covering malware, path traversal, public exposure, and retention.\n\n## Knowledge quiz\n1. What is the main responsibility of the feature in this lesson? Explain it using the example above.\n2. Which trust boundary must be validated before the feature is used?\n3. True or false: a hidden UI control is sufficient server-side authorization. (Answer: False.)\n\n## Related references\n- Django documentation: https://docs.djangoproject.com/\n- Django security topics: https://docs.djangoproject.com/en/stable/topics/security/\n- Use the project's installed Django version and review release notes before copying an API.\n\n## Lesson summary\nYou can now apply uploaded files, content limits, names, and storage isolation, verify the output, and describe the security and operational boundary.\n\n## Next lesson\nContinue to Module 6 after review.\n",
+  "content_file": "lessons/05-secure-file-uploads.json",
+  "content_mm": "# Secure File Uploads\n\n## မိတ်ဆက်\nဤသင်ခန်းစာတွင် Upload file သည် untrusted input ဖြစ်သည်။ Size၊ extension၊ content type၊ authorization ကို စစ်ပြီး server-side name သုံးပါ။ Executable path အပြင် storage ထားပြီး browser MIME type ကို မယုံပါနှင့်။ ကို Django application အတွင်း လက်တွေ့လေ့လာပါမည်။\n\n## လေ့လာရမည့် ရည်မှန်းချက်များ\n- Upload file သည် untrusted input ဖြစ်သည်။ Size၊ extension၊ content type၊ authorization ကို စစ်ပြီး server-side name သုံးပါ။ Executable path အပြင် storage ထားပြီး browser MIME type ကို မယုံပါနှင့်။ ၏ အဓိပ္ပါယ်နှင့် boundary ကို ရှင်းပြနိုင်ရန်။\n- ဥပမာကို isolated environment တွင် run ပြီး result စစ်နိုင်ရန်။\n- Validation၊ authorization နှင့် production risk များကို ခွဲခြားနိုင်ရန်။\n\n## လိုအပ်သော ကြိုတင်သိထားရမည့်အရာ\nယခင် Django lesson များနှင့် Python၊ terminal အခြေခံများကို ပြန်လည်လေ့လာထားပါ။\n\n## အသေးစိတ်သီအိုရီ\nUpload file သည် untrusted input ဖြစ်သည်။ Size၊ extension၊ content type၊ authorization ကို စစ်ပြီး server-side name သုံးပါ။ Executable path အပြင် storage ထားပြီး browser MIME type ကို မယုံပါနှင့်။\n\n## အဓိကအယူအဆများ\nFramework feature သည် domain rule ကို အစားမထိုးပါ။ Input ကို စစ်ဆေးပြီး server-side ဆုံးဖြတ်ချက်ကို authoritative ထားကာ assumptions များကို မှတ်တမ်းတင်ပါ။\n\n## Syntax နှင့် အသုံးပြုပုံ\nExecutable keywords၊ Django API နှင့် CLI command များကို မူရင်းအတိုင်း ထားပါသည်။\n```text\nfile = forms.FileField(max_length=10 * 1024 * 1024)\nrequest.FILES.get(\"document\")\n```\n\n## လက်တွေ့ code ဥပမာ\nFile: `courses/forms.py`\n```python\nclass DocumentForm(forms.Form):\n    document = forms.FileField()\n\n    def clean_document(self):\n        document = self.cleaned_data[\"document\"]\n        if document.size > 10 * 1024 * 1024:\n            raise forms.ValidationError(\"File is too large.\")\n        return document\n```\n\n## Setup နှင့် run\nVirtual environment သီးခြားဖန်တီးပြီး project ၏ pinned dependencies ကို install လုပ်ပါ။ `python manage.py check` ကို အရင် run လုပ်ပါ။ Production credential များကို lesson သို့ မထည့်ပါနှင့်။\n\n## မျှော်မှန်းရလဒ်\nFiles above 10 MiB are rejected before storage.\n\n## Code ရှင်းလင်းချက်\nအစပိုင်းတွင် Django boundary သို့မဟုတ် input ကို သတ်မှတ်သည်။ အလယ်ပိုင်းတွင် feature ကို အသုံးပြုပြီး ဆုံးဖြတ်ချက်ကို ရှင်းလင်းစွာထားသည်။ နောက်ဆုံးတွင် result ကို ပြန်ပေး သို့မဟုတ် စစ်ဆေးသည်။ Error ဖြစ်ပါက ကိုယ်ရေးထားသော code ကိုညွှန်ပြသော ပထမဆုံး traceback ကို ဖတ်ပါ။\n\n## အများဆုံးမှားတတ်သောအချက်များ\n- Browser မှပို့သော identity၊ role သို့မဟုတ် publication field ကို ယုံခြင်း။\n- CSRF၊ validation၊ authorization သို့မဟုတ် query limit မထည့်ခြင်း။\n- Virtual environment မဖွင့်ဘဲ command run ခြင်း။\n\n## ကောင်းမွန်သောနည်းလမ်းများ\n- Named URL၊ explicit allowlist၊ server-side authorization နှင့် focused test သုံးပါ။\n- Index၊ cache သို့မဟုတ် async complexity မထည့်မီ အမှန်တကယ် တိုင်းတာပါ။\n- Secret များကို source၊ log၊ example နှင့် upload file ထဲ မထားပါနှင့်။\n\n## လက်တွေ့လေ့ကျင့်ခန်း\nAdd a size-limited upload form and test an oversized file using an in-memory upload.\n\n## အိမ်စာ\nWrite an upload threat model covering malware, path traversal, public exposure, and retention.\n\n## အသိပညာစစ်ဆေးရန်\n1. ဤ lesson မှ feature ၏ အဓိကတာဝန်ကို ဥပမာဖြင့် ရှင်းပြပါ။\n2. Feature ကို အသုံးမပြုမီ ဘယ် trust boundary ကို စစ်ရမလဲ။\n3. UI control ကို ဖျောက်ထားရုံဖြင့် server-side authorization ပြည့်စုံသည်။ (အဖြေ: မမှန်ပါ။)\n\n## ဆက်စပ်ရည်ညွှန်းချက်များ\n- Django documentation: https://docs.djangoproject.com/\n- Django security topics: https://docs.djangoproject.com/en/stable/topics/security/\n- Project ထဲတွင် install လုပ်ထားသော Django version နှင့် release notes ကို စစ်ပါ။\n\n## သင်ခန်းစာအနှစ်ချုပ်\nUpload file သည် untrusted input ဖြစ်သည်။ Size၊ extension၊ content type၊ authorization ကို စစ်ပြီး server-side name သုံးပါ။ Executable path အပြင် storage ထားပြီး browser MIME type ကို မယုံပါနှင့်။ ကို လက်တွေ့အသုံးပြုပြီး output၊ security နှင့် operational boundary ကို ရှင်းပြနိုင်ပါပြီ။\n\n## နောက် lesson\nModule 6 သို့ reviewer စစ်ဆေးပြီး ဆက်ပါ။\n",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "uploaded files, content limits, names, and storage isolation",
+  "duration_minutes": 45,
+  "exercises": [
+    {
+      "description_en": "Add a size-limited upload form and test an oversized file using an in-memory upload.",
+      "description_mm": "Upload file သည် untrusted input ဖြစ်သည်။ Size၊ extension၊ content type၊ authorization ကို စစ်ပြီး server-side name သုံးပါ။ Executable path အပြင် storage ထားပြီး browser MIME type ကို မယုံပါနှင့်။ ကို isolated Django project ထဲတွင် လက်တွေ့လေ့ကျင့်ပါ။",
+      "difficulty": "intermediate",
+      "id": "198624f2-bcbd-4cfe-9458-f2da096ce204",
+      "language": "python",
+      "lesson_id": "82ebcc0a-d092-4585-a39e-215ffaac5172",
+      "slug": "django-05-secure-file-uploads-practice",
+      "starter_code": "# Implement the exercise in an isolated Django project.\n",
+      "tests": [],
+      "title": "Secure File Uploads practice"
+    }
+  ],
+  "id": "82ebcc0a-d092-4585-a39e-215ffaac5172",
+  "module_id": "26c8ba95-7a6b-4625-a530-593895fc0c72",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the lesson and verify the trust boundary before retrying.",
+    "id": "0f09ae08-94b0-467c-9eea-944bdc18d465",
+    "questions": [
+      {
+        "explanation": "Django features still need explicit validation, authorization, and tests.",
+        "id": "0a296c0f-78b1-47e7-9b7e-1fccb79b81db",
+        "options": [
+          "Validate input and enforce the server-side boundary",
+          "Trust every browser field",
+          "Skip tests"
+        ],
+        "position": 1,
+        "prompt": "Which practice is most important when applying uploaded files, content limits, names, and storage isolation?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is the evidence for this lesson's local example.",
+        "id": "eab2546a-8eb6-4ef0-8dc1-21874acdc067",
+        "options": [
+          "Files above 10 MiB are rejected before storage.",
+          "A production database deletion",
+          "A secret printed to logs"
+        ],
+        "position": 2,
+        "prompt": "What should a learner verify after running the example?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "deb491c6-0d3d-4460-81ef-e4d77d135eed",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "A hidden UI control is sufficient server-side authorization.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Secure File Uploads knowledge check"
+  },
+  "slug": "05-secure-file-uploads",
+  "syntax_reference_ids": [],
+  "title": "Secure File Uploads",
+  "translation": {
+    "english_available": true,
+    "english_length": 3696,
+    "myanmar_available": true,
+    "myanmar_length": 3877
+  }
+}

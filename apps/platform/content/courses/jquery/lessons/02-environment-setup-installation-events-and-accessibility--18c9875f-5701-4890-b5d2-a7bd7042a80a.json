@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "Checklist:\n- Test keyboard and empty states.\n- Confirm untrusted values render as text.\n- Verify success and failure behavior.",
+      "description": "Beginner explanation: start with one selector and one visible result. The ready handler runs after the document can be queried; text() inserts a value as text instead of interpreting it as HTML. Expected result: the selected element changes safely. Practice: alter the selector and test an empty collection.",
+      "filename": "verification.txt",
+      "id": "d2cd08fa-46f4-4819-a224-b90e0c3fa5a6",
+      "language": "text",
+      "lesson_id": "18c9875f-5701-4890-b5d2-a7bd7042a80a",
+      "position": 1,
+      "title": "Environment Setup & Installation: Events and accessibility — Beginner"
+    },
+    {
+      "code": "$(function () {\n  $(\"#demo\").trigger(\"focus\");\n});",
+      "description": "Intermediate explanation: use a stable data boundary, a small traversal, and a namespaced handler. This keeps dynamic UI behavior testable and makes cleanup explicit. Expected result: repeated initialization does not duplicate events. Practice: add keyboard support and an empty state.",
+      "filename": "practice.js",
+      "id": "7868ba6a-530c-45d3-952f-6abf1f1779fb",
+      "language": "jquery",
+      "lesson_id": "18c9875f-5701-4890-b5d2-a7bd7042a80a",
+      "position": 2,
+      "title": "Environment Setup & Installation: Events and accessibility — Intermediate"
+    },
+    {
+      "code": "$(function () {\n  const $root = $(\"[data-course-root]\");\n  $root.off(\"click.jqueryCourse\").on(\"click.jqueryCourse\", \"[data-action='load']\", function () {\n    const $status = $root.find(\"[data-status]\").text(\"Loading…\");\n    $.ajax({ url: \"/api/courses\", method: \"GET\" })\n      .done(function (data) { $status.text(\"Loaded \" + (data.items || []).length + \" courses\"); })\n      .fail(function () { $status.text(\"Unable to load courses\"); });\n  });\n});",
+      "description": "Advanced explanation: compose the jQuery behavior with loading, success, failure, accessibility, security, and cleanup states. Validate response data, render untrusted values with text(), and protect state-changing requests server-side. Expected result: predictable behavior under slow, empty, and failed requests. Practice: add a reduced-motion branch and an automated browser test.",
+      "filename": "advanced.js",
+      "id": "9f183f63-e347-4db8-a498-91b77d2ad3ab",
+      "language": "jquery",
+      "lesson_id": "18c9875f-5701-4890-b5d2-a7bd7042a80a",
+      "position": 3,
+      "title": "Environment Setup & Installation: Events and accessibility — Advanced"
+    }
+  ],
+  "content_en": "Introduction\nEnvironment Setup & Installation: Events and accessibility introduces environment setup & installation through events and accessibility with modern jQuery 4.x syntax and a compatibility note for maintained jQuery 3.x applications.\n\nLearning objectives\n- Explain environment setup & installation through events and accessibility and identify the browser boundary involved.\n- Read and write jQuery with safe text handling, accessible state, and predictable cleanup.\n- Compare the jQuery approach with the underlying browser API when choosing an implementation.\n\nPrerequisites\nComplete the earlier lessons in Module 2.\n\nDetailed theory\nThis applied lesson connects environment setup & installation with events and accessibility. Bind keyboard and pointer behavior together, preserve focus, and announce important state changes. Start with a small fixture, inspect the DOM and network states, then test an empty or repeated interaction before integrating it into a larger page.\n\njQuery syntax\n$(function () { /* initialize, update, and clean up one component */ });\n\nHTML/CSS/JavaScript example\n```javascript\n$(document).on(\"click.jquery-course keydown.jquery-course\", \"[data-action='resume']\", function (event) {\n  if (event.type === \"click\" || event.key === \"Enter\") $(this).attr(\"aria-busy\", \"true\");\n});\n```\n\nExpected result\nThe example updates only the intended element or reports the documented local state. Use a real browser page with the pinned, reviewed jQuery version to observe the interaction.\n\nLive preview\nHosted arbitrary JavaScript execution is disabled until an isolated preview is configured and verified. Copy the example into a local test page using a pinned jQuery build; never load unknown scripts or put secrets in browser code.\n\nLine-by-line explanation\nThe selector identifies a small DOM boundary. The jQuery method performs one focused operation, and the event or callback controls when it runs. Read the DOM state after each line and verify the result with browser developer tools.\n\nVanilla JavaScript comparison\nThe equivalent browser API may use querySelector, addEventListener, classList, textContent, fetch, or closest. jQuery is useful in existing applications and WordPress themes; choose native APIs for new code when they provide the same clarity without adding a dependency.\n\nCommon mistakes\n- Running initialization before the document exists.\n- Using html() with untrusted input instead of text().\n- Binding the same handler repeatedly after partial page updates.\n- Relying on fragile selectors or ignoring empty collections.\n- Treating jQuery 3.x compatibility as automatic without migration testing.\n\nSecurity considerations\nValidate server responses, use text() for untrusted strings, protect state-changing requests with server-side CSRF controls, avoid secrets in browser code, and keep preview execution out of the parent application.\n\nBest practices\nPin and audit the jQuery version, use namespaced handlers, support keyboard interaction, honor prefers-reduced-motion, handle AJAX failures, clean up handlers, and document browser compatibility.\n\nPractice exercises\n- Easy: reproduce the example and change one selector.\n- Medium: add an empty-state message and keyboard support.\n- Challenge: implement the same behavior with a native browser API and compare trade-offs.\nHints: identify the DOM boundary, input trust level, event lifecycle, and failure state before coding.\nGuided solution: start with one element, test missing elements, then add repeated and keyboard interactions.\n\nQuiz\n1. Which method is safer for untrusted text? text().\n2. True or false: jQuery should be loaded from an unknown unpinned URL. False.\n3. What should AJAX code handle? Success, failure, timeout, and loading states.\n4. Why compare vanilla APIs? To choose the smallest clear dependency for the project.\n\nSummary\nYou can now explain environment setup & installation through events and accessibility, apply safe jQuery patterns, and compare them with native browser APIs.\n\nNext lesson\nContinue to the next lesson or project.\n",
+  "content_file": "lessons/02-environment-setup-installation-events-and-accessibility--18c9875f-5701-4890-b5d2-a7bd7042a80a.json",
+  "content_mm": "Environment Setup & Installation: Events and accessibility ကို လက်တွေ့လေ့လာနိုင်ပါသည်။\n\nEnvironment Setup & Installation အတွင်း Events and accessibility ကို လက်တွေ့အသုံးချပြီး empty state၊ error state နှင့် accessibility ကို စစ်ဆေးပါမည်။",
+  "course_id": "7c55cbc9-0b91-4804-b6df-3ecb545baca6",
+  "course_slug": "jquery",
+  "description": "This applied lesson connects environment setup & installation with events and accessibility. Bind keyboard and pointer behavior together, preserve focus, and announce important state changes. Start with a small fixture, inspect the DOM and network states, then test an empty or repeated interaction before integrating it into a larger page.",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "18c9875f-5701-4890-b5d2-a7bd7042a80a",
+  "module_id": "9fda1e52-64c2-45d8-acd0-05fc4b553252",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanation and retry after studying missed concepts.",
+    "id": "109c758b-de9d-4459-b808-0a1e51c36ae9",
+    "questions": [
+      {
+        "explanation": "Small boundaries are easier to test, clean up, and make accessible.",
+        "id": "fec87067-17bc-4fb5-85c1-683acef42f7d",
+        "options": [
+          "Small selectors and explicit states",
+          "Global handlers everywhere",
+          "Unknown library versions"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports Environment Setup & Installation: Events and accessibility?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "text() does not interpret the value as HTML markup.",
+        "id": "96831ec6-4258-48f0-b378-a0bb57e4c753",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: text() is preferred for untrusted user text.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Network and server failures are normal application states.",
+        "id": "b12006b0-684a-4243-abeb-9be8809b81af",
+        "options": [
+          "Success and failure states",
+          "Only success",
+          "Passwords in browser source"
+        ],
+        "position": 3,
+        "prompt": "What must AJAX code handle?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Pinning makes behavior and security reviewable.",
+        "id": "6afce647-a7dd-4d41-92dd-f05a9869c38d",
+        "options": [
+          "The jQuery version and dependencies",
+          "Any URL without a checksum",
+          "Nothing"
+        ],
+        "position": 4,
+        "prompt": "What should be pinned and reviewed?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Environment Setup & Installation: Events and accessibility knowledge check"
+  },
+  "slug": "02-environment-setup-installation-events-and-accessibility",
+  "syntax_reference_ids": [],
+  "title": "Environment Setup & Installation: Events and accessibility",
+  "translation": {
+    "english_available": true,
+    "english_length": 4063,
+    "myanmar_available": true,
+    "myanmar_length": 237
+  }
+}

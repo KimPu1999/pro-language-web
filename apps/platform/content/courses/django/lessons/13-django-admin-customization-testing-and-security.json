@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "from django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'testing-validation-and-security-for-safe-admin-interfaces-filters-actions-and-permissions', 'status': 'ok'})",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "views.py",
+      "id": "9bb3ee1d-d0e6-44ce-83d9-ce6c8dae3b53",
+      "language": "python",
+      "lesson_id": "6c9d1460-98e2-4e6d-8440-0869810a66bc",
+      "position": 1,
+      "title": "Django Admin Customization: Testing and Security — python example"
+    },
+    {
+      "code": "<h1>{{ status }}</h1>\n<!-- Render only escaped, validated context. -->",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "health.html",
+      "id": "334ac00e-d3c1-4298-9656-fa2f4ff43cfe",
+      "language": "html",
+      "lesson_id": "6c9d1460-98e2-4e6d-8440-0869810a66bc",
+      "position": 2,
+      "title": "Django Admin Customization: Testing and Security — html example"
+    }
+  ],
+  "content_en": "# Django Admin Customization: Testing and Security\n\n## Introduction\nThis lesson covers testing, validation, and security for safe admin interfaces, filters, actions, and permissions in a production-minded Django application.\n\n## Learning objectives\n- Explain the framework boundary and its trade-offs.\n- Build a small, testable example with explicit validation.\n- Identify authorization, privacy, deployment, and recovery concerns.\n\n## Prerequisites\nComplete the earlier Django modules and use an isolated project with pinned dependencies.\n\n## Detailed theory\nTesting, validation, and security for safe admin interfaces, filters, actions, and permissions requires a clear contract between the request, application code, database or external service, and response. Keep server-side decisions authoritative, validate untrusted input, and document failure behavior before adding complexity.\n\n## Code example\n```python\nfrom django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'testing-validation-and-security-for-safe-admin-interfaces-filters-actions-and-permissions', 'status': 'ok'})\n```\n\n## Expected output\nAn authorized local request returns a small JSON health response with synthetic lesson metadata. This platform does not execute learner code.\n\n## Line-by-line explanation\nThe view receives a request, performs one bounded deterministic operation, and returns a response. In a real application, add authentication and authorization where the resource is protected, then test success and failure paths.\n\n## Practical exercise\nCreate a local Django app for testing, validation, and security for safe admin interfaces, filters, actions, and permissions, write a request test, and document its input, output, validation, permission boundary, and cleanup steps.\n\n## Testing and troubleshooting\nRun `python manage.py check` and focused tests first. Inspect the first traceback line in project code, verify settings and URL names, and reproduce one failure at a time.\n\n## Security considerations\nUse CSRF protection, auto-escaping, secure cookies, least privilege, bounded queries, redacted logs, environment-based secrets, and server-side authorization. Never expose credentials or personal data in examples.\n\n## Best practices\nKeep the feature small, make errors deliberate, pin dependencies, add observability, and document rollback or recovery before deployment.\n\n## Summary\nYou can now apply testing, validation, and security for safe admin interfaces, filters, actions, and permissions with an explicit Django contract and a reviewable test plan.\n",
+  "content_file": "lessons/13-django-admin-customization-testing-and-security.json",
+  "content_mm": "Django Admin Customization: Testing and Security ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nsafe admin interfaces, filters, actions, and permissions အတွက် validation၊ authorization၊ testing နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "Review testing, validation, and security for safe admin interfaces, filters, actions, and permissions with a safe Django boundary.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "6c9d1460-98e2-4e6d-8440-0869810a66bc",
+  "module_id": "da0b5f9a-d2e2-4f9f-bb66-de684917eb8c",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review contracts, validation, authorization, testing, and operations.",
+    "id": "bd2ccfaa-39e4-4b23-9c57-cc1ca92fb4df",
+    "questions": [
+      {
+        "explanation": "A clear contract makes behavior and trust boundaries reviewable.",
+        "id": "61479898-5430-4b10-9863-e5b63af56d70",
+        "options": [
+          "Input, output, validation, and authorization",
+          "Only the button color",
+          "A shared root password"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing testing, validation, and security for safe admin interfaces, filters, actions, and permissions?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "1ec73018-f1ed-4226-8158-efae17a8dce7",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden UI control is server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "The system check framework catches many configuration problems early.",
+        "id": "83eef484-ff67-40b2-93ce-465e324c8159",
+        "options": [
+          "python manage.py check",
+          "python manage.py expose-secrets",
+          "python manage.py skip-tests"
+        ],
+        "position": 3,
+        "prompt": "Which command checks a Django project configuration?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Django Admin Customization: Testing and Security knowledge check"
+  },
+  "slug": "13-django-admin-customization-testing-and-security",
+  "syntax_reference_ids": [],
+  "title": "Django Admin Customization: Testing and Security",
+  "translation": {
+    "english_available": true,
+    "english_length": 2586,
+    "myanmar_available": true,
+    "myanmar_length": 275
+  }
+}

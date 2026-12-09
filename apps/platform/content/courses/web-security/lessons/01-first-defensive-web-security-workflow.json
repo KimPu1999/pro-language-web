@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "printf 'reproduce locally -> capture evidence -> remediate -> regression test -> report\\n'",
+      "description": "Defensive example for an authorized local environment; the Academy does not execute it.",
+      "filename": "bash",
+      "id": "5d1549a0-2e42-41db-91dc-fbf0af98d7e9",
+      "language": "bash",
+      "lesson_id": "b299061d-4bb9-46c0-b588-f203e3f50c7c",
+      "position": 1,
+      "title": "First Defensive Web Security Workflow example"
+    },
+    {
+      "code": "Verify scope/authorization, trust boundary, root cause, server-side fix, positive/negative/regression tests, safe logs, dependencies, monitoring, and residual risk.",
+      "description": "Defensive web security verification checklist.",
+      "filename": "verification.txt",
+      "id": "21cc8761-14fe-43f2-a6fe-98de8555f2cc",
+      "language": "text",
+      "lesson_id": "b299061d-4bb9-46c0-b588-f203e3f50c7c",
+      "position": 2,
+      "title": "First Defensive Web Security Workflow verification"
+    }
+  ],
+  "content_en": "Introduction\nFirst Defensive Web Security Workflow introduces local evidence, remediation, regression tests, and reporting through authorized defensive practice.\n\nLearning objectives\n- Explain local evidence, remediation, regression tests, and reporting and its place in a secure web architecture.\n- Identify trust boundaries, root causes, and safe remediation.\n- Keep all testing inside an authorized local training environment.\n\nPrerequisites\nComplete Module 1 lesson 7 first.\n\nSecurity architecture explanation\nbrowser -> TLS/HTTP boundary -> application/API -> authorization -> data store -> audit and monitoring\n\nDetailed theory\nA safe workflow uses a disposable local app, minimal reproduction, non-sensitive evidence, a root-cause explanation, a corrective change, and a regression test. Reports should describe impact and remediation without publishing secrets or enabling unauthorized targeting.\n\nSafe code and command examples\nprintf 'reproduce locally -> capture evidence -> remediate -> regression test -> report\\n'\n\nExpected results\nUse the local simulator or a disposable training app. Expected output should show the security decision, validation result, or remediation state; do not test public websites.\n\nRoot cause analysis\nDescribe which trust boundary failed, what the attacker-controlled input or identity could influence, why existing controls were insufficient, and which server-side control closes the gap.\n\nSecure implementation\nUse allowlists and context-aware encoding, parameterized database queries, server-side authorization, secure cookies, safe errors, secret managers, dependency updates, and regression tests.\n\nCommon mistakes\n- Treating client-side checks or hidden buttons as authorization.\n- Testing public targets without written permission.\n- Logging passwords, tokens, or sensitive request bodies.\n- Copying exploit payloads without understanding scope and remediation.\n\nTroubleshooting\nConfirm the local app, test account, scope, browser origin, request method, server logs, and expected security policy. Minimize reproduction and remove sensitive evidence before sharing.\n\nBest practices\n- Define scope and rules of engagement before testing.\n- Use least privilege, secure defaults, defense in depth, and threat modeling.\n- Fix root causes and add a regression test after each finding.\n\nPrevention and remediation\nReview the secure code path, validate on the server, authorize the requested object/action, encode output for its context, rotate or revoke secrets, and monitor the outcome.\n\nSecurity and ethics\nThe Academy does not scan external targets, execute arbitrary student code, access host filesystems, or collect credentials. Practice only on local or explicitly authorized environments.\n\nHands-on exercise\nComplete the playground remediation challenge and write a short defensive report with impact, fix, and test.\n\nQuiz\nSecurity finding တစ်ခုကို ပြီးဆုံးအောင် ဘာပါဝင်ရမည်နည်း?\nOptions: Root cause, safe evidence, remediation, and regression verification | Only an exploit string | A public target list\nCorrect answer: Root cause, safe evidence, remediation, and regression verification\nExplanation: A finding is useful when it leads to a verified fix.\n\nMini project\nCreate a local feature threat model, document one safe reproduction, implement a defensive fix, add a regression test, and write a remediation report. Do not target any public system.\n\nSummary\nYou can now approach web security as authorized risk reduction: scope, evidence, root cause, remediation, and verification.\n\nNext lesson\nNext: complete the defensive security lab and review the Module 1 assessment.\n\nMyanmar explanation\nSafe workflow သည် local app၊ minimal reproduction၊ evidence၊ remediation၊ regression test နှင့် report ပါဝင်သည်။ Public website များကို မစမ်းသပ်ပါနှင့်။\n\nSafety note\nExamples are defensive and predefined. Never use them to test systems without explicit authorization.\n",
+  "content_file": "lessons/01-first-defensive-web-security-workflow.json",
+  "content_mm": "First Defensive Web Security Workflow\n\nSafe workflow သည် local app၊ minimal reproduction၊ evidence၊ remediation၊ regression test နှင့် report ပါဝင်သည်။ Public website များကို မစမ်းသပ်ပါနှင့်။\n\nလေ့ကျင့်ခန်း\nComplete the playground remediation challenge and write a short defensive report with impact, fix, and test.",
+  "course_id": "2f675a75-782c-4747-9e7a-d0c8b4cc1494",
+  "course_slug": "web-security",
+  "description": "local evidence, remediation, regression tests, and reporting",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "b299061d-4bb9-46c0-b588-f203e3f50c7c",
+  "module_id": "c9190612-5bb1-465b-8fd4-68dcfbe8aa8c",
+  "order_index": 8,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review authorization, root cause, remediation, and safe testing boundaries before retrying.",
+    "id": "dfcd442b-7e6f-42d6-a94d-57139d732267",
+    "questions": [
+      {
+        "explanation": "A finding is useful when it leads to a verified fix.",
+        "id": "177cdff8-cfaf-409b-8fec-b3f872930f31",
+        "options": [
+          "Root cause, safe evidence, remediation, and regression verification",
+          "Only an exploit string",
+          "A public target list"
+        ],
+        "position": 1,
+        "prompt": "Security finding တစ်ခုကို ပြီးဆုံးအောင် ဘာပါဝင်ရမည်နည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Practice is limited to local or explicitly authorized environments.",
+        "id": "bfffea9f-05f0-49a9-973c-4d6163c82085",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy authorizes testing public websites by default.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Server-side remediation and verification provide durable protection.",
+        "id": "ff5a6748-5d7a-4cad-8346-9bbcd63fe20b",
+        "options": [
+          "Fix the root cause and add a regression test",
+          "Hide the button only",
+          "Publish a credential"
+        ],
+        "position": 3,
+        "prompt": "Which response best closes a web security finding?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Security work needs authorized, scoped, reproducible, and operational evidence.",
+        "id": "288bca0a-ecdf-437a-a104-a5051e9f3a54",
+        "options": [
+          "Authorized scope, threat model, root-cause fix, regression tests, monitoring, and rollback evidence",
+          "Only a scanner screenshot",
+          "A public target list"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional web security release?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "First Defensive Web Security Workflow knowledge check"
+  },
+  "slug": "01-first-defensive-web-security-workflow",
+  "syntax_reference_ids": [],
+  "title": "First Defensive Web Security Workflow",
+  "translation": {
+    "english_available": true,
+    "english_length": 3915,
+    "myanmar_available": true,
+    "myanmar_length": 314
+  }
+}

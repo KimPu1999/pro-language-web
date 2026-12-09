@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "function Dashboard({ children }: { children: React.ReactNode }) {\n  return <main>{children}</main>;\n}",
+      "description": "Safe React example for local study; the Academy does not evaluate arbitrary JSX/TSX.",
+      "filename": "tsx",
+      "id": "54ff5d8b-fa60-431d-8c74-207bcd4f3dfb",
+      "language": "tsx",
+      "lesson_id": "7a5af1e1-2909-4981-a22d-dacac381caa3",
+      "position": 1,
+      "title": "Components and Composition example"
+    },
+    {
+      "code": "Verify component state, accessibility, API authorization, privacy, performance, and rollback evidence.",
+      "description": "Safe React verification checklist.",
+      "filename": "verification.txt",
+      "id": "d77e7f98-e33c-419d-bee7-5374bf550acb",
+      "language": "text",
+      "lesson_id": "7a5af1e1-2909-4981-a22d-dacac381caa3",
+      "position": 2,
+      "title": "Components and Composition verification"
+    }
+  ],
+  "content_en": "Introduction\nComponents and Composition introduces single responsibility, children, reusable structure, and data flow through a safe React UI workflow.\n\nLearning objectives\n- Explain single responsibility, children, reusable structure, and data flow and its role in a React application.\n- Use typed components, explicit state, accessible UI, and predictable data flow.\n- Separate browser interaction from server-side authorization and private data.\n\nPrerequisites\nComplete Module 1 lesson 3 first.\n\nReact architecture diagram\nroute -> component tree -> props/state -> event -> render -> API boundary -> server authorization\n\nDetailed theory\nComposition lets a parent provide structure while child components own focused behavior. Prefer explicit props and children over hidden global coupling. A component should render clear loading, empty, and error states when it owns data presentation.\n\nJSX/TSX example (tsx)\nfunction Dashboard({ children }: { children: React.ReactNode }) {\n  return <main>{children}</main>;\n}\n\nComponent structure\nAppShell -> DashboardPage -> CourseList -> CourseCard -> ResumeButton\n\nExpected UI output\nVerify semantic markup, keyboard interaction, loading/error/empty states, and responsive layout. Exact API data depends on the authenticated response and must be runtime-validated.\n\nStep-by-step implementation\n1. Define the component and prop contract.\n2. Keep state at the smallest owner that needs it.\n3. Render explicit loading, error, empty, and success states.\n4. Validate API data and keep protected decisions server-side.\n5. Run lint, typecheck, tests, and a production build.\n\nInteractive visualizer\nUse the React visualizer to step through component tree, props, state, effects, and rendering. It is a conceptual simulation and does not evaluate arbitrary student code.\n\nCommon errors\n- Mutating props or arrays instead of creating new state.\n- Using array index as a key for reordered data.\n- Missing effect dependencies or creating unnecessary effects.\n- Treating a hidden button or route guard as authorization.\n\nTroubleshooting\nCheck component props, state transitions, browser console, network response shape, effect dependencies, key stability, TypeScript errors, and the smallest reproducible component. Keep secrets out of public environment variables.\n\nBest practices\n- Prefer semantic HTML, typed props, small components, explicit states, stable keys, focused hooks, accessible labels, and measured memoization.\n- Use a server-authorized API, validate untrusted JSON, handle errors deliberately, and test user-visible behavior.\n\nSecurity considerations\nThe Academy playground uses predefined examples and simulated previews. It does not evaluate arbitrary JSX/TSX in the privileged platform context, expose cookies or internal APIs, or provide secrets. Frontend guards never replace server-side authorization.\n\nHands-on exercise\nCompose a page shell, course list, and course card with a clear prop contract and an empty state.\n\nQuiz\nComposition ၏ အကျိုးက ဘာလဲ?\nOptions: Reusable structure and explicit boundaries | Automatic database migrations | Secret storage\nCorrect answer: Reusable structure and explicit boundaries\nExplanation: Composition makes UI structure reusable and visible.\n\nMini project\nBuild an accessible typed course dashboard with a component tree, search control, local state, explicit data states, secure API boundary, and tests. Keep protected actions authorized by the server.\n\nSummary\nYou can now reason about single responsibility, children, reusable structure, and data flow using component, state, rendering, accessibility, and security boundaries.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nComposition ဖြင့် parent က structure ပေးပြီး child က focused behavior ကို စီမံနိုင်သည်။ Hidden global coupling အစား explicit props/children သုံးပါ။\n",
+  "content_file": "lessons/01-components-and-composition.json",
+  "content_mm": "Components and Composition\n\nComposition ဖြင့် parent က structure ပေးပြီး child က focused behavior ကို စီမံနိုင်သည်။ Hidden global coupling အစား explicit props/children သုံးပါ။\n\nလေ့ကျင့်ခန်း\nCompose a page shell, course list, and course card with a clear prop contract and an empty state.",
+  "course_id": "55eb6c6b-c09b-4179-8fd1-8bdfeebebb63",
+  "course_slug": "react",
+  "description": "single responsibility, children, reusable structure, and data flow",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "7a5af1e1-2909-4981-a22d-dacac381caa3",
+  "module_id": "68cbdcfe-0fa4-47b5-8387-298690d2a90b",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review component contracts, state ownership, rendering, accessibility, and server boundaries before retrying.",
+    "id": "6425bdb1-024c-493c-9e7c-72185faf3d04",
+    "questions": [
+      {
+        "explanation": "Composition makes UI structure reusable and visible.",
+        "id": "d1b32ed1-d75a-4fb0-ba79-73c67287cf0c",
+        "options": [
+          "Reusable structure and explicit boundaries",
+          "Automatic database migrations",
+          "Secret storage"
+        ],
+        "position": 1,
+        "prompt": "Composition ၏ အကျိုးက ဘာလဲ?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The playground uses predefined examples and simulated previews.",
+        "id": "2feeb3db-6af8-4132-905c-ff74342b0d35",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy evaluates arbitrary student JSX/TSX in the production application context.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Frontend UX controls do not replace server authorization.",
+        "id": "ae27e548-e9f0-43bb-92a2-9fe7a7e1c786",
+        "options": [
+          "Server-side authorization and user-scoped API data",
+          "A hidden button",
+          "A public environment variable"
+        ],
+        "position": 3,
+        "prompt": "Which boundary protects a private course action?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "React releases need reproducible, secure, accessible, and observable evidence.",
+        "id": "a7e142c1-f4d3-46c4-9f80-627eb3471815",
+        "options": [
+          "Tests, accessibility checks, secure configuration, monitoring, and rollback evidence",
+          "Only a screenshot",
+          "A credential committed to source"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional React release?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Components and Composition knowledge check"
+  },
+  "slug": "01-components-and-composition",
+  "syntax_reference_ids": [],
+  "title": "Components and Composition",
+  "translation": {
+    "english_available": true,
+    "english_length": 3841,
+    "myanmar_available": true,
+    "myanmar_length": 287
+  }
+}

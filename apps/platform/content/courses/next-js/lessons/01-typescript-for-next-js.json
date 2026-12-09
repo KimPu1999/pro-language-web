@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "type Course = { id: string; title: string; progress: number };\\nconst course: Course = { id: 'demo', title: 'Next.js', progress: 0 };",
+      "description": "Safe Next.js example for an isolated project; the Academy does not execute arbitrary code.",
+      "filename": "tsx",
+      "id": "8d83929a-c7b6-42cf-a728-3014dfb9b022",
+      "language": "tsx",
+      "lesson_id": "a7c454cf-b753-4f6a-bdca-68dba460316a",
+      "position": 1,
+      "title": "TypeScript for Next.js example"
+    }
+  ],
+  "content_en": "Introduction\nTypeScript for Next.js introduces typed props, async data, unions, and safe boundaries through an App Router workflow.\n\nLearning objectives\n- Explain typed props, async data, unions, and safe boundaries and its place in a full-stack Next.js application.\n- Choose server/client, route, data, and UI boundaries deliberately.\n- Keep secrets, authorization, and untrusted input on safe server boundaries.\n\nPrerequisites\nComplete Module 1 lesson 2 first.\n\nNext.js architecture explanation\nbrowser -> route segment -> server/client component boundary -> FastAPI/database -> rendered UI\n\nDetailed theory\nTypeScript describes data contracts at compile time. Use narrow types, discriminated states for loading/error/success, and runtime validation at external boundaries. Types do not validate untrusted JSON at runtime and must not be treated as authorization.\n\nTypeScript/TSX and folder examples\ntype Course = { id: string; title: string; progress: number };\\nconst course: Course = { id: 'demo', title: 'Next.js', progress: 0 };\n\nExpected UI output\nVerify route structure, rendered states, accessible labels, and data boundaries. Exact output depends on the project version and API response; never assume external data is valid without runtime validation.\n\nStep-by-step implementation\n1. Identify the route and layout boundary.\n2. Define a typed data contract and loading/error/empty states.\n3. Keep server-only fetching and credentials on the server.\n4. Add client behavior only where state, events, or browser APIs require it.\n5. Verify authorization, accessibility, and tests.\n\nArchitecture diagram\nbrowser -> Next.js App Router -> server component/route handler -> FastAPI -> PostgreSQL\n\nCommon errors\n- Adding 'use client' to a whole route unnecessarily.\n- Exposing secrets through public environment variables.\n- Trusting client-supplied user IDs or unvalidated JSON.\n- Omitting loading, error, not-found, or empty states.\n\nTroubleshooting\nCheck route segment names, params, server logs, API response shape, serialization boundaries, environment variables, network errors, and the smallest reproducible component. Confirm that the authenticated user is scoped server-side.\n\nBest practices\n- Keep server data access close to server components or route handlers.\n- Use runtime validation, least privilege, secure sessions, and explicit cache/revalidation choices.\n- Prefer accessible semantic HTML, responsive states, tests, and small client boundaries.\n\nSecurity considerations\nThe Academy playground uses predefined examples and simulated output. It does not execute arbitrary student code, access host filesystems, or expose server secrets. Never put database credentials or private API tokens in client bundles.\n\nHands-on exercise\nModel a dashboard response as loading, success, and error states with a discriminated union.\n\nQuiz\nTypeScript type သည် runtime validation အစားထိုးနိုင်သလား?\nOptions: မနိုင်ပါ; external data ကို runtime တွင် validate လုပ်ရမည် | အမြဲအစားထိုးနိုင်သည် | Only CSS validation\nCorrect answer: မနိုင်ပါ; external data ကို runtime တွင် validate လုပ်ရမည်\nExplanation: Compile-time types cannot inspect untrusted runtime data.\n\nMini project\nBuild a small typed course route with a nested layout, server-side data boundary, client search control, loading/error/empty states, and an authorization checklist. Do not execute untrusted code on the Academy host.\n\nSummary\nYou can now reason about typed props, async data, unions, and safe boundaries using explicit App Router, rendering, data, security, and UI boundaries.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nTypeScript သည် compile-time data contract ကိုဖော်ပြသည်။ External JSON တွင် runtime validation လိုအပ်ပြီး type သည် authorization မဟုတ်ပါ။\n\nSafety note\nExamples are predefined educational content. No arbitrary TypeScript/TSX execution is available.\n",
+  "content_file": "lessons/01-typescript-for-next-js.json",
+  "content_mm": "TypeScript for Next.js\n\nTypeScript သည် compile-time data contract ကိုဖော်ပြသည်။ External JSON တွင် runtime validation လိုအပ်ပြီး type သည် authorization မဟုတ်ပါ။\n\nလေ့ကျင့်ခန်း\nModel a dashboard response as loading, success, and error states with a discriminated union.",
+  "course_id": "2aae0ba2-a7ba-492c-8d46-c3c6437e431a",
+  "course_slug": "next-js",
+  "description": "typed props, async data, unions, and safe boundaries",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "a7c454cf-b753-4f6a-bdca-68dba460316a",
+  "module_id": "0afe6dfd-bad7-447a-ab4d-3a6f8a7724e3",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review route boundaries, server/client capabilities, authorization, and validation before retrying.",
+    "id": "0002351d-a51d-4aa5-8e75-2e9be5e8e914",
+    "questions": [
+      {
+        "explanation": "Compile-time types cannot inspect untrusted runtime data.",
+        "id": "3407845f-f89a-4a84-a010-9334bff38c17",
+        "options": [
+          "မနိုင်ပါ; external data ကို runtime တွင် validate လုပ်ရမည်",
+          "အမြဲအစားထိုးနိုင်သည်",
+          "Only CSS validation"
+        ],
+        "position": 1,
+        "prompt": "TypeScript type သည် runtime validation အစားထိုးနိုင်သလား?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The playground displays predefined examples and simulated output.",
+        "id": "72f90cff-ad4e-43f8-99c6-f12e90d3f548",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes arbitrary student TSX on the production host.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Security boundaries must remain server-side.",
+        "id": "b42c1cdf-f42b-47b1-98a2-3be7247818b6",
+        "options": [
+          "Server-side authorization and keeping secrets out of client bundles",
+          "Trusting a client user ID",
+          "Putting tokens in public environment variables"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a Next.js full-stack route?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "TypeScript for Next.js knowledge check"
+  },
+  "slug": "01-typescript-for-next-js",
+  "syntax_reference_ids": [],
+  "title": "TypeScript for Next.js",
+  "translation": {
+    "english_available": true,
+    "english_length": 3871,
+    "myanmar_available": true,
+    "myanmar_length": 267
+  }
+}

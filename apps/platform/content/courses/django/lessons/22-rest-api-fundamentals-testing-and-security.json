@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "from django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'testing-validation-and-security-for-resource-contracts-serializers-status-codes-and-pagination', 'status': 'ok'})",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "views.py",
+      "id": "efa510a3-4a09-42b9-8b74-12ea069f8b4b",
+      "language": "python",
+      "lesson_id": "cde84b4a-1e0a-493f-bb22-881151823b9b",
+      "position": 1,
+      "title": "REST API Fundamentals: Testing and Security — python example"
+    },
+    {
+      "code": "<h1>{{ status }}</h1>\n<!-- Render only escaped, validated context. -->",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "health.html",
+      "id": "06259181-b991-4a47-9e2f-6cba4ac41110",
+      "language": "html",
+      "lesson_id": "cde84b4a-1e0a-493f-bb22-881151823b9b",
+      "position": 2,
+      "title": "REST API Fundamentals: Testing and Security — html example"
+    }
+  ],
+  "content_en": "# REST API Fundamentals: Testing and Security\n\n## Introduction\nThis lesson covers testing, validation, and security for resource contracts, serializers, status codes, and pagination in a production-minded Django application.\n\n## Learning objectives\n- Explain the framework boundary and its trade-offs.\n- Build a small, testable example with explicit validation.\n- Identify authorization, privacy, deployment, and recovery concerns.\n\n## Prerequisites\nComplete the earlier Django modules and use an isolated project with pinned dependencies.\n\n## Detailed theory\nTesting, validation, and security for resource contracts, serializers, status codes, and pagination requires a clear contract between the request, application code, database or external service, and response. Keep server-side decisions authoritative, validate untrusted input, and document failure behavior before adding complexity.\n\n## Code example\n```python\nfrom django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'testing-validation-and-security-for-resource-contracts-serializers-status-codes-and-pagination', 'status': 'ok'})\n```\n\n## Expected output\nAn authorized local request returns a small JSON health response with synthetic lesson metadata. This platform does not execute learner code.\n\n## Line-by-line explanation\nThe view receives a request, performs one bounded deterministic operation, and returns a response. In a real application, add authentication and authorization where the resource is protected, then test success and failure paths.\n\n## Practical exercise\nCreate a local Django app for testing, validation, and security for resource contracts, serializers, status codes, and pagination, write a request test, and document its input, output, validation, permission boundary, and cleanup steps.\n\n## Testing and troubleshooting\nRun `python manage.py check` and focused tests first. Inspect the first traceback line in project code, verify settings and URL names, and reproduce one failure at a time.\n\n## Security considerations\nUse CSRF protection, auto-escaping, secure cookies, least privilege, bounded queries, redacted logs, environment-based secrets, and server-side authorization. Never expose credentials or personal data in examples.\n\n## Best practices\nKeep the feature small, make errors deliberate, pin dependencies, add observability, and document rollback or recovery before deployment.\n\n## Summary\nYou can now apply testing, validation, and security for resource contracts, serializers, status codes, and pagination with an explicit Django contract and a reviewable test plan.\n",
+  "content_file": "lessons/22-rest-api-fundamentals-testing-and-security.json",
+  "content_mm": "REST API Fundamentals: Testing and Security ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nresource contracts, serializers, status codes, and pagination အတွက် validation၊ authorization၊ testing နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "Review testing, validation, and security for resource contracts, serializers, status codes, and pagination with a safe Django boundary.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "cde84b4a-1e0a-493f-bb22-881151823b9b",
+  "module_id": "f32e979b-26bc-42d2-be7e-5ed089938d69",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review contracts, validation, authorization, testing, and operations.",
+    "id": "341351a4-522f-4dc9-9198-77ec17a6d0ca",
+    "questions": [
+      {
+        "explanation": "A clear contract makes behavior and trust boundaries reviewable.",
+        "id": "26ef6a52-541e-4bd9-b0cc-7f814b70b54f",
+        "options": [
+          "Input, output, validation, and authorization",
+          "Only the button color",
+          "A shared root password"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing testing, validation, and security for resource contracts, serializers, status codes, and pagination?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "5c9e921f-ae6f-499f-a070-032b684d7d37",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden UI control is server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "The system check framework catches many configuration problems early.",
+        "id": "3e38b15b-da31-4b0a-894d-6890594de9ff",
+        "options": [
+          "python manage.py check",
+          "python manage.py expose-secrets",
+          "python manage.py skip-tests"
+        ],
+        "position": 3,
+        "prompt": "Which command checks a Django project configuration?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "REST API Fundamentals: Testing and Security knowledge check"
+  },
+  "slug": "22-rest-api-fundamentals-testing-and-security",
+  "syntax_reference_ids": [],
+  "title": "REST API Fundamentals: Testing and Security",
+  "translation": {
+    "english_available": true,
+    "english_length": 2606,
+    "myanmar_available": true,
+    "myanmar_length": 275
+  }
+}

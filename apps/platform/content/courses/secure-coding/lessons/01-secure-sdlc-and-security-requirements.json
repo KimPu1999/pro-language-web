@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "requirement: every resource query is scoped to current_user.id\ntest: cross-user access returns 404 or 403",
+      "description": "Static security example for authorized study; the Academy does not execute vulnerable code.",
+      "filename": "text",
+      "id": "4b377dbb-27f4-4754-adaa-ac657175b8fb",
+      "language": "text",
+      "lesson_id": "4df547eb-d9c1-4470-bc7a-7df73717d29c",
+      "position": 1,
+      "title": "Secure SDLC and Security Requirements secure example"
+    },
+    {
+      "code": "Verify input boundary, exact output context, authentication, object authorization, secrets, dependencies, regression evidence, logging, and residual risk.",
+      "description": "Static secure coding verification checklist.",
+      "filename": "verification.txt",
+      "id": "0a28fa61-fe61-4841-a9d1-58f64825d765",
+      "language": "text",
+      "lesson_id": "4df547eb-d9c1-4470-bc7a-7df73717d29c",
+      "position": 2,
+      "title": "Secure SDLC and Security Requirements verification"
+    }
+  ],
+  "content_en": "Introduction\nSecure SDLC and Security Requirements introduces security requirements, design review, implementation, testing, and release through authorized, synthetic security practice.\n\nLearning objectives\n- Explain security requirements, design review, implementation, testing, and release, the trust boundary, and the likely failure mode.\n- Compare insecure and secure patterns without executing an attack.\n- Produce a mitigation, verification step, and security checklist item.\n\nPrerequisites\nComplete Module 1 lesson 2 first.\n\nSecure architecture diagram\nbrowser/client -> authenticated API -> validation/authorization -> safe service/database -> audit evidence\n\nDetailed theory\nA secure SDLC carries security from requirements through design, implementation, review, testing, release, and operations. Make requirements testable: authentication, object authorization, validation, safe errors, logging, dependency policy, and recovery. A late scan cannot repair an undefined security property.\n\nInsecure pattern (static educational example)\nrequirement: every resource query is scoped to current_user.id\ntest: cross-user access returns 404 or 403\n\nRoot cause analysis\nThe risk appears when untrusted data, identity, or control flow crosses a boundary without a context-appropriate control. Review the source, sink, assumptions, impact, and missing evidence.\n\nSecure implementation guidance\nUse typed contracts, allowlists, context-specific encoding, parameterized queries, server-side authorization, safe errors, least privilege, secure secrets, and regression tests. Keep all vulnerable examples isolated and non-executable.\n\nExpected secure behavior\nMalformed input is rejected, unauthorized access is denied without unnecessary disclosure, data remains separate from commands or markup, and logs contain useful evidence without secrets.\n\nStep-by-step implementation\n1. Identify assets, actors, entry points, trust boundaries, and dangerous sinks.\n2. Reproduce the issue only with synthetic data in an authorized local diagram or static simulator.\n3. Apply the smallest appropriate mitigation at the server boundary.\n4. Add positive, negative, authorization, and regression tests.\n5. Review dependencies, secrets, logging, deployment, and recovery assumptions.\n\nInteractive visualizer\nUse the secure code playground, vulnerability lab, threat modeling, code review, checklist, and labs. They are educational simulations, not comprehensive security verification or public attack tools.\n\nCommon mistakes\n- Treating client validation or hidden UI as authorization.\n- Using one encoder for every output context.\n- Concatenating SQL, shell, HTML, or JavaScript with untrusted values.\n- Logging passwords, tokens, or sensitive personal data.\n- Claiming a heuristic check proves an application is secure.\n\nTroubleshooting\nCheck the exact context, identity and object scope, validation order, error behavior, dependency version, test fixture, and evidence. Keep findings reproducible and scoped to the authorized synthetic lab.\n\nBest practices\n- Deny by default, minimize privileges, use secure framework defaults, rotate secrets, patch dependencies, log security events safely, and test both allow and deny paths.\n- Document residual risk and route real findings through an authorized disclosure or incident process.\n\nSecurity checklist\nInput boundary ✓  Output context ✓  Authentication ✓  Authorization ✓  Secrets ✓  Dependencies ✓  Regression evidence ✓\n\nHands-on exercise\nTurn three vague security goals into testable requirements with evidence and owner.\n\nQuiz\nSecurity requirement က ဘာဖြစ်သင့်သနည်း?\nOptions: Specific, testable, and owned | Only a slogan | A secret in frontend code\nCorrect answer: Specific, testable, and owned\nExplanation: Testable requirements produce reviewable evidence.\n\nMini project\nBuild a synthetic secure endpoint review: map the trust boundary, show an insecure static snippet, write the secure version, define an authorization and validation test, and document limitations.\n\nSummary\nYou can now reason about security requirements, design review, implementation, testing, and release with vulnerability cause, mitigation, evidence, and scope in view.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nSecure SDLC သည် requirement မှ design၊ implementation၊ testing၊ release နှင့် operations အထိ security ကိုထည့်သွင်းသည်။ Requirement များကို test လုပ်နိုင်အောင်ရေးပါ။\n",
+  "content_file": "lessons/01-secure-sdlc-and-security-requirements.json",
+  "content_mm": "Secure SDLC and Security Requirements\n\nSecure SDLC သည် requirement မှ design၊ implementation၊ testing၊ release နှင့် operations အထိ security ကိုထည့်သွင်းသည်။ Requirement များကို test လုပ်နိုင်အောင်ရေးပါ။\n\nလေ့ကျင့်ခန်း\nTurn three vague security goals into testable requirements with evidence and owner.",
+  "course_id": "ae4f7cb9-456d-42d1-94ec-2a4284381ff4",
+  "course_slug": "secure-coding",
+  "description": "security requirements, design review, implementation, testing, and release",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "4df547eb-d9c1-4470-bc7a-7df73717d29c",
+  "module_id": "f3433f55-58c3-4b04-8829-8b9b0444c019",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the trust boundary, secure fix, verification evidence, and remaining scope before retrying.",
+    "id": "5371150b-2f97-4992-b455-08dc07584df1",
+    "questions": [
+      {
+        "explanation": "Testable requirements produce reviewable evidence.",
+        "id": "9a3fa325-a80d-4bba-b74a-2850a9e1c104",
+        "options": [
+          "Specific, testable, and owned",
+          "Only a slogan",
+          "A secret in frontend code"
+        ],
+        "position": 1,
+        "prompt": "Security requirement က ဘာဖြစ်သင့်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Clients are untrusted; authorization must be enforced server-side for each object and action.",
+        "id": "90e7aa6a-cb2c-48f5-a314-4f51752969e5",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: client-side validation replaces server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Training must not target public or production systems.",
+        "id": "bd826676-2f27-4094-9b2f-ec7fa0df37bb",
+        "options": [
+          "An authorized isolated synthetic lab",
+          "A public target",
+          "Production infrastructure"
+        ],
+        "position": 3,
+        "prompt": "Where should vulnerability exercises run?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Secure releases need reproducible, scoped, tested, and observable evidence.",
+        "id": "27d1c7d8-e58e-4350-8ac8-6238d39dfe37",
+        "options": [
+          "Threat model, context-specific controls, tests, dependency review, monitoring, and rollback evidence",
+          "Only a scanner screenshot",
+          "A credential committed to source"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional secure coding release?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Secure SDLC and Security Requirements knowledge check"
+  },
+  "slug": "01-secure-sdlc-and-security-requirements",
+  "syntax_reference_ids": [],
+  "title": "Secure SDLC and Security Requirements",
+  "translation": {
+    "english_available": true,
+    "english_length": 4421,
+    "myanmar_available": true,
+    "myanmar_length": 301
+  }
+}

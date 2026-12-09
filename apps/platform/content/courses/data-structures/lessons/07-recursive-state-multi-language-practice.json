@@ -1,0 +1,119 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int values[] = {10, 20, 30};\n    printf(\"%d\\n\", values[1]);\n    return 0;\n}",
+      "description": "Read-only implementation. Use local compiler instructions; hosted arbitrary execution is disabled.",
+      "filename": "main.c",
+      "id": "ab26cbbb-4903-4a97-82ec-35e95f87981a",
+      "language": "c",
+      "lesson_id": "1bea557e-30a5-4f8c-8cea-29a364072432",
+      "position": 1,
+      "title": "Recursive State: Multi-Language Practice — c"
+    },
+    {
+      "code": "#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> values{10, 20, 30};\n    std::cout << values.at(1) << '\\n';\n}",
+      "description": "Read-only implementation. Use local compiler instructions; hosted arbitrary execution is disabled.",
+      "filename": "main.cpp",
+      "id": "9746849a-63b9-4dc0-9469-a4ca30d1ff5d",
+      "language": "cpp",
+      "lesson_id": "1bea557e-30a5-4f8c-8cea-29a364072432",
+      "position": 2,
+      "title": "Recursive State: Multi-Language Practice — cpp"
+    },
+    {
+      "code": "values = [10, 20, 30]\nprint(values[1])",
+      "description": "Read-only implementation. Use local compiler instructions; hosted arbitrary execution is disabled.",
+      "filename": "main.python",
+      "id": "f5dcd7de-408b-46b2-ada6-66d800cb821f",
+      "language": "python",
+      "lesson_id": "1bea557e-30a5-4f8c-8cea-29a364072432",
+      "position": 3,
+      "title": "Recursive State: Multi-Language Practice — python"
+    },
+    {
+      "code": "import java.util.List;\n\nclass Main {\n    public static void main(String[] args) {\n        var values = List.of(10, 20, 30);\n        System.out.println(values.get(1));\n    }\n}",
+      "description": "Read-only implementation. Use local compiler instructions; hosted arbitrary execution is disabled.",
+      "filename": "main.java",
+      "id": "738c0780-0f08-4cb9-a278-bf40289d521f",
+      "language": "java",
+      "lesson_id": "1bea557e-30a5-4f8c-8cea-29a364072432",
+      "position": 4,
+      "title": "Recursive State: Multi-Language Practice — java"
+    }
+  ],
+  "content_en": "Introduction\nRecursive State: Multi-Language Practice introduces comparing C, C++, Python, and Java approaches to base cases and progress through an inspectable, deterministic trace.\n\nLearning objectives\n- Define the structure, operations, and invariant for comparing C, C++, Python, and Java approaches to base cases and progress.\n- Explain best, average, and worst-case behavior without overclaiming.\n- Compare safe implementations across C, C++, Python, and Java.\n\nPrerequisites\nComplete the earlier lessons in Module 6.\n\nData structure definition\nA data structure combines a representation, permitted operations, and invariants that must remain true after each operation.\n\nMemory or structure diagram\n`input -> representation -> operation -> new state`; ownership and references must be explicit for every mutable node or buffer.\n\nOperations and invariants\nState transitions are valid only when their preconditions hold. Record size, links, root/parent relationships, capacity, and empty-state behavior.\n\nStep-by-step visualization\nApply one operation at a time, capture the state before and after it, and check the invariant after each step. The course visualizer uses deterministic traces rather than decorative animation.\n\nPseudocode\n```text\ninspect state\nif operation precondition is false: report edge case\napply one mutation\ncheck invariant\nreport complexity\n```\n\nDetailed theory\nThis lesson applies comparing C, C++, Python, and Java approaches to base cases and progress. Begin with the required operations, choose a representation, state the invariant, trace empty and boundary cases, then report time and auxiliary-space complexity. Compare language ownership and bounds behavior instead of comparing syntax alone.\n\nWorking implementations\n```python\nvalues = [3, 1, 2]\nvalues.sort()\nprint('comparing C, C++, Python, and Java approaches to base cases and progress')\nprint(values)\n```\n\nExpected output\nThe example prints a deterministic result from a small in-memory input. Run each language locally with the documented compiler or interpreter.\n\nLine-by-line explanation\nThe declaration creates the representation, the operation changes or reads one state, and the final output exposes the result. Check the empty, singleton, duplicate, and boundary cases before generalizing.\n\nTime complexity\nState the operation-specific cost. Complexity depends on the representation and workload; an average-case claim is not a worst-case guarantee. Include auxiliary space separately from input storage.\n\nBest / average / worst cases\nBest case may stop early, average case depends on a stated model, and worst case must include the maximum valid input. Mention amortized analysis when occasional resizing or rebuilding occurs.\n\nCommon mistakes\n- Forgetting empty and singleton cases.\n- Updating one link or index without preserving the invariant.\n- Claiming O(1) for an operation that scans or shifts elements.\n- Confusing a reference/alias with an independent copy.\n\nBest practices\nUse bounds checks, explicit ownership, RAII or managed collections where appropriate, deterministic tests, and operation traces. Document the chosen complexity and its assumptions.\n\nSecurity considerations\nThe web lesson is read-only. Arbitrary C/C++/Python/Java code is not executed in FastAPI workers, and hidden production services are never exposed. Use isolated runners with resource limits before enabling execution.\n\nPractice exercises\n- Easy: trace the structure for three valid operations.\n- Medium: add an empty-state guard and state the resulting complexity.\n- Challenge: implement the same contract in two supported languages and compare memory ownership.\nHints: write the invariant first, then test the smallest and largest valid states.\nGuided solution: define -> trace -> mutate -> validate -> measure -> explain.\n\nQuiz\n1. What must remain true after a valid operation? The data structure invariant.\n2. True or false: average-case O(1) always means worst-case O(1). False.\n3. What should be tested first? Empty, singleton, boundary, and duplicate cases.\n4. Which language concern is especially explicit in C/C++? Allocation, ownership, and bounds safety.\n\nSummary\nYou can now reason about comparing C, C++, Python, and Java approaches to base cases and progress, trace real state changes, and communicate complexity with its assumptions.\n\nNext lesson\nContinue to the next module.\n",
+  "content_file": "lessons/07-recursive-state-multi-language-practice.json",
+  "content_mm": "Recursive State: Multi-Language Practice ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nbase cases and progress အတွက် state၊ invariant၊ edge case နှင့် complexity ကို လေ့လာပါမည်။",
+  "course_id": "65fd3b78-5cd9-4de2-afba-82f8ea20631e",
+  "course_slug": "data-structures",
+  "description": "This lesson applies comparing C, C++, Python, and Java approaches to base cases and progress. Begin with the required operations, choose a representation, state the invariant, trace empty and boundary cases, then report time and auxiliary-space complexity. Compare language ownership and bounds behavior instead of comparing syntax alone.",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "1bea557e-30a5-4f8c-8cea-29a364072432",
+  "module_id": "6649f0ec-b587-4c59-bcab-d4163c992159",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review representation, invariants, edge cases, complexity, and language safety.",
+    "id": "89f72804-8554-4aa8-979f-82cf040428b7",
+    "questions": [
+      {
+        "explanation": "An invariant describes the state that must remain valid.",
+        "id": "c58579a1-d882-4a33-9859-b1401e4262a3",
+        "options": [
+          "An invariant",
+          "Only a visual animation",
+          "An unbounded loop"
+        ],
+        "position": 1,
+        "prompt": "What is essential when implementing comparing C, C++, Python, and Java approaches to base cases and progress?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Average and worst cases are different claims.",
+        "id": "22ec720f-2464-415a-8430-ea7fc73d8745",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: average-case complexity is automatically a worst-case guarantee.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Boundary tests expose missing preconditions and invalid indexing.",
+        "id": "51058745-b143-4b87-8ef6-d63c6e8e094a",
+        "options": [
+          "Empty and boundary states",
+          "Only a typical state",
+          "No states"
+        ],
+        "position": 3,
+        "prompt": "Which edge cases should be tested?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Untrusted code requires a strongly isolated runner.",
+        "id": "24c945d4-aa0c-4e7d-a36d-4731e74b074f",
+        "options": [
+          "Execute arbitrary student code",
+          "Display read-only code",
+          "Explain local commands"
+        ],
+        "position": 4,
+        "prompt": "What is unsafe to do in the API process?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Recursive State: Multi-Language Practice knowledge check"
+  },
+  "slug": "07-recursive-state-multi-language-practice",
+  "syntax_reference_ids": [],
+  "title": "Recursive State: Multi-Language Practice",
+  "translation": {
+    "english_available": true,
+    "english_length": 4378,
+    "myanmar_available": true,
+    "myanmar_length": 177
+  }
+}

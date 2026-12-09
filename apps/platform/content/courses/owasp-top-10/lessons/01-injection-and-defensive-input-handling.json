@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "# secure SQL concept\nSELECT * FROM courses WHERE slug = :slug",
+      "description": "Safe synthetic security example; the Academy does not execute arbitrary code or attack live targets.",
+      "filename": "sql",
+      "id": "84f4514b-903d-43fe-aa54-c3826d9cbdfd",
+      "language": "sql",
+      "lesson_id": "3d8d7ddd-2b03-4419-acbf-f0bb38eda702",
+      "position": 1,
+      "title": "Injection and Defensive Input Handling defensive example"
+    }
+  ],
+  "content_en": "Introduction\nInjection and Defensive Input Handling introduces parameterized queries, output encoding, validation, and safe errors with an authorized, defensive learning scope.\n\nLearning objectives\n- Explain parameterized queries, output encoding, validation, and safe errors and connect it to a security control.\n- Identify root cause, risk, impact, detection, and remediation.\n- Separate client hints from server-side security decisions.\n\nPrerequisites\nComplete Module 1 lesson 7 first.\n\nOfficial reference\nOWASP Top 10:2025: https://top10.owasp.org/2025/\nThis lesson uses the 2025 categories and explicitly distinguishes them from historical 2021 names.\n\nDetailed theory\nInjection happens when untrusted data changes the meaning of an interpreter command. Use parameterized queries, typed validation, context-aware output encoding, allowlists where appropriate, and safe error responses. Client-side validation is only a usability aid.\n\nSecurity architecture diagram\nasset -> entry point -> trust boundary -> control -> telemetry -> response\n\nRoot cause, risk, and impact\nRoot cause is the design or implementation decision that permits the weakness. Risk depends on likelihood, exposure, and impact. Impact can include unauthorized data access, integrity loss, service disruption, privacy harm, and recovery cost; validate claims with evidence.\n\nSafe scenario\nA synthetic Academy API receives a request from one student for another student's progress. The server derives the authenticated identity, checks ownership, records a redacted decision, and returns a safe denial.\n\nVulnerable concept and secure example (sql)\n# secure SQL concept\nSELECT * FROM courses WHERE slug = :slug\n\nSecure prevention guidance\nUse server-side authorization, validation, least privilege, safe defaults, parameterized queries, secure session handling, dependency review, redacted structured logs, and tested recovery. Do not rely on hidden UI controls.\n\nDetection guidance\nAdd deterministic tests, structured security events without secrets, anomaly review, dependency checks, and explicit owner/action/resource evidence. A tool result is not automatically a confirmed vulnerability.\n\nRemediation checklist\n1. Confirm scope and authorization.\n2. Reproduce only with synthetic data in an isolated environment.\n3. Fix the server-side control and add a regression test.\n4. Review logs, privacy, and related endpoints.\n5. Record residual risk, owner, verification, and recovery.\n\nHands-on exercise\nConvert a string-concatenated query into a parameterized query and add tests for quotes, delimiters, and unexpected types.\n\nQuiz\nSQL injection ကာကွယ်ရန် ဘာသုံးသင့်သနည်း?\nOptions: Parameterized queries | String concatenation | Hiding the error\nCorrect answer: Parameterized queries\nExplanation: Parameters keep data separate from SQL structure.\n\nInteractive visualizer\nUse the OWASP visualizer to step through identity, policy, validation, telemetry, and remediation. It is a conceptual simulation and does not attack a live target.\n\nMini project\nWrite a defensive review for Injection and Defensive Input Handling: asset, trust boundaries, root cause, impact, secure fix, detection evidence, test cases, cleanup, and responsible-disclosure path.\n\nCommon errors\n- Treating client-side hiding as access control.\n- Testing public or unauthorized systems.\n- Collecting real credentials or sensitive personal data.\n- Publishing exploit details before owner coordination.\n\nTroubleshooting\nCheck the local scope, synthetic inputs, server logs, response status, validation schema, authorization policy, dependency versions, and redaction. Stop if an action could affect a system outside the approved lab.\n\nBest practices\nUse least privilege, secure defaults, explicit ownership, reproducible tests, privacy minimization, clear evidence, and responsible disclosure. Keep security controls close to the server boundary.\n\nSecurity ethics\nOnly test systems you own or have explicit permission to assess. The Academy never scans public targets, collects credentials, executes arbitrary code, or provides an unrestricted proxy.\n\nSummary\nYou can now analyze parameterized queries, output encoding, validation, and safe errors by root cause, risk, impact, prevention, detection, and remediation.\n\nNext lesson\nNext: open the OWASP visualizer and complete the authorization lab.\n\nMyanmar explanation\nInjection မဖြစ်စေရန် parameterized query၊ typed validation၊ context-aware output encoding နှင့် safe error response သုံးပါ။ Client validation တစ်ခုတည်း မလုံလောက်ပါ။\n",
+  "content_file": "lessons/01-injection-and-defensive-input-handling.json",
+  "content_mm": "Injection and Defensive Input Handling\n\nInjection မဖြစ်စေရန် parameterized query၊ typed validation၊ context-aware output encoding နှင့် safe error response သုံးပါ။ Client validation တစ်ခုတည်း မလုံလောက်ပါ။\n\nလေ့ကျင့်ခန်း\nConvert a string-concatenated query into a parameterized query and add tests for quotes, delimiters, and unexpected types.",
+  "course_id": "a31de619-f918-44f5-b50a-70a8a33d0468",
+  "course_slug": "owasp-top-10",
+  "description": "parameterized queries, output encoding, validation, and safe errors",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "3d8d7ddd-2b03-4419-acbf-f0bb38eda702",
+  "module_id": "c7a1447f-b683-4b9c-8676-6a0f6e4b7706",
+  "order_index": 8,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review scope, trust boundaries, server-side controls, evidence, and responsible disclosure before retrying.",
+    "id": "6701e181-03dd-46c6-bcea-d2c8345e6e1c",
+    "questions": [
+      {
+        "explanation": "Parameters keep data separate from SQL structure.",
+        "id": "6809b042-a6d4-42ae-a0db-bd3cdc87d1bf",
+        "options": [
+          "Parameterized queries",
+          "String concatenation",
+          "Hiding the error"
+        ],
+        "position": 1,
+        "prompt": "SQL injection ကာကွယ်ရန် ဘာသုံးသင့်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authorization must be enforced server-side for the action and resource.",
+        "id": "1c8762fd-a5f5-4788-b339-c1b367d526e1",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden client button is sufficient authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Defensive testing must be authorized and bounded.",
+        "id": "64b3adec-e34d-454c-983a-8083a8f90dfd",
+        "options": [
+          "Explicit scope and authorization",
+          "A copied production token",
+          "An unknown public target"
+        ],
+        "position": 3,
+        "prompt": "Which practice is required before a security lab?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Injection and Defensive Input Handling knowledge check"
+  },
+  "slug": "01-injection-and-defensive-input-handling",
+  "syntax_reference_ids": [],
+  "title": "Injection and Defensive Input Handling",
+  "translation": {
+    "english_available": true,
+    "english_length": 4524,
+    "myanmar_available": true,
+    "myanmar_length": 341
+  }
+}

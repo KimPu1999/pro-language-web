@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "const output = document.querySelector(\"#output\");\nif (output) output.textContent = \"Safe text update\";",
+      "description": "Read-only JavaScript example with placeholder data. The Academy does not execute code on its host.",
+      "filename": "app.js",
+      "id": "04e36468-cdf2-4dbb-97f3-c6870e8f3a9e",
+      "language": "javascript",
+      "lesson_id": "58a1dac7-b35a-4fc4-b6fc-9a63ccfda9b2",
+      "position": 1,
+      "title": "DOM Manipulation: Guided implementation — javascript example"
+    },
+    {
+      "code": "<!doctype html>\n<html lang=\"en\"><body><main id=\"output\"></main><script src=\"app.js\" defer></script></body></html>",
+      "description": "Read-only JavaScript example with placeholder data. The Academy does not execute code on its host.",
+      "filename": "index.html",
+      "id": "21c22da4-37bc-470c-b952-c59dea72c704",
+      "language": "html",
+      "lesson_id": "58a1dac7-b35a-4fc4-b6fc-9a63ccfda9b2",
+      "position": 2,
+      "title": "DOM Manipulation: Guided implementation — html example"
+    }
+  ],
+  "content_en": "Introduction\nDOM Manipulation: Guided implementation develops a small, testable feature using dom manipulation through a small, reviewable Modern JavaScript feature.\n\nLearning objectives\n- Explain the JavaScript language, browser API, and data boundaries involved.\n- Implement a focused feature with predictable state, validation, and failure behavior.\n- Identify asynchronous, DOM, dependency, security, accessibility, and performance risks.\n\nPrerequisites\nComplete Module 1 and the earlier JavaScript lessons. Use an isolated project with placeholder data.\n\nCore model\ninput -> validation -> state/transform -> browser or service boundary -> output -> test evidence\n\nDetailed theory\nModern JavaScript combines language features with host APIs such as the DOM, storage, fetch, and performance tools. Keep those boundaries explicit. A successful render, response, or assertion proves only the configured path; validate untrusted data and test meaningful failure states separately.\n\nStep-by-step workflow\n1. Confirm the runtime, browser support, module loading mode, and input contract.\n2. Read the smallest relevant function and test before changing behavior.\n3. Implement one focused change with const-first bindings and explicit error handling.\n4. Check keyboard behavior, network status, rejected promises, unsafe markup, and performance where relevant.\n5. Record assumptions, security impact, accessibility evidence, and recovery or rollback steps.\n\nCode example\n```javascript\nconst output = document.querySelector(\"#output\");\nif (output) output.textContent = \"Safe text update\";\n```\n\nExpected result\nYou should be able to explain the inputs, transformations, outputs, browser boundary, failure behavior, and test evidence. The Academy displays examples and does not execute untrusted JavaScript on its application host.\n\nTroubleshooting\nRead the first console error, inspect the DOM and network response, confirm script loading order, check `response.ok`, and reproduce the smallest failing function. Preserve the original error before changing multiple variables.\n\nSecurity considerations\nNever place private credentials in frontend source. Validate form and API data, use `textContent` for untrusted text, avoid unsafe dynamic HTML, configure appropriate browser policies, and treat storage, URLs, and third-party scripts as security boundaries.\n\nPractice exercise\nDesign a small dom manipulation feature with a user flow, input contract, normal and failure states, accessibility checks, test cases, and performance or security notes. Use placeholder data only.\n\nCommon mistakes\n- Creating globals, confusing language features with browser APIs, or mutating shared state unexpectedly.\n- Trusting JSON, form values, URLs, or API responses without validation.\n- Ignoring rejected promises, non-OK HTTP responses, keyboard access, or cleanup.\n- Using `innerHTML` with untrusted content or exposing secrets in browser code.\n\nBest practices\nUse strict equality, const-first bindings, small pure functions, safe DOM APIs, explicit HTTP status checks, handled promise rejection, focused tests, and measured performance improvements.\n\nSummary\nYou can now apply guided implementation to dom manipulation as a secure, testable, accessible, and maintainable JavaScript workflow.\n",
+  "content_file": "lessons/15-dom-manipulation-guided-implementation.json",
+  "content_mm": "DOM Manipulation: Guided implementation ကို JavaScript feature နှင့်အတူ လေ့လာနိုင်ပါသည်။ a small, testable feature using dom manipulation ကို validation၊ error handling၊ browser security၊ accessibility နှင့် performance boundary များဖြင့် နားလည်ပါမည်။ Platform သည် untrusted JavaScript ကို မ run ပါ။",
+  "course_id": "237d095c-ae0f-48ab-b96f-35e435069948",
+  "course_slug": "javascript",
+  "description": "a small, testable feature using dom manipulation",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "58a1dac7-b35a-4fc4-b6fc-9a63ccfda9b2",
+  "module_id": "30f22d56-3675-4f63-b920-0060c26be306",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanations and retry after studying missed concepts.",
+    "id": "86b6ed6d-a63d-47bd-bf4e-8756ead3495f",
+    "questions": [
+      {
+        "explanation": "Visible boundaries make JavaScript behavior easier to review.",
+        "id": "90c1d848-d9cc-4a52-a860-fa56e4a4001b",
+        "options": [
+          "Inputs, state, errors, browser boundaries, and tests",
+          "Only the button color",
+          "A private token in frontend code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing guided implementation?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Rendering proves only the configured path; security and accessibility need separate checks.",
+        "id": "7215f8fb-ae65-4a1a-a152-2e457153221c",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful render proves that every security and accessibility risk is resolved.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Safe DOM APIs and validation reduce injection and data-boundary risks.",
+        "id": "cb910140-951c-4fa9-9716-7e514b2d114f",
+        "options": [
+          "Use textContent and validate input",
+          "Insert it directly with innerHTML",
+          "Trust all API responses"
+        ],
+        "position": 3,
+        "prompt": "Which practice is safest for untrusted text?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Reliable web applications make failure behavior explicit.",
+        "id": "13e800d6-aa0f-4cb5-bd32-13aaf11ea287",
+        "options": [
+          "Rejected promises and non-OK responses",
+          "Only the happy path",
+          "No errors"
+        ],
+        "position": 4,
+        "prompt": "What should asynchronous code handle?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Classes and Attributes knowledge check"
+  },
+  "slug": "15-dom-manipulation-guided-implementation",
+  "syntax_reference_ids": [],
+  "title": "DOM Manipulation: Guided implementation",
+  "translation": {
+    "english_available": true,
+    "english_length": 3275,
+    "myanmar_available": true,
+    "myanmar_length": 299
+  }
+}

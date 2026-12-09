@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "public final class Example2204 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"service-communication-resilience\", \"a-design-review-with-trade-offs-evidence-and-rollback\", true);\n        System.out.println(value);\n    }\n}",
+      "description": "Reviewable Java example. Expected output: Observation[module=service-communication-resilience, focus=a-design-review-with-trade-offs-evidence-and-rollback, safe=true]",
+      "filename": "Example01.java",
+      "id": "f173b65f-e4c0-4eaf-b060-e30c5eed0f23",
+      "language": "java",
+      "lesson_id": "bdf5e8bc-10ec-464e-a52c-c73805be84da",
+      "position": 1,
+      "title": "Resilience Patterns: Architecture Workshop complete source"
+    },
+    {
+      "code": "public final class ValidationExample { public static void main(String[] args) { System.out.println(\"validate -> Resilience Patterns\"); } }",
+      "description": "Reviewable Java example. Expected output: validate -> Resilience Patterns",
+      "filename": "Example02.java",
+      "id": "e1a2c342-500e-489f-b595-6326a3746368",
+      "language": "java",
+      "lesson_id": "bdf5e8bc-10ec-464e-a52c-c73805be84da",
+      "position": 2,
+      "title": "Resilience Patterns: Architecture Workshop validation"
+    },
+    {
+      "code": "public final class OperationsExample { public static void main(String[] args) { System.out.println(\"metrics=enabled; timeout=bounded; owner=assigned\"); } }",
+      "description": "Reviewable Java example. Expected output: metrics=enabled; timeout=bounded; owner=assigned",
+      "filename": "Example03.java",
+      "id": "de1653c2-b749-49f3-b0a5-51d3557d5143",
+      "language": "java",
+      "lesson_id": "bdf5e8bc-10ec-464e-a52c-c73805be84da",
+      "position": 3,
+      "title": "Resilience Patterns: Architecture Workshop operations note"
+    }
+  ],
+  "content_en": "Introduction\nResilience Patterns: Architecture Workshop introduces timeouts, retries, and circuit breakers; a design review with trade-offs, evidence, and rollback for Java 25 LTS enterprise services.\n\nLearning objectives\n- Explain timeouts, retries, and circuit breakers; a design review with trade-offs, evidence, and rollback and identify its boundary in a backend system.\n- Read and write maintainable Java with explicit failure and security boundaries.\n- Connect the example to tests, observability, and deployment decisions.\n\nPrerequisites\nComplete Module 21 and the previous lesson in this module.\n\nDetailed theory\nStudy a design review with trade-offs, evidence, and rollback for Resilience Patterns. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.\n\nArchitecture explanation\nPlace this responsibility behind a small application boundary. Keep domain decisions independent from HTTP, database drivers, cloud SDKs, and framework annotations where practical. Document the owner, data flow, failure modes, authorization rule, and operational signal before implementation.\n\nJava syntax and example\nrecord Observation(String module, String focus, boolean safe) {}\n\nComplete source code\n```java\npublic final class Example2204 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"service-communication-resilience\", \"a-design-review-with-trade-offs-evidence-and-rollback\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output\nObservation[module=service-communication-resilience, focus=a-design-review-with-trade-offs-evidence-and-rollback, safe=true]\n\nLine-by-line explanation\nThe class provides a runnable entry point. Local variables make the important state visible. The central statement demonstrates the lesson topic, and the final output is deterministic so a learner can compare behavior. In a real service, replace console output with a tested application boundary and structured logs.\n\nCommon mistakes\n- Coupling business rules directly to controllers or framework globals.\n- Retrying non-idempotent writes without an idempotency key.\n- Logging tokens, passwords, private payloads, or stack traces to users.\n- Using dependency versions without checking Java and framework compatibility.\n\nSecurity considerations\nValidate untrusted input, authorize every protected operation, use parameterized SQL, keep secrets outside source control, limit resources, and return redacted errors. Do not execute arbitrary student code inside the API process.\n\nBest practices\nUse constructor injection, immutable values, focused tests, explicit transactions, timeouts, metrics, trace correlation, dependency scanning, and documented Java 25 toolchains.\n\nPractical exercises\n- Easy: reproduce the example and document its boundary.\n- Medium: add validation and a failure test.\n- Advanced: design an adapter, integration test, metric, and security control for the same use case.\n\nQuiz\n1. Which boundary should own authorization? The protected application operation, enforced server-side.\n2. True or false: framework compatibility should be recorded and tested. True.\n3. What makes a retry safer? Idempotency or a reliable idempotency key.\n4. What must not appear in user-facing errors? Secrets, SQL, internal topology, and raw stack traces.\n\nSummary\nYou can now explain timeouts, retries, and circuit breakers; a design review with trade-offs, evidence, and rollback and evaluate its reliability, security, and operational consequences.\n\nNext lesson\nEvent-Driven Architecture\n",
+  "content_file": "lessons/22-resilience-patterns-architecture-workshop.json",
+  "content_mm": "Resilience Patterns: Architecture Workshop သည် timeouts, retries, and circuit breakers; a design review with trade-offs, evidence, and rollback ကို Java enterprise backend အတွင်း လေ့လာသည့် reviewable lesson ဖြစ်သည်။\n\nResilience Patterns ၏ Architecture Workshop ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။\n\nJava example ကို compile/run လုပ်ပြီး validation၊ security၊ failure handling၊ testing နှင့် operational evidence ကို မှတ်တမ်းတင်ပါ။\n\n```java\npublic final class Example2204 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"service-communication-resilience\", \"a-design-review-with-trade-offs-evidence-and-rollback\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output: Observation[module=service-communication-resilience, focus=a-design-review-with-trade-offs-evidence-and-rollback, safe=true]",
+  "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+  "course_slug": "advanced-java",
+  "description": "Study a design review with trade-offs, evidence, and rollback for Resilience Patterns. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement timeouts, retries, and circuit breakers; a design review with trade-offs, evidence, and rollback with a failure case, focused test, and operations note.",
+      "description_mm": "Resilience Patterns ၏ Architecture Workshop ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။ failure case၊ focused test နှင့် operations note ထည့်ပြီး implement လုပ်ပါ။",
+      "difficulty": "advanced",
+      "id": "9eb5961e-54e3-4dcf-8d75-2e05ba428952",
+      "language": "java",
+      "lesson_id": "bdf5e8bc-10ec-464e-a52c-c73805be84da",
+      "slug": "advanced-java-m22-4-resilience-patterns-architecture-workshop",
+      "starter_code": "public final class Example2204 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"service-communication-resilience\", \"a-design-review-with-trade-offs-evidence-and-rollback\", true);\n        System.out.println(value);\n    }\n}",
+      "tests": [],
+      "title": "Resilience Patterns: Architecture Workshop lab"
+    }
+  ],
+  "id": "bdf5e8bc-10ec-464e-a52c-c73805be84da",
+  "module_id": "f0d43a26-7c9d-4dd9-9bd6-61c75c1ca5c4",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the boundary, failure behavior, security control, and evidence before retrying.",
+    "id": "98dcb586-16c1-421e-9faf-57717490ac83",
+    "questions": [
+      {
+        "explanation": "Explicit boundaries and tests make enterprise behavior reviewable.",
+        "id": "1535d2b0-a933-4e14-b0dc-a34dfe90c89e",
+        "options": [
+          "Documented boundaries and tests",
+          "Global mutable state",
+          "Secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports timeouts, retries, and circuit breakers; a design review with trade-offs, evidence, and rollback?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authentication identifies a caller; authorization checks permission.",
+        "id": "e7938716-a4d9-4107-80a6-947af2eeb0c6",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: authentication and authorization are the same check.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Prepared statements keep values separate from SQL instructions.",
+        "id": "9c163648-5c69-4771-bdf2-fba59f3eb759",
+        "options": [
+          "Prepared statements",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for user input?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A declared compatibility matrix prevents unreliable builds.",
+        "id": "58df67af-60a0-4eca-88bb-d4f6dec227d5",
+        "options": [
+          "Java and framework compatibility",
+          "Only its logo",
+          "No information"
+        ],
+        "position": 4,
+        "prompt": "What should be verified before using a framework dependency?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Resilience Patterns: Architecture Workshop assessment"
+  },
+  "slug": "22-resilience-patterns-architecture-workshop",
+  "syntax_reference_ids": [],
+  "title": "Resilience Patterns: Architecture Workshop",
+  "translation": {
+    "english_available": true,
+    "english_length": 3682,
+    "myanmar_available": true,
+    "myanmar_length": 976
+  }
+}

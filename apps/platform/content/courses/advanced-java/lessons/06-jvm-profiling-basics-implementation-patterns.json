@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "public final class Example0602 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"jvm-internals-performance\", \"a-complete-java-implementation-with-a-testable-seam\", true);\n        System.out.println(value);\n    }\n}",
+      "description": "Reviewable Java example. Expected output: Observation[module=jvm-internals-performance, focus=a-complete-java-implementation-with-a-testable-seam, safe=true]",
+      "filename": "Example01.java",
+      "id": "62f7c487-45d1-4b2f-a18b-a07d7ceb5b19",
+      "language": "java",
+      "lesson_id": "852231cf-fea9-4deb-9ce9-6f8cf0536a18",
+      "position": 1,
+      "title": "JVM Profiling Basics: Implementation Patterns complete source"
+    },
+    {
+      "code": "public final class ValidationExample { public static void main(String[] args) { System.out.println(\"validate -> JVM Profiling Basics\"); } }",
+      "description": "Reviewable Java example. Expected output: validate -> JVM Profiling Basics",
+      "filename": "Example02.java",
+      "id": "479d5f2c-2d62-4d0b-8ce9-5b7521b0f57b",
+      "language": "java",
+      "lesson_id": "852231cf-fea9-4deb-9ce9-6f8cf0536a18",
+      "position": 2,
+      "title": "JVM Profiling Basics: Implementation Patterns validation"
+    },
+    {
+      "code": "public final class OperationsExample { public static void main(String[] args) { System.out.println(\"metrics=enabled; timeout=bounded; owner=assigned\"); } }",
+      "description": "Reviewable Java example. Expected output: metrics=enabled; timeout=bounded; owner=assigned",
+      "filename": "Example03.java",
+      "id": "c0196136-da98-411e-b630-4295f36887cf",
+      "language": "java",
+      "lesson_id": "852231cf-fea9-4deb-9ce9-6f8cf0536a18",
+      "position": 3,
+      "title": "JVM Profiling Basics: Implementation Patterns operations note"
+    }
+  ],
+  "content_en": "Introduction\nJVM Profiling Basics: Implementation Patterns introduces heap, allocation, and latency measurement; a complete Java implementation with a testable seam for Java 25 LTS enterprise services.\n\nLearning objectives\n- Explain heap, allocation, and latency measurement; a complete Java implementation with a testable seam and identify its boundary in a backend system.\n- Read and write maintainable Java with explicit failure and security boundaries.\n- Connect the example to tests, observability, and deployment decisions.\n\nPrerequisites\nComplete Module 5 and the previous lesson in this module.\n\nDetailed theory\nStudy a complete Java implementation with a testable seam for JVM Profiling Basics. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.\n\nArchitecture explanation\nPlace this responsibility behind a small application boundary. Keep domain decisions independent from HTTP, database drivers, cloud SDKs, and framework annotations where practical. Document the owner, data flow, failure modes, authorization rule, and operational signal before implementation.\n\nJava syntax and example\nrecord Observation(String module, String focus, boolean safe) {}\n\nComplete source code\n```java\npublic final class Example0602 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"jvm-internals-performance\", \"a-complete-java-implementation-with-a-testable-seam\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output\nObservation[module=jvm-internals-performance, focus=a-complete-java-implementation-with-a-testable-seam, safe=true]\n\nLine-by-line explanation\nThe class provides a runnable entry point. Local variables make the important state visible. The central statement demonstrates the lesson topic, and the final output is deterministic so a learner can compare behavior. In a real service, replace console output with a tested application boundary and structured logs.\n\nCommon mistakes\n- Coupling business rules directly to controllers or framework globals.\n- Retrying non-idempotent writes without an idempotency key.\n- Logging tokens, passwords, private payloads, or stack traces to users.\n- Using dependency versions without checking Java and framework compatibility.\n\nSecurity considerations\nValidate untrusted input, authorize every protected operation, use parameterized SQL, keep secrets outside source control, limit resources, and return redacted errors. Do not execute arbitrary student code inside the API process.\n\nBest practices\nUse constructor injection, immutable values, focused tests, explicit transactions, timeouts, metrics, trace correlation, dependency scanning, and documented Java 25 toolchains.\n\nPractical exercises\n- Easy: reproduce the example and document its boundary.\n- Medium: add validation and a failure test.\n- Advanced: design an adapter, integration test, metric, and security control for the same use case.\n\nQuiz\n1. Which boundary should own authorization? The protected application operation, enforced server-side.\n2. True or false: framework compatibility should be recorded and tested. True.\n3. What makes a retry safer? Idempotency or a reliable idempotency key.\n4. What must not appear in user-facing errors? Secrets, SQL, internal topology, and raw stack traces.\n\nSummary\nYou can now explain heap, allocation, and latency measurement; a complete Java implementation with a testable seam and evaluate its reliability, security, and operational consequences.\n\nNext lesson\nJVM Profiling Basics: Failure, Security, and Operations\n",
+  "content_file": "lessons/06-jvm-profiling-basics-implementation-patterns.json",
+  "content_mm": "JVM Profiling Basics: Implementation Patterns သည် heap, allocation, and latency measurement; a complete Java implementation with a testable seam ကို Java enterprise backend အတွင်း လေ့လာသည့် reviewable lesson ဖြစ်သည်။\n\nJVM Profiling Basics ၏ Implementation Patterns ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။\n\nJava example ကို compile/run လုပ်ပြီး validation၊ security၊ failure handling၊ testing နှင့် operational evidence ကို မှတ်တမ်းတင်ပါ။\n\n```java\npublic final class Example0602 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"jvm-internals-performance\", \"a-complete-java-implementation-with-a-testable-seam\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output: Observation[module=jvm-internals-performance, focus=a-complete-java-implementation-with-a-testable-seam, safe=true]",
+  "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+  "course_slug": "advanced-java",
+  "description": "Study a complete Java implementation with a testable seam for JVM Profiling Basics. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement heap, allocation, and latency measurement; a complete Java implementation with a testable seam with a failure case, focused test, and operations note.",
+      "description_mm": "JVM Profiling Basics ၏ Implementation Patterns ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။ failure case၊ focused test နှင့် operations note ထည့်ပြီး implement လုပ်ပါ။",
+      "difficulty": "advanced",
+      "id": "2e8bb75e-5a5e-43d7-a20c-a36e0cd75df2",
+      "language": "java",
+      "lesson_id": "852231cf-fea9-4deb-9ce9-6f8cf0536a18",
+      "slug": "advanced-java-m06-2-jvm-profiling-basics-implementation-patterns",
+      "starter_code": "public final class Example0602 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"jvm-internals-performance\", \"a-complete-java-implementation-with-a-testable-seam\", true);\n        System.out.println(value);\n    }\n}",
+      "tests": [],
+      "title": "JVM Profiling Basics: Implementation Patterns lab"
+    }
+  ],
+  "id": "852231cf-fea9-4deb-9ce9-6f8cf0536a18",
+  "module_id": "d400b5c8-7852-4f7d-8ff8-790231c1232c",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the boundary, failure behavior, security control, and evidence before retrying.",
+    "id": "3a8a5ca1-a1ba-44a1-8120-0df5747b51ee",
+    "questions": [
+      {
+        "explanation": "Explicit boundaries and tests make enterprise behavior reviewable.",
+        "id": "2a341d2c-4321-4861-a65d-f2809a59fb14",
+        "options": [
+          "Documented boundaries and tests",
+          "Global mutable state",
+          "Secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports heap, allocation, and latency measurement; a complete Java implementation with a testable seam?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authentication identifies a caller; authorization checks permission.",
+        "id": "1c29c9ad-6892-4200-9552-55ba21fa42ed",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: authentication and authorization are the same check.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Prepared statements keep values separate from SQL instructions.",
+        "id": "7b31f1e9-2671-44d1-b078-e4b596c09e08",
+        "options": [
+          "Prepared statements",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for user input?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A declared compatibility matrix prevents unreliable builds.",
+        "id": "a6c65a86-f25c-4db3-9355-418b1d8a6b37",
+        "options": [
+          "Java and framework compatibility",
+          "Only its logo",
+          "No information"
+        ],
+        "position": 4,
+        "prompt": "What should be verified before using a framework dependency?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "JVM Profiling Basics: Implementation Patterns assessment"
+  },
+  "slug": "06-jvm-profiling-basics-implementation-patterns",
+  "syntax_reference_ids": [],
+  "title": "JVM Profiling Basics: Implementation Patterns",
+  "translation": {
+    "english_available": true,
+    "english_length": 3687,
+    "myanmar_available": true,
+    "myanmar_length": 962
+  }
+}

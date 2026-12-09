@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "<div class=\"pulse\" aria-label=\"Loading\"></div>",
+      "description": "The semantic markup rendered by the CSS preview.",
+      "filename": "index.html",
+      "id": "440deef4-cac3-4f52-a486-49b953ea7747",
+      "language": "html",
+      "lesson_id": "b4fc77d8-d442-43fa-807f-cb9659a6ff4f",
+      "position": 1,
+      "title": "Keyframes and Motion — HTML structure"
+    },
+    {
+      "code": "@keyframes pulse { to { opacity: .35; } }\n.pulse { animation: pulse 1s ease-in-out infinite alternate; }",
+      "description": "The stylesheet applied inside the CSS preview.",
+      "filename": "styles.css",
+      "id": "06366839-79d2-440d-bd9a-5f766f8a87b1",
+      "language": "css",
+      "lesson_id": "b4fc77d8-d442-43fa-807f-cb9659a6ff4f",
+      "position": 2,
+      "title": "Keyframes and Motion — CSS stylesheet"
+    }
+  ],
+  "content_en": "Introduction\nKeyframes and Motion introduces animation timelines through a small, inspectable component.\n\nLearning objectives\n- Explain animation timelines in your own words.\n- Write readable CSS using modern, maintainable patterns.\n- Preview the result and check keyboard accessibility.\n\nPrerequisites\nComplete the earlier lessons in Module 16.\n\nDetailed theory\nThis lesson explains animation timelines and shows how it supports a clear, resilient interface. CSS rules are matched against the HTML document tree. The browser resolves the cascade, computes values, and paints the result. Prefer semantic HTML, external stylesheets, logical properties, and progressive enhancement.\n\nCSS syntax\nUse the relevant CSS feature deliberately: animation timelines.\n\nHTML example\n```html\n<div class=\"pulse\" aria-label=\"Loading\"></div>\n```\n\nCSS example\n```css\n@keyframes pulse { to { opacity: .35; } }\n.pulse { animation: pulse 1s ease-in-out infinite alternate; }\n```\n\nBrowser preview\nThe CSS playground renders the HTML and CSS inside a sandboxed iframe. Scripts are disabled and the preview cannot access the parent application.\n\nLine-by-line explanation\nThe HTML supplies the content and class hooks. The selector identifies the intended element. Each declaration names one property and value; the browser applies the winning declarations after resolving the cascade. Layout and spacing should be tested at more than one viewport width.\n\nVisual explanation\nHTML document → selector matching → cascade and inheritance → computed style → layout → paint. Use developer tools to inspect each stage rather than guessing.\n\nCommon mistakes\n- Writing a selector that does not match the intended element.\n- Using fixed pixels everywhere instead of scalable units and constraints.\n- Removing focus outlines or relying on hover for an essential action.\n- Creating animation without a reduced-motion alternative.\n\nBest practices\nUse semantic HTML, keep selectors focused, prefer class and component-level styles, use custom properties for repeated tokens, use logical properties for international layouts, and test keyboard navigation and contrast.\n\nPractice exercises\n- Easy: reproduce the example and change one property.\n- Medium: add a second component state and explain the cascade.\n- Challenge: make the component responsive and add a visible focus state.\nHints: inspect the matched rules first; change one declaration at a time.\nGuided solution: start with semantic HTML, add the smallest selector, preview at narrow and wide widths, then add the accessibility check.\n\nSummary\nYou can now explain animation timelines, write the matching CSS, preview it safely, and evaluate its responsive and accessible behavior.\n\nNext lesson\nContinue with the next lesson.\n\nMyanmar explanation\nဒီ lesson တွင် CSS feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။\n",
+  "content_file": "lessons/17-keyframes-and-motion.json",
+  "content_mm": "Keyframes and Motion ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nဒီ lesson တွင် CSS feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။",
+  "course_id": "322df06b-1cb9-4fae-b430-639cc1de6b23",
+  "course_slug": "css",
+  "description": "This lesson explains animation timelines and shows how it supports a clear, resilient interface.",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "b4fc77d8-d442-43fa-807f-cb9659a6ff4f",
+  "module_id": "83b9034e-5ecd-4038-9eae-ce41a8ee3753",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanations and retry after studying missed concepts.",
+    "id": "b874cd17-646e-428b-88b8-a5d6d91cbaa3",
+    "questions": [
+      {
+        "explanation": "CSS is easier to maintain when its rules and layout choices have a clear purpose.",
+        "id": "1f02ad56-0b6d-4802-9fe2-182f3982512c",
+        "options": [
+          "Use animation timelines intentionally",
+          "Put every style inline",
+          "Ignore the cascade"
+        ],
+        "position": 1,
+        "prompt": "What is the main CSS idea in Keyframes and Motion?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Visible focus is an important accessibility requirement.",
+        "id": "c98f5a27-d0b3-4767-8a87-af4f643b37b7",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a keyboard user should be able to see focus on interactive controls.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Semantic structure and focused rules support maintainability and accessibility.",
+        "id": "46fbf9f1-5260-408b-8660-02da5fc4abd2",
+        "options": [
+          "Use semantic HTML and focused CSS selectors",
+          "Remove focus outlines",
+          "Use fixed widths for every device"
+        ],
+        "position": 3,
+        "prompt": "Which pattern is recommended?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Users can request reduced motion, so non-essential motion should have a safe alternative.",
+        "id": "4f4dde88-3c8e-4e0f-95a7-2f6df470f48e",
+        "options": [
+          "Animations and transitions",
+          "Text content",
+          "HTML headings"
+        ],
+        "position": 4,
+        "prompt": "Which feature should respect reduced motion?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Keyframes and Motion knowledge check"
+  },
+  "slug": "17-keyframes-and-motion",
+  "syntax_reference_ids": [],
+  "title": "Keyframes and Motion",
+  "translation": {
+    "english_available": true,
+    "english_length": 2843,
+    "myanmar_available": true,
+    "myanmar_length": 141
+  }
+}

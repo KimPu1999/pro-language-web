@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "export async function GET() {\n  const data = await getCourses();\n  return Response.json({ data });\n}\n// Validate input and authorize mutations on the server.",
+      "description": "Safe Next.js example with placeholders and synthetic data; the Academy does not execute arbitrary code.",
+      "filename": "route.ts",
+      "id": "384671f5-f892-49ae-b249-88202fe80aac",
+      "language": "tsx",
+      "lesson_id": "75ecaa6b-85d4-4d87-bae7-89035de3b808",
+      "position": 1,
+      "title": "Route Handlers & APIs: Concepts and boundaries — tsx example"
+    },
+    {
+      "code": "Verify route output, status, accessibility, authorization, cache behavior, and error states.",
+      "description": "Safe Next.js example with placeholders and synthetic data; the Academy does not execute arbitrary code.",
+      "filename": "verification.txt",
+      "id": "4b2f1981-5554-4a43-9022-3d9a6aa855f3",
+      "language": "text",
+      "lesson_id": "75ecaa6b-85d4-4d87-bae7-89035de3b808",
+      "position": 2,
+      "title": "Route Handlers & APIs: Concepts and boundaries — text example"
+    }
+  ],
+  "content_en": "# Route Handlers & APIs: Concepts and boundaries\n\n## Introduction\nThis lesson develops the React, routing, rendering, or full-stack concepts behind route handlers & apis through a safe, reproducible Next.js App Router workflow.\n\n## Learning objectives\n- Explain the route, component, data, rendering, or production boundary involved.\n- Implement a typed workflow with explicit loading, error, empty, and authorization states.\n- Verify behavior with accessibility, performance, security, and test evidence.\n\n## Prerequisites\nComplete Module 1 and the earlier Next.js lessons. Use a local disposable project or the Academy's predefined simulation; never place real credentials in examples.\n\n## Core architecture\nbrowser -> App Router -> server/client component boundary -> server action or route handler -> FastAPI/database -> rendered accessible UI\n\n## Detailed theory\nThe react, routing, rendering, or full-stack concepts behind route handlers & apis requires deliberate separation between browser capabilities and server responsibilities. TypeScript communicates compile-time contracts but cannot validate untrusted JSON. A rendered page is not proof of authorization, cache freshness, accessibility, or production readiness. Decide data ownership, invalidation, error behavior, and security at each boundary.\n\n## TypeScript/TSX example\n```tsx\nexport async function GET() {\n  const data = await getCourses();\n  return Response.json({ data });\n}\n// Validate input and authorize mutations on the server.\n```\n\n## Step-by-step implementation\n1. Identify the URL, layout, component, and server boundary involved.\n2. Define a narrow TypeScript contract and validate external data at runtime.\n3. Keep credentials and privileged database/API calls on the server.\n4. Add interactive client code only for state, events, or browser APIs.\n5. Verify loading, error, not-found, empty, keyboard, responsive, and authorization behavior.\n\n## Expected result\nThe example should produce a small, inspectable UI or server response related to the React, routing, rendering, or full-stack concepts behind route handlers & apis. Exact behavior varies by Next.js version and API data; verify route output, status codes, cache behavior, and accessible names rather than assuming success.\n\n## Common mistakes\n- Adding `use client` to a whole route when only one control needs interactivity.\n- Exposing secrets through public environment variables or serialized props.\n- Trusting a client-supplied user ID, role, locale, or redirect target.\n- Omitting loading, error, not-found, empty, keyboard, or mobile states.\n- Treating a successful build as proof of runtime authorization and observability.\n\n## Troubleshooting\nCheck route segment names, server/client imports, serializable props, environment loading, network status, cache and revalidation settings, runtime validation errors, browser console output, and server logs. Reproduce with synthetic data and the smallest route or component.\n\n## Security, performance, and accessibility\nUse server-side authorization on every protected request, signed sessions, CSRF protections where applicable, input validation, safe redirects, secret managers, CSP, rate limits, cache discipline, optimized images/fonts, semantic HTML, keyboard support, focus states, and automated checks. Measure before changing rendering or caching strategy.\n\n## Practical exercise\nDesign a disposable route handlers & apis workflow with a typed contract, route/component boundary, expected UI or HTTP result, loading/error state, security control, accessibility check, performance signal, and test case.\n\n## Mini project\nBuild a professional course dashboard with App Router layouts, dynamic routes, server-side API integration, client search, authentication and RBAC, responsive accessible UI, tests, SEO, monitoring, and deployment configuration.\n\n## Summary\nYou can now apply concepts and boundaries to route handlers & apis with explicit full-stack boundaries, verified UI behavior, and production safeguards.\n",
+  "content_file": "lessons/21-route-handlers-apis-concepts-and-boundaries.json",
+  "content_mm": "Route Handlers & APIs: Concepts and boundaries\n\nဤသင်ခန်းစာတွင် the React, routing, rendering, or full-stack concepts behind route handlers & apis ကို Next.js App Router၊ React၊ TypeScript၊ server/client boundary၊ API၊ security၊ performance နှင့် accessibility များဖြင့် လက်တွေ့လေ့လာမည်။ External data ကို runtime validate လုပ်ပြီး protected request တိုင်းတွင် server-side authorization ပြုလုပ်ပါ။\n\nလေ့ကျင့်ခန်း\nRoute Handlers & APIs အတွက် typed contract၊ route/component boundary၊ loading/error state၊ security control၊ accessibility check နှင့် test case ပါသော project workflow တစ်ခုရေးပါ။\n\nPlatform သည် arbitrary TypeScript/TSX ကို production host ပေါ်တွင် execute မလုပ်ပါ။",
+  "course_id": "2aae0ba2-a7ba-492c-8d46-c3c6437e431a",
+  "course_slug": "next-js",
+  "description": "the React, routing, rendering, or full-stack concepts behind route handlers & apis",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "75ecaa6b-85d4-4d87-bae7-89035de3b808",
+  "module_id": "db6952f0-7ef7-4172-817e-b54842633761",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review route boundaries, rendering, validation, authorization, accessibility, and deployment.",
+    "id": "2b2218a1-9d92-4a94-b686-22f4d277f12d",
+    "questions": [
+      {
+        "explanation": "Reliable Next.js work makes full-stack boundaries visible.",
+        "id": "7303e33f-a92c-4057-9d40-b8f2dba528cc",
+        "options": [
+          "Route/data boundary, validation, authorization, UI states, and verification",
+          "Only the page color",
+          "A credential in client props"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before implementing concepts and boundaries?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "External data needs runtime validation.",
+        "id": "1d2a5af9-1daa-41bb-be3e-bb89a94289c3",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a TypeScript type validates untrusted JSON at runtime.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "The server remains the security boundary.",
+        "id": "7d76aac3-6308-469d-9e55-48a853a70471",
+        "options": [
+          "Server-side authorization and keeping secrets out of client bundles",
+          "Trusting a client role",
+          "Putting tokens in public environment variables"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a Next.js full-stack route?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Rendering and caching are product and operational decisions.",
+        "id": "377acd8f-717e-4907-9f7d-522f01367b77",
+        "options": [
+          "After measuring freshness, latency, correctness, and workload needs",
+          "Automatically for every route",
+          "Without testing production behavior"
+        ],
+        "position": 4,
+        "prompt": "When should rendering or caching strategy change?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Route Handlers & APIs: Concepts and boundaries knowledge check"
+  },
+  "slug": "21-route-handlers-apis-concepts-and-boundaries",
+  "syntax_reference_ids": [],
+  "title": "Route Handlers & APIs: Concepts and boundaries",
+  "translation": {
+    "english_available": true,
+    "english_length": 4012,
+    "myanmar_available": true,
+    "myanmar_length": 675
+  }
+}

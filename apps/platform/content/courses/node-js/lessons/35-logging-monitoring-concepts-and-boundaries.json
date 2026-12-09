@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "export async function listCourses() {\n  const response = await fetch('/api/courses');\n  if (!response.ok) throw new Error('request failed');\n  return response.json();\n}\n",
+      "description": "Safe Node.js example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "service.mjs",
+      "id": "6b94abde-2375-48b9-a7f5-a3b30d8b9853",
+      "language": "javascript",
+      "lesson_id": "9651eca2-9e79-419d-ac4a-b18f1f954c52",
+      "position": 1,
+      "title": "Logging & Monitoring: Concepts and boundaries — javascript example"
+    },
+    {
+      "code": "Verify contract, status, error path, authorization, logs, metrics, and rollback evidence.",
+      "description": "Safe Node.js example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "verification.txt",
+      "id": "946c015c-5bce-45a4-a6f7-93c3940d59f9",
+      "language": "text",
+      "lesson_id": "9651eca2-9e79-419d-ac4a-b18f1f954c52",
+      "position": 2,
+      "title": "Logging & Monitoring: Concepts and boundaries — text example"
+    }
+  ],
+  "content_en": "# Logging & Monitoring: Concepts and boundaries\n\n## Introduction\nThis lesson develops runtime, API, data, and operational concepts for logging & monitoring in a safe Node.js backend workflow.\n\n## Learning objectives\n- Explain the runtime, request, data, security, or operations boundary involved.\n- Build a bounded example with explicit inputs, outputs, and failure behavior.\n- Verify correctness with tests, logs, metrics, and a recovery or rollback plan.\n\n## Prerequisites\nComplete the earlier Node.js lessons and use a supported Node.js LTS release with a lockfile.\n\n## Detailed theory\nNode.js services are reliable when their contracts, asynchronous behavior, validation, authorization, resource limits, and operational ownership are explicit. TypeScript improves compile-time feedback but does not validate runtime JSON. A successful response does not prove that the request was authorized, the query was safe, or recovery will work.\n\n## Example\n```javascript\nexport async function listCourses() {\n  const response = await fetch('/api/courses');\n  if (!response.ok) throw new Error('request failed');\n  return response.json();\n}\n```\n\n## Step-by-step implementation\n1. Define the endpoint or function contract and expected status or return value.\n2. Validate untrusted input and keep credentials, database access, and privileged actions server-side.\n3. Handle timeout, cancellation, rejection, and resource limits deliberately.\n4. Add a focused unit or integration test and a structured request or job log.\n5. Verify the result with synthetic data and document rollback or recovery evidence.\n\n## Expected result\nThe example should produce a small, inspectable result related to runtime, API, data, and operational concepts. Verify status, response shape, error behavior, latency, and resource usage rather than assuming success.\n\n## Common mistakes\n- Forgetting to await promises or allowing unbounded concurrency.\n- Trusting client IDs, paths, roles, or headers without server-side validation.\n- Exposing secrets, stack traces, SQL, or personal data in responses and logs.\n- Retrying non-idempotent work without an idempotency key or blocking the event loop.\n\n## Best practices\nUse schemas, parameterized queries, least privilege, timeouts, rate limits, structured redacted logs, health checks, dependency lockfiles, focused tests, and documented rollback criteria.\n\n## Security and safety\nThe Academy displays predefined examples and does not execute arbitrary Node.js, shell, or database code. In real services, apply authentication, authorization, input validation, dependency review, secret management, and private networking at every trust boundary.\n\n## Practical exercise\nImplement a local synthetic-data component for runtime, API, data, and operational concepts. Include a contract, validation rule, expected success and error response, one test, one metric, and one limitation.\n\n## Mini project\nExtend a courses API with safe validation, structured errors, authentication and RBAC, database access, tests, request IDs, health checks, and a deployment note.\n\n## Summary\nYou can now apply runtime, API, data, and operational concepts with explicit Node.js runtime, async, data, security, and operational boundaries.\n",
+  "content_file": "lessons/35-logging-monitoring-concepts-and-boundaries.json",
+  "content_mm": "Logging & Monitoring: Concepts and boundaries\n\nဤသင်ခန်းစာတွင် Logging & Monitoring အတွက် runtime, API, data, and operational concepts ကို Node.js backend workflow ဖြင့် လေ့လာမည်။ Input validation၊ server-side authorization၊ error handling၊ testing၊ logging နှင့် recovery plan ကို ထည့်သွင်းပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic data ဖြင့် component တစ်ခုတည်ဆောက်ပြီး contract၊ success/error response၊ test၊ metric နှင့် limitation ကို မှတ်တမ်းတင်ပါ။\n\nAcademy သည် arbitrary Node.js သို့မဟုတ် shell code ကို execute မလုပ်ပါ။",
+  "course_id": "7e411a0f-2209-4d9c-afb0-384a60397f22",
+  "course_slug": "node-js",
+  "description": "runtime, API, data, and operational concepts for logging & monitoring",
+  "duration_minutes": 10,
+  "exercises": [],
+  "id": "9651eca2-9e79-419d-ac4a-b18f1f954c52",
+  "module_id": "f8acf10b-70b4-49d1-a7f7-cb3c8618bf40",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review runtime, validation, authorization, testing, security, and operations.",
+    "id": "f2bdfbfe-8484-4f6a-b0fd-378e9ebd66cc",
+    "questions": [
+      {
+        "explanation": "Reliable services make contracts and trust boundaries explicit.",
+        "id": "334df03e-ed28-45a5-9f5e-613967af9df7",
+        "options": [
+          "Validate inputs, document the contract, and verify the result",
+          "Trust every client value",
+          "Hide all failures"
+        ],
+        "position": 1,
+        "prompt": "Which practice supports runtime, API, data, and operational concepts?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authorization, tests, monitoring, and recovery need separate evidence.",
+        "id": "d3a2c125-d61f-427f-80e8-b21fd07d4e76",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a 200 response alone proves production safety.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Credentials must not be exposed to clients or logs.",
+        "id": "34d37af1-9f7b-4d40-8b73-47b5e381c3c4",
+        "options": [
+          "Server-only configuration",
+          "Browser source",
+          "URL query string"
+        ],
+        "position": 3,
+        "prompt": "Where should a database credential remain?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Performance decisions need workload evidence.",
+        "id": "b617106f-0e47-4a1e-8468-266a3f5ec743",
+        "options": [
+          "Latency, errors, resource use, and workload shape",
+          "Only a developer's intuition",
+          "A random timeout"
+        ],
+        "position": 4,
+        "prompt": "What should be measured before a performance change?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Logging & Monitoring: Concepts and boundaries knowledge check"
+  },
+  "slug": "35-logging-monitoring-concepts-and-boundaries",
+  "syntax_reference_ids": [],
+  "title": "Logging & Monitoring: Concepts and boundaries",
+  "translation": {
+    "english_available": true,
+    "english_length": 3228,
+    "myanmar_available": true,
+    "myanmar_length": 519
+  }
+}

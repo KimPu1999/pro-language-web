@@ -1,0 +1,90 @@
+{
+  "code_examples": [
+    {
+      "code": "django-admin startproject config .\npython manage.py migrate\npython manage.py runserver",
+      "description": "Expected output: Starting development server at http://127.0.0.1:8000/\n\nRead-only example. Run it in your local, isolated Django project.",
+      "filename": "terminal",
+      "id": "aed96198-74ce-4a26-8eba-c259f325c0a7",
+      "language": "python",
+      "lesson_id": "460dedfa-bb43-44a6-8fd8-30a9a9fdb2ce",
+      "position": 1,
+      "title": "Create Your First Django Project example"
+    }
+  ],
+  "content_en": "Introduction\nCreate Your First Django Project introduces project scaffolding and the first development server and places it in a production-minded Django workflow.\n\nLearning objectives\n- Explain project scaffolding and the first development server in your own words.\n- Build and inspect the smallest useful Django example.\n- Identify the security and operational boundary involved.\n\nPrerequisites\nComplete Module 1 lesson 3 first.\n\nDjango architecture explanation\nA Django project is the configuration boundary for one web application deployment. startproject creates settings, the root URLconf, ASGI/WSGI entry points, and manage.py. The initial migration creates Django's built-in tables. The development server is for local work only; production needs a hardened server, trusted hosts, secure settings, and a real database configuration.\n\nStep-by-step example\n1. Activate the project virtual environment.\n2. Create or open the file shown below.\n3. Run the command or request described in Expected output.\n4. Change one small value and observe the result.\n\nFile path and code\n```text\nterminal\n```\n```python\ndjango-admin startproject config .\npython manage.py migrate\npython manage.py runserver\n```\n\nCommands\nUse the project environment and run `python manage.py check` before starting the development server. Never paste real credentials into examples.\n\nExpected output\nStarting development server at http://127.0.0.1:8000/\n\nCode explanation\nThe example keeps one responsibility per step: inputs enter through a framework boundary, application code makes an explicit decision, and Django returns a response. Read errors from the first traceback line that points to your code.\n\nCommon errors\n- Running a command outside the activated virtual environment.\n- Using the wrong project folder or forgetting to add an app to settings.\n- Hardcoding secrets, disabling validation, or trusting browser-supplied values.\n\nTroubleshooting\nRun `python manage.py check`, read the complete traceback, verify the current working directory, and compare the URL, view, template, and settings names character by character. Fix one cause at a time.\n\nBest practices\n- Keep configuration environment-specific and use named URLs.\n- Add focused tests for status codes, permissions, and important output.\n- Prefer small cohesive apps and explicit service boundaries.\n\nSecurity considerations\nUse CSRF protection for state-changing browser forms, Django's auto-escaping for template output, secure session/cookie settings in production, and server-side authorization for every protected record.\n\nHands-on exercise\nCreate a project named config inside a new folder, run migrate, open the local welcome page, and stop the server with Ctrl+C.\n\nMini project\nExtend the example into a tiny Course Welcome page with a named URL, a view, a template, one deterministic test, and a short README explaining the request flow. Do not add login or external integrations until the basics are verified.\n\nSummary\nYou can now explain project scaffolding and the first development server and verify it with a small repeatable example.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\n\n## Detailed theory\nA Django project is the configuration boundary for one web application deployment. startproject creates settings, the root URLconf, ASGI/WSGI entry points, and manage.py. The initial migration creates Django's built-in tables. The development server is for local work only; production needs a hardened server, trusted hosts, secure settings, and a real database configuration.\n\n## Core concepts\nThe request boundary, explicit validation, and server-side authorization are the core concepts for this lesson.\n\n## Syntax and usage\n```python\ndjango-admin startproject config .\npython manage.py migrate\npython manage.py runserver\n```\n\n## Expected output\nStarting development server at http://127.0.0.1:8000/\n\n## Line-by-line explanation\nRead the imports and declarations first, then trace the request or command into the application call, and finally compare the returned response with the expected output. Change one value at a time and rerun the focused check.\n\n## Common mistakes\n- Skipping the virtual environment or using the wrong project directory.\n- Trusting client input or putting secrets in a tutorial example.\n\n## Best practices\n- Use named routes, focused tests, explicit validation, and secure defaults.\n- Keep the example small and record the expected behavior before changing it.\n\n## Practical exercises\nCreate a project named config inside a new folder, run migrate, open the local welcome page, and stop the server with Ctrl+C.\n\n## Homework\nExtend the example with one focused test and document the input, output, and security boundary.\n\n## Related references\n- Django documentation: https://docs.djangoproject.com/\n- Django security topics: https://docs.djangoproject.com/en/stable/topics/security/\n\n## Key takeaways\nThe example is a starting point for a production-minded Django workflow; verify behavior with tests before adding complexity.\n",
+  "content_file": "lessons/01-create-your-first-django-project.json",
+  "content_mm": "Create Your First Django Project\n\nDjango project သည် application တစ်ခုလုံး၏ configuration boundary ဖြစ်သည်။ startproject သည် settings၊ root URLconf၊ ASGI/WSGI entry point နှင့် manage.py ကို ဖန်တီးသည်။ Development server ကို local development အတွက်သာ သုံးပြီး production တွင် secure deployment စနစ်ကို အသုံးပြုရမည်။\n\nလေ့ကျင့်ခန်း\nCreate a project named config inside a new folder, run migrate, open the local welcome page, and stop the server with Ctrl+C.\n\n## အသေးစိတ်သီအိုရီ\nDjango project သည် application တစ်ခုလုံး၏ configuration boundary ဖြစ်သည်။ startproject သည် settings၊ root URLconf၊ ASGI/WSGI entry point နှင့် manage.py ကို ဖန်တီးသည်။ Development server ကို local development အတွက်သာ သုံးပြီး production တွင် secure deployment စနစ်ကို အသုံးပြုရမည်။\n\n## လက်တွေ့လေ့ကျင့်ခန်း\nCreate a project named config inside a new folder, run migrate, open the local welcome page, and stop the server with Ctrl+C.\n\n## အိမ်စာ\nဥပမာကို focused test တစ်ခုဖြင့် စစ်ပြီး input၊ output နှင့် security boundary ကို မှတ်တမ်းတင်ပါ။\n\n## ဆက်စပ်ရည်ညွှန်းချက်\nDjango documentation နှင့် Django security topics ကို project version နှင့် ကိုက်ညီအောင် ပြန်လည်ဖတ်ပါ။\n",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "project scaffolding and the first development server",
+  "duration_minutes": 35,
+  "exercises": [
+    {
+      "description_en": "Create a project named config inside a new folder, run migrate, open the local welcome page, and stop the server with Ctrl+C.",
+      "description_mm": "Django project သည် application တစ်ခုလုံး၏ configuration boundary ဖြစ်သည်။ startproject သည် settings၊ root URLconf၊ ASGI/WSGI entry point နှင့် manage.py ကို ဖန်တီးသည်။ Development server ကို local development အတွက်သာ သုံးပြီး production တွင် secure deployment စနစ်ကို အသုံးပြုရမည်။ ကို isolated Django project ထဲတွင် လက်တွေ့လေ့ကျင့်ပါ။",
+      "difficulty": "intermediate",
+      "id": "d6c9a014-2c78-4a16-b75f-ba6423e70788",
+      "language": "python",
+      "lesson_id": "460dedfa-bb43-44a6-8fd8-30a9a9fdb2ce",
+      "slug": "django-01-create-your-first-django-project-practice",
+      "starter_code": "# Implement the exercise in an isolated Django project.\n",
+      "tests": [],
+      "title": "Create Your First Django Project practice"
+    }
+  ],
+  "id": "460dedfa-bb43-44a6-8fd8-30a9a9fdb2ce",
+  "module_id": "c591cc1e-68cc-4a45-851a-351538d3a4ac",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the lesson, then retry to reinforce the request flow and security boundaries.",
+    "id": "102684d4-7f8c-40db-8442-5138688b5479",
+    "questions": [
+      {
+        "explanation": "manage.py is the project-local command entry point.",
+        "id": "d17f57c1-d090-4b1c-be8d-866f606a4489",
+        "options": [
+          "Project management commands",
+          "A password database",
+          "A browser engine"
+        ],
+        "position": 1,
+        "prompt": "What does manage.py provide?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "migrate creates or updates database tables from migration files.",
+        "id": "a078031f-bbd0-4e8d-97bb-b7dfd023aa1a",
+        "options": [
+          "python manage.py migrate",
+          "python manage.py render",
+          "python manage.py serve-static"
+        ],
+        "position": 2,
+        "prompt": "Which command applies pending migrations?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Django's development server is not hardened for production traffic.",
+        "id": "8c520533-59d1-4949-9792-d577c3a0364b",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: runserver is a production server.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Create Your First Django Project knowledge check"
+  },
+  "slug": "01-create-your-first-django-project",
+  "syntax_reference_ids": [],
+  "title": "Create Your First Django Project",
+  "translation": {
+    "english_available": true,
+    "english_length": 5021,
+    "myanmar_available": true,
+    "myanmar_length": 1143
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "code_examples": [
+    {
+      "code": "student_name: str = \"Mya\"\nenrolled: bool = True\nscore: int = 88\nprint(student_name, enrolled, score)",
+      "description": "Expected output: Mya True 88\n\nTyped boundaries make service data easier to review before it reaches a Django model.",
+      "filename": "lesson-06.py",
+      "id": "b66e6b33-4584-40bb-bf5f-7a17dc044a19",
+      "language": "python",
+      "lesson_id": "df978244-b49c-457e-86f9-2e978c60891d",
+      "position": 1,
+      "title": "Typed variables"
+    },
+    {
+      "code": "def passed(score: int, minimum: int = 60) -> bool:\n    return score >= minimum\n\nprint(passed(72))",
+      "description": "Expected output: True\n\nTyped service signatures help a Django view call domain logic consistently.",
+      "filename": "lesson-06.py",
+      "id": "137acfab-29f8-4044-898b-49fff86ea0d6",
+      "language": "python",
+      "lesson_id": "df978244-b49c-457e-86f9-2e978c60891d",
+      "position": 2,
+      "title": "Typed functions"
+    },
+    {
+      "code": "from typing import TypedDict\n\nclass StudentRecord(TypedDict):\n    name: str\n    score: int\n\nrecord: StudentRecord = {\"name\": \"Aye\", \"score\": 88}\nprint(record[\"name\"])",
+      "description": "Expected output: Aye\n\nIt makes request-to-service data contracts visible to maintainers.",
+      "filename": "lesson-06.py",
+      "id": "a42daa3b-f188-4fc5-a547-61c9cbcdd25b",
+      "language": "python",
+      "lesson_id": "df978244-b49c-457e-86f9-2e978c60891d",
+      "position": 3,
+      "title": "Typed student records"
+    },
+    {
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Student:\n    name: str\n    score: int\n\nprint(Student(\"Su\", 91))",
+      "description": "Expected output: Student(name='Su', score=91)\n\nA dataclass can represent validated service data; it is not automatically a Django database model.",
+      "filename": "lesson-06.py",
+      "id": "4bb26529-2cbd-4906-840f-41bdd6f15109",
+      "language": "python",
+      "lesson_id": "df978244-b49c-457e-86f9-2e978c60891d",
+      "position": 4,
+      "title": "Dataclass student model"
+    },
+    {
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Student:\n    name: str\n    score: int\n\ndef build_student(name: str, score: int) -> Student:\n    if not name.strip() or not 0 <= score <= 100:\n        raise ValueError(\"invalid student\")\n    return Student(name.strip(), score)\n\nprint(build_student(\" Aye \", 88).name)",
+      "description": "Expected output: Aye\n\nA Django form can validate presentation while this service keeps the domain invariant testable.",
+      "filename": "lesson-06.py",
+      "id": "6543cd4f-02f3-4b14-9e62-cd144f6e1242",
+      "language": "python",
+      "lesson_id": "df978244-b49c-457e-86f9-2e978c60891d",
+      "position": 5,
+      "title": "Validated student service"
+    }
+  ],
+  "content_en": "# Type Hints, Clean Code and Professional Python\n\nIntroduction\nUse type hints and clean-code practices to make Python services easier to understand, test, and safely evolve into Django applications.\n\nLearning objectives\n- Explain annotations, dataclasses, typed structures, testing, formatting, and separation of concerns in your own words.\n- Build and inspect five executable Python examples.\n- Identify how the concept becomes a safe Django boundary.\n\nPrerequisites\nBasic Python syntax, a terminal, and the completed previous lesson. Run examples in an isolated temporary project; never execute learner code inside the live Learn-Coding application.\n\nDetailed theory\nType hints document intended shapes and help editors, linters, and type checkers find mistakes; Python does not automatically enforce them at runtime. Use built-in generics supported by the project's Python version, TypedDict for dictionary-shaped data, dataclasses for value objects, and Callable or Protocol when describing behavior. Clean functions have one reason to change, explicit inputs, and deterministic outputs. Unit tests verify behavior; formatting and static analysis improve consistency but do not replace tests.\n\nCore concepts\nannotations, dataclasses, typed structures, testing, formatting, and separation of concerns. Values cross trust boundaries only after validation. Keep domain decisions in Python code and keep framework adapters thin.\n\nSyntax and usage\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass Student:\n    name: str\n    score: int\n\ndef passed(student: Student) -> bool:\n    return student.score >= 60\n```\n\nCode examples\n### Example 1: Typed variables\n\n\"\n            f\"Introduction\nTyped variables demonstrates one focused annotations, dataclasses, typed structures, testing, formatting, and separation of concerns idea.\n\n\"\n            f\"Input\nThe annotations describe the intended value types.\n\n\"\n            f\"Code\n```python\nstudent_name: str = \"Mya\"\nenrolled: bool = True\nscore: int = 88\nprint(student_name, enrolled, score)\n```\n\n\"\n            f\"Expected output\nMya True 88\n\n\"\n            f\"Line-by-line explanation\nAnnotations are documentation and tool input; runtime validation still needs code. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nBelieving annotations validate runtime input automatically.; Creating long functions with hidden side effects.\n\n\"\n            f\"Real-world relevance\nTyped boundaries make service data easier to review before it reaches a Django model.\n### Example 2: Typed functions\n\n\"\n            f\"Introduction\nTyped functions demonstrates one focused annotations, dataclasses, typed structures, testing, formatting, and separation of concerns idea.\n\n\"\n            f\"Input\nThe function accepts integer score and minimum values.\n\n\"\n            f\"Code\n```python\ndef passed(score: int, minimum: int = 60) -> bool:\n    return score >= minimum\n\nprint(passed(72))\n```\n\n\"\n            f\"Expected output\nTrue\n\n\"\n            f\"Line-by-line explanation\nThe return annotation communicates a boolean result while the body enforces the comparison. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nBelieving annotations validate runtime input automatically.; Creating long functions with hidden side effects.\n\n\"\n            f\"Real-world relevance\nTyped service signatures help a Django view call domain logic consistently.\n### Example 3: Typed student records\n\n\"\n            f\"Introduction\nTyped student records demonstrates one focused annotations, dataclasses, typed structures, testing, formatting, and separation of concerns idea.\n\n\"\n            f\"Input\nrecord follows the StudentRecord dictionary shape.\n\n\"\n            f\"Code\n```python\nfrom typing import TypedDict\n\nclass StudentRecord(TypedDict):\n    name: str\n    score: int\n\nrecord: StudentRecord = {\"name\": \"Aye\", \"score\": 88}\nprint(record[\"name\"])\n```\n\n\"\n            f\"Expected output\nAye\n\n\"\n            f\"Line-by-line explanation\nTypedDict documents required keys but does not validate a raw JSON object at runtime. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nBelieving annotations validate runtime input automatically.; Creating long functions with hidden side effects.\n\n\"\n            f\"Real-world relevance\nIt makes request-to-service data contracts visible to maintainers.\n### Example 4: Dataclass student model\n\n\"\n            f\"Introduction\nDataclass student model demonstrates one focused annotations, dataclasses, typed structures, testing, formatting, and separation of concerns idea.\n\n\"\n            f\"Input\nThe dataclass constructor receives name and score.\n\n\"\n            f\"Code\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass Student:\n    name: str\n    score: int\n\nprint(Student(\"Su\", 91))\n```\n\n\"\n            f\"Expected output\nStudent(name='Su', score=91)\n\n\"\n            f\"Line-by-line explanation\ndataclass supplies a useful initializer and representation for a value object. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nBelieving annotations validate runtime input automatically.; Creating long functions with hidden side effects.\n\n\"\n            f\"Real-world relevance\nA dataclass can represent validated service data; it is not automatically a Django database model.\n### Example 5: Validated student service\n\n\"\n            f\"Introduction\nValidated student service demonstrates one focused annotations, dataclasses, typed structures, testing, formatting, and separation of concerns idea.\n\n\"\n            f\"Input\nThe service validates before constructing the dataclass.\n\n\"\n            f\"Code\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass Student:\n    name: str\n    score: int\n\ndef build_student(name: str, score: int) -> Student:\n    if not name.strip() or not 0 <= score <= 100:\n        raise ValueError(\"invalid student\")\n    return Student(name.strip(), score)\n\nprint(build_student(\" Aye \", 88).name)\n```\n\n\"\n            f\"Expected output\nAye\n\n\"\n            f\"Line-by-line explanation\nExternal values are checked at runtime, then a clean value object is returned. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nBelieving annotations validate runtime input automatically.; Creating long functions with hidden side effects.\n\n\"\n            f\"Real-world relevance\nA Django form can validate presentation while this service keeps the domain invariant testable.\n\nCommon mistakes\n- Believing annotations validate runtime input automatically.\n- Creating long functions with hidden side effects.\n- Testing implementation details instead of behavior.\n- Using a syntax newer than the project's Python version.\n\nBest practices\nChoose a supported syntax version, keep functions cohesive, validate external data at runtime, format consistently, and test user-visible behavior.\n\nPractical exercises\n1. Add annotations to existing helpers.\n2. Refactor a long function into cohesive functions.\n3. Create a Student dataclass and validate it.\n4. Describe a JSON record with TypedDict.\n5. Write unit tests for valid, invalid, and boundary scores.\n6. Run a formatter and static checker using the project's supported Python version.\n\nHomework\nRefactor Student Toolkit using clean Python patterns: typed service functions, a dataclass value object, runtime validators, focused tests, and a short note distinguishing type checking from runtime validation.\n\nKnowledge quiz\nAnswer the lesson quiz after running the examples. Explain the reason for each answer instead of memorizing a keyword.\n\nLesson summary\nProfessional Python combines explicit runtime validation with readable types, small functions, and tests that protect behavior.\n\nFurther learning\nRead the official Python documentation for the relevant language feature and the Django documentation for the integration boundary. Continue with the next lesson only after the exercises and tests pass.",
+  "content_file": "lessons/02-type-hints-clean-code-and-professional-python.json",
+  "content_mm": "# Type Hints, Clean Code and Professional Python\n\nမိတ်ဆက်\nUse type hints and clean-code practices to make Python services easier to understand, test, and safely evolve into Django applications. ကို Python နှင့် Django ဆက်စပ်အသုံးပြုနိုင်အောင် လေ့လာမည်။\n\nသင်ယူပြီးနောက် လုပ်နိုင်ရမည့်အရာများ\n- annotations, dataclasses, typed structures, testing, formatting, and separation of concerns ကို ကိုယ်ပိုင်စကားဖြင့် ရှင်းပြနိုင်ရန်။\n- Python example ငါးခုကို isolated environment တွင် run/test လုပ်နိုင်ရန်။\n- Concept ကို Django boundary အဖြစ် လုံခြုံစွာ ချိတ်ဆက်နိုင်ရန်။\n\nလိုအပ်ချက်\nPython syntax အခြေခံ၊ terminal အသုံးပြုနိုင်မှုနှင့် ယခင် lesson ပြီးမြောက်မှု လိုအပ်သည်။ Example များကို temporary project ထဲတွင်သာ run ပါ။ Live Learn-Coding application ထဲတွင် learner code မ run ပါနှင့်။\n\nအသေးစိတ်သီအိုရီ\nType hint သည် data shape နှင့် function contract ကို မှတ်တမ်းတင်ပြီး editor၊ linter နှင့် type checker များက error ရှာရန် ကူညီသည်။ Python သည် type hint ကို runtime တွင် အလိုအလျောက် မစစ်ပါ။ Project Python version နှင့် ကိုက်ညီသော generic syntax သုံးပါ။ Dictionary shape အတွက် TypedDict၊ value object အတွက် dataclass နှင့် behavior အတွက် Callable/Protocol ကို သုံးနိုင်သည်။ Clean function သည် တာဝန်တစ်ခု၊ input ရှင်းလင်းမှုနှင့် deterministic output ရှိရမည်။\n\nအဓိကအယူအဆများ\nannotations, dataclasses, typed structures, testing, formatting, and separation of concerns ကို နားလည်ပြီး user input သို့မဟုတ် file data များကို trust boundary တွင် validate လုပ်ပါ။ Business rule များကို Python code ထဲတွင်ထားပြီး framework adapter ကို သေးငယ်စွာထားပါ။\n\nSyntax နှင့် အသုံးပြုပုံ\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass Student:\n    name: str\n    score: int\n\ndef passed(student: Student) -> bool:\n    return student.score >= 60\n```\n\nCode ဥပမာများ\n### ဥပမာ 1: Typed variables\n\n\"\n            f\"မိတ်ဆက်\nVariable တစ်ခုစီ၏ ရည်ရွယ်ထားသော type ကို annotation ဖြင့် ဖော်ပြသည်။\n\n\"\n            f\"Input\nThe annotations describe the intended value types.\n\n\"\n            f\"Code\n```python\nstudent_name: str = \"Mya\"\nenrolled: bool = True\nscore: int = 88\nprint(student_name, enrolled, score)\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\nMya True 88\n\n\"\n            f\"ရှင်းလင်းချက်\nVariable တစ်ခုစီ၏ ရည်ရွယ်ထားသော type ကို annotation ဖြင့် ဖော်ပြသည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nType hint ရှိရုံဖြင့် runtime input validate ဖြစ်သည်ဟု ယူဆခြင်း။; Side effect များဖုံးကွယ်ထားသော function ရှည်များရေးခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nAnnotation သည် documentation/tool အတွက်ဖြစ်ပြီး runtime validation ကို သီးခြားရေးရသည်.\n### ဥပမာ 2: Typed functions\n\n\"\n            f\"မိတ်ဆက်\nFunction parameter နှင့် return type ကို annotation ဖြင့် ဖော်ပြပြီး pass စစ်သည်။\n\n\"\n            f\"Input\nThe function accepts integer score and minimum values.\n\n\"\n            f\"Code\n```python\ndef passed(score: int, minimum: int = 60) -> bool:\n    return score >= minimum\n\nprint(passed(72))\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\nTrue\n\n\"\n            f\"ရှင်းလင်းချက်\nFunction parameter နှင့် return type ကို annotation ဖြင့် ဖော်ပြပြီး pass စစ်သည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nType hint ရှိရုံဖြင့် runtime input validate ဖြစ်သည်ဟု ယူဆခြင်း။; Side effect များဖုံးကွယ်ထားသော function ရှည်များရေးခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nDjango view မှ service logic ကို consistency ရှိစွာ ခေါ်နိုင်ရန် ကူညီသည်.\n### ဥပမာ 3: Typed student records\n\n\"\n            f\"မိတ်ဆက်\nTypedDict ဖြင့် student dictionary အတွက် လိုအပ်သော key/type များ ဖော်ပြသည်။\n\n\"\n            f\"Input\nrecord follows the StudentRecord dictionary shape.\n\n\"\n            f\"Code\n```python\nfrom typing import TypedDict\n\nclass StudentRecord(TypedDict):\n    name: str\n    score: int\n\nrecord: StudentRecord = {\"name\": \"Aye\", \"score\": 88}\nprint(record[\"name\"])\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\nAye\n\n\"\n            f\"ရှင်းလင်းချက်\nTypedDict ဖြင့် student dictionary အတွက် လိုအပ်သော key/type များ ဖော်ပြသည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nType hint ရှိရုံဖြင့် runtime input validate ဖြစ်သည်ဟု ယူဆခြင်း။; Side effect များဖုံးကွယ်ထားသော function ရှည်များရေးခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nRaw JSON ကို runtime တွင် ထပ်မံ validate လုပ်ရပြီး contract ကို maintainers မြင်နိုင်သည်.\n### ဥပမာ 4: Dataclass student model\n\n\"\n            f\"မိတ်ဆက်\ndataclass သည် initializer နှင့် readable representation ကို အလိုအလျောက် ပေးသည်။\n\n\"\n            f\"Input\nThe dataclass constructor receives name and score.\n\n\"\n            f\"Code\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass Student:\n    name: str\n    score: int\n\nprint(Student(\"Su\", 91))\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\nStudent(name='Su', score=91)\n\n\"\n            f\"ရှင်းလင်းချက်\ndataclass သည် initializer နှင့် readable representation ကို အလိုအလျောက် ပေးသည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nType hint ရှိရုံဖြင့် runtime input validate ဖြစ်သည်ဟု ယူဆခြင်း။; Side effect များဖုံးကွယ်ထားသော function ရှည်များရေးခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nService data ကို ကိုယ်စားပြုနိုင်သော်လည်း Django database model အလိုအလျောက် မဖြစ်ပါ.\n### ဥပမာ 5: Validated student service\n\n\"\n            f\"မိတ်ဆက်\nStudent object မတည်ဆောက်မီ name နှင့် score ကို runtime validate လုပ်သည်။\n\n\"\n            f\"Input\nThe service validates before constructing the dataclass.\n\n\"\n            f\"Code\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass Student:\n    name: str\n    score: int\n\ndef build_student(name: str, score: int) -> Student:\n    if not name.strip() or not 0 <= score <= 100:\n        raise ValueError(\"invalid student\")\n    return Student(name.strip(), score)\n\nprint(build_student(\" Aye \", 88).name)\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\nAye\n\n\"\n            f\"ရှင်းလင်းချက်\nStudent object မတည်ဆောက်မီ name နှင့် score ကို runtime validate လုပ်သည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nType hint ရှိရုံဖြင့် runtime input validate ဖြစ်သည်ဟု ယူဆခြင်း။; Side effect များဖုံးကွယ်ထားသော function ရှည်များရေးခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nDjango form အပြင် domain invariant ကို service တွင် ထိန်းထားနိုင်သည်.\n\nတွေ့ရများသောအမှားများ\n- Type hint ရှိရုံဖြင့် runtime input validate ဖြစ်သည်ဟု ယူဆခြင်း။\n- Side effect များဖုံးကွယ်ထားသော function ရှည်များရေးခြင်း။\n- Behavior အစား implementation detail ကို test လုပ်ခြင်း။\n- Project Python version ထက် အသစ်သော syntax သုံးခြင်း။\n\nအကောင်းဆုံးနည်းလမ်းများ\nအသုံးပြုမည့် Python version ကို အရင်သတ်မှတ်ပါ၊ function ကို cohesive ထားပါ၊ external data ကို runtime တွင် validate လုပ်ပြီး format နှင့် behavior test ကို ထိန်းပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းများ\n၁။ ရှိပြီးသား helper များတွင် annotation ထည့်ပါ။\n၂။ Function ရှည်တစ်ခုကို တာဝန်ခွဲ၍ refactor လုပ်ပါ။\n၃။ Student dataclass နှင့် validation တည်ဆောက်ပါ။\n၄။ JSON record ကို TypedDict ဖြင့် ဖော်ပြပါ။\n၅။ Valid၊ invalid နှင့် boundary score အတွက် unit test ရေးပါ။\n၆။ Project Python version နှင့် ကိုက်ညီသော formatter နှင့် static checker run ပါ။\n\nအိမ်စာ\nStudent Toolkit ကို clean Python pattern ဖြင့် refactor လုပ်ပါ။ Typed service function၊ dataclass value object၊ runtime validator နှင့် focused test များပါစေ။ Type checking နှင့် runtime validation ကွာခြားချက်ကို မှတ်စုရေးပါ။\n\nအသိပညာစစ်ဆေးမှု\nExample များကို run ပြီး lesson quiz ကို ဖြေပါ။ အဖြေကို မှတ်မိရုံမဟုတ်ဘဲ အကြောင်းရင်းကို ရှင်းပြပါ။\n\nLesson အနှစ်ချုပ်\nProfessional Python တွင် readable type၊ သေးငယ်သော function နှင့် behavior ကို ကာကွယ်သော test များနှင့် explicit runtime validation ကို ပေါင်းစပ်ရသည်။\n\nဆက်လက်လေ့လာရန်\nသက်ဆိုင်ရာ Python official documentation နှင့် Django integration documentation ကို project version နှင့် ကိုက်ညီအောင် ဖတ်ပါ။ Exercise နှင့် test များ အောင်မြင်ပြီးမှ နောက် lesson သို့ ဆက်ပါ။",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "Use type hints and clean-code practices to make Python services easier to understand, test, and safely evolve into Django applications.",
+  "duration_minutes": 60,
+  "exercises": [
+    {
+      "description_en": "1. Add annotations to existing helpers.\n2. Refactor a long function into cohesive functions.\n3. Create a Student dataclass and validate it.\n4. Describe a JSON record with TypedDict.\n5. Write unit tests for valid, invalid, and boundary scores.\n6. Run a formatter and static checker using the project's supported Python version.",
+      "description_mm": "၁။ ရှိပြီးသား helper များတွင် annotation ထည့်ပါ။\n၂။ Function ရှည်တစ်ခုကို တာဝန်ခွဲ၍ refactor လုပ်ပါ။\n၃။ Student dataclass နှင့် validation တည်ဆောက်ပါ။\n၄။ JSON record ကို TypedDict ဖြင့် ဖော်ပြပါ။\n၅။ Valid၊ invalid နှင့် boundary score အတွက် unit test ရေးပါ။\n၆။ Project Python version နှင့် ကိုက်ညီသော formatter နှင့် static checker run ပါ။",
+      "difficulty": "intermediate",
+      "id": "21fc73f0-1e62-4030-9ec7-70d81c6cee8b",
+      "language": "python",
+      "lesson_id": "df978244-b49c-457e-86f9-2e978c60891d",
+      "slug": "django-python-foundations-6-practice",
+      "starter_code": "# Implement the exercise in an isolated project.\n",
+      "tests": [],
+      "title": "Type Hints, Clean Code and Professional Python practice"
+    }
+  ],
+  "id": "df978244-b49c-457e-86f9-2e978c60891d",
+  "module_id": "1378d755-6f72-492b-aaaa-f857a26e1ea6",
+  "order_index": 6,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the examples and explain each boundary before retrying.",
+    "id": "8f77649f-33ff-413b-9360-69dc55de5d22",
+    "questions": [
+      {
+        "explanation": "Runtime validation must be implemented explicitly or supplied by a validation library.",
+        "id": "0c0e9ab4-61a1-4cd6-beb6-81867463dfe6",
+        "options": [
+          "No",
+          "Yes"
+        ],
+        "position": 1,
+        "prompt": "Do Python type hints automatically validate runtime input?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "dataclass reduces boilerplate for data-focused classes.",
+        "id": "414d530b-4b26-4b9e-9b82-36a5aba9d1bb",
+        "options": [
+          "Value-object methods such as an initializer and repr",
+          "A database server",
+          "A URL router",
+          "A password"
+        ],
+        "position": 2,
+        "prompt": "What does dataclass provide conveniently?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "TypedDict is a static shape description.",
+        "id": "0e987d5f-0535-4c89-8637-cda4bd5842d6",
+        "options": [
+          "The expected keys and value types of a dictionary",
+          "A SQL table automatically",
+          "A CSS class",
+          "A file encoding"
+        ],
+        "position": 3,
+        "prompt": "What does TypedDict describe?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Django models need framework model fields and ORM configuration.",
+        "id": "c3d9f97e-01db-4279-a3a0-554b7215d390",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 4,
+        "prompt": "True or false: a dataclass is automatically a Django model.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Cohesion makes code easier to test and change.",
+        "id": "a1d4af2c-2213-4199-b736-969eb6a1a61a",
+        "options": [
+          "One cohesive responsibility",
+          "Many hidden side effects",
+          "No inputs",
+          "A very long body"
+        ],
+        "position": 5,
+        "prompt": "What is a clean function usually characterized by?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Compatibility is part of a reliable learning example.",
+        "id": "32ffe6ab-13f4-409d-811d-1c3af8fede9d",
+        "options": [
+          "Unsupported syntax cannot run in that environment",
+          "It changes database passwords",
+          "It removes all tests",
+          "It publishes code"
+        ],
+        "position": 6,
+        "prompt": "Why must syntax match the selected Python version?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Behavior-focused tests remain useful during refactoring.",
+        "id": "3a7b3b36-9858-436d-a012-a09f127c3a8e",
+        "options": [
+          "Observable behavior and contracts",
+          "Private whitespace",
+          "A student's password",
+          "Network availability only"
+        ],
+        "position": 7,
+        "prompt": "What should unit tests primarily verify?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Static hints do not replace runtime checks.",
+        "id": "d2488aef-b2f5-4067-8026-777abd0d34cf",
+        "options": [
+          "At the runtime trust boundary",
+          "Only in a comment",
+          "After saving blindly",
+          "Never"
+        ],
+        "position": 8,
+        "prompt": "Where should external JSON values be validated?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Type Hints, Clean Code and Professional Python knowledge check"
+  },
+  "slug": "02-type-hints-clean-code-and-professional-python",
+  "syntax_reference_ids": [],
+  "title": "Type Hints, Clean Code and Professional Python",
+  "translation": {
+    "english_available": true,
+    "english_length": 8391,
+    "myanmar_available": true,
+    "myanmar_length": 8058
+  }
+}

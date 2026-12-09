@@ -1,0 +1,134 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int values[] = {1, 3, 5, 8};\n    int target = 5;\n    for (size_t i = 0; i < 4; ++i) {\n        if (values[i] == target) { printf(\"%zu\\n\", i); return 0; }\n    }\n    puts(\"-1\");\n}",
+      "description": "Read-only example; run locally with the documented toolchain.",
+      "filename": "main.c",
+      "id": "20ef2f4c-7599-4a60-9ba1-72b813dbcc95",
+      "language": "c",
+      "lesson_id": "0cc6fb5c-4a36-4a24-9514-841b69a63c41",
+      "position": 1,
+      "title": "Problem Statements and Constraints — c"
+    },
+    {
+      "code": "#include <algorithm>\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> values{5, 1, 4, 2};\n    std::sort(values.begin(), values.end());\n    for (int value : values) std::cout << value << ' ';\n    std::cout << '\\n';\n}",
+      "description": "Read-only example; run locally with the documented toolchain.",
+      "filename": "main.cpp",
+      "id": "3ad99435-b70e-49a1-9ded-c539853c53ad",
+      "language": "cpp",
+      "lesson_id": "0cc6fb5c-4a36-4a24-9514-841b69a63c41",
+      "position": 2,
+      "title": "Problem Statements and Constraints — cpp"
+    },
+    {
+      "code": "values = [5, 1, 4, 2]\nprint(sorted(values))",
+      "description": "Read-only example; run locally with the documented toolchain.",
+      "filename": "main.python",
+      "id": "b21bdb1f-9d0e-4012-917a-9591e31c5cf7",
+      "language": "python",
+      "lesson_id": "0cc6fb5c-4a36-4a24-9514-841b69a63c41",
+      "position": 3,
+      "title": "Problem Statements and Constraints — python"
+    },
+    {
+      "code": "import java.util.Arrays;\n\nclass Main {\n    public static void main(String[] args) {\n        int[] values = {5, 1, 4, 2};\n        Arrays.sort(values);\n        System.out.println(Arrays.toString(values));\n    }\n}",
+      "description": "Read-only example; run locally with the documented toolchain.",
+      "filename": "main.java",
+      "id": "a07b3194-2e5d-44ea-8394-66e1092bc309",
+      "language": "java",
+      "lesson_id": "0cc6fb5c-4a36-4a24-9514-841b69a63c41",
+      "position": 4,
+      "title": "Problem Statements and Constraints — java"
+    }
+  ],
+  "content_en": "Introduction\nProblem Statements and Constraints introduces turning requirements into testable assumptions through a deterministic algorithm trace.\n\nLearning objectives\n- State the problem, inputs, outputs, constraints, and correctness condition.\n- Write pseudocode and preserve an invariant while implementing turning requirements into testable assumptions.\n- Explain correctness, edge cases, and time and space complexity.\n\nPrerequisites\nWhat Is an Algorithm?\n\nProblem statement\nGiven a valid input and the stated constraints, apply turning requirements into testable assumptions and return a result without changing the contract.\n\nInput and output examples\nInput: [5, 1, 4, 2], target=4\nOutput: a valid index or ordered result.\n\nConstraints\nState input size, ordering, duplicate behavior, numeric range, and whether mutation is allowed before implementation.\n\nComplete theory\nA useful problem statement names input format, output format, constraints, ordering, duplicates, and failure behavior. Constraints are algorithmic evidence: a quadratic method may be fine for n=100 but fail for n=100000. Never silently invent constraints.\n\nPseudocode\n```text\nread input and constraints\ninitialize state and invariant\nrepeat while the search/work condition holds\n  apply one valid transition\nreturn the postcondition\n```\n\nFlowchart\n`start -> validate assumptions -> process one state -> condition? -> next state / return -> end`\n\nInteractive visualization\nUse `/courses/algorithms/visualizer` to step through deterministic search and sorting traces. The visual state represents the actual values and operation counters; it is not a decorative animation.\n\nWorking implementations\n```python\nnumbers = [2, 7, 11, 15]\ntarget = 9\nprint(numbers[0] + numbers[1] == target)\n```\n\nExpected output\nThe sample produces deterministic output. Run equivalent examples locally with the documented compiler or interpreter; hosted arbitrary execution is disabled.\n\nLine-by-line explanation\nThe input establishes the state, each loop transition reduces or advances the remaining work, and the return value satisfies the postcondition. Check the first, last, empty, duplicate, and already-solved cases.\n\nCorrectness explanation\nThe invariant is true before the first iteration, preserved by every transition, and strong enough at termination to prove the result. If the algorithm uses recursion, prove the base case and that each call moves toward it.\n\nTime complexity\nState best, average, and worst cases separately. Use O notation for growth, identify amortized assumptions, and do not call an average-case bound a guaranteed worst-case bound.\n\nSpace complexity\nReport auxiliary memory separately from input storage, including recursion depth, queues, temporary arrays, and graph metadata.\n\nEdge cases\nEmpty input, one element, duplicate values, already sorted input, reverse order, missing target, maximum constraint, and invalid assumptions must be tested explicitly.\n\nCommon mistakes\n- Applying binary search to unsorted data.\n- Using a loop without a progress or termination argument.\n- Ignoring integer overflow or midpoint calculation in C/C++.\n- Reporting only a typical case and omitting worst-case behavior.\n\nBest practices\nKeep pseudocode and implementation aligned, use bounds checks, test a trusted reference, document stability and mutation, and make complexity assumptions visible.\n\nSecurity considerations\nThe platform displays read-only code. It does not compile or execute arbitrary C/C++/Python/Java in FastAPI workers and does not expose hidden answers in the client bundle.\n\nPractice exercises\n- Easy: trace the algorithm on a three-element input.\n- Medium: add an empty and duplicate case with a written invariant.\n- Challenge: implement the same contract in two supported languages and compare complexity.\nHint: write the postcondition before optimizing.\nGuided solution: formalize -> trace -> implement -> prove -> test -> measure.\n\nQuiz\n1. What should be written before code? Problem contract, constraints, and invariant.\n2. True or false: average-case O(n) is automatically worst-case O(n). False.\n3. What does a correctness proof establish? That the implementation satisfies the stated contract.\n4. What is unsafe without an isolated runner? Executing arbitrary student code.\n\nSummary\nYou can now explain turning requirements into testable assumptions, trace its real state transitions, and justify correctness and complexity.\n\nNext lesson\nPseudocode and Flowcharts\n",
+  "content_file": "lessons/01-problem-statements-and-constraints.json",
+  "content_mm": "Problem Statements and Constraints ကို turning requirements into testable assumptions နှင့်အတူ လေ့လာပါမည်။\n\nProblem statement တွင် input၊ output၊ constraints၊ ordering နှင့် edge cases များကို သတ်မှတ်ရသည်။",
+  "course_id": "05078316-e071-4821-b8f8-e1a5614c4993",
+  "course_slug": "algorithms",
+  "description": "A useful problem statement names input format, output format, constraints, ordering, duplicates, and failure behavior. Constraints are algorithmic evidence: a quadratic method may be fine for n=100 but fail for n=100000. Never silently invent constraints.",
+  "duration_minutes": 75,
+  "exercises": [
+    {
+      "description_en": "Implement turning requirements into testable assumptions; state input/output, add empty, duplicate, missing-target, and maximum-size tests, then explain the invariant and complexity.",
+      "description_mm": "turning requirements into testable assumptions ကို implement လုပ်ပြီး empty၊ duplicate၊ missing target နှင့် maximum-size test များ ထည့်ကာ invariant နှင့် complexity ကို ရှင်းပြပါ။",
+      "difficulty": "beginner",
+      "id": "d2a89a08-ac0c-42a7-ae24-7c38e5e0ee86",
+      "language": "python",
+      "lesson_id": "0cc6fb5c-4a36-4a24-9514-841b69a63c41",
+      "slug": "algorithms-m01-2-problem-statements-and-constraints",
+      "starter_code": "numbers = [2, 7, 11, 15]\ntarget = 9\nprint(numbers[0] + numbers[1] == target)",
+      "tests": [],
+      "title": "Problem Statements and Constraints lab"
+    }
+  ],
+  "id": "0cc6fb5c-4a36-4a24-9514-841b69a63c41",
+  "module_id": "52a99e9d-6d6c-4dba-aff1-27e67fbfa366",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the contract, invariant, edge cases, and complexity before retrying missed questions.",
+    "id": "51a62199-6d55-4daa-a3ea-b79560d9f498",
+    "questions": [
+      {
+        "explanation": "The contract defines behavior and the invariant supports correctness.",
+        "id": "29f7e9fd-8cc7-4fd5-9c86-1a0b04528caf",
+        "options": [
+          "A contract and invariant",
+          "Only a screenshot",
+          "An unbounded loop"
+        ],
+        "position": 1,
+        "prompt": "Which artifact best clarifies turning requirements into testable assumptions?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "They describe different input distributions or guarantees.",
+        "id": "eae84363-e12e-476c-bdc8-cc8c4af24c2e",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a worst-case claim can be replaced by an average-case claim.",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Edge cases reveal incorrect assumptions and bounds.",
+        "id": "8eb8ec54-6966-4deb-8a47-a6fe8b5d8ae1",
+        "options": [
+          "Empty and maximum valid input",
+          "Only one typical input",
+          "No edge cases"
+        ],
+        "position": 3,
+        "prompt": "Which case should be tested?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Process, network, filesystem, and resource isolation are required.",
+        "id": "cb2f5fca-1aca-476d-92b7-910de37af3d1",
+        "options": [
+          "A strongly isolated runner",
+          "The API worker",
+          "The browser with secrets"
+        ],
+        "position": 4,
+        "prompt": "Where should untrusted code execute?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Problem Statements and Constraints knowledge check"
+  },
+  "slug": "01-problem-statements-and-constraints",
+  "syntax_reference_ids": [
+    "cb270181-568c-4cd5-9246-2e1c41bf784c"
+  ],
+  "title": "Problem Statements and Constraints",
+  "translation": {
+    "english_available": true,
+    "english_length": 4468,
+    "myanmar_available": true,
+    "myanmar_length": 205
+  }
+}

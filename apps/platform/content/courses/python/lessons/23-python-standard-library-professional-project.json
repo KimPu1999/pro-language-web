@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Result:\n    value: str\n\nprint(Result('safe Python example'))",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "main.py",
+      "id": "ecf0c69d-45f3-4d7e-8f57-675701004d04",
+      "language": "python",
+      "lesson_id": "65e42699-3d6f-47a6-95b2-3d266ed890b0",
+      "position": 1,
+      "title": "Python Standard Library: Professional project — python example"
+    },
+    {
+      "code": "Verify inputs, return types, normal and error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "verification.txt",
+      "id": "cce85e00-bf4d-4c9d-9a1b-9af4a41ae732",
+      "language": "text",
+      "lesson_id": "65e42699-3d6f-47a6-95b2-3d266ed890b0",
+      "position": 2,
+      "title": "Python Standard Library: Professional project — text example"
+    }
+  ],
+  "content_en": "Introduction\nPython Standard Library: Professional project introduces a portfolio-ready Python feature applying python standard library through a deterministic Modern Python 3 example.\n\nLearning objectives\n- Explain a portfolio-ready Python feature applying python standard library in your own words.\n- Write readable Python and predict its behavior.\n- Validate inputs and identify the correct failure boundary.\n\nPrerequisites\nComplete the earlier Python lesson in Module 22.\n\nDetailed theory\na portfolio-ready Python feature applying python standard library requires explicit inputs, types, failure handling, tests, and safe resource boundaries. Use the standard library first, isolate dependencies, and keep secrets out of source code. Python's standard library provides strong building blocks, but production code still needs explicit validation, tests, dependency control, and secure handling of files, network data, and credentials.\n\nPython syntax\nfrom typing import TypeVar\nT = TypeVar('T')\n\nCode example\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass Result:\n    value: str\n\nprint(Result('validated Python result'))\n```\n\nExpected output\nRun the example locally with Python 3. The example is deterministic where it prints output; filesystem, network, and browser examples require the matching local environment and should be reviewed before execution.\n\nLine-by-line explanation\nThe imports provide only the APIs used by the example. The declarations establish input or state, the central expression performs one focused operation, and the final statement exposes a result. Read the traceback from the exception type to the source line when behavior differs.\n\nCommon mistakes\n- Mixing tabs and spaces or using a variable before assigning it.\n- Mutating shared data unexpectedly or assuming input has the correct type.\n- Catching every exception and hiding the real failure.\n- Opening files, building SQL, or calling APIs without safe boundaries.\n\nBest practices\nUse four-space indentation, type hints where helpful, context managers for resources, parameterized SQL, explicit exception handling, environment-based configuration, tests, and small functions. Never put private credentials in source code.\n\nPractice exercises\n- Easy: reproduce the example and change one input.\n- Medium: validate a bad input and return a useful error.\n- Challenge: refactor the behavior into a tested function with a type hint.\nHints: identify inputs, transformations, outputs, and failure cases first.\nGuided solution: implement the smallest valid function, test the normal path, test an invalid path, then connect it to files or services.\n\nSummary\nYou can now explain a portfolio-ready Python feature applying python standard library, write modern Python, predict output, and choose safer boundaries for real programs.\n\nNext lesson\nContinue to the next Python lesson.\n\nMyanmar explanation\nPython feature ကို validation၊ testing၊ security နှင့် maintainability အမြင်ဖြင့် လေ့လာပါမည်။\n",
+  "content_file": "lessons/23-python-standard-library-professional-project.json",
+  "content_mm": "Python Standard Library: Professional project\n\nPython Standard Library အတွက် a portfolio-ready Python feature applying ကို Python 3 ဖြင့် လေ့လာပါမည်။ Input validation၊ type hints၊ exception handling၊ test နှင့် security boundary များကို ထည့်သွင်းပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic data ဖြင့် function သို့မဟုတ် component တစ်ခုရေးပြီး normal/error path နှစ်မျိုးကို စစ်ဆေးပါ။",
+  "course_id": "53caa9ca-7dbb-41b0-baeb-0741012cd77a",
+  "course_slug": "python",
+  "description": "a portfolio-ready Python feature applying python standard library",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "65e42699-3d6f-47a6-95b2-3d266ed890b0",
+  "module_id": "391ef710-046b-49fe-bee3-e699aa6164f7",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Python syntax, validation, testing, security, and operational boundaries.",
+    "id": "a397f4ed-7460-44bf-878a-2d0fddfa121f",
+    "questions": [
+      {
+        "explanation": "Clear boundaries and validation make Python programs easier to test and maintain.",
+        "id": "5705e3da-f1ac-4683-8ec4-c438a1de1e06",
+        "options": [
+          "Use explicit validation and readable Python",
+          "Catch every error silently",
+          "Put secrets in source code"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports Python Standard Library?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Indentation defines blocks in Python.",
+        "id": "dc4930f5-a388-4766-8483-5a823bae4a26",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: indentation is part of Python syntax.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Parameterized queries keep values separate from SQL instructions.",
+        "id": "5fb5d30c-a151-4f00-8493-e3debc7e1310",
+        "options": [
+          "Use parameterized queries",
+          "Build SQL with string concatenation",
+          "Trust every input"
+        ],
+        "position": 3,
+        "prompt": "Which pattern is recommended for database values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Explicit error handling gives users and maintainers useful information.",
+        "id": "2934e1c0-0a2c-464e-ac93-398532703cd4",
+        "options": [
+          "Handle them explicitly",
+          "Hide every exception",
+          "Ignore the traceback"
+        ],
+        "position": 4,
+        "prompt": "What should a reliable program do with expected failures?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Python Standard Library: Professional project knowledge check"
+  },
+  "slug": "23-python-standard-library-professional-project",
+  "syntax_reference_ids": [],
+  "title": "Python Standard Library: Professional project",
+  "translation": {
+    "english_available": true,
+    "english_length": 2986,
+    "myanmar_available": true,
+    "myanmar_length": 374
+  }
+}

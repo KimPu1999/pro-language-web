@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "public final class Example3003 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"ci-cd-production-deployment\", \"validation-failure-handling-observability-and-safe-defaults\", true);\n        System.out.println(value);\n    }\n}",
+      "description": "Reviewable Java example. Expected output: Observation[module=ci-cd-production-deployment, focus=validation-failure-handling-observability-and-safe-defaults, safe=true]",
+      "filename": "Example01.java",
+      "id": "0ceccb7a-bf5b-4e5f-9124-258f8cd202b3",
+      "language": "java",
+      "lesson_id": "919f8525-f34f-4331-8289-fa49c62b9775",
+      "position": 1,
+      "title": "CI/CD Release Safety: Failure, Security, and Operations complete source"
+    },
+    {
+      "code": "public final class ValidationExample { public static void main(String[] args) { System.out.println(\"validate -> CI/CD Release Safety\"); } }",
+      "description": "Reviewable Java example. Expected output: validate -> CI/CD Release Safety",
+      "filename": "Example02.java",
+      "id": "127d25c0-5cc8-4476-8fcb-ec700a996584",
+      "language": "java",
+      "lesson_id": "919f8525-f34f-4331-8289-fa49c62b9775",
+      "position": 2,
+      "title": "CI/CD Release Safety: Failure, Security, and Operations validation"
+    },
+    {
+      "code": "public final class OperationsExample { public static void main(String[] args) { System.out.println(\"metrics=enabled; timeout=bounded; owner=assigned\"); } }",
+      "description": "Reviewable Java example. Expected output: metrics=enabled; timeout=bounded; owner=assigned",
+      "filename": "Example03.java",
+      "id": "ed35f896-3e83-49d8-8b0f-9d8ffad30eb5",
+      "language": "java",
+      "lesson_id": "919f8525-f34f-4331-8289-fa49c62b9775",
+      "position": 3,
+      "title": "CI/CD Release Safety: Failure, Security, and Operations operations note"
+    }
+  ],
+  "content_en": "Introduction\nCI/CD Release Safety: Failure, Security, and Operations introduces quality gates and rollback; validation, failure handling, observability, and safe defaults for Java 25 LTS enterprise services.\n\nLearning objectives\n- Explain quality gates and rollback; validation, failure handling, observability, and safe defaults and identify its boundary in a backend system.\n- Read and write maintainable Java with explicit failure and security boundaries.\n- Connect the example to tests, observability, and deployment decisions.\n\nPrerequisites\nComplete Module 29 and the previous lesson in this module.\n\nDetailed theory\nStudy validation, failure handling, observability, and safe defaults for CI/CD Release Safety. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.\n\nArchitecture explanation\nPlace this responsibility behind a small application boundary. Keep domain decisions independent from HTTP, database drivers, cloud SDKs, and framework annotations where practical. Document the owner, data flow, failure modes, authorization rule, and operational signal before implementation.\n\nJava syntax and example\nrecord Observation(String module, String focus, boolean safe) {}\n\nComplete source code\n```java\npublic final class Example3003 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"ci-cd-production-deployment\", \"validation-failure-handling-observability-and-safe-defaults\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output\nObservation[module=ci-cd-production-deployment, focus=validation-failure-handling-observability-and-safe-defaults, safe=true]\n\nLine-by-line explanation\nThe class provides a runnable entry point. Local variables make the important state visible. The central statement demonstrates the lesson topic, and the final output is deterministic so a learner can compare behavior. In a real service, replace console output with a tested application boundary and structured logs.\n\nCommon mistakes\n- Coupling business rules directly to controllers or framework globals.\n- Retrying non-idempotent writes without an idempotency key.\n- Logging tokens, passwords, private payloads, or stack traces to users.\n- Using dependency versions without checking Java and framework compatibility.\n\nSecurity considerations\nValidate untrusted input, authorize every protected operation, use parameterized SQL, keep secrets outside source control, limit resources, and return redacted errors. Do not execute arbitrary student code inside the API process.\n\nBest practices\nUse constructor injection, immutable values, focused tests, explicit transactions, timeouts, metrics, trace correlation, dependency scanning, and documented Java 25 toolchains.\n\nPractical exercises\n- Easy: reproduce the example and document its boundary.\n- Medium: add validation and a failure test.\n- Advanced: design an adapter, integration test, metric, and security control for the same use case.\n\nQuiz\n1. Which boundary should own authorization? The protected application operation, enforced server-side.\n2. True or false: framework compatibility should be recorded and tested. True.\n3. What makes a retry safer? Idempotency or a reliable idempotency key.\n4. What must not appear in user-facing errors? Secrets, SQL, internal topology, and raw stack traces.\n\nSummary\nYou can now explain quality gates and rollback; validation, failure handling, observability, and safe defaults and evaluate its reliability, security, and operational consequences.\n\nNext lesson\nCI/CD Release Safety: Architecture Workshop\n",
+  "content_file": "lessons/30-ci-cd-release-safety-failure-security-and-operations.json",
+  "content_mm": "CI/CD Release Safety: Failure, Security, and Operations သည် quality gates and rollback; validation, failure handling, observability, and safe defaults ကို Java enterprise backend အတွင်း လေ့လာသည့် reviewable lesson ဖြစ်သည်။\n\nCI/CD Release Safety ၏ Failure, Security, and Operations ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။\n\nJava example ကို compile/run လုပ်ပြီး validation၊ security၊ failure handling၊ testing နှင့် operational evidence ကို မှတ်တမ်းတင်ပါ။\n\n```java\npublic final class Example3003 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"ci-cd-production-deployment\", \"validation-failure-handling-observability-and-safe-defaults\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output: Observation[module=ci-cd-production-deployment, focus=validation-failure-handling-observability-and-safe-defaults, safe=true]",
+  "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+  "course_slug": "advanced-java",
+  "description": "Study validation, failure handling, observability, and safe defaults for CI/CD Release Safety. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement quality gates and rollback; validation, failure handling, observability, and safe defaults with a failure case, focused test, and operations note.",
+      "description_mm": "CI/CD Release Safety ၏ Failure, Security, and Operations ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။ failure case၊ focused test နှင့် operations note ထည့်ပြီး implement လုပ်ပါ။",
+      "difficulty": "advanced",
+      "id": "1bf290b1-d0e3-43fc-9159-2059e8c32bcb",
+      "language": "java",
+      "lesson_id": "919f8525-f34f-4331-8289-fa49c62b9775",
+      "slug": "advanced-java-m30-3-ci-cd-release-safety-failure-security-and-operations",
+      "starter_code": "public final class Example3003 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"ci-cd-production-deployment\", \"validation-failure-handling-observability-and-safe-defaults\", true);\n        System.out.println(value);\n    }\n}",
+      "tests": [],
+      "title": "CI/CD Release Safety: Failure, Security, and Operations lab"
+    }
+  ],
+  "id": "919f8525-f34f-4331-8289-fa49c62b9775",
+  "module_id": "b5ec1a7c-8f1d-404a-89e8-97dc18d353e1",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the boundary, failure behavior, security control, and evidence before retrying.",
+    "id": "d58f7807-c0d8-4c47-a85c-cfb276e6e45d",
+    "questions": [
+      {
+        "explanation": "Explicit boundaries and tests make enterprise behavior reviewable.",
+        "id": "3ebd5bb0-2a22-44f1-9213-76c61ef1ebbf",
+        "options": [
+          "Documented boundaries and tests",
+          "Global mutable state",
+          "Secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports quality gates and rollback; validation, failure handling, observability, and safe defaults?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authentication identifies a caller; authorization checks permission.",
+        "id": "d4c598be-3c27-4366-accf-aff301f386b0",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: authentication and authorization are the same check.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Prepared statements keep values separate from SQL instructions.",
+        "id": "63c59828-c8bb-4cc2-889e-9a2f208974e1",
+        "options": [
+          "Prepared statements",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for user input?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A declared compatibility matrix prevents unreliable builds.",
+        "id": "923d8ad9-4ef5-406b-8537-362d834af628",
+        "options": [
+          "Java and framework compatibility",
+          "Only its logo",
+          "No information"
+        ],
+        "position": 4,
+        "prompt": "What should be verified before using a framework dependency?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "CI/CD Release Safety: Failure, Security, and Operations assessment"
+  },
+  "slug": "30-ci-cd-release-safety-failure-security-and-operations",
+  "syntax_reference_ids": [],
+  "title": "CI/CD Release Safety: Failure, Security, and Operations",
+  "translation": {
+    "english_available": true,
+    "english_length": 3705,
+    "myanmar_available": true,
+    "myanmar_length": 998
+  }
+}

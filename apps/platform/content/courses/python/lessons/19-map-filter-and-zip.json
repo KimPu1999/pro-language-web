@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Result:\n    value: str\n\nprint(Result('safe Python example'))",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "main.py",
+      "id": "a53bccf7-b66e-43be-9ac1-77ea4de39e09",
+      "language": "python",
+      "lesson_id": "7445fe75-9558-439a-a5e1-96a515947da3",
+      "position": 1,
+      "title": "map, filter, and zip — python example"
+    },
+    {
+      "code": "Verify inputs, return types, normal and error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "verification.txt",
+      "id": "591b0140-99e9-4c32-94ec-937fd162fe7b",
+      "language": "text",
+      "lesson_id": "7445fe75-9558-439a-a5e1-96a515947da3",
+      "position": 2,
+      "title": "map, filter, and zip — text example"
+    },
+    {
+      "code": "Verify inputs, output, error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python verification checklist with synthetic data.",
+      "filename": "verification.txt",
+      "id": "b7d92f90-f842-4525-ba96-98d8dd1a0cb3",
+      "language": "text",
+      "lesson_id": "7445fe75-9558-439a-a5e1-96a515947da3",
+      "position": 2,
+      "title": "map, filter, and zip verification"
+    }
+  ],
+  "content_en": "Introduction\nmap, filter, and zip introduces functional transformations through a deterministic Modern Python 3 example.\n\nLearning objectives\n- Explain functional transformations in your own words.\n- Write readable Python and predict its behavior.\n- Validate inputs and identify the correct failure boundary.\n\nPrerequisites\nComplete the earlier lessons in Module 18.\n\nDetailed theory\nThis lesson explains functional transformations and shows how it supports a reliable Python program. Python's standard library provides strong building blocks, but production code still needs explicit validation, tests, dependency control, and secure handling of files, network data, and credentials.\n\nPython syntax\nUse the Python feature deliberately: functional transformations.\n\nCode example\n```python\nvalues = [1, 2, 3]\nprint(list(map(lambda n: n * 2, values)))\n```\n\nExpected output\nRun the example locally with Python 3. The example is deterministic where it prints output; filesystem, network, and browser examples require the matching local environment and should be reviewed before execution.\n\nLine-by-line explanation\nThe imports provide only the APIs used by the example. The declarations establish input or state, the central expression performs one focused operation, and the final statement exposes a result. Read the traceback from the exception type to the source line when behavior differs.\n\nCommon mistakes\n- Mixing tabs and spaces or using a variable before assigning it.\n- Mutating shared data unexpectedly or assuming input has the correct type.\n- Catching every exception and hiding the real failure.\n- Opening files, building SQL, or calling APIs without safe boundaries.\n\nBest practices\nUse four-space indentation, type hints where helpful, context managers for resources, parameterized SQL, explicit exception handling, environment-based configuration, tests, and small functions. Never put private credentials in source code.\n\nPractice exercises\n- Easy: reproduce the example and change one input.\n- Medium: validate a bad input and return a useful error.\n- Challenge: refactor the behavior into a tested function with a type hint.\nHints: identify inputs, transformations, outputs, and failure cases first.\nGuided solution: implement the smallest valid function, test the normal path, test an invalid path, then connect it to files or services.\n\nSummary\nYou can now explain functional transformations, write modern Python, predict output, and choose safer boundaries for real programs.\n\nNext lesson\nContinue with the next lesson.\n\nMyanmar explanation\nဒီ lesson တွင် Python feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။\n",
+  "content_file": "lessons/19-map-filter-and-zip.json",
+  "content_mm": "map, filter, and zip ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nဒီ lesson တွင် Python feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။",
+  "course_id": "53caa9ca-7dbb-41b0-baeb-0741012cd77a",
+  "course_slug": "python",
+  "description": "the core concepts, data flow, and failure boundaries behind functional python",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "7445fe75-9558-439a-a5e1-96a515947da3",
+  "module_id": "4e71484a-ae8e-4d41-a02b-1a31c1335d14",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanations and retry after studying missed concepts.",
+    "id": "0a6501b4-9f37-46f7-aa58-a69eab49d8f2",
+    "questions": [
+      {
+        "explanation": "Clear boundaries and validation make Python programs easier to test and maintain.",
+        "id": "4b0ed47b-c5b3-40d6-93f2-9601c1bcec1c",
+        "options": [
+          "Use explicit validation and readable Python",
+          "Catch every error silently",
+          "Put secrets in source code"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports Functional Python?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Indentation defines blocks in Python.",
+        "id": "21a7d45f-cd0e-468e-ad92-5f6530419b80",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: indentation is part of Python syntax.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Parameterized queries keep values separate from SQL instructions.",
+        "id": "09350d51-f95b-4997-a50e-1b4e789dbb3a",
+        "options": [
+          "Use parameterized queries",
+          "Build SQL with string concatenation",
+          "Trust every input"
+        ],
+        "position": 3,
+        "prompt": "Which pattern is recommended for database values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Explicit error handling gives users and maintainers useful information.",
+        "id": "98b076d8-9655-48db-87e3-797a0ac4a843",
+        "options": [
+          "Handle them explicitly",
+          "Hide every exception",
+          "Ignore the traceback"
+        ],
+        "position": 4,
+        "prompt": "What should a reliable program do with expected failures?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "map, filter, and zip knowledge check"
+  },
+  "slug": "19-map-filter-and-zip",
+  "syntax_reference_ids": [],
+  "title": "map, filter, and zip",
+  "translation": {
+    "english_available": true,
+    "english_length": 2638,
+    "myanmar_available": true,
+    "myanmar_length": 144
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "# Event-Driven AWS Architecture — Implementation Patterns\naws sqs list-queues --max-results 5\n# Inspect output only; do not paste credentials or account data here.",
+      "description": "Read-only educational example. The platform does not execute AWS commands or access learner accounts.",
+      "filename": "aws-model.sh",
+      "id": "f096316a-d98e-497a-a385-3269ae2a4ef7",
+      "language": "bash",
+      "lesson_id": "80472dc4-0f6b-4299-af73-44274722f351",
+      "position": 1,
+      "title": "Event-Driven Architecture: Implementation Patterns — read-only model"
+    },
+    {
+      "code": "response = {\"service\": 'Event-Driven Architecture: Implementation Patterns', \"observed\": \"record locally and redact identifiers\"}\nprint(response)",
+      "description": "Read-only educational example. The platform does not execute AWS commands or access learner accounts.",
+      "filename": "aws_model.py",
+      "id": "6ad28bdf-ff69-47ff-adcd-0f515ea7e6f5",
+      "language": "python",
+      "lesson_id": "80472dc4-0f6b-4299-af73-44274722f351",
+      "position": 2,
+      "title": "Event-Driven Architecture: Implementation Patterns — Python response model"
+    },
+    {
+      "code": "identity: approved temporary access\nregion: confirmed\nbudget: reviewed\ncleanup_owner: assigned",
+      "description": "Read-only educational example. The platform does not execute AWS commands or access learner accounts.",
+      "filename": "verification.txt",
+      "id": "a878079e-12c5-41ca-af35-2cd7c9077eb9",
+      "language": "text",
+      "lesson_id": "80472dc4-0f6b-4299-af73-44274722f351",
+      "position": 3,
+      "title": "Event-Driven Architecture: Implementation Patterns — verification checklist"
+    }
+  ],
+  "content_en": "Introduction\nEvent-Driven Architecture: Implementation Patterns introduces SQS, SNS, EventBridge, retries, and idempotency; repeatable configuration and integration patterns using a provider-neutral mental model and AWS terminology. This is an educational, read-only lesson; no AWS resource is created by the platform.\n\nLearning objectives\n- Explain SQS, SNS, EventBridge, retries, and idempotency; repeatable configuration and integration patterns in your own words.\n- Identify the security, reliability, and cost decisions involved.\n- Verify assumptions with documentation rather than fabricated account data.\n\nPrerequisites\nComplete the earlier lessons in Module 21.\n\nAWS service overview\nAWS services are building blocks with different management boundaries, failure modes, permissions, and pricing. Confirm the current service documentation and Region availability before applying an example.\n\nArchitecture diagram\nrequirements -> identity and network boundary -> AWS service -> logs, alerts, backup, and cleanup owner\n\nConsole walkthrough\nOpen the relevant AWS console only in your own account, confirm the account alias and Region, inspect the read-only overview, and record the setting you intend to verify. Do not share screenshots containing account identifiers or secrets.\n\nAWS CLI example\n```bash\n# Event-Driven AWS Architecture — Implementation Patterns\naws sqs list-queues --max-results 5\n# Inspect output only; do not paste credentials or account data here.\n```\nThe command/output is an example. CodeMaster Academy does not execute it, access your AWS account, or display live account data.\n\nIAM permissions required\nUse the narrowest read-only permission needed for local inspection. Prefer a temporary role or approved identity provider. Never paste access keys, session tokens, or root credentials into the website.\n\nHands-on lab\nCreate a paper design or local checklist for SQS, SNS, EventBridge, retries, and idempotency; repeatable configuration and integration patterns. Mark the identity, public/private boundary, logging, budget, verification, and cleanup owner. This lab is simulation/read-only and does not provision AWS infrastructure.\n\nExpected results and verification\nYou can explain the design, name the assumptions, identify the evidence needed, and state what would prove the result. Any displayed output is illustrative, not a live result.\n\nSecurity considerations\nUse MFA for privileged access, least privilege, encryption where appropriate, private networking by default, HTTPS, and redacted logs. Do not treat a client-side UI restriction as authorization.\n\nCost considerations\nAWS infrastructure may incur charges. Check current regional pricing, quotas, budgets, and free-tier terms before creating anything; free learning content does not make AWS usage universally free.\n\nCleanup instructions\nNo resource is created by this lesson. If you run an example locally in your account, list what was created, remove it deliberately, verify dependent resources, and review billing after cleanup.\n\nTroubleshooting\nIf a command fails, confirm the selected profile, Region, permission boundary, resource identifiers, service availability, and current AWS documentation. Never solve an AccessDenied error by attaching AdministratorAccess blindly.\n\nExercises\n- Easy: summarize the service boundary and identify one read-only check.\n- Medium: draw the data flow and mark public/private components.\n- Challenge: compare two designs and document security, availability, and cost trade-offs.\n\nQuiz\n1. Should example output be treated as live account data? No; it is illustrative.\n2. What is the safest default for credentials? Temporary, least-privilege access outside this platform.\n3. What must every lab include? Verification, cost warning, and cleanup.\n\nMini project\nWrite a one-page architecture decision record for Event-Driven Architecture: Implementation Patterns, including assumptions, controls, estimated cost risks, and a rollback/cleanup plan.\n\nSummary\nYou can now reason about SQS, SNS, EventBridge, retries, and idempotency; repeatable configuration and integration patterns without confusing an architecture model with a deployed AWS resource.\n\nNext lesson\nContinue to the next AWS foundation.",
+  "content_file": "lessons/22-event-driven-architecture-implementation-patterns.json",
+  "content_mm": "Event-Driven Architecture: Implementation Patterns ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nEvent-Driven Architecture ၏ Implementation Patterns ကို လေ့လာပြီး identity၊ security၊ reliability၊ cost နှင့် cleanup ဆုံးဖြတ်ချက်များကို မှတ်တမ်းတင်ပါ။\n\nAWS resource များကို platform က မဖန်တီးပါ။ Cost နှင့် cleanup ကို အမြဲစစ်ဆေးပါ။",
+  "course_id": "2358692f-930e-4674-893b-e98c83630153",
+  "course_slug": "aws",
+  "description": "Study repeatable configuration and integration patterns for Event-Driven Architecture. Map the service or architecture boundary, the identity that would be used, the expected evidence, the failure modes, and the cost or cleanup decision before considering a real AWS change.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "80472dc4-0f6b-4299-af73-44274722f351",
+  "module_id": "65ceb80a-1777-4d35-b79c-2cd580ae37f8",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the security, cost, verification, and cleanup notes.",
+    "id": "98e32e44-6b31-48ec-8967-650f0680736e",
+    "questions": [
+      {
+        "explanation": "Reviewable evidence should come from an authorized environment and be redacted.",
+        "id": "c4e7053e-24ab-45b5-b6ff-0d92a2808628",
+        "options": [
+          "Documented read-only inspection",
+          "A fabricated account screenshot",
+          "A shared root key"
+        ],
+        "position": 1,
+        "prompt": "Which evidence is appropriate when reviewing SQS, SNS, EventBridge, retries, and idempotency; repeatable configuration and integration patterns?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "AWS usage can incur charges; pricing and cleanup must be checked.",
+        "id": "75afe0f7-bd02-4b6b-b354-1898e8ff1344",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: free course content makes every AWS resource free.",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Cost and identity guardrails belong before provisioning.",
+        "id": "7b748e2a-a1f1-4102-994a-b4861a6f5dec",
+        "options": [
+          "Set a budget and understand cleanup",
+          "Paste credentials into the browser",
+          "Skip permissions review"
+        ],
+        "position": 3,
+        "prompt": "What should happen before a chargeable lab?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The platform never executes commands against learner accounts.",
+        "id": "8c8aee12-c32f-4c6d-bcc0-614ca04a96f3",
+        "options": [
+          "Only in an explicitly authorized local workflow",
+          "Inside the API worker",
+          "With root credentials"
+        ],
+        "position": 4,
+        "prompt": "Where should untrusted cloud commands run?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Event-Driven Architecture: Implementation Patterns knowledge check"
+  },
+  "slug": "22-event-driven-architecture-implementation-patterns",
+  "syntax_reference_ids": [],
+  "title": "Event-Driven Architecture: Implementation Patterns",
+  "translation": {
+    "english_available": true,
+    "english_length": 4233,
+    "myanmar_available": true,
+    "myanmar_length": 330
+  }
+}

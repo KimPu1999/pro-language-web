@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "<div class=\"grid gap-4 sm:grid-cols-2 lg:grid-cols-3\">\n  <div class=\"rounded-xl bg-slate-800 p-4\">Card</div>\n</div>",
+      "description": "Safe Tailwind CSS v4 example; the Academy uses controlled previews and does not execute arbitrary scripts.",
+      "filename": "html",
+      "id": "a4669483-ea85-49d4-b708-4d46ae1cf1d4",
+      "language": "html",
+      "lesson_id": "e82b20ad-ab05-4201-988e-f1571bc22527",
+      "position": 1,
+      "title": "Flexbox and Grid Layout example"
+    },
+    {
+      "code": "Verify semantic structure, responsive widths, focus-visible, contrast, text scaling, dark mode, reduced motion, source scanning, and generated CSS size.",
+      "description": "Safe Tailwind verification checklist.",
+      "filename": "verification.txt",
+      "id": "d0fd62cd-a2b8-4333-b1e5-7fc9c17b8afc",
+      "language": "text",
+      "lesson_id": "e82b20ad-ab05-4201-988e-f1571bc22527",
+      "position": 2,
+      "title": "Flexbox and Grid Layout verification"
+    }
+  ],
+  "content_en": "Introduction\nFlexbox and Grid Layout introduces layout utilities, gaps, alignment, and responsive composition using Tailwind CSS v4 and controlled UI composition.\n\nLearning objectives\n- Explain layout utilities, gaps, alignment, and responsive composition and its HTML/CSS rendering boundary.\n- Build a responsive, accessible interface with known utility classes.\n- Preview changes safely without executing untrusted scripts in the platform context.\n\nPrerequisites\nComplete Module 1 lesson 5 first.\n\nUI architecture diagram\nsemantic HTML -> Tailwind utilities/theme tokens -> controlled build -> responsive browser rendering\n\nDetailed theory\nFlexbox is useful for one-dimensional alignment and Grid for explicit rows and columns. Use gap utilities, avoid negative margin hacks when a layout primitive solves the problem, and test content wrapping at real widths. Responsive layout should preserve reading order and keyboard order.\n\nTailwind example (html; v4)\n<div class=\"grid gap-4 sm:grid-cols-2 lg:grid-cols-3\">\n  <div class=\"rounded-xl bg-slate-800 p-4\">Card</div>\n</div>\n\nExpected visual result\nThe preview should preserve hierarchy, readable contrast, keyboard focus, content order, and mobile/tablet/desktop behavior. Exact fonts and browser rendering vary.\n\nStep-by-step implementation\n1. Start with semantic HTML and a mobile-first base layout.\n2. Add known Tailwind v4 utilities and CSS-first @theme tokens.\n3. Add responsive, state, dark-mode, and reduced-motion behavior deliberately.\n4. Preview at multiple widths and test keyboard, contrast, text scaling, and empty states.\n5. Keep class generation controlled, review build output, and remove disposable examples.\n\nInteractive visualizer\nUse the Tailwind playground, class explorer, responsive lab, Flex/Grid lab, theme builder, component builder, and guided lab. They use predefined or controlled previews and do not execute arbitrary scripts.\n\nCommon errors\n- Using Tailwind v3 config syntax as if it were v4 CSS-first syntax.\n- Constructing unbounded runtime class names that the source scanner cannot detect.\n- Styling only hover and ignoring keyboard focus or reduced motion.\n- Using color alone to communicate state or omitting semantic HTML.\n\nTroubleshooting\nCheck Tailwind version, source scanning paths, @import/@theme syntax, class spelling, responsive breakpoint, generated CSS, browser width, contrast, and the smallest reproducible component. Reset the controlled preview when state is unclear.\n\nBest practices\n- Prefer stable utilities, semantic components, CSS-first v4 tokens, mobile-first layouts, explicit variants, reusable APIs, accessible focus, and measured CSS output.\n- Label legacy v3 configuration during migration and do not mix versions accidentally.\n\nAccessibility considerations\nUse semantic elements, labels, logical reading order, visible focus-visible states, sufficient contrast, text alternatives, keyboard interaction, and prefers-reduced-motion handling. Tailwind classes do not provide automatic compliance.\n\nHands-on exercise\nCreate a three-card grid that becomes one column on mobile and two columns on tablet.\n\nQuiz\nGrid layout အတွက် ဘာကိုအဓိကစစ်သင့်သနည်း?\nOptions: Content flow, gaps, and responsive columns | Only the desktop screenshot | Arbitrary unbounded class strings\nCorrect answer: Content flow, gaps, and responsive columns\nExplanation: Responsive layouts must remain usable as content and width change.\n\nMini project\nBuild a responsive course card with a semantic heading, accessible action, Tailwind v4 @theme token, light/dark states, focus-visible ring, and mobile/tablet/desktop preview.\n\nSummary\nYou can now reason about layout utilities, gaps, alignment, and responsive composition with responsive layout, design tokens, accessibility, version boundaries, and safe preview behavior.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nFlex သည် one-dimensional alignment အတွက်၊ Grid သည် rows/columns အတွက်သင့်တော်သည်။ Content wrapping နှင့် reading order ကိုစစ်ပါ။\n",
+  "content_file": "lessons/01-flexbox-and-grid-layout.json",
+  "content_mm": "Flexbox and Grid Layout\n\nFlex သည် one-dimensional alignment အတွက်၊ Grid သည် rows/columns အတွက်သင့်တော်သည်။ Content wrapping နှင့် reading order ကိုစစ်ပါ။\n\nလေ့ကျင့်ခန်း\nCreate a three-card grid that becomes one column on mobile and two columns on tablet.",
+  "course_id": "995d88f8-391b-433b-bbc4-0b3213db7892",
+  "course_slug": "tailwind-css",
+  "description": "layout utilities, gaps, alignment, and responsive composition",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "e82b20ad-ab05-4201-988e-f1571bc22527",
+  "module_id": "7a4393a4-6201-4ca8-aa44-fd500dcaa2be",
+  "order_index": 6,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Tailwind v4 syntax, responsive behavior, accessibility, controlled classes, and preview safety before retrying.",
+    "id": "85cef71d-1525-4148-b8b8-08578e174976",
+    "questions": [
+      {
+        "explanation": "Responsive layouts must remain usable as content and width change.",
+        "id": "49f18c0f-78a4-4373-8fbc-f74d3bdf7de2",
+        "options": [
+          "Content flow, gaps, and responsive columns",
+          "Only the desktop screenshot",
+          "Arbitrary unbounded class strings"
+        ],
+        "position": 1,
+        "prompt": "Grid layout အတွက် ဘာကိုအဓိကစစ်သင့်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Keyboard users need visible focus and appropriate semantic interaction.",
+        "id": "4aec5c8a-41c2-4146-b48b-1a7346a4c663",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hover style alone is sufficient keyboard accessibility.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Untrusted markup and scripts must not reach the privileged application context.",
+        "id": "86431189-3e18-40be-8466-5ea104c4cf1d",
+        "options": [
+          "A controlled isolated renderer",
+          "Privileged platform innerHTML with scripts",
+          "The production dashboard context"
+        ],
+        "position": 3,
+        "prompt": "Where should a student HTML/JS preview run?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "UI releases need reproducible, accessible, maintainable, and measured evidence.",
+        "id": "5c42601d-d5e3-4141-a53f-c78a8869a86f",
+        "options": [
+          "Responsive/accessibility checks, stable classes, reviewed tokens, tests, and generated CSS evidence",
+          "Only a hover screenshot",
+          "Unbounded runtime classes"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional Tailwind UI release?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Flexbox and Grid Layout knowledge check"
+  },
+  "slug": "01-flexbox-and-grid-layout",
+  "syntax_reference_ids": [],
+  "title": "Flexbox and Grid Layout",
+  "translation": {
+    "english_available": true,
+    "english_length": 4006,
+    "myanmar_available": true,
+    "myanmar_length": 253
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "type Props = { label: string };\n\nexport function Action({ label }: Props) {\n  return <Text accessibilityRole=\"button\">{label}</Text>;\n}",
+      "description": "Safe React Native example with local placeholders; the Academy does not execute arbitrary mobile code.",
+      "filename": "App.tsx",
+      "id": "5963d0f3-c1c4-4d1b-b6ca-679612dc1962",
+      "language": "tsx",
+      "lesson_id": "71316e05-aa04-4c9e-bb46-43c4b2c0ae0b",
+      "position": 1,
+      "title": "Real-Time Mobile Applications: Concepts and platform boundaries — tsx example"
+    },
+    {
+      "code": "Verify component state, accessibility, platform behavior, API authorization, privacy, performance, and rollback evidence.",
+      "description": "Safe React Native example with local placeholders; the Academy does not execute arbitrary mobile code.",
+      "filename": "verification.txt",
+      "id": "470245d3-1bc0-47b3-809a-523a9be916c2",
+      "language": "text",
+      "lesson_id": "71316e05-aa04-4c9e-bb46-43c4b2c0ae0b",
+      "position": 2,
+      "title": "Real-Time Mobile Applications: Concepts and platform boundaries — text example"
+    }
+  ],
+  "content_en": "# Real-Time Mobile Applications: Concepts and platform boundaries\n\n## Introduction\nThis lesson develops the mobile, React, and platform concepts behind real-time mobile applications in a production-minded React Native and Expo workflow.\n\n## Learning objectives\n- Explain the mobile, component, navigation, state, or platform boundary involved.\n- Build a typed, accessible, responsive Android and iOS example with explicit assumptions.\n- Verify behavior, privacy, performance, permissions, and release evidence.\n\n## Prerequisites\nComplete Module 1 and earlier React Native lessons. Use a disposable Expo project, pinned dependencies, and approved local emulators or devices.\n\n## Detailed theory\nThe mobile, react, and platform concepts behind is reliable only when screen contracts, state transitions, API authorization, platform differences, accessibility, offline behavior, and release ownership are explicit. A web preview or client route guard does not prove native runtime behavior or server authorization. Keep secrets, signing keys, and private data outside source control.\n\n## React Native example\n```tsx\nconst response = await fetch(`${API_URL}/courses/${slug}`, {\n  headers: { Authorization: `Bearer ${token}` },\n});\nif (!response.ok) throw new Error('Request failed');\n```\n\n## Step-by-step workflow\n1. Define typed props, screen state, navigation parameters, and the backend contract.\n2. Build accessible UI with stable keys, safe areas, responsive StyleSheet rules, and explicit loading/error/empty states.\n3. Validate API responses and enforce authentication and object authorization on the server.\n4. Test Android and iOS differences, narrow and large screens, light/dark mode, dynamic text, offline mode, and permissions.\n5. Measure startup, render, list, network, memory, and battery behavior before optimizing.\n6. Check build configuration, secrets, signing, monitoring, staged rollout, and rollback before release.\n\n## Expected result\nThe example should produce an inspectable mobile state, navigation, API, or platform result. Verify labels, types, route boundaries, response handling, permissions, and assumptions on an approved local environment.\n\n## Common mistakes\n- Treating browser preview, local state, or route parameters as proof of native behavior or authorization.\n- Hard-coding dimensions, ignoring safe areas, dynamic text, keyboard behavior, or platform lifecycle.\n- Storing tokens, API keys, or signing credentials in source code or unprotected storage.\n- Requesting broad permissions, logging private data, or shipping without offline and error states.\n\n## Testing, security, and release\nUse linting, unit/component tests, typed API contracts, redacted logs, HTTPS, secure storage, least-privilege permissions, dependency audits, crash monitoring, performance budgets, staged rollout, and documented rollback triggers. Keep native configuration and signing credentials in controlled build systems.\n\n## Practical exercise\nDesign an isolated real-time mobile applications feature with a screen contract, accessibility checklist, API authorization boundary, platform verification matrix, privacy control, performance budget, and rollback plan.\n\n## Mini project\nBuild a small Expo feature with typed components, navigation, authenticated API loading, offline retry, accessible labels, Android/iOS notes, tests, monitoring, and a release checklist.\n\n## Summary\nYou can now apply the mobile, React, and platform concepts behind real-time mobile applications with explicit component, device, backend, security, and release boundaries.\n",
+  "content_file": "lessons/30-real-time-mobile-applications-concepts-and-platform-boundaries.json",
+  "content_mm": "Real-Time Mobile Applications: Concepts and platform boundaries\n\nဤသင်ခန်းစာတွင် Real-Time Mobile Applications အတွက် the mobile, React, and platform concepts behind ကို React Native နှင့် Expo ဖြင့် လေ့လာမည်။ Typed UI၊ accessibility၊ API authorization၊ platform difference၊ offline/error state၊ privacy၊ performance နှင့် release verification ကို သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nခွင့်ပြုထားသော local emulator/device ဖြင့် feature တစ်ခုတည်ဆောက်ပြီး expected result၊ test၊ security control၊ performance budget နှင့် rollback plan ထည့်ပါ။",
+  "course_id": "9dcbbde4-e2ba-4d25-8aaf-85782171b15e",
+  "course_slug": "react-native",
+  "description": "the mobile, React, and platform concepts behind real-time mobile applications",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "71316e05-aa04-4c9e-bb46-43c4b2c0ae0b",
+  "module_id": "fea0d8e5-2324-41e8-8f2e-4dcec8fe3080",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review mobile boundaries, accessibility, authorization, platform verification, performance, and release safety.",
+    "id": "3b2748f0-e4d6-43e3-ac31-bdfb9e7dae07",
+    "questions": [
+      {
+        "explanation": "Professional mobile work makes UX, backend, platform, and release boundaries visible.",
+        "id": "03bd25e0-9b63-4ff4-8827-37e5acfb6f5c",
+        "options": [
+          "Screen contract, API authorization, platform behavior, safety, owner, and rollback",
+          "Only a browser screenshot",
+          "A signing key in source code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping real-time mobile applications?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Permissions, lifecycle, device APIs, performance, and layout still need platform verification.",
+        "id": "27e068e0-7e30-4661-9ef7-e96755ef7947",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a web preview proves identical Android and iOS runtime behavior.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Reproducible builds need explicit dependencies, configuration, and evidence.",
+        "id": "3b93d001-d152-48dc-9afd-6f279009b822",
+        "options": [
+          "Pinned dependencies, checked configuration, tests, and versioned builds",
+          "Manual unrecorded edits on a production device",
+          "Committing signing credentials"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves mobile release reproducibility?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Client controls improve UX but cannot authorize protected data.",
+        "id": "6fb19f38-dc08-4a7f-b600-149117379ce1",
+        "options": [
+          "Server-side authentication and object authorization",
+          "A hidden tab or client route guard",
+          "A user ID supplied by the client"
+        ],
+        "position": 4,
+        "prompt": "What is the correct authorization boundary for a mobile resource?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Real-Time Mobile Applications: Concepts and platform boundaries knowledge check"
+  },
+  "slug": "30-real-time-mobile-applications-concepts-and-platform-boundaries",
+  "syntax_reference_ids": [],
+  "title": "Real-Time Mobile Applications: Concepts and platform boundaries",
+  "translation": {
+    "english_available": true,
+    "english_length": 3562,
+    "myanmar_available": true,
+    "myanmar_length": 534
+  }
+}

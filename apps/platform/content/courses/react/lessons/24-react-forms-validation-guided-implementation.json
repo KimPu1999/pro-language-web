@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "type Props = { label: string };\n\nexport function Action({ label }: Props) {\n  return <button type=\"button\" aria-label={label}>{label}</button>;\n}",
+      "description": "Safe React example with local placeholders; the Academy does not evaluate arbitrary JSX/TSX.",
+      "filename": "App.tsx",
+      "id": "2a32273e-7eda-4539-bd57-e4a1c7a732ef",
+      "language": "tsx",
+      "lesson_id": "45e3ccfa-0c58-4922-8af2-fbf23f9e7abf",
+      "position": 1,
+      "title": "React Forms & Validation: Guided implementation — tsx example"
+    },
+    {
+      "code": "Verify component state, accessibility, API authorization, privacy, performance, and rollback evidence.",
+      "description": "Safe React example with local placeholders; the Academy does not evaluate arbitrary JSX/TSX.",
+      "filename": "verification.txt",
+      "id": "d4a1f0a5-eba8-4747-92ce-28277c9ea3c3",
+      "language": "text",
+      "lesson_id": "45e3ccfa-0c58-4922-8af2-fbf23f9e7abf",
+      "position": 2,
+      "title": "React Forms & Validation: Guided implementation — text example"
+    }
+  ],
+  "content_en": "# React Forms & Validation: Guided implementation\n\n## Introduction\nThis lesson develops a typed, accessible React implementation for react forms & validation in a production-minded React workflow.\n\n## Learning objectives\n- Explain the component, browser, state, data, or server boundary involved.\n- Build a typed, accessible, responsive example with explicit assumptions.\n- Verify behavior, privacy, performance, and release evidence.\n\n## Prerequisites\nComplete Module 1 and earlier React lessons. Use a disposable Vite project, pinned dependencies, and approved test data.\n\n## Detailed theory\nA typed, accessible react implementation for is reliable only when component contracts, state transitions, API schemas, accessibility, browser behavior, privacy, and deployment ownership are explicit. A frontend route guard or hidden button does not provide authorization. Keep secrets outside browser bundles and validate untrusted responses.\n\n## React example\n```tsx\ntype ViewState = { status: 'idle' | 'loading' | 'success' | 'error' };\n\nconst state: ViewState = { status: 'idle' };\nconsole.log(state);\n```\n\n## Step-by-step workflow\n1. Define typed props, component state, route parameters, and the backend contract.\n2. Build semantic, keyboard-friendly UI with stable keys and explicit loading/error/empty states.\n3. Validate API responses and enforce authentication and object authorization on the server.\n4. Test responsive layout, keyboard navigation, screen readers, network failures, and browser differences.\n5. Measure rendering, bundle size, network, and interaction performance before optimizing.\n6. Check dependency, build, secret, deployment, monitoring, and rollback evidence before release.\n\n## Expected result\nThe example should produce an inspectable component, state, route, API, test, or build result. Verify labels, types, response handling, security boundaries, and assumptions locally.\n\n## Common mistakes\n- Mutating props or state, unstable list keys, unnecessary effects, or missing dependency handling.\n- Assuming a browser preview proves every environment or accessibility behavior.\n- Exposing API keys, private data, or authorization decisions in client code.\n- Shipping without loading, error, empty, keyboard, mobile, and rollback states.\n\n## Testing, security, and deployment\nUse typechecking, linting, component and end-to-end tests, semantic HTML, CSP and dependency review, HTTPS, redacted logs, server authorization, performance budgets, CI build checks, monitoring, staged rollout, and documented rollback triggers.\n\n## Practical exercise\nDesign an isolated react forms & validation feature with a component contract, accessibility checklist, API authorization boundary, test matrix, privacy control, performance budget, and rollback plan.\n\n## Mini project\nBuild an accessible React feature with typed components, routing, authenticated API loading, explicit data states, tests, performance evidence, and a production deployment checklist.\n\n## Summary\nYou can now apply a typed, accessible React implementation for react forms & validation with explicit component, browser, backend, security, and release boundaries.\n",
+  "content_file": "lessons/24-react-forms-validation-guided-implementation.json",
+  "content_mm": "React Forms & Validation: Guided implementation\n\nဤသင်ခန်းစာတွင် React Forms & Validation အတွက် a typed, accessible React implementation for ကို React ဖြင့် လေ့လာမည်။ Typed component၊ accessibility၊ API authorization၊ error/loading state၊ privacy၊ performance နှင့် deployment verification ကို သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nခွင့်ပြုထားသော test data ဖြင့် feature တစ်ခုတည်ဆောက်ပြီး expected result၊ test၊ security control၊ performance budget နှင့် rollback plan ထည့်ပါ။",
+  "course_id": "55eb6c6b-c09b-4179-8fd1-8bdfeebebb63",
+  "course_slug": "react",
+  "description": "a typed, accessible React implementation for react forms & validation",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "45e3ccfa-0c58-4922-8af2-fbf23f9e7abf",
+  "module_id": "073d5900-c1ba-44de-8893-d3c7a8f571ce",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review component contracts, state, accessibility, authorization, testing, performance, and deployment safety.",
+    "id": "a3a83798-c2f2-45b5-98c7-bc61b559edab",
+    "questions": [
+      {
+        "explanation": "Professional frontend work makes UI, backend, security, and release boundaries visible.",
+        "id": "024bdbed-6604-4b70-98bb-e027fa69afe2",
+        "options": [
+          "Component contract, data state, accessibility, authorization, owner, and rollback",
+          "Only a screenshot",
+          "A private key in browser code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping react forms & validation?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authorization must be enforced by the server for the authenticated user and resource.",
+        "id": "b2731417-583d-4069-b8d8-f22c37e7e702",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden button or client route guard proves that a protected action is authorized.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Reproducible releases need explicit dependencies, configuration, and evidence.",
+        "id": "5ac0533f-3711-40f4-9f67-67251e8f7fb2",
+        "options": [
+          "Pinned dependencies, typecheck, tests, lockfile, and versioned builds",
+          "Manual unrecorded edits in production",
+          "Committing API secrets"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves frontend release reproducibility?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The browser handles UX while the server protects data and actions.",
+        "id": "cb4b11f0-2ff5-4c89-a999-b6ab5c6588f8",
+        "options": [
+          "Response validation, loading/error states, server authorization, and safe logging",
+          "Trust every JSON field and log tokens",
+          "Use a public client key as authorization"
+        ],
+        "position": 4,
+        "prompt": "What should a React API boundary include?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "React Forms & Validation: Guided implementation knowledge check"
+  },
+  "slug": "24-react-forms-validation-guided-implementation",
+  "syntax_reference_ids": [],
+  "title": "React Forms & Validation: Guided implementation",
+  "translation": {
+    "english_available": true,
+    "english_length": 3147,
+    "myanmar_available": true,
+    "myanmar_length": 469
+  }
+}

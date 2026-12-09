@@ -1,0 +1,90 @@
+{
+  "code_examples": [
+    {
+      "code": "from django import forms\n\n\nclass CourseSearchForm(forms.Form):\n    query = forms.CharField(max_length=80, required=False)",
+      "description": "Expected output: The form accepts an optional query and rejects values longer than 80 characters.\n\nRun only in an isolated local Django project.",
+      "filename": "courses/forms.py",
+      "id": "b70e4af4-dca9-46a6-8b55-d22be1b494ea",
+      "language": "python",
+      "lesson_id": "3c242fda-b6ed-4f20-af16-1cd408f9d7c4",
+      "position": 1,
+      "title": "Forms in Templates example"
+    }
+  ],
+  "content_en": "# Forms in Templates\n\n## Introduction\nForms in Templates covers POST forms, CSRF, validation feedback, and accessible controls in a maintainable Django application.\n\n## Learning objectives\n- Explain the boundary and trade-offs of POST forms, CSRF, validation feedback, and accessible controls.\n- Build the smallest useful example and verify its expected behavior.\n- Identify validation, authorization, and operational risks before shipping.\n\n## Prerequisites\nComplete the earlier lessons in Module 3, then verify the previous exercise.\n\n## Detailed theory\nA browser form is a trust boundary. Render a CSRF token, bind submitted data to a form class, show field and non-field errors, and preserve safe user input after a failed submission. Use labels, help text, and an accessible error summary so keyboard and assistive-technology users can recover.\n\n## Core concepts\nThe framework feature is a boundary, not a substitute for domain rules. Keep inputs explicit, make server-side decisions authoritative, and record the assumptions that make the example reproducible.\n\n## Syntax and usage\n```text\n<form method=\"post\">\n  {% csrf_token %}\n  {{ form.non_field_errors }}\n  {{ form.as_p }}\n  <button type=\"submit\">Save</button>\n</form>\n```\n\n## Practical code example\nFile: `courses/forms.py`\n```python\nfrom django import forms\n\n\nclass CourseSearchForm(forms.Form):\n    query = forms.CharField(max_length=80, required=False)\n```\n\n## Setup and run\nUse an isolated virtual environment, install the project's pinned dependencies, and run `python manage.py check` before exercising the example. Use a disposable test database; never paste production credentials into a lesson or terminal.\n\n## Expected output\nThe form accepts an optional query and rejects values longer than 80 characters.\n\n## Line-by-line explanation\n1. The first step establishes the Django boundary or input used by the example.\n2. The middle statements apply the feature and keep the decision explicit.\n3. The final statement returns, stores, or verifies the result described above.\nRead the first traceback line that points to your code when the result differs.\n\n## Common mistakes\n- Trusting browser-supplied identity, role, or publication fields.\n- Skipping CSRF, validation, authorization, or bounded query results.\n- Running outside the virtual environment or mixing local and production settings.\n\n## Best practices\n- Prefer named URLs, explicit allowlists, server-side authorization, and focused tests.\n- Measure database behavior before adding indexes, caches, or async complexity.\n- Keep secrets out of source, logs, examples, images, and uploaded files.\n\n## Practical exercises\nBuild a search form with a visible label, max length, CSRF token, and a test for invalid input.\n\n## Homework\nInspect the rendered HTML for label association and keyboard-friendly error recovery.\n\n## Knowledge quiz\n1. What is the main responsibility of the feature in this lesson? Explain it using the example above.\n2. Which trust boundary must be validated before the feature is used?\n3. True or false: a hidden UI control is sufficient server-side authorization. (Answer: False.)\n\n## Related references\n- Django documentation: https://docs.djangoproject.com/\n- Django security topics: https://docs.djangoproject.com/en/stable/topics/security/\n- Use the project's installed Django version and review release notes before copying an API.\n\n## Lesson summary\nYou can now apply POST forms, CSRF, validation feedback, and accessible controls, verify the output, and describe the security and operational boundary.\n\n## Next lesson\nContinue to the next lesson in this module.\n",
+  "content_file": "lessons/03-forms-in-templates.json",
+  "content_mm": "# Forms in Templates\n\n## မိတ်ဆက်\nဤသင်ခန်းစာတွင် Browser form သည် trust boundary ဖြစ်သည်။ CSRF token ထည့်ပြီး submitted data ကို form class ဖြင့် bind/validate လုပ်ပါ။ Field error နှင့် non-field error များကို ပြပြီး label၊ help text နှင့် error summary ပါစေ။ ကို Django application အတွင်း လက်တွေ့လေ့လာပါမည်။\n\n## လေ့လာရမည့် ရည်မှန်းချက်များ\n- Browser form သည် trust boundary ဖြစ်သည်။ CSRF token ထည့်ပြီး submitted data ကို form class ဖြင့် bind/validate လုပ်ပါ။ Field error နှင့် non-field error များကို ပြပြီး label၊ help text နှင့် error summary ပါစေ။ ၏ အဓိပ္ပါယ်နှင့် boundary ကို ရှင်းပြနိုင်ရန်။\n- ဥပမာကို isolated environment တွင် run ပြီး result စစ်နိုင်ရန်။\n- Validation၊ authorization နှင့် production risk များကို ခွဲခြားနိုင်ရန်။\n\n## လိုအပ်သော ကြိုတင်သိထားရမည့်အရာ\nယခင် Django lesson များနှင့် Python၊ terminal အခြေခံများကို ပြန်လည်လေ့လာထားပါ။\n\n## အသေးစိတ်သီအိုရီ\nBrowser form သည် trust boundary ဖြစ်သည်။ CSRF token ထည့်ပြီး submitted data ကို form class ဖြင့် bind/validate လုပ်ပါ။ Field error နှင့် non-field error များကို ပြပြီး label၊ help text နှင့် error summary ပါစေ။\n\n## အဓိကအယူအဆများ\nFramework feature သည် domain rule ကို အစားမထိုးပါ။ Input ကို စစ်ဆေးပြီး server-side ဆုံးဖြတ်ချက်ကို authoritative ထားကာ assumptions များကို မှတ်တမ်းတင်ပါ။\n\n## Syntax နှင့် အသုံးပြုပုံ\nExecutable keywords၊ Django API နှင့် CLI command များကို မူရင်းအတိုင်း ထားပါသည်။\n```text\n<form method=\"post\">\n  {% csrf_token %}\n  {{ form.non_field_errors }}\n  {{ form.as_p }}\n  <button type=\"submit\">Save</button>\n</form>\n```\n\n## လက်တွေ့ code ဥပမာ\nFile: `courses/forms.py`\n```python\nfrom django import forms\n\n\nclass CourseSearchForm(forms.Form):\n    query = forms.CharField(max_length=80, required=False)\n```\n\n## Setup နှင့် run\nVirtual environment သီးခြားဖန်တီးပြီး project ၏ pinned dependencies ကို install လုပ်ပါ။ `python manage.py check` ကို အရင် run လုပ်ပါ။ Production credential များကို lesson သို့ မထည့်ပါနှင့်။\n\n## မျှော်မှန်းရလဒ်\nThe form accepts an optional query and rejects values longer than 80 characters.\n\n## Code ရှင်းလင်းချက်\nအစပိုင်းတွင် Django boundary သို့မဟုတ် input ကို သတ်မှတ်သည်။ အလယ်ပိုင်းတွင် feature ကို အသုံးပြုပြီး ဆုံးဖြတ်ချက်ကို ရှင်းလင်းစွာထားသည်။ နောက်ဆုံးတွင် result ကို ပြန်ပေး သို့မဟုတ် စစ်ဆေးသည်။ Error ဖြစ်ပါက ကိုယ်ရေးထားသော code ကိုညွှန်ပြသော ပထမဆုံး traceback ကို ဖတ်ပါ။\n\n## အများဆုံးမှားတတ်သောအချက်များ\n- Browser မှပို့သော identity၊ role သို့မဟုတ် publication field ကို ယုံခြင်း။\n- CSRF၊ validation၊ authorization သို့မဟုတ် query limit မထည့်ခြင်း။\n- Virtual environment မဖွင့်ဘဲ command run ခြင်း။\n\n## ကောင်းမွန်သောနည်းလမ်းများ\n- Named URL၊ explicit allowlist၊ server-side authorization နှင့် focused test သုံးပါ။\n- Index၊ cache သို့မဟုတ် async complexity မထည့်မီ အမှန်တကယ် တိုင်းတာပါ။\n- Secret များကို source၊ log၊ example နှင့် upload file ထဲ မထားပါနှင့်။\n\n## လက်တွေ့လေ့ကျင့်ခန်း\nBuild a search form with a visible label, max length, CSRF token, and a test for invalid input.\n\n## အိမ်စာ\nInspect the rendered HTML for label association and keyboard-friendly error recovery.\n\n## အသိပညာစစ်ဆေးရန်\n1. ဤ lesson မှ feature ၏ အဓိကတာဝန်ကို ဥပမာဖြင့် ရှင်းပြပါ။\n2. Feature ကို အသုံးမပြုမီ ဘယ် trust boundary ကို စစ်ရမလဲ။\n3. UI control ကို ဖျောက်ထားရုံဖြင့် server-side authorization ပြည့်စုံသည်။ (အဖြေ: မမှန်ပါ။)\n\n## ဆက်စပ်ရည်ညွှန်းချက်များ\n- Django documentation: https://docs.djangoproject.com/\n- Django security topics: https://docs.djangoproject.com/en/stable/topics/security/\n- Project ထဲတွင် install လုပ်ထားသော Django version နှင့် release notes ကို စစ်ပါ။\n\n## သင်ခန်းစာအနှစ်ချုပ်\nBrowser form သည် trust boundary ဖြစ်သည်။ CSRF token ထည့်ပြီး submitted data ကို form class ဖြင့် bind/validate လုပ်ပါ။ Field error နှင့် non-field error များကို ပြပြီး label၊ help text နှင့် error summary ပါစေ။ ကို လက်တွေ့အသုံးပြုပြီး output၊ security နှင့် operational boundary ကို ရှင်းပြနိုင်ပါပြီ။\n\n## နောက် lesson\nနောက် lesson သို့ ဆက်လက်လေ့လာပါ။\n",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "POST forms, CSRF, validation feedback, and accessible controls",
+  "duration_minutes": 45,
+  "exercises": [
+    {
+      "description_en": "Build a search form with a visible label, max length, CSRF token, and a test for invalid input.",
+      "description_mm": "Browser form သည် trust boundary ဖြစ်သည်။ CSRF token ထည့်ပြီး submitted data ကို form class ဖြင့် bind/validate လုပ်ပါ။ Field error နှင့် non-field error များကို ပြပြီး label၊ help text နှင့် error summary ပါစေ။ ကို isolated Django project ထဲတွင် လက်တွေ့လေ့ကျင့်ပါ။",
+      "difficulty": "intermediate",
+      "id": "7e0ff777-5567-4f42-8166-f9fd8dab08e1",
+      "language": "python",
+      "lesson_id": "3c242fda-b6ed-4f20-af16-1cd408f9d7c4",
+      "slug": "django-03-forms-in-templates-practice",
+      "starter_code": "# Implement the exercise in an isolated Django project.\n",
+      "tests": [],
+      "title": "Forms in Templates practice"
+    }
+  ],
+  "id": "3c242fda-b6ed-4f20-af16-1cd408f9d7c4",
+  "module_id": "e690003e-4029-4a50-9884-ce65f8f33dd9",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the lesson and verify the trust boundary before retrying.",
+    "id": "6b571ed8-43cb-4b8a-a60c-f7833f974358",
+    "questions": [
+      {
+        "explanation": "Django features still need explicit validation, authorization, and tests.",
+        "id": "d320fef4-ff0b-439f-8eb6-f22b143a7ce9",
+        "options": [
+          "Validate input and enforce the server-side boundary",
+          "Trust every browser field",
+          "Skip tests"
+        ],
+        "position": 1,
+        "prompt": "Which practice is most important when applying POST forms, CSRF, validation feedback, and accessible controls?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is the evidence for this lesson's local example.",
+        "id": "ea78b84d-6604-4f8f-b70b-9547d83ad6cb",
+        "options": [
+          "The form accepts an optional query and rejects values longer than 80 characters.",
+          "A production database deletion",
+          "A secret printed to logs"
+        ],
+        "position": 2,
+        "prompt": "What should a learner verify after running the example?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "0d0317ef-4608-4658-ab5b-95601e2ae3c7",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "A hidden UI control is sufficient server-side authorization.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Forms in Templates knowledge check"
+  },
+  "slug": "03-forms-in-templates",
+  "syntax_reference_ids": [],
+  "title": "Forms in Templates",
+  "translation": {
+    "english_available": true,
+    "english_length": 3618,
+    "myanmar_available": true,
+    "myanmar_length": 3861
+  }
+}

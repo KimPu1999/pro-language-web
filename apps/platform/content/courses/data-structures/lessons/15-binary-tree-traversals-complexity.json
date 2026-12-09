@@ -1,0 +1,119 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int values[] = {10, 20, 30};\n    printf(\"%d\\n\", values[1]);\n    return 0;\n}",
+      "description": "Read-only implementation. Use local compiler instructions; hosted arbitrary execution is disabled.",
+      "filename": "main.c",
+      "id": "f86ef6d4-7dd0-43a1-836f-6e6d22d07492",
+      "language": "c",
+      "lesson_id": "3d240fff-9c82-422f-b615-6960909ed254",
+      "position": 1,
+      "title": "Binary Tree Traversals: Complexity — c"
+    },
+    {
+      "code": "#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> values{10, 20, 30};\n    std::cout << values.at(1) << '\\n';\n}",
+      "description": "Read-only implementation. Use local compiler instructions; hosted arbitrary execution is disabled.",
+      "filename": "main.cpp",
+      "id": "0f9ccf46-e71b-46b5-b2f8-1ea334eddeb1",
+      "language": "cpp",
+      "lesson_id": "3d240fff-9c82-422f-b615-6960909ed254",
+      "position": 2,
+      "title": "Binary Tree Traversals: Complexity — cpp"
+    },
+    {
+      "code": "values = [10, 20, 30]\nprint(values[1])",
+      "description": "Read-only implementation. Use local compiler instructions; hosted arbitrary execution is disabled.",
+      "filename": "main.python",
+      "id": "b6b7d7fe-dc49-4f6c-a44f-02c1c602fb32",
+      "language": "python",
+      "lesson_id": "3d240fff-9c82-422f-b615-6960909ed254",
+      "position": 3,
+      "title": "Binary Tree Traversals: Complexity — python"
+    },
+    {
+      "code": "import java.util.List;\n\nclass Main {\n    public static void main(String[] args) {\n        var values = List.of(10, 20, 30);\n        System.out.println(values.get(1));\n    }\n}",
+      "description": "Read-only implementation. Use local compiler instructions; hosted arbitrary execution is disabled.",
+      "filename": "main.java",
+      "id": "fddaed89-ca4f-4f9b-8180-0eaf362c7b64",
+      "language": "java",
+      "lesson_id": "3d240fff-9c82-422f-b615-6960909ed254",
+      "position": 4,
+      "title": "Binary Tree Traversals: Complexity — java"
+    }
+  ],
+  "content_en": "Introduction\nBinary Tree Traversals: Complexity introduces measuring time, space, and edge cases for preorder, inorder, and postorder through an inspectable, deterministic trace.\n\nLearning objectives\n- Define the structure, operations, and invariant for measuring time, space, and edge cases for preorder, inorder, and postorder.\n- Explain best, average, and worst-case behavior without overclaiming.\n- Compare safe implementations across C, C++, Python, and Java.\n\nPrerequisites\nComplete the earlier lessons in Module 14.\n\nData structure definition\nA data structure combines a representation, permitted operations, and invariants that must remain true after each operation.\n\nMemory or structure diagram\n`input -> representation -> operation -> new state`; ownership and references must be explicit for every mutable node or buffer.\n\nOperations and invariants\nState transitions are valid only when their preconditions hold. Record size, links, root/parent relationships, capacity, and empty-state behavior.\n\nStep-by-step visualization\nApply one operation at a time, capture the state before and after it, and check the invariant after each step. The course visualizer uses deterministic traces rather than decorative animation.\n\nPseudocode\n```text\ninspect state\nif operation precondition is false: report edge case\napply one mutation\ncheck invariant\nreport complexity\n```\n\nDetailed theory\nThis lesson applies measuring time, space, and edge cases for preorder, inorder, and postorder. Begin with the required operations, choose a representation, state the invariant, trace empty and boundary cases, then report time and auxiliary-space complexity. Compare language ownership and bounds behavior instead of comparing syntax alone.\n\nWorking implementations\n```python\nvalues = [3, 1, 2]\nvalues.sort()\nprint('measuring time, space, and edge cases for preorder, inorder, and postorder')\nprint(values)\n```\n\nExpected output\nThe example prints a deterministic result from a small in-memory input. Run each language locally with the documented compiler or interpreter.\n\nLine-by-line explanation\nThe declaration creates the representation, the operation changes or reads one state, and the final output exposes the result. Check the empty, singleton, duplicate, and boundary cases before generalizing.\n\nTime complexity\nState the operation-specific cost. Complexity depends on the representation and workload; an average-case claim is not a worst-case guarantee. Include auxiliary space separately from input storage.\n\nBest / average / worst cases\nBest case may stop early, average case depends on a stated model, and worst case must include the maximum valid input. Mention amortized analysis when occasional resizing or rebuilding occurs.\n\nCommon mistakes\n- Forgetting empty and singleton cases.\n- Updating one link or index without preserving the invariant.\n- Claiming O(1) for an operation that scans or shifts elements.\n- Confusing a reference/alias with an independent copy.\n\nBest practices\nUse bounds checks, explicit ownership, RAII or managed collections where appropriate, deterministic tests, and operation traces. Document the chosen complexity and its assumptions.\n\nSecurity considerations\nThe web lesson is read-only. Arbitrary C/C++/Python/Java code is not executed in FastAPI workers, and hidden production services are never exposed. Use isolated runners with resource limits before enabling execution.\n\nPractice exercises\n- Easy: trace the structure for three valid operations.\n- Medium: add an empty-state guard and state the resulting complexity.\n- Challenge: implement the same contract in two supported languages and compare memory ownership.\nHints: write the invariant first, then test the smallest and largest valid states.\nGuided solution: define -> trace -> mutate -> validate -> measure -> explain.\n\nQuiz\n1. What must remain true after a valid operation? The data structure invariant.\n2. True or false: average-case O(1) always means worst-case O(1). False.\n3. What should be tested first? Empty, singleton, boundary, and duplicate cases.\n4. Which language concern is especially explicit in C/C++? Allocation, ownership, and bounds safety.\n\nSummary\nYou can now reason about measuring time, space, and edge cases for preorder, inorder, and postorder, trace real state changes, and communicate complexity with its assumptions.\n\nNext lesson\nContinue to the next lesson in this module.\n",
+  "content_file": "lessons/15-binary-tree-traversals-complexity.json",
+  "content_mm": "Binary Tree Traversals: Complexity ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\npreorder, inorder, and postorder အတွက် state၊ invariant၊ edge case နှင့် complexity ကို လေ့လာပါမည်။",
+  "course_id": "65fd3b78-5cd9-4de2-afba-82f8ea20631e",
+  "course_slug": "data-structures",
+  "description": "This lesson applies measuring time, space, and edge cases for preorder, inorder, and postorder. Begin with the required operations, choose a representation, state the invariant, trace empty and boundary cases, then report time and auxiliary-space complexity. Compare language ownership and bounds behavior instead of comparing syntax alone.",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "3d240fff-9c82-422f-b615-6960909ed254",
+  "module_id": "f542ef23-a65e-4855-a9f3-90799ac13c17",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review representation, invariants, edge cases, complexity, and language safety.",
+    "id": "d2f4c117-1ab1-4790-96f5-d7c4df84efc1",
+    "questions": [
+      {
+        "explanation": "An invariant describes the state that must remain valid.",
+        "id": "18a7f6d9-3821-4fb8-872f-895441a4821c",
+        "options": [
+          "An invariant",
+          "Only a visual animation",
+          "An unbounded loop"
+        ],
+        "position": 1,
+        "prompt": "What is essential when implementing measuring time, space, and edge cases for preorder, inorder, and postorder?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Average and worst cases are different claims.",
+        "id": "b7acf03e-2b3b-41d5-bc5a-4a79307344bf",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: average-case complexity is automatically a worst-case guarantee.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Boundary tests expose missing preconditions and invalid indexing.",
+        "id": "9d85ad8a-4a28-4e8a-8cac-52f167199db9",
+        "options": [
+          "Empty and boundary states",
+          "Only a typical state",
+          "No states"
+        ],
+        "position": 3,
+        "prompt": "Which edge cases should be tested?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Untrusted code requires a strongly isolated runner.",
+        "id": "8477f14e-a716-4676-a3cc-b9e7b03efb5b",
+        "options": [
+          "Execute arbitrary student code",
+          "Display read-only code",
+          "Explain local commands"
+        ],
+        "position": 4,
+        "prompt": "What is unsafe to do in the API process?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Binary Tree Traversals: Complexity knowledge check"
+  },
+  "slug": "15-binary-tree-traversals-complexity",
+  "syntax_reference_ids": [],
+  "title": "Binary Tree Traversals: Complexity",
+  "translation": {
+    "english_available": true,
+    "english_length": 4398,
+    "myanmar_available": true,
+    "myanmar_length": 180
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "# Amazon Aurora & Database Scaling — Core Concepts\naws rds describe-db-clusters --max-records 5 --query 'DBClusters[].[DBClusterIdentifier,Engine,Status]'\n# Inspect output only; do not paste credentials or account data here.",
+      "description": "Read-only educational example. The platform does not execute AWS commands or access learner accounts.",
+      "filename": "aws-model.sh",
+      "id": "1bc8b73e-187a-4d36-b350-40c093372012",
+      "language": "bash",
+      "lesson_id": "23ca8348-f721-4099-af9d-94b13bbd4052",
+      "position": 1,
+      "title": "Aurora Scaling: Core Concepts — read-only model"
+    },
+    {
+      "code": "response = {\"service\": 'Aurora Scaling: Core Concepts', \"observed\": \"record locally and redact identifiers\"}\nprint(response)",
+      "description": "Read-only educational example. The platform does not execute AWS commands or access learner accounts.",
+      "filename": "aws_model.py",
+      "id": "901feb21-70ac-475b-90c8-7668dea02217",
+      "language": "python",
+      "lesson_id": "23ca8348-f721-4099-af9d-94b13bbd4052",
+      "position": 2,
+      "title": "Aurora Scaling: Core Concepts — Python response model"
+    },
+    {
+      "code": "identity: approved temporary access\nregion: confirmed\nbudget: reviewed\ncleanup_owner: assigned",
+      "description": "Read-only educational example. The platform does not execute AWS commands or access learner accounts.",
+      "filename": "verification.txt",
+      "id": "d6e4af0b-aac6-45e6-9c34-837d3edc063b",
+      "language": "text",
+      "lesson_id": "23ca8348-f721-4099-af9d-94b13bbd4052",
+      "position": 3,
+      "title": "Aurora Scaling: Core Concepts — verification checklist"
+    }
+  ],
+  "content_en": "Introduction\nAurora Scaling: Core Concepts introduces cluster endpoints, replicas, and failover; the service boundary, vocabulary, and primary design decisions using a provider-neutral mental model and AWS terminology. This is an educational, read-only lesson; no AWS resource is created by the platform.\n\nLearning objectives\n- Explain cluster endpoints, replicas, and failover; the service boundary, vocabulary, and primary design decisions in your own words.\n- Identify the security, reliability, and cost decisions involved.\n- Verify assumptions with documentation rather than fabricated account data.\n\nPrerequisites\nComplete the earlier lessons in Module 17.\n\nAWS service overview\nAWS services are building blocks with different management boundaries, failure modes, permissions, and pricing. Confirm the current service documentation and Region availability before applying an example.\n\nArchitecture diagram\nrequirements -> identity and network boundary -> AWS service -> logs, alerts, backup, and cleanup owner\n\nConsole walkthrough\nOpen the relevant AWS console only in your own account, confirm the account alias and Region, inspect the read-only overview, and record the setting you intend to verify. Do not share screenshots containing account identifiers or secrets.\n\nAWS CLI example\n```bash\n# Amazon Aurora & Database Scaling — Core Concepts\naws rds describe-db-clusters --max-records 5 --query 'DBClusters[].[DBClusterIdentifier,Engine,Status]'\n# Inspect output only; do not paste credentials or account data here.\n```\nThe command/output is an example. CodeMaster Academy does not execute it, access your AWS account, or display live account data.\n\nIAM permissions required\nUse the narrowest read-only permission needed for local inspection. Prefer a temporary role or approved identity provider. Never paste access keys, session tokens, or root credentials into the website.\n\nHands-on lab\nCreate a paper design or local checklist for cluster endpoints, replicas, and failover; the service boundary, vocabulary, and primary design decisions. Mark the identity, public/private boundary, logging, budget, verification, and cleanup owner. This lab is simulation/read-only and does not provision AWS infrastructure.\n\nExpected results and verification\nYou can explain the design, name the assumptions, identify the evidence needed, and state what would prove the result. Any displayed output is illustrative, not a live result.\n\nSecurity considerations\nUse MFA for privileged access, least privilege, encryption where appropriate, private networking by default, HTTPS, and redacted logs. Do not treat a client-side UI restriction as authorization.\n\nCost considerations\nAWS infrastructure may incur charges. Check current regional pricing, quotas, budgets, and free-tier terms before creating anything; free learning content does not make AWS usage universally free.\n\nCleanup instructions\nNo resource is created by this lesson. If you run an example locally in your account, list what was created, remove it deliberately, verify dependent resources, and review billing after cleanup.\n\nTroubleshooting\nIf a command fails, confirm the selected profile, Region, permission boundary, resource identifiers, service availability, and current AWS documentation. Never solve an AccessDenied error by attaching AdministratorAccess blindly.\n\nExercises\n- Easy: summarize the service boundary and identify one read-only check.\n- Medium: draw the data flow and mark public/private components.\n- Challenge: compare two designs and document security, availability, and cost trade-offs.\n\nQuiz\n1. Should example output be treated as live account data? No; it is illustrative.\n2. What is the safest default for credentials? Temporary, least-privilege access outside this platform.\n3. What must every lab include? Verification, cost warning, and cleanup.\n\nMini project\nWrite a one-page architecture decision record for Aurora Scaling: Core Concepts, including assumptions, controls, estimated cost risks, and a rollback/cleanup plan.\n\nSummary\nYou can now reason about cluster endpoints, replicas, and failover; the service boundary, vocabulary, and primary design decisions without confusing an architecture model with a deployed AWS resource.\n\nNext lesson\nContinue to the next AWS foundation.",
+  "content_file": "lessons/18-aurora-scaling-core-concepts.json",
+  "content_mm": "Aurora Scaling: Core Concepts ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nAurora Scaling ၏ Core Concepts ကို လေ့လာပြီး identity၊ security၊ reliability၊ cost နှင့် cleanup ဆုံးဖြတ်ချက်များကို မှတ်တမ်းတင်ပါ။\n\nAWS resource များကို platform က မဖန်တီးပါ။ Cost နှင့် cleanup ကို အမြဲစစ်ဆေးပါ။",
+  "course_id": "2358692f-930e-4674-893b-e98c83630153",
+  "course_slug": "aws",
+  "description": "Study the service boundary, vocabulary, and primary design decisions for Aurora Scaling. Map the service or architecture boundary, the identity that would be used, the expected evidence, the failure modes, and the cost or cleanup decision before considering a real AWS change.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "23ca8348-f721-4099-af9d-94b13bbd4052",
+  "module_id": "c4a864e8-b34a-48b0-a8fd-cad75280270f",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the security, cost, verification, and cleanup notes.",
+    "id": "6f9f6627-4e92-4f9d-8b0c-cddc754cc0cb",
+    "questions": [
+      {
+        "explanation": "Reviewable evidence should come from an authorized environment and be redacted.",
+        "id": "29e0e5c7-f06c-4471-a12e-0ca16ac3d7ca",
+        "options": [
+          "Documented read-only inspection",
+          "A fabricated account screenshot",
+          "A shared root key"
+        ],
+        "position": 1,
+        "prompt": "Which evidence is appropriate when reviewing cluster endpoints, replicas, and failover; the service boundary, vocabulary, and primary design decisions?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "AWS usage can incur charges; pricing and cleanup must be checked.",
+        "id": "489d839d-3d18-4e37-8f65-dee1f6374ad1",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: free course content makes every AWS resource free.",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Cost and identity guardrails belong before provisioning.",
+        "id": "cde64a92-f36a-4e62-aaed-e0705dfc1d7f",
+        "options": [
+          "Set a budget and understand cleanup",
+          "Paste credentials into the browser",
+          "Skip permissions review"
+        ],
+        "position": 3,
+        "prompt": "What should happen before a chargeable lab?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The platform never executes commands against learner accounts.",
+        "id": "ed6010b0-9930-4954-bcee-ce64cb4b2d5e",
+        "options": [
+          "Only in an explicitly authorized local workflow",
+          "Inside the API worker",
+          "With root credentials"
+        ],
+        "position": 4,
+        "prompt": "Where should untrusted cloud commands run?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Aurora Scaling knowledge check"
+  },
+  "slug": "18-aurora-scaling-core-concepts",
+  "syntax_reference_ids": [],
+  "title": "Aurora Scaling: Core Concepts",
+  "translation": {
+    "english_available": true,
+    "english_length": 4280,
+    "myanmar_available": true,
+    "myanmar_length": 288
+  }
+}

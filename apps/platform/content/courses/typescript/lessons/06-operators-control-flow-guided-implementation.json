@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "type Course = { id: string; title: string };\n\nconst course: Course = { id: '1', title: 'TypeScript' };\nconsole.log(course);",
+      "description": "Read-only TypeScript example with local placeholders; hosted arbitrary runtime execution is disabled.",
+      "filename": "main.ts",
+      "id": "c4f70d38-d326-4c0a-b358-a0addb0736ee",
+      "language": "typescript",
+      "lesson_id": "70e67b64-6759-444e-bb33-876e120a1454",
+      "position": 1,
+      "title": "Operators & Control Flow: Guided implementation — typescript example"
+    },
+    {
+      "code": "Verify strict compiler settings, runtime validation, emitted JavaScript, tests, API authorization, dependencies, and performance evidence.",
+      "description": "Read-only TypeScript example with local placeholders; hosted arbitrary runtime execution is disabled.",
+      "filename": "verification.txt",
+      "id": "3af0a8e4-9d92-41a6-acfb-df48ff760044",
+      "language": "text",
+      "lesson_id": "70e67b64-6759-444e-bb33-876e120a1454",
+      "position": 2,
+      "title": "Operators & Control Flow: Guided implementation — text example"
+    }
+  ],
+  "content_en": "# Operators & Control Flow: Guided implementation\n\n## Introduction\nThis lesson develops a strict, reusable TypeScript implementation for operators & control flow using strict TypeScript and JavaScript runtime boundaries.\n\n## Learning objectives\n- Explain the type-system, compiler, module, framework, or runtime boundary involved.\n- Build a typed example with useful contracts and no unnecessary `any` or unsafe assertion.\n- Verify runtime input, emitted JavaScript, tests, security, and maintainability evidence.\n\n## Prerequisites\nComplete Module 1 and earlier TypeScript lessons. Use a disposable project, pinned compiler/runtime versions, and synthetic data.\n\n## Detailed theory\nA strict, reusable typescript implementation for is reliable only when static contracts, runtime validation, module configuration, emitted JavaScript, dependency versions, and ownership are explicit. TypeScript annotations and interfaces are erased at runtime; JSON, network, user, and database data still need validation. Strict mode improves compile-time evidence but does not replace tests or authorization.\n\n## TypeScript example\n```typescript\ntype Lesson = { id: string; title: string };\n\nfunction summarize(lesson: Lesson): string {\n  return `${lesson.id}: ${lesson.title}`;\n}\n\nconsole.log(summarize({ id: 'ts-1', title: 'Types' }));\n```\n\n## Step-by-step workflow\n1. Define the public type contract and identify what the runtime actually receives.\n2. Enable strict compiler checks and use inference for obvious local values.\n3. Prefer `unknown` at unvalidated boundaries, narrow with guards, and validate schemas before use.\n4. Keep modules small, imports explicit, async errors handled, and API data separate from UI assumptions.\n5. Run `tsc --noEmit`, tests, lint, build, and inspect emitted JavaScript or declarations.\n6. Review secrets, dependencies, authorization, bundle/runtime behavior, performance, and rollback before release.\n\n## Expected result\nThe example should type-check and produce an inspectable deterministic result in an approved local environment. Verify runtime behavior, invalid input, emitted output, and assumptions rather than copying compiler output blindly.\n\n## Common mistakes\n- Using `any` or assertions to silence an error, assuming types validate JSON, or ignoring `strictNullChecks`.\n- Mixing incompatible module/target settings, publishing declarations that do not match JavaScript, or hiding async errors.\n- Trusting client types for authorization, exposing secrets in browser bundles, or using unvalidated data in dangerous sinks.\n- Writing type-level complexity that makes the public API unreadable or slows the compiler without evidence.\n\n## Testing, security, and production\nUse strict mode, schema/runtime validation, focused type tests, behavioral tests, linting, lockfiles, dependency review, safe API boundaries, server-side authorization, source maps policy, bundle checks, and documented migration/rollback evidence. Measure build and runtime performance before optimizing.\n\n## Practical exercise\nDesign an isolated operators & control flow experiment with a type contract, runtime boundary, expected output, invalid-input case, compiler/test command, security control, and limitation.\n\n## Mini project\nBuild a typed TypeScript feature for React, Node.js, or a library with strict configuration, runtime validation, tests, safe API contracts, dependency notes, and a production build report.\n\n## Summary\nYou can now apply a strict, reusable TypeScript implementation for operators & control flow with explicit static, runtime, security, testing, and release boundaries.\n",
+  "content_file": "lessons/06-operators-control-flow-guided-implementation.json",
+  "content_mm": "Operators & Control Flow: Guided implementation\n\nဤသင်ခန်းစာတွင် Operators & Control Flow အတွက် a strict, reusable TypeScript implementation for ကို strict TypeScript ဖြင့် လေ့လာမည်။ Type contract၊ runtime validation၊ compiler check၊ emitted JavaScript၊ test၊ security၊ dependency နှင့် performance ကို သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nDisposable project နှင့် synthetic data ဖြင့် feature တစ်ခုတည်ဆောက်ပြီး invalid input case၊ test command၊ security control နှင့် limitation ထည့်ပါ။",
+  "course_id": "d7136c36-9700-4527-a449-75065f542d29",
+  "course_slug": "typescript",
+  "description": "a strict, reusable TypeScript implementation for operators & control flow",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "70e67b64-6759-444e-bb33-876e120a1454",
+  "module_id": "9d7a607d-36c8-479d-a527-3df84c15a5db",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review static types, runtime validation, compiler behavior, tests, security, and production boundaries.",
+    "id": "7e586559-5788-4325-a787-b204f2dce0ee",
+    "questions": [
+      {
+        "explanation": "Professional TypeScript makes compile-time and runtime boundaries visible.",
+        "id": "5983c3ab-b21b-49cf-8e75-3edbf306641f",
+        "options": [
+          "Static contract, runtime validation, tests, security, owner, and rollback",
+          "Only a successful type-check",
+          "A secret in a public bundle"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping operators & control flow?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Types are erased; external data needs runtime validation.",
+        "id": "555745c7-a2ce-4b6c-87c3-1ff9b58716f7",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a TypeScript annotation validates arbitrary JSON at runtime.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Static and runtime evidence must work together.",
+        "id": "a48d8927-e844-4c57-a4a8-d76c6f55fa66",
+        "options": [
+          "Strict checks, unknown at untrusted boundaries, runtime validation, tests, and reviewed dependencies",
+          "Use any everywhere and skip tests",
+          "Ignore compiler diagnostics"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves TypeScript reliability?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Types alone do not validate network data or authorize actions.",
+        "id": "dc5d7d2d-3e5a-47ca-97d3-a698ff4533d4",
+        "options": [
+          "Validated input/output schemas, safe errors, authorization, and versioned contracts",
+          "Trust client types and expose secrets",
+          "Assertions without runtime checks"
+        ],
+        "position": 4,
+        "prompt": "What should a typed API boundary include?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Operators & Control Flow: Guided implementation knowledge check"
+  },
+  "slug": "06-operators-control-flow-guided-implementation",
+  "syntax_reference_ids": [],
+  "title": "Operators & Control Flow: Guided implementation",
+  "translation": {
+    "english_available": true,
+    "english_length": 3603,
+    "myanmar_available": true,
+    "myanmar_length": 481
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Result:\n    value: str\n\nprint(Result('safe Python example'))",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "main.py",
+      "id": "245e1fff-69b1-4566-8b02-87f5ad958afc",
+      "language": "python",
+      "lesson_id": "502ff63f-f961-47c8-8881-eaacd18ab684",
+      "position": 1,
+      "title": "Imports and Module Names — python example"
+    },
+    {
+      "code": "Verify inputs, return types, normal and error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "verification.txt",
+      "id": "ad8933ae-0c19-40fd-afe8-4de8de6f535a",
+      "language": "text",
+      "lesson_id": "502ff63f-f961-47c8-8881-eaacd18ab684",
+      "position": 2,
+      "title": "Imports and Module Names — text example"
+    },
+    {
+      "code": "Verify inputs, output, error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python verification checklist with synthetic data.",
+      "filename": "verification.txt",
+      "id": "fcc30139-7730-4307-816f-ef198ff2017e",
+      "language": "text",
+      "lesson_id": "502ff63f-f961-47c8-8881-eaacd18ab684",
+      "position": 2,
+      "title": "Imports and Module Names verification"
+    }
+  ],
+  "content_en": "Introduction\nImports and Module Names introduces reuse and namespaces through a deterministic Modern Python 3 example.\n\nLearning objectives\n- Explain reuse and namespaces in your own words.\n- Write readable Python and predict its behavior.\n- Validate inputs and identify the correct failure boundary.\n\nPrerequisites\nComplete the earlier lessons in Module 12.\n\nDetailed theory\nThis lesson explains reuse and namespaces and shows how it supports a reliable Python program. Python's standard library provides strong building blocks, but production code still needs explicit validation, tests, dependency control, and secure handling of files, network data, and credentials.\n\nPython syntax\nUse the Python feature deliberately: reuse and namespaces.\n\nCode example\n```python\nfrom math import sqrt\nprint(sqrt(16))\n```\n\nExpected output\nRun the example locally with Python 3. The example is deterministic where it prints output; filesystem, network, and browser examples require the matching local environment and should be reviewed before execution.\n\nLine-by-line explanation\nThe imports provide only the APIs used by the example. The declarations establish input or state, the central expression performs one focused operation, and the final statement exposes a result. Read the traceback from the exception type to the source line when behavior differs.\n\nCommon mistakes\n- Mixing tabs and spaces or using a variable before assigning it.\n- Mutating shared data unexpectedly or assuming input has the correct type.\n- Catching every exception and hiding the real failure.\n- Opening files, building SQL, or calling APIs without safe boundaries.\n\nBest practices\nUse four-space indentation, type hints where helpful, context managers for resources, parameterized SQL, explicit exception handling, environment-based configuration, tests, and small functions. Never put private credentials in source code.\n\nPractice exercises\n- Easy: reproduce the example and change one input.\n- Medium: validate a bad input and return a useful error.\n- Challenge: refactor the behavior into a tested function with a type hint.\nHints: identify inputs, transformations, outputs, and failure cases first.\nGuided solution: implement the smallest valid function, test the normal path, test an invalid path, then connect it to files or services.\n\nSummary\nYou can now explain reuse and namespaces, write modern Python, predict output, and choose safer boundaries for real programs.\n\nNext lesson\nContinue with the next lesson.\n\nMyanmar explanation\nဒီ lesson တွင် Python feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။\n",
+  "content_file": "lessons/13-imports-and-module-names.json",
+  "content_mm": "Imports and Module Names ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nဒီ lesson တွင် Python feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။",
+  "course_id": "53caa9ca-7dbb-41b0-baeb-0741012cd77a",
+  "course_slug": "python",
+  "description": "the core concepts, data flow, and failure boundaries behind modules & packages",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "502ff63f-f961-47c8-8881-eaacd18ab684",
+  "module_id": "22c2168d-4f52-42b3-a0a3-7b9259e9dbb3",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanations and retry after studying missed concepts.",
+    "id": "c21befd8-ddbb-41c1-a6d6-9960fb19d21d",
+    "questions": [
+      {
+        "explanation": "Clear boundaries and validation make Python programs easier to test and maintain.",
+        "id": "7be97dd9-ada9-4393-85ae-f61b27ef660a",
+        "options": [
+          "Use explicit validation and readable Python",
+          "Catch every error silently",
+          "Put secrets in source code"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports Modules & Packages?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Indentation defines blocks in Python.",
+        "id": "7808b0d5-1985-4b8d-bdbe-61a74a1f669b",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: indentation is part of Python syntax.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Parameterized queries keep values separate from SQL instructions.",
+        "id": "1c7a257e-a731-42dc-a322-c3fa78379f22",
+        "options": [
+          "Use parameterized queries",
+          "Build SQL with string concatenation",
+          "Trust every input"
+        ],
+        "position": 3,
+        "prompt": "Which pattern is recommended for database values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Explicit error handling gives users and maintainers useful information.",
+        "id": "95cae2ab-32a9-4b27-a7a2-00f69f19eccf",
+        "options": [
+          "Handle them explicitly",
+          "Hide every exception",
+          "Ignore the traceback"
+        ],
+        "position": 4,
+        "prompt": "What should a reliable program do with expected failures?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Imports and Module Names knowledge check"
+  },
+  "slug": "13-imports-and-module-names",
+  "syntax_reference_ids": [],
+  "title": "Imports and Module Names",
+  "translation": {
+    "english_available": true,
+    "english_length": 2589,
+    "myanmar_available": true,
+    "myanmar_length": 148
+  }
+}

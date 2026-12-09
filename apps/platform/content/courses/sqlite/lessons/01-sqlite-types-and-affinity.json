@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "CREATE TABLE measurements (\n  value INTEGER,\n  label TEXT,\n  reading REAL\n) STRICT;",
+      "description": "Safe SQLite example for local study; the Academy does not execute student SQL against production PostgreSQL.",
+      "filename": "sql",
+      "id": "25ff8123-9ebe-4341-a4c6-f55372428375",
+      "language": "sql",
+      "lesson_id": "e79a73b1-22aa-4337-bb07-1f0e07d9ef73",
+      "position": 1,
+      "title": "SQLite Types and Affinity query example"
+    },
+    {
+      "code": "Verify SQLite version, pragmas, schema/foreign keys, parameters, results, affected rows, lock behavior, integrity, backup/restore, and permissions.",
+      "description": "Safe SQLite verification checklist.",
+      "filename": "verification.txt",
+      "id": "84abcc46-7221-4c72-a911-31b8f2410ea2",
+      "language": "text",
+      "lesson_id": "e79a73b1-22aa-4337-bb07-1f0e07d9ef73",
+      "position": 2,
+      "title": "SQLite Types and Affinity verification"
+    }
+  ],
+  "content_en": "Introduction\nSQLite Types and Affinity introduces INTEGER, TEXT, REAL, BLOB, NULL, and flexible affinity through safe, dialect-labelled SQLite practice.\n\nLearning objectives\n- Explain INTEGER, TEXT, REAL, BLOB, NULL, and flexible affinity and its embedded database boundary.\n- Write queries and schema changes with parameters, constraints, and verification.\n- Keep experiments isolated from platform PostgreSQL and private database files.\n\nPrerequisites\nComplete Module 1 lesson 4 first.\n\nSQLite architecture diagram\napplication -> sqlite connection -> database file/:memory: -> tables/indexes -> journal/WAL -> result\n\nDetailed theory\nSQLite uses dynamic typing with column affinity, while STRICT tables can enforce more predictable storage classes. INTEGER PRIMARY KEY has special rowid behavior. Validate application input, use constraints, and test conversions; do not assume a type declaration provides all business validation.\n\nSQLite example (sql; SQLite syntax)\nCREATE TABLE measurements (\n  value INTEGER,\n  label TEXT,\n  reading REAL\n) STRICT;\n\nExpected query output\nExact rows, affinity conversions, pragma values, and error wording vary by SQLite version and client. Verify schema, values, affected rows, transaction state, and integrity.\n\nStep-by-step implementation\n1. Use an isolated :memory: database or disposable local file.\n2. Inspect schema and enable required connection settings such as foreign_keys.\n3. Use parameters, explicit columns, constraints, bounded result sets, and precise predicates.\n4. Test empty, invalid, rollback, lock, and restore cases.\n5. Reset disposable state and document backup/cleanup before changing files.\n\nInteractive visualizer\nUse the SQLite playground, schema designer, query visualizer, index lab, transaction lab, ERD designer, and guided labs. They are deterministic simulations and never execute student SQL against platform PostgreSQL.\n\nCommon SQLite errors\n- Foreign keys silently not enforced because the connection pragma was not enabled.\n- Type affinity conversion differs from a server database expectation.\n- `database is locked` during concurrent writes.\n- Unsupported ALTER TABLE or dialect-specific syntax.\n- UPDATE/DELETE without a precise predicate.\n\nTroubleshooting\nCheck SQLite version, connection pragmas, file permissions, journal mode, busy timeout, schema, parameters, indexes, transaction state, and `PRAGMA integrity_check`. Reset the simulator when its state is unclear.\n\nBest practices\n- Use parameterized queries, constraints, foreign keys, strict tables where appropriate, least file permissions, WAL with a tested backup plan, migrations, bounded queries, and integrity checks.\n- Keep secrets server-side and do not replace the platform PostgreSQL source of truth with a course practice database.\n\nSecurity considerations\nThe Academy uses isolated sample data and deterministic SQLite simulations. It does not run arbitrary student SQL against platform PostgreSQL, open private files, expose credentials, or provide unrestricted server-side query execution.\n\nHands-on exercise\nChoose types and constraints for a local settings table; explain when STRICT is useful.\n\nQuiz\nSQLite data type behavior ကို ဘယ်လိုထိန်းသင့်သနည်း?\nOptions: Affinity plus constraints and application validation | Assume every value is strongly typed automatically | Skip tests\nCorrect answer: Affinity plus constraints and application validation\nExplanation: SQLite typing needs explicit constraints and verification.\n\nMini project\nBuild an isolated SQLite course catalog with STRICT or documented affinity choices, keys, foreign keys, a JOIN report, a transaction, integrity check, backup note, and reset plan.\n\nSummary\nYou can now reason about INTEGER, TEXT, REAL, BLOB, NULL, and flexible affinity with file, schema, query, transaction, security, and recovery boundaries in view.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nSQLite တွင် dynamic typing နှင့် type affinity ရှိပြီး STRICT table ကပိုတိကျသော storage behavior ကိုပေးသည်။\n",
+  "content_file": "lessons/01-sqlite-types-and-affinity.json",
+  "content_mm": "SQLite Types and Affinity\n\nSQLite တွင် dynamic typing နှင့် type affinity ရှိပြီး STRICT table ကပိုတိကျသော storage behavior ကိုပေးသည်။\n\nလေ့ကျင့်ခန်း\nChoose types and constraints for a local settings table; explain when STRICT is useful.",
+  "course_id": "b9dcfc91-d3a8-4614-86cf-1b1bca26b0ea",
+  "course_slug": "sqlite",
+  "description": "INTEGER, TEXT, REAL, BLOB, NULL, and flexible affinity",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "e79a73b1-22aa-4337-bb07-1f0e07d9ef73",
+  "module_id": "3b69d94d-0733-4bf8-bc90-b6ba40f45fc4",
+  "order_index": 5,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review SQLite file boundaries, affinity, schema, joins, transactions, WAL, security, and cleanup before retrying.",
+    "id": "fc795fb4-9dd4-4dff-8f25-39cf268686a0",
+    "questions": [
+      {
+        "explanation": "SQLite typing needs explicit constraints and verification.",
+        "id": "e50c5ab8-08cf-4c4e-a5dd-fd441a922f8e",
+        "options": [
+          "Affinity plus constraints and application validation",
+          "Assume every value is strongly typed automatically",
+          "Skip tests"
+        ],
+        "position": 1,
+        "prompt": "SQLite data type behavior ကို ဘယ်လိုထိန်းသင့်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Practice must use isolated SQLite memory or disposable files.",
+        "id": "4816f50d-580b-415f-854e-e8261a7cbb29",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: SQLite practice should use the platform PostgreSQL database.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Safe database work combines query and operational controls.",
+        "id": "d7a2fc8e-f9cf-45ef-8123-9770cda1034a",
+        "options": [
+          "Parameters, constraints, scoped access, and isolated execution",
+          "A filename alone",
+          "A public database URL"
+        ],
+        "position": 3,
+        "prompt": "What protects a SQLite query boundary?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "SQLite systems need reproducible, secure, correct, and recoverable evidence.",
+        "id": "da3656bc-b02a-416e-b49b-fb4d8ef849fc",
+        "options": [
+          "Schema/pragma checks, tests, integrity, backup/restore, secure files, and recovery evidence",
+          "Only a copied query",
+          "A database file committed with secrets"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional SQLite workflow?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "SQLite Types and Affinity knowledge check"
+  },
+  "slug": "01-sqlite-types-and-affinity",
+  "syntax_reference_ids": [],
+  "title": "SQLite Types and Affinity",
+  "translation": {
+    "english_available": true,
+    "english_length": 4018,
+    "myanmar_available": true,
+    "myanmar_length": 236
+  }
+}

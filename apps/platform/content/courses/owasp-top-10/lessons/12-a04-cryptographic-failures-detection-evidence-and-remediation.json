@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "# Store only a password hash; load keys from a secret manager.\nif verify_password(password, stored_hash): issue_rotated_session()",
+      "description": "Defensive, authorized security example using synthetic data and placeholders.",
+      "filename": "secure_auth.py",
+      "id": "06c763cb-9afb-4ddb-828d-e82f6399334b",
+      "language": "python",
+      "lesson_id": "1c81efa1-95bb-4656-b3ec-7207f886c314",
+      "position": 1,
+      "title": "A04 Cryptographic Failures: Detection, evidence, and remediation — python example"
+    },
+    {
+      "code": "Confirm scope, authorization, synthetic data, redacted evidence, remediation, retest, owner, and recovery.",
+      "description": "Defensive, authorized security example using synthetic data and placeholders.",
+      "filename": "evidence-checklist.txt",
+      "id": "e6d7b964-6927-444f-a70d-27b1e36a50b9",
+      "language": "text",
+      "lesson_id": "1c81efa1-95bb-4656-b3ec-7207f886c314",
+      "position": 2,
+      "title": "A04 Cryptographic Failures: Detection, evidence, and remediation — text example"
+    }
+  ],
+  "content_en": "# A04 Cryptographic Failures: Detection, evidence, and remediation\n\n## Introduction\nThis lesson covers risk evidence, logging, verification, and remediation for a04 cryptographic failures within an authorized defensive learning scope.\n\n## Learning objectives\n- Identify assets, actors, entry points, trust boundaries, root cause, impact, and controls.\n- Implement or review a server-side defense with safe errors and regression evidence.\n- Separate confirmed evidence from assumptions and document residual risk and recovery.\n\n## Scope and official reference\nUse OWASP Top 10:2025 as an awareness reference: https://top10.owasp.org/2025/ . Compare historical category names carefully and apply the category to the application's actual context. Test only systems you own or have explicit permission to assess.\n\n## Detailed theory\nSecurity work connects an asset and abuse case to a control, telemetry, owner, and recovery path. Browser controls are user-controlled hints; the server must validate input, derive identity, authorize the action and resource, protect secrets, and return a safe response. A scanner finding is a lead that needs confirmation, impact analysis, remediation, and retesting.\n\n## Threat model\nasset -> actor/abuse case -> entry point -> trust boundary -> control -> evidence -> response/recovery\n\n## Defensive example\n```python\n# Store only a password hash; load keys from a secret manager.\nif verify_password(password, stored_hash): issue_rotated_session()\n```\n\n## Step-by-step secure workflow\n1. Confirm system, data, test window, contact, and authorization scope.\n2. Use synthetic data and reproduce only in an isolated approved environment.\n3. Validate inputs, enforce server-side authorization, and apply least privilege.\n4. Record redacted evidence, status codes, logs, dependency versions, and affected scope.\n5. Fix the root cause, add a regression test, retest, and document residual risk and rollback.\n\n## Root cause, risk, and impact\nDescribe the design or implementation decision that permits the weakness. Assess likelihood, exposure, and impact such as unauthorized access, integrity loss, privacy harm, availability impact, or recovery cost. Avoid claiming severity without evidence and context.\n\n## Detection and remediation\nUse focused security tests, structured redacted events, dependency and configuration checks, code review, alert thresholds, and recovery drills. Keep credentials and exploit payloads out of logs, examples, and reports. Remediation must be verified on the server boundary and related endpoints.\n\n## Common mistakes\n- Treating a hidden UI button, CORS setting, or client validation as authorization.\n- Testing public or third-party systems without written permission.\n- Collecting real credentials or personal data in a lab.\n- Publishing unverified findings or exploit details without responsible disclosure.\n- Assuming a clean scanner result proves the application is secure.\n\n## Practical exercise\nCreate a defensive review for a04 cryptographic failures using an approved synthetic target. Record asset, abuse case, trust boundary, root cause, impact, server-side control, test case, redacted evidence, owner, residual risk, and recovery step.\n\n## Mini project\nReview a local course API and produce a remediation report with authorization tests, input validation tests, secure configuration checks, dependency evidence, logging and alerting rules, and a retest result. Do not connect private production data.\n\n## Security ethics and safety\nThe Academy does not scan live targets, collect credentials, execute arbitrary code, or provide an unrestricted attack proxy. Stop when authorization or scope is unclear and use responsible disclosure for confirmed issues.\n\n## Summary\nYou can now analyze a04 cryptographic failures through root cause, risk, impact, prevention, detection, remediation, and recovery evidence.\n",
+  "content_file": "lessons/12-a04-cryptographic-failures-detection-evidence-and-remediation.json",
+  "content_mm": "A04 Cryptographic Failures: Detection, evidence, and remediation\n\nဤသင်ခန်းစာတွင် A04 Cryptographic Failures အတွက် risk evidence, logging, verification, and remediation for ကို defensive security scope ဖြင့် လေ့လာမည်။ Asset၊ abuse case၊ trust boundary၊ root cause၊ impact၊ server-side control၊ evidence နှင့် recovery ကို ချိတ်ဆက်စဉ်းစားပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nခွင့်ပြုချက်ရှိသော synthetic target ကိုသာ အသုံးပြုပြီး remediation report တစ်ခုရေးပါ။ Authorization test၊ input validation၊ redacted evidence နှင့် retest result ထည့်ပါ။\n\nAcademy သည် live target များကို scan မလုပ်ပါ၊ credential မစုဆောင်းပါ၊ arbitrary code မ execute လုပ်ပါ။",
+  "course_id": "a31de619-f918-44f5-b50a-70a8a33d0468",
+  "course_slug": "owasp-top-10",
+  "description": "risk evidence, logging, verification, and remediation for a04 cryptographic failures",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "1c81efa1-95bb-4656-b3ec-7207f886c314",
+  "module_id": "c23cef03-c1d3-420c-80c6-f4c9cb2c6098",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review scope, trust boundaries, server-side controls, evidence, remediation, and responsible disclosure.",
+    "id": "124b348f-1cda-49ec-ab33-4c518a8d08b9",
+    "questions": [
+      {
+        "explanation": "Defensive security work starts with scope and safety boundaries.",
+        "id": "84ccdd0e-e826-4f46-823d-4bf64717e5b0",
+        "options": [
+          "Authorized scope, assets, assumptions, evidence, and recovery",
+          "A production credential",
+          "An unknown public target"
+        ],
+        "position": 1,
+        "prompt": "What should be defined before testing a04 cryptographic failures?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authorization must be enforced server-side for the action and resource.",
+        "id": "101288a7-54d8-4716-85d7-2504f62fa52b",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden client button is sufficient authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "A finding needs evidence, remediation, verification, and responsible handling.",
+        "id": "9f5378a9-1f65-40ea-a690-b5edbeb978ed",
+        "options": [
+          "Confirm evidence, fix the root cause, add a regression test, and retest",
+          "Publish an unverified exploit immediately",
+          "Collect real user passwords"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves a security finding?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Logs should support investigation without creating a new data leak.",
+        "id": "b41a3162-df6b-4d02-9832-aff705b36c8f",
+        "options": [
+          "Passwords, tokens, secrets, and unnecessary personal data",
+          "Redacted request IDs",
+          "Event category and timestamp"
+        ],
+        "position": 4,
+        "prompt": "What data should security logs avoid exposing?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "A04 Cryptographic Failures: Detection, evidence, and remediation knowledge check"
+  },
+  "slug": "12-a04-cryptographic-failures-detection-evidence-and-remediation",
+  "syntax_reference_ids": [],
+  "title": "A04 Cryptographic Failures: Detection, evidence, and remediation",
+  "translation": {
+    "english_available": true,
+    "english_length": 3879,
+    "myanmar_available": true,
+    "myanmar_length": 634
+  }
+}

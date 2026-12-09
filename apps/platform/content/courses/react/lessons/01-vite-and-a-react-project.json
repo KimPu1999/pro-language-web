@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "npm create vite@latest react-learning -- --template react-ts\ncd react-learning\nnpm install\nnpm run dev",
+      "description": "Safe React example for local study; the Academy does not evaluate arbitrary JSX/TSX.",
+      "filename": "bash",
+      "id": "14254934-11a8-4801-9117-330636b6f1c4",
+      "language": "bash",
+      "lesson_id": "c7e9603f-f742-4e29-8b96-98ebcb7a197e",
+      "position": 1,
+      "title": "Vite and a React Project example"
+    },
+    {
+      "code": "Verify component state, accessibility, API authorization, privacy, performance, and rollback evidence.",
+      "description": "Safe React verification checklist.",
+      "filename": "verification.txt",
+      "id": "b0207277-f87f-441a-92b1-ce47362cf149",
+      "language": "text",
+      "lesson_id": "c7e9603f-f742-4e29-8b96-98ebcb7a197e",
+      "position": 2,
+      "title": "Vite and a React Project verification"
+    }
+  ],
+  "content_en": "Introduction\nVite and a React Project introduces modern local setup, scripts, modules, and reproducible frontend tooling through a safe React UI workflow.\n\nLearning objectives\n- Explain modern local setup, scripts, modules, and reproducible frontend tooling and its role in a React application.\n- Use typed components, explicit state, accessible UI, and predictable data flow.\n- Separate browser interaction from server-side authorization and private data.\n\nPrerequisites\nComplete Module 1 lesson 1 first.\n\nReact architecture diagram\nroute -> component tree -> props/state -> event -> render -> API boundary -> server authorization\n\nDetailed theory\nVite provides a fast development server and build tool for a React project. Keep dependencies in a lockfile, use environment variables deliberately, and do not put private API keys in browser bundles.\n\nJSX/TSX example (bash)\nnpm create vite@latest react-learning -- --template react-ts\ncd react-learning\nnpm install\nnpm run dev\n\nComponent structure\nAppShell -> DashboardPage -> CourseList -> CourseCard -> ResumeButton\n\nExpected UI output\nVerify semantic markup, keyboard interaction, loading/error/empty states, and responsive layout. Exact API data depends on the authenticated response and must be runtime-validated.\n\nStep-by-step implementation\n1. Define the component and prop contract.\n2. Keep state at the smallest owner that needs it.\n3. Render explicit loading, error, empty, and success states.\n4. Validate API data and keep protected decisions server-side.\n5. Run lint, typecheck, tests, and a production build.\n\nInteractive visualizer\nUse the React visualizer to step through component tree, props, state, effects, and rendering. It is a conceptual simulation and does not evaluate arbitrary student code.\n\nCommon errors\n- Mutating props or arrays instead of creating new state.\n- Using array index as a key for reordered data.\n- Missing effect dependencies or creating unnecessary effects.\n- Treating a hidden button or route guard as authorization.\n\nTroubleshooting\nCheck component props, state transitions, browser console, network response shape, effect dependencies, key stability, TypeScript errors, and the smallest reproducible component. Keep secrets out of public environment variables.\n\nBest practices\n- Prefer semantic HTML, typed props, small components, explicit states, stable keys, focused hooks, accessible labels, and measured memoization.\n- Use a server-authorized API, validate untrusted JSON, handle errors deliberately, and test user-visible behavior.\n\nSecurity considerations\nThe Academy playground uses predefined examples and simulated previews. It does not evaluate arbitrary JSX/TSX in the privileged platform context, expose cookies or internal APIs, or provide secrets. Frontend guards never replace server-side authorization.\n\nHands-on exercise\nCreate a disposable React TypeScript project and identify its entry point, component directory, assets, and test boundary.\n\nQuiz\nReact project ကို run ရန် ဘာက အဓိကဖြစ်သနည်း?\nOptions: A documented package script and entry point | A database password | A hidden URL\nCorrect answer: A documented package script and entry point\nExplanation: The project scripts and entry module define the local workflow.\n\nMini project\nBuild an accessible typed course dashboard with a component tree, search control, local state, explicit data states, secure API boundary, and tests. Keep protected actions authorized by the server.\n\nSummary\nYou can now reason about modern local setup, scripts, modules, and reproducible frontend tooling using component, state, rendering, accessibility, and security boundaries.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nVite သည် React project အတွက် development server နှင့် build tool ပေးသည်။ Dependency lockfile သုံးပြီး private API key ကို browser bundle ထဲမထည့်ပါနှင့်။\n",
+  "content_file": "lessons/01-vite-and-a-react-project.json",
+  "content_mm": "Vite and a React Project\n\nVite သည် React project အတွက် development server နှင့် build tool ပေးသည်။ Dependency lockfile သုံးပြီး private API key ကို browser bundle ထဲမထည့်ပါနှင့်။\n\nလေ့ကျင့်ခန်း\nCreate a disposable React TypeScript project and identify its entry point, component directory, assets, and test boundary.",
+  "course_id": "55eb6c6b-c09b-4179-8fd1-8bdfeebebb63",
+  "course_slug": "react",
+  "description": "modern local setup, scripts, modules, and reproducible frontend tooling",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "c7e9603f-f742-4e29-8b96-98ebcb7a197e",
+  "module_id": "68cbdcfe-0fa4-47b5-8387-298690d2a90b",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review component contracts, state ownership, rendering, accessibility, and server boundaries before retrying.",
+    "id": "ec63e456-779d-4173-ba26-543e0ff52496",
+    "questions": [
+      {
+        "explanation": "The project scripts and entry module define the local workflow.",
+        "id": "5038a609-74cf-4a0a-ac25-a46fadf38f30",
+        "options": [
+          "A documented package script and entry point",
+          "A database password",
+          "A hidden URL"
+        ],
+        "position": 1,
+        "prompt": "React project ကို run ရန် ဘာက အဓိကဖြစ်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The playground uses predefined examples and simulated previews.",
+        "id": "09938a99-e06d-4d15-ad49-b98493c1176e",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy evaluates arbitrary student JSX/TSX in the production application context.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Frontend UX controls do not replace server authorization.",
+        "id": "eca9e043-2d03-4488-8292-ac50a03ff2ba",
+        "options": [
+          "Server-side authorization and user-scoped API data",
+          "A hidden button",
+          "A public environment variable"
+        ],
+        "position": 3,
+        "prompt": "Which boundary protects a private course action?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "React releases need reproducible, secure, accessible, and observable evidence.",
+        "id": "85f9202b-d7bc-48ca-9eb1-a3b5f144b501",
+        "options": [
+          "Tests, accessibility checks, secure configuration, monitoring, and rollback evidence",
+          "Only a screenshot",
+          "A credential committed to source"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional React release?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Vite and a React Project knowledge check"
+  },
+  "slug": "01-vite-and-a-react-project",
+  "syntax_reference_ids": [],
+  "title": "Vite and a React Project",
+  "translation": {
+    "english_available": true,
+    "english_length": 3855,
+    "myanmar_available": true,
+    "myanmar_length": 315
+  }
+}

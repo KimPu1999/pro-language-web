@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "Checklist:\n- Test keyboard and empty states.\n- Confirm untrusted values render as text.\n- Verify success and failure behavior.",
+      "description": "Beginner explanation: start with one selector and one visible result. The ready handler runs after the document can be queried; text() inserts a value as text instead of interpreting it as HTML. Expected result: the selected element changes safely. Practice: alter the selector and test an empty collection.",
+      "filename": "verification.txt",
+      "id": "f8c66644-41b9-44e8-bd75-cc7fe101d9c5",
+      "language": "text",
+      "lesson_id": "e3383670-57e6-4f58-adf6-b5bc79a8857e",
+      "position": 1,
+      "title": "Promises & Deferred: Security and testing — Beginner"
+    },
+    {
+      "code": "$(function () {\n  $(\"#demo\").trigger(\"focus\");\n});",
+      "description": "Intermediate explanation: use a stable data boundary, a small traversal, and a namespaced handler. This keeps dynamic UI behavior testable and makes cleanup explicit. Expected result: repeated initialization does not duplicate events. Practice: add keyboard support and an empty state.",
+      "filename": "practice.js",
+      "id": "e2cf8440-2ca8-4bcb-8623-1a6a675f5814",
+      "language": "jquery",
+      "lesson_id": "e3383670-57e6-4f58-adf6-b5bc79a8857e",
+      "position": 2,
+      "title": "Promises & Deferred: Security and testing — Intermediate"
+    },
+    {
+      "code": "$(function () {\n  const $root = $(\"[data-course-root]\");\n  $root.off(\"click.jqueryCourse\").on(\"click.jqueryCourse\", \"[data-action='load']\", function () {\n    const $status = $root.find(\"[data-status]\").text(\"Loading…\");\n    $.ajax({ url: \"/api/courses\", method: \"GET\" })\n      .done(function (data) { $status.text(\"Loaded \" + (data.items || []).length + \" courses\"); })\n      .fail(function () { $status.text(\"Unable to load courses\"); });\n  });\n});",
+      "description": "Advanced explanation: compose the jQuery behavior with loading, success, failure, accessibility, security, and cleanup states. Validate response data, render untrusted values with text(), and protect state-changing requests server-side. Expected result: predictable behavior under slow, empty, and failed requests. Practice: add a reduced-motion branch and an automated browser test.",
+      "filename": "advanced.js",
+      "id": "c5445f88-242e-42f4-9b2b-3a4de69c91c9",
+      "language": "jquery",
+      "lesson_id": "e3383670-57e6-4f58-adf6-b5bc79a8857e",
+      "position": 3,
+      "title": "Promises & Deferred: Security and testing — Advanced"
+    }
+  ],
+  "content_en": "Introduction\nPromises & Deferred: Security and testing introduces promises & deferred through security and testing with modern jQuery 4.x syntax and a compatibility note for maintained jQuery 3.x applications.\n\nLearning objectives\n- Explain promises & deferred through security and testing and identify the browser boundary involved.\n- Read and write jQuery with safe text handling, accessible state, and predictable cleanup.\n- Compare the jQuery approach with the underlying browser API when choosing an implementation.\n\nPrerequisites\nComplete the earlier lessons in Module 16.\n\nDetailed theory\nThis applied lesson connects promises & deferred with security and testing. Keep untrusted values as text, protect state-changing requests, and verify both behavior and failure paths. Start with a small fixture, inspect the DOM and network states, then test an empty or repeated interaction before integrating it into a larger page.\n\njQuery syntax\n$(function () { /* initialize, update, and clean up one component */ });\n\nHTML/CSS/JavaScript example\n```javascript\n$(\"#message\").text(serverMessage);\n// Assert the text, loading state, and failed request in a browser test.\n```\n\nExpected result\nThe example updates only the intended element or reports the documented local state. Use a real browser page with the pinned, reviewed jQuery version to observe the interaction.\n\nLive preview\nHosted arbitrary JavaScript execution is disabled until an isolated preview is configured and verified. Copy the example into a local test page using a pinned jQuery build; never load unknown scripts or put secrets in browser code.\n\nLine-by-line explanation\nThe selector identifies a small DOM boundary. The jQuery method performs one focused operation, and the event or callback controls when it runs. Read the DOM state after each line and verify the result with browser developer tools.\n\nVanilla JavaScript comparison\nThe equivalent browser API may use querySelector, addEventListener, classList, textContent, fetch, or closest. jQuery is useful in existing applications and WordPress themes; choose native APIs for new code when they provide the same clarity without adding a dependency.\n\nCommon mistakes\n- Running initialization before the document exists.\n- Using html() with untrusted input instead of text().\n- Binding the same handler repeatedly after partial page updates.\n- Relying on fragile selectors or ignoring empty collections.\n- Treating jQuery 3.x compatibility as automatic without migration testing.\n\nSecurity considerations\nValidate server responses, use text() for untrusted strings, protect state-changing requests with server-side CSRF controls, avoid secrets in browser code, and keep preview execution out of the parent application.\n\nBest practices\nPin and audit the jQuery version, use namespaced handlers, support keyboard interaction, honor prefers-reduced-motion, handle AJAX failures, clean up handlers, and document browser compatibility.\n\nPractice exercises\n- Easy: reproduce the example and change one selector.\n- Medium: add an empty-state message and keyboard support.\n- Challenge: implement the same behavior with a native browser API and compare trade-offs.\nHints: identify the DOM boundary, input trust level, event lifecycle, and failure state before coding.\nGuided solution: start with one element, test missing elements, then add repeated and keyboard interactions.\n\nQuiz\n1. Which method is safer for untrusted text? text().\n2. True or false: jQuery should be loaded from an unknown unpinned URL. False.\n3. What should AJAX code handle? Success, failure, timeout, and loading states.\n4. Why compare vanilla APIs? To choose the smallest clear dependency for the project.\n\nSummary\nYou can now explain promises & deferred through security and testing, apply safe jQuery patterns, and compare them with native browser APIs.\n\nNext lesson\nContinue to the next lesson or project.\n",
+  "content_file": "lessons/16-promises-deferred-security-and-testing.json",
+  "content_mm": "Promises & Deferred: Security and testing ကို လက်တွေ့လေ့လာနိုင်ပါသည်။\n\nPromises & Deferred အတွင်း Security and testing ကို လက်တွေ့အသုံးချပြီး empty state၊ error state နှင့် accessibility ကို စစ်ဆေးပါမည်။",
+  "course_id": "7c55cbc9-0b91-4804-b6df-3ecb545baca6",
+  "course_slug": "jquery",
+  "description": "This applied lesson connects promises & deferred with security and testing. Keep untrusted values as text, protect state-changing requests, and verify both behavior and failure paths. Start with a small fixture, inspect the DOM and network states, then test an empty or repeated interaction before integrating it into a larger page.",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "e3383670-57e6-4f58-adf6-b5bc79a8857e",
+  "module_id": "38a24304-ecd9-4406-b571-d663ec3f63c1",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanation and retry after studying missed concepts.",
+    "id": "a5c6e8d3-9b06-4089-a469-59804134f1ef",
+    "questions": [
+      {
+        "explanation": "Small boundaries are easier to test, clean up, and make accessible.",
+        "id": "a7e307a3-95a4-43ff-bf4a-8f1e0c3741f8",
+        "options": [
+          "Small selectors and explicit states",
+          "Global handlers everywhere",
+          "Unknown library versions"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports Promises & Deferred: Security and testing?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "text() does not interpret the value as HTML markup.",
+        "id": "24ca02b8-2571-4356-b3c5-8987185b71d1",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: text() is preferred for untrusted user text.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Network and server failures are normal application states.",
+        "id": "2b27aedc-f619-44c3-a218-ac82a3f60d89",
+        "options": [
+          "Success and failure states",
+          "Only success",
+          "Passwords in browser source"
+        ],
+        "position": 3,
+        "prompt": "What must AJAX code handle?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Pinning makes behavior and security reviewable.",
+        "id": "40f66df3-b752-447e-b4d6-bf388b4ebdf2",
+        "options": [
+          "The jQuery version and dependencies",
+          "Any URL without a checksum",
+          "Nothing"
+        ],
+        "position": 4,
+        "prompt": "What should be pinned and reviewed?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Promises & Deferred: Security and testing knowledge check"
+  },
+  "slug": "16-promises-deferred-security-and-testing",
+  "syntax_reference_ids": [],
+  "title": "Promises & Deferred: Security and testing",
+  "translation": {
+    "english_available": true,
+    "english_length": 3897,
+    "myanmar_available": true,
+    "myanmar_length": 203
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "def solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))",
+      "description": "Runnable read-only example. Expected output: [1, 2, 3]",
+      "filename": "example_1.py",
+      "id": "db87cfe2-2567-4b4f-aa85-516cba92224a",
+      "language": "python",
+      "lesson_id": "f3ce95c7-4ce0-4969-9ea2-5ccb77f71475",
+      "position": 1,
+      "title": "Geometry Primitives: Worked Implementation — primary implementation"
+    },
+    {
+      "code": "values = []\nprint('empty input ->', values)",
+      "description": "Runnable read-only example. Expected output: empty input -> []",
+      "filename": "example_2.py",
+      "id": "fa082ed4-e3ed-486b-b1d9-20f04d672f0d",
+      "language": "python",
+      "lesson_id": "f3ce95c7-4ce0-4969-9ea2-5ccb77f71475",
+      "position": 2,
+      "title": "Geometry Primitives: Worked Implementation — edge case"
+    },
+    {
+      "code": "n = 1000\nprint('state transitions are bounded by n =', n)",
+      "description": "Runnable read-only example. Expected output: state transitions are bounded by n = 1000",
+      "filename": "example_3.py",
+      "id": "f99116f2-3ff3-4952-9a6e-21e63ee78397",
+      "language": "python",
+      "lesson_id": "f3ce95c7-4ce0-4969-9ea2-5ccb77f71475",
+      "position": 3,
+      "title": "Geometry Primitives: Worked Implementation — complexity check"
+    }
+  ],
+  "content_en": "Introduction\nGeometry Primitives: Worked Implementation introduces orientation and intersections; translate the idea into a testable Python implementation through a deterministic algorithm trace.\n\nLearning objectives\n- State the problem, inputs, outputs, constraints, and correctness condition.\n- Write pseudocode and preserve an invariant while implementing orientation and intersections; translate the idea into a testable Python implementation.\n- Explain correctness, edge cases, and time and space complexity.\n\nPrerequisites\nComplete Module 32 and the preceding lesson in this module.\n\nProblem statement\nGiven a valid input and the stated constraints, apply orientation and intersections; translate the idea into a testable Python implementation and return a result without changing the contract.\n\nInput and output examples\nInput: [5, 1, 4, 2], target=4\nOutput: a valid index or ordered result.\n\nConstraints\nState input size, ordering, duplicate behavior, numeric range, and whether mutation is allowed before implementation.\n\nComplete theory\nFor Geometry Primitives, translate the idea into a testable Python implementation. Start with the contract and constraint range, identify the state that changes, and choose a representation that makes the invariant visible. Compare the baseline with the optimized approach before claiming a complexity improvement.\n\nPseudocode\n```text\nread input and constraints\ninitialize state and invariant\nrepeat while the search/work condition holds\n  apply one valid transition\nreturn the postcondition\n```\n\nFlowchart\n`start -> validate assumptions -> process one state -> condition? -> next state / return -> end`\n\nInteractive visualization\nUse `/courses/algorithms/visualizer` to step through deterministic search and sorting traces. The visual state represents the actual values and operation counters; it is not a decorative animation.\n\nWorking implementations\n```python\ndef solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))\n```\n\nExpected output\nThe sample produces deterministic output. Run equivalent examples locally with the documented compiler or interpreter; hosted arbitrary execution is disabled.\n\nLine-by-line explanation\nThe input establishes the state, each loop transition reduces or advances the remaining work, and the return value satisfies the postcondition. Check the first, last, empty, duplicate, and already-solved cases.\n\nCorrectness explanation\nThe invariant is true before the first iteration, preserved by every transition, and strong enough at termination to prove the result. If the algorithm uses recursion, prove the base case and that each call moves toward it.\n\nTime complexity\nState best, average, and worst cases separately. Use O notation for growth, identify amortized assumptions, and do not call an average-case bound a guaranteed worst-case bound.\n\nSpace complexity\nReport auxiliary memory separately from input storage, including recursion depth, queues, temporary arrays, and graph metadata.\n\nEdge cases\nEmpty input, one element, duplicate values, already sorted input, reverse order, missing target, maximum constraint, and invalid assumptions must be tested explicitly.\n\nCommon mistakes\n- Applying binary search to unsorted data.\n- Using a loop without a progress or termination argument.\n- Ignoring integer overflow or midpoint calculation in C/C++.\n- Reporting only a typical case and omitting worst-case behavior.\n\nBest practices\nKeep pseudocode and implementation aligned, use bounds checks, test a trusted reference, document stability and mutation, and make complexity assumptions visible.\n\nSecurity considerations\nThe platform displays read-only code. It does not compile or execute arbitrary C/C++/Python/Java in FastAPI workers and does not expose hidden answers in the client bundle.\n\nPractice exercises\n- Easy: trace the algorithm on a three-element input.\n- Medium: add an empty and duplicate case with a written invariant.\n- Challenge: implement the same contract in two supported languages and compare complexity.\nHint: write the postcondition before optimizing.\nGuided solution: formalize -> trace -> implement -> prove -> test -> measure.\n\nQuiz\n1. What should be written before code? Problem contract, constraints, and invariant.\n2. True or false: average-case O(n) is automatically worst-case O(n). False.\n3. What does a correctness proof establish? That the implementation satisfies the stated contract.\n4. What is unsafe without an isolated runner? Executing arbitrary student code.\n\nSummary\nYou can now explain orientation and intersections; translate the idea into a testable Python implementation, trace its real state transitions, and justify correctness and complexity.\n\nNext lesson\nGeometry Primitives: Correctness and Complexity\n",
+  "content_file": "lessons/33-geometry-primitives-worked-implementation.json",
+  "content_mm": "Geometry Primitives: Worked Implementation သည် orientation and intersections; translate the idea into a testable Python implementation ကို algorithm design အဖြစ် လေ့လာသည့် lesson ဖြစ်သည်။\n\nGeometry Primitives ၏ Worked Implementation တွင် orientation and intersections ကို contract၊ invariant၊ correctness၊ complexity နှင့် edge case များဖြင့် လေ့လာပါမည်။\n\n```python\ndef solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))\n```\n\nမျှော်မှန်း output: [1, 2, 3]",
+  "course_id": "05078316-e071-4821-b8f8-e1a5614c4993",
+  "course_slug": "algorithms",
+  "description": "For Geometry Primitives, translate the idea into a testable Python implementation. Start with the contract and constraint range, identify the state that changes, and choose a representation that makes the invariant visible. Compare the baseline with the optimized approach before claiming a complexity improvement.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement orientation and intersections; translate the idea into a testable Python implementation; include a contract, invariant, correctness note, complexity analysis, and boundary tests.",
+      "description_mm": "Geometry Primitives ၏ Worked Implementation တွင် orientation and intersections ကို contract၊ invariant၊ correctness၊ complexity နှင့် edge case များဖြင့် လေ့လာပါမည်။ contract၊ invariant၊ correctness၊ complexity နှင့် boundary test များ ထည့်ပါ။",
+      "difficulty": "advanced",
+      "id": "6effab4e-966e-419d-87b5-083cd4586042",
+      "language": "python",
+      "lesson_id": "f3ce95c7-4ce0-4969-9ea2-5ccb77f71475",
+      "slug": "algorithms-m33-2-geometry-primitives-worked-implementation",
+      "starter_code": "def solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))",
+      "tests": [],
+      "title": "Geometry Primitives: Worked Implementation lab"
+    }
+  ],
+  "id": "f3ce95c7-4ce0-4969-9ea2-5ccb77f71475",
+  "module_id": "fdcb3bc2-cc29-408b-98cd-d41fd6c25468",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the contract, invariant, correctness proof, complexity, and edge cases before retrying.",
+    "id": "2319826f-3ee7-416e-8066-7d41dd79c55f",
+    "questions": [
+      {
+        "explanation": "The contract defines behavior and the invariant supports correctness.",
+        "id": "8db948e2-bc1d-4a5a-9236-b0bf58921293",
+        "options": [
+          "A contract and invariant",
+          "Only a screenshot",
+          "An unbounded loop"
+        ],
+        "position": 1,
+        "prompt": "Which artifact best clarifies orientation and intersections; translate the idea into a testable Python implementation?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "They describe different input distributions or guarantees.",
+        "id": "0cd49b92-e3fa-40e5-b048-9bd4cbcefcbb",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a worst-case claim can be replaced by an average-case claim.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Edge cases reveal incorrect assumptions and bounds.",
+        "id": "d27bd84b-946a-4e7f-862a-48851d9bb66d",
+        "options": [
+          "Empty and maximum valid input",
+          "Only one typical input",
+          "No edge cases"
+        ],
+        "position": 3,
+        "prompt": "Which case should be tested?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Process, network, filesystem, and resource isolation are required.",
+        "id": "8f18ffd4-8c09-4eb0-b143-4ed33b466dd5",
+        "options": [
+          "A strongly isolated runner",
+          "The API worker",
+          "The browser with secrets"
+        ],
+        "position": 4,
+        "prompt": "Where should untrusted code execute?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Geometry Primitives: Worked Implementation knowledge check"
+  },
+  "slug": "33-geometry-primitives-worked-implementation",
+  "syntax_reference_ids": [],
+  "title": "Geometry Primitives: Worked Implementation",
+  "translation": {
+    "english_available": true,
+    "english_length": 4870,
+    "myanmar_available": true,
+    "myanmar_length": 588
+  }
+}

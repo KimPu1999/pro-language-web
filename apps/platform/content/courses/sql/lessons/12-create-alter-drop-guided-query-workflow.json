@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "SELECT id, title\nFROM courses\nWHERE published = :published\nORDER BY id\nLIMIT :limit;",
+      "description": "Safe SQL example with parameters and synthetic data; the Academy does not execute student queries against production databases.",
+      "filename": "query.sql",
+      "id": "dd98458f-41d3-430d-a6ea-108e2aff63d3",
+      "language": "sql",
+      "lesson_id": "7440c990-2e21-448c-a3bc-3a36bf5a3e56",
+      "position": 1,
+      "title": "CREATE, ALTER & DROP: Guided query workflow — sql example"
+    },
+    {
+      "code": "Verify dialect, columns, parameters, predicates, joins, NULLs, affected rows, authorization, query plan, and rollback evidence.",
+      "description": "Safe SQL example with parameters and synthetic data; the Academy does not execute student queries against production databases.",
+      "filename": "verification.txt",
+      "id": "6745ea52-e612-4601-a542-8745bbfa1108",
+      "language": "text",
+      "lesson_id": "7440c990-2e21-448c-a3bc-3a36bf5a3e56",
+      "position": 2,
+      "title": "CREATE, ALTER & DROP: Guided query workflow — text example"
+    }
+  ],
+  "content_en": "# CREATE, ALTER & DROP: Guided query workflow\n\n## Introduction\nThis lesson develops a parameterized and verifiable SQL workflow for create, alter & drop through safe, dialect-labelled SQL practice.\n\n## Learning objectives\n- Explain the schema, query, transaction, security, or operations boundary involved.\n- Write explicit, parameterized SQL with bounded output and predictable behavior.\n- Verify rows, nulls, affected counts, query plans, integrity, and authorization evidence.\n\n## Prerequisites\nComplete Module 1 and earlier SQL lessons. Use a disposable sample database or deterministic simulator with synthetic data only.\n\n## Detailed theory\nA parameterized and verifiable sql workflow for is reliable only when schema constraints, keys, join cardinality, null behavior, parameters, authorization scope, transaction boundaries, indexes, and migration ownership are explicit. SQL syntax alone does not prevent injection or authorize a user. Keep credentials server-side and label dialect differences.\n\n## SQL example\n```sql\nSELECT id, title\nFROM courses\nWHERE published = :published\nORDER BY id\nLIMIT :limit;\n```\n\n## Step-by-step workflow\n1. Define the dialect, schema, ownership, expected rows, and authorization scope.\n2. Use explicit columns, parameters, precise predicates, stable ordering, and bounded limits.\n3. Test empty, duplicate, null, malformed, unauthorized, and concurrent cases.\n4. Use transactions for related mutations and verify affected rows and rollback behavior.\n5. Inspect measured query plans, indexes, locks, and resource limits before optimizing.\n6. Review migrations, least privilege, backups, monitoring, audit evidence, and rollback before release.\n\n## Expected result\nThe query should return an inspectable result or affected-row count in an approved isolated environment. Verify columns, ordering, null behavior, transaction state, and assumptions rather than copying output blindly.\n\n## Common SQL mistakes\n- Ambiguous joins, accidental Cartesian products, incorrect NULL comparisons, or missing GROUP BY columns.\n- UPDATE/DELETE without a precise predicate, unbounded pagination, or SELECT * exposing extra data.\n- Concatenating user input, trusting client authorization, or logging credentials and private rows.\n- Adding indexes without a measured workload or ignoring locks, isolation, migrations, and recovery.\n\n## Integrity, security, and operations\nUse primary/foreign keys, constraints, parameterized values, allowlisted identifiers, least-privilege roles, transactions, timeouts, stable pagination, tested migrations, backups, audit logs, query metrics, and documented rollback triggers. Keep PostgreSQL or another durable database authoritative for relational integrity.\n\n## Practical exercise\nDesign an isolated create, alter & drop experiment with schema/query contract, expected output, parameter and authorization rules, transaction behavior, performance budget, test matrix, and reset plan.\n\n## Mini project\nBuild a report or backend data workflow with constraints, parameterized filters, joins or analytics, stable pagination, measured query plan, authorization note, tests, and migration/recovery checklist.\n\n## Summary\nYou can now apply a parameterized and verifiable SQL workflow for create, alter & drop with explicit schema, query, integrity, security, performance, and operational boundaries.\n",
+  "content_file": "lessons/12-create-alter-drop-guided-query-workflow.json",
+  "content_mm": "CREATE, ALTER & DROP: Guided query workflow\n\nဤသင်ခန်းစာတွင် CREATE, ALTER & DROP အတွက် a parameterized and verifiable SQL workflow for ကို SQL ဖြင့် လေ့လာမည်။ Schema constraint၊ key၊ parameter၊ null behavior၊ join၊ transaction၊ authorization၊ index၊ migration နှင့် recovery ကို ရှင်းလင်းစွာ သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic data ပါသော disposable database ဖြင့် query တစ်ခုရေးပြီး expected output၊ authorization rule၊ transaction behavior၊ performance budget၊ test matrix နှင့် reset plan ထည့်ပါ။",
+  "course_id": "a3172e5d-613b-40aa-8e23-bb16c91ac1ff",
+  "course_slug": "sql",
+  "description": "a parameterized and verifiable SQL workflow for create, alter & drop",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "7440c990-2e21-448c-a3bc-3a36bf5a3e56",
+  "module_id": "2c086540-7558-49f4-89c2-a811939b4c1c",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review SQL structure, schema, parameters, integrity, transactions, authorization, performance, and cleanup boundaries.",
+    "id": "8f140bfe-cecd-4940-aa8f-4a1a6fa4bcdf",
+    "questions": [
+      {
+        "explanation": "Professional SQL work makes data, access, and operational boundaries visible.",
+        "id": "a5acace6-7260-4bda-b4ed-609ba5782e76",
+        "options": [
+          "Schema/query contract, parameters, authorization, integrity, owner, and rollback",
+          "Only a screenshot of rows",
+          "A database password in source code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping create, alter & drop?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Parameters protect query structure; authorization still scopes the current user's access.",
+        "id": "1538e915-8890-4300-85f6-5b6569db031d",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: SQL parameters replace server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Database reliability needs integrity, security, performance, and recovery evidence.",
+        "id": "b80d8a00-089a-467a-a648-def6da758b06",
+        "options": [
+          "Constraints, precise predicates, transactions, measured plans, tests, backups, and recovery",
+          "Unbounded mutations and SELECT * everywhere",
+          "Concatenating user input into SQL"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves SQL reliability?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The backend must protect data and control query behavior.",
+        "id": "7e4cbdd7-41ed-4b66-bbe8-b6560f5fd4a4",
+        "options": [
+          "Parameterized values, input validation, authorization, bounded output, safe errors, and metrics",
+          "Trust every client ID and log credentials",
+          "A public connection string"
+        ],
+        "position": 4,
+        "prompt": "What should a backend SQL boundary include?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "CREATE, ALTER & DROP: Guided query workflow knowledge check"
+  },
+  "slug": "12-create-alter-drop-guided-query-workflow",
+  "syntax_reference_ids": [],
+  "title": "CREATE, ALTER & DROP: Guided query workflow",
+  "translation": {
+    "english_available": true,
+    "english_length": 3349,
+    "myanmar_available": true,
+    "myanmar_length": 505
+  }
+}

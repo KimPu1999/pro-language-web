@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    const int max_score = 100;\n    enum Status { READY, DONE };\n    enum Status state = DONE;\n    printf(\"max=%d state=%d\\n\", max_score, state);\n    return 0;\n}",
+      "description": "Expected output:\nmax=100 state=1\n\nLine-by-line explanation:\nmax_score is fixed, while DONE is the second enum value and therefore defaults to 1.",
+      "filename": "main.c",
+      "id": "f811000d-e806-4ab7-b34c-416a771f4dae",
+      "language": "c",
+      "lesson_id": "a26524da-f91e-431d-8be5-88b3c3add75e",
+      "position": 1,
+      "title": "const, Enumerations, and Type Intent — complete example"
+    }
+  ],
+  "content_en": "Introduction\nType choices communicate intent. A const object should not be modified after initialization. An enum gives readable names to a related set of integer constants. These features make code easier to review because a reader can see which values are fixed and which values represent a small state set.\n\nLearning objectives\n- Explain const, enumerations, and type intent using correct C terminology.\n- Read, modify, compile, and test a complete portable C11 program.\n- Predict output and identify a boundary or failure case.\n\nPrerequisites\nComplete the earlier lessons in Module 4 and use a compiler with -std=c11 -Wall -Wextra -Wpedantic.\n\nDetailed theory and syntax\nType choices communicate intent. A const object should not be modified after initialization. An enum gives readable names to a related set of integer constants. These features make code easier to review because a reader can see which values are fixed and which values represent a small state set.\n\nThe syntax in this lesson is shown by the complete program below. Prefer explicit names, checked return values, bounded storage, and one responsibility per function.\n\nComplete C example\n```c\n#include <stdio.h>\n\nint main(void) {\n    const int max_score = 100;\n    enum Status { READY, DONE };\n    enum Status state = DONE;\n    printf(\"max=%d state=%d\\n\", max_score, state);\n    return 0;\n}\n```\n\nExpected output\n```text\nmax=100 state=1\n```\n\nLine-by-line explanation\nmax_score is fixed, while DONE is the second enum value and therefore defaults to 1. The include lines declare the standard operations used by the example; main controls execution; each statement has a deliberate role; and return 0 reports success.\n\nCommon beginner mistakes\n- Ignoring compiler warnings or changing many lines before retesting.\n- Using an object outside its lifetime or outside an array's valid bounds.\n- Assuming input, allocation, or file operations cannot fail.\n- Copying an example without explaining its assumptions and expected output.\n\nPractice exercises\n1. Re-type and compile the example, then change one input or constant and predict the new output.\n2. Explain the boundary or failure case implied by const, enumerations, and type intent and write a test for it.\n3. Add one clear comment explaining why the program is safe and rerun the strict compiler command.\n\nMyanmar explanation\nconst သည် ပြောင်းလဲမရသော တန်ဖိုးကို ဖော်ပြပြီး enum သည် ဆက်စပ်သော state များကို ဖတ်ရလွယ်သော နာမည်ပေးသည်။\n\nSummary\nYou practiced const, enumerations, and type intent with a complete C example, expected output, testing guidance, and a safety-focused explanation.\n\nNext lesson\nContinue to the next module.\n",
+  "content_file": "lessons/04-const-enumerations-and-type-intent.json",
+  "content_mm": "const သည် ပြောင်းလဲမရသော တန်ဖိုးကို ဖော်ပြပြီး enum သည် ဆက်စပ်သော state များကို ဖတ်ရလွယ်သော နာမည်ပေးသည်။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "Type choices communicate intent. A const object should not be modified after initialization. An enum gives readable names to a related set of integer constants. These features make code easier to review because a reader can see which values",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "a26524da-f91e-431d-8be5-88b3c3add75e",
+  "module_id": "ab8efd18-a6ff-46c6-8c93-ed381bcc59d5",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the answer explanations and compile the example again before retrying.",
+    "id": "550e0e4f-af23-48c8-ae10-7c645fa5f4b7",
+    "questions": [
+      {
+        "explanation": "communicating intent with const and enum is the focus of this lesson.",
+        "id": "2935e1a6-37c3-4796-bb75-e23c005c7305",
+        "options": [
+          "communicating intent with const and enum",
+          "Changing every value through a macro",
+          "Ignoring program output"
+        ],
+        "position": 1,
+        "prompt": "Which idea is central to const, enumerations, and type intent?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is shown before the program runs so it can be checked after compilation.",
+        "id": "6b23b7d1-7307-4e80-911d-e16aae22cdde",
+        "options": [
+          "max=100 state=1",
+          "No output",
+          "A compiler command"
+        ],
+        "position": 2,
+        "prompt": "What does this lesson's example print?",
+        "question_type": "code_output"
+      },
+      {
+        "explanation": "Warnings provide useful feedback while learning and maintaining C code.",
+        "id": "f799a358-21d2-4e2c-b607-348b3f6571e9",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: The example should be compiled with warnings enabled.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Module 4 review: const, Enumerations, and Type Intent"
+  },
+  "slug": "04-const-enumerations-and-type-intent",
+  "syntax_reference_ids": [],
+  "title": "const, Enumerations, and Type Intent",
+  "translation": {
+    "english_available": true,
+    "english_length": 2650,
+    "myanmar_available": true,
+    "myanmar_length": 104
+  }
+}

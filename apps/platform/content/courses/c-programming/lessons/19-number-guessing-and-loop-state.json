@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int secret = 7;\n    int guesses[] = {3, 7};\n    for (size_t i = 0; i < 2; i++) {\n        if (guesses[i] == secret) { puts(\"Correct\"); break; }\n        puts(\"Try again\");\n    }\n    return 0;\n}",
+      "description": "Expected output:\nTry again\nCorrect\n\nLine-by-line explanation:\nThe first guess differs, and the second equals the fixed secret so break ends the game.",
+      "filename": "main.c",
+      "id": "3423a890-05e6-46e6-9fc6-9619fd3decf1",
+      "language": "c",
+      "lesson_id": "0e0d2899-a8be-4d0a-af82-9ad395a214c9",
+      "position": 1,
+      "title": "Number Guessing and Loop State — complete example"
+    }
+  ],
+  "content_en": "Introduction\nA guessing game is a state machine: it stores a secret, receives a guess, compares them, and decides whether to continue. Keep the loop condition and attempt count explicit. For deterministic testing, begin with a fixed secret before introducing random-number generation.\n\nLearning objectives\n- Explain number guessing and loop state using correct C terminology.\n- Read, modify, compile, and test a complete portable C11 program.\n- Predict output and identify a boundary or failure case.\n\nPrerequisites\nComplete the earlier lessons in Module 19 and use a compiler with -std=c11 -Wall -Wextra -Wpedantic.\n\nDetailed theory and syntax\nA guessing game is a state machine: it stores a secret, receives a guess, compares them, and decides whether to continue. Keep the loop condition and attempt count explicit. For deterministic testing, begin with a fixed secret before introducing random-number generation.\n\nThe syntax in this lesson is shown by the complete program below. Prefer explicit names, checked return values, bounded storage, and one responsibility per function.\n\nComplete C example\n```c\n#include <stdio.h>\n\nint main(void) {\n    int secret = 7;\n    int guesses[] = {3, 7};\n    for (size_t i = 0; i < 2; i++) {\n        if (guesses[i] == secret) { puts(\"Correct\"); break; }\n        puts(\"Try again\");\n    }\n    return 0;\n}\n```\n\nExpected output\n```text\nTry again\nCorrect\n```\n\nLine-by-line explanation\nThe first guess differs, and the second equals the fixed secret so break ends the game. The include lines declare the standard operations used by the example; main controls execution; each statement has a deliberate role; and return 0 reports success.\n\nCommon beginner mistakes\n- Ignoring compiler warnings or changing many lines before retesting.\n- Using an object outside its lifetime or outside an array's valid bounds.\n- Assuming input, allocation, or file operations cannot fail.\n- Copying an example without explaining its assumptions and expected output.\n\nPractice exercises\n1. Re-type and compile the example, then change one input or constant and predict the new output.\n2. Explain the boundary or failure case implied by number guessing and loop state and write a test for it.\n3. Add one clear comment explaining why the program is safe and rerun the strict compiler command.\n\nMyanmar explanation\nGuessing game သည် secret၊ guess၊ comparison နှင့် continue/stop state များကို ထိန်းသည်။ အစတွင် fixed secret သုံးပြီး deterministic test လုပ်ပါ။\n\nSummary\nYou practiced number guessing and loop state with a complete C example, expected output, testing guidance, and a safety-focused explanation.\n\nNext lesson\nStudent Grade Calculation\n",
+  "content_file": "lessons/19-number-guessing-and-loop-state.json",
+  "content_mm": "Guessing game သည် secret၊ guess၊ comparison နှင့် continue/stop state များကို ထိန်းသည်။ အစတွင် fixed secret သုံးပြီး deterministic test လုပ်ပါ။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "A guessing game is a state machine: it stores a secret, receives a guess, compares them, and decides whether to continue. Keep the loop condition and attempt count explicit. For deterministic testing, begin with a fixed secret before introd",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "0e0d2899-a8be-4d0a-af82-9ad395a214c9",
+  "module_id": "636e2ec0-3ecc-4ea4-8e6f-6274a6fc19ab",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the answer explanations and compile the example again before retrying.",
+    "id": "082b6627-60ee-4c9c-858f-ee9c2a7492bf",
+    "questions": [
+      {
+        "explanation": "modeling a deterministic game loop is the focus of this lesson.",
+        "id": "ec3b7e63-6be6-40dd-8cb7-8b1384d362a3",
+        "options": [
+          "modeling a deterministic game loop",
+          "Using random behavior before testing the rules",
+          "Ignoring program output"
+        ],
+        "position": 1,
+        "prompt": "Which idea is central to number guessing and loop state?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is shown before the program runs so it can be checked after compilation.",
+        "id": "ae24210e-9c00-4bb1-a4a1-695154db3cff",
+        "options": [
+          "Try again\nCorrect",
+          "No output",
+          "A compiler command"
+        ],
+        "position": 2,
+        "prompt": "What does this lesson's example print?",
+        "question_type": "code_output"
+      },
+      {
+        "explanation": "Warnings provide useful feedback while learning and maintaining C code.",
+        "id": "420b6a9f-0163-4ae7-8ddb-d01c622c5fbd",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: The example should be compiled with warnings enabled.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Module 19 review: Number Guessing and Loop State"
+  },
+  "slug": "19-number-guessing-and-loop-state",
+  "syntax_reference_ids": [],
+  "title": "Number Guessing and Loop State",
+  "translation": {
+    "english_available": true,
+    "english_length": 2659,
+    "myanmar_available": true,
+    "myanmar_length": 143
+  }
+}

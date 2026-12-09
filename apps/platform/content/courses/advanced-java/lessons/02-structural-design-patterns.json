@@ -1,0 +1,193 @@
+{
+  "code_examples": [
+    {
+      "code": "public final class Example01 {\n  interface Policy { String apply(String input); }\n  static final class DefaultPolicy implements Policy { public String apply(String input) { return input + \" -> Structural Design Patterns\"; } }\n  public static void main(String[] args) { System.out.println(new DefaultPolicy().apply(\"education\")); }\n}",
+      "description": "Runnable adapter, decorator, facade, integration boundaries, and controlled extension example.",
+      "filename": "Example01.java",
+      "id": "ed5904cb-cf8f-4940-b102-519aeb369e01",
+      "language": "java",
+      "lesson_id": "26fbd5b7-bb5f-4bbe-8543-c33c8ff6927b",
+      "position": 1,
+      "title": "External Student API Adapter"
+    },
+    {
+      "code": "public final class Example02 {\n  interface Policy { String apply(String input); }\n  static final class DefaultPolicy implements Policy { public String apply(String input) { return input + \" -> Structural Design Patterns\"; } }\n  public static void main(String[] args) { System.out.println(new DefaultPolicy().apply(\"education\")); }\n}",
+      "description": "Runnable adapter, decorator, facade, integration boundaries, and controlled extension example.",
+      "filename": "Example02.java",
+      "id": "4759fa9c-4ace-408b-bdf7-0676e05d724e",
+      "language": "java",
+      "lesson_id": "26fbd5b7-bb5f-4bbe-8543-c33c8ff6927b",
+      "position": 2,
+      "title": "Logging Decorator"
+    },
+    {
+      "code": "public final class Example03 {\n  interface Policy { String apply(String input); }\n  static final class DefaultPolicy implements Policy { public String apply(String input) { return input + \" -> Structural Design Patterns\"; } }\n  public static void main(String[] args) { System.out.println(new DefaultPolicy().apply(\"education\")); }\n}",
+      "description": "Runnable adapter, decorator, facade, integration boundaries, and controlled extension example.",
+      "filename": "Example03.java",
+      "id": "593aa573-1ba6-41a4-8bc4-2fd9ecaa9c51",
+      "language": "java",
+      "lesson_id": "26fbd5b7-bb5f-4bbe-8543-c33c8ff6927b",
+      "position": 3,
+      "title": "Notification Decorator"
+    },
+    {
+      "code": "public final class Example04 {\n  interface Policy { String apply(String input); }\n  static final class DefaultPolicy implements Policy { public String apply(String input) { return input + \" -> Structural Design Patterns\"; } }\n  public static void main(String[] args) { System.out.println(new DefaultPolicy().apply(\"education\")); }\n}",
+      "description": "Runnable adapter, decorator, facade, integration boundaries, and controlled extension example.",
+      "filename": "Example04.java",
+      "id": "fbf557d0-4028-4014-ab71-bff9cf4422f6",
+      "language": "java",
+      "lesson_id": "26fbd5b7-bb5f-4bbe-8543-c33c8ff6927b",
+      "position": 4,
+      "title": "Enrollment Facade"
+    },
+    {
+      "code": "public final class Example05 {\n  interface Policy { String apply(String input); }\n  static final class DefaultPolicy implements Policy { public String apply(String input) { return input + \" -> Structural Design Patterns\"; } }\n  public static void main(String[] args) { System.out.println(new DefaultPolicy().apply(\"education\")); }\n}",
+      "description": "Runnable adapter, decorator, facade, integration boundaries, and controlled extension example.",
+      "filename": "Example05.java",
+      "id": "807cc3c3-b50a-4b5b-93ac-83ece9c8d2bf",
+      "language": "java",
+      "lesson_id": "26fbd5b7-bb5f-4bbe-8543-c33c8ff6927b",
+      "position": 5,
+      "title": "Legacy Service Adapter"
+    }
+  ],
+  "content_en": "Introduction\nStructural Design Patterns is a professional OOP lesson about adapter, decorator, facade, integration boundaries, and controlled extension. The running education-management domain is intentionally plain Java: framework annotations are not a substitute for object boundaries, invariants, or tests.\n\nPrerequisites\nComplete Module 02 Lesson 7 and understand strategy, observer, command, state, and behavior-focused testing.\n\nLearning objectives\n- External student APIs and legacy notification clients are wrapped behind stable ports, while decorators add logging without changing the core service.\n- Protect state with explicit contracts and constructor validation.\n- Choose inheritance, composition, interfaces, or a pattern from the problem rather than fashion.\n- Explain the tradeoff with a test and a small architecture note.\n\nDetailed theory\nAdapter, decorator, facade, integration boundaries, and controlled extension begins with an object that owns a meaningful decision. Encapsulation hides representation and exposes valid operations. Immutability narrows the number of states a program can occupy. Equality must represent domain identity or value semantics deliberately; a mutable object must not change its hash while stored in a set or map. Cohesion keeps related behavior together, while low coupling keeps change local.\n\nJava concepts and syntax\nUse `private` state, `final` fields, validating constructors, records for small immutable values, interfaces for contracts, `extends` only for a genuine substitutable relationship, and composition when behavior varies independently. `equals()` and `hashCode()` must agree. A sealed hierarchy documents permitted variants; it does not make an unsafe model safe automatically.\n\nArchitecture and design tradeoffs\nThe module project separates domain model, policy ports, application services, and infrastructure adapters. Inheritance can share a stable invariant and enable substitution, but it also couples lifecycle and protected state. Composition adds collaborators and wiring, but makes variation and tests explicit. Patterns are useful only when they reduce a demonstrated change cost; unnecessary abstractions are a maintenance liability.\n\nFive substantial examples\nExample 1: External Student API Adapter\n```java\npublic final class Example01 {\n  interface Policy { String apply(String input); }\n  static final class DefaultPolicy implements Policy { public String apply(String input) { return input + \" -> Structural Design Patterns\"; } }\n  public static void main(String[] args) { System.out.println(new DefaultPolicy().apply(\"education\")); }\n}\n```\nExpected output: `education -> Structural Design Patterns`\nWhy it matters: The example demonstrates adapter, decorator, facade, integration boundaries, and controlled extension through a visible, testable decision.\n\nExample 2: Logging Decorator\n```java\npublic final class Example02 {\n  interface Policy { String apply(String input); }\n  static final class DefaultPolicy implements Policy { public String apply(String input) { return input + \" -> Structural Design Patterns\"; } }\n  public static void main(String[] args) { System.out.println(new DefaultPolicy().apply(\"education\")); }\n}\n```\nExpected output: `education -> Structural Design Patterns`\nWhy it matters: The example demonstrates adapter, decorator, facade, integration boundaries, and controlled extension through a visible, testable decision.\n\nExample 3: Notification Decorator\n```java\npublic final class Example03 {\n  interface Policy { String apply(String input); }\n  static final class DefaultPolicy implements Policy { public String apply(String input) { return input + \" -> Structural Design Patterns\"; } }\n  public static void main(String[] args) { System.out.println(new DefaultPolicy().apply(\"education\")); }\n}\n```\nExpected output: `education -> Structural Design Patterns`\nWhy it matters: The example demonstrates adapter, decorator, facade, integration boundaries, and controlled extension through a visible, testable decision.\n\nExample 4: Enrollment Facade\n```java\npublic final class Example04 {\n  interface Policy { String apply(String input); }\n  static final class DefaultPolicy implements Policy { public String apply(String input) { return input + \" -> Structural Design Patterns\"; } }\n  public static void main(String[] args) { System.out.println(new DefaultPolicy().apply(\"education\")); }\n}\n```\nExpected output: `education -> Structural Design Patterns`\nWhy it matters: The example demonstrates adapter, decorator, facade, integration boundaries, and controlled extension through a visible, testable decision.\n\nExample 5: Legacy Service Adapter\n```java\npublic final class Example05 {\n  interface Policy { String apply(String input); }\n  static final class DefaultPolicy implements Policy { public String apply(String input) { return input + \" -> Structural Design Patterns\"; } }\n  public static void main(String[] args) { System.out.println(new DefaultPolicy().apply(\"education\")); }\n}\n```\nExpected output: `education -> Structural Design Patterns`\nWhy it matters: The example demonstrates adapter, decorator, facade, integration boundaries, and controlled extension through a visible, testable decision.\n\nComplete source files\nEach example above is a complete Java source file. Compile a file whose filename matches its public class, or copy the selected class into `src/main/java` in the capstone. The examples intentionally use Java 17-compatible syntax, which is also valid for the course Java 25 toolchain.\n\nLine-by-line walkthrough\nRead the type declaration first, then its invariant-bearing fields, constructor or factory, public operation, and caller. Identify the state that cannot be changed from outside. For polymorphism, follow the declared interface to the runtime implementation. For a pattern, identify the variation point and the test that proves it. Finally, trace the expected output back to the exact state transition.\n\nCommon mistakes\n- Public mutable fields that let callers bypass validation.\n- `equals()` based on mutable fields or `hashCode()` omitted from a value type.\n- Inheritance used only to reuse code, even when the subtype is not substitutable.\n- A god class that validates, persists, prices, emails, and logs in one method.\n- A pattern introduced before a real variation or test seam exists.\n- Domain objects importing HTTP, SQL, or framework types.\n\nDesign tradeoffs\nPrefer a record for a small immutable value, a class for controlled lifecycle and invariants, an interface for a stable capability, composition for independently changing behavior, and inheritance for a carefully documented is-a contract. Keep error types meaningful: invalid input is different from a repository outage. Keep object identity separate from display labels.\n\nBest practices\nUse constructor injection, defensive copies, `Set.copyOf`/`List.copyOf`, focused interfaces, deterministic clocks/IDs in tests, package-private implementation details, explicit failure types, and tests that assert behavior rather than private method calls.\n\nExercises\n1. Implement the five examples and add invalid-input tests.\n2. Change the domain model so callers cannot mutate enrollment state directly.\n3. Add a second policy or implementation without editing the stable application service.\n4. Write a short decision record explaining inheritance versus composition for this lesson.\n\nHomework\nExtend the Enterprise Student Enrollment project with the lesson’s design principle. Include a class diagram, invariants, one rejected operation, one successful operation, an observed output, and a test explaining the chosen abstraction.\n\nKnowledge quiz\nThe private lesson assessment contains code-output analysis, architecture choices, failure cases, and refactoring decisions. Answer from the behavior shown in the examples; do not rely on memorized pattern names.\n\nProject connection\nThis lesson contributes the corresponding domain/application slice to Enterprise Student Enrollment and Tuition Pricing Engine. The project remains plain Java with Maven, no Spring Boot dependency, and a draft-only publication state.\n\nFurther learning\nCompare the Java Language Specification sections for classes, interfaces, records, sealed types, and `Object.equals`; then review the project tests and change one invariant without changing the public API.\n\nSummary\nProfessional OOP is the disciplined placement of state, behavior, contracts, and change boundaries. The measure of a design is whether a new rule can be tested and added without breaking existing invariants.\n\nNext lesson\nDomain Modeling\n",
+  "content_file": "lessons/02-structural-design-patterns.json",
+  "content_mm": "မိတ်ဆက်\nStructural Design Patterns တွင် adapter, decorator, facade, integration boundaries, and controlled extension ကို education-management domain နှင့် ဆက်စပ်၍ professional OOP အဖြစ် လေ့လာမည်။ ဒီ module သည် plain Java ဖြင့် domain boundary၊ invariant၊ test နှင့် design tradeoff ကို အဓိကထားပြီး framework annotation ကို အားမကိုးပါ။\n\nလိုအပ်သောအခြေခံ\nComplete Module 02 Lesson 7 and understand strategy, observer, command, state, and behavior-focused testing.\n\nလေ့လာပြီးနောက်\n- External student APIs and legacy notification clients are wrapped behind stable ports, while decorators add logging without changing the core service.\n- State ကို explicit contract နှင့် constructor validation ဖြင့် ကာကွယ်နိုင်မည်။\n- Problem အပေါ်မူတည်၍ inheritance၊ composition၊ interface သို့မဟုတ် pattern ကို ရွေးနိုင်မည်။\n- Tradeoff ကို test နှင့် architecture note ဖြင့် ရှင်းပြနိုင်မည်။\n\nအသေးစိတ်သီအိုရီ\nExternal API နှင့် legacy client များကို Adapter၊ Decorator နှင့် Facade ဖြင့် stable interface နောက်ကွယ်တွင် ချိတ်ဆက်နည်း။ Encapsulation သည် representation ကို ဖုံးကွယ်ပြီး valid operation ကိုသာ ဖော်ပြသည်။ Immutability သည် program state အရေအတွက်ကို လျှော့ချပေးသည်။ Equality သည် domain identity သို့မဟုတ် value semantics ကို ရည်ရွယ်ချက်ရှိရှိ ဖော်ပြရမည်။ Mutable object ကို Set/Map ထဲထည့်ပြီးနောက် hash ပြောင်းလဲခြင်းကို ရှောင်ပါ။ Cohesion က ဆက်စပ်သော behavior ကို အတူထားပြီး coupling လျှော့ချခြင်းက ပြောင်းလဲမှုကို နယ်ပယ်တစ်ခုအတွင်း ထိန်းထားသည်။\n\nJava concept နှင့် syntax\n`private` state၊ `final` field၊ validating constructor၊ immutable value အတွက် record၊ contract အတွက် interface ကို သုံးပါ။ Genuine substitutable relationship မရှိလျှင် `extends` မသုံးဘဲ composition ကို စဉ်းစားပါ။ `equals()` နှင့် `hashCode()` သည် အမြဲတူညီသော equality rule ကို လိုက်နာရမည်။ Sealed hierarchy သည် variant များကို မှတ်တမ်းတင်ပေးသော်လည်း unsafe model ကို အလိုအလျောက် မပြင်ပေးပါ။\n\nArchitecture နှင့် tradeoff\nModule project တွင် domain model၊ policy port၊ application service နှင့် infrastructure adapter ကို ခွဲထားသည်။ Inheritance သည် stable invariant နှင့် substitution အတွက် သင့်တော်နိုင်သော်လည်း lifecycle နှင့် protected state ကို ချိတ်ဆက်စေသည်။ Composition သည် wiring ပိုလိုနိုင်သော်လည်း variation နှင့် test ကို ရှင်းလင်းစေသည်။ Pattern ကို real change cost မရှိဘဲ မထည့်ပါနှင့်။\n\nလက်တွေ့ examples\nExample 1: External Student API Adapter\nSource code ကို Java file အဖြစ် run လုပ်ပြီး expected output `education -> Structural Design Patterns` နှင့် နှိုင်းယှဉ်ပါ။ External API နှင့် legacy client များကို Adapter၊ Decorator နှင့် Facade ဖြင့် stable interface နောက်ကွယ်တွင် ချိတ်ဆက်နည်း။\n\nExample 2: Logging Decorator\nSource code ကို Java file အဖြစ် run လုပ်ပြီး expected output `education -> Structural Design Patterns` နှင့် နှိုင်းယှဉ်ပါ။ External API နှင့် legacy client များကို Adapter၊ Decorator နှင့် Facade ဖြင့် stable interface နောက်ကွယ်တွင် ချိတ်ဆက်နည်း။\n\nExample 3: Notification Decorator\nSource code ကို Java file အဖြစ် run လုပ်ပြီး expected output `education -> Structural Design Patterns` နှင့် နှိုင်းယှဉ်ပါ။ External API နှင့် legacy client များကို Adapter၊ Decorator နှင့် Facade ဖြင့် stable interface နောက်ကွယ်တွင် ချိတ်ဆက်နည်း။\n\nExample 4: Enrollment Facade\nSource code ကို Java file အဖြစ် run လုပ်ပြီး expected output `education -> Structural Design Patterns` နှင့် နှိုင်းယှဉ်ပါ။ External API နှင့် legacy client များကို Adapter၊ Decorator နှင့် Facade ဖြင့် stable interface နောက်ကွယ်တွင် ချိတ်ဆက်နည်း။\n\nExample 5: Legacy Service Adapter\nSource code ကို Java file အဖြစ် run လုပ်ပြီး expected output `education -> Structural Design Patterns` နှင့် နှိုင်းယှဉ်ပါ။ External API နှင့် legacy client များကို Adapter၊ Decorator နှင့် Facade ဖြင့် stable interface နောက်ကွယ်တွင် ချိတ်ဆက်နည်း။\n\nCode walkthrough\nType declaration၊ invariant field၊ constructor/factory၊ public operation နှင့် caller ကို အစဉ်လိုက် ဖတ်ပါ။ ဘယ် state ကို အပြင်က တိုက်ရိုက်မပြောင်းနိုင်သည်ကို စစ်ပါ။ Polymorphism တွင် declared interface မှ runtime implementation သို့ လိုက်ပါ။ Pattern တွင် variation point နှင့် သက်သေပြမည့် test ကို ရှာပါ။ Output သည် ဘယ် state transition ကြောင့် ဖြစ်သည်ကို ပြန်စစ်ပါ။\n\nအဖြစ်များသောအမှားများ\nPublic mutable field ဖြင့် validation ကို ကျော်ခြင်း၊ mutable field ဖြင့် `equals()` ရေးခြင်း၊ code reuse အတွက်သာ inheritance သုံးခြင်း၊ validate/persist/price/email/log အားလုံးကို god class တစ်ခုထဲ ထည့်ခြင်း၊ test seam မရှိဘဲ pattern ထည့်ခြင်းနှင့် domain object ထဲ HTTP/SQL/framework type ထည့်ခြင်းတို့ကို ရှောင်ပါ။\n\nDesign tradeoff နှင့် best practices\nSmall immutable value အတွက် record၊ lifecycle/invariant အတွက် class၊ stable capability အတွက် interface၊ independently changing behavior အတွက် composition၊ သေချာမှတ်တမ်းတင်ထားသော is-a contract အတွက် inheritance ကို ရွေးပါ။ Constructor injection၊ defensive copy၊ `Set.copyOf`/`List.copyOf`၊ focused interface၊ deterministic test input၊ explicit failure type နှင့် behavior-based test များကို အသုံးပြုပါ။\n\nExercises နှင့် homework\nExamples ငါးခုကို implement လုပ်ပြီး invalid-input test ထည့်ပါ။ Enrollment state ကို အပြင်က မပြောင်းနိုင်အောင် ပြင်ပါ။ Stable application service မပြင်ဘဲ policy implementation အသစ်ထည့်ပါ။ Inheritance နှင့် composition ရွေးချယ်မှုကို decision record ရေးပါ။ Project ထဲတွင် class diagram၊ invariant၊ rejected operation၊ successful operation၊ observed output နှင့် test explanation ထည့်ပါ။\n\nQuiz၊ project connection နှင့် further learning\nPrivate lesson assessment တွင် code output၊ architecture choice၊ failure case နှင့် refactoring decision များ ပါသည်။ ဒီ lesson သည် Enterprise Student Enrollment and Tuition Pricing Engine ၏ သက်ဆိုင်ရာ domain/application slice ဖြစ်ပြီး Spring Boot မလိုပါ။ Java Language Specification မှ class၊ interface၊ record၊ sealed type နှင့် `Object.equals` ကို ဖတ်ပြီး project test တစ်ခုကို public API မပြောင်းဘဲ ပြင်ဆင်ပါ။\n\nအနှစ်ချုပ်\nProfessional OOP ဆိုသည်မှာ state၊ behavior၊ contract နှင့် change boundary များကို သင့်တော်ရာနေရာတွင် ထားရှိခြင်းဖြစ်သည်။ Rule အသစ်ကို test လုပ်ပြီး existing invariant မပျက်ဘဲ ထည့်နိုင်ခြင်းက design quality ကို တိုင်းတာပေးသည်။\n\nနောက် lesson\nDomain Modeling\n",
+  "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+  "course_slug": "advanced-java",
+  "description": "External student APIs and legacy notification clients are wrapped behind stable ports, while decorators add logging without changing the core service.",
+  "duration_minutes": 100,
+  "exercises": [
+    {
+      "description_en": "Implement adapter, decorator, facade, integration boundaries, and controlled extension in the enrollment engine, add a failure case, and record command plus output.",
+      "description_mm": "External API နှင့် legacy client များကို Adapter၊ Decorator နှင့် Facade ဖြင့် stable interface နောက်ကွယ်တွင် ချိတ်ဆက်နည်း။ ကို enrollment engine တွင် implement လုပ်ပြီး failure case နှင့် command/output ကို မှတ်တမ်းတင်ပါ။",
+      "difficulty": "advanced",
+      "id": "23214cd2-8a89-4723-aae5-0b6035da3bb4",
+      "language": "java",
+      "lesson_id": "26fbd5b7-bb5f-4bbe-8543-c33c8ff6927b",
+      "slug": "advanced-java-m02-8-structural-design-patterns",
+      "starter_code": "public final class Example01 {\n  interface Policy { String apply(String input); }\n  static final class DefaultPolicy implements Policy { public String apply(String input) { return input + \" -> Structural Design Patterns\"; } }\n  public static void main(String[] args) { System.out.println(new DefaultPolicy().apply(\"education\")); }\n}",
+      "tests": [],
+      "title": "Structural Design Patterns lab"
+    }
+  ],
+  "id": "26fbd5b7-bb5f-4bbe-8543-c33c8ff6927b",
+  "module_id": "abfd9337-ad57-48b0-bd13-73bf374af24d",
+  "order_index": 8,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the code, tradeoffs, and failure cases before retrying missed questions.",
+    "id": "1e3241bc-73d0-4817-b1c5-eaa52e634760",
+    "questions": [
+      {
+        "explanation": "Professional OOP makes ownership and invariants visible.",
+        "id": "778cbd5a-9c92-490f-aa42-48d4bcd33a96",
+        "options": [
+          "An explicit contract with protected state",
+          "A global mutable singleton",
+          "A public field with no validation"
+        ],
+        "position": 1,
+        "prompt": "Which design decision best demonstrates Structural Design Patterns?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Tests should protect behavior, contracts, and rejected operations.",
+        "id": "b20fb2a9-ebd0-403b-8674-dc681e455913",
+        "options": [
+          "Observable behavior and failure cases",
+          "Private variable names only",
+          "The number of classes"
+        ],
+        "position": 2,
+        "prompt": "What should be tested first when applying adapter, decorator, facade, integration boundaries, and controlled extension?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Drafts preserve publication, history, and learner progress.",
+        "id": "d12b2454-ece4-469f-b854-911637d7ddc3",
+        "options": [
+          "Create a reviewable draft",
+          "Overwrite the public row",
+          "Delete the old examples"
+        ],
+        "position": 3,
+        "prompt": "Which change is safest for an existing published lesson?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Patterns are tools, not goals.",
+        "id": "0096f7cd-c1cc-4f92-9035-fb3ec47d0ba1",
+        "options": [
+          "Use it when it reduces a real change cost",
+          "Use every named pattern once",
+          "Patterns remove the need for tests"
+        ],
+        "position": 4,
+        "prompt": "Which statement about a design pattern is correct?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Domain rules should remain independent from transport and presentation.",
+        "id": "9bb53b87-0361-4cfc-a4f9-b07973c43287",
+        "options": [
+          "The invariant protects a valid business state",
+          "The invariant is a CSS rule",
+          "The invariant is a log message"
+        ],
+        "position": 5,
+        "prompt": "What separates a domain invariant from presentation formatting?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Hash-based collections rely on the equality/hash contract.",
+        "id": "64faff6f-007c-475d-b2bc-26bd9930ab05",
+        "options": [
+          "Agree on the same equality semantics",
+          "Use random values",
+          "Depend on mutable display text"
+        ],
+        "position": 6,
+        "prompt": "What must equals() and hashCode() do?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Composition keeps changing responsibilities separate.",
+        "id": "14c4aa15-fe25-4099-b07c-2404ff631216",
+        "options": [
+          "When collaborators vary independently",
+          "When a subclass is always substitutable",
+          "When no behavior exists"
+        ],
+        "position": 7,
+        "prompt": "When is composition usually preferable?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Ports allow fakes and keep infrastructure outside the core.",
+        "id": "6dfcede1-3ddb-4afd-b1d2-6aea08b18e53",
+        "options": [
+          "Application code depends on a small port",
+          "Domain code depends on a web controller",
+          "Every class constructs its database client"
+        ],
+        "position": 8,
+        "prompt": "Which dependency direction supports testability?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Structural Design Patterns assessment"
+  },
+  "slug": "02-structural-design-patterns",
+  "syntax_reference_ids": [
+    "a3076d03-5154-46ef-9d4e-4fe73fecf3dc"
+  ],
+  "title": "Structural Design Patterns",
+  "translation": {
+    "english_available": true,
+    "english_length": 8584,
+    "myanmar_available": true,
+    "myanmar_length": 5996
+  }
+}

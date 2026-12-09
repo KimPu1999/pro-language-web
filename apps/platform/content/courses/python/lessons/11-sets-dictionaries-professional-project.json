@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Result:\n    value: str\n\nprint(Result('safe Python example'))",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "main.py",
+      "id": "9354b78a-3061-4ca6-9180-8b84b07f8e4d",
+      "language": "python",
+      "lesson_id": "0feff6c8-54c6-4ef6-b63c-03ab63595ee0",
+      "position": 1,
+      "title": "Sets & Dictionaries: Professional project — python example"
+    },
+    {
+      "code": "Verify inputs, return types, normal and error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "verification.txt",
+      "id": "ea930768-c37f-48a0-b11e-8e6b4f0f361c",
+      "language": "text",
+      "lesson_id": "0feff6c8-54c6-4ef6-b63c-03ab63595ee0",
+      "position": 2,
+      "title": "Sets & Dictionaries: Professional project — text example"
+    }
+  ],
+  "content_en": "Introduction\nSets & Dictionaries: Professional project introduces a portfolio-ready Python feature applying sets & dictionaries through a deterministic Modern Python 3 example.\n\nLearning objectives\n- Explain a portfolio-ready Python feature applying sets & dictionaries in your own words.\n- Write readable Python and predict its behavior.\n- Validate inputs and identify the correct failure boundary.\n\nPrerequisites\nComplete the earlier Python lesson in Module 10.\n\nDetailed theory\na portfolio-ready Python feature applying sets & dictionaries requires explicit inputs, types, failure handling, tests, and safe resource boundaries. Use the standard library first, isolate dependencies, and keep secrets out of source code. Python's standard library provides strong building blocks, but production code still needs explicit validation, tests, dependency control, and secure handling of files, network data, and credentials.\n\nPython syntax\nfrom typing import TypeVar\nT = TypeVar('T')\n\nCode example\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass Result:\n    value: str\n\nprint(Result('validated Python result'))\n```\n\nExpected output\nRun the example locally with Python 3. The example is deterministic where it prints output; filesystem, network, and browser examples require the matching local environment and should be reviewed before execution.\n\nLine-by-line explanation\nThe imports provide only the APIs used by the example. The declarations establish input or state, the central expression performs one focused operation, and the final statement exposes a result. Read the traceback from the exception type to the source line when behavior differs.\n\nCommon mistakes\n- Mixing tabs and spaces or using a variable before assigning it.\n- Mutating shared data unexpectedly or assuming input has the correct type.\n- Catching every exception and hiding the real failure.\n- Opening files, building SQL, or calling APIs without safe boundaries.\n\nBest practices\nUse four-space indentation, type hints where helpful, context managers for resources, parameterized SQL, explicit exception handling, environment-based configuration, tests, and small functions. Never put private credentials in source code.\n\nPractice exercises\n- Easy: reproduce the example and change one input.\n- Medium: validate a bad input and return a useful error.\n- Challenge: refactor the behavior into a tested function with a type hint.\nHints: identify inputs, transformations, outputs, and failure cases first.\nGuided solution: implement the smallest valid function, test the normal path, test an invalid path, then connect it to files or services.\n\nSummary\nYou can now explain a portfolio-ready Python feature applying sets & dictionaries, write modern Python, predict output, and choose safer boundaries for real programs.\n\nNext lesson\nContinue to the next Python lesson.\n\nMyanmar explanation\nPython feature ကို validation၊ testing၊ security နှင့် maintainability အမြင်ဖြင့် လေ့လာပါမည်။\n",
+  "content_file": "lessons/11-sets-dictionaries-professional-project.json",
+  "content_mm": "Sets & Dictionaries: Professional project\n\nSets & Dictionaries အတွက် a portfolio-ready Python feature applying ကို Python 3 ဖြင့် လေ့လာပါမည်။ Input validation၊ type hints၊ exception handling၊ test နှင့် security boundary များကို ထည့်သွင်းပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic data ဖြင့် function သို့မဟုတ် component တစ်ခုရေးပြီး normal/error path နှစ်မျိုးကို စစ်ဆေးပါ။",
+  "course_id": "53caa9ca-7dbb-41b0-baeb-0741012cd77a",
+  "course_slug": "python",
+  "description": "a portfolio-ready Python feature applying sets & dictionaries",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "0feff6c8-54c6-4ef6-b63c-03ab63595ee0",
+  "module_id": "4f8cbb4b-1849-4997-a317-26be4ceae787",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Python syntax, validation, testing, security, and operational boundaries.",
+    "id": "cbf54f3a-51fa-4b24-8526-ec780da5379a",
+    "questions": [
+      {
+        "explanation": "Clear boundaries and validation make Python programs easier to test and maintain.",
+        "id": "c582bf01-5415-40c4-8825-7e434e8177c3",
+        "options": [
+          "Use explicit validation and readable Python",
+          "Catch every error silently",
+          "Put secrets in source code"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports Sets & Dictionaries?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Indentation defines blocks in Python.",
+        "id": "0e69b46d-4b60-4d4c-9452-fe621a40d63f",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: indentation is part of Python syntax.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Parameterized queries keep values separate from SQL instructions.",
+        "id": "98224972-c4c7-4bb5-8fc4-f0efdc2f4b2b",
+        "options": [
+          "Use parameterized queries",
+          "Build SQL with string concatenation",
+          "Trust every input"
+        ],
+        "position": 3,
+        "prompt": "Which pattern is recommended for database values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Explicit error handling gives users and maintainers useful information.",
+        "id": "9fac6fe2-c8bc-4fbd-a3bb-a0985bfb9ae4",
+        "options": [
+          "Handle them explicitly",
+          "Hide every exception",
+          "Ignore the traceback"
+        ],
+        "position": 4,
+        "prompt": "What should a reliable program do with expected failures?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Sets & Dictionaries: Professional project knowledge check"
+  },
+  "slug": "11-sets-dictionaries-professional-project",
+  "syntax_reference_ids": [],
+  "title": "Sets & Dictionaries: Professional project",
+  "translation": {
+    "english_available": true,
+    "english_length": 2966,
+    "myanmar_available": true,
+    "myanmar_length": 366
+  }
+}

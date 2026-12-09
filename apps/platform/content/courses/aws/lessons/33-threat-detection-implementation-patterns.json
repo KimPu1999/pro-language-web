@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "# Security Operations & Threat Detection — Implementation Patterns\naws guardduty list-detectors\n# Inspect output only; do not paste credentials or account data here.",
+      "description": "Read-only educational example. The platform does not execute AWS commands or access learner accounts.",
+      "filename": "aws-model.sh",
+      "id": "13f60f94-8b88-4b37-9fdb-59f03dc81704",
+      "language": "bash",
+      "lesson_id": "cbfc3dd1-7f09-421d-9822-f3da3af5dcbd",
+      "position": 1,
+      "title": "Threat Detection: Implementation Patterns — read-only model"
+    },
+    {
+      "code": "response = {\"service\": 'Threat Detection: Implementation Patterns', \"observed\": \"record locally and redact identifiers\"}\nprint(response)",
+      "description": "Read-only educational example. The platform does not execute AWS commands or access learner accounts.",
+      "filename": "aws_model.py",
+      "id": "8d0d7d05-0652-4522-a963-50bdca750766",
+      "language": "python",
+      "lesson_id": "cbfc3dd1-7f09-421d-9822-f3da3af5dcbd",
+      "position": 2,
+      "title": "Threat Detection: Implementation Patterns — Python response model"
+    },
+    {
+      "code": "identity: approved temporary access\nregion: confirmed\nbudget: reviewed\ncleanup_owner: assigned",
+      "description": "Read-only educational example. The platform does not execute AWS commands or access learner accounts.",
+      "filename": "verification.txt",
+      "id": "933937d5-c1e8-45ca-a28d-9a53f0e26c4d",
+      "language": "text",
+      "lesson_id": "cbfc3dd1-7f09-421d-9822-f3da3af5dcbd",
+      "position": 3,
+      "title": "Threat Detection: Implementation Patterns — verification checklist"
+    }
+  ],
+  "content_en": "Introduction\nThreat Detection: Implementation Patterns introduces findings, triage, response, and evidence; repeatable configuration and integration patterns using a provider-neutral mental model and AWS terminology. This is an educational, read-only lesson; no AWS resource is created by the platform.\n\nLearning objectives\n- Explain findings, triage, response, and evidence; repeatable configuration and integration patterns in your own words.\n- Identify the security, reliability, and cost decisions involved.\n- Verify assumptions with documentation rather than fabricated account data.\n\nPrerequisites\nComplete the earlier lessons in Module 32.\n\nAWS service overview\nAWS services are building blocks with different management boundaries, failure modes, permissions, and pricing. Confirm the current service documentation and Region availability before applying an example.\n\nArchitecture diagram\nrequirements -> identity and network boundary -> AWS service -> logs, alerts, backup, and cleanup owner\n\nConsole walkthrough\nOpen the relevant AWS console only in your own account, confirm the account alias and Region, inspect the read-only overview, and record the setting you intend to verify. Do not share screenshots containing account identifiers or secrets.\n\nAWS CLI example\n```bash\n# Security Operations & Threat Detection — Implementation Patterns\naws guardduty list-detectors\n# Inspect output only; do not paste credentials or account data here.\n```\nThe command/output is an example. CodeMaster Academy does not execute it, access your AWS account, or display live account data.\n\nIAM permissions required\nUse the narrowest read-only permission needed for local inspection. Prefer a temporary role or approved identity provider. Never paste access keys, session tokens, or root credentials into the website.\n\nHands-on lab\nCreate a paper design or local checklist for findings, triage, response, and evidence; repeatable configuration and integration patterns. Mark the identity, public/private boundary, logging, budget, verification, and cleanup owner. This lab is simulation/read-only and does not provision AWS infrastructure.\n\nExpected results and verification\nYou can explain the design, name the assumptions, identify the evidence needed, and state what would prove the result. Any displayed output is illustrative, not a live result.\n\nSecurity considerations\nUse MFA for privileged access, least privilege, encryption where appropriate, private networking by default, HTTPS, and redacted logs. Do not treat a client-side UI restriction as authorization.\n\nCost considerations\nAWS infrastructure may incur charges. Check current regional pricing, quotas, budgets, and free-tier terms before creating anything; free learning content does not make AWS usage universally free.\n\nCleanup instructions\nNo resource is created by this lesson. If you run an example locally in your account, list what was created, remove it deliberately, verify dependent resources, and review billing after cleanup.\n\nTroubleshooting\nIf a command fails, confirm the selected profile, Region, permission boundary, resource identifiers, service availability, and current AWS documentation. Never solve an AccessDenied error by attaching AdministratorAccess blindly.\n\nExercises\n- Easy: summarize the service boundary and identify one read-only check.\n- Medium: draw the data flow and mark public/private components.\n- Challenge: compare two designs and document security, availability, and cost trade-offs.\n\nQuiz\n1. Should example output be treated as live account data? No; it is illustrative.\n2. What is the safest default for credentials? Temporary, least-privilege access outside this platform.\n3. What must every lab include? Verification, cost warning, and cleanup.\n\nMini project\nWrite a one-page architecture decision record for Threat Detection: Implementation Patterns, including assumptions, controls, estimated cost risks, and a rollback/cleanup plan.\n\nSummary\nYou can now reason about findings, triage, response, and evidence; repeatable configuration and integration patterns without confusing an architecture model with a deployed AWS resource.\n\nNext lesson\nContinue to the next AWS foundation.",
+  "content_file": "lessons/33-threat-detection-implementation-patterns.json",
+  "content_mm": "Threat Detection: Implementation Patterns ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nThreat Detection ၏ Implementation Patterns ကို လေ့လာပြီး identity၊ security၊ reliability၊ cost နှင့် cleanup ဆုံးဖြတ်ချက်များကို မှတ်တမ်းတင်ပါ။\n\nAWS resource များကို platform က မဖန်တီးပါ။ Cost နှင့် cleanup ကို အမြဲစစ်ဆေးပါ။",
+  "course_id": "2358692f-930e-4674-893b-e98c83630153",
+  "course_slug": "aws",
+  "description": "Study repeatable configuration and integration patterns for Threat Detection. Map the service or architecture boundary, the identity that would be used, the expected evidence, the failure modes, and the cost or cleanup decision before considering a real AWS change.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "cbfc3dd1-7f09-421d-9822-f3da3af5dcbd",
+  "module_id": "1eb742ce-a1d8-4b37-a573-b29aab62ff4c",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the security, cost, verification, and cleanup notes.",
+    "id": "400ca41c-13e2-4f3b-a1a3-c3fd3df1c46a",
+    "questions": [
+      {
+        "explanation": "Reviewable evidence should come from an authorized environment and be redacted.",
+        "id": "d0dc11fc-b5f0-4ffd-8291-f3e909f2ff1f",
+        "options": [
+          "Documented read-only inspection",
+          "A fabricated account screenshot",
+          "A shared root key"
+        ],
+        "position": 1,
+        "prompt": "Which evidence is appropriate when reviewing findings, triage, response, and evidence; repeatable configuration and integration patterns?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "AWS usage can incur charges; pricing and cleanup must be checked.",
+        "id": "cfc691b8-0534-4150-aa31-0ad5392748b4",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: free course content makes every AWS resource free.",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Cost and identity guardrails belong before provisioning.",
+        "id": "4aad5841-0ce5-4220-a529-40170f8b783a",
+        "options": [
+          "Set a budget and understand cleanup",
+          "Paste credentials into the browser",
+          "Skip permissions review"
+        ],
+        "position": 3,
+        "prompt": "What should happen before a chargeable lab?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The platform never executes commands against learner accounts.",
+        "id": "e4eb38ac-d75e-4c65-8b90-c1d45da1021a",
+        "options": [
+          "Only in an explicitly authorized local workflow",
+          "Inside the API worker",
+          "With root credentials"
+        ],
+        "position": 4,
+        "prompt": "Where should untrusted cloud commands run?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Threat Detection: Implementation Patterns knowledge check"
+  },
+  "slug": "33-threat-detection-implementation-patterns",
+  "syntax_reference_ids": [],
+  "title": "Threat Detection: Implementation Patterns",
+  "translation": {
+    "english_available": true,
+    "english_length": 4189,
+    "myanmar_available": true,
+    "myanmar_length": 312
+  }
+}

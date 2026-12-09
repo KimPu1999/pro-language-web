@@ -1,0 +1,90 @@
+{
+  "code_examples": [
+    {
+      "code": "class PublishForm(forms.Form):\n    title = forms.CharField(max_length=180)\n    confirm = forms.BooleanField(required=True)\n\n    def clean(self):\n        data = super().clean()\n        if data.get(\"title\") and not data.get(\"confirm\"):\n            raise forms.ValidationError(\"Confirm before publishing.\")\n        return data",
+      "description": "Expected output: A title can be published only when the explicit confirmation is checked.\n\nRun only in an isolated local Django project.",
+      "filename": "courses/forms.py",
+      "id": "d38149cb-30cc-49ef-9cc9-f57ed6000445",
+      "language": "python",
+      "lesson_id": "b4d5a840-8785-4a2d-a353-40c186a21bea",
+      "position": 1,
+      "title": "Validation and Clean Methods example"
+    }
+  ],
+  "content_en": "# Validation and Clean Methods\n\n## Introduction\nValidation and Clean Methods covers field validation, cross-field rules, and error messages in a maintainable Django application.\n\n## Learning objectives\n- Explain the boundary and trade-offs of field validation, cross-field rules, and error messages.\n- Build the smallest useful example and verify its expected behavior.\n- Identify validation, authorization, and operational risks before shipping.\n\n## Prerequisites\nComplete the earlier lessons in Module 5, then verify the previous exercise.\n\n## Detailed theory\nValidation should provide useful, safe feedback without disclosing secrets or internal stack traces. Field clean methods validate one field; clean() validates relationships between fields. Raise ValidationError with actionable messages and normalize values before the service uses them.\n\n## Core concepts\nThe framework feature is a boundary, not a substitute for domain rules. Keep inputs explicit, make server-side decisions authoritative, and record the assumptions that make the example reproducible.\n\n## Syntax and usage\n```text\ndef clean_title(self):\n    value = self.cleaned_data[\"title\"].strip()\n    if not value:\n        raise forms.ValidationError(\"Enter a title.\")\n    return value\n```\n\n## Practical code example\nFile: `courses/forms.py`\n```python\nclass PublishForm(forms.Form):\n    title = forms.CharField(max_length=180)\n    confirm = forms.BooleanField(required=True)\n\n    def clean(self):\n        data = super().clean()\n        if data.get(\"title\") and not data.get(\"confirm\"):\n            raise forms.ValidationError(\"Confirm before publishing.\")\n        return data\n```\n\n## Setup and run\nUse an isolated virtual environment, install the project's pinned dependencies, and run `python manage.py check` before exercising the example. Use a disposable test database; never paste production credentials into a lesson or terminal.\n\n## Expected output\nA title can be published only when the explicit confirmation is checked.\n\n## Line-by-line explanation\n1. The first step establishes the Django boundary or input used by the example.\n2. The middle statements apply the feature and keep the decision explicit.\n3. The final statement returns, stores, or verifies the result described above.\nRead the first traceback line that points to your code when the result differs.\n\n## Common mistakes\n- Trusting browser-supplied identity, role, or publication fields.\n- Skipping CSRF, validation, authorization, or bounded query results.\n- Running outside the virtual environment or mixing local and production settings.\n\n## Best practices\n- Prefer named URLs, explicit allowlists, server-side authorization, and focused tests.\n- Measure database behavior before adding indexes, caches, or async complexity.\n- Keep secrets out of source, logs, examples, images, and uploaded files.\n\n## Practical exercises\nAdd a cross-field validation rule requiring confirmation before a publish action.\n\n## Homework\nWrite tests for the valid path and both validation failures.\n\n## Knowledge quiz\n1. What is the main responsibility of the feature in this lesson? Explain it using the example above.\n2. Which trust boundary must be validated before the feature is used?\n3. True or false: a hidden UI control is sufficient server-side authorization. (Answer: False.)\n\n## Related references\n- Django documentation: https://docs.djangoproject.com/\n- Django security topics: https://docs.djangoproject.com/en/stable/topics/security/\n- Use the project's installed Django version and review release notes before copying an API.\n\n## Lesson summary\nYou can now apply field validation, cross-field rules, and error messages, verify the output, and describe the security and operational boundary.\n\n## Next lesson\nContinue to the next lesson in this module.\n",
+  "content_file": "lessons/05-validation-and-clean-methods.json",
+  "content_mm": "# Validation and Clean Methods\n\n## မိတ်ဆက်\nဤသင်ခန်းစာတွင် Validation သည် internal detail မဖော်ဘဲ အသုံးဝင်သော error ပြန်ရမည်။ Field clean method သည် field တစ်ခု၊ clean() သည် field များအကြား rule ကို စစ်သည်။ Value ကို normalize ပြီး service သို့ ပို့ပါ။ ကို Django application အတွင်း လက်တွေ့လေ့လာပါမည်။\n\n## လေ့လာရမည့် ရည်မှန်းချက်များ\n- Validation သည် internal detail မဖော်ဘဲ အသုံးဝင်သော error ပြန်ရမည်။ Field clean method သည် field တစ်ခု၊ clean() သည် field များအကြား rule ကို စစ်သည်။ Value ကို normalize ပြီး service သို့ ပို့ပါ။ ၏ အဓိပ္ပါယ်နှင့် boundary ကို ရှင်းပြနိုင်ရန်။\n- ဥပမာကို isolated environment တွင် run ပြီး result စစ်နိုင်ရန်။\n- Validation၊ authorization နှင့် production risk များကို ခွဲခြားနိုင်ရန်။\n\n## လိုအပ်သော ကြိုတင်သိထားရမည့်အရာ\nယခင် Django lesson များနှင့် Python၊ terminal အခြေခံများကို ပြန်လည်လေ့လာထားပါ။\n\n## အသေးစိတ်သီအိုရီ\nValidation သည် internal detail မဖော်ဘဲ အသုံးဝင်သော error ပြန်ရမည်။ Field clean method သည် field တစ်ခု၊ clean() သည် field များအကြား rule ကို စစ်သည်။ Value ကို normalize ပြီး service သို့ ပို့ပါ။\n\n## အဓိကအယူအဆများ\nFramework feature သည် domain rule ကို အစားမထိုးပါ။ Input ကို စစ်ဆေးပြီး server-side ဆုံးဖြတ်ချက်ကို authoritative ထားကာ assumptions များကို မှတ်တမ်းတင်ပါ။\n\n## Syntax နှင့် အသုံးပြုပုံ\nExecutable keywords၊ Django API နှင့် CLI command များကို မူရင်းအတိုင်း ထားပါသည်။\n```text\ndef clean_title(self):\n    value = self.cleaned_data[\"title\"].strip()\n    if not value:\n        raise forms.ValidationError(\"Enter a title.\")\n    return value\n```\n\n## လက်တွေ့ code ဥပမာ\nFile: `courses/forms.py`\n```python\nclass PublishForm(forms.Form):\n    title = forms.CharField(max_length=180)\n    confirm = forms.BooleanField(required=True)\n\n    def clean(self):\n        data = super().clean()\n        if data.get(\"title\") and not data.get(\"confirm\"):\n            raise forms.ValidationError(\"Confirm before publishing.\")\n        return data\n```\n\n## Setup နှင့် run\nVirtual environment သီးခြားဖန်တီးပြီး project ၏ pinned dependencies ကို install လုပ်ပါ။ `python manage.py check` ကို အရင် run လုပ်ပါ။ Production credential များကို lesson သို့ မထည့်ပါနှင့်။\n\n## မျှော်မှန်းရလဒ်\nA title can be published only when the explicit confirmation is checked.\n\n## Code ရှင်းလင်းချက်\nအစပိုင်းတွင် Django boundary သို့မဟုတ် input ကို သတ်မှတ်သည်။ အလယ်ပိုင်းတွင် feature ကို အသုံးပြုပြီး ဆုံးဖြတ်ချက်ကို ရှင်းလင်းစွာထားသည်။ နောက်ဆုံးတွင် result ကို ပြန်ပေး သို့မဟုတ် စစ်ဆေးသည်။ Error ဖြစ်ပါက ကိုယ်ရေးထားသော code ကိုညွှန်ပြသော ပထမဆုံး traceback ကို ဖတ်ပါ။\n\n## အများဆုံးမှားတတ်သောအချက်များ\n- Browser မှပို့သော identity၊ role သို့မဟုတ် publication field ကို ယုံခြင်း။\n- CSRF၊ validation၊ authorization သို့မဟုတ် query limit မထည့်ခြင်း။\n- Virtual environment မဖွင့်ဘဲ command run ခြင်း။\n\n## ကောင်းမွန်သောနည်းလမ်းများ\n- Named URL၊ explicit allowlist၊ server-side authorization နှင့် focused test သုံးပါ။\n- Index၊ cache သို့မဟုတ် async complexity မထည့်မီ အမှန်တကယ် တိုင်းတာပါ။\n- Secret များကို source၊ log၊ example နှင့် upload file ထဲ မထားပါနှင့်။\n\n## လက်တွေ့လေ့ကျင့်ခန်း\nAdd a cross-field validation rule requiring confirmation before a publish action.\n\n## အိမ်စာ\nWrite tests for the valid path and both validation failures.\n\n## အသိပညာစစ်ဆေးရန်\n1. ဤ lesson မှ feature ၏ အဓိကတာဝန်ကို ဥပမာဖြင့် ရှင်းပြပါ။\n2. Feature ကို အသုံးမပြုမီ ဘယ် trust boundary ကို စစ်ရမလဲ။\n3. UI control ကို ဖျောက်ထားရုံဖြင့် server-side authorization ပြည့်စုံသည်။ (အဖြေ: မမှန်ပါ။)\n\n## ဆက်စပ်ရည်ညွှန်းချက်များ\n- Django documentation: https://docs.djangoproject.com/\n- Django security topics: https://docs.djangoproject.com/en/stable/topics/security/\n- Project ထဲတွင် install လုပ်ထားသော Django version နှင့် release notes ကို စစ်ပါ။\n\n## သင်ခန်းစာအနှစ်ချုပ်\nValidation သည် internal detail မဖော်ဘဲ အသုံးဝင်သော error ပြန်ရမည်။ Field clean method သည် field တစ်ခု၊ clean() သည် field များအကြား rule ကို စစ်သည်။ Value ကို normalize ပြီး service သို့ ပို့ပါ။ ကို လက်တွေ့အသုံးပြုပြီး output၊ security နှင့် operational boundary ကို ရှင်းပြနိုင်ပါပြီ။\n\n## နောက် lesson\nနောက် lesson သို့ ဆက်လက်လေ့လာပါ။\n",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "field validation, cross-field rules, and error messages",
+  "duration_minutes": 45,
+  "exercises": [
+    {
+      "description_en": "Add a cross-field validation rule requiring confirmation before a publish action.",
+      "description_mm": "Validation သည် internal detail မဖော်ဘဲ အသုံးဝင်သော error ပြန်ရမည်။ Field clean method သည် field တစ်ခု၊ clean() သည် field များအကြား rule ကို စစ်သည်။ Value ကို normalize ပြီး service သို့ ပို့ပါ။ ကို isolated Django project ထဲတွင် လက်တွေ့လေ့ကျင့်ပါ။",
+      "difficulty": "intermediate",
+      "id": "0d154f44-4c39-4a3e-9dd7-ea90af240c3a",
+      "language": "python",
+      "lesson_id": "b4d5a840-8785-4a2d-a353-40c186a21bea",
+      "slug": "django-05-validation-and-clean-methods-practice",
+      "starter_code": "# Implement the exercise in an isolated Django project.\n",
+      "tests": [],
+      "title": "Validation and Clean Methods practice"
+    }
+  ],
+  "id": "b4d5a840-8785-4a2d-a353-40c186a21bea",
+  "module_id": "26c8ba95-7a6b-4625-a530-593895fc0c72",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the lesson and verify the trust boundary before retrying.",
+    "id": "45381b73-ab44-4441-9349-66b1c146b731",
+    "questions": [
+      {
+        "explanation": "Django features still need explicit validation, authorization, and tests.",
+        "id": "fd8befa5-59eb-4a58-b9f8-64cd43f143a7",
+        "options": [
+          "Validate input and enforce the server-side boundary",
+          "Trust every browser field",
+          "Skip tests"
+        ],
+        "position": 1,
+        "prompt": "Which practice is most important when applying field validation, cross-field rules, and error messages?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is the evidence for this lesson's local example.",
+        "id": "285e2b98-7c48-4eca-88ee-1c70f9a50ffe",
+        "options": [
+          "A title can be published only when the explicit confirmation is checked.",
+          "A production database deletion",
+          "A secret printed to logs"
+        ],
+        "position": 2,
+        "prompt": "What should a learner verify after running the example?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "2b488a2a-af25-4df6-9927-cf5cedcd69a0",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "A hidden UI control is sufficient server-side authorization.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Validation and Clean Methods knowledge check"
+  },
+  "slug": "05-validation-and-clean-methods",
+  "syntax_reference_ids": [],
+  "title": "Validation and Clean Methods",
+  "translation": {
+    "english_available": true,
+    "english_length": 3790,
+    "myanmar_available": true,
+    "myanmar_length": 3983
+  }
+}

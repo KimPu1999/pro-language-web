@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "kotlinc -version\nkotlin -version\ngradle -v",
+      "description": "Read-only Kotlin example. Run locally in an isolated workspace; the Academy does not execute code on its host.",
+      "filename": "terminal",
+      "id": "9fcea571-f1bd-499e-bddc-18cb80f9dc4a",
+      "language": "bash",
+      "lesson_id": "1435d587-bdf9-448d-9175-c135039e0d5a",
+      "position": 1,
+      "title": "What Kotlin Is and Where It Runs example"
+    }
+  ],
+  "content_en": "Introduction\nWhat Kotlin Is and Where It Runs introduces expressive syntax, type safety, and JVM interoperability through small Kotlin examples.\n\nLearning objectives\n- Explain expressive syntax, type safety, and JVM interoperability in your own words.\n- Predict the result before running the example.\n- Identify type, dependency, build, and security boundaries.\n\nPrerequisites\nNo Kotlin experience is required; a text editor is helpful.\n\nKotlin architecture explanation\nsource files -> package/project -> compiler or Gradle -> JVM/Android artifact\n\nDetailed theory\nKotlin is a statically typed language used on the JVM, Android, backend services, and multiplatform projects. Its compiler, null-safety type system, concise syntax, and Java interoperability support maintainable applications. Tool and dependency versions are part of a reproducible build.\n\nStep-by-step code and commands\nkotlinc -version\nkotlin -version\ngradle -v\n\nFile paths and folder structure\nproject/\n  settings.gradle.kts\n  build.gradle.kts\n  src/main/kotlin/Main.kt\n  src/test/kotlin/\n\nExpected output\nExact output depends on the Kotlin/JDK/Gradle versions and local project. Verify the state with the relevant command instead of copying unverified output.\n\nCode explanation\nRead each declaration, identify its type and scope, then explain how the value moves through the program. Keep examples in an isolated project.\n\nCommon errors\n- Using an incompatible JDK, Kotlin, or Gradle version.\n- Mixing nullable and non-null values without handling absence.\n- Putting multiple unrelated responsibilities in one function.\n- Assuming a successful build proves runtime or security correctness.\n\nTroubleshooting\nCheck java -version, Kotlin/Gradle versions, the first compiler error, dependency resolution, and the smallest failing test. Preserve error context before changing multiple files.\n\nBest practices\n- Prefer val, explicit public types, small functions, and deterministic tests.\n- Validate external input and handle nullable values deliberately.\n- Keep secrets out of source, logs, build files, and committed configuration.\n\nSecurity considerations\nDo not hardcode credentials, execute untrusted code, or expose private Android data. Use least-privilege configuration and review dependencies.\n\nHands-on exercise\nList three Kotlin target environments and one reason type safety matters.\n\nQuiz\nKotlin ကို ဘယ်နေရာတွင် သုံးနိုင်သနည်း?\nOptions: JVM, Android, backend, and multiplatform targets | Only in a database | Only in CSS\nCorrect answer: JVM, Android, backend, and multiplatform targets\nExplanation: Kotlin supports JVM, Android, server, and multiplatform development.\n\nMini project\nCreate a small isolated Kotlin project with a README, one focused function, a test, and a clean format/test/build workflow. Use placeholder data only.\n\nSummary\nYou can now reason about expressive syntax, type safety, and JVM interoperability as a typed, testable Kotlin program state transition.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nKotlin သည် JVM၊ Android၊ backend နှင့် multiplatform project များတွင်သုံးသော statically typed language ဖြစ်သည်။ Compiler၊ null-safety နှင့် Java interoperability က maintainable application များကို ကူညီသည်။\n\nSafety note\nThe Academy displays Kotlin examples and does not execute untrusted code on its application host.\n",
+  "content_file": "lessons/01-what-kotlin-is-and-where-it-runs.json",
+  "content_mm": "What Kotlin Is and Where It Runs\n\nKotlin သည် JVM၊ Android၊ backend နှင့် multiplatform project များတွင်သုံးသော statically typed language ဖြစ်သည်။ Compiler၊ null-safety နှင့် Java interoperability က maintainable application များကို ကူညီသည်။\n\nလေ့ကျင့်ခန်း\nList three Kotlin target environments and one reason type safety matters.",
+  "course_id": "31c8073f-2d3a-4a95-9fac-d6f403a8801e",
+  "course_slug": "kotlin",
+  "description": "expressive syntax, type safety, and JVM interoperability",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "1435d587-bdf9-448d-9175-c135039e0d5a",
+  "module_id": "722dad5a-fe29-4634-8dd7-960d9ba8794c",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the Kotlin state transition and safety boundary before retrying.",
+    "id": "11b54572-8120-4e76-ba1b-96ecaeb97953",
+    "questions": [
+      {
+        "explanation": "Kotlin supports JVM, Android, server, and multiplatform development.",
+        "id": "55e919b7-bf05-45ec-bbd6-0189df4c8877",
+        "options": [
+          "JVM, Android, backend, and multiplatform targets",
+          "Only in a database",
+          "Only in CSS"
+        ],
+        "position": 1,
+        "prompt": "Kotlin ကို ဘယ်နေရာတွင် သုံးနိုင်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Examples are displayed as read-only learning content.",
+        "id": "a3cfdb07-8ff5-4d70-8a7d-b47450c70823",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes arbitrary Kotlin code on its application host.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Type safety, explicit null handling, tests, and secret hygiene reduce risk.",
+        "id": "69fd4725-cfc4-48d3-aea5-6a38ab8e2639",
+        "options": [
+          "Prefer val, handle nulls, test, and keep secrets out of source",
+          "Ignore compiler errors and hardcode tokens",
+          "Run untrusted code in production"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves Kotlin reliability?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "What Kotlin Is and Where It Runs knowledge check"
+  },
+  "slug": "01-what-kotlin-is-and-where-it-runs",
+  "syntax_reference_ids": [],
+  "title": "What Kotlin Is and Where It Runs",
+  "translation": {
+    "english_available": true,
+    "english_length": 3342,
+    "myanmar_available": true,
+    "myanmar_length": 327
+  }
+}

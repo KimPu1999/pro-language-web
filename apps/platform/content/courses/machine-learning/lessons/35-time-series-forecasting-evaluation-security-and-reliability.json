@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "observations = [10, 11, 13, 12]\ntrain, test = observations[:3], observations[3:]\nprint(train, test)",
+      "description": "Synthetic-data ML example with explicit provenance and limitations. The Academy does not execute code.",
+      "filename": "lesson.py",
+      "id": "9550a7db-0530-41e8-b6ae-92ae0d4d849d",
+      "language": "python",
+      "lesson_id": "0f563940-6d6f-4c31-a6ff-805176a43325",
+      "position": 1,
+      "title": "Time Series Forecasting: Evaluation, security, and reliability — python example"
+    },
+    {
+      "code": "data_version: synthetic-v1\nseed: 42\nmetric: documented\nproduction_ready: false",
+      "description": "Synthetic-data ML example with explicit provenance and limitations. The Academy does not execute code.",
+      "filename": "experiment.yaml",
+      "id": "37f97c6b-8034-4c22-8df1-ce658accf6fe",
+      "language": "yaml",
+      "lesson_id": "0f563940-6d6f-4c31-a6ff-805176a43325",
+      "position": 2,
+      "title": "Time Series Forecasting: Evaluation, security, and reliability — yaml example"
+    }
+  ],
+  "content_en": "# Time Series Forecasting: Evaluation, security, and reliability\n\n## Introduction\nThis lesson develops evaluation, privacy, fairness, monitoring, and failure handling for time series forecasting as part of a professional, reproducible ML engineering workflow.\n\n## Prerequisites\nComplete the earlier modules and use an isolated Python environment with recorded package versions and synthetic or approved public data.\n\n## Learning objectives\n- Explain evaluation, privacy, fairness, monitoring, and failure handling for time series forecasting and its place in a production ML system.\n- Build a small, testable example with explicit data and evaluation boundaries.\n- Identify leakage, privacy, fairness, reliability, deployment, and rollback risks.\n\n## Detailed theory\nTime Series Forecasting: Evaluation, security, and reliability is useful only when the data contract, target or transformation, evaluation evidence, model version, operational owner, and limitations are explicit. Separate training, validation, and test evidence. A score, explanation, or health signal is evidence for a bounded question and does not guarantee safe real-world behavior.\n\n## Main workflow\nproblem -> approved data -> feature/target contract -> reproducible training -> evaluation -> review -> deployment -> monitoring -> rollback\n\n## Python example\n```python\nobservations = [10, 11, 13, 12]\ntrain, test = observations[:3], observations[3:]\nprint(train, test)\n```\n\n## Practical examples\n1. Reproduce the synthetic example with recorded Python and library versions.\n2. Change one input or parameter and predict the direction before running it.\n3. Add a schema, shape, metric, latency, or artifact-provenance assertion.\n\n## Expected output\nThe example should produce a small inspectable result related to evaluation, privacy, fairness, monitoring, and failure handling for time series forecasting. Verify assumptions, shape, direction, and evidence rather than inventing a metric or claiming production readiness.\n\n## Evaluation and data notes\nRecord source, license, row meaning, feature and target definitions, split strategy, seed, package lock, metric, subgroup behavior, uncertainty, and known limitations. Keep private records and secrets out of notebooks, logs, artifacts, and examples.\n\n## Common mistakes\n- Tuning on the final test set or fitting preprocessing outside the training boundary.\n- Confusing correlation, feature importance, or model output with causation.\n- Ignoring drift, class imbalance, temporal ordering, privacy, or human oversight.\n- Loading untrusted artifacts or deploying without health checks and rollback evidence.\n\n## Security and responsible ML\nUse approved data, least privilege, redacted logs, signed or provenance-tracked artifacts, dependency review, input validation, authorization, and explicit human review for consequential decisions. Document intended use, prohibited use, fairness limits, and incident response.\n\n## Practical exercise\nDesign a synthetic time series forecasting experiment with a baseline, validation plan, failure cases, monitoring signal, model card entry, and rollback owner. Use placeholders only.\n\n## Mini project\nAdd the concept to a reproducible ML service or notebook. Include tests for data contracts, a task-appropriate metric, error analysis, an experiment record, and one limitation that would block production release.\n\n## Summary\nYou can now apply evaluation, security, and reliability to time series forecasting with reproducible evidence, responsible-use boundaries, and an operational recovery plan.\n",
+  "content_file": "lessons/35-time-series-forecasting-evaluation-security-and-reliability.json",
+  "content_mm": "Time Series Forecasting: Evaluation, security, and reliability ကို evaluation, privacy, fairness, monitoring, and failure handling for time series forecasting အဖြစ် လေ့လာပါမည်။ Data contract၊ evaluation၊ reproducibility၊ privacy၊ fairness၊ monitoring နှင့် rollback evidence များကို ရှင်းလင်းစွာ မှတ်တမ်းတင်ပြီး synthetic/approved data ဖြင့်သာ လေ့ကျင့်ပါ။ Platform သည် untrusted code သို့မဟုတ် model artifact ကို မ run ပါ။",
+  "course_id": "4ca523a8-98bc-41d5-8856-7c9c5e1d9d60",
+  "course_slug": "machine-learning",
+  "description": "evaluation, privacy, fairness, monitoring, and failure handling for time series forecasting",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "0f563940-6d6f-4c31-a6ff-805176a43325",
+  "module_id": "0625ce34-4ff4-40ba-8192-2aabe9ea45a2",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review data contracts, evaluation evidence, responsible ML, and operations.",
+    "id": "860f2fa8-ad19-4658-b749-85149bbdae94",
+    "questions": [
+      {
+        "explanation": "Professional ML work makes evidence and operational ownership visible.",
+        "id": "b4fd5f2f-78c9-4fad-8645-61b3cebe958d",
+        "options": [
+          "Data contract, evaluation, ownership, limitations, and recovery",
+          "Only the best score",
+          "A private credential in a notebook"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit in evaluation, security, and reliability?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Deployment also needs privacy, fairness, security, monitoring, authorization, and rollback evidence.",
+        "id": "2d50e33d-8c36-4240-8644-11422a26c819",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a model metric alone proves that deployment is safe.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Reproducible experiments require recorded inputs and decisions.",
+        "id": "13a3aa41-8ab8-4e80-8b8b-069c0e9a1d1e",
+        "options": [
+          "Version data/code/environment, record seeds and metrics",
+          "Tune on the final test set",
+          "Hide the dataset source"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects reproducibility?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Time Series Forecasting: Evaluation, security, and reliability knowledge check"
+  },
+  "slug": "35-time-series-forecasting-evaluation-security-and-reliability",
+  "syntax_reference_ids": [],
+  "title": "Time Series Forecasting: Evaluation, security, and reliability",
+  "translation": {
+    "english_available": true,
+    "english_length": 3558,
+    "myanmar_available": true,
+    "myanmar_length": 422
+  }
+}

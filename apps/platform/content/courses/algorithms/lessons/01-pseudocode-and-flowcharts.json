@@ -1,0 +1,134 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int values[] = {1, 3, 5, 8};\n    int target = 5;\n    for (size_t i = 0; i < 4; ++i) {\n        if (values[i] == target) { printf(\"%zu\\n\", i); return 0; }\n    }\n    puts(\"-1\");\n}",
+      "description": "Read-only example; run locally with the documented toolchain.",
+      "filename": "main.c",
+      "id": "e92dae98-619a-49b8-bbf3-b70726b0010c",
+      "language": "c",
+      "lesson_id": "a6d7f3f9-c460-418e-823d-ae2fa41ffb8c",
+      "position": 1,
+      "title": "Pseudocode and Flowcharts — c"
+    },
+    {
+      "code": "#include <algorithm>\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> values{5, 1, 4, 2};\n    std::sort(values.begin(), values.end());\n    for (int value : values) std::cout << value << ' ';\n    std::cout << '\\n';\n}",
+      "description": "Read-only example; run locally with the documented toolchain.",
+      "filename": "main.cpp",
+      "id": "b481a2d1-ca45-447c-8e29-344392b7d6c1",
+      "language": "cpp",
+      "lesson_id": "a6d7f3f9-c460-418e-823d-ae2fa41ffb8c",
+      "position": 2,
+      "title": "Pseudocode and Flowcharts — cpp"
+    },
+    {
+      "code": "values = [5, 1, 4, 2]\nprint(sorted(values))",
+      "description": "Read-only example; run locally with the documented toolchain.",
+      "filename": "main.python",
+      "id": "a4462ae2-d73e-4b08-8c5a-eddc4421a5fc",
+      "language": "python",
+      "lesson_id": "a6d7f3f9-c460-418e-823d-ae2fa41ffb8c",
+      "position": 3,
+      "title": "Pseudocode and Flowcharts — python"
+    },
+    {
+      "code": "import java.util.Arrays;\n\nclass Main {\n    public static void main(String[] args) {\n        int[] values = {5, 1, 4, 2};\n        Arrays.sort(values);\n        System.out.println(Arrays.toString(values));\n    }\n}",
+      "description": "Read-only example; run locally with the documented toolchain.",
+      "filename": "main.java",
+      "id": "c92ef900-10ea-4a24-a371-4278c5f4a993",
+      "language": "java",
+      "lesson_id": "a6d7f3f9-c460-418e-823d-ae2fa41ffb8c",
+      "position": 4,
+      "title": "Pseudocode and Flowcharts — java"
+    }
+  ],
+  "content_en": "Introduction\nPseudocode and Flowcharts introduces communicating logic before syntax through a deterministic algorithm trace.\n\nLearning objectives\n- State the problem, inputs, outputs, constraints, and correctness condition.\n- Write pseudocode and preserve an invariant while implementing communicating logic before syntax.\n- Explain correctness, edge cases, and time and space complexity.\n\nPrerequisites\nProblem Statements and Constraints\n\nProblem statement\nGiven a valid input and the stated constraints, apply communicating logic before syntax and return a result without changing the contract.\n\nInput and output examples\nInput: [5, 1, 4, 2], target=4\nOutput: a valid index or ordered result.\n\nConstraints\nState input size, ordering, duplicate behavior, numeric range, and whether mutation is allowed before implementation.\n\nComplete theory\nPseudocode focuses on decisions and state rather than C, C++, Python, or Java syntax. A flowchart should make branches, loops, and termination visible. Write the invariant or loop condition before optimizing the code.\n\nPseudocode\n```text\nread input and constraints\ninitialize state and invariant\nrepeat while the search/work condition holds\n  apply one valid transition\nreturn the postcondition\n```\n\nFlowchart\n`start -> validate assumptions -> process one state -> condition? -> next state / return -> end`\n\nInteractive visualization\nUse `/courses/algorithms/visualizer` to step through deterministic search and sorting traces. The visual state represents the actual values and operation counters; it is not a decorative animation.\n\nWorking implementations\n```python\ndef linear_search(values, target):\n    for index, value in enumerate(values):\n        if value == target:\n            return index\n    return -1\n\nprint(linear_search([4, 8, 2], 8))\n```\n\nExpected output\nThe sample produces deterministic output. Run equivalent examples locally with the documented compiler or interpreter; hosted arbitrary execution is disabled.\n\nLine-by-line explanation\nThe input establishes the state, each loop transition reduces or advances the remaining work, and the return value satisfies the postcondition. Check the first, last, empty, duplicate, and already-solved cases.\n\nCorrectness explanation\nThe invariant is true before the first iteration, preserved by every transition, and strong enough at termination to prove the result. If the algorithm uses recursion, prove the base case and that each call moves toward it.\n\nTime complexity\nState best, average, and worst cases separately. Use O notation for growth, identify amortized assumptions, and do not call an average-case bound a guaranteed worst-case bound.\n\nSpace complexity\nReport auxiliary memory separately from input storage, including recursion depth, queues, temporary arrays, and graph metadata.\n\nEdge cases\nEmpty input, one element, duplicate values, already sorted input, reverse order, missing target, maximum constraint, and invalid assumptions must be tested explicitly.\n\nCommon mistakes\n- Applying binary search to unsorted data.\n- Using a loop without a progress or termination argument.\n- Ignoring integer overflow or midpoint calculation in C/C++.\n- Reporting only a typical case and omitting worst-case behavior.\n\nBest practices\nKeep pseudocode and implementation aligned, use bounds checks, test a trusted reference, document stability and mutation, and make complexity assumptions visible.\n\nSecurity considerations\nThe platform displays read-only code. It does not compile or execute arbitrary C/C++/Python/Java in FastAPI workers and does not expose hidden answers in the client bundle.\n\nPractice exercises\n- Easy: trace the algorithm on a three-element input.\n- Medium: add an empty and duplicate case with a written invariant.\n- Challenge: implement the same contract in two supported languages and compare complexity.\nHint: write the postcondition before optimizing.\nGuided solution: formalize -> trace -> implement -> prove -> test -> measure.\n\nQuiz\n1. What should be written before code? Problem contract, constraints, and invariant.\n2. True or false: average-case O(n) is automatically worst-case O(n). False.\n3. What does a correctness proof establish? That the implementation satisfies the stated contract.\n4. What is unsafe without an isolated runner? Executing arbitrary student code.\n\nSummary\nYou can now explain communicating logic before syntax, trace its real state transitions, and justify correctness and complexity.\n\nNext lesson\nLinear Search\n",
+  "content_file": "lessons/01-pseudocode-and-flowcharts.json",
+  "content_mm": "Pseudocode and Flowcharts ကို communicating logic before syntax နှင့်အတူ လေ့လာပါမည်။\n\nPseudocode သည် programming language syntax မဟုတ်ဘဲ logic နှင့် state ပြောင်းလဲမှုကို ဖော်ပြသည်။",
+  "course_id": "05078316-e071-4821-b8f8-e1a5614c4993",
+  "course_slug": "algorithms",
+  "description": "Pseudocode focuses on decisions and state rather than C, C++, Python, or Java syntax. A flowchart should make branches, loops, and termination visible. Write the invariant or loop condition before optimizing the code.",
+  "duration_minutes": 75,
+  "exercises": [
+    {
+      "description_en": "Implement communicating logic before syntax; state input/output, add empty, duplicate, missing-target, and maximum-size tests, then explain the invariant and complexity.",
+      "description_mm": "communicating logic before syntax ကို implement လုပ်ပြီး empty၊ duplicate၊ missing target နှင့် maximum-size test များ ထည့်ကာ invariant နှင့် complexity ကို ရှင်းပြပါ။",
+      "difficulty": "beginner",
+      "id": "f8d9ad6d-dab5-4a25-adaa-a9f3d0443fbc",
+      "language": "python",
+      "lesson_id": "a6d7f3f9-c460-418e-823d-ae2fa41ffb8c",
+      "slug": "algorithms-m01-3-pseudocode-and-flowcharts",
+      "starter_code": "def linear_search(values, target):\n    for index, value in enumerate(values):\n        if value == target:\n            return index\n    return -1\n\nprint(linear_search([4, 8, 2], 8))",
+      "tests": [],
+      "title": "Pseudocode and Flowcharts lab"
+    }
+  ],
+  "id": "a6d7f3f9-c460-418e-823d-ae2fa41ffb8c",
+  "module_id": "52a99e9d-6d6c-4dba-aff1-27e67fbfa366",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the contract, invariant, edge cases, and complexity before retrying missed questions.",
+    "id": "1862eb0e-6728-4d13-b25e-a9c98be9ef53",
+    "questions": [
+      {
+        "explanation": "The contract defines behavior and the invariant supports correctness.",
+        "id": "e4ecf8ed-a434-4754-9e38-24e50ce8bae1",
+        "options": [
+          "A contract and invariant",
+          "Only a screenshot",
+          "An unbounded loop"
+        ],
+        "position": 1,
+        "prompt": "Which artifact best clarifies communicating logic before syntax?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "They describe different input distributions or guarantees.",
+        "id": "8226e3ba-8aed-4479-9d91-3fb99f027e58",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a worst-case claim can be replaced by an average-case claim.",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Edge cases reveal incorrect assumptions and bounds.",
+        "id": "77dabf5f-a2a3-4450-9b2c-6daa442997f2",
+        "options": [
+          "Empty and maximum valid input",
+          "Only one typical input",
+          "No edge cases"
+        ],
+        "position": 3,
+        "prompt": "Which case should be tested?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Process, network, filesystem, and resource isolation are required.",
+        "id": "efda1d39-b90f-4049-8999-f3a5eb1e5f6a",
+        "options": [
+          "A strongly isolated runner",
+          "The API worker",
+          "The browser with secrets"
+        ],
+        "position": 4,
+        "prompt": "Where should untrusted code execute?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Pseudocode and Flowcharts knowledge check"
+  },
+  "slug": "01-pseudocode-and-flowcharts",
+  "syntax_reference_ids": [
+    "84151c6c-00ca-4953-990f-fdaff5a92993"
+  ],
+  "title": "Pseudocode and Flowcharts",
+  "translation": {
+    "english_available": true,
+    "english_length": 4474,
+    "myanmar_available": true,
+    "myanmar_length": 181
+  }
+}

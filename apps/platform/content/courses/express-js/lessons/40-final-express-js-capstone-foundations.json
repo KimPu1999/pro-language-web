@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "import express from 'express';\n\nconst app = express();\napp.use(express.json());\napp.get('/health', (_request, response) => response.json({ topic: 'final-express-js-capstone-boundaries-contracts-and-core-concepts', status: 'ok' }));\nexport default app;",
+      "description": "Read-only Express.js example. Use a disposable local Node.js project; the platform does not execute it.",
+      "filename": "server.js",
+      "id": "6bf4f443-d281-43a3-9caf-2cd67980315e",
+      "language": "javascript",
+      "lesson_id": "e13866c3-9cb5-4d52-8e3a-0fd1e8aaf8b8",
+      "position": 1,
+      "title": "Final Express.js Capstone: Foundations — javascript example"
+    },
+    {
+      "code": "{\n  \"status\": \"ok\",\n  \"source\": \"synthetic-example\"\n}",
+      "description": "Read-only Express.js example. Use a disposable local Node.js project; the platform does not execute it.",
+      "filename": "response.json",
+      "id": "5e4b176c-640f-4771-ba78-3b176345958c",
+      "language": "json",
+      "lesson_id": "e13866c3-9cb5-4d52-8e3a-0fd1e8aaf8b8",
+      "position": 2,
+      "title": "Final Express.js Capstone: Foundations — json example"
+    }
+  ],
+  "content_en": "# Final Express.js Capstone: Foundations\n\n## Introduction\nThis lesson covers final express.js capstone, boundaries, contracts, and core concepts through a production-minded Express.js workflow.\n\n## Learning objectives\n- Explain the HTTP, Node.js, middleware, data, or deployment boundary.\n- Build a small testable example with explicit input and output contracts.\n- Identify validation, authentication, authorization, logging, and recovery risks.\n\n## Prerequisites\nComplete the earlier Express.js modules and use a disposable local Node.js project with a lockfile.\n\n## Request architecture\nClient -> HTTP request -> middleware -> router -> controller -> service -> data boundary -> response\n\n## Detailed theory\nThis lesson applies final express.js capstone, boundaries, contracts, and core concepts. Keep transport code thin, validate path/query/body inputs before using them, enforce authorization on the server, return deliberate status codes, and forward asynchronous errors to one safe error boundary. Keep secrets and personal data out of logs and examples.\n\n## JavaScript example\n```javascript\nimport express from 'express';\n\nconst app = express();\napp.use(express.json());\napp.get('/health', (_request, response) => response.json({ topic: 'final-express-js-capstone-boundaries-contracts-and-core-concepts', status: 'ok' }));\nexport default app;\n```\n\n## JSON contract example\n```json\n{\n  \"status\": \"ok\",\n  \"source\": \"synthetic-example\"\n}\n```\n\n## Expected output\nA local authorized request returns a small JSON response with synthetic metadata. CodeMaster Academy displays examples and never executes learner Express.js code.\n\n## Line-by-line explanation\nThe app is created once, JSON parsing is registered before routes, and the route returns a bounded response. A real feature must add its own validation, authentication, authorization, persistence policy, tests, and safe error handling.\n\n## Troubleshooting\nCheck the Node.js version, current project directory, package-lock.json, middleware order, request method/path, and the first useful stack frame. Redact tokens, cookies, passwords, and personal data from logs.\n\n## Security considerations\nUse parameterized queries, secure password hashing, safe cookies, CSRF defenses for cookie-authenticated browser flows, rate limits, bounded pagination, generic public errors, and server-side ownership checks. Never evaluate user code or create an unrestricted proxy.\n\n## Practice exercise\nCreate a local Express route for final express.js capstone, boundaries, contracts, and core concepts. Write a request contract, validate one invalid input, add a focused test, document the permission boundary, and define cleanup or rollback behavior.\n\n## Common mistakes\n- Trusting a client-supplied user id or role.\n- Registering middleware after the route that depends on it.\n- Sending a response twice or swallowing rejected promises.\n- Logging authorization headers or returning stack traces publicly.\n\n## Best practices\nUse project-local dependencies, stable API versions, thin routes, service boundaries, structured redacted logs, health checks, bounded resources, and a reproducible deployment artifact.\n\n## Summary\nYou can now apply final express.js capstone, boundaries, contracts, and core concepts as a testable Express.js backend boundary.\n",
+  "content_file": "lessons/40-final-express-js-capstone-foundations.json",
+  "content_mm": "Final Express.js Capstone: Foundations ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nfinal express.js capstone အတွက် routing၊ middleware၊ validation၊ security နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။",
+  "course_id": "7bce1d69-5d57-4aec-9de1-5a1eb3e63509",
+  "course_slug": "express-js",
+  "description": "This lesson applies final express.js capstone, boundaries, contracts, and core concepts. Keep transport code thin, validate path/query/body inputs before using them, enforce authorization on the server, return deliberate status codes, and forward asynchronous errors to one safe error boundary. Keep secrets and personal data out of logs and examples.",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "e13866c3-9cb5-4d52-8e3a-0fd1e8aaf8b8",
+  "module_id": "5c4ba3d9-2a79-4c80-8844-39fef4f77ea2",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review HTTP contracts, validation, authorization, errors, observability, and delivery.",
+    "id": "bd1a2e97-8ac1-4d01-81a5-4fe0b89811e7",
+    "questions": [
+      {
+        "explanation": "A clear backend contract makes behavior and trust boundaries reviewable.",
+        "id": "53860ce5-6024-4abe-9ce7-8a290d643f66",
+        "options": [
+          "Input, output, validation, and authorization",
+          "Only a browser label",
+          "A shared root credential"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing final express.js capstone, boundaries, contracts, and core concepts?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "7fc98587-13e0-43f5-a207-d84d0f4954ce",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden UI control is server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Validation and safe errors limit misuse and information disclosure.",
+        "id": "de9ca1eb-6b30-4421-950b-5813ee9a408c",
+        "options": [
+          "Validate input and use safe error boundaries",
+          "Return stack traces publicly",
+          "Trust client-supplied ownership"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a production Express API?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Final Express.js Capstone: Foundations knowledge check"
+  },
+  "slug": "40-final-express-js-capstone-foundations",
+  "syntax_reference_ids": [],
+  "title": "Final Express.js Capstone: Foundations",
+  "translation": {
+    "english_available": true,
+    "english_length": 3296,
+    "myanmar_available": true,
+    "myanmar_length": 241
+  }
+}

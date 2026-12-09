@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "asset -> threat -> control -> evidence\nuser -> browser -> application -> database",
+      "description": "Safe synthetic security example; the Academy does not execute arbitrary code or attack live targets.",
+      "filename": "text",
+      "id": "78c196b1-5fb8-4b3e-a05a-056181cf368d",
+      "language": "text",
+      "lesson_id": "5cd3e09b-6bb0-4375-9a9d-339a6f06066a",
+      "position": 1,
+      "title": "What Web Application Security Protects defensive example"
+    }
+  ],
+  "content_en": "Introduction\nWhat Web Application Security Protects introduces confidentiality, integrity, availability, privacy, and trust boundaries with an authorized, defensive learning scope.\n\nLearning objectives\n- Explain confidentiality, integrity, availability, privacy, and trust boundaries and connect it to a security control.\n- Identify root cause, risk, impact, detection, and remediation.\n- Separate client hints from server-side security decisions.\n\nPrerequisites\nBasic web development familiarity is helpful; no security experience is required.\n\nOfficial reference\nOWASP Top 10:2025: https://top10.owasp.org/2025/\nThis lesson uses the 2025 categories and explicitly distinguishes them from historical 2021 names.\n\nDetailed theory\nWeb application security protects users, data, services, and business operations. A useful model identifies assets, trust boundaries, abuse cases, controls, evidence, and recovery. No single scanner or framework makes an application secure by itself.\n\nSecurity architecture diagram\nasset -> entry point -> trust boundary -> control -> telemetry -> response\n\nRoot cause, risk, and impact\nRoot cause is the design or implementation decision that permits the weakness. Risk depends on likelihood, exposure, and impact. Impact can include unauthorized data access, integrity loss, service disruption, privacy harm, and recovery cost; validate claims with evidence.\n\nSafe scenario\nA synthetic Academy API receives a request from one student for another student's progress. The server derives the authenticated identity, checks ownership, records a redacted decision, and returns a safe denial.\n\nVulnerable concept and secure example (text)\nasset -> threat -> control -> evidence\nuser -> browser -> application -> database\n\nSecure prevention guidance\nUse server-side authorization, validation, least privilege, safe defaults, parameterized queries, secure session handling, dependency review, redacted structured logs, and tested recovery. Do not rely on hidden UI controls.\n\nDetection guidance\nAdd deterministic tests, structured security events without secrets, anomaly review, dependency checks, and explicit owner/action/resource evidence. A tool result is not automatically a confirmed vulnerability.\n\nRemediation checklist\n1. Confirm scope and authorization.\n2. Reproduce only with synthetic data in an isolated environment.\n3. Fix the server-side control and add a regression test.\n4. Review logs, privacy, and related endpoints.\n5. Record residual risk, owner, verification, and recovery.\n\nHands-on exercise\nDraw a trust-boundary diagram for a course dashboard and label browser, API, database, and external service assumptions.\n\nQuiz\nSecurity program ၏ ပထမဆုံးအခြေခံက ဘာလဲ?\nOptions: Assets and trust boundaries ကိုသတ်မှတ်ခြင်း | Only changing colors | Publishing credentials\nCorrect answer: Assets and trust boundaries ကိုသတ်မှတ်ခြင်း\nExplanation: You need scope and assets before selecting controls.\n\nInteractive visualizer\nUse the OWASP visualizer to step through identity, policy, validation, telemetry, and remediation. It is a conceptual simulation and does not attack a live target.\n\nMini project\nWrite a defensive review for What Web Application Security Protects: asset, trust boundaries, root cause, impact, secure fix, detection evidence, test cases, cleanup, and responsible-disclosure path.\n\nCommon errors\n- Treating client-side hiding as access control.\n- Testing public or unauthorized systems.\n- Collecting real credentials or sensitive personal data.\n- Publishing exploit details before owner coordination.\n\nTroubleshooting\nCheck the local scope, synthetic inputs, server logs, response status, validation schema, authorization policy, dependency versions, and redaction. Stop if an action could affect a system outside the approved lab.\n\nBest practices\nUse least privilege, secure defaults, explicit ownership, reproducible tests, privacy minimization, clear evidence, and responsible disclosure. Keep security controls close to the server boundary.\n\nSecurity ethics\nOnly test systems you own or have explicit permission to assess. The Academy never scans public targets, collects credentials, executes arbitrary code, or provides an unrestricted proxy.\n\nSummary\nYou can now analyze confidentiality, integrity, availability, privacy, and trust boundaries by root cause, risk, impact, prevention, detection, and remediation.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nWeb application security သည် user၊ data၊ service နှင့် business operation များကို ကာကွယ်သည်။ Asset၊ trust boundary၊ abuse case၊ control နှင့် recovery ကို ချိတ်ဆက်စဉ်းစားရသည်။\n",
+  "content_file": "lessons/01-what-web-application-security-protects.json",
+  "content_mm": "What Web Application Security Protects\n\nWeb application security သည် user၊ data၊ service နှင့် business operation များကို ကာကွယ်သည်။ Asset၊ trust boundary၊ abuse case၊ control နှင့် recovery ကို ချိတ်ဆက်စဉ်းစားရသည်။\n\nလေ့ကျင့်ခန်း\nDraw a trust-boundary diagram for a course dashboard and label browser, API, database, and external service assumptions.",
+  "course_id": "a31de619-f918-44f5-b50a-70a8a33d0468",
+  "course_slug": "owasp-top-10",
+  "description": "confidentiality, integrity, availability, privacy, and trust boundaries",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "5cd3e09b-6bb0-4375-9a9d-339a6f06066a",
+  "module_id": "c7a1447f-b683-4b9c-8676-6a0f6e4b7706",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review scope, trust boundaries, server-side controls, evidence, and responsible disclosure before retrying.",
+    "id": "2d772446-ee6c-4355-a517-bf657b1b9738",
+    "questions": [
+      {
+        "explanation": "You need scope and assets before selecting controls.",
+        "id": "a941b8be-e886-4be9-b5ad-71b9495b0c2c",
+        "options": [
+          "Assets and trust boundaries ကိုသတ်မှတ်ခြင်း",
+          "Only changing colors",
+          "Publishing credentials"
+        ],
+        "position": 1,
+        "prompt": "Security program ၏ ပထမဆုံးအခြေခံက ဘာလဲ?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authorization must be enforced server-side for the action and resource.",
+        "id": "ca9b891d-ecde-4897-915b-715772e1fafa",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden client button is sufficient authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Defensive testing must be authorized and bounded.",
+        "id": "46b54fa6-9d58-4d6d-8e81-7aec2303dc19",
+        "options": [
+          "Explicit scope and authorization",
+          "A copied production token",
+          "An unknown public target"
+        ],
+        "position": 3,
+        "prompt": "Which practice is required before a security lab?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "What Web Application Security Protects knowledge check"
+  },
+  "slug": "01-what-web-application-security-protects",
+  "syntax_reference_ids": [],
+  "title": "What Web Application Security Protects",
+  "translation": {
+    "english_available": true,
+    "english_length": 4622,
+    "myanmar_available": true,
+    "myanmar_length": 350
+  }
+}

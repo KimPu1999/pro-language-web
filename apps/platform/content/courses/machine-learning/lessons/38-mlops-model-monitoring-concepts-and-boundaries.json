@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "health = {\"model_version\": \"v1\", \"latency_ms\": 42, \"errors\": 0}\nprint(health)",
+      "description": "Synthetic-data ML example with explicit provenance and limitations. The Academy does not execute code.",
+      "filename": "lesson.py",
+      "id": "2238effb-8145-40f2-91be-5956a08ca7c9",
+      "language": "python",
+      "lesson_id": "04231083-390a-4180-8090-ae497e92554a",
+      "position": 1,
+      "title": "MLOps & Model Monitoring: Concepts and boundaries — python example"
+    },
+    {
+      "code": "data_version: synthetic-v1\nseed: 42\nmetric: documented\nproduction_ready: false",
+      "description": "Synthetic-data ML example with explicit provenance and limitations. The Academy does not execute code.",
+      "filename": "experiment.yaml",
+      "id": "5b5ce383-c163-4f3f-8ac6-d812b830e4c8",
+      "language": "yaml",
+      "lesson_id": "04231083-390a-4180-8090-ae497e92554a",
+      "position": 2,
+      "title": "MLOps & Model Monitoring: Concepts and boundaries — yaml example"
+    }
+  ],
+  "content_en": "# MLOps & Model Monitoring: Concepts and boundaries\n\n## Introduction\nThis lesson develops the modeling, data, or production concepts behind mlops & model monitoring as part of a professional, reproducible ML engineering workflow.\n\n## Prerequisites\nComplete the earlier modules and use an isolated Python environment with recorded package versions and synthetic or approved public data.\n\n## Learning objectives\n- Explain the modeling, data, or production concepts behind mlops & model monitoring and its place in a production ML system.\n- Build a small, testable example with explicit data and evaluation boundaries.\n- Identify leakage, privacy, fairness, reliability, deployment, and rollback risks.\n\n## Detailed theory\nMLOps & Model Monitoring: Concepts and boundaries is useful only when the data contract, target or transformation, evaluation evidence, model version, operational owner, and limitations are explicit. Separate training, validation, and test evidence. A score, explanation, or health signal is evidence for a bounded question and does not guarantee safe real-world behavior.\n\n## Main workflow\nproblem -> approved data -> feature/target contract -> reproducible training -> evaluation -> review -> deployment -> monitoring -> rollback\n\n## Python example\n```python\nhealth = {\"model_version\": \"v1\", \"latency_ms\": 42, \"errors\": 0}\nprint(health)\n```\n\n## Practical examples\n1. Reproduce the synthetic example with recorded Python and library versions.\n2. Change one input or parameter and predict the direction before running it.\n3. Add a schema, shape, metric, latency, or artifact-provenance assertion.\n\n## Expected output\nThe example should produce a small inspectable result related to the modeling, data, or production concepts behind mlops & model monitoring. Verify assumptions, shape, direction, and evidence rather than inventing a metric or claiming production readiness.\n\n## Evaluation and data notes\nRecord source, license, row meaning, feature and target definitions, split strategy, seed, package lock, metric, subgroup behavior, uncertainty, and known limitations. Keep private records and secrets out of notebooks, logs, artifacts, and examples.\n\n## Common mistakes\n- Tuning on the final test set or fitting preprocessing outside the training boundary.\n- Confusing correlation, feature importance, or model output with causation.\n- Ignoring drift, class imbalance, temporal ordering, privacy, or human oversight.\n- Loading untrusted artifacts or deploying without health checks and rollback evidence.\n\n## Security and responsible ML\nUse approved data, least privilege, redacted logs, signed or provenance-tracked artifacts, dependency review, input validation, authorization, and explicit human review for consequential decisions. Document intended use, prohibited use, fairness limits, and incident response.\n\n## Practical exercise\nDesign a synthetic mlops & model monitoring experiment with a baseline, validation plan, failure cases, monitoring signal, model card entry, and rollback owner. Use placeholders only.\n\n## Mini project\nAdd the concept to a reproducible ML service or notebook. Include tests for data contracts, a task-appropriate metric, error analysis, an experiment record, and one limitation that would block production release.\n\n## Summary\nYou can now apply concepts and boundaries to mlops & model monitoring with reproducible evidence, responsible-use boundaries, and an operational recovery plan.\n",
+  "content_file": "lessons/38-mlops-model-monitoring-concepts-and-boundaries.json",
+  "content_mm": "MLOps & Model Monitoring: Concepts and boundaries ကို the modeling, data, or production concepts behind mlops & model monitoring အဖြစ် လေ့လာပါမည်။ Data contract၊ evaluation၊ reproducibility၊ privacy၊ fairness၊ monitoring နှင့် rollback evidence များကို ရှင်းလင်းစွာ မှတ်တမ်းတင်ပြီး synthetic/approved data ဖြင့်သာ လေ့ကျင့်ပါ။ Platform သည် untrusted code သို့မဟုတ် model artifact ကို မ run ပါ။",
+  "course_id": "4ca523a8-98bc-41d5-8856-7c9c5e1d9d60",
+  "course_slug": "machine-learning",
+  "description": "the modeling, data, or production concepts behind mlops & model monitoring",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "04231083-390a-4180-8090-ae497e92554a",
+  "module_id": "aaf4f55e-e24a-491c-bccc-5db74ca5724c",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review data contracts, evaluation evidence, responsible ML, and operations.",
+    "id": "14ee534b-e114-420e-8702-7e31c859b8f2",
+    "questions": [
+      {
+        "explanation": "Professional ML work makes evidence and operational ownership visible.",
+        "id": "837b3fef-8e23-40a7-baca-94928855e869",
+        "options": [
+          "Data contract, evaluation, ownership, limitations, and recovery",
+          "Only the best score",
+          "A private credential in a notebook"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit in concepts and boundaries?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Deployment also needs privacy, fairness, security, monitoring, authorization, and rollback evidence.",
+        "id": "515d5b58-7145-4b8c-8f72-a08a185044ed",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a model metric alone proves that deployment is safe.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Reproducible experiments require recorded inputs and decisions.",
+        "id": "0b2bbbdf-ebcb-4221-93df-b65aa26cc3b2",
+        "options": [
+          "Version data/code/environment, record seeds and metrics",
+          "Tune on the final test set",
+          "Hide the dataset source"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects reproducibility?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "MLOps & Model Monitoring: Concepts and boundaries knowledge check"
+  },
+  "slug": "38-mlops-model-monitoring-concepts-and-boundaries",
+  "syntax_reference_ids": [],
+  "title": "MLOps & Model Monitoring: Concepts and boundaries",
+  "translation": {
+    "english_available": true,
+    "english_length": 3447,
+    "myanmar_available": true,
+    "myanmar_length": 392
+  }
+}

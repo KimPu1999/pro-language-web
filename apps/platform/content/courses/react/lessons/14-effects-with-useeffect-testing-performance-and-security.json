@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "type Props = { label: string };\n\nexport function Action({ label }: Props) {\n  return <button type=\"button\" aria-label={label}>{label}</button>;\n}",
+      "description": "Safe React example with local placeholders; the Academy does not evaluate arbitrary JSX/TSX.",
+      "filename": "App.tsx",
+      "id": "535b5166-f3cd-4f67-a253-3b96a1f3c5d1",
+      "language": "tsx",
+      "lesson_id": "207ed59d-5da1-4ed9-a0c4-2d689488e7a0",
+      "position": 1,
+      "title": "Effects with useEffect: Testing, performance, and security — tsx example"
+    },
+    {
+      "code": "Verify component state, accessibility, API authorization, privacy, performance, and rollback evidence.",
+      "description": "Safe React example with local placeholders; the Academy does not evaluate arbitrary JSX/TSX.",
+      "filename": "verification.txt",
+      "id": "17aed21c-3c84-472a-9a2f-26b303c0ef58",
+      "language": "text",
+      "lesson_id": "207ed59d-5da1-4ed9-a0c4-2d689488e7a0",
+      "position": 2,
+      "title": "Effects with useEffect: Testing, performance, and security — text example"
+    }
+  ],
+  "content_en": "# Effects with useEffect: Testing, performance, and security\n\n## Introduction\nThis lesson develops reliability, privacy, performance, and resilience concerns for effects with useeffect in a production-minded React workflow.\n\n## Learning objectives\n- Explain the component, browser, state, data, or server boundary involved.\n- Build a typed, accessible, responsive example with explicit assumptions.\n- Verify behavior, privacy, performance, and release evidence.\n\n## Prerequisites\nComplete Module 1 and earlier React lessons. Use a disposable Vite project, pinned dependencies, and approved test data.\n\n## Detailed theory\nReliability, privacy, performance, and resilience concerns for is reliable only when component contracts, state transitions, API schemas, accessibility, browser behavior, privacy, and deployment ownership are explicit. A frontend route guard or hidden button does not provide authorization. Keep secrets outside browser bundles and validate untrusted responses.\n\n## React example\n```tsx\ntype ViewState = { status: 'idle' | 'loading' | 'success' | 'error' };\n\nconst state: ViewState = { status: 'idle' };\nconsole.log(state);\n```\n\n## Step-by-step workflow\n1. Define typed props, component state, route parameters, and the backend contract.\n2. Build semantic, keyboard-friendly UI with stable keys and explicit loading/error/empty states.\n3. Validate API responses and enforce authentication and object authorization on the server.\n4. Test responsive layout, keyboard navigation, screen readers, network failures, and browser differences.\n5. Measure rendering, bundle size, network, and interaction performance before optimizing.\n6. Check dependency, build, secret, deployment, monitoring, and rollback evidence before release.\n\n## Expected result\nThe example should produce an inspectable component, state, route, API, test, or build result. Verify labels, types, response handling, security boundaries, and assumptions locally.\n\n## Common mistakes\n- Mutating props or state, unstable list keys, unnecessary effects, or missing dependency handling.\n- Assuming a browser preview proves every environment or accessibility behavior.\n- Exposing API keys, private data, or authorization decisions in client code.\n- Shipping without loading, error, empty, keyboard, mobile, and rollback states.\n\n## Testing, security, and deployment\nUse typechecking, linting, component and end-to-end tests, semantic HTML, CSP and dependency review, HTTPS, redacted logs, server authorization, performance budgets, CI build checks, monitoring, staged rollout, and documented rollback triggers.\n\n## Practical exercise\nDesign an isolated effects with useeffect feature with a component contract, accessibility checklist, API authorization boundary, test matrix, privacy control, performance budget, and rollback plan.\n\n## Mini project\nBuild an accessible React feature with typed components, routing, authenticated API loading, explicit data states, tests, performance evidence, and a production deployment checklist.\n\n## Summary\nYou can now apply reliability, privacy, performance, and resilience concerns for effects with useeffect with explicit component, browser, backend, security, and release boundaries.\n",
+  "content_file": "lessons/14-effects-with-useeffect-testing-performance-and-security.json",
+  "content_mm": "Effects with useEffect: Testing, performance, and security\n\nဤသင်ခန်းစာတွင် Effects with useEffect အတွက် reliability, privacy, performance, and resilience concerns for ကို React ဖြင့် လေ့လာမည်။ Typed component၊ accessibility၊ API authorization၊ error/loading state၊ privacy၊ performance နှင့် deployment verification ကို သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nခွင့်ပြုထားသော test data ဖြင့် feature တစ်ခုတည်ဆောက်ပြီး expected result၊ test၊ security control၊ performance budget နှင့် rollback plan ထည့်ပါ။",
+  "course_id": "55eb6c6b-c09b-4179-8fd1-8bdfeebebb63",
+  "course_slug": "react",
+  "description": "reliability, privacy, performance, and resilience concerns for effects with useeffect",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "207ed59d-5da1-4ed9-a0c4-2d689488e7a0",
+  "module_id": "4cb17784-8760-457f-9bc6-9cb05e595bb9",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review component contracts, state, accessibility, authorization, testing, performance, and deployment safety.",
+    "id": "927488a1-b88a-481b-951f-48a9cf979828",
+    "questions": [
+      {
+        "explanation": "Professional frontend work makes UI, backend, security, and release boundaries visible.",
+        "id": "8273a883-9d20-42a1-b217-24fa65d7c42e",
+        "options": [
+          "Component contract, data state, accessibility, authorization, owner, and rollback",
+          "Only a screenshot",
+          "A private key in browser code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping effects with useeffect?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authorization must be enforced by the server for the authenticated user and resource.",
+        "id": "8d73089b-e7c9-4bfa-8eb6-fca7543d09b4",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden button or client route guard proves that a protected action is authorized.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Reproducible releases need explicit dependencies, configuration, and evidence.",
+        "id": "2864a514-6390-43eb-9513-77e60c5bbe87",
+        "options": [
+          "Pinned dependencies, typecheck, tests, lockfile, and versioned builds",
+          "Manual unrecorded edits in production",
+          "Committing API secrets"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves frontend release reproducibility?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The browser handles UX while the server protects data and actions.",
+        "id": "8119250d-e08c-4b16-b4e8-95d86358fc7a",
+        "options": [
+          "Response validation, loading/error states, server authorization, and safe logging",
+          "Trust every JSON field and log tokens",
+          "Use a public client key as authorization"
+        ],
+        "position": 4,
+        "prompt": "What should a React API boundary include?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Effects with useEffect: Testing, performance, and security knowledge check"
+  },
+  "slug": "14-effects-with-useeffect-testing-performance-and-security",
+  "syntax_reference_ids": [],
+  "title": "Effects with useEffect: Testing, performance, and security",
+  "translation": {
+    "english_available": true,
+    "english_length": 3206,
+    "myanmar_available": true,
+    "myanmar_length": 496
+  }
+}

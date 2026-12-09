@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "record LessonExample(String topic) {}\nvar example = new LessonExample(\"Java\");\nSystem.out.println(example.topic());",
+      "description": "Read-only Java example for a local Java 25 LTS project; the Academy does not execute code.",
+      "filename": "Main.java",
+      "id": "32e7d799-8999-4f03-ba18-62f3274abc7d",
+      "language": "java",
+      "lesson_id": "00aa9b21-6486-4396-855e-0f0eb9c3e0f0",
+      "position": 1,
+      "title": "Variables & Data Types: Guided implementation — java example"
+    },
+    {
+      "code": "format -> test -> inspect dependencies -> review secrets -> document rollback",
+      "description": "Read-only Java example for a local Java 25 LTS project; the Academy does not execute code.",
+      "filename": "review-checklist.txt",
+      "id": "037e74bb-9bf1-4905-b73a-6a58ae656e94",
+      "language": "text",
+      "lesson_id": "00aa9b21-6486-4396-855e-0f0eb9c3e0f0",
+      "position": 2,
+      "title": "Variables & Data Types: Guided implementation — text example"
+    }
+  ],
+  "content_en": "Introduction\nVariables & Data Types: Guided implementation develops a small, testable implementation using variables & data types using Modern Java targeting Java 25 LTS.\n\nLearning objectives\n- Explain the Java language, API, build, and runtime boundaries involved.\n- Implement a focused change with explicit types, errors, tests, and resource ownership.\n- Identify compatibility, dependency, concurrency, input-validation, and secret-handling risks.\n\nPrerequisites\nComplete Module 1 and the earlier Java lessons. Use an isolated Java 25 LTS project with placeholder configuration.\n\nCore model\nsource -> package/class -> compiler and dependencies -> tests -> artifact -> runtime evidence\n\nDetailed theory\nJava's type system, standard library, build tools, and testing conventions support maintainable applications when boundaries are explicit. Treat toolchain version, module dependencies, thread lifetime, database connections, HTTP input, configuration, logs, and deployment artifacts as part of the application contract. A successful compile or test proves only its configured scope.\n\nStep-by-step workflow\n1. Confirm the JDK version, project structure, package name, language level, and dependency source.\n2. Read the smallest relevant class and test before changing behavior.\n3. Implement one focused change with explicit failure handling and bounded resource use.\n4. Run formatting, focused tests, the full test suite, and static checks before review.\n5. Record security impact, compatibility assumptions, observability, rollback, and ownership.\n\nCode example\n```java\nrecord LessonExample(String topic) {}\nvar example = new LessonExample(\"Java\");\nSystem.out.println(example.topic());\n```\n\nExpected result\nYou should be able to explain the types, inputs, outputs, failure behavior, test evidence, and recovery path. Examples are read-only learning content and are not executed by the Academy.\n\nTroubleshooting\nCheck `java --version`, `javac --version`, package paths, dependency resolution, the first compiler diagnostic, test isolation, and resource shutdown. Preserve the original error before changing multiple variables.\n\nSecurity considerations\nNever hardcode credentials, trust unvalidated input, build SQL with string concatenation, expose stack traces, or log sensitive data. Use parameterized queries, context-appropriate validation, least-privilege identities, secure configuration, and redacted logs.\n\nPractice exercise\nDesign a small variables & data types project with a package boundary, focused API, test plan, failure cases, compatibility note, and rollback procedure. Use placeholder data only.\n\nCommon mistakes\n- Using the wrong JDK, filename, package path, or dependency version.\n- Ignoring returned failures, leaking resources, or sharing mutable state without a contract.\n- Treating a green test as proof of overall security or production readiness.\n- Committing credentials or unreviewed generated artifacts.\n\nBest practices\nPrefer immutable values, cohesive classes, records for simple data, try-with-resources, prepared statements, explicit exceptions, tests, declared toolchains, and documented operational ownership.\n\nSummary\nYou can now apply guided implementation to variables & data types as a typed, tested, secure, and maintainable Java workflow.\n",
+  "content_file": "lessons/04-variables-data-types-guided-implementation.json",
+  "content_mm": "Variables & Data Types: Guided implementation ကို Java 25 LTS နှင့်အတူ လေ့လာနိုင်ပါသည်။ a small, testable implementation using variables & data types ကို type၊ error handling၊ testing၊ security နှင့် resource boundary များဖြင့် နားလည်ပါမည်။ Platform သည် untrusted Java code ကို မ run ပါ။",
+  "course_id": "e8ad4314-496a-426d-acb0-fa6b56b06996",
+  "course_slug": "java",
+  "description": "a small, testable implementation using variables & data types",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "00aa9b21-6486-4396-855e-0f0eb9c3e0f0",
+  "module_id": "c55faf2f-2f3b-456f-a97b-43684b2cc8cb",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Java types, failure handling, tests, security, and resource ownership.",
+    "id": "4d42762a-0363-4acd-92ae-b9d951e3ae31",
+    "questions": [
+      {
+        "explanation": "Explicit boundaries make Java behavior reviewable.",
+        "id": "e53e004d-a594-4439-8361-61efda218117",
+        "options": [
+          "Types, inputs, errors, tests, and resource ownership",
+          "Only the class color",
+          "A credential in source code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing guided implementation?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Compilation proves syntax and type checks; tests, review, security, and operations need separate evidence.",
+        "id": "ce6898e5-944e-498f-b438-ac1f556ae62b",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful Java compile proves that a service is secure and production-ready.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "These patterns reduce injection risk and make resource ownership visible.",
+        "id": "3ac217ef-00f8-464a-85c1-c627e0d526d2",
+        "options": [
+          "Prepared statements and try-with-resources",
+          "SQL string concatenation and leaked connections",
+          "Trust all external input"
+        ],
+        "position": 3,
+        "prompt": "Which practice is recommended for Java database code?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Clear boundaries and repeatable builds support reliable maintenance.",
+        "id": "621d6657-1212-4e6b-a876-9591cedca340",
+        "options": [
+          "Focused classes, tests, explicit errors, and a declared toolchain",
+          "Broad silent catches and hidden configuration",
+          "Ignoring dependency versions"
+        ],
+        "position": 4,
+        "prompt": "What improves maintainability?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Variables & Data Types: Guided implementation knowledge check"
+  },
+  "slug": "04-variables-data-types-guided-implementation",
+  "syntax_reference_ids": [],
+  "title": "Variables & Data Types: Guided implementation",
+  "translation": {
+    "english_available": true,
+    "english_length": 3283,
+    "myanmar_available": true,
+    "myanmar_length": 287
+  }
+}

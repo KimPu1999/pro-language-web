@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "def ways(n):\n    table = [0] * (n + 1)\n    table[0] = 1\n    for step in range(1, n + 1):\n        table[step] = table[step - 1]\n        if step >= 2:\n            table[step] += table[step - 2]\n    return table[n]\n\nprint(ways(5))",
+      "description": "Runnable read-only example. Expected output: 8",
+      "filename": "example_1.py",
+      "id": "d2426549-b0e9-468c-a8e5-859f8032ff04",
+      "language": "python",
+      "lesson_id": "6729d3a0-5aac-45ec-be49-ff9d76c14ac4",
+      "position": 1,
+      "title": "DP State Design: Edge Cases and Workshop — primary implementation"
+    },
+    {
+      "code": "values = []\nprint('empty input ->', values)",
+      "description": "Runnable read-only example. Expected output: empty input -> []",
+      "filename": "example_2.py",
+      "id": "a5735271-e045-4f0a-8fa6-b359dfd2272b",
+      "language": "python",
+      "lesson_id": "6729d3a0-5aac-45ec-be49-ff9d76c14ac4",
+      "position": 2,
+      "title": "DP State Design: Edge Cases and Workshop — edge case"
+    },
+    {
+      "code": "n = 1000\nprint('state transitions are bounded by n =', n)",
+      "description": "Runnable read-only example. Expected output: state transitions are bounded by n = 1000",
+      "filename": "example_3.py",
+      "id": "b7f8d3ec-47e3-4095-a251-8b7de4d183bd",
+      "language": "python",
+      "lesson_id": "6729d3a0-5aac-45ec-be49-ff9d76c14ac4",
+      "position": 3,
+      "title": "DP State Design: Edge Cases and Workshop — complexity check"
+    }
+  ],
+  "content_en": "Introduction\nDP State Design: Edge Cases and Workshop introduces overlapping subproblems; stress boundaries, compare tradeoffs, and design a variant through a deterministic algorithm trace.\n\nLearning objectives\n- State the problem, inputs, outputs, constraints, and correctness condition.\n- Write pseudocode and preserve an invariant while implementing overlapping subproblems; stress boundaries, compare tradeoffs, and design a variant.\n- Explain correctness, edge cases, and time and space complexity.\n\nPrerequisites\nComplete Module 18 and the preceding lesson in this module.\n\nProblem statement\nGiven a valid input and the stated constraints, apply overlapping subproblems; stress boundaries, compare tradeoffs, and design a variant and return a result without changing the contract.\n\nInput and output examples\nInput: [5, 1, 4, 2], target=4\nOutput: a valid index or ordered result.\n\nConstraints\nState input size, ordering, duplicate behavior, numeric range, and whether mutation is allowed before implementation.\n\nComplete theory\nFor DP State Design, stress boundaries, compare tradeoffs, and design a variant. Start with the contract and constraint range, identify the state that changes, and choose a representation that makes the invariant visible. Compare the baseline with the optimized approach before claiming a complexity improvement.\n\nPseudocode\n```text\nread input and constraints\ninitialize state and invariant\nrepeat while the search/work condition holds\n  apply one valid transition\nreturn the postcondition\n```\n\nFlowchart\n`start -> validate assumptions -> process one state -> condition? -> next state / return -> end`\n\nInteractive visualization\nUse `/courses/algorithms/visualizer` to step through deterministic search and sorting traces. The visual state represents the actual values and operation counters; it is not a decorative animation.\n\nWorking implementations\n```python\ndef ways(n):\n    table = [0] * (n + 1)\n    table[0] = 1\n    for step in range(1, n + 1):\n        table[step] = table[step - 1]\n        if step >= 2:\n            table[step] += table[step - 2]\n    return table[n]\n\nprint(ways(5))\n```\n\nExpected output\nThe sample produces deterministic output. Run equivalent examples locally with the documented compiler or interpreter; hosted arbitrary execution is disabled.\n\nLine-by-line explanation\nThe input establishes the state, each loop transition reduces or advances the remaining work, and the return value satisfies the postcondition. Check the first, last, empty, duplicate, and already-solved cases.\n\nCorrectness explanation\nThe invariant is true before the first iteration, preserved by every transition, and strong enough at termination to prove the result. If the algorithm uses recursion, prove the base case and that each call moves toward it.\n\nTime complexity\nState best, average, and worst cases separately. Use O notation for growth, identify amortized assumptions, and do not call an average-case bound a guaranteed worst-case bound.\n\nSpace complexity\nReport auxiliary memory separately from input storage, including recursion depth, queues, temporary arrays, and graph metadata.\n\nEdge cases\nEmpty input, one element, duplicate values, already sorted input, reverse order, missing target, maximum constraint, and invalid assumptions must be tested explicitly.\n\nCommon mistakes\n- Applying binary search to unsorted data.\n- Using a loop without a progress or termination argument.\n- Ignoring integer overflow or midpoint calculation in C/C++.\n- Reporting only a typical case and omitting worst-case behavior.\n\nBest practices\nKeep pseudocode and implementation aligned, use bounds checks, test a trusted reference, document stability and mutation, and make complexity assumptions visible.\n\nSecurity considerations\nThe platform displays read-only code. It does not compile or execute arbitrary C/C++/Python/Java in FastAPI workers and does not expose hidden answers in the client bundle.\n\nPractice exercises\n- Easy: trace the algorithm on a three-element input.\n- Medium: add an empty and duplicate case with a written invariant.\n- Challenge: implement the same contract in two supported languages and compare complexity.\nHint: write the postcondition before optimizing.\nGuided solution: formalize -> trace -> implement -> prove -> test -> measure.\n\nQuiz\n1. What should be written before code? Problem contract, constraints, and invariant.\n2. True or false: average-case O(n) is automatically worst-case O(n). False.\n3. What does a correctness proof establish? That the implementation satisfies the stated contract.\n4. What is unsafe without an isolated runner? Executing arbitrary student code.\n\nSummary\nYou can now explain overlapping subproblems; stress boundaries, compare tradeoffs, and design a variant, trace its real state transitions, and justify correctness and complexity.\n\nNext lesson\nAdvanced Dynamic Programming\n",
+  "content_file": "lessons/19-dp-state-design-edge-cases-and-workshop.json",
+  "content_mm": "DP State Design: Edge Cases and Workshop သည် overlapping subproblems; stress boundaries, compare tradeoffs, and design a variant ကို algorithm design အဖြစ် လေ့လာသည့် lesson ဖြစ်သည်။\n\nDP State Design ၏ Edge Cases and Workshop တွင် overlapping subproblems ကို contract၊ invariant၊ correctness၊ complexity နှင့် edge case များဖြင့် လေ့လာပါမည်။\n\n```python\ndef ways(n):\n    table = [0] * (n + 1)\n    table[0] = 1\n    for step in range(1, n + 1):\n        table[step] = table[step - 1]\n        if step >= 2:\n            table[step] += table[step - 2]\n    return table[n]\n\nprint(ways(5))\n```\n\nမျှော်မှန်း output: 8",
+  "course_id": "05078316-e071-4821-b8f8-e1a5614c4993",
+  "course_slug": "algorithms",
+  "description": "For DP State Design, stress boundaries, compare tradeoffs, and design a variant. Start with the contract and constraint range, identify the state that changes, and choose a representation that makes the invariant visible. Compare the baseline with the optimized approach before claiming a complexity improvement.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement overlapping subproblems; stress boundaries, compare tradeoffs, and design a variant; include a contract, invariant, correctness note, complexity analysis, and boundary tests.",
+      "description_mm": "DP State Design ၏ Edge Cases and Workshop တွင် overlapping subproblems ကို contract၊ invariant၊ correctness၊ complexity နှင့် edge case များဖြင့် လေ့လာပါမည်။ contract၊ invariant၊ correctness၊ complexity နှင့် boundary test များ ထည့်ပါ။",
+      "difficulty": "advanced",
+      "id": "ff839349-6035-4807-a910-6e4cd95dfc37",
+      "language": "python",
+      "lesson_id": "6729d3a0-5aac-45ec-be49-ff9d76c14ac4",
+      "slug": "algorithms-m19-4-dp-state-design-edge-cases-and-workshop",
+      "starter_code": "def ways(n):\n    table = [0] * (n + 1)\n    table[0] = 1\n    for step in range(1, n + 1):\n        table[step] = table[step - 1]\n        if step >= 2:\n            table[step] += table[step - 2]\n    return table[n]\n\nprint(ways(5))",
+      "tests": [],
+      "title": "DP State Design: Edge Cases and Workshop lab"
+    }
+  ],
+  "id": "6729d3a0-5aac-45ec-be49-ff9d76c14ac4",
+  "module_id": "23fdb6ae-9aa8-4179-94e8-d3f46272a326",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the contract, invariant, correctness proof, complexity, and edge cases before retrying.",
+    "id": "1b7b18c6-fc48-49f7-b40c-b1468d2c9060",
+    "questions": [
+      {
+        "explanation": "The contract defines behavior and the invariant supports correctness.",
+        "id": "527ebb14-7d1d-4b14-a8bd-7c13e1297bd5",
+        "options": [
+          "A contract and invariant",
+          "Only a screenshot",
+          "An unbounded loop"
+        ],
+        "position": 1,
+        "prompt": "Which artifact best clarifies overlapping subproblems; stress boundaries, compare tradeoffs, and design a variant?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "They describe different input distributions or guarantees.",
+        "id": "65481eb9-5982-4883-b7e3-cee9dc238414",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a worst-case claim can be replaced by an average-case claim.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Edge cases reveal incorrect assumptions and bounds.",
+        "id": "3f74ad33-92ef-442d-af9a-334cfb818d8d",
+        "options": [
+          "Empty and maximum valid input",
+          "Only one typical input",
+          "No edge cases"
+        ],
+        "position": 3,
+        "prompt": "Which case should be tested?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Process, network, filesystem, and resource isolation are required.",
+        "id": "03363708-2f25-45ca-94f4-fe2be1eaa06e",
+        "options": [
+          "A strongly isolated runner",
+          "The API worker",
+          "The browser with secrets"
+        ],
+        "position": 4,
+        "prompt": "Where should untrusted code execute?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "DP State Design: Edge Cases and Workshop knowledge check"
+  },
+  "slug": "19-dp-state-design-edge-cases-and-workshop",
+  "syntax_reference_ids": [],
+  "title": "DP State Design: Edge Cases and Workshop",
+  "translation": {
+    "english_available": true,
+    "english_length": 4871,
+    "myanmar_available": true,
+    "myanmar_length": 606
+  }
+}

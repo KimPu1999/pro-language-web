@@ -1,0 +1,90 @@
+{
+  "code_examples": [
+    {
+      "code": "{% extends \"base.html\" %}\n{% block title %}Courses{% endblock %}\n{% block content %}\n  <main><h1>Courses</h1></main>\n{% endblock %}",
+      "description": "Expected output: The page uses the shared base layout and replaces its content block.\n\nRun only in an isolated local Django project.",
+      "filename": "templates/courses/index.html",
+      "id": "5f8b79ef-db0b-45b5-9a33-1a5f1a223a9b",
+      "language": "python",
+      "lesson_id": "a705448b-b76a-4408-835b-bb2ed8895522",
+      "position": 1,
+      "title": "Template Inheritance example"
+    }
+  ],
+  "content_en": "# Template Inheritance\n\n## Introduction\nTemplate Inheritance covers base templates, blocks, includes, and consistent page structure in a maintainable Django application.\n\n## Learning objectives\n- Explain the boundary and trade-offs of base templates, blocks, includes, and consistent page structure.\n- Build the smallest useful example and verify its expected behavior.\n- Identify validation, authorization, and operational risks before shipping.\n\n## Prerequisites\nComplete the earlier lessons in Module 3, then verify the previous exercise.\n\n## Detailed theory\nTemplate inheritance keeps navigation, metadata, and accessibility landmarks in one base file. A child template overrides named blocks, while include renders a focused partial with an explicit context. Keep reusable components free of hidden database queries so page performance remains predictable.\n\n## Core concepts\nThe framework feature is a boundary, not a substitute for domain rules. Keep inputs explicit, make server-side decisions authoritative, and record the assumptions that make the example reproducible.\n\n## Syntax and usage\n```text\n{% extends \"base.html\" %}\n{% block content %}...{% endblock %}\n{% include \"courses/_card.html\" with course=course %}\n```\n\n## Practical code example\nFile: `templates/courses/index.html`\n```python\n{% extends \"base.html\" %}\n{% block title %}Courses{% endblock %}\n{% block content %}\n  <main><h1>Courses</h1></main>\n{% endblock %}\n```\n\n## Setup and run\nUse an isolated virtual environment, install the project's pinned dependencies, and run `python manage.py check` before exercising the example. Use a disposable test database; never paste production credentials into a lesson or terminal.\n\n## Expected output\nThe page uses the shared base layout and replaces its content block.\n\n## Line-by-line explanation\n1. The first step establishes the Django boundary or input used by the example.\n2. The middle statements apply the feature and keep the decision explicit.\n3. The final statement returns, stores, or verifies the result described above.\nRead the first traceback line that points to your code when the result differs.\n\n## Common mistakes\n- Trusting browser-supplied identity, role, or publication fields.\n- Skipping CSRF, validation, authorization, or bounded query results.\n- Running outside the virtual environment or mixing local and production settings.\n\n## Best practices\n- Prefer named URLs, explicit allowlists, server-side authorization, and focused tests.\n- Measure database behavior before adding indexes, caches, or async complexity.\n- Keep secrets out of source, logs, examples, images, and uploaded files.\n\n## Practical exercises\nCreate base.html, a course index child, and a card partial; verify the page has one main landmark.\n\n## Homework\nAdd a reusable empty-state partial and document the context variables it requires.\n\n## Knowledge quiz\n1. What is the main responsibility of the feature in this lesson? Explain it using the example above.\n2. Which trust boundary must be validated before the feature is used?\n3. True or false: a hidden UI control is sufficient server-side authorization. (Answer: False.)\n\n## Related references\n- Django documentation: https://docs.djangoproject.com/\n- Django security topics: https://docs.djangoproject.com/en/stable/topics/security/\n- Use the project's installed Django version and review release notes before copying an API.\n\n## Lesson summary\nYou can now apply base templates, blocks, includes, and consistent page structure, verify the output, and describe the security and operational boundary.\n\n## Next lesson\nContinue to the next lesson in this module.\n",
+  "content_file": "lessons/03-template-inheritance.json",
+  "content_mm": "# Template Inheritance\n\n## မိတ်ဆက်\nဤသင်ခန်းစာတွင် Base template တစ်ခုတွင် navigation နှင့် accessibility landmark များထားပြီး child template က block များကို override လုပ်နိုင်သည်။ Include partial များတွင် context ကို ရှင်းလင်းစွာ ပေးပါ။ ကို Django application အတွင်း လက်တွေ့လေ့လာပါမည်။\n\n## လေ့လာရမည့် ရည်မှန်းချက်များ\n- Base template တစ်ခုတွင် navigation နှင့် accessibility landmark များထားပြီး child template က block များကို override လုပ်နိုင်သည်။ Include partial များတွင် context ကို ရှင်းလင်းစွာ ပေးပါ။ ၏ အဓိပ္ပါယ်နှင့် boundary ကို ရှင်းပြနိုင်ရန်။\n- ဥပမာကို isolated environment တွင် run ပြီး result စစ်နိုင်ရန်။\n- Validation၊ authorization နှင့် production risk များကို ခွဲခြားနိုင်ရန်။\n\n## လိုအပ်သော ကြိုတင်သိထားရမည့်အရာ\nယခင် Django lesson များနှင့် Python၊ terminal အခြေခံများကို ပြန်လည်လေ့လာထားပါ။\n\n## အသေးစိတ်သီအိုရီ\nBase template တစ်ခုတွင် navigation နှင့် accessibility landmark များထားပြီး child template က block များကို override လုပ်နိုင်သည်။ Include partial များတွင် context ကို ရှင်းလင်းစွာ ပေးပါ။\n\n## အဓိကအယူအဆများ\nFramework feature သည် domain rule ကို အစားမထိုးပါ။ Input ကို စစ်ဆေးပြီး server-side ဆုံးဖြတ်ချက်ကို authoritative ထားကာ assumptions များကို မှတ်တမ်းတင်ပါ။\n\n## Syntax နှင့် အသုံးပြုပုံ\nExecutable keywords၊ Django API နှင့် CLI command များကို မူရင်းအတိုင်း ထားပါသည်။\n```text\n{% extends \"base.html\" %}\n{% block content %}...{% endblock %}\n{% include \"courses/_card.html\" with course=course %}\n```\n\n## လက်တွေ့ code ဥပမာ\nFile: `templates/courses/index.html`\n```python\n{% extends \"base.html\" %}\n{% block title %}Courses{% endblock %}\n{% block content %}\n  <main><h1>Courses</h1></main>\n{% endblock %}\n```\n\n## Setup နှင့် run\nVirtual environment သီးခြားဖန်တီးပြီး project ၏ pinned dependencies ကို install လုပ်ပါ။ `python manage.py check` ကို အရင် run လုပ်ပါ။ Production credential များကို lesson သို့ မထည့်ပါနှင့်။\n\n## မျှော်မှန်းရလဒ်\nThe page uses the shared base layout and replaces its content block.\n\n## Code ရှင်းလင်းချက်\nအစပိုင်းတွင် Django boundary သို့မဟုတ် input ကို သတ်မှတ်သည်။ အလယ်ပိုင်းတွင် feature ကို အသုံးပြုပြီး ဆုံးဖြတ်ချက်ကို ရှင်းလင်းစွာထားသည်။ နောက်ဆုံးတွင် result ကို ပြန်ပေး သို့မဟုတ် စစ်ဆေးသည်။ Error ဖြစ်ပါက ကိုယ်ရေးထားသော code ကိုညွှန်ပြသော ပထမဆုံး traceback ကို ဖတ်ပါ။\n\n## အများဆုံးမှားတတ်သောအချက်များ\n- Browser မှပို့သော identity၊ role သို့မဟုတ် publication field ကို ယုံခြင်း။\n- CSRF၊ validation၊ authorization သို့မဟုတ် query limit မထည့်ခြင်း။\n- Virtual environment မဖွင့်ဘဲ command run ခြင်း။\n\n## ကောင်းမွန်သောနည်းလမ်းများ\n- Named URL၊ explicit allowlist၊ server-side authorization နှင့် focused test သုံးပါ။\n- Index၊ cache သို့မဟုတ် async complexity မထည့်မီ အမှန်တကယ် တိုင်းတာပါ။\n- Secret များကို source၊ log၊ example နှင့် upload file ထဲ မထားပါနှင့်။\n\n## လက်တွေ့လေ့ကျင့်ခန်း\nCreate base.html, a course index child, and a card partial; verify the page has one main landmark.\n\n## အိမ်စာ\nAdd a reusable empty-state partial and document the context variables it requires.\n\n## အသိပညာစစ်ဆေးရန်\n1. ဤ lesson မှ feature ၏ အဓိကတာဝန်ကို ဥပမာဖြင့် ရှင်းပြပါ။\n2. Feature ကို အသုံးမပြုမီ ဘယ် trust boundary ကို စစ်ရမလဲ။\n3. UI control ကို ဖျောက်ထားရုံဖြင့် server-side authorization ပြည့်စုံသည်။ (အဖြေ: မမှန်ပါ။)\n\n## ဆက်စပ်ရည်ညွှန်းချက်များ\n- Django documentation: https://docs.djangoproject.com/\n- Django security topics: https://docs.djangoproject.com/en/stable/topics/security/\n- Project ထဲတွင် install လုပ်ထားသော Django version နှင့် release notes ကို စစ်ပါ။\n\n## သင်ခန်းစာအနှစ်ချုပ်\nBase template တစ်ခုတွင် navigation နှင့် accessibility landmark များထားပြီး child template က block များကို override လုပ်နိုင်သည်။ Include partial များတွင် context ကို ရှင်းလင်းစွာ ပေးပါ။ ကို လက်တွေ့အသုံးပြုပြီး output၊ security နှင့် operational boundary ကို ရှင်းပြနိုင်ပါပြီ။\n\n## နောက် lesson\nနောက် lesson သို့ ဆက်လက်လေ့လာပါ။\n",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "base templates, blocks, includes, and consistent page structure",
+  "duration_minutes": 45,
+  "exercises": [
+    {
+      "description_en": "Create base.html, a course index child, and a card partial; verify the page has one main landmark.",
+      "description_mm": "Base template တစ်ခုတွင် navigation နှင့် accessibility landmark များထားပြီး child template က block များကို override လုပ်နိုင်သည်။ Include partial များတွင် context ကို ရှင်းလင်းစွာ ပေးပါ။ ကို isolated Django project ထဲတွင် လက်တွေ့လေ့ကျင့်ပါ။",
+      "difficulty": "beginner",
+      "id": "11bf91f5-fa41-41e6-b0f9-a86cb729fd28",
+      "language": "python",
+      "lesson_id": "a705448b-b76a-4408-835b-bb2ed8895522",
+      "slug": "django-03-template-inheritance-practice",
+      "starter_code": "# Implement the exercise in an isolated Django project.\n",
+      "tests": [],
+      "title": "Template Inheritance practice"
+    }
+  ],
+  "id": "a705448b-b76a-4408-835b-bb2ed8895522",
+  "module_id": "e690003e-4029-4a50-9884-ce65f8f33dd9",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the lesson and verify the trust boundary before retrying.",
+    "id": "93165456-4141-448d-9a7e-9f46d08b827a",
+    "questions": [
+      {
+        "explanation": "Django features still need explicit validation, authorization, and tests.",
+        "id": "cdf3fc65-531d-4a3f-8c4c-37a947f869e0",
+        "options": [
+          "Validate input and enforce the server-side boundary",
+          "Trust every browser field",
+          "Skip tests"
+        ],
+        "position": 1,
+        "prompt": "Which practice is most important when applying base templates, blocks, includes, and consistent page structure?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is the evidence for this lesson's local example.",
+        "id": "dad8e58e-36d1-4593-99ca-9f47a22e1da1",
+        "options": [
+          "The page uses the shared base layout and replaces its content block.",
+          "A production database deletion",
+          "A secret printed to logs"
+        ],
+        "position": 2,
+        "prompt": "What should a learner verify after running the example?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "aec98f78-b41c-457d-9654-56e0f12607f4",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "A hidden UI control is sufficient server-side authorization.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Template Inheritance knowledge check"
+  },
+  "slug": "03-template-inheritance",
+  "syntax_reference_ids": [],
+  "title": "Template Inheritance",
+  "translation": {
+    "english_available": true,
+    "english_length": 3624,
+    "myanmar_available": true,
+    "myanmar_length": 3760
+  }
+}

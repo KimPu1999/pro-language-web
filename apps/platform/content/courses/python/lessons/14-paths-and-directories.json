@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Result:\n    value: str\n\nprint(Result('safe Python example'))",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "main.py",
+      "id": "f4b3093d-5225-403a-bd95-ea7ca785be46",
+      "language": "python",
+      "lesson_id": "a2c00dcd-d685-428a-8c22-395c9bce8252",
+      "position": 1,
+      "title": "Paths and Directories — python example"
+    },
+    {
+      "code": "Verify inputs, return types, normal and error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "verification.txt",
+      "id": "a57de11a-b995-4cf6-bfc6-bbac11dd3caa",
+      "language": "text",
+      "lesson_id": "a2c00dcd-d685-428a-8c22-395c9bce8252",
+      "position": 2,
+      "title": "Paths and Directories — text example"
+    },
+    {
+      "code": "Verify inputs, output, error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python verification checklist with synthetic data.",
+      "filename": "verification.txt",
+      "id": "533033dc-dad0-46ba-aa3c-bcb1138303d3",
+      "language": "text",
+      "lesson_id": "a2c00dcd-d685-428a-8c22-395c9bce8252",
+      "position": 2,
+      "title": "Paths and Directories verification"
+    }
+  ],
+  "content_en": "Introduction\nPaths and Directories introduces portable filesystem work through a deterministic Modern Python 3 example.\n\nLearning objectives\n- Explain portable filesystem work in your own words.\n- Write readable Python and predict its behavior.\n- Validate inputs and identify the correct failure boundary.\n\nPrerequisites\nComplete the earlier lessons in Module 13.\n\nDetailed theory\nThis lesson explains portable filesystem work and shows how it supports a reliable Python program. Python's standard library provides strong building blocks, but production code still needs explicit validation, tests, dependency control, and secure handling of files, network data, and credentials.\n\nPython syntax\nUse the Python feature deliberately: portable filesystem work.\n\nCode example\n```python\nfrom pathlib import Path\nprint(Path.cwd().exists())\n```\n\nExpected output\nRun the example locally with Python 3. The example is deterministic where it prints output; filesystem, network, and browser examples require the matching local environment and should be reviewed before execution.\n\nLine-by-line explanation\nThe imports provide only the APIs used by the example. The declarations establish input or state, the central expression performs one focused operation, and the final statement exposes a result. Read the traceback from the exception type to the source line when behavior differs.\n\nCommon mistakes\n- Mixing tabs and spaces or using a variable before assigning it.\n- Mutating shared data unexpectedly or assuming input has the correct type.\n- Catching every exception and hiding the real failure.\n- Opening files, building SQL, or calling APIs without safe boundaries.\n\nBest practices\nUse four-space indentation, type hints where helpful, context managers for resources, parameterized SQL, explicit exception handling, environment-based configuration, tests, and small functions. Never put private credentials in source code.\n\nPractice exercises\n- Easy: reproduce the example and change one input.\n- Medium: validate a bad input and return a useful error.\n- Challenge: refactor the behavior into a tested function with a type hint.\nHints: identify inputs, transformations, outputs, and failure cases first.\nGuided solution: implement the smallest valid function, test the normal path, test an invalid path, then connect it to files or services.\n\nSummary\nYou can now explain portable filesystem work, write modern Python, predict output, and choose safer boundaries for real programs.\n\nNext lesson\nContinue with the next lesson.\n\nMyanmar explanation\nဒီ lesson တွင် Python feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။\n",
+  "content_file": "lessons/14-paths-and-directories.json",
+  "content_mm": "Paths and Directories ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nဒီ lesson တွင် Python feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။",
+  "course_id": "53caa9ca-7dbb-41b0-baeb-0741012cd77a",
+  "course_slug": "python",
+  "description": "a readable implementation with validation and tests for file handling & paths",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "a2c00dcd-d685-428a-8c22-395c9bce8252",
+  "module_id": "a85430ba-4833-4aa6-988b-2ff45e84f188",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanations and retry after studying missed concepts.",
+    "id": "fc8ae700-bce5-4e2b-8354-f71e5b4b1344",
+    "questions": [
+      {
+        "explanation": "Clear boundaries and validation make Python programs easier to test and maintain.",
+        "id": "1a238829-4e82-480b-ab23-118799370253",
+        "options": [
+          "Use explicit validation and readable Python",
+          "Catch every error silently",
+          "Put secrets in source code"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports File Handling & Paths?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Indentation defines blocks in Python.",
+        "id": "785120f5-68fd-4ff5-a608-828544d62b84",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: indentation is part of Python syntax.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Parameterized queries keep values separate from SQL instructions.",
+        "id": "f8798293-eacb-4847-be7e-6c995c7a899d",
+        "options": [
+          "Use parameterized queries",
+          "Build SQL with string concatenation",
+          "Trust every input"
+        ],
+        "position": 3,
+        "prompt": "Which pattern is recommended for database values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Explicit error handling gives users and maintainers useful information.",
+        "id": "b747e4a2-9d0c-4b64-a593-1ac3803b286f",
+        "options": [
+          "Handle them explicitly",
+          "Hide every exception",
+          "Ignore the traceback"
+        ],
+        "position": 4,
+        "prompt": "What should a reliable program do with expected failures?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Paths and Directories knowledge check"
+  },
+  "slug": "14-paths-and-directories",
+  "syntax_reference_ids": [],
+  "title": "Paths and Directories",
+  "translation": {
+    "english_available": true,
+    "english_length": 2620,
+    "myanmar_available": true,
+    "myanmar_length": 145
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "# app/main.py\nfrom fastapi import FastAPI\n\napp = FastAPI(title=\"CodeMaster API\")\n\n@app.get(\"/health\")\ndef health():\n    return {\"status\": \"ok\"}\n\n# terminal\nuvicorn app.main:app --reload --port 8000",
+      "description": "Read-only FastAPI example. Run only in a disposable local Python project; the Academy does not execute student code.",
+      "filename": "app/main.py + terminal",
+      "id": "2b5cbb54-64fe-4ac9-84c0-e219c1eecc67",
+      "language": "python",
+      "lesson_id": "6ef1f7fc-69e0-4a8a-952d-ada79a198753",
+      "position": 1,
+      "title": "Create Your First FastAPI Project example"
+    }
+  ],
+  "content_en": "Introduction\nCreate Your First FastAPI Project introduces application entry points, uvicorn reload, and health checks through a production-minded FastAPI workflow.\n\nLearning objectives\n- Explain application entry points, uvicorn reload, and health checks in your own words.\n- Build a small, typed, testable FastAPI example.\n- Identify validation, authorization, persistence, and security boundaries.\n\nPrerequisites\nComplete Module 1 lesson 2 first.\n\nArchitecture explanation\nClient → ASGI server → FastAPI route → dependencies → validation → service/data boundary → response model\n\nDetailed theory\nKeep a small app entry point and start the development server with an explicit import path. Reload is useful locally but should not be used as a production process manager. A health route should be cheap, deterministic, and free of sensitive state.\n\nStep-by-step Python example\n1. Create or open the file shown below.\n2. Activate the isolated Python environment.\n3. Run the command or request described in Expected API response.\n4. Change one input and inspect the status code and JSON shape.\n\nFile path\n```text\napp/main.py + terminal\n```\n\nCode\n```python\n# app/main.py\nfrom fastapi import FastAPI\n\napp = FastAPI(title=\"CodeMaster API\")\n\n@app.get(\"/health\")\ndef health():\n    return {\"status\": \"ok\"}\n\n# terminal\nuvicorn app.main:app --reload --port 8000\n```\n\nCommands\nUse `uvicorn app.main:app --reload` only for local development. Never put credentials in examples, request bodies, or source control.\n\nExpected API response\nThe example should return a predictable local response or a structured validation error. Verify the response model and status code rather than trusting a client display.\n\nCode explanation\nThe request enters through an ASGI boundary, FastAPI resolves dependencies and validates declared inputs, application code makes an explicit decision, and the response model controls public serialization.\n\nCommon errors\n- Running uvicorn from the wrong working directory or using the wrong import path.\n- Forgetting to install dependencies in the active virtual environment.\n- Confusing validation with authentication or authorization.\n- Returning ORM objects with private fields through an overly broad response model.\n\nTroubleshooting\nRead the first traceback frame in your code, inspect the method/path/body, verify the import path, and reproduce with a local request. Log structured metadata but redact tokens, passwords, cookies, and personal data.\n\nBest practices\n- Keep route handlers thin and move business rules into services.\n- Validate path, query, body, and headers before database access.\n- Use response models, bounded pagination, typed settings, tests, and explicit errors.\n\nSecurity considerations\nUse parameterized queries, secure password hashing, server-side authorization, rate limits, safe cookies, and generic public errors. Do not execute user code or build an unrestricted URL proxy.\n\nHands-on exercise\nRun the server, request /health, and open /docs. Stop it and explain why the automatic docs route should be protected or disabled when an internal production API requires it.\n\nQuiz\nFastAPI automatic interactive docs ကို ဘယ် route မှာတွေ့နိုင်သနည်း?\nOptions: /docs | /passwords | /database-dump\n\nMini project\nBuild a small `/api/v1/courses` endpoint with Pydantic input/output models, a dependency for settings, one service boundary, safe errors, and a test plan. Document the folder structure and security checklist.\n\nSummary\nYou can now reason about application entry points, uvicorn reload, and health checks as a typed backend boundary rather than a collection of decorators.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\napp/main.py ထဲတွင် FastAPI app တည်ဆောက်ပြီး uvicorn ဖြင့် local server run ပါ။ --reload သည် development အတွက်သာဖြစ်သည်။ Health route သည် cheap၊ deterministic ဖြစ်ပြီး sensitive data မပါသင့်ပါ။\n\nSafety note\nReview whether API documentation should be public before deploying an internal service.\n",
+  "content_file": "lessons/01-create-your-first-fastapi-project.json",
+  "content_mm": "Create Your First FastAPI Project\n\napp/main.py ထဲတွင် FastAPI app တည်ဆောက်ပြီး uvicorn ဖြင့် local server run ပါ။ --reload သည် development အတွက်သာဖြစ်သည်။ Health route သည် cheap၊ deterministic ဖြစ်ပြီး sensitive data မပါသင့်ပါ။\n\nလေ့ကျင့်ခန်း\nRun the server, request /health, and open /docs. Stop it and explain why the automatic docs route should be protected or disabled when an internal production API requires it.",
+  "course_id": "9fa60474-4191-4d2a-8fa7-2bfaf5531682",
+  "course_slug": "fastapi",
+  "description": "application entry points, uvicorn reload, and health checks",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "6ef1f7fc-69e0-4a8a-952d-ada79a198753",
+  "module_id": "c524745f-fd4b-436b-a6a4-8410b96e6031",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the request lifecycle and retry after explaining the validation and authorization boundary.",
+    "id": "c99ba098-ad3c-4815-b0b9-e1021f24140e",
+    "questions": [
+      {
+        "explanation": "FastAPI exposes Swagger UI at /docs by default unless configured otherwise.",
+        "id": "5fc46411-e14f-401b-8e1a-8a76628189c3",
+        "options": [
+          "/docs",
+          "/passwords",
+          "/database-dump"
+        ],
+        "position": 1,
+        "prompt": "FastAPI automatic interactive docs ကို ဘယ် route မှာတွေ့နိုင်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Examples are displayed as read-only learning content.",
+        "id": "32ff5986-b3ad-4325-97cb-dd02346db77a",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes student FastAPI code on its application host.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Backend boundaries must validate and authorize independently of the browser.",
+        "id": "fc114823-664c-48b9-8fc8-5e10ce80e829",
+        "options": [
+          "Validate input and authorize records server-side",
+          "Trust a client owner_id",
+          "Return tracebacks publicly"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a FastAPI endpoint?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Create Your First FastAPI Project knowledge check"
+  },
+  "slug": "01-create-your-first-fastapi-project",
+  "syntax_reference_ids": [],
+  "title": "Create Your First FastAPI Project",
+  "translation": {
+    "english_available": true,
+    "english_length": 3982,
+    "myanmar_available": true,
+    "myanmar_length": 416
+  }
+}

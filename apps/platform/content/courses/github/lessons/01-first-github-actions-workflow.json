@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "mkdir -p .github/workflows\n# Add reviewed workflow YAML\n# Open a pull request and inspect the check result",
+      "description": "Read-only GitHub example. Use placeholders and an isolated repository; the Academy does not execute commands or modify GitHub.",
+      "filename": "yaml",
+      "id": "f4addc65-b7c5-48cf-bdb4-9bab6fe7e8dd",
+      "language": "yaml",
+      "lesson_id": "6d5ea091-ccf1-400b-88bc-7e94a708d548",
+      "position": 1,
+      "title": "First GitHub Actions Workflow example"
+    }
+  ],
+  "content_en": "Introduction\nFirst GitHub Actions Workflow introduces workflow YAML, checks, and safe automation through a safe, review-first GitHub workflow.\n\nLearning objectives\n- Explain workflow YAML, checks, and safe automation in your own words.\n- Distinguish local Git state from GitHub-hosted state.\n- Identify authentication, permission, secret, and review boundaries.\n\nPrerequisites\nComplete Module 1 lesson 7 first.\n\nGitHub workflow explanation\nlocal repository -> remote repository -> pull request -> checks/review -> protected merge\n\nDetailed theory\nGitHub Actions workflows describe events, jobs, steps, runners, and permissions in YAML. Start with a small test check, pin third-party actions to reviewed immutable SHAs in production, and keep secrets out of logs. A simulator is not a real Actions run.\n\nStep-by-step instructions\nmkdir -p .github/workflows\n# Add reviewed workflow YAML\n# Open a pull request and inspect the check result\n\nRepository structure\nproject/\n  .git/\n  .github/workflows/\n  README.md\n  src/\n\nExpected results\nThe exact result depends on account permissions and repository settings. Verify each state in the local repository or GitHub UI.\n\nCommand explanation\nIdentify whether each command changes local files, Git history, a remote repository, or only displays information. Use an isolated practice repository.\n\nCommon errors\n- Using the wrong repository owner or remote URL.\n- Storing a token in a URL, shell history, or workflow file.\n- Opening a pull request from the wrong base branch.\n- Assuming checks replace human review.\n\nTroubleshooting\nStart with git remote -v, git status, branch names, repository visibility, and the authenticated account. Preserve evidence before changing remotes or rewriting history.\n\nBest practices\n- Use protected default branches, focused pull requests, and least-privilege permissions.\n- Review diffs, workflow permissions, and third-party actions before merge.\n- Use credential managers or SSH agents; never commit secrets.\n\nSecurity considerations\nNever expose GitHub tokens, SSH private keys, recovery codes, or production secrets. Do not grant privileged secrets to untrusted pull-request code.\n\nHands-on exercise\nWrite a workflow outline for a Python test job and annotate its trigger, permissions, and secret boundary.\n\nQuiz\nProduction workflow တွင် ဘာကို pin လုပ်သင့်သနည်း?\nOptions: Reviewed immutable action commit SHAs | Random latest tags | Real tokens in YAML\nCorrect answer: Reviewed immutable action commit SHAs\nExplanation: Immutable references are reviewable and reproducible.\n\nMini project\nDesign a disposable GitHub collaboration workflow with a README, feature branch, pull request, required check, and protected default branch. Use placeholders only.\n\nSummary\nYou can now reason about workflow YAML, checks, and safe automation as explicit local, remote, review, and permission state transitions.\n\nNext lesson\nNext: complete the first GitHub repository lab and review the Module 1 assessment.\n\nMyanmar explanation\nGitHub Actions workflow သည် event၊ job၊ step၊ runner နှင့် permission များကို YAML ဖြင့် ဖော်ပြသည်။ Third-party action ကို reviewed SHA ဖြင့် pin လုပ်ပါ။\n\nSafety note\nUse placeholders only. The Academy does not connect to GitHub, execute commands, or modify repositories.\n",
+  "content_file": "lessons/01-first-github-actions-workflow.json",
+  "content_mm": "First GitHub Actions Workflow\n\nGitHub Actions workflow သည် event၊ job၊ step၊ runner နှင့် permission များကို YAML ဖြင့် ဖော်ပြသည်။ Third-party action ကို reviewed SHA ဖြင့် pin လုပ်ပါ။\n\nလေ့ကျင့်ခန်း\nWrite a workflow outline for a Python test job and annotate its trigger, permissions, and secret boundary.",
+  "course_id": "cdbf70b7-7ac6-4622-9e4d-3b0fc0e36a35",
+  "course_slug": "github",
+  "description": "workflow YAML, checks, and safe automation",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "6d5ea091-ccf1-400b-88bc-7e94a708d548",
+  "module_id": "272ab1c0-219a-405a-89b9-47a6de0539ef",
+  "order_index": 8,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review local/remote and permission boundaries before retrying.",
+    "id": "693a2d9a-b104-46e1-b148-f3fad66c9b32",
+    "questions": [
+      {
+        "explanation": "Immutable references are reviewable and reproducible.",
+        "id": "0a97f023-5e2e-4c3a-bd70-b675d059f059",
+        "options": [
+          "Reviewed immutable action commit SHAs",
+          "Random latest tags",
+          "Real tokens in YAML"
+        ],
+        "position": 1,
+        "prompt": "Production workflow တွင် ဘာကို pin လုပ်သင့်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The examples and simulator are read-only and in-memory.",
+        "id": "8735ba2e-876a-4b00-8d53-f8533dd19654",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes arbitrary GitHub commands or changes repositories.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Review, protected branches, and scoped credentials reduce risk.",
+        "id": "7a06e0b0-77de-4dc2-83f6-5877e25ab627",
+        "options": [
+          "Use least privilege and review changes before merge",
+          "Commit access tokens to YAML",
+          "Give every workflow admin permissions"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a GitHub workflow?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "First GitHub Actions Workflow knowledge check"
+  },
+  "slug": "01-first-github-actions-workflow",
+  "syntax_reference_ids": [],
+  "title": "First GitHub Actions Workflow",
+  "translation": {
+    "english_available": true,
+    "english_length": 3266,
+    "myanmar_available": true,
+    "myanmar_length": 305
+  }
+}

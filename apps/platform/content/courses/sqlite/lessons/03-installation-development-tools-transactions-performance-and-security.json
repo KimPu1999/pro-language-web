@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "PRAGMA foreign_keys = ON;\nSELECT id, title\nFROM courses\nWHERE published = :published\nORDER BY id\nLIMIT :limit;",
+      "description": "Safe SQLite example with parameters and synthetic data; the Academy does not execute student queries against production databases.",
+      "filename": "query.sql",
+      "id": "2acfeb46-0426-4414-9b10-c9877cb87af7",
+      "language": "sql",
+      "lesson_id": "b525a462-3654-4dc9-85ea-5ff77b4feed1",
+      "position": 1,
+      "title": "Installation & Development Tools: Transactions, performance, and security — sql example"
+    },
+    {
+      "code": "Verify SQLite version, pragmas, schema/foreign keys, parameters, results, affected rows, lock behavior, integrity, backup/restore, and permissions.",
+      "description": "Safe SQLite example with parameters and synthetic data; the Academy does not execute student queries against production databases.",
+      "filename": "verification.txt",
+      "id": "9ec9e70d-e995-4b38-8083-a68e1c734587",
+      "language": "text",
+      "lesson_id": "b525a462-3654-4dc9-85ea-5ff77b4feed1",
+      "position": 2,
+      "title": "Installation & Development Tools: Transactions, performance, and security — text example"
+    }
+  ],
+  "content_en": "# Installation & Development Tools: Transactions, performance, and security\n\n## Introduction\nThis lesson develops integrity, locking, backup, security, and optimization concerns for installation & development tools through safe, disposable SQLite practice.\n\n## Learning objectives\n- Explain the embedded database, schema, query, file, or operational boundary involved.\n- Build a parameterized SQLite example with explicit affinity, constraints, transactions, or cleanup.\n- Verify integrity, locking, performance, backup, security, and restore evidence.\n\n## Prerequisites\nComplete Module 1 and earlier SQLite lessons. Use an `:memory:` database or a disposable local file with synthetic data only.\n\n## Detailed theory\nIntegrity, locking, backup, security, and optimization concerns for is reliable only when schema constraints, foreign keys, type affinity or STRICT choices, file permissions, connection pragmas, transaction state, lock behavior, backup strategy, and migration ownership are explicit. SQLite file access is not automatically authorization, and local database convenience does not remove the need for validation and secure boundaries.\n\n## SQLite example\n```sql\nPRAGMA foreign_keys = ON;\nSELECT id, title\nFROM courses\nWHERE published = :published\nORDER BY id\nLIMIT :limit;\n```\n\n## Step-by-step workflow\n1. Define the SQLite version, file or memory target, schema contract, and connection settings.\n2. Enable required pragmas such as foreign keys deliberately and use parameters and precise predicates.\n3. Test empty, duplicate, invalid, rollback, lock, restore, and migration cases.\n4. Use transactions for related writes and verify affected rows, integrity, and journal state.\n5. Measure query plans, indexes, WAL behavior, memory, file size, and busy timeouts before optimizing.\n6. Review file permissions, backup/restore, migrations, redacted logs, monitoring, and rollback before release.\n\n## Expected result\nThe example should return an inspectable row, plan, pragma value, affected count, or integrity result in an approved disposable environment. Verify schema, values, transaction state, and assumptions rather than copying output blindly.\n\n## Common SQLite mistakes\n- Forgetting `PRAGMA foreign_keys = ON`, confusing type affinity, or relying on unsupported dialect syntax.\n- Updating or deleting without a precise predicate, unbounded results, or ignoring `database is locked`.\n- Treating a filename or client-side check as authorization or exposing the database file and secrets.\n- Backing up without a restore test, changing schema without migrations, or enabling WAL without a recovery plan.\n\n## Integrity, security, and operations\nUse parameters, constraints, foreign keys, STRICT tables where appropriate, least file permissions, WAL with tested backup/restore, busy timeouts, migrations, integrity checks, bounded queries, redacted logs, and documented rollback triggers. Keep protected platform data and credentials outside course files.\n\n## Practical exercise\nDesign an isolated installation & development tools experiment with schema/pragma contract, expected output, transaction and lock behavior, security control, file/performance budget, restore test, and reset plan.\n\n## Mini project\nBuild a course catalog with keys, foreign keys, documented affinity or STRICT choices, JOIN report, transaction, index plan, integrity check, backup note, tests, and migration/recovery checklist.\n\n## Summary\nYou can now apply integrity, locking, backup, security, and optimization concerns for installation & development tools with explicit file, schema, query, transaction, security, performance, and recovery boundaries.\n",
+  "content_file": "lessons/03-installation-development-tools-transactions-performance-and-security.json",
+  "content_mm": "Installation & Development Tools: Transactions, performance, and security\n\nဤသင်ခန်းစာတွင် Installation & Development Tools အတွက် integrity, locking, backup, security, and optimization concerns for ကို disposable SQLite `:memory:` database သို့မဟုတ် local file ဖြင့် လေ့လာမည်။ Schema၊ foreign key၊ affinity/STRICT၊ pragma၊ transaction၊ lock၊ backup၊ restore နှင့် security ကို သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic data ဖြင့် feature တစ်ခုရေးပြီး expected output၊ lock/transaction behavior၊ file permission၊ performance budget၊ restore test နှင့် reset plan ထည့်ပါ။",
+  "course_id": "b9dcfc91-d3a8-4614-86cf-1b1bca26b0ea",
+  "course_slug": "sqlite",
+  "description": "integrity, locking, backup, security, and optimization concerns for installation & development tools",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "b525a462-3654-4dc9-85ea-5ff77b4feed1",
+  "module_id": "cc41e64a-00c7-4678-94dc-dc6aefacdb2e",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review SQLite files, pragmas, affinity, schema, joins, transactions, WAL, security, backup, and cleanup boundaries.",
+    "id": "354f7058-6f8d-4212-a30d-6e06510c9c35",
+    "questions": [
+      {
+        "explanation": "Professional SQLite work makes file, data, access, and recovery boundaries visible.",
+        "id": "0cea9a48-fd8f-4098-9d01-3ececec8d172",
+        "options": [
+          "Schema/pragma contract, file boundary, parameters, integrity, owner, and restore plan",
+          "Only a successful local query",
+          "A database file with no permissions"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping installation & development tools?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "File and integrity controls are different from authentication and authorization.",
+        "id": "3a9166ad-1bd8-42f6-aaa5-0537689fef1f",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a SQLite filename or foreign key pragma replaces authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Embedded databases need integrity, concurrency, security, and recovery evidence.",
+        "id": "c61299b9-3c4b-40af-90d9-41f17bb24085",
+        "options": [
+          "Constraints, foreign keys, transactions, integrity checks, WAL testing, backups, and restore drills",
+          "Ignoring locks and copying the database file once",
+          "Concatenating user input into SQL"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves SQLite reliability?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The application must protect queries, files, data, and operational behavior.",
+        "id": "e87c7362-bc86-4f10-8c59-ca1d14b4e33d",
+        "options": [
+          "Parameters, validation, scoped file access, bounded queries, safe errors, and metrics",
+          "Trust every local path and log secrets",
+          "A public database file URL"
+        ],
+        "position": 4,
+        "prompt": "What should a SQLite application boundary include?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Installation & Development Tools: Transactions, performance, and security knowledge check"
+  },
+  "slug": "03-installation-development-tools-transactions-performance-and-security",
+  "syntax_reference_ids": [],
+  "title": "Installation & Development Tools: Transactions, performance, and security",
+  "translation": {
+    "english_available": true,
+    "english_length": 3645,
+    "myanmar_available": true,
+    "myanmar_length": 568
+  }
+}

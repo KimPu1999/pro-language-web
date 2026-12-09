@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "redis-server --version\nredis-cli ping",
+      "description": "Safe Redis example for local study; the Academy does not execute student commands.",
+      "filename": "bash",
+      "id": "29d41ae9-4f5e-48b0-acc8-1004f6ee3019",
+      "language": "bash",
+      "lesson_id": "73b331c5-3d1d-4937-ae88-2cba5c5f759d",
+      "position": 1,
+      "title": "Installing Redis Safely command example"
+    },
+    {
+      "code": "Verify key namespace, type, value/stream reply, TTL, payload bound, ACL, memory, monitoring, and recovery evidence.",
+      "description": "Safe Redis verification checklist.",
+      "filename": "verification.txt",
+      "id": "3d1d0cf1-ebb9-42a8-88b7-dc1392de487e",
+      "language": "text",
+      "lesson_id": "73b331c5-3d1d-4937-ae88-2cba5c5f759d",
+      "position": 2,
+      "title": "Installing Redis Safely verification"
+    }
+  ],
+  "content_en": "Introduction\nInstalling Redis Safely introduces local development, versions, disposable data, and protected configuration through safe, reproducible Redis practice.\n\nLearning objectives\n- Explain local development, versions, disposable data, and protected configuration and select an appropriate Redis boundary.\n- Read command replies and verify state changes deliberately.\n- Keep credentials, production infrastructure, and untrusted commands outside the learning sandbox.\n\nPrerequisites\nComplete Module 1 lesson 1 first.\n\nRedis architecture diagram\napplication -> authenticated client -> Redis data structure -> optional persistence/replication\n                         |-> cache miss -> authoritative PostgreSQL/service\n\nDetailed theory\nUse a supported local or containerized Redis version and keep practice data disposable. Production Redis needs network isolation, authentication, TLS where appropriate, ACLs, backups, monitoring, and a tested recovery plan. Never put credentials in frontend code.\n\nRedis command example (bash)\nredis-server --version\nredis-cli ping\n\nExpected command output\nExact replies vary by Redis version and client. Verify the value, type, affected count, and TTL rather than assuming a command succeeded.\n\nStep-by-step implementation\n1. Use an isolated local namespace or the Academy's deterministic simulator.\n2. Inspect the initial state and choose a bounded key/data structure.\n3. Execute the command sequence and record expected replies.\n4. Verify type, value, membership, score, or TTL.\n5. Reset disposable state and document failure, expiry, and recovery behavior.\n\nInteractive visualizer\nUse the Redis playground, cache simulator, TTL visualizer, Pub/Sub lab, Streams lab, and architecture explorer. They are deterministic simulations and never execute commands against platform Redis.\n\nCommon errors\n- Running unbounded KEYS or large scans in a production instance.\n- Using a command against the wrong Redis data type.\n- Treating TTL as authorization or durable persistence.\n- Storing secrets or unbounded user input in keys and values.\n\nTroubleshooting\nCheck command spelling, data type, key namespace, TTL units, ACL permissions, connection target, memory policy, and the smallest reproducible sequence. Reset the simulator when the practice state is unclear.\n\nBest practices\n- Use namespaced keys, bounded payloads, explicit TTLs, least privilege, TLS where appropriate, metrics, backups, and tested recovery.\n- Keep PostgreSQL or another authoritative service as the source of truth when durability and relational integrity are required.\n\nSecurity considerations\nThe Academy provides predefined command simulations only. It does not evaluate arbitrary student commands, expose credentials, connect to platform Redis, access a student's local Redis, or provide unrestricted filesystem/network access.\n\nHands-on exercise\nWrite a local setup checklist that includes version verification, a disposable namespace, and cleanup.\n\nQuiz\nRedis installation ကို ဘယ်နေရာမှာ စမ်းသင့်သနည်း?\nOptions: An isolated local or disposable environment | The platform production server | A public browser URL with credentials\nCorrect answer: An isolated local or disposable environment\nExplanation: Practice environments must not share platform infrastructure.\n\nMini project\nBuild an isolated course-cache simulation with namespaced keys, cache hit/miss metrics, TTL expiry, invalidation, a reset action, and a short PostgreSQL source-of-truth note.\n\nSummary\nYou can now reason about local development, versions, disposable data, and protected configuration with explicit data, expiry, security, and operational boundaries.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nRedis ကို local သို့မဟုတ် disposable container ဖြင့် လေ့လာပြီး production တွင် network isolation၊ ACL၊ TLS၊ backup နှင့် recovery plan လိုအပ်သည်။\n",
+  "content_file": "lessons/01-installing-redis-safely.json",
+  "content_mm": "Installing Redis Safely\n\nRedis ကို local သို့မဟုတ် disposable container ဖြင့် လေ့လာပြီး production တွင် network isolation၊ ACL၊ TLS၊ backup နှင့် recovery plan လိုအပ်သည်။\n\nလေ့ကျင့်ခန်း\nWrite a local setup checklist that includes version verification, a disposable namespace, and cleanup.",
+  "course_id": "6c2899af-5ae7-4b68-a140-94c391b0ac60",
+  "course_slug": "redis",
+  "description": "local development, versions, disposable data, and protected configuration",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "73b331c5-3d1d-4937-ae88-2cba5c5f759d",
+  "module_id": "e0c0dcb7-fdf8-47a4-8745-bb06d1b5d62b",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Redis boundaries, types, TTL, security, and operational behavior before retrying.",
+    "id": "43e30ecd-3b88-4546-b745-2ff32ca5bc9b",
+    "questions": [
+      {
+        "explanation": "Practice environments must not share platform infrastructure.",
+        "id": "ad9c26f6-1cab-4f2e-89d3-55dd031a1db1",
+        "options": [
+          "An isolated local or disposable environment",
+          "The platform production server",
+          "A public browser URL with credentials"
+        ],
+        "position": 1,
+        "prompt": "Redis installation ကို ဘယ်နေရာမှာ စမ်းသင့်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Expiration controls lifetime; server-side authentication and authorization protect access.",
+        "id": "770f60c9-d167-4439-82da-e5c9040dc3e8",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a TTL is an authorization boundary.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "The learning tools never connect student commands to platform infrastructure.",
+        "id": "01aff51f-b5e8-4eca-8518-d1555df90221",
+        "options": [
+          "An isolated simulator or disposable local environment",
+          "Platform production Redis",
+          "An arbitrary public endpoint"
+        ],
+        "position": 3,
+        "prompt": "Where should practice commands run?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Redis systems need reproducible data, security, performance, and operations evidence.",
+        "id": "a690801e-1f7a-4805-b263-66c8598a8e90",
+        "options": [
+          "Type/TTL checks, bounded data, ACLs, metrics, persistence, and recovery evidence",
+          "Only a copied command",
+          "A credential committed to source"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional Redis workflow?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Installing Redis Safely knowledge check"
+  },
+  "slug": "01-installing-redis-safely",
+  "syntax_reference_ids": [],
+  "title": "Installing Redis Safely",
+  "translation": {
+    "english_available": true,
+    "english_length": 3861,
+    "myanmar_available": true,
+    "myanmar_length": 287
+  }
+}

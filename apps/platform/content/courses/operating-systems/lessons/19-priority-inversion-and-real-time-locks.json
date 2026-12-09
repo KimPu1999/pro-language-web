@@ -1,0 +1,112 @@
+{
+  "code_examples": [
+    {
+      "code": "pthread_mutex_lock(&lock);\n/* update shared state */\npthread_mutex_unlock(&lock);",
+      "description": "Safe example for Priority Inversion and Real-Time Locks; capture actual output in an isolated environment.",
+      "filename": "priority-inversion-and-real-time-locks.c",
+      "id": "e0ef8f2f-4ad3-469e-86bf-0739663a0e93",
+      "language": "c",
+      "lesson_id": "6ebe081e-4596-49cb-8ceb-9e1928f2260f",
+      "position": 1,
+      "title": "Priority Inversion and Real-Time Locks example"
+    },
+    {
+      "code": "Verify assumptions, platform/version, state transitions, invariants, failure behavior, actual output, and cleanup.",
+      "description": "Safe verification checklist; use a disposable VM or emulator for privileged experiments.",
+      "filename": "verification.txt",
+      "id": "37eaff8b-c3a0-4e71-a021-9f109bd2b8df",
+      "language": "text",
+      "lesson_id": "6ebe081e-4596-49cb-8ceb-9e1928f2260f",
+      "position": 2,
+      "title": "Priority Inversion and Real-Time Locks verification checklist"
+    }
+  ],
+  "content_en": "Introduction\nPriority Inversion and Real-Time Locks develops practical understanding of priority inversion and real-time locks within Advanced Kernel Concurrency.\n\nLearning objectives\n- Explain the abstraction, state, and ownership model behind priority inversion and real-time locks.\n- Trace its kernel or systems boundary and identify a failure mode.\n- Verify behavior with a safe, reproducible observation.\n\nPrerequisites\nComplete the preceding lesson in this module, basic C or command-line work, and safe lab practice.\n\nDetailed theory\nPriority inversion and real-time locks is a contract between programs, the operating system, and hardware. A professional design names the resource owner, validates inputs at the boundary, preserves invariants, handles partial or failed operations, and emits enough evidence to diagnose a fault. The same concept can be simulated in memory before it is attempted in a disposable VM.\n\nArchitecture explanation\napplication -> API/system call -> kernel subsystem -> resource or device -> observable result\n\nTerminology\n- Boundary: where authority, validation, or trust changes.\n- Invariant: a property that must remain true across transitions.\n- Backpressure: limiting producers when consumers or resources are full.\n\nPractical demonstration (c)\n```c\npthread_mutex_lock(&lock);\n/* update shared state */\npthread_mutex_unlock(&lock);\n```\n\nExpected output\nThe shared-state invariant remains true. Exact identifiers and timings vary by platform; record actual output and environment instead of inventing results.\n\nStep-by-step explanation\n1. Define the resource, input, and safety boundary.\n2. Run the smallest deterministic or read-only example.\n3. Trace state, ownership, ordering, and permission checks.\n4. Compare observed behavior with the contract.\n5. Test one failure path and document cleanup.\n\nCommon mistakes\n- Assuming one Linux implementation or scheduler policy is universal.\n- Ignoring partial I/O, races, stale state, permissions, or resource limits.\n- Running privileged or destructive commands on a host OS.\n\nDebugging guidance\nCheck platform/version, arguments, permissions, resource state, logs, and the smallest reproducer. Use sanitizers for C, deterministic traces for simulators, and QEMU/xv6 or a disposable Linux VM for kernel and isolation labs.\n\nSecurity considerations\nDo not execute arbitrary student commands in the API process or modify the student's host operating system. Keep credentials out of code and logs. Use least privilege, bounded inputs, snapshots, and explicit teardown.\n\nExercise\nCreate a small, reviewable experiment for priority inversion and real-time locks. Define inputs, state transitions, expected behavior, one failure case, and cleanup. Use a disposable VM/emulator whenever the experiment can affect kernel, storage, device, or namespace state.\n\nHomework\nWrite an evidence report with architecture, assumptions, observed output, one failure case, and a rollback or cleanup plan.\n\nQuiz\nWhich practice makes this lesson trustworthy?\nOptions: validated, observable, isolated experiment; bypassing checks; relying on an unverified guess\nCorrect answer: validated, observable, isolated experiment\nExplanation: Systems results require a defined boundary, evidence, and safe recovery.\n\nKey takeaways\n- Priority inversion and real-time locks has a measurable contract and failure behavior.\n- Invariants, least privilege, and bounded resources reduce risk.\n- Reproducible evidence is more useful than an unsupported claim.\n\nNext lesson\nKernel Concurrency Lab\n\n\nSyntax and command notes\nUse the smallest valid syntax for Priority Inversion and Real-Time Locks; validate arguments, handle errors, and preserve cleanup boundaries.\n\nRelevant algorithms\nTrace Priority Inversion and Real-Time Locks as a state machine. Compare FIFO with a fair or priority policy where applicable, and record queue length, service time, failures, invariants, and cleanup state.\n\nPractical lab\nObjective: verify Priority Inversion and Real-Time Locks in a repeatable lab. Record tool versions, run the smallest example, capture stdout/stderr, vary one input, verify the invariant, then remove temporary state or destroy the VM snapshot. Troubleshoot permissions, limits, logs, and the exact command before changing multiple variables.\n\nBest practices\nPrefer least privilege, deterministic inputs, bounded resources, explicit ownership, reproducible tests, and disposable environments for risky experiments.\n\nAnswer explanation\nThe safe answer defines the boundary, records evidence, preserves invariants, and leaves a recovery path; unsafe alternatives hide failures or create unnecessary risk.",
+  "content_file": "lessons/19-priority-inversion-and-real-time-locks.json",
+  "content_mm": "Priority Inversion and Real-Time Locks\n\nရည်ရွယ်ချက်\nPriority Inversion and Real-Time Locks ကို systems engineering အမြင်ဖြင့် လေ့လာပါမည်။\n\nလေ့ကျင့်ခန်း\nCreate a small, reviewable experiment for priority inversion and real-time locks. Define inputs, state transitions, expected behavior, one failure case, and cleanup. Use a disposable VM/emulator whenever the experiment can affect kernel, storage, device, or namespace state.\n\nQuiz\nမှန်ကန်သောနည်းလမ်းမှာ validated၊ observable၊ isolated experiment ဖြစ်သည်။\n\nHost OS ကို မပြုပြင်ဘဲ VM/QEMU/xv6 ထဲတွင်သာ အဆင့်မြင့် lab များ ပြုလုပ်ပါ။\n\nလေ့ကျင့်ခန်းနှင့် Quiz\nInput ကို validate လုပ်ပြီး actual output ကို မှတ်တမ်းတင်ပါ။ အဖြေများကို reviewer စစ်ဆေးပြီးမှ publish လုပ်ပါ။",
+  "course_id": "fb072486-7549-4910-8986-f98211e18baf",
+  "course_slug": "operating-systems",
+  "description": "Priority Inversion and Real-Time Locks — Advanced Kernel Concurrency",
+  "duration_minutes": 50,
+  "exercises": [
+    {
+      "description_en": "Create a small, reviewable experiment for priority inversion and real-time locks. Define inputs, state transitions, expected behavior, one failure case, and cleanup. Use a disposable VM/emulator whenever the experiment can affect kernel, storage, device, or namespace state.",
+      "description_mm": "Priority Inversion and Real-Time Locks ကို လုံခြုံသော lab ထဲတွင် လေ့ကျင့်ပါ။ Priority Inversion and Real-Time Locks ကို စစ်ဆေးပြီး cleanup လုပ်ပါ။",
+      "difficulty": "intermediate",
+      "id": "bdd3265e-75f9-4d52-a8e3-15e3aec8fe87",
+      "language": "c",
+      "lesson_id": "6ebe081e-4596-49cb-8ceb-9e1928f2260f",
+      "slug": "os-priority-inversion-and-real-time-locks",
+      "starter_code": "",
+      "tests": [],
+      "title": "Priority Inversion and Real-Time Locks lab"
+    }
+  ],
+  "id": "6ebe081e-4596-49cb-8ceb-9e1928f2260f",
+  "module_id": "c649376c-d9f3-4242-9c11-fccacd7f1a7d",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the contract, boundary, and failure behavior before continuing.",
+    "id": "733c73df-4128-4a85-8947-f3b19da76a00",
+    "questions": [
+      {
+        "explanation": "The first option is the safe, evidence-based systems approach.",
+        "id": "ae99e05b-a7fb-4996-8e17-e4f8fda622fa",
+        "options": [
+          "A validated, observable treatment of priority inversion and real-time locks",
+          "Skip validation and trust the input",
+          "Change the host system first"
+        ],
+        "position": 1,
+        "prompt": "Which approach best demonstrates Priority Inversion and Real-Time Locks?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "OS behavior varies by implementation, configuration, and version.",
+        "id": "f54a94d8-03b2-44df-91e6-1412268bdc59",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a single platform observation proves every operating system behaves identically.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Snapshots and isolated environments reduce host impact.",
+        "id": "b190f41a-d107-4b10-97a1-64c90b415aef",
+        "options": [
+          "A disposable VM, emulator, or xv6 environment",
+          "The developer's primary host without a snapshot",
+          "An unknown production server"
+        ],
+        "position": 3,
+        "prompt": "Which lab boundary is safest for kernel, driver, or isolation experiments?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Reproducible evidence makes systems results reviewable.",
+        "id": "1e8401c6-c872-42bf-a0db-4db739766e7f",
+        "options": [
+          "Inputs, environment, actual output, failure case, and cleanup evidence",
+          "Only an unsupported conclusion",
+          "A secret credential in logs"
+        ],
+        "position": 4,
+        "prompt": "What should a systems experiment record?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Priority Inversion and Real-Time Locks knowledge check"
+  },
+  "slug": "19-priority-inversion-and-real-time-locks",
+  "syntax_reference_ids": [],
+  "title": "Priority Inversion and Real-Time Locks",
+  "translation": {
+    "english_available": true,
+    "english_length": 4652,
+    "myanmar_available": true,
+    "myanmar_length": 717
+  }
+}

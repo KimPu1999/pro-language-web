@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "PRAGMA foreign_keys = ON;\nSELECT id, title\nFROM courses\nWHERE published = :published\nORDER BY id\nLIMIT :limit;",
+      "description": "Safe SQLite example with parameters and synthetic data; the Academy does not execute student queries against production databases.",
+      "filename": "query.sql",
+      "id": "eb913eaa-53a8-42f3-a337-3c2cdc776201",
+      "language": "sql",
+      "lesson_id": "6e5f6a07-fd9a-4720-9693-c6f742eed6ab",
+      "position": 1,
+      "title": "SQLite CLI Fundamentals: Professional embedded database project — sql example"
+    },
+    {
+      "code": "Verify SQLite version, pragmas, schema/foreign keys, parameters, results, affected rows, lock behavior, integrity, backup/restore, and permissions.",
+      "description": "Safe SQLite example with parameters and synthetic data; the Academy does not execute student queries against production databases.",
+      "filename": "verification.txt",
+      "id": "8140f4b9-bd3d-4639-84da-2fd9db98cc64",
+      "language": "text",
+      "lesson_id": "6e5f6a07-fd9a-4720-9693-c6f742eed6ab",
+      "position": 2,
+      "title": "SQLite CLI Fundamentals: Professional embedded database project — text example"
+    }
+  ],
+  "content_en": "# SQLite CLI Fundamentals: Professional embedded database project\n\n## Introduction\nThis lesson develops a production-minded SQLite project applying sqlite cli fundamentals through safe, disposable SQLite practice.\n\n## Learning objectives\n- Explain the embedded database, schema, query, file, or operational boundary involved.\n- Build a parameterized SQLite example with explicit affinity, constraints, transactions, or cleanup.\n- Verify integrity, locking, performance, backup, security, and restore evidence.\n\n## Prerequisites\nComplete Module 1 and earlier SQLite lessons. Use an `:memory:` database or a disposable local file with synthetic data only.\n\n## Detailed theory\nA production-minded sqlite project applying is reliable only when schema constraints, foreign keys, type affinity or STRICT choices, file permissions, connection pragmas, transaction state, lock behavior, backup strategy, and migration ownership are explicit. SQLite file access is not automatically authorization, and local database convenience does not remove the need for validation and secure boundaries.\n\n## SQLite example\n```sql\nPRAGMA foreign_keys = ON;\nSELECT id, title\nFROM courses\nWHERE published = :published\nORDER BY id\nLIMIT :limit;\n```\n\n## Step-by-step workflow\n1. Define the SQLite version, file or memory target, schema contract, and connection settings.\n2. Enable required pragmas such as foreign keys deliberately and use parameters and precise predicates.\n3. Test empty, duplicate, invalid, rollback, lock, restore, and migration cases.\n4. Use transactions for related writes and verify affected rows, integrity, and journal state.\n5. Measure query plans, indexes, WAL behavior, memory, file size, and busy timeouts before optimizing.\n6. Review file permissions, backup/restore, migrations, redacted logs, monitoring, and rollback before release.\n\n## Expected result\nThe example should return an inspectable row, plan, pragma value, affected count, or integrity result in an approved disposable environment. Verify schema, values, transaction state, and assumptions rather than copying output blindly.\n\n## Common SQLite mistakes\n- Forgetting `PRAGMA foreign_keys = ON`, confusing type affinity, or relying on unsupported dialect syntax.\n- Updating or deleting without a precise predicate, unbounded results, or ignoring `database is locked`.\n- Treating a filename or client-side check as authorization or exposing the database file and secrets.\n- Backing up without a restore test, changing schema without migrations, or enabling WAL without a recovery plan.\n\n## Integrity, security, and operations\nUse parameters, constraints, foreign keys, STRICT tables where appropriate, least file permissions, WAL with tested backup/restore, busy timeouts, migrations, integrity checks, bounded queries, redacted logs, and documented rollback triggers. Keep protected platform data and credentials outside course files.\n\n## Practical exercise\nDesign an isolated sqlite cli fundamentals experiment with schema/pragma contract, expected output, transaction and lock behavior, security control, file/performance budget, restore test, and reset plan.\n\n## Mini project\nBuild a course catalog with keys, foreign keys, documented affinity or STRICT choices, JOIN report, transaction, index plan, integrity check, backup note, tests, and migration/recovery checklist.\n\n## Summary\nYou can now apply a production-minded SQLite project applying sqlite cli fundamentals with explicit file, schema, query, transaction, security, performance, and recovery boundaries.\n",
+  "content_file": "lessons/05-sqlite-cli-fundamentals-professional-embedded-database-project.json",
+  "content_mm": "SQLite CLI Fundamentals: Professional embedded database project\n\nဤသင်ခန်းစာတွင် SQLite CLI Fundamentals အတွက် a production-minded SQLite project applying ကို disposable SQLite `:memory:` database သို့မဟုတ် local file ဖြင့် လေ့လာမည်။ Schema၊ foreign key၊ affinity/STRICT၊ pragma၊ transaction၊ lock၊ backup၊ restore နှင့် security ကို သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic data ဖြင့် feature တစ်ခုရေးပြီး expected output၊ lock/transaction behavior၊ file permission၊ performance budget၊ restore test နှင့် reset plan ထည့်ပါ။",
+  "course_id": "b9dcfc91-d3a8-4614-86cf-1b1bca26b0ea",
+  "course_slug": "sqlite",
+  "description": "a production-minded SQLite project applying sqlite cli fundamentals",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "6e5f6a07-fd9a-4720-9693-c6f742eed6ab",
+  "module_id": "a36fd28f-1de3-4c1d-94af-542f169e7481",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review SQLite files, pragmas, affinity, schema, joins, transactions, WAL, security, backup, and cleanup boundaries.",
+    "id": "ac8acf9e-837a-4fe4-ac2a-43d7905e7c35",
+    "questions": [
+      {
+        "explanation": "Professional SQLite work makes file, data, access, and recovery boundaries visible.",
+        "id": "dcee6571-4ffa-4906-819c-37f4dc9f8fe9",
+        "options": [
+          "Schema/pragma contract, file boundary, parameters, integrity, owner, and restore plan",
+          "Only a successful local query",
+          "A database file with no permissions"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping sqlite cli fundamentals?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "File and integrity controls are different from authentication and authorization.",
+        "id": "92ea1f79-6b7a-4860-b6b2-da1a48bef554",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a SQLite filename or foreign key pragma replaces authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Embedded databases need integrity, concurrency, security, and recovery evidence.",
+        "id": "07460dfa-75a2-4699-97dc-ede8bfd9509d",
+        "options": [
+          "Constraints, foreign keys, transactions, integrity checks, WAL testing, backups, and restore drills",
+          "Ignoring locks and copying the database file once",
+          "Concatenating user input into SQL"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves SQLite reliability?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The application must protect queries, files, data, and operational behavior.",
+        "id": "b9331440-d6ea-4c95-aac2-dcd67729a175",
+        "options": [
+          "Parameters, validation, scoped file access, bounded queries, safe errors, and metrics",
+          "Trust every local path and log secrets",
+          "A public database file URL"
+        ],
+        "position": 4,
+        "prompt": "What should a SQLite application boundary include?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "SQLite CLI Fundamentals: Professional embedded database project knowledge check"
+  },
+  "slug": "05-sqlite-cli-fundamentals-professional-embedded-database-project",
+  "syntax_reference_ids": [],
+  "title": "SQLite CLI Fundamentals: Professional embedded database project",
+  "translation": {
+    "english_available": true,
+    "english_length": 3536,
+    "myanmar_available": true,
+    "myanmar_length": 525
+  }
+}

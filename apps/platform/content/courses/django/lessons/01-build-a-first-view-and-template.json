@@ -1,0 +1,91 @@
+{
+  "code_examples": [
+    {
+      "code": "# learning/views.py\nfrom django.shortcuts import render\n\ndef home(request):\n    context = {\"course_name\": \"Django Web Development\"}\n    return render(request, \"learning/home.html\", context)\n\n# learning/templates/learning/home.html\n<h1>{{ course_name }}</h1>",
+      "description": "Expected output: The page displays Django Web Development as an h1 heading.\n\nRead-only example. Run it in your local, isolated Django project.",
+      "filename": "learning/views.py + learning/templates/learning/home.html",
+      "id": "53d9490e-68b2-48cb-a21d-f1a1fae79b8f",
+      "language": "python",
+      "lesson_id": "9b205fd2-8e1b-4eb5-b686-fec5a8bbd152",
+      "position": 1,
+      "title": "Build a First View and Template example"
+    }
+  ],
+  "content_en": "Introduction\nBuild a First View and Template introduces rendering templates with explicit context and places it in a production-minded Django workflow.\n\nLearning objectives\n- Explain rendering templates with explicit context in your own words.\n- Build and inspect the smallest useful Django example.\n- Identify the security and operational boundary involved.\n\nPrerequisites\nComplete Module 1 lesson 7 first.\n\nDjango architecture explanation\nThe render shortcut combines a request, a template name, and a context dictionary into an HTTP response. Keep business rules in Python and use templates for presentation. Use Django's auto-escaping for untrusted text, avoid marking user input safe, and add tests for both the status code and important page content.\n\nStep-by-step example\n1. Activate the project virtual environment.\n2. Create or open the file shown below.\n3. Run the command or request described in Expected output.\n4. Change one small value and observe the result.\n\nFile path and code\n```text\nlearning/views.py + learning/templates/learning/home.html\n```\n```python\n# learning/views.py\nfrom django.shortcuts import render\n\ndef home(request):\n    context = {\"course_name\": \"Django Web Development\"}\n    return render(request, \"learning/home.html\", context)\n\n# learning/templates/learning/home.html\n<h1>{{ course_name }}</h1>\n```\n\nCommands\nUse the project environment and run `python manage.py check` before starting the development server. Never paste real credentials into examples.\n\nExpected output\nThe page displays Django Web Development as an h1 heading.\n\nCode explanation\nThe example keeps one responsibility per step: inputs enter through a framework boundary, application code makes an explicit decision, and Django returns a response. Read errors from the first traceback line that points to your code.\n\nCommon errors\n- Running a command outside the activated virtual environment.\n- Using the wrong project folder or forgetting to add an app to settings.\n- Hardcoding secrets, disabling validation, or trusting browser-supplied values.\n\nTroubleshooting\nRun `python manage.py check`, read the complete traceback, verify the current working directory, and compare the URL, view, template, and settings names character by character. Fix one cause at a time.\n\nBest practices\n- Keep configuration environment-specific and use named URLs.\n- Add focused tests for status codes, permissions, and important output.\n- Prefer small cohesive apps and explicit service boundaries.\n\nSecurity considerations\nUse CSRF protection for state-changing browser forms, Django's auto-escaping for template output, secure session/cookie settings in production, and server-side authorization for every protected record.\n\nHands-on exercise\nCreate the learning/home.html template, render a course_name value, add a second context value, and write a test that checks a 200 response and the heading text.\n\nMini project\nExtend the example into a tiny Course Welcome page with a named URL, a view, a template, one deterministic test, and a short README explaining the request flow. Do not add login or external integrations until the basics are verified.\n\nSummary\nYou can now explain rendering templates with explicit context and verify it with a small repeatable example.\n\nNext lesson\nNext: complete the Module 1 project lab and review assessment.\n\n\n## Detailed theory\nThe render shortcut combines a request, a template name, and a context dictionary into an HTTP response. Keep business rules in Python and use templates for presentation. Use Django's auto-escaping for untrusted text, avoid marking user input safe, and add tests for both the status code and important page content.\n\n## Core concepts\nThe request boundary, explicit validation, and server-side authorization are the core concepts for this lesson.\n\n## Syntax and usage\n```python\n# learning/views.py\nfrom django.shortcuts import render\n\ndef home(request):\n    context = {\"course_name\": \"Django Web Development\"}\n    return render(request, \"learning/home.html\", context)\n\n# learning/templates/learning/home.html\n<h1>{{ course_name }}</h1>\n```\n\n## Expected output\nThe page displays Django Web Development as an h1 heading.\n\n## Line-by-line explanation\nRead the imports and declarations first, then trace the request or command into the application call, and finally compare the returned response with the expected output. Change one value at a time and rerun the focused check.\n\n## Common mistakes\n- Skipping the virtual environment or using the wrong project directory.\n- Trusting client input or putting secrets in a tutorial example.\n\n## Best practices\n- Use named routes, focused tests, explicit validation, and secure defaults.\n- Keep the example small and record the expected behavior before changing it.\n\n## Practical exercises\nCreate the learning/home.html template, render a course_name value, add a second context value, and write a test that checks a 200 response and the heading text.\n\n## Homework\nExtend the example with one focused test and document the input, output, and security boundary.\n\n## Related references\n- Django documentation: https://docs.djangoproject.com/\n- Django security topics: https://docs.djangoproject.com/en/stable/topics/security/\n\n## Key takeaways\nThe example is a starting point for a production-minded Django workflow; verify behavior with tests before adding complexity.\n",
+  "content_file": "lessons/01-build-a-first-view-and-template.json",
+  "content_mm": "Build a First View and Template\n\nrender shortcut သည် request၊ template name နှင့် context dictionary ကို ပေါင်းပြီး HTTP response ပြန်ပေးသည်။ Business logic ကို Python တွင်ထားပြီး template ကို presentation အတွက် အသုံးပြုပါ။ User input ကို safe ဟု မမှတ်ဘဲ Django auto-escaping ကို ထိန်းသိမ်းပါ။\n\nလေ့ကျင့်ခန်း\nCreate the learning/home.html template, render a course_name value, add a second context value, and write a test that checks a 200 response and the heading text.\n\n## အသေးစိတ်သီအိုရီ\nrender shortcut သည် request၊ template name နှင့် context dictionary ကို ပေါင်းပြီး HTTP response ပြန်ပေးသည်။ Business logic ကို Python တွင်ထားပြီး template ကို presentation အတွက် အသုံးပြုပါ။ User input ကို safe ဟု မမှတ်ဘဲ Django auto-escaping ကို ထိန်းသိမ်းပါ။\n\n## လက်တွေ့လေ့ကျင့်ခန်း\nCreate the learning/home.html template, render a course_name value, add a second context value, and write a test that checks a 200 response and the heading text.\n\n## အိမ်စာ\nဥပမာကို focused test တစ်ခုဖြင့် စစ်ပြီး input၊ output နှင့် security boundary ကို မှတ်တမ်းတင်ပါ။\n\n## ဆက်စပ်ရည်ညွှန်းချက်\nDjango documentation နှင့် Django security topics ကို project version နှင့် ကိုက်ညီအောင် ပြန်လည်ဖတ်ပါ။\n",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "rendering templates with explicit context",
+  "duration_minutes": 35,
+  "exercises": [
+    {
+      "description_en": "Create the learning/home.html template, render a course_name value, add a second context value, and write a test that checks a 200 response and the heading text.",
+      "description_mm": "render shortcut သည် request၊ template name နှင့် context dictionary ကို ပေါင်းပြီး HTTP response ပြန်ပေးသည်။ Business logic ကို Python တွင်ထားပြီး template ကို presentation အတွက် အသုံးပြုပါ။ User input ကို safe ဟု မမှတ်ဘဲ Django auto-escaping ကို ထိန်းသိမ်းပါ။ ကို isolated Django project ထဲတွင် လက်တွေ့လေ့ကျင့်ပါ။",
+      "difficulty": "intermediate",
+      "id": "090fa7f9-a645-4cf8-ae4e-0461b88ffa83",
+      "language": "python",
+      "lesson_id": "9b205fd2-8e1b-4eb5-b686-fec5a8bbd152",
+      "slug": "django-01-build-a-first-view-and-template-practice",
+      "starter_code": "# Implement the exercise in an isolated Django project.\n",
+      "tests": [],
+      "title": "Build a First View and Template practice"
+    }
+  ],
+  "id": "9b205fd2-8e1b-4eb5-b686-fec5a8bbd152",
+  "module_id": "c591cc1e-68cc-4a45-851a-351538d3a4ac",
+  "order_index": 8,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the lesson, then retry to reinforce the request flow and security boundaries.",
+    "id": "1ad8e9cd-9d20-4e3f-8146-67e3d8f7c5ee",
+    "questions": [
+      {
+        "explanation": "Template variables are supplied through context.",
+        "id": "c2d0a34c-a1a9-4bf9-a7ea-aae3cd6185d4",
+        "options": [
+          "Values available to the template",
+          "Database credentials",
+          "A compiled CSS bundle"
+        ],
+        "position": 1,
+        "prompt": "What does the context dictionary provide?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Auto-escaping reduces HTML injection risk when outputting untrusted values.",
+        "id": "a05c0948-64da-4560-93a0-eb05247776c7",
+        "options": [
+          "Auto-escaping",
+          "Mark everything safe",
+          "String concatenation into HTML"
+        ],
+        "position": 2,
+        "prompt": "What is the safe default for untrusted template text?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Django views return an HTTP response object or a response-producing shortcut.",
+        "id": "251c3b3f-eca9-4fed-ab93-e6cedbbe6976",
+        "options": [
+          "An HttpResponse",
+          "A raw database connection",
+          "A shell command"
+        ],
+        "position": 3,
+        "prompt": "Which response should a healthy view commonly return?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Build a First View and Template knowledge check"
+  },
+  "slug": "01-build-a-first-view-and-template",
+  "syntax_reference_ids": [],
+  "title": "Build a First View and Template",
+  "translation": {
+    "english_available": true,
+    "english_length": 5363,
+    "myanmar_available": true,
+    "myanmar_length": 1172
+  }
+}

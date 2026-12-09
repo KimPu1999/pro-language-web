@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Result:\n    value: str\n\nprint(Result('safe Python example'))",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "main.py",
+      "id": "861b532f-d1cd-4a6e-b3aa-2d154e3124d6",
+      "language": "python",
+      "lesson_id": "09aab4f9-8002-49ef-91ba-372f729020f0",
+      "position": 1,
+      "title": "Type Hints & Clean Code: Professional project — python example"
+    },
+    {
+      "code": "Verify inputs, return types, normal and error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "verification.txt",
+      "id": "595b0999-0ddc-4e31-abc4-623e67531c0c",
+      "language": "text",
+      "lesson_id": "09aab4f9-8002-49ef-91ba-372f729020f0",
+      "position": 2,
+      "title": "Type Hints & Clean Code: Professional project — text example"
+    }
+  ],
+  "content_en": "Introduction\nType Hints & Clean Code: Professional project introduces a portfolio-ready Python feature applying type hints & clean code through a deterministic Modern Python 3 example.\n\nLearning objectives\n- Explain a portfolio-ready Python feature applying type hints & clean code in your own words.\n- Write readable Python and predict its behavior.\n- Validate inputs and identify the correct failure boundary.\n\nPrerequisites\nComplete the earlier Python lesson in Module 19.\n\nDetailed theory\na portfolio-ready Python feature applying type hints & clean code requires explicit inputs, types, failure handling, tests, and safe resource boundaries. Use the standard library first, isolate dependencies, and keep secrets out of source code. Python's standard library provides strong building blocks, but production code still needs explicit validation, tests, dependency control, and secure handling of files, network data, and credentials.\n\nPython syntax\nfrom typing import TypeVar\nT = TypeVar('T')\n\nCode example\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass Result:\n    value: str\n\nprint(Result('validated Python result'))\n```\n\nExpected output\nRun the example locally with Python 3. The example is deterministic where it prints output; filesystem, network, and browser examples require the matching local environment and should be reviewed before execution.\n\nLine-by-line explanation\nThe imports provide only the APIs used by the example. The declarations establish input or state, the central expression performs one focused operation, and the final statement exposes a result. Read the traceback from the exception type to the source line when behavior differs.\n\nCommon mistakes\n- Mixing tabs and spaces or using a variable before assigning it.\n- Mutating shared data unexpectedly or assuming input has the correct type.\n- Catching every exception and hiding the real failure.\n- Opening files, building SQL, or calling APIs without safe boundaries.\n\nBest practices\nUse four-space indentation, type hints where helpful, context managers for resources, parameterized SQL, explicit exception handling, environment-based configuration, tests, and small functions. Never put private credentials in source code.\n\nPractice exercises\n- Easy: reproduce the example and change one input.\n- Medium: validate a bad input and return a useful error.\n- Challenge: refactor the behavior into a tested function with a type hint.\nHints: identify inputs, transformations, outputs, and failure cases first.\nGuided solution: implement the smallest valid function, test the normal path, test an invalid path, then connect it to files or services.\n\nSummary\nYou can now explain a portfolio-ready Python feature applying type hints & clean code, write modern Python, predict output, and choose safer boundaries for real programs.\n\nNext lesson\nContinue to the next Python lesson.\n\nMyanmar explanation\nPython feature ကို validation၊ testing၊ security နှင့် maintainability အမြင်ဖြင့် လေ့လာပါမည်။\n",
+  "content_file": "lessons/20-type-hints-clean-code-professional-project.json",
+  "content_mm": "Type Hints & Clean Code: Professional project\n\nType Hints & Clean Code အတွက် a portfolio-ready Python feature applying ကို Python 3 ဖြင့် လေ့လာပါမည်။ Input validation၊ type hints၊ exception handling၊ test နှင့် security boundary များကို ထည့်သွင်းပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic data ဖြင့် function သို့မဟုတ် component တစ်ခုရေးပြီး normal/error path နှစ်မျိုးကို စစ်ဆေးပါ။",
+  "course_id": "53caa9ca-7dbb-41b0-baeb-0741012cd77a",
+  "course_slug": "python",
+  "description": "a portfolio-ready Python feature applying type hints & clean code",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "09aab4f9-8002-49ef-91ba-372f729020f0",
+  "module_id": "68bef64e-7042-4249-b2de-de21bae5e974",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Python syntax, validation, testing, security, and operational boundaries.",
+    "id": "b8a899cc-af89-4326-b7ef-18a27373601c",
+    "questions": [
+      {
+        "explanation": "Clear boundaries and validation make Python programs easier to test and maintain.",
+        "id": "d5457946-696a-4d8f-a660-fe329bf80eb1",
+        "options": [
+          "Use explicit validation and readable Python",
+          "Catch every error silently",
+          "Put secrets in source code"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports Type Hints & Clean Code?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Indentation defines blocks in Python.",
+        "id": "7f5ce57b-6ba9-4ffe-afdd-c6915e3538ba",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: indentation is part of Python syntax.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Parameterized queries keep values separate from SQL instructions.",
+        "id": "6de88de0-f9bf-46b4-a7b6-7cf3626d2470",
+        "options": [
+          "Use parameterized queries",
+          "Build SQL with string concatenation",
+          "Trust every input"
+        ],
+        "position": 3,
+        "prompt": "Which pattern is recommended for database values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Explicit error handling gives users and maintainers useful information.",
+        "id": "c5798082-bd19-49b6-86fd-38d259e30af2",
+        "options": [
+          "Handle them explicitly",
+          "Hide every exception",
+          "Ignore the traceback"
+        ],
+        "position": 4,
+        "prompt": "What should a reliable program do with expected failures?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Type Hints & Clean Code: Professional project knowledge check"
+  },
+  "slug": "20-type-hints-clean-code-professional-project",
+  "syntax_reference_ids": [],
+  "title": "Type Hints & Clean Code: Professional project",
+  "translation": {
+    "english_available": true,
+    "english_length": 2986,
+    "myanmar_available": true,
+    "myanmar_length": 374
+  }
+}

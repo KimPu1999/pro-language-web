@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"microservice-boundaries boundary ready\");\n    }\n}",
+      "description": "Read-only source viewer. Hosted execution is disabled until an isolated, verified enterprise Java runner is configured.",
+      "filename": "Main.java",
+      "id": "ac992ac5-4e35-4cf5-8b78-890d37e17a51",
+      "language": "java",
+      "lesson_id": "aedeb084-e049-402f-86d9-9212aacfc9af",
+      "position": 1,
+      "title": "Microservice Boundaries example"
+    },
+    {
+      "code": "public final class ValidationExample { public static void main(String[] args) { System.out.println(\"validate -> Microservice Boundaries\"); } }",
+      "description": "Reviewable Java example. Expected output: validate -> Microservice Boundaries",
+      "filename": "Example02.java",
+      "id": "91fdf601-084e-4eb1-96c4-a3ca3f478fe7",
+      "language": "java",
+      "lesson_id": "aedeb084-e049-402f-86d9-9212aacfc9af",
+      "position": 2,
+      "title": "Microservice Boundaries: Core Concepts validation"
+    },
+    {
+      "code": "public final class OperationsExample { public static void main(String[] args) { System.out.println(\"metrics=enabled; timeout=bounded; owner=assigned\"); } }",
+      "description": "Reviewable Java example. Expected output: metrics=enabled; timeout=bounded; owner=assigned",
+      "filename": "Example03.java",
+      "id": "9c1b5bba-dbb9-4a13-a3d2-d16574462dd4",
+      "language": "java",
+      "lesson_id": "aedeb084-e049-402f-86d9-9212aacfc9af",
+      "position": 3,
+      "title": "Microservice Boundaries: Core Concepts operations note"
+    }
+  ],
+  "content_en": "Introduction\nMicroservice Boundaries: Core Concepts introduces service ownership and contracts; vocabulary, boundaries, and the Java design decision for Java 25 LTS enterprise services.\n\nLearning objectives\n- Explain service ownership and contracts; vocabulary, boundaries, and the Java design decision and identify its boundary in a backend system.\n- Read and write maintainable Java with explicit failure and security boundaries.\n- Connect the example to tests, observability, and deployment decisions.\n\nPrerequisites\nComplete Module 20 and the previous lesson in this module.\n\nDetailed theory\nStudy vocabulary, boundaries, and the Java design decision for Microservice Boundaries. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.\n\nArchitecture explanation\nPlace this responsibility behind a small application boundary. Keep domain decisions independent from HTTP, database drivers, cloud SDKs, and framework annotations where practical. Document the owner, data flow, failure modes, authorization rule, and operational signal before implementation.\n\nJava syntax and example\nrecord Observation(String module, String focus, boolean safe) {}\n\nComplete source code\n```java\npublic final class Example2101 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"microservices-architecture\", \"vocabulary-boundaries-and-the-java-design-decision\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output\nObservation[module=microservices-architecture, focus=vocabulary-boundaries-and-the-java-design-decision, safe=true]\n\nLine-by-line explanation\nThe class provides a runnable entry point. Local variables make the important state visible. The central statement demonstrates the lesson topic, and the final output is deterministic so a learner can compare behavior. In a real service, replace console output with a tested application boundary and structured logs.\n\nCommon mistakes\n- Coupling business rules directly to controllers or framework globals.\n- Retrying non-idempotent writes without an idempotency key.\n- Logging tokens, passwords, private payloads, or stack traces to users.\n- Using dependency versions without checking Java and framework compatibility.\n\nSecurity considerations\nValidate untrusted input, authorize every protected operation, use parameterized SQL, keep secrets outside source control, limit resources, and return redacted errors. Do not execute arbitrary student code inside the API process.\n\nBest practices\nUse constructor injection, immutable values, focused tests, explicit transactions, timeouts, metrics, trace correlation, dependency scanning, and documented Java 25 toolchains.\n\nPractical exercises\n- Easy: reproduce the example and document its boundary.\n- Medium: add validation and a failure test.\n- Advanced: design an adapter, integration test, metric, and security control for the same use case.\n\nQuiz\n1. Which boundary should own authorization? The protected application operation, enforced server-side.\n2. True or false: framework compatibility should be recorded and tested. True.\n3. What makes a retry safer? Idempotency or a reliable idempotency key.\n4. What must not appear in user-facing errors? Secrets, SQL, internal topology, and raw stack traces.\n\nSummary\nYou can now explain service ownership and contracts; vocabulary, boundaries, and the Java design decision and evaluate its reliability, security, and operational consequences.\n\nNext lesson\nMicroservice Boundaries: Implementation Patterns\n",
+  "content_file": "lessons/21-microservice-boundaries-core-concepts.json",
+  "content_mm": "Microservice Boundaries: Core Concepts သည် service ownership and contracts; vocabulary, boundaries, and the Java design decision ကို Java enterprise backend အတွင်း လေ့လာသည့် reviewable lesson ဖြစ်သည်။\n\nMicroservice Boundaries ၏ Core Concepts ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။\n\nJava example ကို compile/run လုပ်ပြီး validation၊ security၊ failure handling၊ testing နှင့် operational evidence ကို မှတ်တမ်းတင်ပါ။\n\n```java\npublic final class Example2101 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"microservices-architecture\", \"vocabulary-boundaries-and-the-java-design-decision\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output: Observation[module=microservices-architecture, focus=vocabulary-boundaries-and-the-java-design-decision, safe=true]",
+  "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+  "course_slug": "advanced-java",
+  "description": "Study vocabulary, boundaries, and the Java design decision for Microservice Boundaries. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement service ownership and contracts; vocabulary, boundaries, and the Java design decision with a failure case, focused test, and operations note.",
+      "description_mm": "Microservice Boundaries ၏ Core Concepts ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။ failure case၊ focused test နှင့် operations note ထည့်ပြီး implement လုပ်ပါ။",
+      "difficulty": "advanced",
+      "id": "31ec05c9-1f05-4ab7-9078-cd3839047799",
+      "language": "java",
+      "lesson_id": "aedeb084-e049-402f-86d9-9212aacfc9af",
+      "slug": "advanced-java-m21-1-microservice-boundaries-core-concepts",
+      "starter_code": "public final class Example2101 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"microservices-architecture\", \"vocabulary-boundaries-and-the-java-design-decision\", true);\n        System.out.println(value);\n    }\n}",
+      "tests": [],
+      "title": "Microservice Boundaries: Core Concepts lab"
+    }
+  ],
+  "id": "aedeb084-e049-402f-86d9-9212aacfc9af",
+  "module_id": "2227cc61-4956-4377-84d1-ad26e9a78013",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the architecture and security explanations, then retry missed concepts.",
+    "id": "09a87686-623f-45dd-82cc-28c4c2bdeb5a",
+    "questions": [
+      {
+        "explanation": "Explicit boundaries and tests make enterprise behavior reviewable.",
+        "id": "2873faab-9f5c-400f-855c-8da26a133976",
+        "options": [
+          "Documented boundaries and tests",
+          "Global mutable state",
+          "Secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports service ownership and contracts?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authentication identifies a caller; authorization checks permission.",
+        "id": "7c07e4e3-2b6b-45ac-a0cd-9b8bbf85c210",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: authentication and authorization are the same check.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Prepared statements keep values separate from SQL instructions.",
+        "id": "641c8767-0aed-4c9a-84fd-15c229bfc948",
+        "options": [
+          "Prepared statements",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for user input?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A declared compatibility matrix prevents unreliable builds.",
+        "id": "d044bc8b-3563-4c41-99ef-0f21f6fbe51e",
+        "options": [
+          "Java and framework compatibility",
+          "Only its logo",
+          "No information"
+        ],
+        "position": 4,
+        "prompt": "What should be verified before using a framework dependency?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Microservice Boundaries knowledge check"
+  },
+  "slug": "21-microservice-boundaries-core-concepts",
+  "syntax_reference_ids": [],
+  "title": "Microservice Boundaries: Core Concepts",
+  "translation": {
+    "english_available": true,
+    "english_length": 3651,
+    "myanmar_available": true,
+    "myanmar_length": 939
+  }
+}

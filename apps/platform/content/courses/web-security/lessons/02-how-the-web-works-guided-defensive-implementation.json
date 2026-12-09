@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "scope = {'target': 'local-training-app', 'authorized': True}\nassert scope['authorized']\nprint('defensive review only')",
+      "description": "Defensive static example for an authorized local environment; the Academy does not execute attacks or scan public systems.",
+      "filename": "defensive_check.py",
+      "id": "90dfe304-8f3a-4bc6-b365-af77e5e14695",
+      "language": "python",
+      "lesson_id": "0fb63ee8-dc59-425a-8005-ebe7fd789136",
+      "position": 1,
+      "title": "How the Web Works: Guided defensive implementation — python example"
+    },
+    {
+      "code": "Verify scope/authorization, trust boundary, root cause, server-side fix, positive/negative/regression tests, safe logs, dependencies, monitoring, and residual risk.",
+      "description": "Defensive static example for an authorized local environment; the Academy does not execute attacks or scan public systems.",
+      "filename": "verification.txt",
+      "id": "fdc93fb7-4fff-480c-a379-279d0c0cda6d",
+      "language": "text",
+      "lesson_id": "0fb63ee8-dc59-425a-8005-ebe7fd789136",
+      "position": 2,
+      "title": "How the Web Works: Guided defensive implementation — text example"
+    }
+  ],
+  "content_en": "# How the Web Works: Guided defensive implementation\n\n## Introduction\nThis lesson develops a server-side defensive implementation for how the web works through authorized, defensive web security practice.\n\n## Learning objectives\n- Explain the asset, actor, trust boundary, vulnerability cause, or defensive control involved.\n- Apply a server-side mitigation and a safe local verification workflow.\n- Produce evidence, regression tests, residual risk, monitoring, and reporting notes.\n\n## Prerequisites\nComplete Module 1 and earlier Web Application Security lessons. Use synthetic data, a local training app, or an explicitly authorized environment only.\n\n## Detailed theory\nA server-side defensive implementation for is reliable only when scope, consent, assets, identity, object ownership, dangerous sinks, mitigations, and evidence are explicit. Client validation or hidden UI is not authorization. A scanner or one passing test does not prove security. Keep examples defensive and route real findings through an authorized disclosure or incident process.\n\n## Defensive example\n```python\nscope = {'target': 'local-training-app', 'authorized': True}\nassert scope['authorized']\nprint('defensive review only')\n```\n\n## Step-by-step workflow\n1. Write rules of engagement: target, time window, allowed tools, prohibited actions, and reporting owner.\n2. Map assets, actors, entry points, trust boundaries, data flows, and likely impact.\n3. Reproduce only with synthetic data in an authorized local lab and capture minimal non-sensitive evidence.\n4. Fix the root cause using validation, context-aware encoding, authentication, authorization, secure cookies, least privilege, or safe configuration.\n5. Add positive, negative, cross-user, regression, dependency, and monitoring checks.\n6. Document residual risk, affected versions, safe errors, incident escalation, and rollback.\n\n## Expected secure behavior\nMalformed input is rejected, unauthorized access is denied without unnecessary disclosure, data is separated from commands/markup, secrets are protected, and logs contain useful evidence without credentials.\n\n## Common mistakes\n- Testing public targets without permission or expanding scope during a reproduction.\n- Treating client checks, CORS, hidden buttons, or route names as authorization.\n- Logging passwords/tokens, publishing exploit details without remediation, or using context-inappropriate encoding.\n- Claiming a heuristic scan proves complete security or skipping regression verification.\n\n## Testing, remediation, and operations\nUse threat models, secure defaults, least privilege, typed validation, parameterized queries, secure cookies, rate limits, dependency review, authorized SAST/DAST, regression tests, redacted logs, alert ownership, incident playbooks, secret rotation, and rollback triggers.\n\n## Practical exercise\nDesign an authorized local how the web works review with scope, asset/threat map, safe reproduction, root cause, defensive fix, test evidence, residual risk, and incident or rollback plan.\n\n## Mini project\nBuild a local web feature threat model and remediation package with server-side controls, regression tests, safe evidence, monitoring, and a professional report. Do not target public systems.\n\n## Summary\nYou can now apply a server-side defensive implementation for how the web works with explicit scope, cause, mitigation, evidence, residual risk, and operational boundaries.\n",
+  "content_file": "lessons/02-how-the-web-works-guided-defensive-implementation.json",
+  "content_mm": "How the Web Works: Guided defensive implementation\n\nဤသင်ခန်းစာတွင် How the Web Works အတွက် a server-side defensive implementation for ကို authorized local defensive lab ဖြင့် လေ့လာမည်။ Scope၊ consent၊ asset၊ actor၊ trust boundary၊ root cause၊ server-side fix၊ regression test၊ monitoring နှင့် residual risk ကို သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nLocal training app အတွင်း safe reproduction ပြုလုပ်ပြီး remediation၊ evidence၊ regression test၊ limitation နှင့် incident/rollback plan ထည့်ပါ။ Public target များကို မစမ်းသပ်ပါနှင့်။",
+  "course_id": "2f675a75-782c-4747-9e7a-d0c8b4cc1494",
+  "course_slug": "web-security",
+  "description": "a server-side defensive implementation for how the web works",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "0fb63ee8-dc59-425a-8005-ebe7fd789136",
+  "module_id": "247e8632-cb00-4332-b170-72b2c5e9b318",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review scope, root cause, remediation, authorization, evidence, and responsible testing boundaries.",
+    "id": "f457b5d7-3cad-48f5-bb26-17d507a9de28",
+    "questions": [
+      {
+        "explanation": "Responsible web security starts with consent, scope, and reviewable evidence.",
+        "id": "621924db-eab1-45f1-baa4-64fd383abf39",
+        "options": [
+          "Authorization, scope, assets, trust boundaries, mitigation, evidence, and owner",
+          "Only a public URL",
+          "A copied credential"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before testing or shipping how the web works?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Protected resources and actions must be authorized on the server.",
+        "id": "f8038713-7609-422c-80a8-515728ad3f5b",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: client-side validation or a hidden button replaces server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Security needs prevention, verification, operations, and responsible scope.",
+        "id": "5ba3e34a-218e-4bc5-8c05-2fad35cb5de7",
+        "options": [
+          "Root-cause fixes, regression tests, least privilege, dependency review, monitoring, and rollback",
+          "Publish exploit strings without scope",
+          "Log passwords for debugging"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves defensive security reliability?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Useful findings communicate evidence, limitations, and a path to a verified fix.",
+        "id": "7b427894-6ab7-4723-8937-b76cc9aa8552",
+        "options": [
+          "Impact, scope, safe evidence, root cause, remediation, residual risk, and authorized disclosure path",
+          "A claim of complete security",
+          "A scan of an unrelated public target"
+        ],
+        "position": 4,
+        "prompt": "What should a security finding include?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "How the Web Works: Guided defensive implementation knowledge check"
+  },
+  "slug": "02-how-the-web-works-guided-defensive-implementation",
+  "syntax_reference_ids": [],
+  "title": "How the Web Works: Guided defensive implementation",
+  "translation": {
+    "english_available": true,
+    "english_length": 3423,
+    "myanmar_available": true,
+    "myanmar_length": 526
+  }
+}

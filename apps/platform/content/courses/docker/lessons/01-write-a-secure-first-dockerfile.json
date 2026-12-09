@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY app.py .\nRUN useradd --create-home appuser\nUSER appuser\nCMD [\"python\", \"app.py\"]",
+      "description": "Read-only Docker example. Run only in a disposable local context; the Academy does not execute Docker commands.",
+      "filename": "Dockerfile",
+      "id": "3389f93f-c1e4-407d-a7b9-46c91e83f6dc",
+      "language": "bash",
+      "lesson_id": "13f3146d-feae-4fbb-bb3c-54bbc339ee79",
+      "position": 1,
+      "title": "Write a Secure First Dockerfile example"
+    }
+  ],
+  "content_en": "Introduction\nWrite a Secure First Dockerfile introduces Dockerfile instructions, layers, non-root users, and build context through a safe, local-first Docker workflow.\n\nLearning objectives\n- Explain Dockerfile instructions, layers, non-root users, and build context and its operational boundary.\n- Read the commands and predict their effect before running them.\n- Apply least privilege, cleanup, and supply-chain thinking.\n\nPrerequisites\nComplete Module 1 lesson 6 first.\n\nArchitecture diagram\nCLI → Docker API → daemon → image / container / network / volume\nRegistry ↔ image artifact\n\nComplete theory\nA Dockerfile is a repeatable build recipe. Put stable dependency installation before frequently changing source code to improve cache reuse. Use a narrow build context, avoid copying secrets, run as a non-root user, and use JSON-array command syntax. The image should contain only what the process needs.\n\nStep-by-step commands\n```bash\nFROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY app.py .\nRUN useradd --create-home appuser\nUSER appuser\nCMD [\"python\", \"app.py\"]\n```\nThe Academy displays commands as read-only instructional examples. Run them only in your own disposable local Docker context.\n\nExpected output\nThe exact output depends on the installed Docker version and local platform. Verify the stated resource, status, logs, or cleanup result rather than copying an unverified output.\n\nCommand explanation\nRead each command left to right: identify the client action, the selected image or resource, the ports or filesystem effects, and the cleanup boundary. Avoid broad deletion commands until you have inspected ownership.\n\nCommon errors\n- Docker CLI is installed but the daemon is stopped or the wrong context is active.\n- A tag points to a different image than expected because tags can change.\n- The build context includes secrets, .git, virtual environments, or large artifacts.\n- A container exits because its foreground process finished or configuration is invalid.\n\nTroubleshooting\nRun `docker context show`, `docker info`, `docker ps --all`, and `docker logs <name>` in a disposable local context. Read the first useful error, inspect before deleting, and do not expose the Docker socket to untrusted code.\n\nBest practices\n- Use small maintained base images and pin dependencies or digests where reproducibility matters.\n- Add a .dockerignore, run as non-root, log to stdout/stderr, and define health checks for services.\n- Keep one clear process per container and document ports, volumes, environment variables, and cleanup.\n\nSecurity considerations\nNever hardcode secrets, use privileged mode casually, mount the host filesystem, or publish unnecessary ports. Apply least privilege, read-only filesystems and resource limits where appropriate. Image scanning and signing complement, but do not replace, patching and review.\n\nHands-on exercise\nCreate a tiny Python app and Dockerfile in a disposable directory, build it locally, inspect the image, and explain each layer before running it.\n\nQuiz\nDockerfile တွင် secret ကို ဘယ်လိုထည့်သင့်သနည်း?\n\nMini project\nCreate a small README and Dockerfile for a deterministic hello service. Include the folder tree, .dockerignore, build/run commands, expected output, cleanup commands, and a security checklist. Do not run it on the CodeMaster Academy host.\n\nSummary\nYou can now reason about Dockerfile instructions, layers, non-root users, and build context and verify its effect without treating a Docker command as harmless by default.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nDockerfile သည် image build recipe ဖြစ်သည်။ Dependency layer ကို source code မတိုင်မီထားပါက cache reuse ကောင်းသည်။ Secret များကို context ထဲမထည့်ပါနှင့်၊ non-root user သုံးပါ၊ JSON-array CMD သုံးပါ။\n\nSafety note\nUse a disposable local Docker context and remove resources after practice.\n",
+  "content_file": "lessons/01-write-a-secure-first-dockerfile.json",
+  "content_mm": "Write a Secure First Dockerfile\n\nDockerfile သည် image build recipe ဖြစ်သည်။ Dependency layer ကို source code မတိုင်မီထားပါက cache reuse ကောင်းသည်။ Secret များကို context ထဲမထည့်ပါနှင့်၊ non-root user သုံးပါ၊ JSON-array CMD သုံးပါ။\n\nလေ့ကျင့်ခန်း\nCreate a tiny Python app and Dockerfile in a disposable directory, build it locally, inspect the image, and explain each layer before running it.",
+  "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+  "course_slug": "docker",
+  "description": "Dockerfile instructions, layers, non-root users, and build context",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "13f3146d-feae-4fbb-bb3c-54bbc339ee79",
+  "module_id": "2ef5d7e1-7a3c-4d20-9d95-9d25661ff9c9",
+  "order_index": 7,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanation and retry after identifying the resource and security boundary.",
+    "id": "bd225e4c-31dd-46f6-96ac-7fae73d822ad",
+    "questions": [
+      {
+        "explanation": "Build arguments and layers can leak credentials; inject secrets at runtime through a controlled mechanism.",
+        "id": "bf4554aa-b20a-4796-93e7-ae086400b1b3",
+        "options": [
+          "မထည့်ရ; secret manager/runtime injection သုံးရမည်",
+          "COPY secrets.txt",
+          "ARG password=..."
+        ],
+        "position": 1,
+        "prompt": "Dockerfile တွင် secret ကို ဘယ်လိုထည့်သင့်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The platform only displays safe instructional examples.",
+        "id": "d3314968-c39c-4fd8-b302-9a75f835bf0a",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: Docker commands in this course are executed on the Academy host.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Least privilege and non-root execution reduce blast radius.",
+        "id": "3fccf146-0839-42ca-9927-39ea5404d1de",
+        "options": [
+          "Run as non-root and minimize privileges",
+          "Mount the host filesystem by default",
+          "Commit credentials into the image"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves container security?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Write a Secure First Dockerfile knowledge check"
+  },
+  "slug": "01-write-a-secure-first-dockerfile",
+  "syntax_reference_ids": [],
+  "title": "Write a Secure First Dockerfile",
+  "translation": {
+    "english_available": true,
+    "english_length": 3921,
+    "myanmar_available": true,
+    "myanmar_length": 390
+  }
+}

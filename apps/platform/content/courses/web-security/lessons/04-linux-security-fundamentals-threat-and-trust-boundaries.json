@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "scope = {'target': 'local-training-app', 'authorized': True}\nassert scope['authorized']\nprint('defensive review only')",
+      "description": "Defensive static example for an authorized local environment; the Academy does not execute attacks or scan public systems.",
+      "filename": "defensive_check.py",
+      "id": "585aba6a-f77c-49dc-a5b0-a10b6da0552e",
+      "language": "python",
+      "lesson_id": "4546857e-e7a0-4664-a7f3-ee798dc865e8",
+      "position": 1,
+      "title": "Linux & Security Fundamentals: Threat and trust boundaries — python example"
+    },
+    {
+      "code": "Verify scope/authorization, trust boundary, root cause, server-side fix, positive/negative/regression tests, safe logs, dependencies, monitoring, and residual risk.",
+      "description": "Defensive static example for an authorized local environment; the Academy does not execute attacks or scan public systems.",
+      "filename": "verification.txt",
+      "id": "f1795035-38a9-440f-9f90-13fc6770e362",
+      "language": "text",
+      "lesson_id": "4546857e-e7a0-4664-a7f3-ee798dc865e8",
+      "position": 2,
+      "title": "Linux & Security Fundamentals: Threat and trust boundaries — text example"
+    }
+  ],
+  "content_en": "# Linux & Security Fundamentals: Threat and trust boundaries\n\n## Introduction\nThis lesson develops the assets, actors, data flows, and trust concepts behind linux & security fundamentals through authorized, defensive web security practice.\n\n## Learning objectives\n- Explain the asset, actor, trust boundary, vulnerability cause, or defensive control involved.\n- Apply a server-side mitigation and a safe local verification workflow.\n- Produce evidence, regression tests, residual risk, monitoring, and reporting notes.\n\n## Prerequisites\nComplete Module 1 and earlier Web Application Security lessons. Use synthetic data, a local training app, or an explicitly authorized environment only.\n\n## Detailed theory\nThe assets, actors, data flows, and trust concepts behind is reliable only when scope, consent, assets, identity, object ownership, dangerous sinks, mitigations, and evidence are explicit. Client validation or hidden UI is not authorization. A scanner or one passing test does not prove security. Keep examples defensive and route real findings through an authorized disclosure or incident process.\n\n## Defensive example\n```python\nscope = {'target': 'local-training-app', 'authorized': True}\nassert scope['authorized']\nprint('defensive review only')\n```\n\n## Step-by-step workflow\n1. Write rules of engagement: target, time window, allowed tools, prohibited actions, and reporting owner.\n2. Map assets, actors, entry points, trust boundaries, data flows, and likely impact.\n3. Reproduce only with synthetic data in an authorized local lab and capture minimal non-sensitive evidence.\n4. Fix the root cause using validation, context-aware encoding, authentication, authorization, secure cookies, least privilege, or safe configuration.\n5. Add positive, negative, cross-user, regression, dependency, and monitoring checks.\n6. Document residual risk, affected versions, safe errors, incident escalation, and rollback.\n\n## Expected secure behavior\nMalformed input is rejected, unauthorized access is denied without unnecessary disclosure, data is separated from commands/markup, secrets are protected, and logs contain useful evidence without credentials.\n\n## Common mistakes\n- Testing public targets without permission or expanding scope during a reproduction.\n- Treating client checks, CORS, hidden buttons, or route names as authorization.\n- Logging passwords/tokens, publishing exploit details without remediation, or using context-inappropriate encoding.\n- Claiming a heuristic scan proves complete security or skipping regression verification.\n\n## Testing, remediation, and operations\nUse threat models, secure defaults, least privilege, typed validation, parameterized queries, secure cookies, rate limits, dependency review, authorized SAST/DAST, regression tests, redacted logs, alert ownership, incident playbooks, secret rotation, and rollback triggers.\n\n## Practical exercise\nDesign an authorized local linux & security fundamentals review with scope, asset/threat map, safe reproduction, root cause, defensive fix, test evidence, residual risk, and incident or rollback plan.\n\n## Mini project\nBuild a local web feature threat model and remediation package with server-side controls, regression tests, safe evidence, monitoring, and a professional report. Do not target public systems.\n\n## Summary\nYou can now apply the assets, actors, data flows, and trust concepts behind linux & security fundamentals with explicit scope, cause, mitigation, evidence, residual risk, and operational boundaries.\n",
+  "content_file": "lessons/04-linux-security-fundamentals-threat-and-trust-boundaries.json",
+  "content_mm": "Linux & Security Fundamentals: Threat and trust boundaries\n\nဤသင်ခန်းစာတွင် Linux & Security Fundamentals အတွက် the assets, actors, data flows, and trust concepts behind ကို authorized local defensive lab ဖြင့် လေ့လာမည်။ Scope၊ consent၊ asset၊ actor၊ trust boundary၊ root cause၊ server-side fix၊ regression test၊ monitoring နှင့် residual risk ကို သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nLocal training app အတွင်း safe reproduction ပြုလုပ်ပြီး remediation၊ evidence၊ regression test၊ limitation နှင့် incident/rollback plan ထည့်ပါ။ Public target များကို မစမ်းသပ်ပါနှင့်။",
+  "course_id": "2f675a75-782c-4747-9e7a-d0c8b4cc1494",
+  "course_slug": "web-security",
+  "description": "the assets, actors, data flows, and trust concepts behind linux & security fundamentals",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "4546857e-e7a0-4664-a7f3-ee798dc865e8",
+  "module_id": "61ea0de9-4aec-4ec5-bb6f-1cbaa57536c6",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review scope, root cause, remediation, authorization, evidence, and responsible testing boundaries.",
+    "id": "df752ba5-4107-40de-8e37-519aaa195268",
+    "questions": [
+      {
+        "explanation": "Responsible web security starts with consent, scope, and reviewable evidence.",
+        "id": "22a869e6-d9eb-4bcc-b6d1-e5d5219e00d5",
+        "options": [
+          "Authorization, scope, assets, trust boundaries, mitigation, evidence, and owner",
+          "Only a public URL",
+          "A copied credential"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before testing or shipping linux & security fundamentals?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Protected resources and actions must be authorized on the server.",
+        "id": "5963d87c-874a-4acd-8ac7-111ffc75f1a3",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: client-side validation or a hidden button replaces server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Security needs prevention, verification, operations, and responsible scope.",
+        "id": "54a8aff6-efb8-4b3d-96cb-5d2c95d5ed6c",
+        "options": [
+          "Root-cause fixes, regression tests, least privilege, dependency review, monitoring, and rollback",
+          "Publish exploit strings without scope",
+          "Log passwords for debugging"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves defensive security reliability?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Useful findings communicate evidence, limitations, and a path to a verified fix.",
+        "id": "6bfe1d0c-477c-4d6d-b49c-86eb3043c45b",
+        "options": [
+          "Impact, scope, safe evidence, root cause, remediation, residual risk, and authorized disclosure path",
+          "A claim of complete security",
+          "A scan of an unrelated public target"
+        ],
+        "position": 4,
+        "prompt": "What should a security finding include?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Linux & Security Fundamentals: Threat and trust boundaries knowledge check"
+  },
+  "slug": "04-linux-security-fundamentals-threat-and-trust-boundaries",
+  "syntax_reference_ids": [],
+  "title": "Linux & Security Fundamentals: Threat and trust boundaries",
+  "translation": {
+    "english_available": true,
+    "english_length": 3512,
+    "myanmar_available": true,
+    "myanmar_length": 561
+  }
+}

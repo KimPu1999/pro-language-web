@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int first = 2;\n    int second = 3;\n    printf(\"sum=%d\\n\", first + second);\n    return 0;\n}",
+      "description": "Expected output:\nsum=5\n\nLine-by-line explanation:\nBoth variables are initialized and used with the matching %d conversion, so the clean version has no intentional warning.",
+      "filename": "main.c",
+      "id": "fd122652-57cb-4b75-a7d2-8a6f3ec6a112",
+      "language": "c",
+      "lesson_id": "0a4b43ee-7838-4be1-9b91-2809b9cff51c",
+      "position": 1,
+      "title": "Reading Warnings as Evidence — complete example"
+    }
+  ],
+  "content_en": "Introduction\nWarnings are compiler feedback about code that may be legal but suspicious. An unused variable, implicit conversion, or mismatched format can reveal a real defect. Compile with -Wall -Wextra -Wpedantic, read the first diagnostic, and fix the cause instead of suppressing the message blindly.\n\nLearning objectives\n- Explain reading warnings as evidence using correct C terminology.\n- Read, modify, compile, and test a complete portable C11 program.\n- Predict output and identify a boundary or failure case.\n\nPrerequisites\nComplete the earlier lessons in Module 17 and use a compiler with -std=c11 -Wall -Wextra -Wpedantic.\n\nDetailed theory and syntax\nWarnings are compiler feedback about code that may be legal but suspicious. An unused variable, implicit conversion, or mismatched format can reveal a real defect. Compile with -Wall -Wextra -Wpedantic, read the first diagnostic, and fix the cause instead of suppressing the message blindly.\n\nThe syntax in this lesson is shown by the complete program below. Prefer explicit names, checked return values, bounded storage, and one responsibility per function.\n\nComplete C example\n```c\n#include <stdio.h>\n\nint main(void) {\n    int first = 2;\n    int second = 3;\n    printf(\"sum=%d\\n\", first + second);\n    return 0;\n}\n```\n\nExpected output\n```text\nsum=5\n```\n\nLine-by-line explanation\nBoth variables are initialized and used with the matching %d conversion, so the clean version has no intentional warning. The include lines declare the standard operations used by the example; main controls execution; each statement has a deliberate role; and return 0 reports success.\n\nCommon beginner mistakes\n- Ignoring compiler warnings or changing many lines before retesting.\n- Using an object outside its lifetime or outside an array's valid bounds.\n- Assuming input, allocation, or file operations cannot fail.\n- Copying an example without explaining its assumptions and expected output.\n\nPractice exercises\n1. Re-type and compile the example, then change one input or constant and predict the new output.\n2. Explain the boundary or failure case implied by reading warnings as evidence and write a test for it.\n3. Add one clear comment explaining why the program is safe and rerun the strict compiler command.\n\nMyanmar explanation\nWarning များသည် legal ဖြစ်နိုင်သော်လည်း သံသယရှိသော code ကို ပြသည်။ ပထမ diagnostic ကို ဖတ်ပြီး root cause ကို ပြင်ပါ။\n\nSummary\nYou practiced reading warnings as evidence with a complete C example, expected output, testing guidance, and a safety-focused explanation.\n\nNext lesson\nAssertions and Runtime Assumptions\n",
+  "content_file": "lessons/17-reading-warnings-as-evidence.json",
+  "content_mm": "Warning များသည် legal ဖြစ်နိုင်သော်လည်း သံသယရှိသော code ကို ပြသည်။ ပထမ diagnostic ကို ဖတ်ပြီး root cause ကို ပြင်ပါ။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "Warnings are compiler feedback about code that may be legal but suspicious. An unused variable, implicit conversion, or mismatched format can reveal a real defect. Compile with -Wall -Wextra -Wpedantic, read the first diagnostic, and fix th",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "0a4b43ee-7838-4be1-9b91-2809b9cff51c",
+  "module_id": "7859d641-65d5-47b8-8df7-23ae9dc70432",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the answer explanations and compile the example again before retrying.",
+    "id": "a23e40db-15d1-4475-9103-4ec6273910b8",
+    "questions": [
+      {
+        "explanation": "using warnings as a quality signal is the focus of this lesson.",
+        "id": "0b65403e-e9a4-431f-952a-b7e2fc853b0e",
+        "options": [
+          "using warnings as a quality signal",
+          "Disabling warnings without understanding them",
+          "Ignoring program output"
+        ],
+        "position": 1,
+        "prompt": "Which idea is central to reading warnings as evidence?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is shown before the program runs so it can be checked after compilation.",
+        "id": "27aed81c-af8e-43c0-8180-9765a77acb08",
+        "options": [
+          "sum=5",
+          "No output",
+          "A compiler command"
+        ],
+        "position": 2,
+        "prompt": "What does this lesson's example print?",
+        "question_type": "code_output"
+      },
+      {
+        "explanation": "Warnings provide useful feedback while learning and maintaining C code.",
+        "id": "404521fa-3ac2-4210-bd0a-65dc9b209a41",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: The example should be compiled with warnings enabled.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Module 17 review: Reading Warnings as Evidence"
+  },
+  "slug": "17-reading-warnings-as-evidence",
+  "syntax_reference_ids": [],
+  "title": "Reading Warnings as Evidence",
+  "translation": {
+    "english_available": true,
+    "english_length": 2596,
+    "myanmar_available": true,
+    "myanmar_length": 116
+  }
+}

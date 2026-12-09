@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "type Course = { id: string; title: string };\n\nconst course: Course = { id: '1', title: 'TypeScript' };\nconsole.log(course);",
+      "description": "Read-only TypeScript example with local placeholders; hosted arbitrary runtime execution is disabled.",
+      "filename": "main.ts",
+      "id": "351d7460-f5ca-4f6c-a514-5ddef05ebc16",
+      "language": "typescript",
+      "lesson_id": "e0e66ec6-3872-45b6-ada9-2542661e3bb1",
+      "position": 1,
+      "title": "Variables and Basic Types — typescript example"
+    },
+    {
+      "code": "Verify strict compiler settings, runtime validation, emitted JavaScript, tests, API authorization, dependencies, and performance evidence.",
+      "description": "Read-only TypeScript example with local placeholders; hosted arbitrary runtime execution is disabled.",
+      "filename": "verification.txt",
+      "id": "9e766afa-f7b7-42cc-a5d7-6aa21646942b",
+      "language": "text",
+      "lesson_id": "e0e66ec6-3872-45b6-ada9-2542661e3bb1",
+      "position": 2,
+      "title": "Variables and Basic Types — text example"
+    }
+  ],
+  "content_en": "Introduction\nVariables and Basic Types introduces explicit values and contracts with modern TypeScript and JavaScript runtime behavior.\n\nLearning objectives\n- Explain explicit values and contracts and distinguish static checks from runtime behavior.\n- Read and write strict TypeScript with useful contracts and safe boundaries.\n- Inspect compiler diagnostics and understand the emitted JavaScript.\n\nPrerequisites\nComplete the earlier lessons in Module 3.\n\nDetailed theory\nThis foundation lesson explains explicit values and contracts. Apply the concept to a small strict TypeScript feature, then check both compiler diagnostics and runtime behavior.\n\nTypeScript syntax\nconst value: Type = expression;\n\nWorking code example\n```typescript\nconst status: string = \"variables-and-basic-types ready\";\nconsole.log(status);\n```\n\nExpected output\nThe program prints the documented deterministic result after compiling and running the emitted JavaScript.\n\nType-checking explanation\nRun `tsc --noEmit` to check types without producing files. A successful type check does not validate network data, user input, or business rules at runtime. Use schemas and tests at those boundaries.\n\nJavaScript transpiled output\nType annotations, interfaces, and type aliases are erased. The emitted JavaScript keeps executable statements and uses the configured target/module settings. Inspect actual compiler output rather than assuming every target emits the same syntax.\n\nLine-by-line explanation\nThe type or signature describes a contract. The implementation performs runtime work. The final statement demonstrates output. Compiler diagnostics should be fixed at the smallest responsible line instead of silenced with an unsafe assertion.\n\nJavaScript vs TypeScript\nJavaScript executes directly in a runtime. TypeScript adds compile-time analysis and emits JavaScript; it cannot enforce types after data crosses a network or JSON boundary.\n\nCommon mistakes\n- Using any or an assertion to hide an unresolved design problem.\n- Assuming a type annotation validates runtime input.\n- Ignoring strictNullChecks or compiler diagnostics.\n- Publishing declarations that do not match the JavaScript implementation.\n\nBest practices\nUse strict mode, infer obvious locals, type public boundaries, prefer unknown over any, validate external data, keep modules small, and test runtime behavior as well as compiler behavior.\n\nPractice exercises\n- Easy: reproduce the example and introduce one intentional type error.\n- Medium: fix it without using any or an unsafe assertion.\n- Challenge: add runtime validation and a behavioral test for invalid input.\nHints: identify what the compiler knows, what the runtime receives, and where validation belongs.\nGuided solution: run the checker first, inspect the error, then add the smallest explicit contract or guard.\n\nQuiz\n1. What does TypeScript emit? JavaScript.\n2. True or false: a type annotation validates JSON at runtime. False.\n3. Which type is safer for unknown input? unknown.\n4. What does strict mode provide? Stronger compile-time checks.\n\nSummary\nYou can now explain explicit values and contracts, interpret diagnostics, and separate static guarantees from runtime validation.\n\nNext lesson\nContinue to the next lesson.\n",
+  "content_file": "lessons/04-variables-and-basic-types.json",
+  "content_mm": "Variables and Basic Types ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nဤ lesson တွင် explicit values and contracts ကို strict TypeScript ဖြင့် လေ့လာပါမည်။",
+  "course_id": "d7136c36-9700-4527-a449-75065f542d29",
+  "course_slug": "typescript",
+  "description": "the type-system and JavaScript runtime concepts behind variables & basic types",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "e0e66ec6-3872-45b6-ada9-2542661e3bb1",
+  "module_id": "85378069-2d9d-48ce-90ee-5575d5c110e6",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the type-system explanation and retry missed concepts.",
+    "id": "c45c7fa4-363a-400c-880b-57976fa2ce6e",
+    "questions": [
+      {
+        "explanation": "Professional TypeScript makes compile-time and runtime boundaries visible.",
+        "id": "6439b500-7a2d-4015-a19a-1888da335a7c",
+        "options": [
+          "Static contract, runtime validation, tests, security, owner, and rollback",
+          "Only a successful type-check",
+          "A secret in a public bundle"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping variables & basic types?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Types are erased; external data needs runtime validation.",
+        "id": "e0e2a402-5531-44b8-9fc1-af04f4c02101",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a TypeScript annotation validates arbitrary JSON at runtime.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Static and runtime evidence must work together.",
+        "id": "43ec64b6-896c-40d5-9724-7f6a1343e9cd",
+        "options": [
+          "Strict checks, unknown at untrusted boundaries, runtime validation, tests, and reviewed dependencies",
+          "Use any everywhere and skip tests",
+          "Ignore compiler diagnostics"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves TypeScript reliability?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Types alone do not validate network data or authorize actions.",
+        "id": "7fb510d3-d669-4814-a33a-dbe831a18c68",
+        "options": [
+          "Validated input/output schemas, safe errors, authorization, and versioned contracts",
+          "Trust client types and expose secrets",
+          "Assertions without runtime checks"
+        ],
+        "position": 4,
+        "prompt": "What should a typed API boundary include?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Variables and Basic Types knowledge check"
+  },
+  "slug": "04-variables-and-basic-types",
+  "syntax_reference_ids": [],
+  "title": "Variables and Basic Types",
+  "translation": {
+    "english_available": true,
+    "english_length": 3234,
+    "myanmar_available": true,
+    "myanmar_length": 155
+  }
+}

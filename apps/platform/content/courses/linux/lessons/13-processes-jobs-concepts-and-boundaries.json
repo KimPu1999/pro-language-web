@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "id\npwd\nfind . -maxdepth 2 -type f -print\n# Inspect scope, ownership, and side effects before changing state",
+      "description": "Read-only Linux example with placeholders. Use an isolated lab; the Academy does not execute commands.",
+      "filename": "admin-workflow.sh",
+      "id": "d35b94d4-8aa9-4e7d-8911-fc2cd4d1d946",
+      "language": "bash",
+      "lesson_id": "b1cb4c26-7f23-4145-a493-0907d1346385",
+      "position": 1,
+      "title": "Processes & Jobs: Concepts and boundaries — bash example"
+    },
+    {
+      "code": "[linux-training]\n\tenvironment = isolated-lab\n\tpolicy = inspect-review-recover\n\tprivilege = least",
+      "description": "Read-only Linux example with placeholders. Use an isolated lab; the Academy does not execute commands.",
+      "filename": "linux-lab.ini",
+      "id": "b2684bca-ebe3-4a62-bc5c-86d6d78b5d56",
+      "language": "ini",
+      "lesson_id": "b1cb4c26-7f23-4145-a493-0907d1346385",
+      "position": 2,
+      "title": "Processes & Jobs: Concepts and boundaries — ini example"
+    }
+  ],
+  "content_en": "Introduction\nProcesses & Jobs: Concepts and boundaries develops the Linux, system, network, or DevOps concepts behind processes & jobs through safe, observable Linux administration practice.\n\nLearning objectives\n- Explain the system, process, filesystem, network, privilege, or delivery boundary involved.\n- Predict command effects and capture evidence before changing shared state.\n- Design a workflow with least privilege, failure handling, monitoring, and recovery.\n\nPrerequisites\nComplete Module 1 and the earlier Linux lessons. Use a disposable VM or approved container with a documented snapshot and network boundary.\n\nCore model\noperator -> shell/tool -> process/service -> kernel/resource -> logs/metrics -> recovery evidence\n\nDetailed theory\nLinux administration is state management. Commands can change files, permissions, processes, services, network exposure, storage, packages, or deployment artifacts. Distribution defaults differ, and a successful command or service status proves only a narrow condition. Always identify the target, privilege, side effect, evidence, and rollback path.\n\nStep-by-step workflow\n1. Confirm hostname, user, current path, distribution, environment, and approved scope.\n2. Inspect configuration, ownership, process state, logs, network listeners, or storage before mutation.\n3. Apply one narrow, reversible change with the least privilege required.\n4. Verify state and behavior using independent evidence such as logs, status, checksums, or a test request.\n5. Record the change, security impact, monitoring signal, and recovery procedure.\n\nCommand example\n```bash\nid\npwd\nfind . -maxdepth 2 -type f -print\n# Inspect scope, ownership, and side effects before changing state\n```\n\nConfiguration example\n```ini\n[linux-training]\n\tenvironment = isolated-lab\n\tpolicy = inspect-review-recover\n\tprivilege = least\n```\n\nExpected result\nYou should be able to explain which resource changed, which identity performed the action, which evidence supports success, and how to recover. The Academy displays Linux commands and does not execute arbitrary shell commands on its application host.\n\nTroubleshooting\nStart with `pwd`, `whoami`, `id`, `uname -a`, `cat /etc/os-release`, `command -v`, `systemctl status`, relevant logs, and the smallest reproducible check. Preserve evidence before changing permissions, services, storage, firewall rules, or packages.\n\nSecurity considerations\nNever run destructive commands on production or student data. Protect SSH keys and secrets, use least-privilege sudo, restrict file permissions, verify package sources, avoid broad globs, redact logs, and isolate practice environments.\n\nPractice exercise\nDesign a disposable processes & jobs workflow with a scope statement, pre-change evidence, one reversible action, verification command, alert or log signal, and rollback plan. Use placeholder hosts and credentials only.\n\nCommon mistakes\n- Operating on the wrong host, directory, device, service, or environment.\n- Using sudo, root shells, wildcards, or force flags without reviewing the target.\n- Treating a green command exit status as proof of service health or security.\n- Committing secrets, copying private logs, or changing production without a recovery plan.\n\nBest practices\nUse idempotent automation, explicit paths, least privilege, immutable or versioned configuration, health checks, checksums, centralized logs, backups, and documented ownership.\n\nSummary\nYou can now apply concepts and boundaries to processes & jobs as a reviewable Linux state transition with evidence and recovery.\n",
+  "content_file": "lessons/13-processes-jobs-concepts-and-boundaries.json",
+  "content_mm": "Processes & Jobs: Concepts and boundaries ကို Linux administration နှင့် DevOps workflow အဖြစ် လေ့လာနိုင်ပါသည်။ the Linux, system, network, or DevOps concepts behind processes & jobs ကို scope၊ privilege၊ evidence၊ security နှင့် recovery boundary များဖြင့် နားလည်ပါမည်။ Platform သည် arbitrary shell command များကို မ run ပါ။",
+  "course_id": "b6a8629a-665d-4493-8e6b-74d9c340d24c",
+  "course_slug": "linux",
+  "description": "the Linux, system, network, or DevOps concepts behind processes & jobs",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "b1cb4c26-7f23-4145-a493-0907d1346385",
+  "module_id": "303febc6-512d-4a74-9ef6-6f6852eb2ea1",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review scope, privilege, evidence, security, and recovery before retrying.",
+    "id": "22e0d171-56aa-4c2c-b914-26223fe8c796",
+    "questions": [
+      {
+        "explanation": "Safe administration makes scope and recovery visible.",
+        "id": "e29ba7e2-6690-42a2-9247-d7073d59764b",
+        "options": [
+          "Target, identity, side effect, evidence, and recovery",
+          "Only the command color",
+          "A shared root password"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before applying concepts and boundaries?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Exit status is one signal; inspect behavior, logs, metrics, and security separately.",
+        "id": "fc6840b7-0eac-429e-b1b0-f3ffa7b2cab6",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful command exit status proves that a production service is healthy.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Narrow privileges and evidence reduce accidental impact.",
+        "id": "d0ddd8a4-846e-4d7f-8e3a-3f702f93fb41",
+        "options": [
+          "Least privilege, inspection, verification, and documented rollback",
+          "Run every command as root",
+          "Publish SSH private keys"
+        ],
+        "position": 3,
+        "prompt": "Which Linux practice reduces operational risk?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Isolation limits the impact of mistakes.",
+        "id": "bf1ed5da-036b-44d6-94cc-78dd826e3759",
+        "options": [
+          "An isolated, approved lab",
+          "An unknown production host",
+          "A shared secrets directory"
+        ],
+        "position": 4,
+        "prompt": "Where should destructive administration practice happen?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Processes & Jobs: Concepts and boundaries knowledge check"
+  },
+  "slug": "13-processes-jobs-concepts-and-boundaries",
+  "syntax_reference_ids": [],
+  "title": "Processes & Jobs: Concepts and boundaries",
+  "translation": {
+    "english_available": true,
+    "english_length": 3562,
+    "myanmar_available": true,
+    "myanmar_length": 325
+  }
+}

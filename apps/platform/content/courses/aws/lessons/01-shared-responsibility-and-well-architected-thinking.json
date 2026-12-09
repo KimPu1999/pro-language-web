@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "echo 'Example only: verify identity, logging, backups, and least privilege'",
+      "description": "Read-only educational example. The platform does not execute AWS commands or access learner accounts.",
+      "filename": "aws-model.sh",
+      "id": "166f2758-31d4-4b23-9ac7-ea09ce59f9db",
+      "language": "bash",
+      "lesson_id": "062bcbea-d689-4e7d-bbec-2ba3cf70a5ad",
+      "position": 1,
+      "title": "Shared Responsibility and Well-Architected Thinking — read-only model"
+    },
+    {
+      "code": "response = {\"service\": 'Shared Responsibility and Well-Architected Thinking', \"observed\": \"record locally and redact identifiers\"}\nprint(response)",
+      "description": "Read-only educational example. The platform does not execute AWS commands or access learner accounts.",
+      "filename": "aws_model.py",
+      "id": "7676a56d-0674-444c-8354-553b85e31218",
+      "language": "python",
+      "lesson_id": "062bcbea-d689-4e7d-bbec-2ba3cf70a5ad",
+      "position": 2,
+      "title": "Shared Responsibility and Well-Architected Thinking — Python response model"
+    },
+    {
+      "code": "identity: approved temporary access\nregion: confirmed\nbudget: reviewed\ncleanup_owner: assigned",
+      "description": "Read-only educational example. The platform does not execute AWS commands or access learner accounts.",
+      "filename": "verification.txt",
+      "id": "7cf729f2-3534-42e5-80c0-ebc4da1ef91a",
+      "language": "text",
+      "lesson_id": "062bcbea-d689-4e7d-bbec-2ba3cf70a5ad",
+      "position": 3,
+      "title": "Shared Responsibility and Well-Architected Thinking — verification checklist"
+    }
+  ],
+  "content_en": "Introduction\nShared Responsibility and Well-Architected Thinking introduces what AWS secures and what the customer must configure using a provider-neutral mental model and AWS terminology. This is an educational, read-only lesson; no AWS resource is created by the platform.\n\nLearning objectives\n- Explain what AWS secures and what the customer must configure in your own words.\n- Identify the security, reliability, and cost decisions involved.\n- Verify assumptions with documentation rather than fabricated account data.\n\nPrerequisites\nBasic cloud and networking concepts.\n\nAWS service overview\nAWS services are building blocks with different management boundaries, failure modes, permissions, and pricing. Confirm the current service documentation and Region availability before applying an example.\n\nArchitecture diagram\nrequirements -> identity and network boundary -> AWS service -> logs, alerts, backup, and cleanup owner\n\nConsole walkthrough\nOpen the relevant AWS console only in your own account, confirm the account alias and Region, inspect the read-only overview, and record the setting you intend to verify. Do not share screenshots containing account identifiers or secrets.\n\nAWS CLI example\n```bash\necho 'Example only: verify identity, logging, backups, and least privilege'\n```\nThe command/output is an example. CodeMaster Academy does not execute it, access your AWS account, or display live account data.\n\nIAM permissions required\nUse the narrowest read-only permission needed for local inspection. Prefer a temporary role or approved identity provider. Never paste access keys, session tokens, or root credentials into the website.\n\nHands-on lab\nCreate a paper design or local checklist for what AWS secures and what the customer must configure. Mark the identity, public/private boundary, logging, budget, verification, and cleanup owner. This lab is simulation/read-only and does not provision AWS infrastructure.\n\nExpected results and verification\nYou can explain the design, name the assumptions, identify the evidence needed, and state what would prove the result. Any displayed output is illustrative, not a live result.\n\nSecurity considerations\nUse MFA for privileged access, least privilege, encryption where appropriate, private networking by default, HTTPS, and redacted logs. Do not treat a client-side UI restriction as authorization.\n\nCost considerations\nAWS infrastructure may incur charges. Check current regional pricing, quotas, budgets, and free-tier terms before creating anything; free learning content does not make AWS usage universally free.\n\nCleanup instructions\nNo resource is created by this lesson. If you run an example locally in your account, list what was created, remove it deliberately, verify dependent resources, and review billing after cleanup.\n\nTroubleshooting\nIf a command fails, confirm the selected profile, Region, permission boundary, resource identifiers, service availability, and current AWS documentation. Never solve an AccessDenied error by attaching AdministratorAccess blindly.\n\nExercises\n- Easy: summarize the service boundary and identify one read-only check.\n- Medium: draw the data flow and mark public/private components.\n- Challenge: compare two designs and document security, availability, and cost trade-offs.\n\nQuiz\n1. Should example output be treated as live account data? No; it is illustrative.\n2. What is the safest default for credentials? Temporary, least-privilege access outside this platform.\n3. What must every lab include? Verification, cost warning, and cleanup.\n\nMini project\nWrite a one-page architecture decision record for Shared Responsibility and Well-Architected Thinking, including assumptions, controls, estimated cost risks, and a rollback/cleanup plan.\n\nSummary\nYou can now reason about what AWS secures and what the customer must configure without confusing an architecture model with a deployed AWS resource.\n\nNext lesson\nContinue to the next AWS foundation.",
+  "content_file": "lessons/01-shared-responsibility-and-well-architected-thinking.json",
+  "content_mm": "Shared Responsibility and Well-Architected Thinking ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nAWS နှင့် customer တာဝန်ခွဲခြားမှုကို နားလည်ပြီး Well-Architected pillars ဖြင့် design ကို review လုပ်ရသည်။\n\nAWS resource များကို platform က မဖန်တီးပါ။ Cost နှင့် cleanup ကို အမြဲစစ်ဆေးပါ။",
+  "course_id": "2358692f-930e-4674-893b-e98c83630153",
+  "course_slug": "aws",
+  "description": "AWS secures the underlying cloud infrastructure; customers remain responsible for choices such as data, identities, configuration, operating systems where applicable, network rules, backups, and application code. The Well-Architected pillars—operational excellence, security, reliability, performance efficiency, cost optimization, and sustainability—help expose trade-offs before deployment.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "062bcbea-d689-4e7d-bbec-2ba3cf70a5ad",
+  "module_id": "f046f606-6be4-42ff-b4ba-068c027c98e6",
+  "order_index": 5,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the security, cost, verification, and cleanup notes.",
+    "id": "31a74e20-3c8d-406c-8b8c-2dc366bd972c",
+    "questions": [
+      {
+        "explanation": "Reviewable evidence should come from an authorized environment and be redacted.",
+        "id": "be5bc7fc-cb5c-40f2-b52f-8256b020fd6c",
+        "options": [
+          "Documented read-only inspection",
+          "A fabricated account screenshot",
+          "A shared root key"
+        ],
+        "position": 1,
+        "prompt": "Which evidence is appropriate when reviewing what AWS secures and what the customer must configure?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "AWS usage can incur charges; pricing and cleanup must be checked.",
+        "id": "0ccd2c45-2073-42d4-9810-0c357f0af294",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: free course content makes every AWS resource free.",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Cost and identity guardrails belong before provisioning.",
+        "id": "74884504-40af-4038-a122-cc8d33255cf9",
+        "options": [
+          "Set a budget and understand cleanup",
+          "Paste credentials into the browser",
+          "Skip permissions review"
+        ],
+        "position": 3,
+        "prompt": "What should happen before a chargeable lab?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The platform never executes commands against learner accounts.",
+        "id": "e25e03b6-413b-49fa-b4f9-028e17c10913",
+        "options": [
+          "Only in an explicitly authorized local workflow",
+          "Inside the API worker",
+          "With root credentials"
+        ],
+        "position": 4,
+        "prompt": "Where should untrusted cloud commands run?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Shared Responsibility and Well-Architected Thinking knowledge check"
+  },
+  "slug": "01-shared-responsibility-and-well-architected-thinking",
+  "syntax_reference_ids": [],
+  "title": "Shared Responsibility and Well-Architected Thinking",
+  "translation": {
+    "english_available": true,
+    "english_length": 3961,
+    "myanmar_available": true,
+    "myanmar_length": 286
+  }
+}

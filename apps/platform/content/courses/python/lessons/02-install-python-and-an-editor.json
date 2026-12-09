@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Result:\n    value: str\n\nprint(Result('safe Python example'))",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "main.py",
+      "id": "fd2ecda4-bd57-4d19-b01b-37820721fea0",
+      "language": "python",
+      "lesson_id": "85fb1392-d62c-4eab-99d8-4ac278680a7a",
+      "position": 1,
+      "title": "Install Python and an Editor — python example"
+    },
+    {
+      "code": "Verify inputs, return types, normal and error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "verification.txt",
+      "id": "1ecd0ddd-3ce5-47fc-aaa2-75e784e7e928",
+      "language": "text",
+      "lesson_id": "85fb1392-d62c-4eab-99d8-4ac278680a7a",
+      "position": 2,
+      "title": "Install Python and an Editor — text example"
+    },
+    {
+      "code": "Verify inputs, output, error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python verification checklist with synthetic data.",
+      "filename": "verification.txt",
+      "id": "3e0f6d8f-0c8e-4839-ac1f-1334cdcbc659",
+      "language": "text",
+      "lesson_id": "85fb1392-d62c-4eab-99d8-4ac278680a7a",
+      "position": 2,
+      "title": "Install Python and an Editor verification"
+    }
+  ],
+  "content_en": "Introduction\nInstall Python and an Editor introduces interpreter and workspace through a deterministic Modern Python 3 example.\n\nLearning objectives\n- Explain interpreter and workspace in your own words.\n- Write readable Python and predict its behavior.\n- Validate inputs and identify the correct failure boundary.\n\nPrerequisites\nComplete the earlier lessons in Module 1.\n\nDetailed theory\nThis lesson explains interpreter and workspace and shows how it supports a reliable Python program. Python's standard library provides strong building blocks, but production code still needs explicit validation, tests, dependency control, and secure handling of files, network data, and credentials.\n\nPython syntax\nUse the Python feature deliberately: interpreter and workspace.\n\nCode example\n```python\nfrom pathlib import Path\nprint(Path.cwd())\n```\n\nExpected output\nRun the example locally with Python 3. The example is deterministic where it prints output; filesystem, network, and browser examples require the matching local environment and should be reviewed before execution.\n\nLine-by-line explanation\nThe imports provide only the APIs used by the example. The declarations establish input or state, the central expression performs one focused operation, and the final statement exposes a result. Read the traceback from the exception type to the source line when behavior differs.\n\nCommon mistakes\n- Mixing tabs and spaces or using a variable before assigning it.\n- Mutating shared data unexpectedly or assuming input has the correct type.\n- Catching every exception and hiding the real failure.\n- Opening files, building SQL, or calling APIs without safe boundaries.\n\nBest practices\nUse four-space indentation, type hints where helpful, context managers for resources, parameterized SQL, explicit exception handling, environment-based configuration, tests, and small functions. Never put private credentials in source code.\n\nPractice exercises\n- Easy: reproduce the example and change one input.\n- Medium: validate a bad input and return a useful error.\n- Challenge: refactor the behavior into a tested function with a type hint.\nHints: identify inputs, transformations, outputs, and failure cases first.\nGuided solution: implement the smallest valid function, test the normal path, test an invalid path, then connect it to files or services.\n\nSummary\nYou can now explain interpreter and workspace, write modern Python, predict output, and choose safer boundaries for real programs.\n\nNext lesson\nContinue with the next lesson.\n\nMyanmar explanation\nဒီ lesson တွင် Python feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။\n",
+  "content_file": "lessons/02-install-python-and-an-editor.json",
+  "content_mm": "Install Python and an Editor ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nဒီ lesson တွင် Python feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။",
+  "course_id": "53caa9ca-7dbb-41b0-baeb-0741012cd77a",
+  "course_slug": "python",
+  "description": "the core concepts, data flow, and failure boundaries behind python environment setup",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "85fb1392-d62c-4eab-99d8-4ac278680a7a",
+  "module_id": "bd26e5e9-84d8-4de2-a41f-ad721ae53e7a",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanations and retry after studying missed concepts.",
+    "id": "166f330f-e4ba-4ce0-a00f-037dcd655335",
+    "questions": [
+      {
+        "explanation": "Clear boundaries and validation make Python programs easier to test and maintain.",
+        "id": "079c6738-2e18-4b16-a1fd-c5c820d026ee",
+        "options": [
+          "Use explicit validation and readable Python",
+          "Catch every error silently",
+          "Put secrets in source code"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports Python Environment Setup?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Indentation defines blocks in Python.",
+        "id": "0ce070b4-06dc-418f-83d1-864fab6afba2",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: indentation is part of Python syntax.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Parameterized queries keep values separate from SQL instructions.",
+        "id": "555b1915-9ed3-493f-a881-c2b32862e3f7",
+        "options": [
+          "Use parameterized queries",
+          "Build SQL with string concatenation",
+          "Trust every input"
+        ],
+        "position": 3,
+        "prompt": "Which pattern is recommended for database values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Explicit error handling gives users and maintainers useful information.",
+        "id": "96ad2458-93aa-434f-b5ec-02aaafb0b970",
+        "options": [
+          "Handle them explicitly",
+          "Hide every exception",
+          "Ignore the traceback"
+        ],
+        "position": 4,
+        "prompt": "What should a reliable program do with expected failures?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Install Python and an Editor knowledge check"
+  },
+  "slug": "02-install-python-and-an-editor",
+  "syntax_reference_ids": [],
+  "title": "Install Python and an Editor",
+  "translation": {
+    "english_available": true,
+    "english_length": 2622,
+    "myanmar_available": true,
+    "myanmar_length": 152
+  }
+}

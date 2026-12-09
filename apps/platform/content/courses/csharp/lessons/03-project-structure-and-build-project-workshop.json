@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "using System;\nusing System.Threading;\nusing System.Threading.Tasks;\n\nstatic async Task RunAsync(CancellationToken cancellationToken)\n{\n    await Task.Delay(1, cancellationToken);\n    Console.WriteLine(\"boundary complete\");\n}\n\nawait RunAsync(CancellationToken.None);",
+      "description": "Read-only C# example for a supported .NET SDK. Expected result: Typed .NET example",
+      "filename": "Program.cs",
+      "id": "651859ee-3eac-4807-8525-c2e1dcfd9a77",
+      "language": "csharp",
+      "lesson_id": "b26dc839-fa3f-4426-883f-edb8a7707de6",
+      "position": 1,
+      "title": "Project Structure and Build: Project Workshop primary C# example"
+    },
+    {
+      "code": "string? value = null;\nConsole.WriteLine(value ?? \"safe default\");",
+      "description": "Read-only C# example for a supported .NET SDK. Expected result: safe default",
+      "filename": "Program.cs",
+      "id": "0fe13862-59d5-4e43-ade5-48038d277c91",
+      "language": "csharp",
+      "lesson_id": "b26dc839-fa3f-4426-883f-edb8a7707de6",
+      "position": 2,
+      "title": "Project Structure and Build: Project Workshop nullable check"
+    },
+    {
+      "code": "using System.Threading.Tasks;\nawait Task.CompletedTask;\nConsole.WriteLine(\"async boundary ready\");",
+      "description": "Read-only C# example for a supported .NET SDK. Expected result: async boundary ready",
+      "filename": "Program.cs",
+      "id": "d8889ef6-03af-4b61-a78c-5e05a066f38a",
+      "language": "csharp",
+      "lesson_id": "b26dc839-fa3f-4426-883f-edb8a7707de6",
+      "position": 3,
+      "title": "Project Structure and Build: Project Workshop async boundary"
+    }
+  ],
+  "content_en": "Introduction\nProject Structure and Build: Project Workshop introduces csproj, restore, build, and run; a maintainable application boundary with compatibility and deployment notes using modern C# and a supported .NET SDK.\n\nLearning objectives\n- Explain csproj, restore, build, and run; a maintainable application boundary with compatibility and deployment notes and identify its compile-time or runtime boundary.\n- Read and write C# with nullable awareness, explicit contracts, and safe failures.\n- Connect the example to APIs, databases, testing, security, and deployment choices.\n\nPrerequisites\nComplete Module 2 and the preceding C# lesson.\n\nChosen compatibility\nUse a supported .NET SDK documented by the project, enable nullable analysis and analyzers, and declare the target framework in the .csproj. Verify the exact SDK, ASP.NET Core, EF Core, and database-provider versions before running framework examples.\n\nDetailed theory\nFor Project Structure and Build, a maintainable application boundary with compatibility and deployment notes. Begin with a typed contract and identify what the compiler can prove versus what runtime input can violate. Use the smallest .NET API that fits, add diagnostics and tests, and document SDK, target framework, package, database, and deployment compatibility.\n\nC# syntax\nType name = value;\nif (condition) { /* guarded operation */ }\n\nWorking code example\n```csharp\nusing System;\nusing System.Threading;\nusing System.Threading.Tasks;\n\nstatic async Task RunAsync(CancellationToken cancellationToken)\n{\n    await Task.Delay(1, cancellationToken);\n    Console.WriteLine(\"boundary complete\");\n}\n\nawait RunAsync(CancellationToken.None);\n```\n\nExpected output\nRun the example with `dotnet run` in a local project using the documented SDK. The shown input produces deterministic output.\n\nLine-by-line explanation\nThe using directive or project context supplies APIs. Declarations establish compile-time types. The central statement performs one focused operation, and the final statement exposes a result. Read compiler diagnostics from the first reported line before changing unrelated code.\n\nCompiler error explanation\nCommon diagnostics include assigning a value of the wrong type, possible null dereference, missing namespace/reference, and invalid overload arguments. Fix the underlying contract or guard instead of suppressing the warning globally.\n\nCommon mistakes\n- Running a project with an unsupported SDK or target framework.\n- Disabling nullable warnings instead of handling a possible null.\n- Blocking on async work with .Result or .Wait in server code.\n- Building SQL by concatenation or logging secrets and tokens.\n\nBest practices\nEnable nullable reference types, use analyzers, prefer immutable records where appropriate, validate external input, use parameterized SQL, dispose resources with using, add cancellation and timeouts, test behavior, and document runtime compatibility.\n\nSecurity considerations\nNever execute arbitrary C# inside FastAPI workers. A runner must isolate processes, network, filesystem, CPU, memory, output, concurrency, and cleanup. Enforce authentication and authorization server-side and keep secrets outside source code.\n\nPractice exercises\n- Easy: reproduce the example and introduce one intentional compiler error.\n- Medium: fix it without suppressing the diagnostic.\n- Challenge: add validation, cancellation, or a database boundary appropriate to the topic.\nHints: identify what the compiler proves, what runtime input can violate, and where the boundary should validate.\nGuided solution: run `dotnet build`, fix the first diagnostic, then add a focused test for the failure case.\n\nQuiz\n1. What should be enabled for null analysis? Nullable reference types.\n2. True or false: the client may decide whether a server request is authorized. False.\n3. Which SQL approach is recommended? Parameterized commands.\n4. What must a code runner isolate? Process, network, filesystem, and resources.\n\nSummary\nYou can now explain csproj, restore, build, and run; a maintainable application boundary with compatibility and deployment notes, interpret C# diagnostics, and separate compile-time checks from runtime validation.\n\nNext lesson\nVariables & Data Types\n",
+  "content_file": "lessons/03-project-structure-and-build-project-workshop.json",
+  "content_mm": "Project Structure and Build: Project Workshop ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nProject Structure and Build ၏ Project Workshop တွင် csproj, restore, build, and run ကို typed contract၊ runtime validation၊ testing၊ security နှင့် deployment အမြင်ဖြင့် လေ့လာပါမည်။\n\n```csharp\nusing System;\nusing System.Threading;\nusing System.Threading.Tasks;\n\nstatic async Task RunAsync(CancellationToken cancellationToken)\n{\n    await Task.Delay(1, cancellationToken);\n    Console.WriteLine(\"boundary complete\");\n}\n\nawait RunAsync(CancellationToken.None);\n```",
+  "course_id": "f325565d-0623-4dc8-8b3a-48950f3fb559",
+  "course_slug": "csharp",
+  "description": "For Project Structure and Build, a maintainable application boundary with compatibility and deployment notes. Begin with a typed contract and identify what the compiler can prove versus what runtime input can violate. Use the smallest .NET API that fits, add diagnostics and tests, and document SDK, target framework, package, database, and deployment compatibility.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "b26dc839-fa3f-4426-883f-edb8a7707de6",
+  "module_id": "f12288f2-12d4-4aa5-8c75-5e5bc7a721b2",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the type, runtime, security, and compatibility decisions before retrying missed concepts.",
+    "id": "de75f911-6d74-45ac-b3ce-446a37f0f521",
+    "questions": [
+      {
+        "explanation": "Compiler analysis is useful when contracts and runtime validation are both respected.",
+        "id": "25fc8190-87b6-45e5-8ce7-766d4da8769c",
+        "options": [
+          "Nullable analysis and explicit contracts",
+          "Suppressing all warnings",
+          "Trusting client flags"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports csproj, restore, build, and run; a maintainable application boundary with compatibility and deployment notes?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Blocking can cause poor throughput and deadlocks; await asynchronously with cancellation.",
+        "id": "2dfe01f5-996b-4ec9-8c46-94c843811c5d",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: async server code should block on .Result by default.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Parameters keep values separate from SQL instructions.",
+        "id": "11b2a45f-d8b2-4472-96eb-f4bef524db12",
+        "options": [
+          "Parameterized commands",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Declared compatibility makes builds repeatable.",
+        "id": "b55bad38-ac44-4740-bf81-15ce8c91f1c7",
+        "options": [
+          "SDK and package compatibility",
+          "Only a logo",
+          "No version information"
+        ],
+        "position": 4,
+        "prompt": "What should be documented for framework lessons?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Project Structure and Build: Project Workshop knowledge check"
+  },
+  "slug": "03-project-structure-and-build-project-workshop",
+  "syntax_reference_ids": [],
+  "title": "Project Structure and Build: Project Workshop",
+  "translation": {
+    "english_available": true,
+    "english_length": 4228,
+    "myanmar_available": true,
+    "myanmar_length": 554
+  }
+}

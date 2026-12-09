@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "Asset: student progress\nEntry point: authenticated API\nTrust boundary: browser -> FastAPI\nAbuse case: access another student's record",
+      "description": "Static security example for authorized study; the Academy does not execute vulnerable code.",
+      "filename": "text",
+      "id": "d258963c-e039-490e-bb82-d31f9c5fa507",
+      "language": "text",
+      "lesson_id": "39a3b9c4-81f9-41d1-8388-fdbc6e048a86",
+      "position": 1,
+      "title": "Threats, Assets, and Trust Boundaries secure example"
+    },
+    {
+      "code": "Verify input boundary, exact output context, authentication, object authorization, secrets, dependencies, regression evidence, logging, and residual risk.",
+      "description": "Static secure coding verification checklist.",
+      "filename": "verification.txt",
+      "id": "ae9f9d54-8bd2-49a7-8198-55c99b8bcd82",
+      "language": "text",
+      "lesson_id": "39a3b9c4-81f9-41d1-8388-fdbc6e048a86",
+      "position": 2,
+      "title": "Threats, Assets, and Trust Boundaries verification"
+    }
+  ],
+  "content_en": "Introduction\nThreats, Assets, and Trust Boundaries introduces assets, actors, entry points, impact, and abuse cases through authorized, synthetic security practice.\n\nLearning objectives\n- Explain assets, actors, entry points, impact, and abuse cases, the trust boundary, and the likely failure mode.\n- Compare insecure and secure patterns without executing an attack.\n- Produce a mitigation, verification step, and security checklist item.\n\nPrerequisites\nComplete Module 1 lesson 1 first.\n\nSecure architecture diagram\nbrowser/client -> authenticated API -> validation/authorization -> safe service/database -> audit evidence\n\nDetailed theory\nThreat modeling starts with what must be protected, who can influence a system, where data crosses trust boundaries, and what happens when assumptions fail. Describe assets, entry points, actors, threats, mitigations, and evidence. Do not test public targets; use synthetic diagrams and authorized local labs.\n\nInsecure pattern (static educational example)\nAsset: student progress\nEntry point: authenticated API\nTrust boundary: browser -> FastAPI\nAbuse case: access another student's record\n\nRoot cause analysis\nThe risk appears when untrusted data, identity, or control flow crosses a boundary without a context-appropriate control. Review the source, sink, assumptions, impact, and missing evidence.\n\nSecure implementation guidance\nUse typed contracts, allowlists, context-specific encoding, parameterized queries, server-side authorization, safe errors, least privilege, secure secrets, and regression tests. Keep all vulnerable examples isolated and non-executable.\n\nExpected secure behavior\nMalformed input is rejected, unauthorized access is denied without unnecessary disclosure, data remains separate from commands or markup, and logs contain useful evidence without secrets.\n\nStep-by-step implementation\n1. Identify assets, actors, entry points, trust boundaries, and dangerous sinks.\n2. Reproduce the issue only with synthetic data in an authorized local diagram or static simulator.\n3. Apply the smallest appropriate mitigation at the server boundary.\n4. Add positive, negative, authorization, and regression tests.\n5. Review dependencies, secrets, logging, deployment, and recovery assumptions.\n\nInteractive visualizer\nUse the secure code playground, vulnerability lab, threat modeling, code review, checklist, and labs. They are educational simulations, not comprehensive security verification or public attack tools.\n\nCommon mistakes\n- Treating client validation or hidden UI as authorization.\n- Using one encoder for every output context.\n- Concatenating SQL, shell, HTML, or JavaScript with untrusted values.\n- Logging passwords, tokens, or sensitive personal data.\n- Claiming a heuristic check proves an application is secure.\n\nTroubleshooting\nCheck the exact context, identity and object scope, validation order, error behavior, dependency version, test fixture, and evidence. Keep findings reproducible and scoped to the authorized synthetic lab.\n\nBest practices\n- Deny by default, minimize privileges, use secure framework defaults, rotate secrets, patch dependencies, log security events safely, and test both allow and deny paths.\n- Document residual risk and route real findings through an authorized disclosure or incident process.\n\nSecurity checklist\nInput boundary ✓  Output context ✓  Authentication ✓  Authorization ✓  Secrets ✓  Dependencies ✓  Regression evidence ✓\n\nHands-on exercise\nDraw a browser/API/database flow and label assets, trust boundaries, and one STRIDE-style threat.\n\nQuiz\nTrust boundary ဆိုတာ ဘာလဲ?\nOptions: A point where assumptions or privilege change | A CSS border | A password stored in source\nCorrect answer: A point where assumptions or privilege change\nExplanation: Boundaries need validation, authorization, and evidence.\n\nMini project\nBuild a synthetic secure endpoint review: map the trust boundary, show an insecure static snippet, write the secure version, define an authorization and validation test, and document limitations.\n\nSummary\nYou can now reason about assets, actors, entry points, impact, and abuse cases with vulnerability cause, mitigation, evidence, and scope in view.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nThreat modeling တွင် asset၊ actor၊ entry point၊ trust boundary နှင့် impact ကိုသတ်မှတ်သည်။ Public target များကို မစမ်းဘဲ authorized local lab သုံးပါ။\n",
+  "content_file": "lessons/01-threats-assets-and-trust-boundaries.json",
+  "content_mm": "Threats, Assets, and Trust Boundaries\n\nThreat modeling တွင် asset၊ actor၊ entry point၊ trust boundary နှင့် impact ကိုသတ်မှတ်သည်။ Public target များကို မစမ်းဘဲ authorized local lab သုံးပါ။\n\nလေ့ကျင့်ခန်း\nDraw a browser/API/database flow and label assets, trust boundaries, and one STRIDE-style threat.",
+  "course_id": "ae4f7cb9-456d-42d1-94ec-2a4284381ff4",
+  "course_slug": "secure-coding",
+  "description": "assets, actors, entry points, impact, and abuse cases",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "39a3b9c4-81f9-41d1-8388-fdbc6e048a86",
+  "module_id": "f3433f55-58c3-4b04-8829-8b9b0444c019",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the trust boundary, secure fix, verification evidence, and remaining scope before retrying.",
+    "id": "9ac6f087-d0b6-4606-84ce-5915f3272564",
+    "questions": [
+      {
+        "explanation": "Boundaries need validation, authorization, and evidence.",
+        "id": "c00af577-b20f-4543-a79d-d7b1e8e9e46e",
+        "options": [
+          "A point where assumptions or privilege change",
+          "A CSS border",
+          "A password stored in source"
+        ],
+        "position": 1,
+        "prompt": "Trust boundary ဆိုတာ ဘာလဲ?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Clients are untrusted; authorization must be enforced server-side for each object and action.",
+        "id": "59e53223-498a-4a61-b5ae-6c88a79292d8",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: client-side validation replaces server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Training must not target public or production systems.",
+        "id": "5464fc0e-3fe5-4b1c-9859-45b7959c6b44",
+        "options": [
+          "An authorized isolated synthetic lab",
+          "A public target",
+          "Production infrastructure"
+        ],
+        "position": 3,
+        "prompt": "Where should vulnerability exercises run?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Secure releases need reproducible, scoped, tested, and observable evidence.",
+        "id": "8d3785d7-81b6-4a1a-ada2-d59eb1b40476",
+        "options": [
+          "Threat model, context-specific controls, tests, dependency review, monitoring, and rollback evidence",
+          "Only a scanner screenshot",
+          "A credential committed to source"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional secure coding release?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Threats, Assets, and Trust Boundaries knowledge check"
+  },
+  "slug": "01-threats-assets-and-trust-boundaries",
+  "syntax_reference_ids": [],
+  "title": "Threats, Assets, and Trust Boundaries",
+  "translation": {
+    "english_available": true,
+    "english_length": 4407,
+    "myanmar_available": true,
+    "myanmar_length": 300
+  }
+}

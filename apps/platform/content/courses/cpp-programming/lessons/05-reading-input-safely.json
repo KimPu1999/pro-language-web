@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string name;\n    std::cin >> name;\n    std::cout << \"Hello, \" << name << \"\\n\";\n}",
+      "description": "",
+      "filename": null,
+      "id": "4e6813d9-03b9-4885-beaf-f3636496c652",
+      "language": "cpp",
+      "lesson_id": "f928f1ed-ed90-4667-adc1-6876ae1049c0",
+      "position": 1,
+      "title": "Reading Input Safely — complete C++20 example"
+    }
+  ],
+  "content_en": "Introduction\nReading Input Safely introduces std::cin through a complete, deterministic C++20 example.\n\nLearning objectives\n- Explain the purpose of std::cin.\n- Read and modify a complete C++20 program.\n- Predict behavior before compiling and test the result safely.\n\nPrerequisites\nComplete the earlier lessons in Module 4.\n\nDetailed theory\nstd::cin extracts formatted input and reports failure through its stream state. Validate input before using it in important work. In real software, this idea helps developers make behavior explicit, testable, and easier to maintain.\n\nSyntax and best practices\nstd::cin >> value; if (!std::cin) { /* handle error */ } Prefer standard library types, const correctness, RAII, meaningful names, and compiler warnings.\n\nReal-world example\nThe example models a small, deterministic piece of a learning or application workflow so its output can be checked without relying on a particular machine.\n\nComplete C++20 example\n```cpp\n#include <iostream>\n#include <string>\n\nint main() {\n    std::string name;\n    std::cin >> name;\n    std::cout << \"Hello, \" << name << \"\\n\";\n}\n```\n\nExpected output\n```text\nInput: Ada\nHello, Ada\n```\n\nLine-by-line explanation\nThe include lines provide the declarations used by the program. main owns the execution flow. Each declaration creates or names data, each expression performs one deliberate operation, and the output statement makes the result observable. Compile it, compare the output, and inspect the line that produced each value.\n\nCommon beginner mistakes\n- Confusing assignment with comparison or forgetting a semicolon.\n- Ignoring compiler warnings or assuming that compilation proves the logic is correct.\n- Using a dangling pointer, unchecked input, or an out-of-range index.\n- Copying a solution without first predicting and testing its behavior.\n\nModern C++ best practices\n- Prefer std::string, std::vector, const, references, algorithms, and RAII.\n- Keep ownership explicit and avoid manual new/delete in beginner application code.\n- Keep functions focused and validate input at a clear boundary.\n\nPractice exercises\n1. Build a small std::cin example, change one input, predict the output, and compile it with -std=c++20 -Wall -Wextra -Wpedantic. Then explain why the result is correct.\n2. Add one validation or edge-case test and record the expected output.\n3. Explain one design choice to a study partner.\n\nSummary\nYou can now explain std::cin, read its C++20 syntax, and verify a complete program.\n\nNext lesson\nContinue with the next lesson in the curriculum.\n\nMyanmar explanation\nstd::cin ဖြင့် input ဖတ်ပြီး stream state ကို စစ်ဆေးသင့်သည်။\n",
+  "content_file": "lessons/05-reading-input-safely.json",
+  "content_mm": "Reading Input Safely အကြောင်းကို English theory နှင့်အတူ ပြန်လည်လေ့လာနိုင်ပါသည်။\n\nstd::cin ဖြင့် input ဖတ်ပြီး stream state ကို စစ်ဆေးသင့်သည်။",
+  "course_id": "cebae785-285d-4d76-a189-e9a5347e0561",
+  "course_slug": "cpp-programming",
+  "description": "std::cin extracts formatted input and reports failure through its stream state. Validate input before using it in important work.",
+  "duration_minutes": 25,
+  "exercises": [],
+  "id": "f928f1ed-ed90-4667-adc1-6876ae1049c0",
+  "module_id": "714d185b-1973-42ae-80c3-53f9202c874c",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Answer all questions, review the explanations, and retry after studying any missed concept.",
+    "id": "80b8aadc-bfbc-4896-9e82-6f3ede80adb0",
+    "questions": [
+      {
+        "explanation": "The lesson defines the concept and demonstrates it in a complete program.",
+        "id": "d5bcfe14-5dfd-4377-9edd-6c8ab91d606f",
+        "options": [
+          "Use std::cin deliberately",
+          "Ignore all types",
+          "Skip compilation"
+        ],
+        "position": 1,
+        "prompt": "What is the main idea of std::cin?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The standard and warning flags make the compiler check the intended language and common mistakes.",
+        "id": "b16699b7-b4b0-413a-abb9-1b5a0a2b0c66",
+        "options": [
+          "c++ -std=c++20 -Wall -Wextra -Wpedantic",
+          "run-cpp-now",
+          "c++ --delete"
+        ],
+        "position": 2,
+        "prompt": "Which command enables the course's C++20 warning flags?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Testing an additional case helps reveal assumptions and boundary mistakes.",
+        "id": "b964ca30-60ff-40f3-aaf1-a5c0668ef617",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: Reading Input Safely should be tested with more than one input or state.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Reading Input Safely knowledge check"
+  },
+  "slug": "05-reading-input-safely",
+  "syntax_reference_ids": [],
+  "title": "Reading Input Safely",
+  "translation": {
+    "english_available": true,
+    "english_length": 2625,
+    "myanmar_available": true,
+    "myanmar_length": 142
+  }
+}

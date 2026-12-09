@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "az deployment group what-if --resource-group learn-rg --template-file main.bicep\n# Review plan, identity, policy, secrets, and approval before apply",
+      "description": "Safe Azure example with placeholders. Review scope, identity, cost, and cleanup; the Academy does not execute it.",
+      "filename": "azure-workflow.azcli",
+      "id": "9dc354b9-03ce-4495-8443-8166b6ea909b",
+      "language": "azure-cli",
+      "lesson_id": "b800b1ce-8b07-4d21-b760-78760228d5a8",
+      "position": 1,
+      "title": "Infrastructure as Code with Bicep: Security, reliability, and operations — azure-cli example"
+    },
+    {
+      "code": "[azure-training]\n\tenvironment = disposable-lab\n\tpolicy = inspect-approve-verify\n\tidentity = managed-or-least-privilege",
+      "description": "Safe Azure example with placeholders. Review scope, identity, cost, and cleanup; the Academy does not execute it.",
+      "filename": "azure-lab.ini",
+      "id": "1c98f4e0-6d47-4018-a15c-f2e5fdce860f",
+      "language": "ini",
+      "lesson_id": "b800b1ce-8b07-4d21-b760-78760228d5a8",
+      "position": 2,
+      "title": "Infrastructure as Code with Bicep: Security, reliability, and operations — ini example"
+    }
+  ],
+  "content_en": "Introduction\nInfrastructure as Code with Bicep: Security, reliability, and operations develops RBAC, networking, monitoring, cost, failure handling, and recovery for infrastructure as code with bicep through safe, review-first Azure administration.\n\nLearning objectives\n- Explain the Azure service, resource, identity, network, cost, or delivery boundary involved.\n- Inspect scope and evidence before creating, changing, or deleting cloud state.\n- Design a workflow with least privilege, monitoring, governance, and recovery.\n\nPrerequisites\nComplete Module 1 and the earlier Azure lessons. Use the local educational simulator or a disposable, approved subscription with budget and expiry controls.\n\nCore model\ntenant -> subscription -> resource group -> resource -> identity/policy/network dependencies -> logs/metrics -> recovery\n\nDetailed theory\nAzure administration is scoped state management. Resources have dependencies, identities, policies, regions, quotas, lifecycle, and cost. A successful deployment or healthy portal blade proves only a configured condition. Verify authorization, service health, network exposure, billing impact, data protection, and rollback evidence separately.\n\nStep-by-step workflow\n1. Confirm tenant, subscription, resource group, region, identity, policy, and approved change scope.\n2. Inspect current resources, tags, activity history, dependencies, quotas, security alerts, and estimated cost.\n3. Prepare a least-privilege, versioned change using Bicep, Terraform, CLI, or a reviewed portal action.\n4. Run what-if or a dry-run where available, review the plan, then apply only with approved access.\n5. Verify health, logs, metrics, data protection, cost signals, and a tested recovery path.\n\nAzure CLI or IaC example\n```bash\naz deployment group what-if --resource-group learn-rg --template-file main.bicep\n# Review plan, identity, policy, secrets, and approval before apply\n```\n\nConfiguration example\n```ini\n[azure-training]\n\tenvironment = disposable-lab\n\tpolicy = inspect-approve-verify\n\tidentity = managed-or-least-privilege\n```\n\nExpected result\nYou should be able to explain which Azure resource changed, under which subscription and identity, what evidence supports success, what it costs, and how to recover. The Academy simulator never connects to a real Azure account or creates billable resources.\n\nTroubleshooting\nCheck `az account show`, subscription context, resource group, region support, RBAC, policy, quota, activity history, deployment output, service health, logs, and billing scope. Preserve evidence before changing shared infrastructure.\n\nSecurity and cost considerations\nUse managed identities, least-privilege RBAC, private connectivity where appropriate, Key Vault or an approved secret manager, encryption, policy, budgets, tags, expiry, and cleanup. Never expose tokens, passwords, signing keys, or customer data.\n\nPractice exercise\nDesign a disposable infrastructure as code with bicep workflow with a scope statement, architecture diagram, pre-change evidence, what-if or review step, health check, cost guard, monitoring signal, and rollback plan. Use placeholders only.\n\nCommon mistakes\n- Operating in the wrong tenant, subscription, region, resource group, or identity.\n- Creating public endpoints or broad RBAC assignments without a reviewed need.\n- Assuming a service, region, SKU, or quota is available or permanently free.\n- Applying infrastructure changes without a plan, approval, health check, or cleanup record.\n\nBest practices\nUse versioned IaC, policy-as-code, managed identities, protected deployments, private-by-default networking, budgets, observability, backups, change records, and explicit ownership.\n\nSummary\nYou can now apply security, reliability, and operations to infrastructure as code with bicep as a governed Azure state transition with evidence, cost awareness, and recovery.\n",
+  "content_file": "lessons/32-infrastructure-as-code-with-bicep-security-reliability-and-operations.json",
+  "content_mm": "Infrastructure as Code with Bicep: Security, reliability, and operations ကို Azure cloud workflow နှင့်အတူ လေ့လာနိုင်ပါသည်။ RBAC, networking, monitoring, cost, failure handling, and recovery for infrastructure as code with bicep ကို subscription၊ identity၊ RBAC၊ network၊ cost၊ monitoring နှင့် recovery boundary များဖြင့် နားလည်ပါမည်။ Academy သည် real Azure resource မဖန်တီးပါ။",
+  "course_id": "95d5bf28-2d32-4255-bd54-f5bd95dda05d",
+  "course_slug": "microsoft-azure",
+  "description": "RBAC, networking, monitoring, cost, failure handling, and recovery for infrastructure as code with bicep",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "b800b1ce-8b07-4d21-b760-78760228d5a8",
+  "module_id": "5a736226-7580-4df4-8cf5-c41196f26aa3",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Azure scope, identity, security, cost, governance, and recovery.",
+    "id": "9d61f958-cc3f-4961-a7e5-93fd3cee8068",
+    "questions": [
+      {
+        "explanation": "Cloud changes are safe only when ownership and recovery are visible.",
+        "id": "80e1ecc3-2dc0-4460-9ded-9032714291e5",
+        "options": [
+          "Tenant, subscription, identity, scope, cost, evidence, and recovery",
+          "Only the portal color",
+          "A token in a script"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before applying security, reliability, and operations?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Deployment success does not replace security review, monitoring, governance, or cost controls.",
+        "id": "f588465d-a610-4a79-82dd-ef9afe7b116a",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful Azure deployment proves that the architecture is secure and cost-safe.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Scoped identities reduce accidental and credential exposure risk.",
+        "id": "1a06e7bd-cb47-4ef4-a5a7-0415251820ba",
+        "options": [
+          "Least-privilege RBAC and managed identities",
+          "Broad Owner access for every user",
+          "Secrets in source control"
+        ],
+        "position": 3,
+        "prompt": "Which Azure security practice is recommended?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Lifecycle and cost controls belong in the lab design.",
+        "id": "d166cbf9-1271-44ec-b818-11b9cf265d22",
+        "options": [
+          "Budget, expiry, tags, verification, and cleanup",
+          "Unlimited resources without monitoring",
+          "A shared production subscription"
+        ],
+        "position": 4,
+        "prompt": "What should a disposable lab include?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Infrastructure as Code with Bicep: Security, reliability, and operations knowledge check"
+  },
+  "slug": "32-infrastructure-as-code-with-bicep-security-reliability-and-operations",
+  "syntax_reference_ids": [],
+  "title": "Infrastructure as Code with Bicep: Security, reliability, and operations",
+  "translation": {
+    "english_available": true,
+    "english_length": 3869,
+    "myanmar_available": true,
+    "myanmar_length": 378
+  }
+}

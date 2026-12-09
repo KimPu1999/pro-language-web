@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass ModelEvidence:\n    metric: float\n    data_version: str\n    limitation: str\n\nevidence = ModelEvidence(0.0, \"synthetic-v1\", \"Educational example only\")\nprint(evidence)",
+      "description": "Synthetic-data ML example with explicit provenance and limitations. The Academy does not execute code.",
+      "filename": "lesson.py",
+      "id": "0af379fb-702f-4819-b64f-9ccf85993520",
+      "language": "python",
+      "lesson_id": "effd5e53-9c8d-4872-bc22-7131424671cd",
+      "position": 1,
+      "title": "Naive Bayes: Evaluation, security, and reliability — python example"
+    },
+    {
+      "code": "data_version: synthetic-v1\nseed: 42\nmetric: documented\nproduction_ready: false",
+      "description": "Synthetic-data ML example with explicit provenance and limitations. The Academy does not execute code.",
+      "filename": "experiment.yaml",
+      "id": "a3f5d4b1-c6ef-4026-ac27-277d525d3774",
+      "language": "yaml",
+      "lesson_id": "effd5e53-9c8d-4872-bc22-7131424671cd",
+      "position": 2,
+      "title": "Naive Bayes: Evaluation, security, and reliability — yaml example"
+    }
+  ],
+  "content_en": "# Naive Bayes: Evaluation, security, and reliability\n\n## Introduction\nThis lesson develops evaluation, privacy, fairness, monitoring, and failure handling for naive bayes as part of a professional, reproducible ML engineering workflow.\n\n## Prerequisites\nComplete the earlier modules and use an isolated Python environment with recorded package versions and synthetic or approved public data.\n\n## Learning objectives\n- Explain evaluation, privacy, fairness, monitoring, and failure handling for naive bayes and its place in a production ML system.\n- Build a small, testable example with explicit data and evaluation boundaries.\n- Identify leakage, privacy, fairness, reliability, deployment, and rollback risks.\n\n## Detailed theory\nNaive Bayes: Evaluation, security, and reliability is useful only when the data contract, target or transformation, evaluation evidence, model version, operational owner, and limitations are explicit. Separate training, validation, and test evidence. A score, explanation, or health signal is evidence for a bounded question and does not guarantee safe real-world behavior.\n\n## Main workflow\nproblem -> approved data -> feature/target contract -> reproducible training -> evaluation -> review -> deployment -> monitoring -> rollback\n\n## Python example\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass ModelEvidence:\n    metric: float\n    data_version: str\n    limitation: str\n\nevidence = ModelEvidence(0.0, \"synthetic-v1\", \"Educational example only\")\nprint(evidence)\n```\n\n## Practical examples\n1. Reproduce the synthetic example with recorded Python and library versions.\n2. Change one input or parameter and predict the direction before running it.\n3. Add a schema, shape, metric, latency, or artifact-provenance assertion.\n\n## Expected output\nThe example should produce a small inspectable result related to evaluation, privacy, fairness, monitoring, and failure handling for naive bayes. Verify assumptions, shape, direction, and evidence rather than inventing a metric or claiming production readiness.\n\n## Evaluation and data notes\nRecord source, license, row meaning, feature and target definitions, split strategy, seed, package lock, metric, subgroup behavior, uncertainty, and known limitations. Keep private records and secrets out of notebooks, logs, artifacts, and examples.\n\n## Common mistakes\n- Tuning on the final test set or fitting preprocessing outside the training boundary.\n- Confusing correlation, feature importance, or model output with causation.\n- Ignoring drift, class imbalance, temporal ordering, privacy, or human oversight.\n- Loading untrusted artifacts or deploying without health checks and rollback evidence.\n\n## Security and responsible ML\nUse approved data, least privilege, redacted logs, signed or provenance-tracked artifacts, dependency review, input validation, authorization, and explicit human review for consequential decisions. Document intended use, prohibited use, fairness limits, and incident response.\n\n## Practical exercise\nDesign a synthetic naive bayes experiment with a baseline, validation plan, failure cases, monitoring signal, model card entry, and rollback owner. Use placeholders only.\n\n## Mini project\nAdd the concept to a reproducible ML service or notebook. Include tests for data contracts, a task-appropriate metric, error analysis, an experiment record, and one limitation that would block production release.\n\n## Summary\nYou can now apply evaluation, security, and reliability to naive bayes with reproducible evidence, responsible-use boundaries, and an operational recovery plan.\n",
+  "content_file": "lessons/24-naive-bayes-evaluation-security-and-reliability.json",
+  "content_mm": "Naive Bayes: Evaluation, security, and reliability ကို evaluation, privacy, fairness, monitoring, and failure handling for naive bayes အဖြစ် လေ့လာပါမည်။ Data contract၊ evaluation၊ reproducibility၊ privacy၊ fairness၊ monitoring နှင့် rollback evidence များကို ရှင်းလင်းစွာ မှတ်တမ်းတင်ပြီး synthetic/approved data ဖြင့်သာ လေ့ကျင့်ပါ။ Platform သည် untrusted code သို့မဟုတ် model artifact ကို မ run ပါ။",
+  "course_id": "4ca523a8-98bc-41d5-8856-7c9c5e1d9d60",
+  "course_slug": "machine-learning",
+  "description": "evaluation, privacy, fairness, monitoring, and failure handling for naive bayes",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "effd5e53-9c8d-4872-bc22-7131424671cd",
+  "module_id": "12d800dc-2a44-49b8-95e4-7446153ab4e6",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review data contracts, evaluation evidence, responsible ML, and operations.",
+    "id": "c6ed993c-5c82-4b66-a323-b460349707de",
+    "questions": [
+      {
+        "explanation": "Professional ML work makes evidence and operational ownership visible.",
+        "id": "c64fadbe-e8ac-4a75-9399-459d4acdd8fa",
+        "options": [
+          "Data contract, evaluation, ownership, limitations, and recovery",
+          "Only the best score",
+          "A private credential in a notebook"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit in evaluation, security, and reliability?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Deployment also needs privacy, fairness, security, monitoring, authorization, and rollback evidence.",
+        "id": "f4fae0f6-d642-4e14-aeb5-f485463ad977",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a model metric alone proves that deployment is safe.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Reproducible experiments require recorded inputs and decisions.",
+        "id": "08cb69d7-a338-43d2-8255-dce5fcc398c0",
+        "options": [
+          "Version data/code/environment, record seeds and metrics",
+          "Tune on the final test set",
+          "Hide the dataset source"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects reproducibility?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Naive Bayes: Evaluation, security, and reliability knowledge check"
+  },
+  "slug": "24-naive-bayes-evaluation-security-and-reliability",
+  "syntax_reference_ids": [],
+  "title": "Naive Bayes: Evaluation, security, and reliability",
+  "translation": {
+    "english_available": true,
+    "english_length": 3592,
+    "myanmar_available": true,
+    "myanmar_length": 398
+  }
+}

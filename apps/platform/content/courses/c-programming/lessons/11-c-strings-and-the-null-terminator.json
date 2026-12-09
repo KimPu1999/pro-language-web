@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    char name[] = \"Ada\";\n    printf(\"Hello, %s!\\n\", name);\n    return 0;\n}",
+      "description": "Expected output:\nHello, Ada!\n\nLine-by-line explanation:\nThe literal supplies A, d, a, and a terminating null character.",
+      "filename": "main.c",
+      "id": "c975bb72-d713-40c1-82c9-ec294eeed8ee",
+      "language": "c",
+      "lesson_id": "cf4e24f4-b5f8-4be6-a8ec-18c8c061c8ef",
+      "position": 1,
+      "title": "C Strings and the Null Terminator — complete example"
+    }
+  ],
+  "content_en": "Introduction\nA C string is a char array ending with a null character, written as \\0. Library functions such as printf with %s rely on that terminator to know where the text ends. Allocate room for the terminator and never write beyond the array.\n\nLearning objectives\n- Explain c strings and the null terminator using correct C terminology.\n- Read, modify, compile, and test a complete portable C11 program.\n- Predict output and identify a boundary or failure case.\n\nPrerequisites\nComplete the earlier lessons in Module 11 and use a compiler with -std=c11 -Wall -Wextra -Wpedantic.\n\nDetailed theory and syntax\nA C string is a char array ending with a null character, written as \\0. Library functions such as printf with %s rely on that terminator to know where the text ends. Allocate room for the terminator and never write beyond the array.\n\nThe syntax in this lesson is shown by the complete program below. Prefer explicit names, checked return values, bounded storage, and one responsibility per function.\n\nComplete C example\n```c\n#include <stdio.h>\n\nint main(void) {\n    char name[] = \"Ada\";\n    printf(\"Hello, %s!\\n\", name);\n    return 0;\n}\n```\n\nExpected output\n```text\nHello, Ada!\n```\n\nLine-by-line explanation\nThe literal supplies A, d, a, and a terminating null character. The include lines declare the standard operations used by the example; main controls execution; each statement has a deliberate role; and return 0 reports success.\n\nCommon beginner mistakes\n- Ignoring compiler warnings or changing many lines before retesting.\n- Using an object outside its lifetime or outside an array's valid bounds.\n- Assuming input, allocation, or file operations cannot fail.\n- Copying an example without explaining its assumptions and expected output.\n\nPractice exercises\n1. Re-type and compile the example, then change one input or constant and predict the new output.\n2. Explain the boundary or failure case implied by c strings and the null terminator and write a test for it.\n3. Add one clear comment explaining why the program is safe and rerun the strict compiler command.\n\nMyanmar explanation\nC string သည် `\\0` null terminator ဖြင့် အဆုံးသတ်သော char array ဖြစ်သည်။ `%s` သည် terminator မတွေ့မချင်း ဖတ်သည်။\n\nSummary\nYou practiced c strings and the null terminator with a complete C example, expected output, testing guidance, and a safety-focused explanation.\n\nNext lesson\nString Length and Character Processing\n",
+  "content_file": "lessons/11-c-strings-and-the-null-terminator.json",
+  "content_mm": "C string သည် `\\0` null terminator ဖြင့် အဆုံးသတ်သော char array ဖြစ်သည်။ `%s` သည် terminator မတွေ့မချင်း ဖတ်သည်။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "A C string is a char array ending with a null character, written as \\0. Library functions such as printf with %s rely on that terminator to know where the text ends. Allocate room for the terminator and never write beyond the array.",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "cf4e24f4-b5f8-4be6-a8ec-18c8c061c8ef",
+  "module_id": "1d69ac3c-003f-45e1-bf7f-de9bcb60fb4c",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the answer explanations and compile the example again before retrying.",
+    "id": "00198026-6a22-4ab1-8af8-bc70ae799126",
+    "questions": [
+      {
+        "explanation": "understanding the string terminator is the focus of this lesson.",
+        "id": "330a5ad2-f21e-4eab-97a6-76ed228a3639",
+        "options": [
+          "understanding the string terminator",
+          "Forgetting space for \\0",
+          "Ignoring program output"
+        ],
+        "position": 1,
+        "prompt": "Which idea is central to c strings and the null terminator?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is shown before the program runs so it can be checked after compilation.",
+        "id": "0ec6c0ce-c28e-4beb-aed9-7aeacc676c63",
+        "options": [
+          "Hello, Ada!",
+          "No output",
+          "A compiler command"
+        ],
+        "position": 2,
+        "prompt": "What does this lesson's example print?",
+        "question_type": "code_output"
+      },
+      {
+        "explanation": "Warnings provide useful feedback while learning and maintaining C code.",
+        "id": "8c202ec9-7d29-4118-b968-ab98f839bc21",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: The example should be compiled with warnings enabled.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Module 11 review: C Strings and the Null Terminator"
+  },
+  "slug": "11-c-strings-and-the-null-terminator",
+  "syntax_reference_ids": [],
+  "title": "C Strings and the Null Terminator",
+  "translation": {
+    "english_available": true,
+    "english_length": 2420,
+    "myanmar_available": true,
+    "myanmar_length": 111
+  }
+}

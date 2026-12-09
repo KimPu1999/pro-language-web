@@ -1,0 +1,89 @@
+{
+  "code_examples": [
+    {
+      "code": "void main() {\n  final name = 'CodeMaster';\n  print('Welcome, $name!');\n}",
+      "description": "Read-only Dart example. Use a local compatible Dart SDK; hosted arbitrary execution is disabled.",
+      "filename": "main.dart",
+      "id": "efe2841e-f557-4b92-883b-959f47068d21",
+      "language": "dart",
+      "lesson_id": "428d6cfb-9aee-40d2-a376-3b75c2daccac",
+      "position": 1,
+      "title": "Your First Dart Program example"
+    }
+  ],
+  "content_en": "Introduction\nYour First Dart Program introduces main, variables, interpolation, and output with Dart 3.x and compatible Flutter 3.x guidance.\n\nLearning objectives\n- Explain main, variables, interpolation, and output and identify the language, package, platform, or runtime boundary.\n- Read and write sound null-safe Dart with explicit failure handling.\n- Connect the example to Flutter UI, networking, testing, and deployment decisions.\n\nPrerequisites\nBasic programming and a terminal. Use compatible Dart 3.x/Flutter 3.x SDKs.\n\nChosen compatibility\nUse a stable Dart 3.x SDK and a compatible stable Flutter 3.x SDK. Record exact versions in each pubspec.yaml, CI environment, and project README before running framework examples. Verify `dart --version`, `flutter --version`, and `flutter doctor` locally.\n\nDetailed theory\nDart programs start from main. final creates a single-assignment variable and const creates a compile-time constant when the value permits it. String interpolation improves readable output. Keep examples deterministic and validate external input before using it.\n\nDart syntax\nfinal name = 'value';\nprint('Text $name');\n\nWorking code example\n```dart\nvoid main() {\n  final name = 'CodeMaster';\n  print('Welcome, $name!');\n}\n```\n\nExpected output\nRun the example with `dart run` in a local Dart project using the documented SDK. The shown input produces deterministic output.\n\nLine-by-line explanation\nThe main function is the entry point. Declarations establish typed or inferred state. The central statement performs one focused operation, and the final statement exposes a result. Read the first analyzer diagnostic before changing unrelated code.\n\nCompiler error explanation\nCommon diagnostics include assigning a nullable value where a non-null value is required, using a value with the wrong type, missing imports, and invalid async return types. Fix the contract or add a real guard rather than forcing null away.\n\nCommon mistakes\n- Mixing Dart and Flutter SDK constraints without checking compatibility.\n- Using `!` to silence null safety instead of proving a value exists.\n- Ignoring Future errors or forgetting to await asynchronous work.\n- Logging tokens, API keys, or private data in mobile or web builds.\n\nBest practices\nUse sound null safety, final and const deliberately, analyzer lints, immutable models where appropriate, cancellation/timeouts for requests, tests, secure storage for secrets, and declared package constraints.\n\nSecurity considerations\nNever execute arbitrary Dart or Flutter code inside FastAPI workers. A runner must isolate processes, network, filesystem, CPU, memory, output, concurrency, and cleanup. Treat JSON and HTTP responses as untrusted input and keep credentials out of client applications.\n\nPractice exercises\n- Easy: reproduce the example and introduce one intentional analyzer error.\n- Medium: fix it with a type-safe guard or validation step.\n- Challenge: add a test, timeout, JSON model, or Flutter state boundary appropriate to the topic.\nHints: identify what static analysis proves, what runtime input can violate, and where validation belongs.\nGuided solution: run `dart analyze`, fix the first diagnostic, then add a focused test for the failure case.\n\nQuiz\n1. What protects a value that may be absent? Sound null safety and an explicit check.\n2. True or false: a client app can safely contain a private API key. False.\n3. Which command checks a Dart project? dart analyze.\n4. What should network code handle? Timeouts, non-success responses, parsing errors, and cancellation.\n\nSummary\nYou can now explain main, variables, interpolation, and output, interpret Dart analyzer diagnostics, and separate static checks from runtime validation.\n\nNext lesson\nContinue to the next lesson.\n",
+  "content_file": "lessons/01-your-first-dart-program.json",
+  "content_mm": "Your First Dart Program ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nDart program သည် main function မှ စတင်ပြီး final၊ const နှင့် string interpolation ကို အသုံးပြုနိုင်သည်။",
+  "course_id": "a5e42f4a-8367-45cf-b9d0-590ca56fb26f",
+  "course_slug": "dart",
+  "description": "Dart programs start from main. final creates a single-assignment variable and const creates a compile-time constant when the value permits it. String interpolation improves readable output. Keep examples deterministic and validate external input before using it.",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "428d6cfb-9aee-40d2-a376-3b75c2daccac",
+  "module_id": "a74f2549-4b7e-4d4b-b37e-1c4469a045c8",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the Dart and security explanations, then retry missed concepts.",
+    "id": "7efd45cf-e6c2-4a57-8994-b9556c03bf94",
+    "questions": [
+      {
+        "explanation": "Dart is strongest when static analysis and runtime boundary checks work together.",
+        "id": "26ffa11f-e63d-468f-bd79-5d8c6e5a7029",
+        "options": [
+          "Null safety and runtime validation",
+          "Silencing all analyzer warnings",
+          "Secrets in the app bundle"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports main, variables, interpolation, and output?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The operator asserts; it does not validate an external value at runtime.",
+        "id": "7b79967c-1c0f-415f-b067-07ba2b8d9385",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: `!` proves a value is non-null in every runtime situation.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "The analyzer reports many static problems before execution.",
+        "id": "05100b04-ca78-481a-a816-ec9e0215320a",
+        "options": [
+          "dart analyze",
+          "Ignoring diagnostics",
+          "Only opening the file"
+        ],
+        "position": 3,
+        "prompt": "Which tool checks Dart code?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Declared constraints make builds reproducible.",
+        "id": "749ac677-4dd8-4603-b772-98a0f85c6c0b",
+        "options": [
+          "Dart and Flutter SDK compatibility",
+          "Only a color",
+          "No version constraints"
+        ],
+        "position": 4,
+        "prompt": "What should be documented for Flutter lessons?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Your First Dart Program knowledge check"
+  },
+  "slug": "01-your-first-dart-program",
+  "syntax_reference_ids": [],
+  "title": "Your First Dart Program",
+  "translation": {
+    "english_available": true,
+    "english_length": 3756,
+    "myanmar_available": true,
+    "myanmar_length": 174
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "record LessonExample(String topic) {}\nvar example = new LessonExample(\"Java\");\nSystem.out.println(example.topic());",
+      "description": "Read-only Java example for a local Java 25 LTS project; the Academy does not execute code.",
+      "filename": "Main.java",
+      "id": "dc6b8782-375d-48fb-bd7f-f21d56c10e0c",
+      "language": "java",
+      "lesson_id": "5cfa09b5-d8a1-4f2d-97d4-94745f0f1c29",
+      "position": 1,
+      "title": "Packages & Access Modifiers: Guided implementation — java example"
+    },
+    {
+      "code": "format -> test -> inspect dependencies -> review secrets -> document rollback",
+      "description": "Read-only Java example for a local Java 25 LTS project; the Academy does not execute code.",
+      "filename": "review-checklist.txt",
+      "id": "a5dd1ac7-dc9f-44ab-946d-4aef73c49742",
+      "language": "text",
+      "lesson_id": "5cfa09b5-d8a1-4f2d-97d4-94745f0f1c29",
+      "position": 2,
+      "title": "Packages & Access Modifiers: Guided implementation — text example"
+    }
+  ],
+  "content_en": "Introduction\nPackages & Access Modifiers: Guided implementation develops a small, testable implementation using packages & access modifiers using Modern Java targeting Java 25 LTS.\n\nLearning objectives\n- Explain the Java language, API, build, and runtime boundaries involved.\n- Implement a focused change with explicit types, errors, tests, and resource ownership.\n- Identify compatibility, dependency, concurrency, input-validation, and secret-handling risks.\n\nPrerequisites\nComplete Module 1 and the earlier Java lessons. Use an isolated Java 25 LTS project with placeholder configuration.\n\nCore model\nsource -> package/class -> compiler and dependencies -> tests -> artifact -> runtime evidence\n\nDetailed theory\nJava's type system, standard library, build tools, and testing conventions support maintainable applications when boundaries are explicit. Treat toolchain version, module dependencies, thread lifetime, database connections, HTTP input, configuration, logs, and deployment artifacts as part of the application contract. A successful compile or test proves only its configured scope.\n\nStep-by-step workflow\n1. Confirm the JDK version, project structure, package name, language level, and dependency source.\n2. Read the smallest relevant class and test before changing behavior.\n3. Implement one focused change with explicit failure handling and bounded resource use.\n4. Run formatting, focused tests, the full test suite, and static checks before review.\n5. Record security impact, compatibility assumptions, observability, rollback, and ownership.\n\nCode example\n```java\nrecord LessonExample(String topic) {}\nvar example = new LessonExample(\"Java\");\nSystem.out.println(example.topic());\n```\n\nExpected result\nYou should be able to explain the types, inputs, outputs, failure behavior, test evidence, and recovery path. Examples are read-only learning content and are not executed by the Academy.\n\nTroubleshooting\nCheck `java --version`, `javac --version`, package paths, dependency resolution, the first compiler diagnostic, test isolation, and resource shutdown. Preserve the original error before changing multiple variables.\n\nSecurity considerations\nNever hardcode credentials, trust unvalidated input, build SQL with string concatenation, expose stack traces, or log sensitive data. Use parameterized queries, context-appropriate validation, least-privilege identities, secure configuration, and redacted logs.\n\nPractice exercise\nDesign a small packages & access modifiers project with a package boundary, focused API, test plan, failure cases, compatibility note, and rollback procedure. Use placeholder data only.\n\nCommon mistakes\n- Using the wrong JDK, filename, package path, or dependency version.\n- Ignoring returned failures, leaking resources, or sharing mutable state without a contract.\n- Treating a green test as proof of overall security or production readiness.\n- Committing credentials or unreviewed generated artifacts.\n\nBest practices\nPrefer immutable values, cohesive classes, records for simple data, try-with-resources, prepared statements, explicit exceptions, tests, declared toolchains, and documented operational ownership.\n\nSummary\nYou can now apply guided implementation to packages & access modifiers as a typed, tested, secure, and maintainable Java workflow.\n",
+  "content_file": "lessons/14-packages-access-modifiers-guided-implementation.json",
+  "content_mm": "Packages & Access Modifiers: Guided implementation ကို Java 25 LTS နှင့်အတူ လေ့လာနိုင်ပါသည်။ a small, testable implementation using packages & access modifiers ကို type၊ error handling၊ testing၊ security နှင့် resource boundary များဖြင့် နားလည်ပါမည်။ Platform သည် untrusted Java code ကို မ run ပါ။",
+  "course_id": "e8ad4314-496a-426d-acb0-fa6b56b06996",
+  "course_slug": "java",
+  "description": "a small, testable implementation using packages & access modifiers",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "5cfa09b5-d8a1-4f2d-97d4-94745f0f1c29",
+  "module_id": "5d2e5a0d-5e3d-4722-894a-94d87ee5e3d9",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Java types, failure handling, tests, security, and resource ownership.",
+    "id": "9159e1c8-ab5d-426a-a2e9-123e076d7437",
+    "questions": [
+      {
+        "explanation": "Explicit boundaries make Java behavior reviewable.",
+        "id": "01c6d6fa-8839-4696-a338-552cb12568aa",
+        "options": [
+          "Types, inputs, errors, tests, and resource ownership",
+          "Only the class color",
+          "A credential in source code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing guided implementation?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Compilation proves syntax and type checks; tests, review, security, and operations need separate evidence.",
+        "id": "cac1df8e-b655-43ef-b41b-4d5681ebdb80",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful Java compile proves that a service is secure and production-ready.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "These patterns reduce injection risk and make resource ownership visible.",
+        "id": "cf74b118-60cd-4211-a1cf-8cc36c929831",
+        "options": [
+          "Prepared statements and try-with-resources",
+          "SQL string concatenation and leaked connections",
+          "Trust all external input"
+        ],
+        "position": 3,
+        "prompt": "Which practice is recommended for Java database code?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Clear boundaries and repeatable builds support reliable maintenance.",
+        "id": "43b2d083-ed34-459d-a078-d3aa2ebf388e",
+        "options": [
+          "Focused classes, tests, explicit errors, and a declared toolchain",
+          "Broad silent catches and hidden configuration",
+          "Ignoring dependency versions"
+        ],
+        "position": 4,
+        "prompt": "What improves maintainability?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Packages & Access Modifiers: Guided implementation knowledge check"
+  },
+  "slug": "14-packages-access-modifiers-guided-implementation",
+  "syntax_reference_ids": [],
+  "title": "Packages & Access Modifiers: Guided implementation",
+  "translation": {
+    "english_available": true,
+    "english_length": 3303,
+    "myanmar_available": true,
+    "myanmar_length": 297
+  }
+}

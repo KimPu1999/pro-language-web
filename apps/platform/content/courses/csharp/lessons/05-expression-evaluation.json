@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "using System;\n\nConsole.WriteLine(\"expression-evaluation ready\");",
+      "description": "Read-only C# example for a supported .NET SDK. Expected result: Typed .NET example",
+      "filename": "Program.cs",
+      "id": "03f4a6a9-efc4-4dfa-8f89-92561505371b",
+      "language": "csharp",
+      "lesson_id": "8e59bd8c-b394-40d3-beff-42238ccd9252",
+      "position": 1,
+      "title": "Expression Evaluation primary C# example"
+    },
+    {
+      "code": "string? value = null;\nConsole.WriteLine(value ?? \"safe default\");",
+      "description": "Read-only C# example for a supported .NET SDK. Expected result: safe default",
+      "filename": "Program.cs",
+      "id": "9f430696-125b-4144-9aa5-45be3446c35f",
+      "language": "csharp",
+      "lesson_id": "8e59bd8c-b394-40d3-beff-42238ccd9252",
+      "position": 2,
+      "title": "Expression Evaluation nullable check"
+    },
+    {
+      "code": "using System.Threading.Tasks;\nawait Task.CompletedTask;\nConsole.WriteLine(\"async boundary ready\");",
+      "description": "Read-only C# example for a supported .NET SDK. Expected result: async boundary ready",
+      "filename": "Program.cs",
+      "id": "a1023c29-7296-4fb9-ab5c-9815bac33e61",
+      "language": "csharp",
+      "lesson_id": "8e59bd8c-b394-40d3-beff-42238ccd9252",
+      "position": 3,
+      "title": "Expression Evaluation async boundary"
+    }
+  ],
+  "content_en": "Introduction\nExpression Evaluation introduces safe calculations; the core C# or .NET concept and its type or runtime boundary using modern C# and a supported .NET SDK.\n\nLearning objectives\n- Explain safe calculations; the core C# or .NET concept and its type or runtime boundary and identify its compile-time or runtime boundary.\n- Read and write C# with nullable awareness, explicit contracts, and safe failures.\n- Connect the example to APIs, databases, testing, security, and deployment choices.\n\nPrerequisites\nComplete Module 4 and the preceding C# lesson.\n\nChosen compatibility\nUse a supported .NET SDK documented by the project, enable nullable analysis and analyzers, and declare the target framework in the .csproj. Verify the exact SDK, ASP.NET Core, EF Core, and database-provider versions before running framework examples.\n\nDetailed theory\nFor Expression Evaluation, the core C# or .NET concept and its type or runtime boundary. Begin with a typed contract and identify what the compiler can prove versus what runtime input can violate. Use the smallest .NET API that fits, add diagnostics and tests, and document SDK, target framework, package, database, and deployment compatibility.\n\nC# syntax\nType name = value;\nif (condition) { /* guarded operation */ }\n\nWorking code example\n```csharp\nusing System;\n\nConsole.WriteLine(\"expression-evaluation ready\");\n```\n\nExpected output\nRun the example with `dotnet run` in a local project using the documented SDK. The shown input produces deterministic output.\n\nLine-by-line explanation\nThe using directive or project context supplies APIs. Declarations establish compile-time types. The central statement performs one focused operation, and the final statement exposes a result. Read compiler diagnostics from the first reported line before changing unrelated code.\n\nCompiler error explanation\nCommon diagnostics include assigning a value of the wrong type, possible null dereference, missing namespace/reference, and invalid overload arguments. Fix the underlying contract or guard instead of suppressing the warning globally.\n\nCommon mistakes\n- Running a project with an unsupported SDK or target framework.\n- Disabling nullable warnings instead of handling a possible null.\n- Blocking on async work with .Result or .Wait in server code.\n- Building SQL by concatenation or logging secrets and tokens.\n\nBest practices\nEnable nullable reference types, use analyzers, prefer immutable records where appropriate, validate external input, use parameterized SQL, dispose resources with using, add cancellation and timeouts, test behavior, and document runtime compatibility.\n\nSecurity considerations\nNever execute arbitrary C# inside FastAPI workers. A runner must isolate processes, network, filesystem, CPU, memory, output, concurrency, and cleanup. Enforce authentication and authorization server-side and keep secrets outside source code.\n\nPractice exercises\n- Easy: reproduce the example and introduce one intentional compiler error.\n- Medium: fix it without suppressing the diagnostic.\n- Challenge: add validation, cancellation, or a database boundary appropriate to the topic.\nHints: identify what the compiler proves, what runtime input can violate, and where the boundary should validate.\nGuided solution: run `dotnet build`, fix the first diagnostic, then add a focused test for the failure case.\n\nQuiz\n1. What should be enabled for null analysis? Nullable reference types.\n2. True or false: the client may decide whether a server request is authorized. False.\n3. Which SQL approach is recommended? Parameterized commands.\n4. What must a code runner isolate? Process, network, filesystem, and resources.\n\nSummary\nYou can now explain safe calculations; the core C# or .NET concept and its type or runtime boundary, interpret C# diagnostics, and separate compile-time checks from runtime validation.\n\nNext lesson\nExpression Evaluation: Implementation Pattern\n",
+  "content_file": "lessons/05-expression-evaluation.json",
+  "content_mm": "Expression Evaluation ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nExpression Evaluation ၏ Foundation တွင် safe calculations ကို typed contract၊ runtime validation၊ testing၊ security နှင့် deployment အမြင်ဖြင့် လေ့လာပါမည်။\n\n```csharp\nusing System;\n\nConsole.WriteLine(\"expression-evaluation ready\");\n```",
+  "course_id": "f325565d-0623-4dc8-8b3a-48950f3fb559",
+  "course_slug": "csharp",
+  "description": "For Expression Evaluation, the core C# or .NET concept and its type or runtime boundary. Begin with a typed contract and identify what the compiler can prove versus what runtime input can violate. Use the smallest .NET API that fits, add diagnostics and tests, and document SDK, target framework, package, database, and deployment compatibility.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "8e59bd8c-b394-40d3-beff-42238ccd9252",
+  "module_id": "85d95f63-95ff-4d75-8361-2de96150d165",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the C# and security explanations, then retry missed concepts.",
+    "id": "eb228a94-3949-4db9-a12e-783a0dffc9f0",
+    "questions": [
+      {
+        "explanation": "Compiler analysis is useful when contracts and runtime validation are both respected.",
+        "id": "97422226-cd3c-4086-b44a-f8c7d0b8cd69",
+        "options": [
+          "Nullable analysis and explicit contracts",
+          "Suppressing all warnings",
+          "Trusting client flags"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports safe calculations; the core C# or .NET concept and its type or runtime boundary?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Blocking can cause poor throughput and deadlocks; await asynchronously with cancellation.",
+        "id": "51863945-4a61-4201-a811-1b39aed631a7",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: async server code should block on .Result by default.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Parameters keep values separate from SQL instructions.",
+        "id": "ce96767b-d222-4bce-95fd-8ed10b21ada5",
+        "options": [
+          "Parameterized commands",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Declared compatibility makes builds repeatable.",
+        "id": "5e6d3970-2746-4607-ad9a-9c25e30d98a5",
+        "options": [
+          "SDK and package compatibility",
+          "Only a logo",
+          "No version information"
+        ],
+        "position": 4,
+        "prompt": "What should be documented for framework lessons?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Expression Evaluation knowledge check"
+  },
+  "slug": "05-expression-evaluation",
+  "syntax_reference_ids": [],
+  "title": "Expression Evaluation",
+  "translation": {
+    "english_available": true,
+    "english_length": 3918,
+    "myanmar_available": true,
+    "myanmar_length": 303
+  }
+}

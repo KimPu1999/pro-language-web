@@ -1,0 +1,197 @@
+{
+  "code_examples": [
+    {
+      "code": "from pathlib import Path\n\nproject_root = Path(\"student_toolkit\")\nprint(project_root.name)",
+      "description": "Expected output: student_toolkit\n\nDjango settings, uploads, and management commands benefit from explicit path handling.",
+      "filename": "lesson-04.py",
+      "id": "084e56a6-1530-45df-8bdd-cfa9e0e18bb8",
+      "language": "python",
+      "lesson_id": "69afe282-1436-4426-aa18-2f7d1a8d6702",
+      "position": 1,
+      "title": "Import the standard library"
+    },
+    {
+      "code": "# grades.py\ndef passed(score: int) -> bool:\n    return score >= 60\n\n# main.py\nfrom grades import passed\nprint(passed(75))",
+      "description": "Expected output: True\n\nA Django app can place validation and service rules in modules instead of a large views.py.",
+      "filename": "lesson-04.py",
+      "id": "8bdf95c7-7aa9-49f5-af26-ba5c14a9a09b",
+      "language": "python",
+      "lesson_id": "69afe282-1436-4426-aa18-2f7d1a8d6702",
+      "position": 2,
+      "title": "Create a custom module"
+    },
+    {
+      "code": "# student_toolkit/__init__.py\n# student_toolkit/validators.py\ndef valid_age(age: int) -> bool:\n    return 0 < age < 130\n\n# main.py\nfrom student_toolkit.validators import valid_age\nprint(valid_age(20))",
+      "description": "Expected output: True\n\nPackages make a growing Django app easier to navigate and review.",
+      "filename": "lesson-04.py",
+      "id": "a2b6518b-89c9-4949-b969-1562e3b0ed91",
+      "language": "python",
+      "lesson_id": "69afe282-1436-4426-aa18-2f7d1a8d6702",
+      "position": 3,
+      "title": "Create a Python package"
+    },
+    {
+      "code": "# student_toolkit/services.py\ndef summary(name: str, score: int) -> str:\n    return f\"{name}: {score}\"\n\n# main.py\nfrom student_toolkit.services import summary\nprint(summary(\"Aye\", 88))",
+      "description": "Expected output: Aye: 88\n\nThe same service can be called by a Django view, a command, or a test.",
+      "filename": "lesson-04.py",
+      "id": "5bd68e6b-8f00-4804-b198-5a3277b8dfd8",
+      "language": "python",
+      "lesson_id": "69afe282-1436-4426-aa18-2f7d1a8d6702",
+      "position": 4,
+      "title": "Import student utilities"
+    },
+    {
+      "code": "# learning/services/enrollment.py\ndef can_enroll(age: int, capacity: int) -> bool:\n    return age >= 13 and capacity > 0\n\n# learning/views.py\nfrom learning.services.enrollment import can_enroll\nprint(can_enroll(20, 3))",
+      "description": "Expected output: True\n\nKeeping domain decisions in services makes authorization and tests more deliberate.",
+      "filename": "lesson-04.py",
+      "id": "f65bc364-2b8e-4c25-b0b1-bd9c7e96f664",
+      "language": "python",
+      "lesson_id": "69afe282-1436-4426-aa18-2f7d1a8d6702",
+      "position": 5,
+      "title": "Organize Django-ready service code"
+    }
+  ],
+  "content_en": "# Modules, Packages and Project Organization\n\nIntroduction\nOrganize Python code into importable modules and packages that keep Django apps maintainable and testable.\n\nLearning objectives\n- Explain module boundaries, packages, imports, dependency isolation, and Django app structure in your own words.\n- Build and inspect five executable Python examples.\n- Identify how the concept becomes a safe Django boundary.\n\nPrerequisites\nBasic Python syntax, a terminal, and the completed previous lesson. Run examples in an isolated temporary project; never execute learner code inside the live Learn-Coding application.\n\nDetailed theory\nA module is an importable Python file; a package is a directory that groups modules under one namespace. Explicit absolute imports are easy to read across an application, while relative imports are useful inside a cohesive package. Keep dependency direction intentional: views may call services, services may call repositories, and low-level utilities should not import the web layer. Virtual environments and requirements files isolate dependencies; they do not replace a clear code boundary. Django projects contain configuration, while apps contain cohesive domain code.\n\nCore concepts\nmodule boundaries, packages, imports, dependency isolation, and Django app structure. Values cross trust boundaries only after validation. Keep domain decisions in Python code and keep framework adapters thin.\n\nSyntax and usage\n```python\npackage/\n    __init__.py\n    services.py\nfrom package.services import function\nfrom .validators import validate\n```\n\nCode examples\n### Example 1: Import the standard library\n\n\"\n            f\"Introduction\nImport the standard library demonstrates one focused module boundaries, packages, imports, dependency isolation, and Django app structure idea.\n\n\"\n            f\"Input\nThe code imports Path from the standard library.\n\n\"\n            f\"Code\n```python\nfrom pathlib import Path\n\nproject_root = Path(\"student_toolkit\")\nprint(project_root.name)\n```\n\n\"\n            f\"Expected output\nstudent_toolkit\n\n\"\n            f\"Line-by-line explanation\nA Path object models a filesystem path without string concatenation. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nUsing import * and hiding dependencies.; Creating circular imports between services and views.\n\n\"\n            f\"Real-world relevance\nDjango settings, uploads, and management commands benefit from explicit path handling.\n### Example 2: Create a custom module\n\n\"\n            f\"Introduction\nCreate a custom module demonstrates one focused module boundaries, packages, imports, dependency isolation, and Django app structure idea.\n\n\"\n            f\"Input\nmain.py imports passed from the sibling grades.py module.\n\n\"\n            f\"Code\n```python\n# grades.py\ndef passed(score: int) -> bool:\n    return score >= 60\n\n# main.py\nfrom grades import passed\nprint(passed(75))\n```\n\n\"\n            f\"Expected output\nTrue\n\n\"\n            f\"Line-by-line explanation\nThe module owns one reusable domain rule. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nUsing import * and hiding dependencies.; Creating circular imports between services and views.\n\n\"\n            f\"Real-world relevance\nA Django app can place validation and service rules in modules instead of a large views.py.\n### Example 3: Create a Python package\n\n\"\n            f\"Introduction\nCreate a Python package demonstrates one focused module boundaries, packages, imports, dependency isolation, and Django app structure idea.\n\n\"\n            f\"Input\nThe package directory contains __init__.py and validators.py.\n\n\"\n            f\"Code\n```python\n# student_toolkit/__init__.py\n# student_toolkit/validators.py\ndef valid_age(age: int) -> bool:\n    return 0 < age < 130\n\n# main.py\nfrom student_toolkit.validators import valid_age\nprint(valid_age(20))\n```\n\n\"\n            f\"Expected output\nTrue\n\n\"\n            f\"Line-by-line explanation\nThe dotted import resolves a module inside the package namespace. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nUsing import * and hiding dependencies.; Creating circular imports between services and views.\n\n\"\n            f\"Real-world relevance\nPackages make a growing Django app easier to navigate and review.\n### Example 4: Import student utilities\n\n\"\n            f\"Introduction\nImport student utilities demonstrates one focused module boundaries, packages, imports, dependency isolation, and Django app structure idea.\n\n\"\n            f\"Input\nmain.py calls the explicitly imported service function.\n\n\"\n            f\"Code\n```python\n# student_toolkit/services.py\ndef summary(name: str, score: int) -> str:\n    return f\"{name}: {score}\"\n\n# main.py\nfrom student_toolkit.services import summary\nprint(summary(\"Aye\", 88))\n```\n\n\"\n            f\"Expected output\nAye: 88\n\n\"\n            f\"Line-by-line explanation\nThe service exposes a small contract and does not know about the CLI or web layer. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nUsing import * and hiding dependencies.; Creating circular imports between services and views.\n\n\"\n            f\"Real-world relevance\nThe same service can be called by a Django view, a command, or a test.\n### Example 5: Organize Django-ready service code\n\n\"\n            f\"Introduction\nOrganize Django-ready service code demonstrates one focused module boundaries, packages, imports, dependency isolation, and Django app structure idea.\n\n\"\n            f\"Input\nThe view imports a service from a focused subpackage.\n\n\"\n            f\"Code\n```python\n# learning/services/enrollment.py\ndef can_enroll(age: int, capacity: int) -> bool:\n    return age >= 13 and capacity > 0\n\n# learning/views.py\nfrom learning.services.enrollment import can_enroll\nprint(can_enroll(20, 3))\n```\n\n\"\n            f\"Expected output\nTrue\n\n\"\n            f\"Line-by-line explanation\nThe service has no request or database dependency in this small example. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nUsing import * and hiding dependencies.; Creating circular imports between services and views.\n\n\"\n            f\"Real-world relevance\nKeeping domain decisions in services makes authorization and tests more deliberate.\n\nCommon mistakes\n- Using import * and hiding dependencies.\n- Creating circular imports between services and views.\n- Putting unrelated domains in one giant module.\n- Assuming a virtual environment fixes poor package design.\n\nBest practices\nUse explicit imports, cohesive modules, one-direction dependencies, package-level tests, and a documented project tree.\n\nPractical exercises\n1. Create a grades.py module.\n2. Build a student_toolkit package with validators and services.\n3. Move repeated functions out of main.py.\n4. Fix an intentional circular import by reversing the dependency direction.\n5. Write package tests and document each module's public functions.\n\nHomework\nStudent Management Package Architecture: deliver the requested student_toolkit tree with imports, validators, services, storage boundary, tests, and a short dependency diagram.\n\nKnowledge quiz\nAnswer the lesson quiz after running the examples. Explain the reason for each answer instead of memorizing a keyword.\n\nLesson summary\nGood package boundaries make Django code easier to import, test, review, and change without circular dependencies.\n\nFurther learning\nRead the official Python documentation for the relevant language feature and the Django documentation for the integration boundary. Continue with the next lesson only after the exercises and tests pass.",
+  "content_file": "lessons/02-modules-packages-and-project-organization.json",
+  "content_mm": "# Modules, Packages and Project Organization\n\nမိတ်ဆက်\nOrganize Python code into importable modules and packages that keep Django apps maintainable and testable. ကို Python နှင့် Django ဆက်စပ်အသုံးပြုနိုင်အောင် လေ့လာမည်။\n\nသင်ယူပြီးနောက် လုပ်နိုင်ရမည့်အရာများ\n- module boundaries, packages, imports, dependency isolation, and Django app structure ကို ကိုယ်ပိုင်စကားဖြင့် ရှင်းပြနိုင်ရန်။\n- Python example ငါးခုကို isolated environment တွင် run/test လုပ်နိုင်ရန်။\n- Concept ကို Django boundary အဖြစ် လုံခြုံစွာ ချိတ်ဆက်နိုင်ရန်။\n\nလိုအပ်ချက်\nPython syntax အခြေခံ၊ terminal အသုံးပြုနိုင်မှုနှင့် ယခင် lesson ပြီးမြောက်မှု လိုအပ်သည်။ Example များကို temporary project ထဲတွင်သာ run ပါ။ Live Learn-Coding application ထဲတွင် learner code မ run ပါနှင့်။\n\nအသေးစိတ်သီအိုရီ\nModule သည် import လုပ်နိုင်သော Python file ဖြစ်ပြီး package သည် module များကို namespace တစ်ခုအောက်တွင် စုစည်းထားသော directory ဖြစ်သည်။ Application အတွင်း absolute import သည် ဖတ်ရလွယ်ပြီး package အတွင်း cohesive code ကို relative import ဖြင့် ချိတ်နိုင်သည်။ View က service ကို ခေါ်ပြီး service က repository ကို ခေါ်သည့် dependency direction ကို ထိန်းပါ။ Virtual environment နှင့် requirements file သည် dependency isolation အတွက်ဖြစ်ပြီး code boundary ကို အစားမထိုးပါ။\n\nအဓိကအယူအဆများ\nmodule boundaries, packages, imports, dependency isolation, and Django app structure ကို နားလည်ပြီး user input သို့မဟုတ် file data များကို trust boundary တွင် validate လုပ်ပါ။ Business rule များကို Python code ထဲတွင်ထားပြီး framework adapter ကို သေးငယ်စွာထားပါ။\n\nSyntax နှင့် အသုံးပြုပုံ\n```python\npackage/\n    __init__.py\n    services.py\nfrom package.services import function\nfrom .validators import validate\n```\n\nCode ဥပမာများ\n### ဥပမာ 1: Import the standard library\n\n\"\n            f\"မိတ်ဆက်\nStandard library ထဲမှ pathlib.Path ကို import လုပ်ပြီး project folder name ဖတ်သည်။\n\n\"\n            f\"Input\nThe code imports Path from the standard library.\n\n\"\n            f\"Code\n```python\nfrom pathlib import Path\n\nproject_root = Path(\"student_toolkit\")\nprint(project_root.name)\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\nstudent_toolkit\n\n\"\n            f\"ရှင်းလင်းချက်\nStandard library ထဲမှ pathlib.Path ကို import လုပ်ပြီး project folder name ဖတ်သည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nimport * သုံးပြီး dependency မမြင်ရခြင်း။; Service နှင့် view အချင်းချင်း circular import ဖြစ်ခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nDjango settings နှင့် upload path များတွင် path handling ကို ရှင်းလင်းစေသည်.\n### ဥပမာ 2: Create a custom module\n\n\"\n            f\"မိတ်ဆက်\ngrades.py မှ passed function ကို main.py က import လုပ်သည်။\n\n\"\n            f\"Input\nmain.py imports passed from the sibling grades.py module.\n\n\"\n            f\"Code\n```python\n# grades.py\ndef passed(score: int) -> bool:\n    return score >= 60\n\n# main.py\nfrom grades import passed\nprint(passed(75))\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\nTrue\n\n\"\n            f\"ရှင်းလင်းချက်\ngrades.py မှ passed function ကို main.py က import လုပ်သည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nimport * သုံးပြီး dependency မမြင်ရခြင်း။; Service နှင့် view အချင်းချင်း circular import ဖြစ်ခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nDjango app တွင် validation နှင့် service rule များကို views.py ကြီးထဲမထည့်ဘဲ module ခွဲနိုင်သည်.\n### ဥပမာ 3: Create a Python package\n\n\"\n            f\"မိတ်ဆက်\nPackage directory ထဲတွင် __init__.py နှင့် validators.py ထားပြီး dotted import သုံးသည်။\n\n\"\n            f\"Input\nThe package directory contains __init__.py and validators.py.\n\n\"\n            f\"Code\n```python\n# student_toolkit/__init__.py\n# student_toolkit/validators.py\ndef valid_age(age: int) -> bool:\n    return 0 < age < 130\n\n# main.py\nfrom student_toolkit.validators import valid_age\nprint(valid_age(20))\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\nTrue\n\n\"\n            f\"ရှင်းလင်းချက်\nPackage directory ထဲတွင် __init__.py နှင့် validators.py ထားပြီး dotted import သုံးသည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nimport * သုံးပြီး dependency မမြင်ရခြင်း။; Service နှင့် view အချင်းချင်း circular import ဖြစ်ခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nDjango app ကြီးလာသောအခါ package ခွဲခြင်းဖြင့် စီမံရန်လွယ်သည်.\n### ဥပမာ 4: Import student utilities\n\n\"\n            f\"မိတ်ဆက်\nService function သည် CLI/web layer ကို မသိဘဲ summary ပြန်ပေးပြီး main.py က ခေါ်သည်။\n\n\"\n            f\"Input\nmain.py calls the explicitly imported service function.\n\n\"\n            f\"Code\n```python\n# student_toolkit/services.py\ndef summary(name: str, score: int) -> str:\n    return f\"{name}: {score}\"\n\n# main.py\nfrom student_toolkit.services import summary\nprint(summary(\"Aye\", 88))\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\nAye: 88\n\n\"\n            f\"ရှင်းလင်းချက်\nService function သည် CLI/web layer ကို မသိဘဲ summary ပြန်ပေးပြီး main.py က ခေါ်သည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nimport * သုံးပြီး dependency မမြင်ရခြင်း။; Service နှင့် view အချင်းချင်း circular import ဖြစ်ခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nDjango view၊ command နှင့် test သုံးခုလုံးမှ ပြန်သုံးနိုင်သည်.\n### ဥပမာ 5: Organize Django-ready service code\n\n\"\n            f\"မိတ်ဆက်\nDjango app ထဲတွင် enrollment service ကို subpackage ခွဲပြီး view က import လုပ်သည်။\n\n\"\n            f\"Input\nThe view imports a service from a focused subpackage.\n\n\"\n            f\"Code\n```python\n# learning/services/enrollment.py\ndef can_enroll(age: int, capacity: int) -> bool:\n    return age >= 13 and capacity > 0\n\n# learning/views.py\nfrom learning.services.enrollment import can_enroll\nprint(can_enroll(20, 3))\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\nTrue\n\n\"\n            f\"ရှင်းလင်းချက်\nDjango app ထဲတွင် enrollment service ကို subpackage ခွဲပြီး view က import လုပ်သည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nimport * သုံးပြီး dependency မမြင်ရခြင်း။; Service နှင့် view အချင်းချင်း circular import ဖြစ်ခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nDomain decision ကို service ထဲထားခြင်းဖြင့် authorization နှင့် test ပိုရှင်းသည်.\n\nတွေ့ရများသောအမှားများ\n- import * သုံးပြီး dependency မမြင်ရခြင်း။\n- Service နှင့် view အချင်းချင်း circular import ဖြစ်ခြင်း။\n- မဆိုင်သော domain များကို module ကြီးတစ်ခုထဲ ထည့်ခြင်း။\n- Virtual environment ရှိရုံဖြင့် package design ကောင်းမည်ဟု ယူဆခြင်း။\n\nအကောင်းဆုံးနည်းလမ်းများ\nExplicit import၊ cohesive module၊ direction တစ်ဖက်တည်းသော dependency၊ package-level test နှင့် ရှင်းလင်းသော project tree ကို သုံးပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းများ\n၁။ grades.py module တည်ဆောက်ပါ။\n၂။ validators နှင့် services ပါသော student_toolkit package တည်ဆောက်ပါ။\n၃။ main.py ထဲက ထပ်နေသော function များကို ရွှေ့ပါ။\n၄။ Circular import တစ်ခုကို dependency direction ပြန်စီပြီး ပြင်ပါ။\n၅။ Package test များရေးပြီး module တစ်ခုစီ၏ public function များကို မှတ်တမ်းတင်ပါ။\n\nအိမ်စာ\nStudent Management Package Architecture တည်ဆောက်ပါ။ student_toolkit tree၊ import၊ validator၊ service၊ storage boundary နှင့် test များပါစေ။ Dependency diagram တိုတောင်းတစ်ခု ထည့်ပါ။\n\nအသိပညာစစ်ဆေးမှု\nExample များကို run ပြီး lesson quiz ကို ဖြေပါ။ အဖြေကို မှတ်မိရုံမဟုတ်ဘဲ အကြောင်းရင်းကို ရှင်းပြပါ။\n\nLesson အနှစ်ချုပ်\nကောင်းမွန်သော package boundary များသည် Django code ကို import၊ test၊ review နှင့် ပြင်ဆင်ရန် လွယ်ကူစေပြီး circular dependency ကို လျှော့ချပေးသည်။\n\nဆက်လက်လေ့လာရန်\nသက်ဆိုင်ရာ Python official documentation နှင့် Django integration documentation ကို project version နှင့် ကိုက်ညီအောင် ဖတ်ပါ။ Exercise နှင့် test များ အောင်မြင်ပြီးမှ နောက် lesson သို့ ဆက်ပါ။",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "Organize Python code into importable modules and packages that keep Django apps maintainable and testable.",
+  "duration_minutes": 60,
+  "exercises": [
+    {
+      "description_en": "1. Create a grades.py module.\n2. Build a student_toolkit package with validators and services.\n3. Move repeated functions out of main.py.\n4. Fix an intentional circular import by reversing the dependency direction.\n5. Write package tests and document each module's public functions.",
+      "description_mm": "၁။ grades.py module တည်ဆောက်ပါ။\n၂။ validators နှင့် services ပါသော student_toolkit package တည်ဆောက်ပါ။\n၃။ main.py ထဲက ထပ်နေသော function များကို ရွှေ့ပါ။\n၄။ Circular import တစ်ခုကို dependency direction ပြန်စီပြီး ပြင်ပါ။\n၅။ Package test များရေးပြီး module တစ်ခုစီ၏ public function များကို မှတ်တမ်းတင်ပါ။",
+      "difficulty": "intermediate",
+      "id": "e3a10647-1f36-4ae7-88d6-3bf39df99d0e",
+      "language": "python",
+      "lesson_id": "69afe282-1436-4426-aa18-2f7d1a8d6702",
+      "slug": "django-python-foundations-4-practice",
+      "starter_code": "# Implement the exercise in an isolated project.\n",
+      "tests": [],
+      "title": "Modules, Packages and Project Organization practice"
+    }
+  ],
+  "id": "69afe282-1436-4426-aa18-2f7d1a8d6702",
+  "module_id": "1378d755-6f72-492b-aaaa-f857a26e1ea6",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the examples and explain each boundary before retrying.",
+    "id": "453686c9-b137-4dee-9727-d9f1f0627690",
+    "questions": [
+      {
+        "explanation": "Packages organize importable modules.",
+        "id": "cb5cf9a1-9fe5-4766-b63b-17586949bb6d",
+        "options": [
+          "A namespace grouping modules",
+          "A database backup",
+          "A template block",
+          "A HTTP status"
+        ],
+        "position": 1,
+        "prompt": "What is a package?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Explicit imports improve reviewability.",
+        "id": "fa0740a8-5617-49d0-8559-0f6f446899d8",
+        "options": [
+          "They make dependencies visible",
+          "They disable tests",
+          "They create a database",
+          "They hide all names"
+        ],
+        "position": 2,
+        "prompt": "Why use explicit imports?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Circular imports arise from dependency cycles.",
+        "id": "693fb179-8408-4909-9b5b-9b1966bd7a1f",
+        "options": [
+          "Two modules importing each other during initialization",
+          "A list comprehension",
+          "A CSS file",
+          "A database index"
+        ],
+        "position": 3,
+        "prompt": "What commonly causes a circular import?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Environment isolation and code organization solve different problems.",
+        "id": "861ecba8-2474-422b-9396-9f3d9b0e1506",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 4,
+        "prompt": "True or false: a virtual environment replaces package design.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Services provide a testable domain boundary.",
+        "id": "9406950c-5e98-4779-8b32-a4b469461dc1",
+        "options": [
+          "A focused service module",
+          "Only in a template",
+          "A browser cookie",
+          "A migration filename"
+        ],
+        "position": 5,
+        "prompt": "Where should a Django app's domain service live?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "__init__.py establishes package initialization in the conventional layout.",
+        "id": "9126d2d5-1961-4233-9a8e-69eb8510c620",
+        "options": [
+          "__init__.py",
+          "README.css",
+          "manage.lock",
+          "route.json"
+        ],
+        "position": 6,
+        "prompt": "What file commonly marks a traditional package?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Dependencies should point toward stable lower-level code.",
+        "id": "24af0215-df97-4d58-a89b-443c4a97c667",
+        "options": [
+          "The web layer when it creates a dependency cycle",
+          "The standard library",
+          "Their own types",
+          "A test module"
+        ],
+        "position": 7,
+        "prompt": "What should low-level utilities avoid importing?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Dependency files record packages and compatible versions.",
+        "id": "51e22b69-9041-44de-aa90-e7fa8b374d7c",
+        "options": [
+          "Project dependencies",
+          "Student grades",
+          "URL routes",
+          "HTML headings"
+        ],
+        "position": 8,
+        "prompt": "What does requirements.txt primarily describe?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Modules, Packages and Project Organization knowledge check"
+  },
+  "slug": "02-modules-packages-and-project-organization",
+  "syntax_reference_ids": [],
+  "title": "Modules, Packages and Project Organization",
+  "translation": {
+    "english_available": true,
+    "english_length": 8057,
+    "myanmar_available": true,
+    "myanmar_length": 7789
+  }
+}

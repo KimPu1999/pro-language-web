@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "def solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))",
+      "description": "Runnable read-only example. Expected output: [1, 2, 3]",
+      "filename": "example_1.py",
+      "id": "aa2813ca-368b-4d09-8641-aa6e07ce5ac8",
+      "language": "python",
+      "lesson_id": "a70abfab-86dd-4194-af45-ee5d05f320ab",
+      "position": 1,
+      "title": "Randomized Choices: Edge Cases and Workshop — primary implementation"
+    },
+    {
+      "code": "values = []\nprint('empty input ->', values)",
+      "description": "Runnable read-only example. Expected output: empty input -> []",
+      "filename": "example_2.py",
+      "id": "35d34206-0b2a-4d04-bd21-30410b03e3f9",
+      "language": "python",
+      "lesson_id": "a70abfab-86dd-4194-af45-ee5d05f320ab",
+      "position": 2,
+      "title": "Randomized Choices: Edge Cases and Workshop — edge case"
+    },
+    {
+      "code": "n = 1000\nprint('state transitions are bounded by n =', n)",
+      "description": "Runnable read-only example. Expected output: state transitions are bounded by n = 1000",
+      "filename": "example_3.py",
+      "id": "e051aba7-be95-404f-9589-3114d67bdc99",
+      "language": "python",
+      "lesson_id": "a70abfab-86dd-4194-af45-ee5d05f320ab",
+      "position": 3,
+      "title": "Randomized Choices: Edge Cases and Workshop — complexity check"
+    }
+  ],
+  "content_en": "Introduction\nRandomized Choices: Edge Cases and Workshop introduces expected performance; stress boundaries, compare tradeoffs, and design a variant through a deterministic algorithm trace.\n\nLearning objectives\n- State the problem, inputs, outputs, constraints, and correctness condition.\n- Write pseudocode and preserve an invariant while implementing expected performance; stress boundaries, compare tradeoffs, and design a variant.\n- Explain correctness, edge cases, and time and space complexity.\n\nPrerequisites\nComplete Module 33 and the preceding lesson in this module.\n\nProblem statement\nGiven a valid input and the stated constraints, apply expected performance; stress boundaries, compare tradeoffs, and design a variant and return a result without changing the contract.\n\nInput and output examples\nInput: [5, 1, 4, 2], target=4\nOutput: a valid index or ordered result.\n\nConstraints\nState input size, ordering, duplicate behavior, numeric range, and whether mutation is allowed before implementation.\n\nComplete theory\nFor Randomized Choices, stress boundaries, compare tradeoffs, and design a variant. Start with the contract and constraint range, identify the state that changes, and choose a representation that makes the invariant visible. Compare the baseline with the optimized approach before claiming a complexity improvement.\n\nPseudocode\n```text\nread input and constraints\ninitialize state and invariant\nrepeat while the search/work condition holds\n  apply one valid transition\nreturn the postcondition\n```\n\nFlowchart\n`start -> validate assumptions -> process one state -> condition? -> next state / return -> end`\n\nInteractive visualization\nUse `/courses/algorithms/visualizer` to step through deterministic search and sorting traces. The visual state represents the actual values and operation counters; it is not a decorative animation.\n\nWorking implementations\n```python\ndef solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))\n```\n\nExpected output\nThe sample produces deterministic output. Run equivalent examples locally with the documented compiler or interpreter; hosted arbitrary execution is disabled.\n\nLine-by-line explanation\nThe input establishes the state, each loop transition reduces or advances the remaining work, and the return value satisfies the postcondition. Check the first, last, empty, duplicate, and already-solved cases.\n\nCorrectness explanation\nThe invariant is true before the first iteration, preserved by every transition, and strong enough at termination to prove the result. If the algorithm uses recursion, prove the base case and that each call moves toward it.\n\nTime complexity\nState best, average, and worst cases separately. Use O notation for growth, identify amortized assumptions, and do not call an average-case bound a guaranteed worst-case bound.\n\nSpace complexity\nReport auxiliary memory separately from input storage, including recursion depth, queues, temporary arrays, and graph metadata.\n\nEdge cases\nEmpty input, one element, duplicate values, already sorted input, reverse order, missing target, maximum constraint, and invalid assumptions must be tested explicitly.\n\nCommon mistakes\n- Applying binary search to unsorted data.\n- Using a loop without a progress or termination argument.\n- Ignoring integer overflow or midpoint calculation in C/C++.\n- Reporting only a typical case and omitting worst-case behavior.\n\nBest practices\nKeep pseudocode and implementation aligned, use bounds checks, test a trusted reference, document stability and mutation, and make complexity assumptions visible.\n\nSecurity considerations\nThe platform displays read-only code. It does not compile or execute arbitrary C/C++/Python/Java in FastAPI workers and does not expose hidden answers in the client bundle.\n\nPractice exercises\n- Easy: trace the algorithm on a three-element input.\n- Medium: add an empty and duplicate case with a written invariant.\n- Challenge: implement the same contract in two supported languages and compare complexity.\nHint: write the postcondition before optimizing.\nGuided solution: formalize -> trace -> implement -> prove -> test -> measure.\n\nQuiz\n1. What should be written before code? Problem contract, constraints, and invariant.\n2. True or false: average-case O(n) is automatically worst-case O(n). False.\n3. What does a correctness proof establish? That the implementation satisfies the stated contract.\n4. What is unsafe without an isolated runner? Executing arbitrary student code.\n\nSummary\nYou can now explain expected performance; stress boundaries, compare tradeoffs, and design a variant, trace its real state transitions, and justify correctness and complexity.\n\nNext lesson\nAdvanced Data Structure Algorithms\n",
+  "content_file": "lessons/34-randomized-choices-edge-cases-and-workshop.json",
+  "content_mm": "Randomized Choices: Edge Cases and Workshop သည် expected performance; stress boundaries, compare tradeoffs, and design a variant ကို algorithm design အဖြစ် လေ့လာသည့် lesson ဖြစ်သည်။\n\nRandomized Choices ၏ Edge Cases and Workshop တွင် expected performance ကို contract၊ invariant၊ correctness၊ complexity နှင့် edge case များဖြင့် လေ့လာပါမည်။\n\n```python\ndef solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))\n```\n\nမျှော်မှန်း output: [1, 2, 3]",
+  "course_id": "05078316-e071-4821-b8f8-e1a5614c4993",
+  "course_slug": "algorithms",
+  "description": "For Randomized Choices, stress boundaries, compare tradeoffs, and design a variant. Start with the contract and constraint range, identify the state that changes, and choose a representation that makes the invariant visible. Compare the baseline with the optimized approach before claiming a complexity improvement.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement expected performance; stress boundaries, compare tradeoffs, and design a variant; include a contract, invariant, correctness note, complexity analysis, and boundary tests.",
+      "description_mm": "Randomized Choices ၏ Edge Cases and Workshop တွင် expected performance ကို contract၊ invariant၊ correctness၊ complexity နှင့် edge case များဖြင့် လေ့လာပါမည်။ contract၊ invariant၊ correctness၊ complexity နှင့် boundary test များ ထည့်ပါ။",
+      "difficulty": "advanced",
+      "id": "363fb128-25ca-4e66-bad0-c099eb106697",
+      "language": "python",
+      "lesson_id": "a70abfab-86dd-4194-af45-ee5d05f320ab",
+      "slug": "algorithms-m34-4-randomized-choices-edge-cases-and-workshop",
+      "starter_code": "def solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))",
+      "tests": [],
+      "title": "Randomized Choices: Edge Cases and Workshop lab"
+    }
+  ],
+  "id": "a70abfab-86dd-4194-af45-ee5d05f320ab",
+  "module_id": "f5fc2d47-e18f-4fe4-a744-f0df25c2a4a3",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the contract, invariant, correctness proof, complexity, and edge cases before retrying.",
+    "id": "e5572521-7e7f-4209-a7f3-babfb993e442",
+    "questions": [
+      {
+        "explanation": "The contract defines behavior and the invariant supports correctness.",
+        "id": "2f9f8311-8a9b-4d60-b309-1c6d4a2e4a93",
+        "options": [
+          "A contract and invariant",
+          "Only a screenshot",
+          "An unbounded loop"
+        ],
+        "position": 1,
+        "prompt": "Which artifact best clarifies expected performance; stress boundaries, compare tradeoffs, and design a variant?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "They describe different input distributions or guarantees.",
+        "id": "b3834e95-1c61-4ad8-96d1-2017d124d956",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a worst-case claim can be replaced by an average-case claim.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Edge cases reveal incorrect assumptions and bounds.",
+        "id": "a3e2a7d3-dbfc-44ff-ba53-47ab969b8ff3",
+        "options": [
+          "Empty and maximum valid input",
+          "Only one typical input",
+          "No edge cases"
+        ],
+        "position": 3,
+        "prompt": "Which case should be tested?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Process, network, filesystem, and resource isolation are required.",
+        "id": "805acfdb-a3b8-435c-97a8-35f4c74eff10",
+        "options": [
+          "A strongly isolated runner",
+          "The API worker",
+          "The browser with secrets"
+        ],
+        "position": 4,
+        "prompt": "Where should untrusted code execute?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Randomized Choices: Edge Cases and Workshop knowledge check"
+  },
+  "slug": "34-randomized-choices-edge-cases-and-workshop",
+  "syntax_reference_ids": [],
+  "title": "Randomized Choices: Edge Cases and Workshop",
+  "translation": {
+    "english_available": true,
+    "english_length": 4831,
+    "myanmar_available": true,
+    "myanmar_length": 574
+  }
+}

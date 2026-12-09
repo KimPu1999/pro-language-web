@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "SET cache:course:42:title \"Redis\" EX 300\nTTL cache:course:42:title\nGET cache:course:42:title",
+      "description": "Safe Redis example with synthetic namespaced data; the Academy does not execute student commands.",
+      "filename": "commands.redis",
+      "id": "8afc97be-2659-4413-8da4-027f2f3fd95f",
+      "language": "redis",
+      "lesson_id": "dbaebfdc-bfe4-46c6-834b-5f8928583a43",
+      "position": 1,
+      "title": "Redis Hashes: Professional Redis project — redis example"
+    },
+    {
+      "code": "Verify key namespace, data type, value/stream reply, TTL, payload bound, ACL, memory, monitoring, and recovery evidence.",
+      "description": "Safe Redis example with synthetic namespaced data; the Academy does not execute student commands.",
+      "filename": "verification.txt",
+      "id": "a8c45c29-c48d-441d-8f07-1a6cd47877c6",
+      "language": "text",
+      "lesson_id": "dbaebfdc-bfe4-46c6-834b-5f8928583a43",
+      "position": 2,
+      "title": "Redis Hashes: Professional Redis project — text example"
+    }
+  ],
+  "content_en": "# Redis Hashes: Professional Redis project\n\n## Introduction\nThis lesson develops a production-minded Redis project applying redis hashes through a safe, bounded Redis workflow.\n\n## Learning objectives\n- Explain the Redis data structure, command, cache, or operational boundary involved.\n- Choose a key namespace, type, TTL, memory limit, and failure behavior explicitly.\n- Verify replies, security, persistence, performance, and recovery evidence.\n\n## Prerequisites\nComplete Module 1 and earlier Redis lessons. Use the Academy simulator or a disposable local instance with synthetic data only.\n\n## Detailed theory\nA production-minded redis project applying is reliable only when key ownership, data type, command semantics, TTL, size limits, authoritative source, persistence, access control, and recovery behavior are explicit. Redis is often an optimization or coordination service; it does not automatically replace PostgreSQL durability or application authorization. Never send practice commands to platform infrastructure.\n\n## Redis example\n```redis\nSET cache:course:42:title \"Redis\" EX 300\nTTL cache:course:42:title\nGET cache:course:42:title\n```\n\n## Step-by-step workflow\n1. Define the key namespace, tenant/user boundary, data type, payload limit, and owner.\n2. Run a small deterministic sequence in an isolated simulator or disposable local environment.\n3. Verify value, type, membership, score, stream ID, affected count, and TTL.\n4. Model cache miss, invalidation, retry, reconnect, duplicate delivery, memory pressure, and failure behavior.\n5. Configure least-privilege ACLs, secret handling, TLS where appropriate, monitoring, backups, and rollback.\n6. Record latency, memory, hit/miss, throughput, error, and recovery evidence before production use.\n\n## Expected result\nThe example should return an inspectable Redis reply or architecture decision. Verify state and TTL rather than assuming the command succeeded.\n\n## Common mistakes\n- Running unbounded `KEYS *`, storing unbounded payloads, or using the wrong command for a data type.\n- Treating TTL, a hidden key, or a client check as authorization.\n- Using Redis as the only durable source without a reviewed persistence and recovery plan.\n- Exposing passwords, ACL credentials, or production endpoints in code or examples.\n\n## Security, performance, and operations\nUse namespaced keys, bounded values, explicit TTLs, least-privilege ACLs, secret managers, TLS where needed, slowlog/latency monitoring, memory policies, backups, replication or failover tests, and documented recovery and rollback triggers. Keep PostgreSQL or another authorized service authoritative when relational integrity matters.\n\n## Practical exercise\nDesign an isolated redis hashes experiment with a command sequence, expected replies, key/type/TTL contract, security control, memory or latency budget, failure behavior, and reset plan.\n\n## Mini project\nBuild a course-cache or event workflow with namespaced keys, hit/miss or consumer metrics, TTL/invalidation, bounded payloads, ACL notes, monitoring, and a recovery checklist.\n\n## Summary\nYou can now apply a production-minded Redis project applying redis hashes with explicit data, expiry, security, durability, and operational boundaries.\n",
+  "content_file": "lessons/08-redis-hashes-professional-redis-project.json",
+  "content_mm": "Redis Hashes: Professional Redis project\n\nဤသင်ခန်းစာတွင် Redis Hashes အတွက် a production-minded Redis project applying ကို Redis simulator သို့မဟုတ် disposable local instance ဖြင့် လေ့လာမည်။ Key namespace၊ data type၊ TTL၊ payload limit၊ ACL၊ persistence၊ monitoring နှင့် recovery behavior ကို သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic data ဖြင့် command sequence တစ်ခုရေးပြီး expected reply၊ security control၊ memory/latency budget၊ failure behavior နှင့် reset plan ထည့်ပါ။ Academy သည် platform Redis နှင့် မချိတ်ဆက်ပါ။",
+  "course_id": "6c2899af-5ae7-4b68-a140-94c391b0ac60",
+  "course_slug": "redis",
+  "description": "a production-minded Redis project applying redis hashes",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "dbaebfdc-bfe4-46c6-834b-5f8928583a43",
+  "module_id": "d2574ca1-ed82-4871-b01d-8a1d186206cc",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Redis types, keys, TTL, authority, security, persistence, performance, and recovery boundaries.",
+    "id": "ada8ee85-b62b-4da7-9ece-f2a18996abe0",
+    "questions": [
+      {
+        "explanation": "Professional Redis work makes data and operational boundaries visible.",
+        "id": "cf6ee361-ceda-4088-80c4-bf41eac666fa",
+        "options": [
+          "Key/type contract, TTL, authority, security, owner, and recovery plan",
+          "Only a copied command",
+          "A production password in a notebook"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before using Redis for redis hashes?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Expiration and naming control lifetime and organization; server-side authentication and authorization protect access.",
+        "id": "7c891d74-db4d-4701-8ae9-578a95ec149a",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a TTL or cache key is an authorization boundary.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Redis operations need limits, observability, security, and recovery evidence.",
+        "id": "1bb877d2-4bf2-4ae1-8e4e-aff995e37234",
+        "options": [
+          "Bounded keys and values, explicit TTLs, metrics, backups, and tested recovery",
+          "Unbounded KEYS scans and unlimited payloads",
+          "Sharing ACL credentials in source control"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves Redis reliability?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Redis can accelerate access, but durability and integrity need an authoritative service.",
+        "id": "c303c23a-1d40-49ae-be92-a9b53893f00d",
+        "options": [
+          "An authorized PostgreSQL or other system-of-record service",
+          "An expiring cache key only",
+          "A client-provided value"
+        ],
+        "position": 4,
+        "prompt": "Where should durable authoritative data live when relational integrity matters?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Redis Hashes: Professional Redis project knowledge check"
+  },
+  "slug": "08-redis-hashes-professional-redis-project",
+  "syntax_reference_ids": [],
+  "title": "Redis Hashes: Professional Redis project",
+  "translation": {
+    "english_available": true,
+    "english_length": 3235,
+    "myanmar_available": true,
+    "myanmar_length": 521
+  }
+}

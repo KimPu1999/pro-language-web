@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "go version\ngo env GOROOT GOPATH\ngo help",
+      "description": "Read-only Go example. Run locally in an isolated workspace; the Academy does not execute code on its host.",
+      "filename": "terminal",
+      "id": "5d167499-187b-4586-809c-52dfba7c2dc5",
+      "language": "bash",
+      "lesson_id": "a38f4cdd-d767-4ea0-928d-db450b128568",
+      "position": 1,
+      "title": "Why Go and How Go Programs Run example"
+    }
+  ],
+  "content_en": "Introduction\nWhy Go and How Go Programs Run introduces compiled programs, simplicity, and explicit tooling through small, runnable Go examples.\n\nLearning objectives\n- Explain compiled programs, simplicity, and explicit tooling in your own words.\n- Predict the result before running the example.\n- Identify input, dependency, build, and security boundaries.\n\nPrerequisites\nNo Go experience is required; a text editor is helpful.\n\nGo architecture explanation\nsource files -> package -> module -> compiler/toolchain -> executable or test\n\nDetailed theory\nGo is a compiled, statically typed language designed for readable software, fast builds, and practical concurrency. The compiler, formatter, module system, and test runner are part of the standard toolchain. Treat tool versions and dependencies as part of the build contract.\n\nStep-by-step code and commands\ngo version\ngo env GOROOT GOPATH\ngo help\n\nFile paths and folder structure\nproject/\n  go.mod\n  main.go\n  internal/\n  tests/\n\nExpected output\nExact output depends on the Go version and local files. Verify the state with the relevant Go command instead of copying unverified output.\n\nCode explanation\nRead each declaration and command, identify its package and scope, then explain how data moves through the program. Keep examples in an isolated workspace.\n\nCommon errors\n- Running commands outside the module root.\n- Mixing package names in one directory.\n- Ignoring returned errors or using an unsafe type conversion.\n- Assuming a successful build proves runtime correctness.\n\nTroubleshooting\nCheck go version, go env, go mod tidy output, package names, compiler errors, and the smallest failing test. Preserve the error context before changing multiple files.\n\nBest practices\n- Format with gofmt, test with go test, inspect dependencies, and keep functions focused.\n- Validate external input and return explicit errors.\n- Keep secrets out of source, examples, logs, and committed configuration.\n\nSecurity considerations\nDo not hardcode credentials, execute untrusted code, or expose filesystem paths in an API response. Use least-privilege configuration and review dependencies.\n\nHands-on exercise\nList three properties of Go that support maintainable backend services.\n\nQuiz\nGo toolchain တွင် ဘာပါဝင်သနည်း?\nOptions: Compiler, formatter, modules, and test tooling | Only a text editor | A hosted database\nCorrect answer: Compiler, formatter, modules, and test tooling\nExplanation: Go ships with a cohesive developer toolchain.\n\nMini project\nCreate a small isolated Go package with a README, one focused function, a test, and a clean gofmt/go test workflow. Use placeholder data only.\n\nSummary\nYou can now reason about compiled programs, simplicity, and explicit tooling as a typed, testable Go program state transition.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nGo သည် readable software၊ fast build နှင့် concurrency အတွက် ရည်ရွယ်ထားသော compiled၊ statically typed language ဖြစ်သည်။ Compiler၊ formatter၊ module system နှင့် test runner များသည် standard toolchain ၏ အစိတ်အပိုင်းများဖြစ်သည်။\n\nSafety note\nThe Academy displays Go examples and does not execute untrusted code on its application host.\n",
+  "content_file": "lessons/01-why-go-and-how-go-programs-run.json",
+  "content_mm": "Why Go and How Go Programs Run\n\nGo သည် readable software၊ fast build နှင့် concurrency အတွက် ရည်ရွယ်ထားသော compiled၊ statically typed language ဖြစ်သည်။ Compiler၊ formatter၊ module system နှင့် test runner များသည် standard toolchain ၏ အစိတ်အပိုင်းများဖြစ်သည်။\n\nလေ့ကျင့်ခန်း\nList three properties of Go that support maintainable backend services.",
+  "course_id": "42e48473-8424-497e-bbaa-92c39ba0af5a",
+  "course_slug": "go",
+  "description": "compiled programs, simplicity, and explicit tooling",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "a38f4cdd-d767-4ea0-928d-db450b128568",
+  "module_id": "52d23036-a07e-4fcd-ae64-02eaeaf227b8",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the Go state transition and safety boundary before retrying.",
+    "id": "f2fcf733-76a1-4e4a-8fd5-49e725a21115",
+    "questions": [
+      {
+        "explanation": "Go ships with a cohesive developer toolchain.",
+        "id": "a2482b1e-bafe-4a2a-8ba1-0c837de671be",
+        "options": [
+          "Compiler, formatter, modules, and test tooling",
+          "Only a text editor",
+          "A hosted database"
+        ],
+        "position": 1,
+        "prompt": "Go toolchain တွင် ဘာပါဝင်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Examples are displayed as read-only learning content.",
+        "id": "c6cd23c5-fc29-4871-bc06-ea66bd369b94",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes arbitrary Go code on its application host.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Tooling, explicit errors, validation, and secret hygiene reduce risk.",
+        "id": "95989cae-6b2a-4ee4-8e11-b97602e4f8c2",
+        "options": [
+          "Format, test, validate inputs, and keep secrets out of source",
+          "Ignore errors and hardcode tokens",
+          "Run untrusted code in production"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves Go reliability?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Why Go and How Go Programs Run knowledge check"
+  },
+  "slug": "01-why-go-and-how-go-programs-run",
+  "syntax_reference_ids": [],
+  "title": "Why Go and How Go Programs Run",
+  "translation": {
+    "english_available": true,
+    "english_length": 3185,
+    "myanmar_available": true,
+    "myanmar_length": 344
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "docker images\ndocker ps --all\ndocker inspect academy-demo\ndocker logs academy-demo\ndocker stop academy-demo\ndocker rm academy-demo",
+      "description": "Read-only Docker example. Run only in a disposable local context; the Academy does not execute Docker commands.",
+      "filename": "docker images",
+      "id": "932506da-49d1-4eb8-a364-af4480f65690",
+      "language": "bash",
+      "lesson_id": "bc934939-f52b-469a-abe3-2971d68cd0ec",
+      "position": 1,
+      "title": "Docker CLI Fundamentals example"
+    }
+  ],
+  "content_en": "Introduction\nDocker CLI Fundamentals introduces safe inspection, explicit names, and repeatable commands through a safe, local-first Docker workflow.\n\nLearning objectives\n- Explain safe inspection, explicit names, and repeatable commands and its operational boundary.\n- Read the commands and predict their effect before running them.\n- Apply least privilege, cleanup, and supply-chain thinking.\n\nPrerequisites\nComplete Module 1 lesson 4 first.\n\nArchitecture diagram\nCLI → Docker API → daemon → image / container / network / volume\nRegistry ↔ image artifact\n\nComplete theory\nThe CLI is an interface to inspect and manage Docker resources. Prefer explicit names, labels, and bounded commands. Inspect before deleting. Use docker ps, logs, inspect, and stats to gather evidence. Avoid broad prune commands in shared environments because they can remove resources owned by other work.\n\nStep-by-step commands\n```bash\ndocker images\ndocker ps --all\ndocker inspect academy-demo\ndocker logs academy-demo\ndocker stop academy-demo\ndocker rm academy-demo\n```\nThe Academy displays commands as read-only instructional examples. Run them only in your own disposable local Docker context.\n\nExpected output\nThe exact output depends on the installed Docker version and local platform. Verify the stated resource, status, logs, or cleanup result rather than copying an unverified output.\n\nCommand explanation\nRead each command left to right: identify the client action, the selected image or resource, the ports or filesystem effects, and the cleanup boundary. Avoid broad deletion commands until you have inspected ownership.\n\nCommon errors\n- Docker CLI is installed but the daemon is stopped or the wrong context is active.\n- A tag points to a different image than expected because tags can change.\n- The build context includes secrets, .git, virtual environments, or large artifacts.\n- A container exits because its foreground process finished or configuration is invalid.\n\nTroubleshooting\nRun `docker context show`, `docker info`, `docker ps --all`, and `docker logs <name>` in a disposable local context. Read the first useful error, inspect before deleting, and do not expose the Docker socket to untrusted code.\n\nBest practices\n- Use small maintained base images and pin dependencies or digests where reproducibility matters.\n- Add a .dockerignore, run as non-root, log to stdout/stderr, and define health checks for services.\n- Keep one clear process per container and document ports, volumes, environment variables, and cleanup.\n\nSecurity considerations\nNever hardcode secrets, use privileged mode casually, mount the host filesystem, or publish unnecessary ports. Apply least privilege, read-only filesystems and resource limits where appropriate. Image scanning and signing complement, but do not replace, patching and review.\n\nHands-on exercise\nRun the inspection commands against your disposable local lab and record the difference between a stopped container and a removed container.\n\nQuiz\nဘယ် command က container ကို မဖျက်ဘဲ ရပ်စေသနည်း?\n\nMini project\nCreate a small README and Dockerfile for a deterministic hello service. Include the folder tree, .dockerignore, build/run commands, expected output, cleanup commands, and a security checklist. Do not run it on the CodeMaster Academy host.\n\nSummary\nYou can now reason about safe inspection, explicit names, and repeatable commands and verify its effect without treating a Docker command as harmless by default.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nCLI ဖြင့် image နှင့် container များကို inspect၊ log ကြည့်၊ stop နှင့် remove လုပ်နိုင်သည်။ Delete မလုပ်မီ inspect လုပ်ပါ။ Shared environment တွင် broad prune command များကို မသုံးပါနှင့်။\n\nSafety note\nUse a disposable local Docker context and remove resources after practice.\n",
+  "content_file": "lessons/01-docker-cli-fundamentals.json",
+  "content_mm": "Docker CLI Fundamentals\n\nCLI ဖြင့် image နှင့် container များကို inspect၊ log ကြည့်၊ stop နှင့် remove လုပ်နိုင်သည်။ Delete မလုပ်မီ inspect လုပ်ပါ။ Shared environment တွင် broad prune command များကို မသုံးပါနှင့်။\n\nလေ့ကျင့်ခန်း\nRun the inspection commands against your disposable local lab and record the difference between a stopped container and a removed container.",
+  "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+  "course_slug": "docker",
+  "description": "safe inspection, explicit names, and repeatable commands",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "bc934939-f52b-469a-abe3-2971d68cd0ec",
+  "module_id": "2ef5d7e1-7a3c-4d20-9d95-9d25661ff9c9",
+  "order_index": 5,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanation and retry after identifying the resource and security boundary.",
+    "id": "c730cf0d-e4a4-4280-a2c8-848e688434da",
+    "questions": [
+      {
+        "explanation": "Stopping preserves the container object for inspection; removal deletes it.",
+        "id": "0b5843de-f3f2-42af-bab7-8164b5a7919a",
+        "options": [
+          "docker stop",
+          "docker rm -f everything",
+          "docker system prune"
+        ],
+        "position": 1,
+        "prompt": "ဘယ် command က container ကို မဖျက်ဘဲ ရပ်စေသနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The platform only displays safe instructional examples.",
+        "id": "c305bf3b-42bf-4770-9d30-860a7612f0c2",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: Docker commands in this course are executed on the Academy host.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Least privilege and non-root execution reduce blast radius.",
+        "id": "b8a5bc95-82b4-49f8-a1b4-645f38520929",
+        "options": [
+          "Run as non-root and minimize privileges",
+          "Mount the host filesystem by default",
+          "Commit credentials into the image"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves container security?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Docker CLI Fundamentals knowledge check"
+  },
+  "slug": "01-docker-cli-fundamentals",
+  "syntax_reference_ids": [],
+  "title": "Docker CLI Fundamentals",
+  "translation": {
+    "english_available": true,
+    "english_length": 3806,
+    "myanmar_available": true,
+    "myanmar_length": 368
+  }
+}

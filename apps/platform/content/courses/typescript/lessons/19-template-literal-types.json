@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "type Course = { id: string; title: string };\n\nconst course: Course = { id: '1', title: 'TypeScript' };\nconsole.log(course);",
+      "description": "Read-only TypeScript example with local placeholders; hosted arbitrary runtime execution is disabled.",
+      "filename": "main.ts",
+      "id": "c7eaf535-0bf9-498c-b6dc-072c5eb72266",
+      "language": "typescript",
+      "lesson_id": "387ff510-e9d8-4456-aaab-391ff9b4d9f7",
+      "position": 1,
+      "title": "Template Literal Types — typescript example"
+    },
+    {
+      "code": "Verify strict compiler settings, runtime validation, emitted JavaScript, tests, API authorization, dependencies, and performance evidence.",
+      "description": "Read-only TypeScript example with local placeholders; hosted arbitrary runtime execution is disabled.",
+      "filename": "verification.txt",
+      "id": "a0f18a6c-3206-4b6e-8c0c-081e5560cce5",
+      "language": "text",
+      "lesson_id": "387ff510-e9d8-4456-aaab-391ff9b4d9f7",
+      "position": 2,
+      "title": "Template Literal Types — text example"
+    }
+  ],
+  "content_en": "Introduction\nTemplate Literal Types introduces typed string patterns with modern TypeScript and JavaScript runtime behavior.\n\nLearning objectives\n- Explain typed string patterns and distinguish static checks from runtime behavior.\n- Read and write strict TypeScript with useful contracts and safe boundaries.\n- Inspect compiler diagnostics and understand the emitted JavaScript.\n\nPrerequisites\nComplete the earlier lessons in Module 18.\n\nDetailed theory\nThis foundation lesson explains typed string patterns. Apply the concept to a small strict TypeScript feature, then check both compiler diagnostics and runtime behavior.\n\nTypeScript syntax\nconst value: Type = expression;\n\nWorking code example\n```typescript\nconst status: string = \"template-literal-types ready\";\nconsole.log(status);\n```\n\nExpected output\nThe program prints the documented deterministic result after compiling and running the emitted JavaScript.\n\nType-checking explanation\nRun `tsc --noEmit` to check types without producing files. A successful type check does not validate network data, user input, or business rules at runtime. Use schemas and tests at those boundaries.\n\nJavaScript transpiled output\nType annotations, interfaces, and type aliases are erased. The emitted JavaScript keeps executable statements and uses the configured target/module settings. Inspect actual compiler output rather than assuming every target emits the same syntax.\n\nLine-by-line explanation\nThe type or signature describes a contract. The implementation performs runtime work. The final statement demonstrates output. Compiler diagnostics should be fixed at the smallest responsible line instead of silenced with an unsafe assertion.\n\nJavaScript vs TypeScript\nJavaScript executes directly in a runtime. TypeScript adds compile-time analysis and emits JavaScript; it cannot enforce types after data crosses a network or JSON boundary.\n\nCommon mistakes\n- Using any or an assertion to hide an unresolved design problem.\n- Assuming a type annotation validates runtime input.\n- Ignoring strictNullChecks or compiler diagnostics.\n- Publishing declarations that do not match the JavaScript implementation.\n\nBest practices\nUse strict mode, infer obvious locals, type public boundaries, prefer unknown over any, validate external data, keep modules small, and test runtime behavior as well as compiler behavior.\n\nPractice exercises\n- Easy: reproduce the example and introduce one intentional type error.\n- Medium: fix it without using any or an unsafe assertion.\n- Challenge: add runtime validation and a behavioral test for invalid input.\nHints: identify what the compiler knows, what the runtime receives, and where validation belongs.\nGuided solution: run the checker first, inspect the error, then add the smallest explicit contract or guard.\n\nQuiz\n1. What does TypeScript emit? JavaScript.\n2. True or false: a type annotation validates JSON at runtime. False.\n3. Which type is safer for unknown input? unknown.\n4. What does strict mode provide? Stronger compile-time checks.\n\nSummary\nYou can now explain typed string patterns, interpret diagnostics, and separate static guarantees from runtime validation.\n\nNext lesson\nContinue to the next lesson.\n",
+  "content_file": "lessons/19-template-literal-types.json",
+  "content_mm": "Template Literal Types ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nဤ lesson တွင် typed string patterns ကို strict TypeScript ဖြင့် လေ့လာပါမည်။",
+  "course_id": "d7136c36-9700-4527-a449-75065f542d29",
+  "course_slug": "typescript",
+  "description": "the type-system and JavaScript runtime concepts behind template literal types",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "387ff510-e9d8-4456-aaab-391ff9b4d9f7",
+  "module_id": "66a0f74b-df10-4bb1-8774-5050eb563e2a",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the type-system explanation and retry missed concepts.",
+    "id": "8f1c78ab-250c-49c5-81cc-50d28640efce",
+    "questions": [
+      {
+        "explanation": "Professional TypeScript makes compile-time and runtime boundaries visible.",
+        "id": "85155963-f258-4afc-bdc3-430e950d0daf",
+        "options": [
+          "Static contract, runtime validation, tests, security, owner, and rollback",
+          "Only a successful type-check",
+          "A secret in a public bundle"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping template literal types?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Types are erased; external data needs runtime validation.",
+        "id": "9c909e6a-02d3-4250-a567-bfe125cd8a5d",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a TypeScript annotation validates arbitrary JSON at runtime.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Static and runtime evidence must work together.",
+        "id": "781d598a-061f-4f7c-934e-cffd1e2e4479",
+        "options": [
+          "Strict checks, unknown at untrusted boundaries, runtime validation, tests, and reviewed dependencies",
+          "Use any everywhere and skip tests",
+          "Ignore compiler diagnostics"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves TypeScript reliability?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Types alone do not validate network data or authorize actions.",
+        "id": "227d60b6-2e02-4bb1-98a9-3b9d92edb491",
+        "options": [
+          "Validated input/output schemas, safe errors, authorization, and versioned contracts",
+          "Trust client types and expose secrets",
+          "Assertions without runtime checks"
+        ],
+        "position": 4,
+        "prompt": "What should a typed API boundary include?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Template Literal Types knowledge check"
+  },
+  "slug": "19-template-literal-types",
+  "syntax_reference_ids": [],
+  "title": "Template Literal Types",
+  "translation": {
+    "english_available": true,
+    "english_length": 3197,
+    "myanmar_available": true,
+    "myanmar_length": 144
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "import 'package:flutter/material.dart';\n\nclass LearningScreen extends StatelessWidget {\n  const LearningScreen({super.key});\n\n  @override\n  Widget build(BuildContext context) {\n    return const Scaffold(body: Center(child: Text('platform-integration-boundaries-concepts-and-design-decisions')));\n  }\n}",
+      "description": "Read-only Flutter/Dart example. Use a disposable local project; the platform does not execute it.",
+      "filename": "main.dart",
+      "id": "81486d62-7528-41f6-b956-132c16cd1b9d",
+      "language": "dart",
+      "lesson_id": "f4e331aa-2511-4688-82ee-822e08e4972d",
+      "position": 1,
+      "title": "Platform Integration: Foundations — dart example"
+    },
+    {
+      "code": "name: flutter_learning\nenvironment:\n  sdk: '>=3.0.0 <4.0.0'\ndependencies:\n  flutter:\n    sdk: flutter\n",
+      "description": "Read-only Flutter/Dart example. Use a disposable local project; the platform does not execute it.",
+      "filename": "pubspec.yaml",
+      "id": "0e00ca4b-6dcb-4ef1-91aa-d27e62a902ff",
+      "language": "yaml",
+      "lesson_id": "f4e331aa-2511-4688-82ee-822e08e4972d",
+      "position": 2,
+      "title": "Platform Integration: Foundations — yaml example"
+    }
+  ],
+  "content_en": "# Platform Integration: Foundations\n\n## Introduction\nThis lesson covers platform integration, boundaries, concepts, and design decisions through a production-minded Flutter and Dart workflow.\n\n## Learning objectives\n- Explain the widget, state, platform, API, or release boundary.\n- Build a small typed and testable Flutter example.\n- Identify accessibility, lifecycle, privacy, performance, and security risks.\n\n## Prerequisites\nComplete the earlier Flutter modules and use a disposable project with documented Dart and Flutter SDK versions.\n\n## Widget architecture\nUser interaction -> widget tree -> state change -> rebuild -> platform/rendering output\n\n## Detailed theory\nThis lesson applies platform integration, boundaries, concepts, and design decisions. Keep widgets composable, state at the smallest owning scope, and platform or API boundaries explicit. Test narrow layouts, text scaling, loading/error/empty states, lifecycle cleanup, and server-side authorization. Never place private service credentials in a client app.\n\n## Dart/Flutter example\n```dart\nimport 'package:flutter/material.dart';\n\nclass LearningScreen extends StatelessWidget {\n  const LearningScreen({super.key});\n\n  @override\n  Widget build(BuildContext context) {\n    return const Scaffold(body: Center(child: Text('platform-integration-boundaries-concepts-and-design-decisions')));\n  }\n}\n```\n\n## Project configuration example\n```yaml\nname: flutter_learning\nenvironment:\n  sdk: '>=3.0.0 <4.0.0'\ndependencies:\n  flutter:\n    sdk: flutter\n\n```\n\n## Expected output\nA local target renders a predictable widget or accepts the documented configuration. CodeMaster Academy displays examples and never executes learner Flutter/Dart code.\n\n## Line-by-line explanation\nThe widget declares immutable configuration, builds a small tree, and leaves data, permissions, and sensitive decisions to explicit application boundaries. A production feature must model loading, success, empty, and error states and test lifecycle behavior.\n\n## Troubleshooting\nRun `flutter doctor`, `flutter analyze`, and the smallest relevant `flutter test`. Check SDK constraints, widget constraints, controller disposal, platform permissions, and the first useful diagnostic.\n\n## Accessibility and responsive behavior\nTest keyboard or platform focus, semantic labels, contrast, large text, narrow widths, dark mode, reduced motion, and screen-reader output. Do not hide important content to silence overflow warnings.\n\n## Security considerations\nNever embed PostgreSQL credentials, Firebase service-account keys, or long-lived secrets in a Flutter client. Use authenticated backend APIs, secure token storage, server-side authorization, minimal permissions, and redacted diagnostics.\n\n## Practice exercise\nCreate a local Flutter feature for platform integration, boundaries, concepts, and design decisions. Define its state model, loading/error/empty states, accessibility checks, one widget or integration test, and cleanup or rollback behavior.\n\n## Common mistakes\n- Treating client validation or hidden controls as authorization.\n- Retaining BuildContext or controllers beyond their lifecycle.\n- Ignoring text scaling, narrow layouts, or platform permission failures.\n- Rebuilding a large subtree or making blocking work on the UI isolate.\n\n## Best practices\nUse immutable models, a deliberate state-management boundary, typed API clients, theme tokens, lifecycle cleanup, bounded retries, tests, and reproducible release configuration.\n\n## Summary\nYou can now apply platform integration, boundaries, concepts, and design decisions as a testable, accessible Flutter application boundary.\n",
+  "content_file": "lessons/35-platform-integration-foundations.json",
+  "content_mm": "Platform Integration: Foundations ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nplatform integration အတွက် widget၊ state၊ accessibility၊ security နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။",
+  "course_id": "42c1f71a-63ba-45ac-b306-079275e2fe30",
+  "course_slug": "flutter",
+  "description": "This lesson applies platform integration, boundaries, concepts, and design decisions. Keep widgets composable, state at the smallest owning scope, and platform or API boundaries explicit. Test narrow layouts, text scaling, loading/error/empty states, lifecycle cleanup, and server-side authorization. Never place private service credentials in a client app.",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "f4e331aa-2511-4688-82ee-822e08e4972d",
+  "module_id": "d99170e2-6ef1-4113-be1f-f9df25e8c57c",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review widget structure, state, accessibility, lifecycle, security, and release behavior.",
+    "id": "771606a8-c88b-4c1b-bdd9-2c6da8e933b7",
+    "questions": [
+      {
+        "explanation": "Flutter features are safer when behavior and trust boundaries are reviewable.",
+        "id": "88be7cf9-027a-4831-880f-7201198f6ecb",
+        "options": [
+          "State, lifecycle, accessibility, and security boundaries",
+          "Only a color value",
+          "A database password in the app"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing platform integration, boundaries, concepts, and design decisions?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The backend must validate and authorize independently of the client.",
+        "id": "fbf20e9c-51fe-44b3-b67e-c3cb52a08106",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: client-side validation replaces backend authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Real devices and accessibility settings expose behavior a single screen cannot show.",
+        "id": "e0baee02-7e1a-465f-bb9f-ef6cd4feaa2d",
+        "options": [
+          "Test loading/error states and large text layouts",
+          "Ignore overflow warnings",
+          "Retain every controller forever"
+        ],
+        "position": 3,
+        "prompt": "Which practice supports reliable Flutter UI?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Platform Integration: Foundations knowledge check"
+  },
+  "slug": "35-platform-integration-foundations",
+  "syntax_reference_ids": [],
+  "title": "Platform Integration: Foundations",
+  "translation": {
+    "english_available": true,
+    "english_length": 3634,
+    "myanmar_available": true,
+    "myanmar_length": 228
+  }
+}

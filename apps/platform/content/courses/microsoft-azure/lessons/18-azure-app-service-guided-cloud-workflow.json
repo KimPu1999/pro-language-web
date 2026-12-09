@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "az resource list --resource-group learn-rg --output table\n# Verify image, identity, health probe, network boundary, logs, and rollback before release",
+      "description": "Safe Azure example with placeholders. Review scope, identity, cost, and cleanup; the Academy does not execute it.",
+      "filename": "azure-workflow.azcli",
+      "id": "286ddcdd-23bc-43ab-a511-183818bfdbc4",
+      "language": "azure-cli",
+      "lesson_id": "9866eb1b-3d82-49c7-b4dd-6371bdec66a9",
+      "position": 1,
+      "title": "Azure App Service: Guided cloud workflow — azure-cli example"
+    },
+    {
+      "code": "[azure-training]\n\tenvironment = disposable-lab\n\tpolicy = inspect-approve-verify\n\tidentity = managed-or-least-privilege",
+      "description": "Safe Azure example with placeholders. Review scope, identity, cost, and cleanup; the Academy does not execute it.",
+      "filename": "azure-lab.ini",
+      "id": "9c0c39c7-2027-4758-9086-c0fb15f410b0",
+      "language": "ini",
+      "lesson_id": "9866eb1b-3d82-49c7-b4dd-6371bdec66a9",
+      "position": 2,
+      "title": "Azure App Service: Guided cloud workflow — ini example"
+    }
+  ],
+  "content_en": "Introduction\nAzure App Service: Guided cloud workflow develops a safe, observable workflow for practicing azure app service through safe, review-first Azure administration.\n\nLearning objectives\n- Explain the Azure service, resource, identity, network, cost, or delivery boundary involved.\n- Inspect scope and evidence before creating, changing, or deleting cloud state.\n- Design a workflow with least privilege, monitoring, governance, and recovery.\n\nPrerequisites\nComplete Module 1 and the earlier Azure lessons. Use the local educational simulator or a disposable, approved subscription with budget and expiry controls.\n\nCore model\ntenant -> subscription -> resource group -> resource -> identity/policy/network dependencies -> logs/metrics -> recovery\n\nDetailed theory\nAzure administration is scoped state management. Resources have dependencies, identities, policies, regions, quotas, lifecycle, and cost. A successful deployment or healthy portal blade proves only a configured condition. Verify authorization, service health, network exposure, billing impact, data protection, and rollback evidence separately.\n\nStep-by-step workflow\n1. Confirm tenant, subscription, resource group, region, identity, policy, and approved change scope.\n2. Inspect current resources, tags, activity history, dependencies, quotas, security alerts, and estimated cost.\n3. Prepare a least-privilege, versioned change using Bicep, Terraform, CLI, or a reviewed portal action.\n4. Run what-if or a dry-run where available, review the plan, then apply only with approved access.\n5. Verify health, logs, metrics, data protection, cost signals, and a tested recovery path.\n\nAzure CLI or IaC example\n```bash\naz resource list --resource-group learn-rg --output table\n# Verify image, identity, health probe, network boundary, logs, and rollback before release\n```\n\nConfiguration example\n```ini\n[azure-training]\n\tenvironment = disposable-lab\n\tpolicy = inspect-approve-verify\n\tidentity = managed-or-least-privilege\n```\n\nExpected result\nYou should be able to explain which Azure resource changed, under which subscription and identity, what evidence supports success, what it costs, and how to recover. The Academy simulator never connects to a real Azure account or creates billable resources.\n\nTroubleshooting\nCheck `az account show`, subscription context, resource group, region support, RBAC, policy, quota, activity history, deployment output, service health, logs, and billing scope. Preserve evidence before changing shared infrastructure.\n\nSecurity and cost considerations\nUse managed identities, least-privilege RBAC, private connectivity where appropriate, Key Vault or an approved secret manager, encryption, policy, budgets, tags, expiry, and cleanup. Never expose tokens, passwords, signing keys, or customer data.\n\nPractice exercise\nDesign a disposable azure app service workflow with a scope statement, architecture diagram, pre-change evidence, what-if or review step, health check, cost guard, monitoring signal, and rollback plan. Use placeholders only.\n\nCommon mistakes\n- Operating in the wrong tenant, subscription, region, resource group, or identity.\n- Creating public endpoints or broad RBAC assignments without a reviewed need.\n- Assuming a service, region, SKU, or quota is available or permanently free.\n- Applying infrastructure changes without a plan, approval, health check, or cleanup record.\n\nBest practices\nUse versioned IaC, policy-as-code, managed identities, protected deployments, private-by-default networking, budgets, observability, backups, change records, and explicit ownership.\n\nSummary\nYou can now apply guided cloud workflow to azure app service as a governed Azure state transition with evidence, cost awareness, and recovery.\n",
+  "content_file": "lessons/18-azure-app-service-guided-cloud-workflow.json",
+  "content_mm": "Azure App Service: Guided cloud workflow ကို Azure cloud workflow နှင့်အတူ လေ့လာနိုင်ပါသည်။ a safe, observable workflow for practicing azure app service ကို subscription၊ identity၊ RBAC၊ network၊ cost၊ monitoring နှင့် recovery boundary များဖြင့် နားလည်ပါမည်။ Academy သည် real Azure resource မဖန်တီးပါ။",
+  "course_id": "95d5bf28-2d32-4255-bd54-f5bd95dda05d",
+  "course_slug": "microsoft-azure",
+  "description": "a safe, observable workflow for practicing azure app service",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "9866eb1b-3d82-49c7-b4dd-6371bdec66a9",
+  "module_id": "53b4c912-d324-4bc2-819f-62a5c8676964",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Azure scope, identity, security, cost, governance, and recovery.",
+    "id": "5a3667de-5515-4f07-adec-4e70d1c91fed",
+    "questions": [
+      {
+        "explanation": "Cloud changes are safe only when ownership and recovery are visible.",
+        "id": "a80538cd-5bde-40d8-bdc2-10c181cab05f",
+        "options": [
+          "Tenant, subscription, identity, scope, cost, evidence, and recovery",
+          "Only the portal color",
+          "A token in a script"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before applying guided cloud workflow?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Deployment success does not replace security review, monitoring, governance, or cost controls.",
+        "id": "a146b35c-e02d-4c03-9f5d-306d0b339ff6",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful Azure deployment proves that the architecture is secure and cost-safe.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Scoped identities reduce accidental and credential exposure risk.",
+        "id": "09d2d200-9c1e-41ca-8662-779e98aab8f2",
+        "options": [
+          "Least-privilege RBAC and managed identities",
+          "Broad Owner access for every user",
+          "Secrets in source control"
+        ],
+        "position": 3,
+        "prompt": "Which Azure security practice is recommended?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Lifecycle and cost controls belong in the lab design.",
+        "id": "213e8733-ccdb-4924-82e3-66aaff5ed33e",
+        "options": [
+          "Budget, expiry, tags, verification, and cleanup",
+          "Unlimited resources without monitoring",
+          "A shared production subscription"
+        ],
+        "position": 4,
+        "prompt": "What should a disposable lab include?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Azure App Service: Guided cloud workflow knowledge check"
+  },
+  "slug": "18-azure-app-service-guided-cloud-workflow",
+  "syntax_reference_ids": [],
+  "title": "Azure App Service: Guided cloud workflow",
+  "translation": {
+    "english_available": true,
+    "english_length": 3746,
+    "myanmar_available": true,
+    "myanmar_length": 302
+  }
+}

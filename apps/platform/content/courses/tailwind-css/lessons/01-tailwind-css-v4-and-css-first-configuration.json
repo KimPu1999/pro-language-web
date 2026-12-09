@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "@import \"tailwindcss\";\n\n@theme {\n  --color-brand-500: oklch(0.72 0.16 190);\n  --radius-card: 1rem;\n}",
+      "description": "Safe Tailwind CSS v4 example; the Academy uses controlled previews and does not execute arbitrary scripts.",
+      "filename": "css",
+      "id": "f174cc5f-6119-4c3c-93ac-1823404a8b46",
+      "language": "css",
+      "lesson_id": "b1508eb6-850e-4fab-967d-088dd2fb37dc",
+      "position": 1,
+      "title": "Tailwind CSS v4 and CSS-First Configuration example"
+    },
+    {
+      "code": "Verify semantic structure, responsive widths, focus-visible, contrast, text scaling, dark mode, reduced motion, source scanning, and generated CSS size.",
+      "description": "Safe Tailwind verification checklist.",
+      "filename": "verification.txt",
+      "id": "f9f14a90-688f-4b10-afb8-56ad80d118e2",
+      "language": "text",
+      "lesson_id": "b1508eb6-850e-4fab-967d-088dd2fb37dc",
+      "position": 2,
+      "title": "Tailwind CSS v4 and CSS-First Configuration verification"
+    }
+  ],
+  "content_en": "Introduction\nTailwind CSS v4 and CSS-First Configuration introduces installation, source scanning, @import, and @theme tokens using Tailwind CSS v4 and controlled UI composition.\n\nLearning objectives\n- Explain installation, source scanning, @import, and @theme tokens and its HTML/CSS rendering boundary.\n- Build a responsive, accessible interface with known utility classes.\n- Preview changes safely without executing untrusted scripts in the platform context.\n\nPrerequisites\nComplete Module 1 lesson 1 first.\n\nUI architecture diagram\nsemantic HTML -> Tailwind utilities/theme tokens -> controlled build -> responsive browser rendering\n\nDetailed theory\nTailwind CSS v4 uses a CSS-first approach: import Tailwind and define theme variables with @theme. Source scanning generates only discovered utilities in the controlled build. Legacy v3 tailwind.config.js patterns should be labeled explicitly when teaching migration; do not mix syntax without understanding the version.\n\nTailwind example (css; v4)\n@import \"tailwindcss\";\n\n@theme {\n  --color-brand-500: oklch(0.72 0.16 190);\n  --radius-card: 1rem;\n}\n\nExpected visual result\nThe preview should preserve hierarchy, readable contrast, keyboard focus, content order, and mobile/tablet/desktop behavior. Exact fonts and browser rendering vary.\n\nStep-by-step implementation\n1. Start with semantic HTML and a mobile-first base layout.\n2. Add known Tailwind v4 utilities and CSS-first @theme tokens.\n3. Add responsive, state, dark-mode, and reduced-motion behavior deliberately.\n4. Preview at multiple widths and test keyboard, contrast, text scaling, and empty states.\n5. Keep class generation controlled, review build output, and remove disposable examples.\n\nInteractive visualizer\nUse the Tailwind playground, class explorer, responsive lab, Flex/Grid lab, theme builder, component builder, and guided lab. They use predefined or controlled previews and do not execute arbitrary scripts.\n\nCommon errors\n- Using Tailwind v3 config syntax as if it were v4 CSS-first syntax.\n- Constructing unbounded runtime class names that the source scanner cannot detect.\n- Styling only hover and ignoring keyboard focus or reduced motion.\n- Using color alone to communicate state or omitting semantic HTML.\n\nTroubleshooting\nCheck Tailwind version, source scanning paths, @import/@theme syntax, class spelling, responsive breakpoint, generated CSS, browser width, contrast, and the smallest reproducible component. Reset the controlled preview when state is unclear.\n\nBest practices\n- Prefer stable utilities, semantic components, CSS-first v4 tokens, mobile-first layouts, explicit variants, reusable APIs, accessible focus, and measured CSS output.\n- Label legacy v3 configuration during migration and do not mix versions accidentally.\n\nAccessibility considerations\nUse semantic elements, labels, logical reading order, visible focus-visible states, sufficient contrast, text alternatives, keyboard interaction, and prefers-reduced-motion handling. Tailwind classes do not provide automatic compliance.\n\nHands-on exercise\nCreate a v4 stylesheet with a brand color and card radius token; note the equivalent legacy v3 configuration separately.\n\nQuiz\nTailwind v4 theme token ကို ဘယ်မှာသတ်မှတ်သနည်း?\nOptions: CSS @theme variables | A SQL table | A client cookie\nCorrect answer: CSS @theme variables\nExplanation: v4 encourages CSS-first theme configuration.\n\nMini project\nBuild a responsive course card with a semantic heading, accessible action, Tailwind v4 @theme token, light/dark states, focus-visible ring, and mobile/tablet/desktop preview.\n\nSummary\nYou can now reason about installation, source scanning, @import, and @theme tokens with responsive layout, design tokens, accessibility, version boundaries, and safe preview behavior.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nTailwind CSS v4 တွင် CSS-first `@import` နှင့် `@theme` ကိုအသုံးပြုသည်။ v3 config syntax ကို migration context အဖြစ်သာ label လုပ်ပါ။\n",
+  "content_file": "lessons/01-tailwind-css-v4-and-css-first-configuration.json",
+  "content_mm": "Tailwind CSS v4 and CSS-First Configuration\n\nTailwind CSS v4 တွင် CSS-first `@import` နှင့် `@theme` ကိုအသုံးပြုသည်။ v3 config syntax ကို migration context အဖြစ်သာ label လုပ်ပါ။\n\nလေ့ကျင့်ခန်း\nCreate a v4 stylesheet with a brand color and card radius token; note the equivalent legacy v3 configuration separately.",
+  "course_id": "995d88f8-391b-433b-bbc4-0b3213db7892",
+  "course_slug": "tailwind-css",
+  "description": "installation, source scanning, @import, and @theme tokens",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "b1508eb6-850e-4fab-967d-088dd2fb37dc",
+  "module_id": "7a4393a4-6201-4ca8-aa44-fd500dcaa2be",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Tailwind v4 syntax, responsive behavior, accessibility, controlled classes, and preview safety before retrying.",
+    "id": "40db7f73-acba-4c8e-9696-1e55342ef1de",
+    "questions": [
+      {
+        "explanation": "v4 encourages CSS-first theme configuration.",
+        "id": "4cb8d17c-5a73-4e1d-9a8a-a946f094a16b",
+        "options": [
+          "CSS @theme variables",
+          "A SQL table",
+          "A client cookie"
+        ],
+        "position": 1,
+        "prompt": "Tailwind v4 theme token ကို ဘယ်မှာသတ်မှတ်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Keyboard users need visible focus and appropriate semantic interaction.",
+        "id": "38df5bbb-61d5-452d-86a3-c16b78a29564",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hover style alone is sufficient keyboard accessibility.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Untrusted markup and scripts must not reach the privileged application context.",
+        "id": "c88636ff-90e1-4916-b975-ef082121360c",
+        "options": [
+          "A controlled isolated renderer",
+          "Privileged platform innerHTML with scripts",
+          "The production dashboard context"
+        ],
+        "position": 3,
+        "prompt": "Where should a student HTML/JS preview run?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "UI releases need reproducible, accessible, maintainable, and measured evidence.",
+        "id": "6d405f7a-d4fb-4121-9e31-73edb825a585",
+        "options": [
+          "Responsive/accessibility checks, stable classes, reviewed tokens, tests, and generated CSS evidence",
+          "Only a hover screenshot",
+          "Unbounded runtime classes"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional Tailwind UI release?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Tailwind CSS v4 and CSS-First Configuration knowledge check"
+  },
+  "slug": "01-tailwind-css-v4-and-css-first-configuration",
+  "syntax_reference_ids": [],
+  "title": "Tailwind CSS v4 and CSS-First Configuration",
+  "translation": {
+    "english_available": true,
+    "english_length": 3976,
+    "myanmar_available": true,
+    "myanmar_length": 312
+  }
+}

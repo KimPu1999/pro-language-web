@@ -1,0 +1,128 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    /* Store the personal details in variables with suitable types. */\n    const char *name = \"Ada\";\n    int age = 20;\n    const char *country = \"Myanmar\";\n    const char *goal = \"Learn C and build reliable software\";\n\n    printf(\"=== Personal Introduction ===\\n\");\n    printf(\"Name:\\t%s\\n\", name);\n    printf(\"Age:\\t%d\\n\", age);\n    printf(\"Country:\\t%s\\n\", country);\n    printf(\"Goal:\\t%s\\n\", goal);\n    printf(\"=============================\\n\");\n    return 0;\n}\n",
+      "description": "Expected output:\n=== Personal Introduction ===\nName:\tAda\nAge:\t20\nCountry:\tMyanmar\nGoal:\tLearn C and build reliable software\n=============================\n\nLine-by-line explanation:\nThe include supplies printf. The four variables hold the values used in the output. const char * is used for text that will not be modified. The heading and closing rule use ordinary text and newlines. Each detail line uses a label, a tab, the appropriate format specifier, and a newline. %s matches the strings and %d matches the int age. The program ends with return 0, so the shell receives a success status.",
+      "filename": "introduction.c",
+      "id": "6e7e02cd-6f72-4ead-947c-e66637eda359",
+      "language": "c",
+      "lesson_id": "6435d691-1a66-4f2f-94ce-82c3e4cde2d7",
+      "position": 1,
+      "title": "Module 3 Practice & Assessment — complete example"
+    },
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    const char *name = \"Your Name\";\n    int age = 18;\n    const char *country = \"Your Country\";\n    const char *goal = \"Become a confident C programmer\";\n\n    printf(\"Name:\\t%s\\n\", name);\n    printf(\"Age:\\t%d\\n\", age);\n    printf(\"Country:\\t%s\\n\", country);\n    printf(\"Goal:\\t%s\\n\", goal);\n    return 0;\n}\n",
+      "description": "Expected output:\nName:\tYour Name\nAge:\t18\nCountry:\tYour Country\nGoal:\tBecome a confident C programmer\n\nLine-by-line explanation:\nReplace each sample value with your own but keep the types and format specifiers. This version is the minimum acceptable project output; the main example adds a heading and a closing rule.",
+      "filename": "introduction.c",
+      "id": "8ad0b66b-f24c-415e-b93f-e7cd39c1ef20",
+      "language": "c",
+      "lesson_id": "6435d691-1a66-4f2f-94ce-82c3e4cde2d7",
+      "position": 2,
+      "title": "Module 3 Practice & Assessment — Required output check with your own details"
+    }
+  ],
+  "content_en": "Introduction\nThis final lesson turns Module 3 into practice. You will repair small programs, predict output, and build the Personal Introduction Program, a complete mini project that uses printf, escape sequences, comments, and correct formatting. Finish the checklist before moving to Module 4.\n\nLearning objectives\n- Repair syntax, printf, and escape-sequence mistakes without guessing.\n- Predict the output of short programs containing comments, escapes, and format specifiers.\n- Build and explain the Personal Introduction Program.\n- Complete a module assessment and a project completion checklist.\n\nPrerequisites\nLessons 01–09. You should be able to compile and run a C file with warnings enabled.\n\nDetailed theory\nPractice should be deliberate. For each exercise, first predict what the program will do, then compile it, then compare the result with your prediction. When the result differs, identify the smallest line that explains the difference. This loop is more valuable than copying a correct answer.\n\nThe mini project for this module is a Personal Introduction Program. It must print your name, age, country, and programming goal. Use printf for every line, use escape sequences such as \\n and \\t where they improve the layout, and keep the format specifiers compatible with the values. Store values in variables rather than hard-coding every value inside the format string: this makes the program easier to change and gives you practice with types. Add comments that explain the purpose of each section. The expected output below uses sample values; replace them with your own while keeping the format.\n\nA complete solution is not just source code. It includes a short description of the requirements, a prediction of the output, a successful strict build, and a checklist that confirms each requirement was met. If a requirement is missing, fix it before declaring the project finished.\n\nThe assessment questions mix multiple choice, true/false, code output, and error identification. Read every option before answering. For a code-output question, track the output character by character, especially newlines and tabs. For an error-identification question, name the stage at which the error appears.\n\nAt the end of this module you should be able to write, compile, run, and explain a small C program from scratch. That is the foundation for variables, input, operators, and control flow in the modules that follow.\n\nVisual explanation\nModule 3 completion path\nread theory -> predict output -> type program -> compile with warnings\n      -> run -> compare -> repair -> explain -> mark complete\n\nMini project output plan\nName:      Ada\nAge:       20\nCountry:   Myanmar\nGoal:      Learn C and build reliable software\n\nKey definitions\n- Mini project: a small complete program that combines the skills from a module.\n- Acceptance checklist: a list of observable requirements used to decide whether a project is finished.\n- Regression: a previously working behaviour that breaks after a change.\n- Assessment: a set of questions and tasks that checks understanding rather than copying.\n\nSyntax example\n```c\nprintf(\"Name:\\t%s\\n\", name);\nprintf(\"Age:\\t%d\\n\", age);\nprintf(\"Country:\\t%s\\n\", country);\nprintf(\"Goal:\\t%s\\n\", goal);\n```\n\nComplete C program — Personal Introduction Program (mini project)\n```c\n#include <stdio.h>\n\nint main(void) {\n    /* Store the personal details in variables with suitable types. */\n    const char *name = \"Ada\";\n    int age = 20;\n    const char *country = \"Myanmar\";\n    const char *goal = \"Learn C and build reliable software\";\n\n    printf(\"=== Personal Introduction ===\\n\");\n    printf(\"Name:\\t%s\\n\", name);\n    printf(\"Age:\\t%d\\n\", age);\n    printf(\"Country:\\t%s\\n\", country);\n    printf(\"Goal:\\t%s\\n\", goal);\n    printf(\"=============================\\n\");\n    return 0;\n}\n```\n\nExpected output\n```text\n=== Personal Introduction ===\nName:\tAda\nAge:\t20\nCountry:\tMyanmar\nGoal:\tLearn C and build reliable software\n=============================\n```\n\nLine-by-line explanation\nThe include supplies printf. The four variables hold the values used in the output. const char * is used for text that will not be modified. The heading and closing rule use ordinary text and newlines. Each detail line uses a label, a tab, the appropriate format specifier, and a newline. %s matches the strings and %d matches the int age. The program ends with return 0, so the shell receives a success status.\n\nAdditional complete example\n\nRequired output check with your own details\n```c\n#include <stdio.h>\n\nint main(void) {\n    const char *name = \"Your Name\";\n    int age = 18;\n    const char *country = \"Your Country\";\n    const char *goal = \"Become a confident C programmer\";\n\n    printf(\"Name:\\t%s\\n\", name);\n    printf(\"Age:\\t%d\\n\", age);\n    printf(\"Country:\\t%s\\n\", country);\n    printf(\"Goal:\\t%s\\n\", goal);\n    return 0;\n}\n```\n\nExpected output\n```text\nName:\tYour Name\nAge:\t18\nCountry:\tYour Country\nGoal:\tBecome a confident C programmer\n```\n\nExplanation\nReplace each sample value with your own but keep the types and format specifiers. This version is the minimum acceptable project output; the main example adds a heading and a closing rule.\n\nCommon mistakes\n- Using %d for the name or %s for the age.\n- Forgetting to include <stdio.h>.\n- Hard-coding every value inside one long format string, which makes the program difficult to change and hides type practice.\n- Leaving missing semicolons after the printf calls.\n- Declaring a goal string but misspelling its identifier in printf.\n- Declaring the project finished without compiling it with warnings enabled.\n\nPractice exercises\n1. Hello World practice: write a program that prints exactly one line: Hello, World!\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, World!\\n\");\n    return 0;\n}\n```\n   Why it works: The string ends with \\n, so the line is complete, and return 0 reports success.\n\n2. Multiple lines practice: print your name, country, and goal on three separate lines.\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"Ada\\n\");\n    printf(\"Myanmar\\n\");\n    printf(\"Learn C\\n\");\n    return 0;\n}\n```\n   Why it works: Each printf call ends with a newline, so each value occupies its own line.\n\n3. Comment practice: add one comment that explains the purpose of the program without repeating the printf text.\n   Solution:\n```c\n/* Personal introduction: demonstrate printf, variables, and escapes. */\n```\n   Why it works: The comment explains intent and remains useful even if the exact printed text changes.\n\n4. Missing semicolon practice: repair printf(\"Hello\\n\") return 0;\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello\\n\");\n    return 0;\n}\n```\n   Why it works: The semicolon terminates the printf statement before the return statement begins.\n\n5. printf error practice: repair printf(\"%d\\n\", \"Ada\");\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"%s\\n\", \"Ada\");\n    return 0;\n}\n```\n   Why it works: A string argument requires %s; %d expects an int.\n\n6. Escape-sequence practice: print a quoted title and a tab-separated pair of values.\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"\\\"Practice\\\"\\tComplete\\n\");\n    return 0;\n}\n```\n   Why it works: The escaped quotes are printed as characters, the tab separates the columns, and the newline ends the line.\n\n7. Format-specifier practice: print name, age, and score with %s, %d, and %.1f.\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"%s\\t%d\\t%.1f\\n\", \"Ada\", 20, 95.5);\n    return 0;\n}\n```\n   Why it works: Each conversion matches the type of the corresponding argument in order.\n\n8. Output prediction: what does printf(\"A\\tB\\nC\\n\"); display, and how many lines are visible?\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"A\\tB\\nC\\n\");\n    return 0;\n}\n```\n   Why it works: The output has two visible lines: A and B separated by a tab on the first line, then C on the second.\n\n9. Error identification: classify the problem in printf(\"%d\\n\", 3.5);\n   Solution:\n```c\nprintf(\"%.1f\\n\", 3.5);\n```\n   Why it works: This is a compile-time format/type mismatch: %d expects an int but the argument is a double.\n\nSummary\nYou completed the first full C module. You can read program structure, follow syntax rules, comment code, use printf and escape sequences, choose format specifiers, compile with strict warnings, diagnose common errors, and build a small personal introduction project.\n\nNext lesson\nModule 04 begins with variables and data types, building on the programs you can now write and explain.\n",
+  "content_file": "lessons/03-module-3-practice-and-assessment.json",
+  "content_mm": "ဤသင်ခန်းစာသည် Module 3 ၏ လက်တွေ့အလုပ်ဖြစ်သည်။ Exercise တစ်ခုစီအတွက် output ကို အရင်ခန့်မှန်းပြီး compile လုပ်ကာ ရလဒ်နှင့် နှိုင်းယှဉ်ပါ။ ကွာခြားချက်ရှိပါက အသေးဆုံးလိုင်းကို ရှာပါ။ Mini project ဖြစ်သော Personal Introduction Program တွင် name၊ age၊ country နှင့် programming goal ကို `printf` ဖြင့် ပြရမည်။ `%s` ကို string အတွက်၊ `%d` ကို age အတွက် အသုံးပြုပြီး `\\n` နှင့် `\\t` ဖြင့် ဖတ်ရလွယ်အောင် စီစဉ်ပါ။ Variable များတွင် တန်ဖိုးများ သိမ်းထားခြင်းက ပြောင်းလဲရလွယ်စေသည်။ ပြီးဆုံးကြောင်း မကြေညာမီ warning များဖြင့် compile လုပ်ပြီး checklist ကို စစ်ပါ။ C keyword များနှင့် code ကို မပြောင်းလဲပါ။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "This final lesson turns Module 3 into practice. You will repair small programs, predict output, and build the Personal Introduction Program, a complete mini project that uses printf, escape sequences, comments, and correct formatting. Finis",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "6435d691-1a66-4f2f-94ce-82c3e4cde2d7",
+  "module_id": "b8f6bc69-e005-4618-bcce-e97bb4e91c43",
+  "order_index": 10,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Read each answer explanation, revisit the relevant section, and compile the example again before retrying.",
+    "id": "a82ad8f2-4843-4f84-8b6c-dc69ccc08597",
+    "questions": [
+      {
+        "explanation": "\\t inserts a tab, and \\n ends the line.",
+        "id": "872d4c09-afeb-4938-822b-596fbfe9bfa4",
+        "options": [
+          "printf(\"Name:\\tAda\\n\");",
+          "printf(\"Name:\\nAda\\n\");",
+          "printf(\"Name: Ada\");",
+          "printf(\"Name: \\q Ada\\n\");"
+        ],
+        "position": 1,
+        "prompt": "Which program correctly prints a line containing a tab between Name and Ada?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "%s is replaced by Mya and %d by 20, in argument order.",
+        "id": "70d6efa5-b922-4cce-8399-6c2d06ddb239",
+        "options": [
+          "Mya is 20",
+          "Mya is %d",
+          "%s is 20",
+          "Mya20"
+        ],
+        "position": 2,
+        "prompt": "What is the output of printf(\"%s is %d\\n\", \"Mya\", 20); ?",
+        "question_type": "code_output"
+      },
+      {
+        "explanation": "The argument is a double, so a floating-point conversion avoids the mismatch.",
+        "id": "0890d109-2acf-4c33-9e76-58c00d5aa832",
+        "options": [
+          "printf(\"%.1f\\n\", 4.5);",
+          "printf(\"%d\\n\", (int)4.5);",
+          "printf(\"%c\\n\", 4.5);",
+          "Remove the semicolon"
+        ],
+        "position": 3,
+        "prompt": "Which repair makes printf(\"%d\\n\", 4.5); type-compatible?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Each newline ends one visible line, giving three lines.",
+        "id": "9b0e2cf5-1e97-4012-8d13-c408958bd390",
+        "options": [
+          "Three",
+          "One",
+          "Two",
+          "Zero"
+        ],
+        "position": 4,
+        "prompt": "How many visible lines does printf(\"A\\nB\\nC\\n\"); produce?",
+        "question_type": "code_output"
+      },
+      {
+        "explanation": "It must compile, run, meet the requirements, and pass the completion checklist.",
+        "id": "3da2d4f3-fb18-42f4-9b26-44f183dc28f1",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 5,
+        "prompt": "True or false: a mini project is complete as soon as the source file exists.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "printf is declared in the standard input/output header.",
+        "id": "984bbcda-4a5e-4b42-a4ac-8d0c78c9e233",
+        "options": [
+          "<stdio.h>",
+          "<stdlib.h>",
+          "<string.h>",
+          "<ctype.h>"
+        ],
+        "position": 6,
+        "prompt": "Which header is required when a program uses printf?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Module 3 review: Module 3 Practice & Assessment"
+  },
+  "slug": "03-module-3-practice-and-assessment",
+  "syntax_reference_ids": [],
+  "title": "Module 3 Practice & Assessment",
+  "translation": {
+    "english_available": true,
+    "english_length": 8575,
+    "myanmar_available": true,
+    "myanmar_length": 594
+  }
+}

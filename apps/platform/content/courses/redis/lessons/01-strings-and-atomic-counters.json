@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "SET rate:user:42 1 EX 60\nINCR rate:user:42\nGET rate:user:42",
+      "description": "Safe Redis example for local study; the Academy does not execute student commands.",
+      "filename": "redis",
+      "id": "2da170f0-e7ac-46ae-8f69-961d7756ed0d",
+      "language": "redis",
+      "lesson_id": "af2c559f-77f6-4e88-b199-4c48e38406fb",
+      "position": 1,
+      "title": "Strings and Atomic Counters command example"
+    },
+    {
+      "code": "Verify key namespace, type, value/stream reply, TTL, payload bound, ACL, memory, monitoring, and recovery evidence.",
+      "description": "Safe Redis verification checklist.",
+      "filename": "verification.txt",
+      "id": "fdb15e91-f5f3-4cd1-961c-9623f50048cb",
+      "language": "text",
+      "lesson_id": "af2c559f-77f6-4e88-b199-4c48e38406fb",
+      "position": 2,
+      "title": "Strings and Atomic Counters verification"
+    }
+  ],
+  "content_en": "Introduction\nStrings and Atomic Counters introduces values, increments, compare-and-set thinking, and bounded counters through safe, reproducible Redis practice.\n\nLearning objectives\n- Explain values, increments, compare-and-set thinking, and bounded counters and select an appropriate Redis boundary.\n- Read command replies and verify state changes deliberately.\n- Keep credentials, production infrastructure, and untrusted commands outside the learning sandbox.\n\nPrerequisites\nComplete Module 1 lesson 5 first.\n\nRedis architecture diagram\napplication -> authenticated client -> Redis data structure -> optional persistence/replication\n                         |-> cache miss -> authoritative PostgreSQL/service\n\nDetailed theory\nStrings can hold text, serialized values, or counters. Atomic commands help coordinate small state transitions, but application rules still need validation, key scope, expiration, and limits. Do not store secrets or unbounded payloads without a reviewed policy.\n\nRedis command example (redis)\nSET rate:user:42 1 EX 60\nINCR rate:user:42\nGET rate:user:42\n\nExpected command output\nExact replies vary by Redis version and client. Verify the value, type, affected count, and TTL rather than assuming a command succeeded.\n\nStep-by-step implementation\n1. Use an isolated local namespace or the Academy's deterministic simulator.\n2. Inspect the initial state and choose a bounded key/data structure.\n3. Execute the command sequence and record expected replies.\n4. Verify type, value, membership, score, or TTL.\n5. Reset disposable state and document failure, expiry, and recovery behavior.\n\nInteractive visualizer\nUse the Redis playground, cache simulator, TTL visualizer, Pub/Sub lab, Streams lab, and architecture explorer. They are deterministic simulations and never execute commands against platform Redis.\n\nCommon errors\n- Running unbounded KEYS or large scans in a production instance.\n- Using a command against the wrong Redis data type.\n- Treating TTL as authorization or durable persistence.\n- Storing secrets or unbounded user input in keys and values.\n\nTroubleshooting\nCheck command spelling, data type, key namespace, TTL units, ACL permissions, connection target, memory policy, and the smallest reproducible sequence. Reset the simulator when the practice state is unclear.\n\nBest practices\n- Use namespaced keys, bounded payloads, explicit TTLs, least privilege, TLS where appropriate, metrics, backups, and tested recovery.\n- Keep PostgreSQL or another authoritative service as the source of truth when durability and relational integrity are required.\n\nSecurity considerations\nThe Academy provides predefined command simulations only. It does not evaluate arbitrary student commands, expose credentials, connect to platform Redis, access a student's local Redis, or provide unrestricted filesystem/network access.\n\nHands-on exercise\nModel a one-minute request counter and explain what happens when the key expires.\n\nQuiz\nRate counter ကို ဘယ်လိုကန့်သတ်သင့်သနည်း?\nOptions: Use a scoped key with an explicit TTL | Use an unbounded global key forever | Trust a client-provided user id\nCorrect answer: Use a scoped key with an explicit TTL\nExplanation: A scoped expiring counter limits memory and aligns the state with the policy window.\n\nMini project\nBuild an isolated course-cache simulation with namespaced keys, cache hit/miss metrics, TTL expiry, invalidation, a reset action, and a short PostgreSQL source-of-truth note.\n\nSummary\nYou can now reason about values, increments, compare-and-set thinking, and bounded counters with explicit data, expiry, security, and operational boundaries.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nString သည် text၊ serialized value သို့မဟုတ် counter အဖြစ်အသုံးပြုနိုင်သည်။ Atomic command ရှိသော်လည်း validation၊ scope နှင့် limit လိုအပ်သည်။\n",
+  "content_file": "lessons/01-strings-and-atomic-counters.json",
+  "content_mm": "Strings and Atomic Counters\n\nString သည် text၊ serialized value သို့မဟုတ် counter အဖြစ်အသုံးပြုနိုင်သည်။ Atomic command ရှိသော်လည်း validation၊ scope နှင့် limit လိုအပ်သည်။\n\nလေ့ကျင့်ခန်း\nModel a one-minute request counter and explain what happens when the key expires.",
+  "course_id": "6c2899af-5ae7-4b68-a140-94c391b0ac60",
+  "course_slug": "redis",
+  "description": "values, increments, compare-and-set thinking, and bounded counters",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "af2c559f-77f6-4e88-b199-4c48e38406fb",
+  "module_id": "e0c0dcb7-fdf8-47a4-8745-bb06d1b5d62b",
+  "order_index": 6,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Redis boundaries, types, TTL, security, and operational behavior before retrying.",
+    "id": "0fc9118d-59a6-41a6-9444-f44d9fb10dfa",
+    "questions": [
+      {
+        "explanation": "A scoped expiring counter limits memory and aligns the state with the policy window.",
+        "id": "cdd60c76-7899-4ff4-b900-232d922484d1",
+        "options": [
+          "Use a scoped key with an explicit TTL",
+          "Use an unbounded global key forever",
+          "Trust a client-provided user id"
+        ],
+        "position": 1,
+        "prompt": "Rate counter ကို ဘယ်လိုကန့်သတ်သင့်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Expiration controls lifetime; server-side authentication and authorization protect access.",
+        "id": "a03a9957-08e0-480a-9abf-b1e51d0a51de",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a TTL is an authorization boundary.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "The learning tools never connect student commands to platform infrastructure.",
+        "id": "eb809291-f944-457b-9d95-f9c55c75f32b",
+        "options": [
+          "An isolated simulator or disposable local environment",
+          "Platform production Redis",
+          "An arbitrary public endpoint"
+        ],
+        "position": 3,
+        "prompt": "Where should practice commands run?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Redis systems need reproducible data, security, performance, and operations evidence.",
+        "id": "579aec11-5968-4645-aab8-4385b3f62b13",
+        "options": [
+          "Type/TTL checks, bounded data, ACLs, metrics, persistence, and recovery evidence",
+          "Only a copied command",
+          "A credential committed to source"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional Redis workflow?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Strings and Atomic Counters knowledge check"
+  },
+  "slug": "01-strings-and-atomic-counters",
+  "syntax_reference_ids": [],
+  "title": "Strings and Atomic Counters",
+  "translation": {
+    "english_available": true,
+    "english_length": 3843,
+    "myanmar_available": true,
+    "myanmar_length": 267
+  }
+}

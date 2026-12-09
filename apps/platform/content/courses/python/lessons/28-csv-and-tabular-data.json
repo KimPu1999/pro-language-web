@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Result:\n    value: str\n\nprint(Result('safe Python example'))",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "main.py",
+      "id": "167460d6-5b2a-44aa-bd29-ca28928606c9",
+      "language": "python",
+      "lesson_id": "70ceb6ab-35ba-42de-b32a-f0f49c94c0fa",
+      "position": 1,
+      "title": "CSV and Tabular Data — python example"
+    },
+    {
+      "code": "Verify inputs, return types, normal and error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "verification.txt",
+      "id": "11bde8d5-4d2e-492c-bb2b-442645d0b2b8",
+      "language": "text",
+      "lesson_id": "70ceb6ab-35ba-42de-b32a-f0f49c94c0fa",
+      "position": 2,
+      "title": "CSV and Tabular Data — text example"
+    },
+    {
+      "code": "Verify inputs, output, error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python verification checklist with synthetic data.",
+      "filename": "verification.txt",
+      "id": "c4059ae6-3fc1-4ebb-b993-0102987357d0",
+      "language": "text",
+      "lesson_id": "70ceb6ab-35ba-42de-b32a-f0f49c94c0fa",
+      "position": 2,
+      "title": "CSV and Tabular Data verification"
+    }
+  ],
+  "content_en": "Introduction\nCSV and Tabular Data introduces structured files through a deterministic Modern Python 3 example.\n\nLearning objectives\n- Explain structured files in your own words.\n- Write readable Python and predict its behavior.\n- Validate inputs and identify the correct failure boundary.\n\nPrerequisites\nComplete the earlier lessons in Module 27.\n\nDetailed theory\nThis lesson explains structured files and shows how it supports a reliable Python program. Python's standard library provides strong building blocks, but production code still needs explicit validation, tests, dependency control, and secure handling of files, network data, and credentials.\n\nPython syntax\nUse the Python feature deliberately: structured files.\n\nCode example\n```python\nimport csv\nrows = [{'name': 'Aye', 'score': 90}]\nprint(rows[0]['score'])\n```\n\nExpected output\nRun the example locally with Python 3. The example is deterministic where it prints output; filesystem, network, and browser examples require the matching local environment and should be reviewed before execution.\n\nLine-by-line explanation\nThe imports provide only the APIs used by the example. The declarations establish input or state, the central expression performs one focused operation, and the final statement exposes a result. Read the traceback from the exception type to the source line when behavior differs.\n\nCommon mistakes\n- Mixing tabs and spaces or using a variable before assigning it.\n- Mutating shared data unexpectedly or assuming input has the correct type.\n- Catching every exception and hiding the real failure.\n- Opening files, building SQL, or calling APIs without safe boundaries.\n\nBest practices\nUse four-space indentation, type hints where helpful, context managers for resources, parameterized SQL, explicit exception handling, environment-based configuration, tests, and small functions. Never put private credentials in source code.\n\nPractice exercises\n- Easy: reproduce the example and change one input.\n- Medium: validate a bad input and return a useful error.\n- Challenge: refactor the behavior into a tested function with a type hint.\nHints: identify inputs, transformations, outputs, and failure cases first.\nGuided solution: implement the smallest valid function, test the normal path, test an invalid path, then connect it to files or services.\n\nSummary\nYou can now explain structured files, write modern Python, predict output, and choose safer boundaries for real programs.\n\nNext lesson\nContinue with the next lesson.\n\nMyanmar explanation\nဒီ lesson တွင် Python feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။\n",
+  "content_file": "lessons/28-csv-and-tabular-data.json",
+  "content_mm": "CSV and Tabular Data ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nဒီ lesson တွင် Python feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။",
+  "course_id": "53caa9ca-7dbb-41b0-baeb-0741012cd77a",
+  "course_slug": "python",
+  "description": "the core concepts, data flow, and failure boundaries behind data analysis foundations",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "70ceb6ab-35ba-42de-b32a-f0f49c94c0fa",
+  "module_id": "3b3b3042-2e61-40b7-bb5c-d831ca805222",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanations and retry after studying missed concepts.",
+    "id": "c06d66f2-4e4d-413a-942e-771de76528e7",
+    "questions": [
+      {
+        "explanation": "Clear boundaries and validation make Python programs easier to test and maintain.",
+        "id": "879b3d13-f83d-4e94-8d99-d2fe99605f1b",
+        "options": [
+          "Use explicit validation and readable Python",
+          "Catch every error silently",
+          "Put secrets in source code"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports Data Analysis Foundations?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Indentation defines blocks in Python.",
+        "id": "32a5e155-d81c-4b6c-8198-0c4e2bdadf25",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: indentation is part of Python syntax.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Parameterized queries keep values separate from SQL instructions.",
+        "id": "a88c9db7-6c23-4b52-9c73-92a3a11d7f93",
+        "options": [
+          "Use parameterized queries",
+          "Build SQL with string concatenation",
+          "Trust every input"
+        ],
+        "position": 3,
+        "prompt": "Which pattern is recommended for database values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Explicit error handling gives users and maintainers useful information.",
+        "id": "e176edb6-80dc-49b7-82d6-daf5a3e605fa",
+        "options": [
+          "Handle them explicitly",
+          "Hide every exception",
+          "Ignore the traceback"
+        ],
+        "position": 4,
+        "prompt": "What should a reliable program do with expected failures?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "CSV and Tabular Data knowledge check"
+  },
+  "slug": "28-csv-and-tabular-data",
+  "syntax_reference_ids": [],
+  "title": "CSV and Tabular Data",
+  "translation": {
+    "english_available": true,
+    "english_length": 2600,
+    "myanmar_available": true,
+    "myanmar_length": 144
+  }
+}

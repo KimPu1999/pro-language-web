@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nstruct Point { int x; int y; };\n\nint main(void) {\n    struct Point point = {3, 4};\n    printf(\"(%d, %d)\\n\", point.x, point.y);\n    return 0;\n}",
+      "description": "Expected output:\n(3, 4)\n\nLine-by-line explanation:\nThe initializer fills x and y in declaration order and dot selects each field.",
+      "filename": "main.c",
+      "id": "e289edee-519d-49a2-a482-ada6b0ef586a",
+      "language": "c",
+      "lesson_id": "5102d354-6307-4f0a-892b-470ba0abcc13",
+      "position": 1,
+      "title": "Structures and Related Fields — complete example"
+    }
+  ],
+  "content_en": "Introduction\nA structure groups fields that describe one record. Fields may have different types, and the dot operator selects a field from a structure object. Define the record around the information the program needs, not around arbitrary global variables.\n\nLearning objectives\n- Explain structures and related fields using correct C terminology.\n- Read, modify, compile, and test a complete portable C11 program.\n- Predict output and identify a boundary or failure case.\n\nPrerequisites\nComplete the earlier lessons in Module 14 and use a compiler with -std=c11 -Wall -Wextra -Wpedantic.\n\nDetailed theory and syntax\nA structure groups fields that describe one record. Fields may have different types, and the dot operator selects a field from a structure object. Define the record around the information the program needs, not around arbitrary global variables.\n\nThe syntax in this lesson is shown by the complete program below. Prefer explicit names, checked return values, bounded storage, and one responsibility per function.\n\nComplete C example\n```c\n#include <stdio.h>\n\nstruct Point { int x; int y; };\n\nint main(void) {\n    struct Point point = {3, 4};\n    printf(\"(%d, %d)\\n\", point.x, point.y);\n    return 0;\n}\n```\n\nExpected output\n```text\n(3, 4)\n```\n\nLine-by-line explanation\nThe initializer fills x and y in declaration order and dot selects each field. The include lines declare the standard operations used by the example; main controls execution; each statement has a deliberate role; and return 0 reports success.\n\nCommon beginner mistakes\n- Ignoring compiler warnings or changing many lines before retesting.\n- Using an object outside its lifetime or outside an array's valid bounds.\n- Assuming input, allocation, or file operations cannot fail.\n- Copying an example without explaining its assumptions and expected output.\n\nPractice exercises\n1. Re-type and compile the example, then change one input or constant and predict the new output.\n2. Explain the boundary or failure case implied by structures and related fields and write a test for it.\n3. Add one clear comment explaining why the program is safe and rerun the strict compiler command.\n\nMyanmar explanation\nstruct သည် type မတူသော field များကို record တစ်ခုအဖြစ် စုစည်းသည်။ Struct object မှ field ရွေးရန် dot operator သုံးသည်။\n\nSummary\nYou practiced structures and related fields with a complete C example, expected output, testing guidance, and a safety-focused explanation.\n\nNext lesson\nPointers to Structures\n",
+  "content_file": "lessons/14-structures-and-related-fields.json",
+  "content_mm": "struct သည် type မတူသော field များကို record တစ်ခုအဖြစ် စုစည်းသည်။ Struct object မှ field ရွေးရန် dot operator သုံးသည်။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "A structure groups fields that describe one record. Fields may have different types, and the dot operator selects a field from a structure object. Define the record around the information the program needs, not around arbitrary global varia",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "5102d354-6307-4f0a-892b-470ba0abcc13",
+  "module_id": "c754c7c0-463e-4d28-b2b3-4ee31bdc6216",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the answer explanations and compile the example again before retrying.",
+    "id": "dffd4dac-6fb8-4154-94f4-86b13b388cc6",
+    "questions": [
+      {
+        "explanation": "modeling a record with struct is the focus of this lesson.",
+        "id": "8d85a630-bf26-4f42-bc19-d10384a5b7b0",
+        "options": [
+          "modeling a record with struct",
+          "Using unrelated parallel arrays everywhere",
+          "Ignoring program output"
+        ],
+        "position": 1,
+        "prompt": "Which idea is central to structures and related fields?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is shown before the program runs so it can be checked after compilation.",
+        "id": "3edc942a-97f4-4de1-addd-0ee5b80e384b",
+        "options": [
+          "(3, 4)",
+          "No output",
+          "A compiler command"
+        ],
+        "position": 2,
+        "prompt": "What does this lesson's example print?",
+        "question_type": "code_output"
+      },
+      {
+        "explanation": "Warnings provide useful feedback while learning and maintaining C code.",
+        "id": "45cf2697-b0d7-4f86-aa97-43b568679b97",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: The example should be compiled with warnings enabled.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Module 14 review: Structures and Related Fields"
+  },
+  "slug": "14-structures-and-related-fields",
+  "syntax_reference_ids": [],
+  "title": "Structures and Related Fields",
+  "translation": {
+    "english_available": true,
+    "english_length": 2486,
+    "myanmar_available": true,
+    "myanmar_length": 118
+  }
+}

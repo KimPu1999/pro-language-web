@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "public final class Example2602 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"logging-metrics-tracing\", \"a-complete-java-implementation-with-a-testable-seam\", true);\n        System.out.println(value);\n    }\n}",
+      "description": "Reviewable Java example. Expected output: Observation[module=logging-metrics-tracing, focus=a-complete-java-implementation-with-a-testable-seam, safe=true]",
+      "filename": "Example01.java",
+      "id": "50f2c7c5-7cd1-45f5-93e6-5faf617451a6",
+      "language": "java",
+      "lesson_id": "2d91b9ac-0a35-4395-8402-10548ec86c0c",
+      "position": 1,
+      "title": "Metrics, Logs, and Traces: Implementation Patterns complete source"
+    },
+    {
+      "code": "public final class ValidationExample { public static void main(String[] args) { System.out.println(\"validate -> Metrics, Logs, and Traces\"); } }",
+      "description": "Reviewable Java example. Expected output: validate -> Metrics, Logs, and Traces",
+      "filename": "Example02.java",
+      "id": "0ba31ab0-d871-4381-a421-c323abd831b5",
+      "language": "java",
+      "lesson_id": "2d91b9ac-0a35-4395-8402-10548ec86c0c",
+      "position": 2,
+      "title": "Metrics, Logs, and Traces: Implementation Patterns validation"
+    },
+    {
+      "code": "public final class OperationsExample { public static void main(String[] args) { System.out.println(\"metrics=enabled; timeout=bounded; owner=assigned\"); } }",
+      "description": "Reviewable Java example. Expected output: metrics=enabled; timeout=bounded; owner=assigned",
+      "filename": "Example03.java",
+      "id": "269a7adb-48ee-409c-acf4-633d9f22f02c",
+      "language": "java",
+      "lesson_id": "2d91b9ac-0a35-4395-8402-10548ec86c0c",
+      "position": 3,
+      "title": "Metrics, Logs, and Traces: Implementation Patterns operations note"
+    }
+  ],
+  "content_en": "Introduction\nMetrics, Logs, and Traces: Implementation Patterns introduces correlation and sensitive-data redaction; a complete Java implementation with a testable seam for Java 25 LTS enterprise services.\n\nLearning objectives\n- Explain correlation and sensitive-data redaction; a complete Java implementation with a testable seam and identify its boundary in a backend system.\n- Read and write maintainable Java with explicit failure and security boundaries.\n- Connect the example to tests, observability, and deployment decisions.\n\nPrerequisites\nComplete Module 25 and the previous lesson in this module.\n\nDetailed theory\nStudy a complete Java implementation with a testable seam for Metrics, Logs, and Traces. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.\n\nArchitecture explanation\nPlace this responsibility behind a small application boundary. Keep domain decisions independent from HTTP, database drivers, cloud SDKs, and framework annotations where practical. Document the owner, data flow, failure modes, authorization rule, and operational signal before implementation.\n\nJava syntax and example\nrecord Observation(String module, String focus, boolean safe) {}\n\nComplete source code\n```java\npublic final class Example2602 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"logging-metrics-tracing\", \"a-complete-java-implementation-with-a-testable-seam\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output\nObservation[module=logging-metrics-tracing, focus=a-complete-java-implementation-with-a-testable-seam, safe=true]\n\nLine-by-line explanation\nThe class provides a runnable entry point. Local variables make the important state visible. The central statement demonstrates the lesson topic, and the final output is deterministic so a learner can compare behavior. In a real service, replace console output with a tested application boundary and structured logs.\n\nCommon mistakes\n- Coupling business rules directly to controllers or framework globals.\n- Retrying non-idempotent writes without an idempotency key.\n- Logging tokens, passwords, private payloads, or stack traces to users.\n- Using dependency versions without checking Java and framework compatibility.\n\nSecurity considerations\nValidate untrusted input, authorize every protected operation, use parameterized SQL, keep secrets outside source control, limit resources, and return redacted errors. Do not execute arbitrary student code inside the API process.\n\nBest practices\nUse constructor injection, immutable values, focused tests, explicit transactions, timeouts, metrics, trace correlation, dependency scanning, and documented Java 25 toolchains.\n\nPractical exercises\n- Easy: reproduce the example and document its boundary.\n- Medium: add validation and a failure test.\n- Advanced: design an adapter, integration test, metric, and security control for the same use case.\n\nQuiz\n1. Which boundary should own authorization? The protected application operation, enforced server-side.\n2. True or false: framework compatibility should be recorded and tested. True.\n3. What makes a retry safer? Idempotency or a reliable idempotency key.\n4. What must not appear in user-facing errors? Secrets, SQL, internal topology, and raw stack traces.\n\nSummary\nYou can now explain correlation and sensitive-data redaction; a complete Java implementation with a testable seam and evaluate its reliability, security, and operational consequences.\n\nNext lesson\nMetrics, Logs, and Traces: Failure, Security, and Operations\n",
+  "content_file": "lessons/26-metrics-logs-and-traces-implementation-patterns.json",
+  "content_mm": "Metrics, Logs, and Traces: Implementation Patterns သည် correlation and sensitive-data redaction; a complete Java implementation with a testable seam ကို Java enterprise backend အတွင်း လေ့လာသည့် reviewable lesson ဖြစ်သည်။\n\nMetrics, Logs, and Traces ၏ Implementation Patterns ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။\n\nJava example ကို compile/run လုပ်ပြီး validation၊ security၊ failure handling၊ testing နှင့် operational evidence ကို မှတ်တမ်းတင်ပါ။\n\n```java\npublic final class Example2602 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"logging-metrics-tracing\", \"a-complete-java-implementation-with-a-testable-seam\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output: Observation[module=logging-metrics-tracing, focus=a-complete-java-implementation-with-a-testable-seam, safe=true]",
+  "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+  "course_slug": "advanced-java",
+  "description": "Study a complete Java implementation with a testable seam for Metrics, Logs, and Traces. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement correlation and sensitive-data redaction; a complete Java implementation with a testable seam with a failure case, focused test, and operations note.",
+      "description_mm": "Metrics, Logs, and Traces ၏ Implementation Patterns ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။ failure case၊ focused test နှင့် operations note ထည့်ပြီး implement လုပ်ပါ။",
+      "difficulty": "advanced",
+      "id": "094bfaed-1c10-4608-abcb-cbc28fcee208",
+      "language": "java",
+      "lesson_id": "2d91b9ac-0a35-4395-8402-10548ec86c0c",
+      "slug": "advanced-java-m26-2-metrics-logs-and-traces-implementation-patterns",
+      "starter_code": "public final class Example2602 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"logging-metrics-tracing\", \"a-complete-java-implementation-with-a-testable-seam\", true);\n        System.out.println(value);\n    }\n}",
+      "tests": [],
+      "title": "Metrics, Logs, and Traces: Implementation Patterns lab"
+    }
+  ],
+  "id": "2d91b9ac-0a35-4395-8402-10548ec86c0c",
+  "module_id": "cc672e67-85bc-4eb3-9658-96e86e466bb9",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the boundary, failure behavior, security control, and evidence before retrying.",
+    "id": "b30f0310-d850-40fa-babd-a08ea4a32ecc",
+    "questions": [
+      {
+        "explanation": "Explicit boundaries and tests make enterprise behavior reviewable.",
+        "id": "370d432f-b447-487c-b090-0fe5c5c791ad",
+        "options": [
+          "Documented boundaries and tests",
+          "Global mutable state",
+          "Secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports correlation and sensitive-data redaction; a complete Java implementation with a testable seam?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authentication identifies a caller; authorization checks permission.",
+        "id": "329e8e34-a5f8-4a9d-92e3-b363250a3556",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: authentication and authorization are the same check.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Prepared statements keep values separate from SQL instructions.",
+        "id": "ae24b1a2-fc36-4ca9-95c1-0b09cd71ba03",
+        "options": [
+          "Prepared statements",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for user input?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A declared compatibility matrix prevents unreliable builds.",
+        "id": "6b3b584a-6431-4f05-a126-14e426d1be78",
+        "options": [
+          "Java and framework compatibility",
+          "Only its logo",
+          "No information"
+        ],
+        "position": 4,
+        "prompt": "What should be verified before using a framework dependency?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Metrics, Logs, and Traces: Implementation Patterns assessment"
+  },
+  "slug": "26-metrics-logs-and-traces-implementation-patterns",
+  "syntax_reference_ids": [],
+  "title": "Metrics, Logs, and Traces: Implementation Patterns",
+  "translation": {
+    "english_available": true,
+    "english_length": 3696,
+    "myanmar_available": true,
+    "myanmar_length": 967
+  }
+}

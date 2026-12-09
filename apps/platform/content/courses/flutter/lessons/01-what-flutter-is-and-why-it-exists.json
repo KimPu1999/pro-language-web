@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "import 'package:flutter/material.dart';\n\nvoid main() {\n  runApp(const AcademyApp());\n}\n\nclass AcademyApp extends StatelessWidget {\n  const AcademyApp({super.key});\n\n  @override\n  Widget build(BuildContext context) {\n    return const MaterialApp(home: Scaffold(body: Center(child: Text('Hello Flutter'))));\n  }\n}",
+      "description": "Read-only Flutter/Dart example. Run only in your own local project; the Academy does not execute learner code.",
+      "filename": "lib/main.dart",
+      "id": "c525e34b-3cd2-4a9f-bac4-a0b7413bab58",
+      "language": "dart",
+      "lesson_id": "bc99b9e7-7ce9-4183-87e9-9da67add359c",
+      "position": 1,
+      "title": "What Flutter Is and Why It Exists example"
+    }
+  ],
+  "content_en": "Introduction\nWhat Flutter Is and Why It Exists introduces cross-platform UI development with a reactive widget model through a production-minded Flutter workflow.\n\nLearning objectives\n- Explain cross-platform UI development with a reactive widget model in your own words.\n- Build a small, readable Dart/Flutter example.\n- Identify widget, state, responsive layout, and security boundaries.\n\nPrerequisites\nNo Flutter experience is required; basic programming and terminal familiarity are helpful.\n\nFlutter architecture explanation\nUser interaction → widget tree → state change → rebuild → platform/rendering output\n\nComplete theory\nFlutter is a UI toolkit that renders a widget tree from Dart code. A declarative build method describes what the UI should look like for current state; when state changes, Flutter rebuilds the relevant subtree. Cross-platform does not mean platform concerns disappear: accessibility, permissions, storage, release signing, and secure API integration still need deliberate design.\n\nStep-by-step Dart example\n1. Create or open the file shown below.\n2. Run it on your own local emulator/device or review the widget tree.\n3. Change one property and observe the expected UI.\n4. Verify narrow layout, dark mode, and accessibility behavior.\n\nFile path and folder structure\n```text\nlib/main.dart\n```\n\nCode\n```dart\nimport 'package:flutter/material.dart';\n\nvoid main() {\n  runApp(const AcademyApp());\n}\n\nclass AcademyApp extends StatelessWidget {\n  const AcademyApp({super.key});\n\n  @override\n  Widget build(BuildContext context) {\n    return const MaterialApp(home: Scaffold(body: Center(child: Text('Hello Flutter'))));\n  }\n}\n```\n\nCommands\nUse `flutter pub get`, `flutter analyze`, and `flutter test` in your local project. The Academy does not execute learner Flutter/Dart code.\n\nExpected UI/output\nThe example should render a predictable local widget state or print the described value. Verify behavior on a real target rather than treating a browser simulation as Flutter execution.\n\nWidget tree explanation\nThe root widget owns app configuration, screen widgets compose layout, and leaf widgets render text or controls. State should live at the smallest scope that owns the behavior; shared state should use a deliberate architecture.\n\nCommon errors\n- Flutter SDK or device setup is incomplete.\n- A Row/Column overflows at a narrow width.\n- State changes without setState or a chosen state-management solution.\n- Client validation is mistaken for backend authorization.\n\nTroubleshooting\nRun `flutter doctor`, `flutter analyze`, and the smallest relevant test. Inspect the widget tree, check constraints, verify controller lifecycle, and reproduce on a narrow target with larger text.\n\nBest practices\n- Keep screens composable, use theme tokens, dispose controllers, and model loading/error/empty states explicitly.\n- Treat client code as untrusted and keep server-owned permissions on FastAPI.\n- Prefer typed models, secure storage, retries with limits, and tests around state transitions.\n\nSecurity considerations\nNever embed PostgreSQL credentials, Firebase service-account keys, or long-lived secrets in a Flutter client. Use authenticated backend APIs, secure token storage, certificate/platform guidance where appropriate, and server-side authorization.\n\nHands-on exercise\nSketch a widget tree for a screen with an AppBar, title, and action button. Label which widgets are configuration and which state might change.\n\nQuiz\nFlutter UI ကို ဘာက တည်ဆောက်သနည်း?\nOptions: A widget tree | A PostgreSQL table | A server-side HTML template only\n\nMini project\nBuild a small Learning Welcome screen with a theme, responsive widget tree, one validated form, explicit loading/error states, and a test plan. Document which data must come from a FastAPI backend.\n\nSummary\nYou can now reason about cross-platform UI development with a reactive widget model as a widget and application boundary rather than a collection of visual snippets.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nFlutter သည် Dart code ဖြင့် widget tree တည်ဆောက်ပြီး platform များစွာအတွက် UI render လုပ်သော toolkit ဖြစ်သည်။ State ပြောင်းလဲလျှင် သက်ဆိုင်ရာ subtree ကို rebuild လုပ်သည်။ Accessibility၊ permission၊ storage နှင့် secure API integration ကို မမေ့ရပါ။\n\nSafety note\nThis content explains Flutter concepts; it does not execute Dart on the Academy host.\n",
+  "content_file": "lessons/01-what-flutter-is-and-why-it-exists.json",
+  "content_mm": "What Flutter Is and Why It Exists\n\nFlutter သည် Dart code ဖြင့် widget tree တည်ဆောက်ပြီး platform များစွာအတွက် UI render လုပ်သော toolkit ဖြစ်သည်။ State ပြောင်းလဲလျှင် သက်ဆိုင်ရာ subtree ကို rebuild လုပ်သည်။ Accessibility၊ permission၊ storage နှင့် secure API integration ကို မမေ့ရပါ။\n\nလေ့ကျင့်ခန်း\nSketch a widget tree for a screen with an AppBar, title, and action button. Label which widgets are configuration and which state might change.",
+  "course_id": "42c1f71a-63ba-45ac-b306-079275e2fe30",
+  "course_slug": "flutter",
+  "description": "cross-platform UI development with a reactive widget model",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "bc99b9e7-7ce9-4183-87e9-9da67add359c",
+  "module_id": "7500bac4-f63d-4250-9454-85d76812918f",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the widget tree and retry after explaining the state and security boundary.",
+    "id": "15854761-8dea-4c5f-96fc-c392d2bc5935",
+    "questions": [
+      {
+        "explanation": "Flutter composes UI from widgets and renders the tree for the current state.",
+        "id": "8090532b-7543-44e7-8733-86ffcab56078",
+        "options": [
+          "A widget tree",
+          "A PostgreSQL table",
+          "A server-side HTML template only"
+        ],
+        "position": 1,
+        "prompt": "Flutter UI ကို ဘာက တည်ဆောက်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Examples are displayed as read-only learning content.",
+        "id": "3e5353a4-aa85-4f5a-927c-ab283ca1f7e9",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes student Flutter code on its application host.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Client code is inspectable; sensitive access decisions belong to the backend.",
+        "id": "279b24d9-5a82-455c-aca7-80a5f6f1b796",
+        "options": [
+          "Keep secrets out of the client and authorize on the server",
+          "Embed a PostgreSQL password",
+          "Trust client validation alone"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a Flutter application?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "What Flutter Is and Why It Exists knowledge check"
+  },
+  "slug": "01-what-flutter-is-and-why-it-exists",
+  "syntax_reference_ids": [],
+  "title": "What Flutter Is and Why It Exists",
+  "translation": {
+    "english_available": true,
+    "english_length": 4374,
+    "myanmar_available": true,
+    "myanmar_length": 440
+  }
+}

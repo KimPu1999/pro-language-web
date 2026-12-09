@@ -1,0 +1,112 @@
+{
+  "code_examples": [
+    {
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Result:\n    value: str\n\nprint(Result('safe synthetic AI result'))",
+      "description": "Safe synthetic-data AI example with placeholders; the Academy does not execute arbitrary code or load untrusted artifacts.",
+      "filename": "main.py",
+      "id": "13eb99f6-ac04-4e36-834a-4d6347af998e",
+      "language": "python",
+      "lesson_id": "82d50d05-e919-4fbe-b634-82afb1776755",
+      "position": 1,
+      "title": "Broadcasting and Reshaping — python example"
+    },
+    {
+      "code": "Verify data provenance, split/evaluation, output schema, privacy, artifact version, latency, monitoring, and rollback evidence.",
+      "description": "Safe synthetic-data AI example with placeholders; the Academy does not execute arbitrary code or load untrusted artifacts.",
+      "filename": "verification.txt",
+      "id": "6ee4549c-f69d-413b-be79-94b66e1567a0",
+      "language": "text",
+      "lesson_id": "82d50d05-e919-4fbe-b634-82afb1776755",
+      "position": 2,
+      "title": "Broadcasting and Reshaping — text example"
+    }
+  ],
+  "content_en": "# Broadcasting and Reshaping\n\n## Introduction\nThis lesson develops broadcasting rules, reshape, and dimensional safety as part of a reproducible Python for Artificial Intelligence workflow.\n\n## Prerequisites\nComplete the preceding lesson in Module 4 and use an isolated Python environment with documented package versions.\n\n## Learning objectives\n- Explain broadcasting rules, reshape, and dimensional safety and its role in an AI system.\n- Run a small synthetic example and inspect its assumptions.\n- Identify leakage, privacy, safety, reproducibility, and deployment risks.\n\n## Detailed theory\nBroadcasting and Reshaping is useful only when its input contract, transformation or model boundary, evaluation method, and operational limits are explicit. A metric or generated answer is evidence for a bounded question, not a guarantee of truth. Keep training, validation, and final evaluation evidence separate.\n\n## Main concepts\nData provenance, license, row or token meaning, feature/target contract, deterministic seed, baseline, uncertainty, human review, and rollback are the core concepts. Never use private records in a tutorial dataset and never invent an accuracy or safety claim.\n\n## Syntax / API / command\n```python\nimport numpy as np\nx = np.array([1, 2, 3])\nprint((x + 10).reshape(1, 3))\n```\n\n## Practical examples\n### Example 1 — inspect\nRun the small synthetic example in the recorded Python and library environment. Inspect type, shape, schema, or output before interpreting it.\n\n### Example 2 — extend\nChange one input or parameter, predict the direction of change, and record the observed result. Keep learned transformations inside the training boundary.\n\n### Example 3 — verify\nAdd a schema, shape, dtype, metric, permission, or output assertion. Compare with a simple baseline and explain discrepancies.\n\n## Dataset and reproducibility notes\nUse synthetic educational data unless an approved public source is documented. Record source, license, columns or tokens, target, split, random seed, Python version, package lock, and limitations. Do not place credentials or personal data in notebooks, prompts, logs, or model artifacts.\n\n## Expected output\nThe example should produce a small inspectable result related to broadcasting rules, reshape, and dimensional safety. Exact values can vary by compatible Python and library versions; verify direction, shape, schema, and assumptions instead of copying an unexplained score.\n\n## Line-by-line explanation\n1. The first lines define a bounded input or import a reviewed library.\n2. The central operation applies broadcasting rules, reshape, and dimensional safety without accessing private data or hidden final-test labels.\n3. The final statement prints an inspectable result that should be compared with the stated expectation.\n\n## Common mistakes\n- Fitting preprocessing, selecting features, or tuning on the final test set.\n- Confusing similarity, correlation, feature importance, or generated text with causation or verified fact.\n- Omitting random seeds, package versions, dataset license, access control, or subgroup checks.\n- Loading untrusted artifacts or exposing raw prompts, embeddings, or predictions.\n\n## Best practices\n- Use typed interfaces, pipelines, deterministic seeds, baselines, tests, and model cards.\n- Report uncertainty, error costs, limitations, intended use, and human-approval requirements.\n- Keep secrets server-side and add authorization, rate limits, monitoring, and rollback to services.\n\n## AI safety considerations\nUse approved data, protect privacy, test prompt injection and unsafe output, validate model artifacts, and require human review for high-impact decisions. The Academy displays examples and does not execute arbitrary student code or load untrusted artifacts.\n\n## Exercises\n1. Reproduce the example using only synthetic or approved data.\n2. Change one parameter and explain the expected result before running it.\n3. Add a validation check and document one leakage, privacy, or safety risk.\n\n## Practical exercises\nBuild a small local experiment for broadcasting rules, reshape, and dimensional safety with setup versions, expected behavior, observed behavior, and one limitation. Do not upload private data.\n\n## Homework\nWrite a one-page experiment note containing the data card, code change, evaluation evidence, safety boundary, and review decision.\n\n## Quiz\n1. What boundary must remain separate from the final test set? Training and iterative tuning.\n2. True or false: an AI score or generated answer alone proves production safety. False.\n3. What supports reproducibility? Data version, code, environment, seed, metric, and limitations.\n\n## Mini project\nAdd this concept to a synthetic Student Outcome Prediction or Document Assistant project. Include a baseline, evaluation plan, error analysis, access boundary, model card, and rollback owner. Do not claim production readiness from a toy result.\n\n## Summary\nYou can now apply broadcasting rules, reshape, and dimensional safety with explicit evidence, data, safety, and operations boundaries.\n\n## Key takeaways\nReliable AI systems make inputs, transformations, evaluation, limitations, and human responsibility visible.\n\n## References\n- Python documentation: https://docs.python.org/3/\n- scikit-learn User Guide: https://scikit-learn.org/stable/user_guide.html\n- PyTorch documentation: https://pytorch.org/docs/stable/\n- FastAPI documentation: https://fastapi.tiangolo.com/\n\n## Next lesson\nPandas DataFrame Inspection\n",
+  "content_file": "lessons/04-broadcasting-and-reshaping.json",
+  "content_mm": "# Broadcasting and Reshaping\n\n## မိတ်ဆက်\nဤ lesson တွင် Broadcasting မလုပ်မီ dimension နှင့် intended meaning ကို စစ်ပါ။ ကို Python for AI workflow အတွင်း လေ့လာပါမည်။\n\n## လိုအပ်ချက်\nModule Broadcasting and Reshaping မတိုင်မီ lesson များကို ပြီးစီးထားပြီး isolated Python environment နှင့် package version များကို မှတ်တမ်းတင်ပါ။\n\n## လေ့လာရမည့် ရည်မှန်းချက်များ\n- Broadcasting မလုပ်မီ dimension နှင့် intended meaning ကို စစ်ပါ။ ၏ AI system အတွင်းရှိ တာဝန်ကို ရှင်းပြနိုင်ရန်။\n- Synthetic example ကို run ပြီး input၊ output နှင့် assumption များကို စစ်နိုင်ရန်။\n- Leakage၊ privacy၊ safety နှင့် reproducibility risk များကို ဖော်ထုတ်နိုင်ရန်။\n\n## အသေးစိတ်သီအိုရီ\nBroadcasting မလုပ်မီ dimension နှင့် intended meaning ကို စစ်ပါ။ ကို အသုံးပြုရာတွင် input contract၊ transformation/model boundary၊ evaluation နည်းလမ်းနှင့် limitation များကို ရှင်းလင်းစွာ သတ်မှတ်ရပါမည်။ Metric သို့မဟုတ် generated answer သည် အမှန်တရားအာမခံချက် မဟုတ်ပါ။ Training နှင့် final evaluation evidence ကို ခွဲထားပါ။\n\n## အဓိကအယူအဆများ\nData provenance၊ license၊ feature/target သို့မဟုတ် token meaning၊ seed၊ baseline၊ uncertainty၊ human review နှင့် rollback ကို မှတ်တမ်းတင်ပါ။ Tutorial တွင် private data မသုံးပါနှင့်။ Score သို့မဟုတ် safety claim ကို မတီထွင်ပါနှင့်။\n\n## Syntax / API / command\n```python\nimport numpy as np\nx = np.array([1, 2, 3])\nprint((x + 10).reshape(1, 3))\n```\n\n## လက်တွေ့ဥပမာများ\nပထမဥပမာကို synthetic input ဖြင့် run ပါ။ ဒုတိယတွင် parameter တစ်ခုသာ ပြောင်းပြီး result direction ကို ကြိုခန့်မှန်းပါ။ တတိယတွင် shape၊ schema၊ permission သို့မဟုတ် output assertion ထည့်ပြီး baseline နှင့် နှိုင်းယှဉ်ပါ။\n\n## Dataset နှင့် ပြန်လည်လုပ်ဆောင်နိုင်မှု\nApproved source မရှိပါက synthetic data သုံးပါ။ Source၊ license၊ columns/tokens၊ target၊ split၊ random seed၊ Python version၊ package lock နှင့် limitation ကို မှတ်တမ်းတင်ပါ။ Secret နှင့် personal data ကို notebook၊ prompt၊ log ထဲ မထည့်ပါနှင့်။\n\n## မျှော်မှန်းရလဒ်\nExample သည် Broadcasting မလုပ်မီ dimension နှင့် intended meaning ကို စစ်ပါ။ နှင့် သက်ဆိုင်သော inspect လုပ်နိုင်သည့် result ပေးရမည်။ Python/library version အလိုက် value ကွာနိုင်သော်လည်း shape၊ schema၊ direction နှင့် assumption ကို စစ်ပါ။\n\n## Code ရှင်းလင်းချက်\nအစတွင် bounded input သို့မဟုတ် reviewed library ကို သတ်မှတ်သည်။ အလယ်တွင် feature ကို အသုံးပြုပြီး private data နှင့် final test label ကို မထိတွေ့စေပါ။ နောက်ဆုံးတွင် result ကို print/assert လုပ်သည်။\n\n## အများဆုံးမှားတတ်သောအချက်များ\n- Final test set ကို preprocessing သို့မဟုတ် tuning တွင် အသုံးပြုခြင်း။\n- Similarity၊ generated text သို့မဟုတ် feature importance ကို verified fact/causation ဟု ယူဆခြင်း။\n- Seed၊ version၊ license၊ authorization နှင့် subgroup check မမှတ်တမ်းတင်ခြင်း။\n- Untrusted artifact သို့မဟုတ် private prompt/embedding ကို မစစ်ဘဲ အသုံးပြုခြင်း။\n\n## ကောင်းမွန်သောနည်းလမ်းများ\nTyped interface၊ pipeline၊ deterministic seed၊ baseline၊ test၊ model card၊ authorization၊ rate limit၊ monitoring နှင့် rollback ကို အသုံးပြုပါ။ Uncertainty၊ limitation၊ intended use နှင့် human approval ကို ဖော်ပြပါ။\n\n## AI safety considerations\nPrivacy၊ consent၊ data license၊ prompt injection၊ unsafe output၊ model artifact နှင့် high-impact decision များအတွက် human review ကို စစ်ပါ။ Academy သည် arbitrary code ကို execute မလုပ်ပါ။\n\n## လေ့ကျင့်ခန်း\n1. Synthetic သို့မဟုတ် approved data ဖြင့် example ကို ပြန်လုပ်ပါ။\n2. Parameter တစ်ခု ပြောင်းပြီး result ကို မပြောင်းမီ ခန့်မှန်းပါ။\n3. Validation check တစ်ခုနှင့် leakage/privacy/safety risk တစ်ခု ရေးပါ။\n\n## Practical exercises\nbroadcasting rules, reshape, and dimensional safety အတွက် local experiment တစ်ခုတည်ဆောက်ပြီး setup၊ expected/observed behavior နှင့် limitation ကို မှတ်တမ်းတင်ပါ။ Private data မတင်ပါနှင့်။\n\n## အိမ်စာ\nDataset card၊ code change၊ evaluation evidence၊ safety boundary နှင့် review decision ပါသော experiment note တစ်စောင်ရေးပါ။\n\n## Quiz\n1. Final test set ကို ဘယ်အလုပ်မှ ခွဲထားရမလဲ။ Training နှင့် iterative tuning မှ ခွဲထားရမည်။\n2. AI score သို့မဟုတ် generated answer တစ်ခုတည်းဖြင့် production safety ကို အာမခံနိုင်သလား။ မနိုင်ပါ။\n3. Reproducibility အတွက် data version၊ code၊ environment၊ seed၊ metric နှင့် limitation ကို မှတ်တမ်းတင်ရမည်။\n\n## Mini project\nဤ concept ကို synthetic Student Outcome Prediction သို့မဟုတ် Document Assistant project တွင် ထည့်ပါ။ Baseline၊ evaluation၊ error analysis၊ access boundary၊ model card နှင့် rollback owner ပါစေ။\n\n## အနှစ်ချုပ်\nBroadcasting မလုပ်မီ dimension နှင့် intended meaning ကို စစ်ပါ။ ကို evidence၊ data၊ safety နှင့် operation boundary များဖြင့် အသုံးပြုနိုင်ပါပြီ။\n\n## Key takeaways\nReliable AI system သည် input၊ transformation၊ evaluation၊ limitation နှင့် human responsibility ကို ရှင်းလင်းစွာ ဖော်ပြရသည်။\n\n## References\nPython၊ scikit-learn၊ PyTorch နှင့် FastAPI documentation ကို project version နှင့် ကိုက်ညီအောင် ဖတ်ပါ။\n\n## နောက် lesson\nPandas DataFrame Inspection\n",
+  "course_id": "49719af9-d8d6-4dbc-afbf-eafcc6b3a762",
+  "course_slug": "python-for-ai",
+  "description": "a reproducible Python AI implementation with validation for control flow & functions",
+  "duration_minutes": 55,
+  "exercises": [
+    {
+      "description_en": "Use synthetic or approved data to practice broadcasting rules, reshape, and dimensional safety. Record setup, expected behavior, observed result, evaluation evidence, and one limitation. Do not upload private data.",
+      "description_mm": "Synthetic သို့မဟုတ် approved data ဖြင့် Broadcasting မလုပ်မီ dimension နှင့် intended meaning ကို စစ်ပါ။ ကို လေ့ကျင့်ပါ။ Setup၊ expected/observed result၊ evidence နှင့် limitation ကို မှတ်တမ်းတင်ပါ။ Private data မတင်ပါနှင့်။",
+      "difficulty": "intermediate",
+      "id": "e6a37420-5c53-4af5-9cb8-d77a1f8de16c",
+      "language": "python",
+      "lesson_id": "82d50d05-e919-4fbe-b634-82afb1776755",
+      "slug": "python-ai-04-broadcasting-and-reshaping-practice",
+      "starter_code": "# Work in an isolated local environment.\n",
+      "tests": [],
+      "title": "Broadcasting and Reshaping practice"
+    }
+  ],
+  "id": "82d50d05-e919-4fbe-b634-82afb1776755",
+  "module_id": "91587418-50ea-4877-a547-ce4a7fb09bf4",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review data contracts, evaluation evidence, reproducibility, privacy, and safety before retrying.",
+    "id": "4298d136-5e46-4683-9273-61edbb91d185",
+    "questions": [
+      {
+        "explanation": "Responsible AI makes assumptions and operational boundaries visible.",
+        "id": "08ab02cd-4c63-4a7a-8c10-563e1208cfbd",
+        "options": [
+          "Problem, data/prompt contract, metric, safety, owner, and rollback",
+          "Only the highest score",
+          "A private credential in a notebook"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before applying control flow & functions?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Context, subgroup behavior, privacy, human review, and limitations need separate evidence.",
+        "id": "494e9f7c-e7e0-436f-b3f2-2a54bd714cb2",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a high evaluation score proves an AI system is safe and fair in every context.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Reproducibility requires software, data, and experiment context.",
+        "id": "144d7320-fc83-4884-8ada-0b266dae94e7",
+        "options": [
+          "Pinned dependencies, provenance, deterministic seeds, documented splits, and versioned artifacts",
+          "Tune on the final test repeatedly",
+          "Hide the dataset source"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves reproducibility?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "AI services need normal application controls plus model-specific evaluation.",
+        "id": "8dc5bef3-6cc2-40a6-9d6c-910d258597a4",
+        "options": [
+          "Input validation, authorization, rate limits, output checks, monitoring, and rollback",
+          "Unbounded prompts and no logging",
+          "Secrets in client code"
+        ],
+        "position": 4,
+        "prompt": "What belongs at an AI inference boundary?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Broadcasting and Reshaping knowledge check"
+  },
+  "slug": "04-broadcasting-and-reshaping",
+  "syntax_reference_ids": [],
+  "title": "Broadcasting and Reshaping",
+  "translation": {
+    "english_available": true,
+    "english_length": 5487,
+    "myanmar_available": true,
+    "myanmar_length": 4745
+  }
+}

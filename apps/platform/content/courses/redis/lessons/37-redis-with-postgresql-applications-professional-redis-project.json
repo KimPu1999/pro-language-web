@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "SET cache:course:42:title \"Redis\" EX 300\nTTL cache:course:42:title\nGET cache:course:42:title",
+      "description": "Safe Redis example with synthetic namespaced data; the Academy does not execute student commands.",
+      "filename": "commands.redis",
+      "id": "107c71fc-9fde-4c04-be7d-42ed9914e1fb",
+      "language": "redis",
+      "lesson_id": "d7d2356d-ce6e-4ce2-a26c-285b5c63ab5f",
+      "position": 1,
+      "title": "Redis with PostgreSQL & Applications: Professional Redis project — redis example"
+    },
+    {
+      "code": "Verify key namespace, data type, value/stream reply, TTL, payload bound, ACL, memory, monitoring, and recovery evidence.",
+      "description": "Safe Redis example with synthetic namespaced data; the Academy does not execute student commands.",
+      "filename": "verification.txt",
+      "id": "8607731c-4979-4649-9f24-3a97e7303da9",
+      "language": "text",
+      "lesson_id": "d7d2356d-ce6e-4ce2-a26c-285b5c63ab5f",
+      "position": 2,
+      "title": "Redis with PostgreSQL & Applications: Professional Redis project — text example"
+    }
+  ],
+  "content_en": "# Redis with PostgreSQL & Applications: Professional Redis project\n\n## Introduction\nThis lesson develops a production-minded Redis project applying redis with postgresql & applications through a safe, bounded Redis workflow.\n\n## Learning objectives\n- Explain the Redis data structure, command, cache, or operational boundary involved.\n- Choose a key namespace, type, TTL, memory limit, and failure behavior explicitly.\n- Verify replies, security, persistence, performance, and recovery evidence.\n\n## Prerequisites\nComplete Module 1 and earlier Redis lessons. Use the Academy simulator or a disposable local instance with synthetic data only.\n\n## Detailed theory\nA production-minded redis project applying is reliable only when key ownership, data type, command semantics, TTL, size limits, authoritative source, persistence, access control, and recovery behavior are explicit. Redis is often an optimization or coordination service; it does not automatically replace PostgreSQL durability or application authorization. Never send practice commands to platform infrastructure.\n\n## Redis example\n```redis\nSET cache:course:42:title \"Redis\" EX 300\nTTL cache:course:42:title\nGET cache:course:42:title\n```\n\n## Step-by-step workflow\n1. Define the key namespace, tenant/user boundary, data type, payload limit, and owner.\n2. Run a small deterministic sequence in an isolated simulator or disposable local environment.\n3. Verify value, type, membership, score, stream ID, affected count, and TTL.\n4. Model cache miss, invalidation, retry, reconnect, duplicate delivery, memory pressure, and failure behavior.\n5. Configure least-privilege ACLs, secret handling, TLS where appropriate, monitoring, backups, and rollback.\n6. Record latency, memory, hit/miss, throughput, error, and recovery evidence before production use.\n\n## Expected result\nThe example should return an inspectable Redis reply or architecture decision. Verify state and TTL rather than assuming the command succeeded.\n\n## Common mistakes\n- Running unbounded `KEYS *`, storing unbounded payloads, or using the wrong command for a data type.\n- Treating TTL, a hidden key, or a client check as authorization.\n- Using Redis as the only durable source without a reviewed persistence and recovery plan.\n- Exposing passwords, ACL credentials, or production endpoints in code or examples.\n\n## Security, performance, and operations\nUse namespaced keys, bounded values, explicit TTLs, least-privilege ACLs, secret managers, TLS where needed, slowlog/latency monitoring, memory policies, backups, replication or failover tests, and documented recovery and rollback triggers. Keep PostgreSQL or another authorized service authoritative when relational integrity matters.\n\n## Practical exercise\nDesign an isolated redis with postgresql & applications experiment with a command sequence, expected replies, key/type/TTL contract, security control, memory or latency budget, failure behavior, and reset plan.\n\n## Mini project\nBuild a course-cache or event workflow with namespaced keys, hit/miss or consumer metrics, TTL/invalidation, bounded payloads, ACL notes, monitoring, and a recovery checklist.\n\n## Summary\nYou can now apply a production-minded Redis project applying redis with postgresql & applications with explicit data, expiry, security, durability, and operational boundaries.\n",
+  "content_file": "lessons/37-redis-with-postgresql-applications-professional-redis-project.json",
+  "content_mm": "Redis with PostgreSQL & Applications: Professional Redis project\n\nဤသင်ခန်းစာတွင် Redis with PostgreSQL & Applications အတွက် a production-minded Redis project applying ကို Redis simulator သို့မဟုတ် disposable local instance ဖြင့် လေ့လာမည်။ Key namespace၊ data type၊ TTL၊ payload limit၊ ACL၊ persistence၊ monitoring နှင့် recovery behavior ကို သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic data ဖြင့် command sequence တစ်ခုရေးပြီး expected reply၊ security control၊ memory/latency budget၊ failure behavior နှင့် reset plan ထည့်ပါ။ Academy သည် platform Redis နှင့် မချိတ်ဆက်ပါ။",
+  "course_id": "6c2899af-5ae7-4b68-a140-94c391b0ac60",
+  "course_slug": "redis",
+  "description": "a production-minded Redis project applying redis with postgresql & applications",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "d7d2356d-ce6e-4ce2-a26c-285b5c63ab5f",
+  "module_id": "294480a2-c514-47b3-90cd-7e22e64f0255",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Redis types, keys, TTL, authority, security, persistence, performance, and recovery boundaries.",
+    "id": "2044c8e8-6914-44cb-9310-95ef715ad595",
+    "questions": [
+      {
+        "explanation": "Professional Redis work makes data and operational boundaries visible.",
+        "id": "1e365603-793f-4cc5-ab1a-59be3a503550",
+        "options": [
+          "Key/type contract, TTL, authority, security, owner, and recovery plan",
+          "Only a copied command",
+          "A production password in a notebook"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before using Redis for redis with postgresql & applications?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Expiration and naming control lifetime and organization; server-side authentication and authorization protect access.",
+        "id": "8483f3c7-a275-4fbb-a9ca-1d4e5d26c725",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a TTL or cache key is an authorization boundary.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Redis operations need limits, observability, security, and recovery evidence.",
+        "id": "cd6c4324-1eae-4d93-a8a7-07960c767fe9",
+        "options": [
+          "Bounded keys and values, explicit TTLs, metrics, backups, and tested recovery",
+          "Unbounded KEYS scans and unlimited payloads",
+          "Sharing ACL credentials in source control"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves Redis reliability?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Redis can accelerate access, but durability and integrity need an authoritative service.",
+        "id": "5d7827e5-0947-4000-b3cd-d6cd900d897e",
+        "options": [
+          "An authorized PostgreSQL or other system-of-record service",
+          "An expiring cache key only",
+          "A client-provided value"
+        ],
+        "position": 4,
+        "prompt": "Where should durable authoritative data live when relational integrity matters?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Redis with PostgreSQL & Applications: Professional Redis project knowledge check"
+  },
+  "slug": "37-redis-with-postgresql-applications-professional-redis-project",
+  "syntax_reference_ids": [],
+  "title": "Redis with PostgreSQL & Applications: Professional Redis project",
+  "translation": {
+    "english_available": true,
+    "english_length": 3331,
+    "myanmar_available": true,
+    "myanmar_length": 569
+  }
+}

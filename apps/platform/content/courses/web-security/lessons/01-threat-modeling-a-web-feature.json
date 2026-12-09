@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "printf 'asset: account data\\ntrust boundary: browser -> API\\nmitigation: authorization'",
+      "description": "Defensive example for an authorized local environment; the Academy does not execute it.",
+      "filename": "bash",
+      "id": "2af8aece-ec05-4d97-8be4-e7c83bd6805d",
+      "language": "bash",
+      "lesson_id": "cac59d06-e6ee-4697-9c8b-ec41695f3060",
+      "position": 1,
+      "title": "Threat Modeling a Web Feature example"
+    },
+    {
+      "code": "Verify scope/authorization, trust boundary, root cause, server-side fix, positive/negative/regression tests, safe logs, dependencies, monitoring, and residual risk.",
+      "description": "Defensive web security verification checklist.",
+      "filename": "verification.txt",
+      "id": "c2fedff9-7d7f-49e9-b71c-26f33c83705a",
+      "language": "text",
+      "lesson_id": "cac59d06-e6ee-4697-9c8b-ec41695f3060",
+      "position": 2,
+      "title": "Threat Modeling a Web Feature verification"
+    }
+  ],
+  "content_en": "Introduction\nThreat Modeling a Web Feature introduces assets, actors, trust boundaries, threats, and mitigations through authorized defensive practice.\n\nLearning objectives\n- Explain assets, actors, trust boundaries, threats, and mitigations and its place in a secure web architecture.\n- Identify trust boundaries, root causes, and safe remediation.\n- Keep all testing inside an authorized local training environment.\n\nPrerequisites\nComplete Module 1 lesson 2 first.\n\nSecurity architecture explanation\nbrowser -> TLS/HTTP boundary -> application/API -> authorization -> data store -> audit and monitoring\n\nDetailed theory\nThreat modeling asks what we protect, who can interact, where trust changes, what can go wrong, and how to reduce risk. Use a small feature such as profile editing to identify assets, abuse cases, controls, logging, and residual risk.\n\nSafe code and command examples\nprintf 'asset: account data\\ntrust boundary: browser -> API\\nmitigation: authorization'\n\nExpected results\nUse the local simulator or a disposable training app. Expected output should show the security decision, validation result, or remediation state; do not test public websites.\n\nRoot cause analysis\nDescribe which trust boundary failed, what the attacker-controlled input or identity could influence, why existing controls were insufficient, and which server-side control closes the gap.\n\nSecure implementation\nUse allowlists and context-aware encoding, parameterized database queries, server-side authorization, secure cookies, safe errors, secret managers, dependency updates, and regression tests.\n\nCommon mistakes\n- Treating client-side checks or hidden buttons as authorization.\n- Testing public targets without written permission.\n- Logging passwords, tokens, or sensitive request bodies.\n- Copying exploit payloads without understanding scope and remediation.\n\nTroubleshooting\nConfirm the local app, test account, scope, browser origin, request method, server logs, and expected security policy. Minimize reproduction and remove sensitive evidence before sharing.\n\nBest practices\n- Define scope and rules of engagement before testing.\n- Use least privilege, secure defaults, defense in depth, and threat modeling.\n- Fix root causes and add a regression test after each finding.\n\nPrevention and remediation\nReview the secure code path, validate on the server, authorize the requested object/action, encode output for its context, rotate or revoke secrets, and monitor the outcome.\n\nSecurity and ethics\nThe Academy does not scan external targets, execute arbitrary student code, access host filesystems, or collect credentials. Practice only on local or explicitly authorized environments.\n\nHands-on exercise\nCreate a threat table for profile editing with one spoofing, tampering, and information-disclosure scenario.\n\nQuiz\nThreat model ၏ အစမှာ ဘာကိုသတ်မှတ်ရမည်နည်း?\nOptions: Assets, actors, trust boundaries, and intended use | Only the UI color | A random exploit payload\nCorrect answer: Assets, actors, trust boundaries, and intended use\nExplanation: Clear context makes security controls testable.\n\nMini project\nCreate a local feature threat model, document one safe reproduction, implement a defensive fix, add a regression test, and write a remediation report. Do not target any public system.\n\nSummary\nYou can now approach web security as authorized risk reduction: scope, evidence, root cause, remediation, and verification.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nThreat modeling တွင် asset၊ actor၊ trust boundary၊ abuse case နှင့် mitigation ကို ဖော်ပြရသည်။ Profile editing ကဲ့သို့ feature အသေးမှ စပါ။\n\nSafety note\nExamples are defensive and predefined. Never use them to test systems without explicit authorization.\n",
+  "content_file": "lessons/01-threat-modeling-a-web-feature.json",
+  "content_mm": "Threat Modeling a Web Feature\n\nThreat modeling တွင် asset၊ actor၊ trust boundary၊ abuse case နှင့် mitigation ကို ဖော်ပြရသည်။ Profile editing ကဲ့သို့ feature အသေးမှ စပါ။\n\nလေ့ကျင့်ခန်း\nCreate a threat table for profile editing with one spoofing, tampering, and information-disclosure scenario.",
+  "course_id": "2f675a75-782c-4747-9e7a-d0c8b4cc1494",
+  "course_slug": "web-security",
+  "description": "assets, actors, trust boundaries, threats, and mitigations",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "cac59d06-e6ee-4697-9c8b-ec41695f3060",
+  "module_id": "c9190612-5bb1-465b-8fd4-68dcfbe8aa8c",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review authorization, root cause, remediation, and safe testing boundaries before retrying.",
+    "id": "73023759-1fa9-4f61-9cb5-04e262009153",
+    "questions": [
+      {
+        "explanation": "Clear context makes security controls testable.",
+        "id": "87cba78c-ace1-43c9-b4a8-ee0482a77a88",
+        "options": [
+          "Assets, actors, trust boundaries, and intended use",
+          "Only the UI color",
+          "A random exploit payload"
+        ],
+        "position": 1,
+        "prompt": "Threat model ၏ အစမှာ ဘာကိုသတ်မှတ်ရမည်နည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Practice is limited to local or explicitly authorized environments.",
+        "id": "57cf3364-74af-4738-81d3-0b2516ded4b7",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy authorizes testing public websites by default.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Server-side remediation and verification provide durable protection.",
+        "id": "e4182eed-9b10-482c-856e-fb3336457c93",
+        "options": [
+          "Fix the root cause and add a regression test",
+          "Hide the button only",
+          "Publish a credential"
+        ],
+        "position": 3,
+        "prompt": "Which response best closes a web security finding?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Security work needs authorized, scoped, reproducible, and operational evidence.",
+        "id": "fa969311-1ae2-41cd-bc88-5a6a0d185f64",
+        "options": [
+          "Authorized scope, threat model, root-cause fix, regression tests, monitoring, and rollback evidence",
+          "Only a scanner screenshot",
+          "A public target list"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional web security release?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Threat Modeling a Web Feature knowledge check"
+  },
+  "slug": "01-threat-modeling-a-web-feature",
+  "syntax_reference_ids": [],
+  "title": "Threat Modeling a Web Feature",
+  "translation": {
+    "english_available": true,
+    "english_length": 3756,
+    "myanmar_available": true,
+    "myanmar_length": 292
+  }
+}

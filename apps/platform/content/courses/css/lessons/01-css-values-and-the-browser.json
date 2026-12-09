@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "<div class=\"meter\" aria-label=\"Progress: 60 percent\"></div>",
+      "description": "The semantic markup rendered by the CSS preview.",
+      "filename": "index.html",
+      "id": "2a297b97-63e2-45b3-a933-be7af4cd2c95",
+      "language": "html",
+      "lesson_id": "34466889-0271-44ec-9a36-35fa0da719e6",
+      "position": 1,
+      "title": "CSS Values and the Browser — HTML structure"
+    },
+    {
+      "code": ".meter {\n  width: 60%;\n  height: 1rem;\n  background: #818cf8;\n  border-radius: 999px;\n}",
+      "description": "The stylesheet applied inside the CSS preview.",
+      "filename": "styles.css",
+      "id": "84e0ec26-0e7f-46f0-bfd3-9cda8a2fa7be",
+      "language": "css",
+      "lesson_id": "34466889-0271-44ec-9a36-35fa0da719e6",
+      "position": 2,
+      "title": "CSS Values and the Browser — CSS stylesheet"
+    }
+  ],
+  "content_en": "Introduction\nCSS Values and the Browser introduces properties, values, and computed styles through a small, inspectable component.\n\nLearning objectives\n- Explain properties, values, and computed styles in your own words.\n- Write readable CSS using modern, maintainable patterns.\n- Preview the result and check keyboard accessibility.\n\nPrerequisites\nBasic HTML knowledge is helpful; no CSS experience is required.\n\nDetailed theory\nBrowsers parse declarations into computed styles. Values can be lengths, colors, functions, keywords, percentages, or custom properties. Developer tools show the winning rule and help diagnose overridden declarations. CSS rules are matched against the HTML document tree. The browser resolves the cascade, computes values, and paints the result. Prefer semantic HTML, external stylesheets, logical properties, and progressive enhancement.\n\nCSS syntax\nwidth: 60%; background: #818cf8; border-radius: 999px;\n\nHTML example\n```html\n<div class=\"meter\" aria-label=\"Progress: 60 percent\"></div>\n```\n\nCSS example\n```css\n.meter {\n  width: 60%;\n  height: 1rem;\n  background: #818cf8;\n  border-radius: 999px;\n}\n```\n\nBrowser preview\nThe CSS playground renders the HTML and CSS inside a sandboxed iframe. Scripts are disabled and the preview cannot access the parent application.\n\nLine-by-line explanation\nThe HTML supplies the content and class hooks. The selector identifies the intended element. Each declaration names one property and value; the browser applies the winning declarations after resolving the cascade. Layout and spacing should be tested at more than one viewport width.\n\nVisual explanation\nHTML document → selector matching → cascade and inheritance → computed style → layout → paint. Use developer tools to inspect each stage rather than guessing.\n\nCommon mistakes\n- Writing a selector that does not match the intended element.\n- Using fixed pixels everywhere instead of scalable units and constraints.\n- Removing focus outlines or relying on hover for an essential action.\n- Creating animation without a reduced-motion alternative.\n\nBest practices\nUse semantic HTML, keep selectors focused, prefer class and component-level styles, use custom properties for repeated tokens, use logical properties for international layouts, and test keyboard navigation and contrast.\n\nPractice exercises\n- Easy: reproduce the example and change one property.\n- Medium: add a second component state and explain the cascade.\n- Challenge: make the component responsive and add a visible focus state.\nHints: inspect the matched rules first; change one declaration at a time.\nGuided solution: start with semantic HTML, add the smallest selector, preview at narrow and wide widths, then add the accessibility check.\n\nSummary\nYou can now explain properties, values, and computed styles, write the matching CSS, preview it safely, and evaluate its responsive and accessible behavior.\n\nNext lesson\nContinue with the next lesson.\n\nMyanmar explanation\nBrowser က property/value များကို parse လုပ်ပြီး computed style အဖြစ် အသုံးပြုသည်။\n",
+  "content_file": "lessons/01-css-values-and-the-browser.json",
+  "content_mm": "CSS Values and the Browser ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nBrowser က property/value များကို parse လုပ်ပြီး computed style အဖြစ် အသုံးပြုသည်။",
+  "course_id": "322df06b-1cb9-4fae-b430-639cc1de6b23",
+  "course_slug": "css",
+  "description": "Browsers parse declarations into computed styles. Values can be lengths, colors, functions, keywords, percentages, or custom properties. Developer tools show the winning rule and help diagnose overridden declarations.",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "34466889-0271-44ec-9a36-35fa0da719e6",
+  "module_id": "835891ea-b285-4a22-98fe-6713e984f2e1",
+  "order_index": 6,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanations and retry after studying missed concepts.",
+    "id": "3f85fece-4e37-4c2e-aaf0-63e32c437e96",
+    "questions": [
+      {
+        "explanation": "CSS is easier to maintain when its rules and layout choices have a clear purpose.",
+        "id": "b1f9eca3-cc76-4580-b233-284ed9860e82",
+        "options": [
+          "Use properties, values, and computed styles intentionally",
+          "Put every style inline",
+          "Ignore the cascade"
+        ],
+        "position": 1,
+        "prompt": "What is the main CSS idea in CSS Values and the Browser?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Visible focus is an important accessibility requirement.",
+        "id": "8579aade-0c29-4169-96ef-dd9a4c1c51db",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a keyboard user should be able to see focus on interactive controls.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Semantic structure and focused rules support maintainability and accessibility.",
+        "id": "0b6f14ff-8f9b-43a5-8fc3-d966f2865def",
+        "options": [
+          "Use semantic HTML and focused CSS selectors",
+          "Remove focus outlines",
+          "Use fixed widths for every device"
+        ],
+        "position": 3,
+        "prompt": "Which pattern is recommended?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Users can request reduced motion, so non-essential motion should have a safe alternative.",
+        "id": "edda26da-179d-4ba1-866c-3d8a93b8a658",
+        "options": [
+          "Animations and transitions",
+          "Text content",
+          "HTML headings"
+        ],
+        "position": 4,
+        "prompt": "Which feature should respect reduced motion?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "CSS Values and the Browser knowledge check"
+  },
+  "slug": "01-css-values-and-the-browser",
+  "syntax_reference_ids": [],
+  "title": "CSS Values and the Browser",
+  "translation": {
+    "english_available": true,
+    "english_length": 3045,
+    "myanmar_available": true,
+    "myanmar_length": 154
+  }
+}

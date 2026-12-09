@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "go test -race ./...\ngo test -run TestName -count=1 ./...\n# Bound goroutines and cancellation in a disposable test",
+      "description": "Read-only Go example with placeholders. The Academy does not execute code on its host.",
+      "filename": "main.go",
+      "id": "54c98225-f27a-427d-84d6-5cfc0d526ed0",
+      "language": "go",
+      "lesson_id": "92d6604e-2422-4e5c-b055-4f93b1194e89",
+      "position": 1,
+      "title": "Channels: Professional project — go example"
+    },
+    {
+      "code": "[go]\n\tmodule = example.com/service\n\tpolicy = format-test-review",
+      "description": "Read-only Go example with placeholders. The Academy does not execute code on its host.",
+      "filename": "go-course.ini",
+      "id": "57eb0251-cfad-42e1-b156-de1e70416945",
+      "language": "ini",
+      "lesson_id": "92d6604e-2422-4e5c-b055-4f93b1194e89",
+      "position": 2,
+      "title": "Channels: Professional project — ini example"
+    }
+  ],
+  "content_en": "Introduction\nChannels: Professional project develops a portfolio-ready Go service or library applying channels through small, reviewable Go examples.\n\nLearning objectives\n- Explain the Go language, package, build, and runtime boundaries involved.\n- Implement a focused change with explicit errors, tests, and documented assumptions.\n- Identify performance, dependency, input-validation, concurrency, and secret-handling risks.\n\nPrerequisites\nComplete Module 1 and the preceding Go lessons. Use a disposable module and placeholder configuration.\n\nGo workflow\nsource -> package -> module dependencies -> gofmt/test/vet -> build -> isolated verification -> release evidence\n\nDetailed theory\nGo's standard library and toolchain reward small packages, explicit data flow, and visible failure handling. Treat module versions, compiler behavior, goroutine lifetimes, network boundaries, database connections, configuration, and build artifacts as part of the application contract. A passing test covers only its assertions and environment.\n\nStep-by-step workflow\n1. Confirm the module root, Go version, package names, and dependency policy.\n2. Read the smallest relevant implementation and test before changing it.\n3. Implement one focused change with explicit error paths and bounded resource use.\n4. Run formatting, focused tests, the full test suite, vet, and race checks where applicable.\n5. Record assumptions, security impact, observability, rollback, and deployment evidence.\n\nCommand example\n```bash\ngo test -race ./...\ngo test -run TestName -count=1 ./...\n# Bound goroutines and cancellation in a disposable test\n```\n\nConfiguration example\n```ini\n[go]\n\tmodule = example.com/service\n\tpolicy = format-test-review\n```\n\nExpected result\nYou should be able to explain the package boundary, inputs, outputs, failure behavior, test evidence, and recovery path. The Academy displays Go examples and does not execute untrusted code on its application host.\n\nTroubleshooting\nCheck `go version`, `go env`, `go list -m all`, compiler output, package names, test isolation, goroutine cancellation, and the smallest failing test. Preserve the original error and logs before changing multiple variables.\n\nSecurity considerations\nNever hardcode credentials, execute untrusted input, expose stack traces or filesystem paths, or trust unvalidated network data. Use context deadlines, parameterized queries, least-privilege identities, dependency review, and redacted logs.\n\nPractice exercise\nDesign a small channels project with a README, package boundary, focused API, test plan, failure cases, observability notes, and rollback procedure. Use placeholder data only.\n\nCommon mistakes\n- Running commands outside the module root or mixing package names.\n- Ignoring returned errors, leaking goroutines, or sharing mutable state without a contract.\n- Treating a passing build as proof of correctness, security, or production readiness.\n- Committing credentials, generated private data, or unreviewed dependencies.\n\nBest practices\nKeep packages cohesive, format and test every change, use explicit errors and context cancellation, validate external input, pin and review dependencies, and document operational ownership.\n\nSummary\nYou can now apply professional project to channels as a typed, testable, observable Go workflow.\n",
+  "content_file": "lessons/24-channels-professional-project.json",
+  "content_mm": "Channels: Professional project ကို လေ့လာရာတွင် a portfolio-ready Go service or library applying channels ကို package boundary၊ error handling၊ testing၊ security နှင့် deployment evidence များဖြင့် နားလည်ပါမည်။\n\nGo version၊ dependency၊ input validation၊ resource lifecycle နှင့် recovery path များကို စစ်ဆေးပြီးမှ ပြင်ဆင်ပါ။ Platform သည် untrusted Go code ကို မ run ပါ။",
+  "course_id": "42e48473-8424-497e-bbaa-92c39ba0af5a",
+  "course_slug": "go",
+  "description": "a portfolio-ready Go service or library applying channels",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "92d6604e-2422-4e5c-b055-4f93b1194e89",
+  "module_id": "6da11a93-1b45-447b-b770-3c8d65b8f9a6",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Go package boundaries, errors, tests, security, and recovery.",
+    "id": "6fb83ac4-35e7-47c6-9036-803977bc5471",
+    "questions": [
+      {
+        "explanation": "Professional Go work makes behavior and operational boundaries visible.",
+        "id": "69475343-ec49-4e75-850c-a15517a19290",
+        "options": [
+          "Module scope, inputs, errors, tests, and recovery",
+          "Only whether it compiles",
+          "A credential copied into source"
+        ],
+        "position": 1,
+        "prompt": "What should be verified before implementing professional project?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A build proves compilation; tests, review, security, and operations need separate evidence.",
+        "id": "584ba03e-b29b-47e4-8a18-b7cd11cffbd6",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful go build proves that a service is secure and production-ready.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Explicit failure handling and bounded resources reduce operational risk.",
+        "id": "a5e0896d-757a-40ec-ab13-ba222368695a",
+        "options": [
+          "Format, test, validate input, bound resources, and handle errors",
+          "Ignore errors and leak goroutines",
+          "Commit secrets for convenience"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves Go service reliability?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Channels: Professional project knowledge check"
+  },
+  "slug": "24-channels-professional-project",
+  "syntax_reference_ids": [],
+  "title": "Channels: Professional project",
+  "translation": {
+    "english_available": true,
+    "english_length": 3306,
+    "myanmar_available": true,
+    "myanmar_length": 368
+  }
+}

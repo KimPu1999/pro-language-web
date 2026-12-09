@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass ModelEvidence:\n    metric: float\n    data_version: str\n    limitation: str\n\nevidence = ModelEvidence(0.0, \"synthetic-v1\", \"Educational example only\")\nprint(evidence)",
+      "description": "Synthetic-data ML example with explicit provenance and limitations. The Academy does not execute code.",
+      "filename": "lesson.py",
+      "id": "4bd29998-e1c8-4757-a46f-ee9d0a28ca8a",
+      "language": "python",
+      "lesson_id": "5ac87b97-9c21-47d9-a5b6-bdf1c455f588",
+      "position": 1,
+      "title": "Linear Regression: Guided implementation — python example"
+    },
+    {
+      "code": "data_version: synthetic-v1\nseed: 42\nmetric: documented\nproduction_ready: false",
+      "description": "Synthetic-data ML example with explicit provenance and limitations. The Academy does not execute code.",
+      "filename": "experiment.yaml",
+      "id": "305ee252-9ea6-4afb-b372-f68bbb2f1cdc",
+      "language": "yaml",
+      "lesson_id": "5ac87b97-9c21-47d9-a5b6-bdf1c455f588",
+      "position": 2,
+      "title": "Linear Regression: Guided implementation — yaml example"
+    }
+  ],
+  "content_en": "# Linear Regression: Guided implementation\n\n## Introduction\nThis lesson develops a small, reproducible implementation using linear regression as part of a professional, reproducible ML engineering workflow.\n\n## Prerequisites\nComplete the earlier modules and use an isolated Python environment with recorded package versions and synthetic or approved public data.\n\n## Learning objectives\n- Explain a small, reproducible implementation using linear regression and its place in a production ML system.\n- Build a small, testable example with explicit data and evaluation boundaries.\n- Identify leakage, privacy, fairness, reliability, deployment, and rollback risks.\n\n## Detailed theory\nLinear Regression: Guided implementation is useful only when the data contract, target or transformation, evaluation evidence, model version, operational owner, and limitations are explicit. Separate training, validation, and test evidence. A score, explanation, or health signal is evidence for a bounded question and does not guarantee safe real-world behavior.\n\n## Main workflow\nproblem -> approved data -> feature/target contract -> reproducible training -> evaluation -> review -> deployment -> monitoring -> rollback\n\n## Python example\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass ModelEvidence:\n    metric: float\n    data_version: str\n    limitation: str\n\nevidence = ModelEvidence(0.0, \"synthetic-v1\", \"Educational example only\")\nprint(evidence)\n```\n\n## Practical examples\n1. Reproduce the synthetic example with recorded Python and library versions.\n2. Change one input or parameter and predict the direction before running it.\n3. Add a schema, shape, metric, latency, or artifact-provenance assertion.\n\n## Expected output\nThe example should produce a small inspectable result related to a small, reproducible implementation using linear regression. Verify assumptions, shape, direction, and evidence rather than inventing a metric or claiming production readiness.\n\n## Evaluation and data notes\nRecord source, license, row meaning, feature and target definitions, split strategy, seed, package lock, metric, subgroup behavior, uncertainty, and known limitations. Keep private records and secrets out of notebooks, logs, artifacts, and examples.\n\n## Common mistakes\n- Tuning on the final test set or fitting preprocessing outside the training boundary.\n- Confusing correlation, feature importance, or model output with causation.\n- Ignoring drift, class imbalance, temporal ordering, privacy, or human oversight.\n- Loading untrusted artifacts or deploying without health checks and rollback evidence.\n\n## Security and responsible ML\nUse approved data, least privilege, redacted logs, signed or provenance-tracked artifacts, dependency review, input validation, authorization, and explicit human review for consequential decisions. Document intended use, prohibited use, fairness limits, and incident response.\n\n## Practical exercise\nDesign a synthetic linear regression experiment with a baseline, validation plan, failure cases, monitoring signal, model card entry, and rollback owner. Use placeholders only.\n\n## Mini project\nAdd the concept to a reproducible ML service or notebook. Include tests for data contracts, a task-appropriate metric, error analysis, an experiment record, and one limitation that would block production release.\n\n## Summary\nYou can now apply guided implementation to linear regression with reproducible evidence, responsible-use boundaries, and an operational recovery plan.\n",
+  "content_file": "lessons/16-linear-regression-guided-implementation.json",
+  "content_mm": "Linear Regression: Guided implementation ကို a small, reproducible implementation using linear regression အဖြစ် လေ့လာပါမည်။ Data contract၊ evaluation၊ reproducibility၊ privacy၊ fairness၊ monitoring နှင့် rollback evidence များကို ရှင်းလင်းစွာ မှတ်တမ်းတင်ပြီး synthetic/approved data ဖြင့်သာ လေ့ကျင့်ပါ။ Platform သည် untrusted code သို့မဟုတ် model artifact ကို မ run ပါ။",
+  "course_id": "4ca523a8-98bc-41d5-8856-7c9c5e1d9d60",
+  "course_slug": "machine-learning",
+  "description": "a small, reproducible implementation using linear regression",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "5ac87b97-9c21-47d9-a5b6-bdf1c455f588",
+  "module_id": "c9b98dfe-2492-46fa-a0c5-c87bd52ff147",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review data contracts, evaluation evidence, responsible ML, and operations.",
+    "id": "126a23c5-efb8-4e05-94ca-365934168a97",
+    "questions": [
+      {
+        "explanation": "Professional ML work makes evidence and operational ownership visible.",
+        "id": "4384f36f-0e6b-4b6d-9b55-093b888ebdce",
+        "options": [
+          "Data contract, evaluation, ownership, limitations, and recovery",
+          "Only the best score",
+          "A private credential in a notebook"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit in guided implementation?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Deployment also needs privacy, fairness, security, monitoring, authorization, and rollback evidence.",
+        "id": "ef2e63a9-a7d2-4ca5-8299-bc83b76c9977",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a model metric alone proves that deployment is safe.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Reproducible experiments require recorded inputs and decisions.",
+        "id": "07af0530-1e4e-40c0-ad61-4f387e302826",
+        "options": [
+          "Version data/code/environment, record seeds and metrics",
+          "Tune on the final test set",
+          "Hide the dataset source"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects reproducibility?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Linear Regression: Guided implementation knowledge check"
+  },
+  "slug": "16-linear-regression-guided-implementation",
+  "syntax_reference_ids": [],
+  "title": "Linear Regression: Guided implementation",
+  "translation": {
+    "english_available": true,
+    "english_length": 3511,
+    "myanmar_available": true,
+    "myanmar_length": 369
+  }
+}

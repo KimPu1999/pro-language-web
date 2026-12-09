@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "# Safe HTML template output\n{{ user_display_name }}\n\n# Never build JavaScript or SQL by string concatenation",
+      "description": "Static security example for authorized study; the Academy does not execute vulnerable code.",
+      "filename": "template",
+      "id": "c85318ce-04cd-48f4-b99f-0903ad20553d",
+      "language": "template",
+      "lesson_id": "ab0db59e-2863-420d-8d6f-682c98b5a2dc",
+      "position": 1,
+      "title": "Output Encoding and Context Safety secure example"
+    },
+    {
+      "code": "Verify input boundary, exact output context, authentication, object authorization, secrets, dependencies, regression evidence, logging, and residual risk.",
+      "description": "Static secure coding verification checklist.",
+      "filename": "verification.txt",
+      "id": "77fe5e3f-9925-42b2-9ab1-42f8eacb16bc",
+      "language": "text",
+      "lesson_id": "ab0db59e-2863-420d-8d6f-682c98b5a2dc",
+      "position": 2,
+      "title": "Output Encoding and Context Safety verification"
+    }
+  ],
+  "content_en": "Introduction\nOutput Encoding and Context Safety introduces HTML, URL, JavaScript, SQL, and JSON contexts through authorized, synthetic security practice.\n\nLearning objectives\n- Explain HTML, URL, JavaScript, SQL, and JSON contexts, the trust boundary, and the likely failure mode.\n- Compare insecure and secure patterns without executing an attack.\n- Produce a mitigation, verification step, and security checklist item.\n\nPrerequisites\nComplete Module 1 lesson 4 first.\n\nSecure architecture diagram\nbrowser/client -> authenticated API -> validation/authorization -> safe service/database -> audit evidence\n\nDetailed theory\nOutput encoding must match the destination context. HTML escaping does not make a string safe for JavaScript, URLs, SQL, or shell commands. Prefer framework auto-escaping, structured serializers, safe DOM APIs, and parameterized database statements. Avoid dangerous bypasses such as raw HTML rendering unless content is reviewed and sanitized for that exact context.\n\nInsecure pattern (static educational example)\n# Safe HTML template output\n{{ user_display_name }}\n\n# Never build JavaScript or SQL by string concatenation\n\nRoot cause analysis\nThe risk appears when untrusted data, identity, or control flow crosses a boundary without a context-appropriate control. Review the source, sink, assumptions, impact, and missing evidence.\n\nSecure implementation guidance\nUse typed contracts, allowlists, context-specific encoding, parameterized queries, server-side authorization, safe errors, least privilege, secure secrets, and regression tests. Keep all vulnerable examples isolated and non-executable.\n\nExpected secure behavior\nMalformed input is rejected, unauthorized access is denied without unnecessary disclosure, data remains separate from commands or markup, and logs contain useful evidence without secrets.\n\nStep-by-step implementation\n1. Identify assets, actors, entry points, trust boundaries, and dangerous sinks.\n2. Reproduce the issue only with synthetic data in an authorized local diagram or static simulator.\n3. Apply the smallest appropriate mitigation at the server boundary.\n4. Add positive, negative, authorization, and regression tests.\n5. Review dependencies, secrets, logging, deployment, and recovery assumptions.\n\nInteractive visualizer\nUse the secure code playground, vulnerability lab, threat modeling, code review, checklist, and labs. They are educational simulations, not comprehensive security verification or public attack tools.\n\nCommon mistakes\n- Treating client validation or hidden UI as authorization.\n- Using one encoder for every output context.\n- Concatenating SQL, shell, HTML, or JavaScript with untrusted values.\n- Logging passwords, tokens, or sensitive personal data.\n- Claiming a heuristic check proves an application is secure.\n\nTroubleshooting\nCheck the exact context, identity and object scope, validation order, error behavior, dependency version, test fixture, and evidence. Keep findings reproducible and scoped to the authorized synthetic lab.\n\nBest practices\n- Deny by default, minimize privileges, use secure framework defaults, rotate secrets, patch dependencies, log security events safely, and test both allow and deny paths.\n- Document residual risk and route real findings through an authorized disclosure or incident process.\n\nSecurity checklist\nInput boundary ✓  Output context ✓  Authentication ✓  Authorization ✓  Secrets ✓  Dependencies ✓  Regression evidence ✓\n\nHands-on exercise\nClassify three output locations and select the correct encoding or structured API for each.\n\nQuiz\nHTML escaping သည် ဘာကိုမအာမခံသနည်း?\nOptions: Safety in every other context | HTML text safety when correctly applied | A password hash\nCorrect answer: Safety in every other context\nExplanation: Encoding must match the destination context.\n\nMini project\nBuild a synthetic secure endpoint review: map the trust boundary, show an insecure static snippet, write the secure version, define an authorization and validation test, and document limitations.\n\nSummary\nYou can now reason about HTML, URL, JavaScript, SQL, and JSON contexts with vulnerability cause, mitigation, evidence, and scope in view.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nOutput encoding သည် destination context နှင့်ကိုက်ညီရမည်။ HTML escaping သည် JavaScript၊ URL၊ SQL သို့မဟုတ် shell အတွက် အလိုအလျောက်မလုံခြုံပါ။\n",
+  "content_file": "lessons/01-output-encoding-and-context-safety.json",
+  "content_mm": "Output Encoding and Context Safety\n\nOutput encoding သည် destination context နှင့်ကိုက်ညီရမည်။ HTML escaping သည် JavaScript၊ URL၊ SQL သို့မဟုတ် shell အတွက် အလိုအလျောက်မလုံခြုံပါ။\n\nလေ့ကျင့်ခန်း\nClassify three output locations and select the correct encoding or structured API for each.",
+  "course_id": "ae4f7cb9-456d-42d1-94ec-2a4284381ff4",
+  "course_slug": "secure-coding",
+  "description": "HTML, URL, JavaScript, SQL, and JSON contexts",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "ab0db59e-2863-420d-8d6f-682c98b5a2dc",
+  "module_id": "f3433f55-58c3-4b04-8829-8b9b0444c019",
+  "order_index": 5,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the trust boundary, secure fix, verification evidence, and remaining scope before retrying.",
+    "id": "2cc66c47-a1be-418a-b768-330a849cd3cc",
+    "questions": [
+      {
+        "explanation": "Encoding must match the destination context.",
+        "id": "8ddcd644-3cb7-4ff3-9bcc-c0214b9b1ca1",
+        "options": [
+          "Safety in every other context",
+          "HTML text safety when correctly applied",
+          "A password hash"
+        ],
+        "position": 1,
+        "prompt": "HTML escaping သည် ဘာကိုမအာမခံသနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Clients are untrusted; authorization must be enforced server-side for each object and action.",
+        "id": "61928fab-743f-4815-8db0-f2f3f4782f9e",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: client-side validation replaces server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Training must not target public or production systems.",
+        "id": "c9fa1c60-288f-40e5-a67f-14f6119c5941",
+        "options": [
+          "An authorized isolated synthetic lab",
+          "A public target",
+          "Production infrastructure"
+        ],
+        "position": 3,
+        "prompt": "Where should vulnerability exercises run?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Secure releases need reproducible, scoped, tested, and observable evidence.",
+        "id": "eda1d7fe-85ee-4317-bb4d-f44976dcaa84",
+        "options": [
+          "Threat model, context-specific controls, tests, dependency review, monitoring, and rollback evidence",
+          "Only a scanner screenshot",
+          "A credential committed to source"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional secure coding release?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Output Encoding and Context Safety knowledge check"
+  },
+  "slug": "01-output-encoding-and-context-safety",
+  "syntax_reference_ids": [],
+  "title": "Output Encoding and Context Safety",
+  "translation": {
+    "english_available": true,
+    "english_length": 4378,
+    "myanmar_available": true,
+    "myanmar_length": 283
+  }
+}

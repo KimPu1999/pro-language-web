@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "type Course = { id: string; title: string };\n\nconst course: Course = { id: '1', title: 'TypeScript' };\nconsole.log(course);",
+      "description": "Read-only TypeScript example with local placeholders; hosted arbitrary runtime execution is disabled.",
+      "filename": "main.ts",
+      "id": "9fcf34a1-cc3b-4077-90e6-78481e1ccc07",
+      "language": "typescript",
+      "lesson_id": "cda8128d-4090-4687-ac8c-0d10980508d6",
+      "position": 1,
+      "title": "Objects & Type Aliases: Guided implementation — typescript example"
+    },
+    {
+      "code": "Verify strict compiler settings, runtime validation, emitted JavaScript, tests, API authorization, dependencies, and performance evidence.",
+      "description": "Read-only TypeScript example with local placeholders; hosted arbitrary runtime execution is disabled.",
+      "filename": "verification.txt",
+      "id": "87b995c4-592a-4423-afb7-9d626f5d84b5",
+      "language": "text",
+      "lesson_id": "cda8128d-4090-4687-ac8c-0d10980508d6",
+      "position": 2,
+      "title": "Objects & Type Aliases: Guided implementation — text example"
+    }
+  ],
+  "content_en": "# Objects & Type Aliases: Guided implementation\n\n## Introduction\nThis lesson develops a strict, reusable TypeScript implementation for objects & type aliases using strict TypeScript and JavaScript runtime boundaries.\n\n## Learning objectives\n- Explain the type-system, compiler, module, framework, or runtime boundary involved.\n- Build a typed example with useful contracts and no unnecessary `any` or unsafe assertion.\n- Verify runtime input, emitted JavaScript, tests, security, and maintainability evidence.\n\n## Prerequisites\nComplete Module 1 and earlier TypeScript lessons. Use a disposable project, pinned compiler/runtime versions, and synthetic data.\n\n## Detailed theory\nA strict, reusable typescript implementation for is reliable only when static contracts, runtime validation, module configuration, emitted JavaScript, dependency versions, and ownership are explicit. TypeScript annotations and interfaces are erased at runtime; JSON, network, user, and database data still need validation. Strict mode improves compile-time evidence but does not replace tests or authorization.\n\n## TypeScript example\n```typescript\ntype Lesson = { id: string; title: string };\n\nfunction summarize(lesson: Lesson): string {\n  return `${lesson.id}: ${lesson.title}`;\n}\n\nconsole.log(summarize({ id: 'ts-1', title: 'Types' }));\n```\n\n## Step-by-step workflow\n1. Define the public type contract and identify what the runtime actually receives.\n2. Enable strict compiler checks and use inference for obvious local values.\n3. Prefer `unknown` at unvalidated boundaries, narrow with guards, and validate schemas before use.\n4. Keep modules small, imports explicit, async errors handled, and API data separate from UI assumptions.\n5. Run `tsc --noEmit`, tests, lint, build, and inspect emitted JavaScript or declarations.\n6. Review secrets, dependencies, authorization, bundle/runtime behavior, performance, and rollback before release.\n\n## Expected result\nThe example should type-check and produce an inspectable deterministic result in an approved local environment. Verify runtime behavior, invalid input, emitted output, and assumptions rather than copying compiler output blindly.\n\n## Common mistakes\n- Using `any` or assertions to silence an error, assuming types validate JSON, or ignoring `strictNullChecks`.\n- Mixing incompatible module/target settings, publishing declarations that do not match JavaScript, or hiding async errors.\n- Trusting client types for authorization, exposing secrets in browser bundles, or using unvalidated data in dangerous sinks.\n- Writing type-level complexity that makes the public API unreadable or slows the compiler without evidence.\n\n## Testing, security, and production\nUse strict mode, schema/runtime validation, focused type tests, behavioral tests, linting, lockfiles, dependency review, safe API boundaries, server-side authorization, source maps policy, bundle checks, and documented migration/rollback evidence. Measure build and runtime performance before optimizing.\n\n## Practical exercise\nDesign an isolated objects & type aliases experiment with a type contract, runtime boundary, expected output, invalid-input case, compiler/test command, security control, and limitation.\n\n## Mini project\nBuild a typed TypeScript feature for React, Node.js, or a library with strict configuration, runtime validation, tests, safe API contracts, dependency notes, and a production build report.\n\n## Summary\nYou can now apply a strict, reusable TypeScript implementation for objects & type aliases with explicit static, runtime, security, testing, and release boundaries.\n",
+  "content_file": "lessons/09-objects-type-aliases-guided-implementation.json",
+  "content_mm": "Objects & Type Aliases: Guided implementation\n\nဤသင်ခန်းစာတွင် Objects & Type Aliases အတွက် a strict, reusable TypeScript implementation for ကို strict TypeScript ဖြင့် လေ့လာမည်။ Type contract၊ runtime validation၊ compiler check၊ emitted JavaScript၊ test၊ security၊ dependency နှင့် performance ကို သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nDisposable project နှင့် synthetic data ဖြင့် feature တစ်ခုတည်ဆောက်ပြီး invalid input case၊ test command၊ security control နှင့် limitation ထည့်ပါ။",
+  "course_id": "d7136c36-9700-4527-a449-75065f542d29",
+  "course_slug": "typescript",
+  "description": "a strict, reusable TypeScript implementation for objects & type aliases",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "cda8128d-4090-4687-ac8c-0d10980508d6",
+  "module_id": "1df5b8f2-9589-49c1-a470-668bb2ebeb03",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review static types, runtime validation, compiler behavior, tests, security, and production boundaries.",
+    "id": "eaba4ace-fb94-469c-9ea9-8c7d48aab7da",
+    "questions": [
+      {
+        "explanation": "Professional TypeScript makes compile-time and runtime boundaries visible.",
+        "id": "db32b299-cb17-48f9-bca8-0751156b0f50",
+        "options": [
+          "Static contract, runtime validation, tests, security, owner, and rollback",
+          "Only a successful type-check",
+          "A secret in a public bundle"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping objects & type aliases?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Types are erased; external data needs runtime validation.",
+        "id": "840534c1-f7bb-49bb-829b-76d7fcbc9eac",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a TypeScript annotation validates arbitrary JSON at runtime.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Static and runtime evidence must work together.",
+        "id": "b842084e-d390-4741-9ecb-f91f56608eba",
+        "options": [
+          "Strict checks, unknown at untrusted boundaries, runtime validation, tests, and reviewed dependencies",
+          "Use any everywhere and skip tests",
+          "Ignore compiler diagnostics"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves TypeScript reliability?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Types alone do not validate network data or authorize actions.",
+        "id": "2e1b0c60-b020-4f07-a559-93e8da9aeb51",
+        "options": [
+          "Validated input/output schemas, safe errors, authorization, and versioned contracts",
+          "Trust client types and expose secrets",
+          "Assertions without runtime checks"
+        ],
+        "position": 4,
+        "prompt": "What should a typed API boundary include?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Objects & Type Aliases: Guided implementation knowledge check"
+  },
+  "slug": "09-objects-type-aliases-guided-implementation",
+  "syntax_reference_ids": [],
+  "title": "Objects & Type Aliases: Guided implementation",
+  "translation": {
+    "english_available": true,
+    "english_length": 3595,
+    "myanmar_available": true,
+    "myanmar_length": 477
+  }
+}

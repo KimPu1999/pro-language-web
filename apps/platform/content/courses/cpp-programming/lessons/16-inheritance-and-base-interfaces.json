@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <iostream>\n\nstruct Animal { void breathe() const { std::cout << \"breathing\\n\"; } };\nstruct Cat : Animal { void meow() const { std::cout << \"meow\\n\"; } };\nint main() { Cat cat; cat.breathe(); cat.meow(); }",
+      "description": "",
+      "filename": null,
+      "id": "3f2006e6-39d0-4c8a-b5b3-d5acc3676f1d",
+      "language": "cpp",
+      "lesson_id": "799364d1-d5af-40b1-bc38-d56d567fbdbe",
+      "position": 1,
+      "title": "Inheritance and Base Interfaces — complete C++20 example"
+    }
+  ],
+  "content_en": "Introduction\nInheritance and Base Interfaces introduces inheritance through a complete, deterministic C++20 example.\n\nLearning objectives\n- Explain the purpose of inheritance.\n- Read and modify a complete C++20 program.\n- Predict behavior before compiling and test the result safely.\n\nPrerequisites\nComplete the earlier lessons in Module 15.\n\nDetailed theory\nInheritance models an is-a relationship and reuses a base interface. Favor composition unless substitutability is clear. In real software, this idea helps developers make behavior explicit, testable, and easier to maintain.\n\nSyntax and best practices\nstruct Derived : Base { ... }; Prefer standard library types, const correctness, RAII, meaningful names, and compiler warnings.\n\nReal-world example\nThe example models a small, deterministic piece of a learning or application workflow so its output can be checked without relying on a particular machine.\n\nComplete C++20 example\n```cpp\n#include <iostream>\n\nstruct Animal { void breathe() const { std::cout << \"breathing\\n\"; } };\nstruct Cat : Animal { void meow() const { std::cout << \"meow\\n\"; } };\nint main() { Cat cat; cat.breathe(); cat.meow(); }\n```\n\nExpected output\n```text\nbreathing\nmeow\n```\n\nLine-by-line explanation\nThe include lines provide the declarations used by the program. main owns the execution flow. Each declaration creates or names data, each expression performs one deliberate operation, and the output statement makes the result observable. Compile it, compare the output, and inspect the line that produced each value.\n\nCommon beginner mistakes\n- Confusing assignment with comparison or forgetting a semicolon.\n- Ignoring compiler warnings or assuming that compilation proves the logic is correct.\n- Using a dangling pointer, unchecked input, or an out-of-range index.\n- Copying a solution without first predicting and testing its behavior.\n\nModern C++ best practices\n- Prefer std::string, std::vector, const, references, algorithms, and RAII.\n- Keep ownership explicit and avoid manual new/delete in beginner application code.\n- Keep functions focused and validate input at a clear boundary.\n\nPractice exercises\n1. Build a small inheritance example, change one input, predict the output, and compile it with -std=c++20 -Wall -Wextra -Wpedantic. Then explain why the result is correct.\n2. Add one validation or edge-case test and record the expected output.\n3. Explain one design choice to a study partner.\n\nSummary\nYou can now explain inheritance, read its C++20 syntax, and verify a complete program.\n\nNext lesson\nContinue with the next lesson in the curriculum.\n\nMyanmar explanation\nInheritance သည် is-a relationship ကို model လုပ်ရန် အသုံးပြုသည်။\n",
+  "content_file": "lessons/16-inheritance-and-base-interfaces.json",
+  "content_mm": "Inheritance and Base Interfaces အကြောင်းကို English theory နှင့်အတူ ပြန်လည်လေ့လာနိုင်ပါသည်။\n\nInheritance သည် is-a relationship ကို model လုပ်ရန် အသုံးပြုသည်။",
+  "course_id": "cebae785-285d-4d76-a189-e9a5347e0561",
+  "course_slug": "cpp-programming",
+  "description": "Inheritance models an is-a relationship and reuses a base interface. Favor composition unless substitutability is clear.",
+  "duration_minutes": 25,
+  "exercises": [],
+  "id": "799364d1-d5af-40b1-bc38-d56d567fbdbe",
+  "module_id": "02c4a07c-41ea-42ed-8dc7-ee2b6017cb68",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Answer all questions, review the explanations, and retry after studying any missed concept.",
+    "id": "006c8988-0e97-45d3-b5f6-274d3d07b23b",
+    "questions": [
+      {
+        "explanation": "The lesson defines the concept and demonstrates it in a complete program.",
+        "id": "113aa544-b578-416d-8ca2-409f8cf1b82e",
+        "options": [
+          "Use inheritance deliberately",
+          "Ignore all types",
+          "Skip compilation"
+        ],
+        "position": 1,
+        "prompt": "What is the main idea of inheritance?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The standard and warning flags make the compiler check the intended language and common mistakes.",
+        "id": "9f623356-af97-4f58-a04b-37f36b7c45e4",
+        "options": [
+          "c++ -std=c++20 -Wall -Wextra -Wpedantic",
+          "run-cpp-now",
+          "c++ --delete"
+        ],
+        "position": 2,
+        "prompt": "Which command enables the course's C++20 warning flags?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Testing an additional case helps reveal assumptions and boundary mistakes.",
+        "id": "abc54531-06fb-4360-a9b9-cf4f11b1ca0f",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: Inheritance and Base Interfaces should be tested with more than one input or state.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Inheritance and Base Interfaces knowledge check"
+  },
+  "slug": "16-inheritance-and-base-interfaces",
+  "syntax_reference_ids": [],
+  "title": "Inheritance and Base Interfaces",
+  "translation": {
+    "english_available": true,
+    "english_length": 2683,
+    "myanmar_available": true,
+    "myanmar_length": 157
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int values[] = {10, 20, 30};\n    printf(\"%d\\n\", values[1]);\n    return 0;\n}",
+      "description": "Read-only implementation. Use local compiler instructions; hosted arbitrary execution is disabled.",
+      "filename": "main.c",
+      "id": "ac6d7520-e2a4-4180-be42-e1ab380b1471",
+      "language": "c",
+      "lesson_id": "ee3177bf-3c98-4002-b40f-f6b241f6dbb8",
+      "position": 1,
+      "title": "Memory, References, and Ownership — c"
+    },
+    {
+      "code": "#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> values{10, 20, 30};\n    std::cout << values.at(1) << '\\n';\n}",
+      "description": "Read-only implementation. Use local compiler instructions; hosted arbitrary execution is disabled.",
+      "filename": "main.cpp",
+      "id": "e9a84667-5cf1-49c2-a6dd-922c50ab3849",
+      "language": "cpp",
+      "lesson_id": "ee3177bf-3c98-4002-b40f-f6b241f6dbb8",
+      "position": 2,
+      "title": "Memory, References, and Ownership — cpp"
+    },
+    {
+      "code": "values = [10, 20, 30]\nprint(values[1])",
+      "description": "Read-only implementation. Use local compiler instructions; hosted arbitrary execution is disabled.",
+      "filename": "main.python",
+      "id": "2a17930f-7aec-4f70-9b06-a64e20ec6696",
+      "language": "python",
+      "lesson_id": "ee3177bf-3c98-4002-b40f-f6b241f6dbb8",
+      "position": 3,
+      "title": "Memory, References, and Ownership — python"
+    },
+    {
+      "code": "import java.util.List;\n\nclass Main {\n    public static void main(String[] args) {\n        var values = List.of(10, 20, 30);\n        System.out.println(values.get(1));\n    }\n}",
+      "description": "Read-only implementation. Use local compiler instructions; hosted arbitrary execution is disabled.",
+      "filename": "main.java",
+      "id": "33e12eac-b2f3-4d24-a725-a19c60b4657d",
+      "language": "java",
+      "lesson_id": "ee3177bf-3c98-4002-b40f-f6b241f6dbb8",
+      "position": 4,
+      "title": "Memory, References, and Ownership — java"
+    }
+  ],
+  "content_en": "Introduction\nMemory, References, and Ownership introduces where values live and what a reference means through an inspectable, deterministic trace.\n\nLearning objectives\n- Define the structure, operations, and invariant for where values live and what a reference means.\n- Explain best, average, and worst-case behavior without overclaiming.\n- Compare safe implementations across C, C++, Python, and Java.\n\nPrerequisites\nBasic programming and one supported language.\n\nData structure definition\nA data structure combines a representation, permitted operations, and invariants that must remain true after each operation.\n\nMemory or structure diagram\n`input -> representation -> operation -> new state`; ownership and references must be explicit for every mutable node or buffer.\n\nOperations and invariants\nState transitions are valid only when their preconditions hold. Record size, links, root/parent relationships, capacity, and empty-state behavior.\n\nStep-by-step visualization\nApply one operation at a time, capture the state before and after it, and check the invariant after each step. The course visualizer uses deterministic traces rather than decorative animation.\n\nPseudocode\n```text\ninspect state\nif operation precondition is false: report edge case\napply one mutation\ncheck invariant\nreport complexity\n```\n\nDetailed theory\nA reference points to an object rather than copying the object automatically. Python lists demonstrate aliasing; C and C++ make addresses and ownership more explicit, while Java references point to objects managed by the JVM. Always state who owns allocated memory and who may mutate it.\n\nWorking implementations\n```python\nitems = [10, 20]\nalias = items\nalias.append(30)\nprint(items)\n```\n\nExpected output\nThe example prints a deterministic result from a small in-memory input. Run each language locally with the documented compiler or interpreter.\n\nLine-by-line explanation\nThe declaration creates the representation, the operation changes or reads one state, and the final output exposes the result. Check the empty, singleton, duplicate, and boundary cases before generalizing.\n\nTime complexity\nState the operation-specific cost. Complexity depends on the representation and workload; an average-case claim is not a worst-case guarantee. Include auxiliary space separately from input storage.\n\nBest / average / worst cases\nBest case may stop early, average case depends on a stated model, and worst case must include the maximum valid input. Mention amortized analysis when occasional resizing or rebuilding occurs.\n\nCommon mistakes\n- Forgetting empty and singleton cases.\n- Updating one link or index without preserving the invariant.\n- Claiming O(1) for an operation that scans or shifts elements.\n- Confusing a reference/alias with an independent copy.\n\nBest practices\nUse bounds checks, explicit ownership, RAII or managed collections where appropriate, deterministic tests, and operation traces. Document the chosen complexity and its assumptions.\n\nSecurity considerations\nThe web lesson is read-only. Arbitrary C/C++/Python/Java code is not executed in FastAPI workers, and hidden production services are never exposed. Use isolated runners with resource limits before enabling execution.\n\nPractice exercises\n- Easy: trace the structure for three valid operations.\n- Medium: add an empty-state guard and state the resulting complexity.\n- Challenge: implement the same contract in two supported languages and compare memory ownership.\nHints: write the invariant first, then test the smallest and largest valid states.\nGuided solution: define -> trace -> mutate -> validate -> measure -> explain.\n\nQuiz\n1. What must remain true after a valid operation? The data structure invariant.\n2. True or false: average-case O(1) always means worst-case O(1). False.\n3. What should be tested first? Empty, singleton, boundary, and duplicate cases.\n4. Which language concern is especially explicit in C/C++? Allocation, ownership, and bounds safety.\n\nSummary\nYou can now reason about where values live and what a reference means, trace real state changes, and communicate complexity with its assumptions.\n\nNext lesson\nContinue to the next lesson.\n",
+  "content_file": "lessons/01-memory-references-and-ownership.json",
+  "content_mm": "Memory, References, and Ownership ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nReference သည် object ကိုညွှန်ပြပြီး copy မလုပ်ဘဲ alias ဖြစ်နိုင်သည်။ C/C++ တွင် ownership နှင့် lifetime ကို ရှင်းလင်းစွာ စီမံရသည်။",
+  "course_id": "65fd3b78-5cd9-4de2-afba-82f8ea20631e",
+  "course_slug": "data-structures",
+  "description": "A reference points to an object rather than copying the object automatically. Python lists demonstrate aliasing; C and C++ make addresses and ownership more explicit, while Java references point to objects managed by the JVM. Always state who owns allocated memory and who may mutate it.",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "ee3177bf-3c98-4002-b40f-f6b241f6dbb8",
+  "module_id": "6307524a-a9e3-4619-afaf-e0588f466563",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the invariant and complexity notes, then retry missed concepts.",
+    "id": "97ff94b6-d81e-4122-aa05-6d1b21f300f1",
+    "questions": [
+      {
+        "explanation": "An invariant describes the state that must remain valid.",
+        "id": "72830472-1d6f-4ac6-a785-5dd2fb0ca8cd",
+        "options": [
+          "An invariant",
+          "Only a visual animation",
+          "An unbounded loop"
+        ],
+        "position": 1,
+        "prompt": "What is essential when implementing where values live and what a reference means?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Average and worst cases are different claims.",
+        "id": "18e11bfc-786e-4e9d-889f-3422baacccea",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: average-case complexity is automatically a worst-case guarantee.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Boundary tests expose missing preconditions and invalid indexing.",
+        "id": "0f139cd2-9f09-40c4-98bd-081941f02048",
+        "options": [
+          "Empty and boundary states",
+          "Only a typical state",
+          "No states"
+        ],
+        "position": 3,
+        "prompt": "Which edge cases should be tested?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Untrusted code requires a strongly isolated runner.",
+        "id": "2451e7bc-586c-4f57-ab92-0152cbf22fe7",
+        "options": [
+          "Execute arbitrary student code",
+          "Display read-only code",
+          "Explain local commands"
+        ],
+        "position": 4,
+        "prompt": "What is unsafe to do in the API process?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Memory, References, and Ownership knowledge check"
+  },
+  "slug": "01-memory-references-and-ownership",
+  "syntax_reference_ids": [],
+  "title": "Memory, References, and Ownership",
+  "translation": {
+    "english_available": true,
+    "english_length": 4172,
+    "myanmar_available": true,
+    "myanmar_length": 211
+  }
+}

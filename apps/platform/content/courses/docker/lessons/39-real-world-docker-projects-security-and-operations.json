@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nUSER 10001\nCMD [\"python\", \"-m\", \"app\"]",
+      "description": "Read-only Docker configuration. Run only in a disposable local context; the platform does not execute it.",
+      "filename": "Dockerfile",
+      "id": "2483c1dc-7cde-41fa-818f-92ac85909cb1",
+      "language": "dockerfile",
+      "lesson_id": "fb02ef3d-636f-420f-a7c9-e87ec8f51a59",
+      "position": 1,
+      "title": "Real-World Docker Projects: Security and Operations — Dockerfile"
+    },
+    {
+      "code": "services:\n  app:\n    build: .\n    read_only: true\n    user: \"10001:10001\"\n    environment:\n      APP_ENV: local\n",
+      "description": "Read-only Docker configuration. Run only in a disposable local context; the platform does not execute it.",
+      "filename": "compose.yaml",
+      "id": "d18986fc-9baa-4f21-ba45-e6a24674ca39",
+      "language": "yaml",
+      "lesson_id": "fb02ef3d-636f-420f-a7c9-e87ec8f51a59",
+      "position": 2,
+      "title": "Real-World Docker Projects: Security and Operations — compose.yaml"
+    }
+  ],
+  "content_en": "# Real-World Docker Projects: Security and Operations\n\n## Introduction\nThis lesson covers security, troubleshooting, and observability for real-world docker projects through a safe, local-first Docker workflow.\n\n## Learning objectives\n- Explain the container, image, daemon, network, storage, or delivery boundary.\n- Read configuration before running it and predict its resource effects.\n- Apply least privilege, reproducibility, cleanup, and supply-chain review.\n\n## Prerequisites\nComplete the earlier Docker modules and use a disposable local Docker context.\n\n## Architecture\nCLI -> Docker API -> daemon -> image/container/network/volume\nRegistry <-> reviewed image artifact\n\n## Detailed theory\nThis lesson applies security, troubleshooting, and observability for real-world docker projects. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.\n\n## Dockerfile example\n```dockerfile\nFROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nUSER 10001\nCMD [\"python\", \"-m\", \"app\"]\n```\n\n## Compose or CLI example\n```yaml\nservices:\n  app:\n    build: .\n    read_only: true\n    user: \"10001:10001\"\n    environment:\n      APP_ENV: local\n\n```\n\n## Expected output\nA local review should identify the image inputs, runtime user, configuration, health or log signal, and cleanup boundary. CodeMaster Academy displays examples and never executes learner Docker commands.\n\n## Line-by-line explanation\nThe base image supplies a reviewed runtime. Dependency installation is separated for cache clarity. The application is copied only after the dependency layer, and the process runs as a numeric non-root user. Compose settings make local resource and environment behavior visible.\n\n## Troubleshooting\nCheck `docker context show`, `docker info`, `docker ps --all`, and `docker logs <name>` in a disposable context. Inspect before deleting. Read the first useful error and confirm the active image tag or digest.\n\n## Security considerations\nDo not commit secrets, mount the host socket or filesystem by default, use privileged mode casually, or publish unnecessary ports. Prefer non-root users, read-only filesystems, resource limits, maintained base images, scanning, signing, and digest pinning where appropriate.\n\n## Practice exercise\nCreate a local README and configuration for security, troubleshooting, and observability for real-world docker projects. Record inputs, ports, volumes, environment variables, health checks, expected output, failure behavior, cleanup, and rollback. Use synthetic values only.\n\n## Common mistakes\n- Treating a mutable tag as an immutable release.\n- Including `.git`, virtual environments, secrets, or build artifacts in the context.\n- Assuming restart policy replaces health checks and observability.\n- Running broad prune or destructive commands in a shared environment.\n\n## Best practices\nBuild once and promote the same reviewed artifact. Keep containers focused, logs on stdout/stderr, configuration externalized, and operational ownership documented.\n\n## Summary\nYou can now apply security, troubleshooting, and observability for real-world docker projects while keeping container boundaries, security, and cleanup explicit.\n",
+  "content_file": "lessons/39-real-world-docker-projects-security-and-operations.json",
+  "content_mm": "Real-World Docker Projects: Security and Operations ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nreal-world docker projects အတွက် image၊ container၊ security၊ troubleshooting နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် Docker command များကို မ run ပါ။",
+  "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+  "course_slug": "docker",
+  "description": "This lesson applies security, troubleshooting, and observability for real-world docker projects. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "fb02ef3d-636f-420f-a7c9-e87ec8f51a59",
+  "module_id": "6ad4efef-8b12-4881-8b4a-64516badf4e8",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review reproducibility, security, resource boundaries, observability, and cleanup.",
+    "id": "1060d9cd-5112-43fd-bf57-b88578e11cee",
+    "questions": [
+      {
+        "explanation": "Container workflows need an observable contract and safe recovery path.",
+        "id": "63cc25ae-2254-49e5-af99-c87b6157bc2a",
+        "options": [
+          "Inputs, resources, privileges, and cleanup",
+          "Only a mutable tag",
+          "A host root password"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when applying security, troubleshooting, and observability for real-world docker projects?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Tags can move; digests identify exact content.",
+        "id": "432c17ab-31e6-49c7-a81d-8a40e4795d64",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a Docker tag alone proves the exact image content.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Least privilege limits the impact of a compromised process.",
+        "id": "75a0871c-77d2-4092-a86d-c9e555249097",
+        "options": [
+          "Non-root execution and least privilege",
+          "Privileged mode by default",
+          "Mounting the host filesystem"
+        ],
+        "position": 3,
+        "prompt": "Which practice reduces container blast radius?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Real-World Docker Projects: Security and Operations knowledge check"
+  },
+  "slug": "39-real-world-docker-projects-security-and-operations",
+  "syntax_reference_ids": [],
+  "title": "Real-World Docker Projects: Security and Operations",
+  "translation": {
+    "english_available": true,
+    "english_length": 3412,
+    "myanmar_available": true,
+    "myanmar_length": 263
+  }
+}

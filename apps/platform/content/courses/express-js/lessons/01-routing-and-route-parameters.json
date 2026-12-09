@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "app.get('/courses/:courseId', (request, response) => {\n  const { courseId } = request.params;\n  const { format = 'json' } = request.query;\n  response.json({ courseId, format });\n});",
+      "description": "Read-only Express.js example. Run only in a disposable local Node.js project; the Academy does not execute student code.",
+      "filename": "src/routes.js",
+      "id": "e4d85f37-fc62-4fca-b795-d66671c9ccb7",
+      "language": "javascript",
+      "lesson_id": "7fef3894-5269-413c-b607-9b1b0b3c60a2",
+      "position": 1,
+      "title": "Routing and Route Parameters example"
+    }
+  ],
+  "content_en": "Introduction\nRouting and Route Parameters introduces named routes, parameters, query strings, and predictable resources through a production-minded Express.js workflow.\n\nLearning objectives\n- Explain named routes, parameters, query strings, and predictable resources in your own words.\n- Build a small, testable Node.js/Express example.\n- Identify validation, authorization, logging, and security boundaries.\n\nPrerequisites\nComplete Module 1 lesson 4 first.\n\nArchitecture explanation\nClient → HTTP request → router → middleware → controller → service → data boundary → response\n\nDetailed theory\nRoutes map method and path combinations to handlers. Parameters identify a resource, while query strings refine a collection request. Validate both before using them in a database query. Keep route handlers small and delegate business decisions to services so authorization is not accidentally skipped.\n\nStep-by-step code example\n1. Create or open the file below.\n2. Install only reviewed project-local dependencies.\n3. Run the command or request described in Expected output.\n4. Change one input and observe the status, headers, and JSON response.\n\nFile path\n```text\nsrc/routes.js\n```\n\nCode\n```javascript\napp.get('/courses/:courseId', (request, response) => {\n  const { courseId } = request.params;\n  const { format = 'json' } = request.query;\n  response.json({ courseId, format });\n});\n```\n\nCommands\nUse `npm ci` when a lockfile is available and run the server only in a disposable local environment. Never place credentials in source, request bodies, or examples.\n\nExpected output\nThe example should produce a predictable local response or console result. Verify status codes and response shape rather than trusting a client display.\n\nCode explanation\nThe request enters through a public boundary, middleware parses or checks it, application code makes an explicit decision, and the response communicates the outcome. Keep database and authorization decisions on the server.\n\nCommon errors\n- Running a module with the wrong Node.js version or outside the project folder.\n- Forgetting `express.json()` before reading a JSON body.\n- Registering middleware after a route that needs it.\n- Returning a response and then calling `next()` or sending another response.\n\nTroubleshooting\nRead the first stack frame in your own code, inspect the request method/path/body, verify middleware order, and reproduce with a local request. Log structured metadata but redact tokens, passwords, cookies, and personal data.\n\nBest practices\n- Keep routes thin and move business decisions into services.\n- Validate path, query, body, and headers before database access.\n- Use stable API versions, bounded pagination, tests, and explicit error contracts.\n\nSecurity considerations\nUse parameterized queries, secure password hashing, authorization checks, rate limiting, safe cookies, CSRF defenses where cookie auth is used, and generic public error messages. Never build an unrestricted URL fetch proxy or execute user code.\n\nHands-on exercise\nAdd a GET /courses/:courseId route and return 400 for an invalid id format before any database access.\n\nQuiz\nRoute parameter ကို ဘာအတွက်အသုံးပြုသနည်း?\nOptions: Resource identity | A secret store | A CSS selector only\n\nMini project\nBuild a small `/api/v1/courses` read-only endpoint with a request contract, validation, safe errors, one service function, and a test plan. Document its folder structure and security checklist.\n\nSummary\nYou can now reason about named routes, parameters, query strings, and predictable resources as a verifiable backend boundary rather than a collection of route snippets.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nRoute path တွင် parameter သည် resource ကို identify လုပ်ပြီး query string သည် collection request ကို refine လုပ်သည်။ Database query မလုပ်မီ နှစ်ခုစလုံးကို validate လုပ်ပါ။ Handler များကို သေးငယ်စွာထားပြီး service သို့ delegate လုပ်ပါ။\n\nSafety note\nNever treat a route parameter as proof that the current user may access the resource.\n",
+  "content_file": "lessons/01-routing-and-route-parameters.json",
+  "content_mm": "Routing and Route Parameters\n\nRoute path တွင် parameter သည် resource ကို identify လုပ်ပြီး query string သည် collection request ကို refine လုပ်သည်။ Database query မလုပ်မီ နှစ်ခုစလုံးကို validate လုပ်ပါ။ Handler များကို သေးငယ်စွာထားပြီး service သို့ delegate လုပ်ပါ။\n\nလေ့ကျင့်ခန်း\nAdd a GET /courses/:courseId route and return 400 for an invalid id format before any database access.",
+  "course_id": "7bce1d69-5d57-4aec-9de1-5a1eb3e63509",
+  "course_slug": "express-js",
+  "description": "named routes, parameters, query strings, and predictable resources",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "7fef3894-5269-413c-b607-9b1b0b3c60a2",
+  "module_id": "3ebaa707-47cf-4300-942a-1a1984f593b5",
+  "order_index": 5,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the request flow and retry after explaining the security boundary.",
+    "id": "79e29ef6-5423-40e7-8fce-f484a2508e23",
+    "questions": [
+      {
+        "explanation": "A path parameter commonly identifies one resource.",
+        "id": "bcb87fe8-84dd-42b8-8619-aad80e8f26cf",
+        "options": [
+          "Resource identity",
+          "A secret store",
+          "A CSS selector only"
+        ],
+        "position": 1,
+        "prompt": "Route parameter ကို ဘာအတွက်အသုံးပြုသနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Examples are displayed as read-only learning content.",
+        "id": "f7f75411-2986-4d2d-a9d7-34f1f64604a0",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes student Express.js code on its application host.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Backend boundaries must validate and authorize independently of the browser.",
+        "id": "3555d6db-5485-4dcc-87ef-b65fcd84fbaa",
+        "options": [
+          "Validate input and authorize records server-side",
+          "Trust a client user id",
+          "Return stack traces publicly"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects an Express API?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Routing and Route Parameters knowledge check"
+  },
+  "slug": "01-routing-and-route-parameters",
+  "syntax_reference_ids": [],
+  "title": "Routing and Route Parameters",
+  "translation": {
+    "english_available": true,
+    "english_length": 4028,
+    "myanmar_available": true,
+    "myanmar_length": 381
+  }
+}

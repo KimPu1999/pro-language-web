@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": ".databases\nPRAGMA journal_mode;\nPRAGMA integrity_check;",
+      "description": "Safe SQLite example for local study; the Academy does not execute student SQL against production PostgreSQL.",
+      "filename": "sql",
+      "id": "a7be35f8-133f-4911-a687-7e0d4ba7e7dd",
+      "language": "sql",
+      "lesson_id": "f4cc2c98-8bc1-4f90-b6cf-158a82dacc9a",
+      "position": 1,
+      "title": "Database Files and Schema query example"
+    },
+    {
+      "code": "Verify SQLite version, pragmas, schema/foreign keys, parameters, results, affected rows, lock behavior, integrity, backup/restore, and permissions.",
+      "description": "Safe SQLite verification checklist.",
+      "filename": "verification.txt",
+      "id": "ff8d21d2-6457-44c3-a35a-d8ff885cf0b2",
+      "language": "text",
+      "lesson_id": "f4cc2c98-8bc1-4f90-b6cf-158a82dacc9a",
+      "position": 2,
+      "title": "Database Files and Schema verification"
+    }
+  ],
+  "content_en": "Introduction\nDatabase Files and Schema introduces database file boundaries, pages, schema, and integrity checks through safe, dialect-labelled SQLite practice.\n\nLearning objectives\n- Explain database file boundaries, pages, schema, and integrity checks and its embedded database boundary.\n- Write queries and schema changes with parameters, constraints, and verification.\n- Keep experiments isolated from platform PostgreSQL and private database files.\n\nPrerequisites\nComplete Module 1 lesson 3 first.\n\nSQLite architecture diagram\napplication -> sqlite connection -> database file/:memory: -> tables/indexes -> journal/WAL -> result\n\nDetailed theory\nA SQLite database file contains pages for schema, tables, indexes, and journal/WAL state. File permissions and backups matter because the file is the data boundary. Use integrity checks, atomic replacement, tested restores, and secure storage; do not treat a file path as authorization.\n\nSQLite example (sql; SQLite syntax)\n.databases\nPRAGMA journal_mode;\nPRAGMA integrity_check;\n\nExpected query output\nExact rows, affinity conversions, pragma values, and error wording vary by SQLite version and client. Verify schema, values, affected rows, transaction state, and integrity.\n\nStep-by-step implementation\n1. Use an isolated :memory: database or disposable local file.\n2. Inspect schema and enable required connection settings such as foreign_keys.\n3. Use parameters, explicit columns, constraints, bounded result sets, and precise predicates.\n4. Test empty, invalid, rollback, lock, and restore cases.\n5. Reset disposable state and document backup/cleanup before changing files.\n\nInteractive visualizer\nUse the SQLite playground, schema designer, query visualizer, index lab, transaction lab, ERD designer, and guided labs. They are deterministic simulations and never execute student SQL against platform PostgreSQL.\n\nCommon SQLite errors\n- Foreign keys silently not enforced because the connection pragma was not enabled.\n- Type affinity conversion differs from a server database expectation.\n- `database is locked` during concurrent writes.\n- Unsupported ALTER TABLE or dialect-specific syntax.\n- UPDATE/DELETE without a precise predicate.\n\nTroubleshooting\nCheck SQLite version, connection pragmas, file permissions, journal mode, busy timeout, schema, parameters, indexes, transaction state, and `PRAGMA integrity_check`. Reset the simulator when its state is unclear.\n\nBest practices\n- Use parameterized queries, constraints, foreign keys, strict tables where appropriate, least file permissions, WAL with a tested backup plan, migrations, bounded queries, and integrity checks.\n- Keep secrets server-side and do not replace the platform PostgreSQL source of truth with a course practice database.\n\nSecurity considerations\nThe Academy uses isolated sample data and deterministic SQLite simulations. It does not run arbitrary student SQL against platform PostgreSQL, open private files, expose credentials, or provide unrestricted server-side query execution.\n\nHands-on exercise\nDocument a disposable database file, backup copy, integrity check, and restore verification.\n\nQuiz\nDatabase file security အတွက် ဘာကိုစစ်သင့်သနည်း?\nOptions: Permissions, backup, restore, and integrity | Only its filename | A frontend route\nCorrect answer: Permissions, backup, restore, and integrity\nExplanation: The file is a sensitive data boundary.\n\nMini project\nBuild an isolated SQLite course catalog with STRICT or documented affinity choices, keys, foreign keys, a JOIN report, a transaction, integrity check, backup note, and reset plan.\n\nSummary\nYou can now reason about database file boundaries, pages, schema, and integrity checks with file, schema, query, transaction, security, and recovery boundaries in view.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nSQLite database file သည် schema၊ table၊ index နှင့် journal/WAL state ကိုသိမ်းသည်။ File permission၊ backup နှင့် restore test လိုအပ်သည်။\n",
+  "content_file": "lessons/01-database-files-and-schema.json",
+  "content_mm": "Database Files and Schema\n\nSQLite database file သည် schema၊ table၊ index နှင့် journal/WAL state ကိုသိမ်းသည်။ File permission၊ backup နှင့် restore test လိုအပ်သည်။\n\nလေ့ကျင့်ခန်း\nDocument a disposable database file, backup copy, integrity check, and restore verification.",
+  "course_id": "b9dcfc91-d3a8-4614-86cf-1b1bca26b0ea",
+  "course_slug": "sqlite",
+  "description": "database file boundaries, pages, schema, and integrity checks",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "f4cc2c98-8bc1-4f90-b6cf-158a82dacc9a",
+  "module_id": "3b69d94d-0733-4bf8-bc90-b6ba40f45fc4",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review SQLite file boundaries, affinity, schema, joins, transactions, WAL, security, and cleanup before retrying.",
+    "id": "a4a87f07-2e80-477c-ab77-e04e2b341ae4",
+    "questions": [
+      {
+        "explanation": "The file is a sensitive data boundary.",
+        "id": "fc8341a6-316a-4539-828d-a1b367625683",
+        "options": [
+          "Permissions, backup, restore, and integrity",
+          "Only its filename",
+          "A frontend route"
+        ],
+        "position": 1,
+        "prompt": "Database file security အတွက် ဘာကိုစစ်သင့်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Practice must use isolated SQLite memory or disposable files.",
+        "id": "fa2252d5-3159-4737-9a5c-bac0a9e777a3",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: SQLite practice should use the platform PostgreSQL database.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Safe database work combines query and operational controls.",
+        "id": "46b55492-eec5-4406-ace2-3b4392572e6d",
+        "options": [
+          "Parameters, constraints, scoped access, and isolated execution",
+          "A filename alone",
+          "A public database URL"
+        ],
+        "position": 3,
+        "prompt": "What protects a SQLite query boundary?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "SQLite systems need reproducible, secure, correct, and recoverable evidence.",
+        "id": "a2282b8b-348e-474c-be5e-6e3fa3bb687f",
+        "options": [
+          "Schema/pragma checks, tests, integrity, backup/restore, secure files, and recovery evidence",
+          "Only a copied query",
+          "A database file committed with secrets"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional SQLite workflow?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Database Files and Schema knowledge check"
+  },
+  "slug": "01-database-files-and-schema",
+  "syntax_reference_ids": [],
+  "title": "Database Files and Schema",
+  "translation": {
+    "english_available": true,
+    "english_length": 3966,
+    "myanmar_available": true,
+    "myanmar_length": 270
+  }
+}

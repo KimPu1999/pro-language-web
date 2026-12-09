@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "from django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'token-boundaries-scopes-ownership-and-abuse-limits-concepts-and-boundaries', 'status': 'ok'})",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "views.py",
+      "id": "ebf907c9-17dd-401d-aae4-b48d3811fae4",
+      "language": "python",
+      "lesson_id": "8f13aeba-41b1-4fda-934a-00a02c67ff18",
+      "position": 1,
+      "title": "API Authentication & Authorization: Foundations — python example"
+    },
+    {
+      "code": "<h1>{{ status }}</h1>\n<!-- Render only escaped, validated context. -->",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "health.html",
+      "id": "f59ace32-5f23-461e-8446-e447519aa459",
+      "language": "html",
+      "lesson_id": "8f13aeba-41b1-4fda-934a-00a02c67ff18",
+      "position": 2,
+      "title": "API Authentication & Authorization: Foundations — html example"
+    }
+  ],
+  "content_en": "# API Authentication & Authorization: Foundations\n\n## Introduction\nThis lesson covers token boundaries, scopes, ownership, and abuse limits, concepts, and boundaries in a production-minded Django application.\n\n## Learning objectives\n- Explain the framework boundary and its trade-offs.\n- Build a small, testable example with explicit validation.\n- Identify authorization, privacy, deployment, and recovery concerns.\n\n## Prerequisites\nComplete the earlier Django modules and use an isolated project with pinned dependencies.\n\n## Detailed theory\nToken boundaries, scopes, ownership, and abuse limits, concepts, and boundaries requires a clear contract between the request, application code, database or external service, and response. Keep server-side decisions authoritative, validate untrusted input, and document failure behavior before adding complexity.\n\n## Code example\n```python\nfrom django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'token-boundaries-scopes-ownership-and-abuse-limits-concepts-and-boundaries', 'status': 'ok'})\n```\n\n## Expected output\nAn authorized local request returns a small JSON health response with synthetic lesson metadata. This platform does not execute learner code.\n\n## Line-by-line explanation\nThe view receives a request, performs one bounded deterministic operation, and returns a response. In a real application, add authentication and authorization where the resource is protected, then test success and failure paths.\n\n## Practical exercise\nCreate a local Django app for token boundaries, scopes, ownership, and abuse limits, concepts, and boundaries, write a request test, and document its input, output, validation, permission boundary, and cleanup steps.\n\n## Testing and troubleshooting\nRun `python manage.py check` and focused tests first. Inspect the first traceback line in project code, verify settings and URL names, and reproduce one failure at a time.\n\n## Security considerations\nUse CSRF protection, auto-escaping, secure cookies, least privilege, bounded queries, redacted logs, environment-based secrets, and server-side authorization. Never expose credentials or personal data in examples.\n\n## Best practices\nKeep the feature small, make errors deliberate, pin dependencies, add observability, and document rollback or recovery before deployment.\n\n## Summary\nYou can now apply token boundaries, scopes, ownership, and abuse limits, concepts, and boundaries with an explicit Django contract and a reviewable test plan.\n",
+  "content_file": "lessons/24-api-authentication-authorization-foundations.json",
+  "content_mm": "API Authentication & Authorization: Foundations ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\ntoken boundaries, scopes, ownership, and abuse limits အတွက် validation၊ authorization၊ testing နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "Review token boundaries, scopes, ownership, and abuse limits, concepts, and boundaries with a safe Django boundary.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "8f13aeba-41b1-4fda-934a-00a02c67ff18",
+  "module_id": "cd353bd1-1b95-4332-959a-fb31db79400a",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review contracts, validation, authorization, testing, and operations.",
+    "id": "4281f07a-270e-4012-ac1b-cc79b293f759",
+    "questions": [
+      {
+        "explanation": "A clear contract makes behavior and trust boundaries reviewable.",
+        "id": "d5d063e5-a55e-431a-9c98-5b0125e18dfc",
+        "options": [
+          "Input, output, validation, and authorization",
+          "Only the button color",
+          "A shared root password"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing token boundaries, scopes, ownership, and abuse limits, concepts, and boundaries?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "623f7011-9353-49a8-b029-fee448180347",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden UI control is server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "The system check framework catches many configuration problems early.",
+        "id": "01e3419a-e2f7-4738-aade-58d55744926e",
+        "options": [
+          "python manage.py check",
+          "python manage.py expose-secrets",
+          "python manage.py skip-tests"
+        ],
+        "position": 3,
+        "prompt": "Which command checks a Django project configuration?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "API Authentication & Authorization: Foundations knowledge check"
+  },
+  "slug": "24-api-authentication-authorization-foundations",
+  "syntax_reference_ids": [],
+  "title": "API Authentication & Authorization: Foundations",
+  "translation": {
+    "english_available": true,
+    "english_length": 2510,
+    "myanmar_available": true,
+    "myanmar_length": 271
+  }
+}

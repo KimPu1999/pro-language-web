@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nUSER 10001\nCMD [\"python\", \"-m\", \"app\"]",
+      "description": "Read-only Docker configuration. Run only in a disposable local context; the platform does not execute it.",
+      "filename": "Dockerfile",
+      "id": "4214a7af-eb72-4b41-b250-5b1fb1c766dc",
+      "language": "dockerfile",
+      "lesson_id": "a3b91663-e8b3-4594-9a88-ae336517a33b",
+      "position": 1,
+      "title": "Docker in Production: Implementation — Dockerfile"
+    },
+    {
+      "code": "services:\n  app:\n    build: .\n    read_only: true\n    user: \"10001:10001\"\n    environment:\n      APP_ENV: local\n",
+      "description": "Read-only Docker configuration. Run only in a disposable local context; the platform does not execute it.",
+      "filename": "compose.yaml",
+      "id": "67d864bc-67f3-43bf-86ce-a4d18ca9ccd7",
+      "language": "yaml",
+      "lesson_id": "a3b91663-e8b3-4594-9a88-ae336517a33b",
+      "position": 2,
+      "title": "Docker in Production: Implementation — compose.yaml"
+    }
+  ],
+  "content_en": "# Docker in Production: Implementation\n\n## Introduction\nThis lesson covers implementing docker in production with reproducible container workflows through a safe, local-first Docker workflow.\n\n## Learning objectives\n- Explain the container, image, daemon, network, storage, or delivery boundary.\n- Read configuration before running it and predict its resource effects.\n- Apply least privilege, reproducibility, cleanup, and supply-chain review.\n\n## Prerequisites\nComplete the earlier Docker modules and use a disposable local Docker context.\n\n## Architecture\nCLI -> Docker API -> daemon -> image/container/network/volume\nRegistry <-> reviewed image artifact\n\n## Detailed theory\nThis lesson applies implementing docker in production with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.\n\n## Dockerfile example\n```dockerfile\nFROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nUSER 10001\nCMD [\"python\", \"-m\", \"app\"]\n```\n\n## Compose or CLI example\n```yaml\nservices:\n  app:\n    build: .\n    read_only: true\n    user: \"10001:10001\"\n    environment:\n      APP_ENV: local\n\n```\n\n## Expected output\nA local review should identify the image inputs, runtime user, configuration, health or log signal, and cleanup boundary. CodeMaster Academy displays examples and never executes learner Docker commands.\n\n## Line-by-line explanation\nThe base image supplies a reviewed runtime. Dependency installation is separated for cache clarity. The application is copied only after the dependency layer, and the process runs as a numeric non-root user. Compose settings make local resource and environment behavior visible.\n\n## Troubleshooting\nCheck `docker context show`, `docker info`, `docker ps --all`, and `docker logs <name>` in a disposable context. Inspect before deleting. Read the first useful error and confirm the active image tag or digest.\n\n## Security considerations\nDo not commit secrets, mount the host socket or filesystem by default, use privileged mode casually, or publish unnecessary ports. Prefer non-root users, read-only filesystems, resource limits, maintained base images, scanning, signing, and digest pinning where appropriate.\n\n## Practice exercise\nCreate a local README and configuration for implementing docker in production with reproducible container workflows. Record inputs, ports, volumes, environment variables, health checks, expected output, failure behavior, cleanup, and rollback. Use synthetic values only.\n\n## Common mistakes\n- Treating a mutable tag as an immutable release.\n- Including `.git`, virtual environments, secrets, or build artifacts in the context.\n- Assuming restart policy replaces health checks and observability.\n- Running broad prune or destructive commands in a shared environment.\n\n## Best practices\nBuild once and promote the same reviewed artifact. Keep containers focused, logs on stdout/stderr, configuration externalized, and operational ownership documented.\n\n## Summary\nYou can now apply implementing docker in production with reproducible container workflows while keeping container boundaries, security, and cleanup explicit.\n",
+  "content_file": "lessons/33-docker-in-production-implementation.json",
+  "content_mm": "Docker in Production: Implementation ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\ndocker in production အတွက် image၊ container၊ security၊ troubleshooting နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် Docker command များကို မ run ပါ။",
+  "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+  "course_slug": "docker",
+  "description": "This lesson applies implementing docker in production with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "a3b91663-e8b3-4594-9a88-ae336517a33b",
+  "module_id": "48664629-480b-4ace-baff-c2614d32e3ed",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review reproducibility, security, resource boundaries, observability, and cleanup.",
+    "id": "1051b3c3-86c8-4924-a908-4acb66639792",
+    "questions": [
+      {
+        "explanation": "Container workflows need an observable contract and safe recovery path.",
+        "id": "6c3cde60-e2e0-45ea-a881-2a90d56a2f28",
+        "options": [
+          "Inputs, resources, privileges, and cleanup",
+          "Only a mutable tag",
+          "A host root password"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when applying implementing docker in production with reproducible container workflows?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Tags can move; digests identify exact content.",
+        "id": "d699cf97-b1cd-4d73-b53c-a98b2967cb57",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a Docker tag alone proves the exact image content.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Least privilege limits the impact of a compromised process.",
+        "id": "6b920356-3110-4408-bc1e-47a9b2bef9d7",
+        "options": [
+          "Non-root execution and least privilege",
+          "Privileged mode by default",
+          "Mounting the host filesystem"
+        ],
+        "position": 3,
+        "prompt": "Which practice reduces container blast radius?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Docker in Production: Implementation knowledge check"
+  },
+  "slug": "33-docker-in-production-implementation",
+  "syntax_reference_ids": [],
+  "title": "Docker in Production: Implementation",
+  "translation": {
+    "english_available": true,
+    "english_length": 3381,
+    "myanmar_available": true,
+    "myanmar_length": 242
+  }
+}

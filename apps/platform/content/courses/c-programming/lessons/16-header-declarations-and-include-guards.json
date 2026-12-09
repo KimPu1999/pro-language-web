@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nstatic int cube(int value) {\n    return value * value * value;\n}\n\nint main(void) {\n    printf(\"%d\\n\", cube(3));\n    return 0;\n}",
+      "description": "Expected output:\n27\n\nLine-by-line explanation:\nThe static function is a private implementation in this source file; a header would normally declare a shared function.",
+      "filename": "main.c",
+      "id": "e996b33b-eb38-4e44-aff6-a0f8d9b4a7fa",
+      "language": "c",
+      "lesson_id": "906e8a90-2ec4-43b3-b8fe-c5be867477ad",
+      "position": 1,
+      "title": "Header Declarations and Include Guards — complete example"
+    }
+  ],
+  "content_en": "Introduction\nA header shares declarations between source files. Include guards prevent a header's contents from being processed more than once in one translation unit. Declarations should describe the interface; implementation belongs in a source file. The standard library headers use the same idea internally.\n\nLearning objectives\n- Explain header declarations and include guards using correct C terminology.\n- Read, modify, compile, and test a complete portable C11 program.\n- Predict output and identify a boundary or failure case.\n\nPrerequisites\nComplete the earlier lessons in Module 16 and use a compiler with -std=c11 -Wall -Wextra -Wpedantic.\n\nDetailed theory and syntax\nA header shares declarations between source files. Include guards prevent a header's contents from being processed more than once in one translation unit. Declarations should describe the interface; implementation belongs in a source file. The standard library headers use the same idea internally.\n\nThe syntax in this lesson is shown by the complete program below. Prefer explicit names, checked return values, bounded storage, and one responsibility per function.\n\nComplete C example\n```c\n#include <stdio.h>\n\nstatic int cube(int value) {\n    return value * value * value;\n}\n\nint main(void) {\n    printf(\"%d\\n\", cube(3));\n    return 0;\n}\n```\n\nExpected output\n```text\n27\n```\n\nLine-by-line explanation\nThe static function is a private implementation in this source file; a header would normally declare a shared function. The include lines declare the standard operations used by the example; main controls execution; each statement has a deliberate role; and return 0 reports success.\n\nCommon beginner mistakes\n- Ignoring compiler warnings or changing many lines before retesting.\n- Using an object outside its lifetime or outside an array's valid bounds.\n- Assuming input, allocation, or file operations cannot fail.\n- Copying an example without explaining its assumptions and expected output.\n\nPractice exercises\n1. Re-type and compile the example, then change one input or constant and predict the new output.\n2. Explain the boundary or failure case implied by header declarations and include guards and write a test for it.\n3. Add one clear comment explaining why the program is safe and rerun the strict compiler command.\n\nMyanmar explanation\nHeader file တွင် declaration များထားပြီး implementation ကို source file တွင်ထားနိုင်သည်။ Include guard သည် header ကို တစ်ကြိမ်ထက်ပို၍ ထပ်ထည့်ခြင်းမှ ကာကွယ်သည်။\n\nSummary\nYou practiced header declarations and include guards with a complete C example, expected output, testing guidance, and a safety-focused explanation.\n\nNext lesson\nMultiple Source Files and Linking\n",
+  "content_file": "lessons/16-header-declarations-and-include-guards.json",
+  "content_mm": "Header file တွင် declaration များထားပြီး implementation ကို source file တွင်ထားနိုင်သည်။ Include guard သည် header ကို တစ်ကြိမ်ထက်ပို၍ ထပ်ထည့်ခြင်းမှ ကာကွယ်သည်။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "A header shares declarations between source files. Include guards prevent a header's contents from being processed more than once in one translation unit. Declarations should describe the interface; implementation belongs in a source file. ",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "906e8a90-2ec4-43b3-b8fe-c5be867477ad",
+  "module_id": "889233f0-ad2d-47b2-a3ee-0037c6f9c73a",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the answer explanations and compile the example again before retrying.",
+    "id": "0db14a2d-ffb5-42bc-9074-f0b52e68a536",
+    "questions": [
+      {
+        "explanation": "separating an interface from implementation is the focus of this lesson.",
+        "id": "e724748d-1991-46be-a3ce-660ed1d0571c",
+        "options": [
+          "separating an interface from implementation",
+          "Putting function bodies in every include",
+          "Ignoring program output"
+        ],
+        "position": 1,
+        "prompt": "Which idea is central to header declarations and include guards?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is shown before the program runs so it can be checked after compilation.",
+        "id": "161f04ef-084d-40f8-9b43-8c5bbecf8ccc",
+        "options": [
+          "27",
+          "No output",
+          "A compiler command"
+        ],
+        "position": 2,
+        "prompt": "What does this lesson's example print?",
+        "question_type": "code_output"
+      },
+      {
+        "explanation": "Warnings provide useful feedback while learning and maintaining C code.",
+        "id": "97d7482e-df47-41a2-9eeb-761cdb2b2b83",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: The example should be compiled with warnings enabled.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Module 16 review: Header Declarations and Include Guards"
+  },
+  "slug": "16-header-declarations-and-include-guards",
+  "syntax_reference_ids": [],
+  "title": "Header Declarations and Include Guards",
+  "translation": {
+    "english_available": true,
+    "english_length": 2693,
+    "myanmar_available": true,
+    "myanmar_length": 159
+  }
+}

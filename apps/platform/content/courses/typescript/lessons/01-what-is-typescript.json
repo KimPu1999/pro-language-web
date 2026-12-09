@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "type Course = { id: string; title: string };\n\nconst course: Course = { id: '1', title: 'TypeScript' };\nconsole.log(course);",
+      "description": "Read-only TypeScript example with local placeholders; hosted arbitrary runtime execution is disabled.",
+      "filename": "main.ts",
+      "id": "025ad285-7c33-486a-b387-f15c1bfee9cb",
+      "language": "typescript",
+      "lesson_id": "e15c2077-bc10-42cd-8ed7-7c0984ebe14e",
+      "position": 1,
+      "title": "What Is TypeScript? — typescript example"
+    },
+    {
+      "code": "Verify strict compiler settings, runtime validation, emitted JavaScript, tests, API authorization, dependencies, and performance evidence.",
+      "description": "Read-only TypeScript example with local placeholders; hosted arbitrary runtime execution is disabled.",
+      "filename": "verification.txt",
+      "id": "c9ce11ce-80eb-4222-84b8-f43a44f768c4",
+      "language": "text",
+      "lesson_id": "e15c2077-bc10-42cd-8ed7-7c0984ebe14e",
+      "position": 2,
+      "title": "What Is TypeScript? — text example"
+    }
+  ],
+  "content_en": "Introduction\nWhat Is TypeScript? introduces static analysis for JavaScript programs with modern TypeScript and JavaScript runtime behavior.\n\nLearning objectives\n- Explain static analysis for JavaScript programs and distinguish static checks from runtime behavior.\n- Read and write strict TypeScript with useful contracts and safe boundaries.\n- Inspect compiler diagnostics and understand the emitted JavaScript.\n\nPrerequisites\nJavaScript fundamentals and a terminal. JavaScript Programming is recommended.\n\nDetailed theory\nTypeScript is a language and toolchain that adds static types to JavaScript. The compiler checks many mistakes before code reaches a browser or server, then emits JavaScript. Types disappear at runtime, so external input still needs runtime validation. TypeScript is a complement to JavaScript, not a replacement for testing.\n\nTypeScript syntax\nconst variable: type = value;\n\nWorking code example\n```typescript\nconst message: string = \"TypeScript checks intent before runtime.\";\nconsole.log(message);\n```\n\nExpected output\nThe program prints the documented deterministic result after compiling and running the emitted JavaScript.\n\nType-checking explanation\nRun `tsc --noEmit` to check types without producing files. A successful type check does not validate network data, user input, or business rules at runtime. Use schemas and tests at those boundaries.\n\nJavaScript transpiled output\nType annotations, interfaces, and type aliases are erased. The emitted JavaScript keeps executable statements and uses the configured target/module settings. Inspect actual compiler output rather than assuming every target emits the same syntax.\n\nLine-by-line explanation\nThe type or signature describes a contract. The implementation performs runtime work. The final statement demonstrates output. Compiler diagnostics should be fixed at the smallest responsible line instead of silenced with an unsafe assertion.\n\nJavaScript vs TypeScript\nJavaScript executes directly in a runtime. TypeScript adds compile-time analysis and emits JavaScript; it cannot enforce types after data crosses a network or JSON boundary.\n\nCommon mistakes\n- Using any or an assertion to hide an unresolved design problem.\n- Assuming a type annotation validates runtime input.\n- Ignoring strictNullChecks or compiler diagnostics.\n- Publishing declarations that do not match the JavaScript implementation.\n\nBest practices\nUse strict mode, infer obvious locals, type public boundaries, prefer unknown over any, validate external data, keep modules small, and test runtime behavior as well as compiler behavior.\n\nPractice exercises\n- Easy: reproduce the example and introduce one intentional type error.\n- Medium: fix it without using any or an unsafe assertion.\n- Challenge: add runtime validation and a behavioral test for invalid input.\nHints: identify what the compiler knows, what the runtime receives, and where validation belongs.\nGuided solution: run the checker first, inspect the error, then add the smallest explicit contract or guard.\n\nQuiz\n1. What does TypeScript emit? JavaScript.\n2. True or false: a type annotation validates JSON at runtime. False.\n3. Which type is safer for unknown input? unknown.\n4. What does strict mode provide? Stronger compile-time checks.\n\nSummary\nYou can now explain static analysis for JavaScript programs, interpret diagnostics, and separate static guarantees from runtime validation.\n\nNext lesson\nContinue to the next lesson.\n",
+  "content_file": "lessons/01-what-is-typescript.json",
+  "content_mm": "What Is TypeScript? ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nTypeScript သည် JavaScript code ကို runtime မတိုင်မီ type စစ်ဆေးနိုင်ရန် static type system ထည့်ပေးသော language ဖြစ်သည်။",
+  "course_id": "d7136c36-9700-4527-a449-75065f542d29",
+  "course_slug": "typescript",
+  "description": "the type-system and JavaScript runtime concepts behind introduction to typescript",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "e15c2077-bc10-42cd-8ed7-7c0984ebe14e",
+  "module_id": "c0a415d9-63c6-4efa-924a-9083ab8c9bd2",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the type-system explanation and retry missed concepts.",
+    "id": "c7cba875-eb7f-4bc8-83d7-242d9408bfc2",
+    "questions": [
+      {
+        "explanation": "Professional TypeScript makes compile-time and runtime boundaries visible.",
+        "id": "854f0742-4472-421d-9025-2c35bc09515e",
+        "options": [
+          "Static contract, runtime validation, tests, security, owner, and rollback",
+          "Only a successful type-check",
+          "A secret in a public bundle"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping introduction to typescript?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Types are erased; external data needs runtime validation.",
+        "id": "d7aaf8da-4e16-4182-871d-2cd9d7c02a9a",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a TypeScript annotation validates arbitrary JSON at runtime.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Static and runtime evidence must work together.",
+        "id": "4f8160e9-891a-4c91-8e7b-eff659cba441",
+        "options": [
+          "Strict checks, unknown at untrusted boundaries, runtime validation, tests, and reviewed dependencies",
+          "Use any everywhere and skip tests",
+          "Ignore compiler diagnostics"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves TypeScript reliability?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Types alone do not validate network data or authorize actions.",
+        "id": "36047708-0611-405a-98d2-aff7635cc05c",
+        "options": [
+          "Validated input/output schemas, safe errors, authorization, and versioned contracts",
+          "Trust client types and expose secrets",
+          "Assertions without runtime checks"
+        ],
+        "position": 4,
+        "prompt": "What should a typed API boundary include?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "What Is TypeScript? knowledge check"
+  },
+  "slug": "01-what-is-typescript",
+  "syntax_reference_ids": [],
+  "title": "What Is TypeScript?",
+  "translation": {
+    "english_available": true,
+    "english_length": 3452,
+    "myanmar_available": true,
+    "myanmar_length": 185
+  }
+}

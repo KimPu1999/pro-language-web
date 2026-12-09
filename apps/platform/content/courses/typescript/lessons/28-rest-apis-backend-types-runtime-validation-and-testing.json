@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "type Course = { id: string; title: string };\n\nconst course: Course = { id: '1', title: 'TypeScript' };\nconsole.log(course);",
+      "description": "Read-only TypeScript example with local placeholders; hosted arbitrary runtime execution is disabled.",
+      "filename": "main.ts",
+      "id": "2e334c5f-04f6-4294-9459-6b096d1d6cbf",
+      "language": "typescript",
+      "lesson_id": "029cf4a5-ab54-456e-9025-2c7f6b2ce79b",
+      "position": 1,
+      "title": "REST APIs & Backend Types: Runtime validation and testing — typescript example"
+    },
+    {
+      "code": "Verify strict compiler settings, runtime validation, emitted JavaScript, tests, API authorization, dependencies, and performance evidence.",
+      "description": "Read-only TypeScript example with local placeholders; hosted arbitrary runtime execution is disabled.",
+      "filename": "verification.txt",
+      "id": "2b0d3995-b58a-4efd-a0e7-e0a8f32e059f",
+      "language": "text",
+      "lesson_id": "029cf4a5-ab54-456e-9025-2c7f6b2ce79b",
+      "position": 2,
+      "title": "REST APIs & Backend Types: Runtime validation and testing — text example"
+    }
+  ],
+  "content_en": "# REST APIs & Backend Types: Runtime validation and testing\n\n## Introduction\nThis lesson develops validation, diagnostics, testing, security, and maintenance concerns for rest apis & backend types using strict TypeScript and JavaScript runtime boundaries.\n\n## Learning objectives\n- Explain the type-system, compiler, module, framework, or runtime boundary involved.\n- Build a typed example with useful contracts and no unnecessary `any` or unsafe assertion.\n- Verify runtime input, emitted JavaScript, tests, security, and maintainability evidence.\n\n## Prerequisites\nComplete Module 1 and earlier TypeScript lessons. Use a disposable project, pinned compiler/runtime versions, and synthetic data.\n\n## Detailed theory\nValidation, diagnostics, testing, security, and maintenance concerns for is reliable only when static contracts, runtime validation, module configuration, emitted JavaScript, dependency versions, and ownership are explicit. TypeScript annotations and interfaces are erased at runtime; JSON, network, user, and database data still need validation. Strict mode improves compile-time evidence but does not replace tests or authorization.\n\n## TypeScript example\n```typescript\ntype CourseResponse = { id: string; title: string };\n\nasync function loadCourse(id: string): Promise<CourseResponse> {\n  const response = await fetch(`/api/courses/${id}`);\n  if (!response.ok) throw new Error('Request failed');\n  return (await response.json()) as CourseResponse;\n}\n```\n\n## Step-by-step workflow\n1. Define the public type contract and identify what the runtime actually receives.\n2. Enable strict compiler checks and use inference for obvious local values.\n3. Prefer `unknown` at unvalidated boundaries, narrow with guards, and validate schemas before use.\n4. Keep modules small, imports explicit, async errors handled, and API data separate from UI assumptions.\n5. Run `tsc --noEmit`, tests, lint, build, and inspect emitted JavaScript or declarations.\n6. Review secrets, dependencies, authorization, bundle/runtime behavior, performance, and rollback before release.\n\n## Expected result\nThe example should type-check and produce an inspectable deterministic result in an approved local environment. Verify runtime behavior, invalid input, emitted output, and assumptions rather than copying compiler output blindly.\n\n## Common mistakes\n- Using `any` or assertions to silence an error, assuming types validate JSON, or ignoring `strictNullChecks`.\n- Mixing incompatible module/target settings, publishing declarations that do not match JavaScript, or hiding async errors.\n- Trusting client types for authorization, exposing secrets in browser bundles, or using unvalidated data in dangerous sinks.\n- Writing type-level complexity that makes the public API unreadable or slows the compiler without evidence.\n\n## Testing, security, and production\nUse strict mode, schema/runtime validation, focused type tests, behavioral tests, linting, lockfiles, dependency review, safe API boundaries, server-side authorization, source maps policy, bundle checks, and documented migration/rollback evidence. Measure build and runtime performance before optimizing.\n\n## Practical exercise\nDesign an isolated rest apis & backend types experiment with a type contract, runtime boundary, expected output, invalid-input case, compiler/test command, security control, and limitation.\n\n## Mini project\nBuild a typed TypeScript feature for React, Node.js, or a library with strict configuration, runtime validation, tests, safe API contracts, dependency notes, and a production build report.\n\n## Summary\nYou can now apply validation, diagnostics, testing, security, and maintenance concerns for rest apis & backend types with explicit static, runtime, security, testing, and release boundaries.\n",
+  "content_file": "lessons/28-rest-apis-backend-types-runtime-validation-and-testing.json",
+  "content_mm": "REST APIs & Backend Types: Runtime validation and testing\n\nဤသင်ခန်းစာတွင် REST APIs & Backend Types အတွက် validation, diagnostics, testing, security, and maintenance concerns for ကို strict TypeScript ဖြင့် လေ့လာမည်။ Type contract၊ runtime validation၊ compiler check၊ emitted JavaScript၊ test၊ security၊ dependency နှင့် performance ကို သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nDisposable project နှင့် synthetic data ဖြင့် feature တစ်ခုတည်ဆောက်ပြီး invalid input case၊ test command၊ security control နှင့် limitation ထည့်ပါ။",
+  "course_id": "d7136c36-9700-4527-a449-75065f542d29",
+  "course_slug": "typescript",
+  "description": "validation, diagnostics, testing, security, and maintenance concerns for rest apis & backend types",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "029cf4a5-ab54-456e-9025-2c7f6b2ce79b",
+  "module_id": "4127098f-d24b-4633-b0db-64853a4b9212",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review static types, runtime validation, compiler behavior, tests, security, and production boundaries.",
+    "id": "56464864-adba-4315-8f00-ba713f405d84",
+    "questions": [
+      {
+        "explanation": "Professional TypeScript makes compile-time and runtime boundaries visible.",
+        "id": "4c106ef6-0f12-40d4-94ac-be0e6368bf3d",
+        "options": [
+          "Static contract, runtime validation, tests, security, owner, and rollback",
+          "Only a successful type-check",
+          "A secret in a public bundle"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping rest apis & backend types?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Types are erased; external data needs runtime validation.",
+        "id": "593d21c8-3485-400c-b721-d10554cfc782",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a TypeScript annotation validates arbitrary JSON at runtime.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Static and runtime evidence must work together.",
+        "id": "246be44b-2576-445c-8de8-d170555c3f75",
+        "options": [
+          "Strict checks, unknown at untrusted boundaries, runtime validation, tests, and reviewed dependencies",
+          "Use any everywhere and skip tests",
+          "Ignore compiler diagnostics"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves TypeScript reliability?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Types alone do not validate network data or authorize actions.",
+        "id": "77ef4a66-6c28-4fb4-8f9d-dd1daa5397e2",
+        "options": [
+          "Validated input/output schemas, safe errors, authorization, and versioned contracts",
+          "Trust client types and expose secrets",
+          "Assertions without runtime checks"
+        ],
+        "position": 4,
+        "prompt": "What should a typed API boundary include?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "REST APIs & Backend Types: Runtime validation and testing knowledge check"
+  },
+  "slug": "28-rest-apis-backend-types-runtime-validation-and-testing",
+  "syntax_reference_ids": [],
+  "title": "REST APIs & Backend Types: Runtime validation and testing",
+  "translation": {
+    "english_available": true,
+    "english_length": 3778,
+    "myanmar_available": true,
+    "myanmar_length": 516
+  }
+}

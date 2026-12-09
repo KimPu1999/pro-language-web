@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "def solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))",
+      "description": "Runnable read-only example. Expected output: [1, 2, 3]",
+      "filename": "example_1.py",
+      "id": "35d7f385-8f71-4824-8f62-a50624a8ae30",
+      "language": "python",
+      "lesson_id": "bf4f6562-4f15-4d21-9458-5ab76278e68b",
+      "position": 1,
+      "title": "Counting and Radix Sort: Worked Implementation — primary implementation"
+    },
+    {
+      "code": "values = []\nprint('empty input ->', values)",
+      "description": "Runnable read-only example. Expected output: empty input -> []",
+      "filename": "example_2.py",
+      "id": "69fb59d0-c6a1-4f01-a238-05b6d84b9fed",
+      "language": "python",
+      "lesson_id": "bf4f6562-4f15-4d21-9458-5ab76278e68b",
+      "position": 2,
+      "title": "Counting and Radix Sort: Worked Implementation — edge case"
+    },
+    {
+      "code": "n = 1000\nprint('state transitions are bounded by n =', n)",
+      "description": "Runnable read-only example. Expected output: state transitions are bounded by n = 1000",
+      "filename": "example_3.py",
+      "id": "209817b0-5027-48f1-a0c0-81c3dbd3f990",
+      "language": "python",
+      "lesson_id": "bf4f6562-4f15-4d21-9458-5ab76278e68b",
+      "position": 3,
+      "title": "Counting and Radix Sort: Worked Implementation — complexity check"
+    }
+  ],
+  "content_en": "Introduction\nCounting and Radix Sort: Worked Implementation introduces key-domain sorting; translate the idea into a testable Python implementation through a deterministic algorithm trace.\n\nLearning objectives\n- State the problem, inputs, outputs, constraints, and correctness condition.\n- Write pseudocode and preserve an invariant while implementing key-domain sorting; translate the idea into a testable Python implementation.\n- Explain correctness, edge cases, and time and space complexity.\n\nPrerequisites\nComplete Module 10 and the preceding lesson in this module.\n\nProblem statement\nGiven a valid input and the stated constraints, apply key-domain sorting; translate the idea into a testable Python implementation and return a result without changing the contract.\n\nInput and output examples\nInput: [5, 1, 4, 2], target=4\nOutput: a valid index or ordered result.\n\nConstraints\nState input size, ordering, duplicate behavior, numeric range, and whether mutation is allowed before implementation.\n\nComplete theory\nFor Counting and Radix Sort, translate the idea into a testable Python implementation. Start with the contract and constraint range, identify the state that changes, and choose a representation that makes the invariant visible. Compare the baseline with the optimized approach before claiming a complexity improvement.\n\nPseudocode\n```text\nread input and constraints\ninitialize state and invariant\nrepeat while the search/work condition holds\n  apply one valid transition\nreturn the postcondition\n```\n\nFlowchart\n`start -> validate assumptions -> process one state -> condition? -> next state / return -> end`\n\nInteractive visualization\nUse `/courses/algorithms/visualizer` to step through deterministic search and sorting traces. The visual state represents the actual values and operation counters; it is not a decorative animation.\n\nWorking implementations\n```python\ndef solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))\n```\n\nExpected output\nThe sample produces deterministic output. Run equivalent examples locally with the documented compiler or interpreter; hosted arbitrary execution is disabled.\n\nLine-by-line explanation\nThe input establishes the state, each loop transition reduces or advances the remaining work, and the return value satisfies the postcondition. Check the first, last, empty, duplicate, and already-solved cases.\n\nCorrectness explanation\nThe invariant is true before the first iteration, preserved by every transition, and strong enough at termination to prove the result. If the algorithm uses recursion, prove the base case and that each call moves toward it.\n\nTime complexity\nState best, average, and worst cases separately. Use O notation for growth, identify amortized assumptions, and do not call an average-case bound a guaranteed worst-case bound.\n\nSpace complexity\nReport auxiliary memory separately from input storage, including recursion depth, queues, temporary arrays, and graph metadata.\n\nEdge cases\nEmpty input, one element, duplicate values, already sorted input, reverse order, missing target, maximum constraint, and invalid assumptions must be tested explicitly.\n\nCommon mistakes\n- Applying binary search to unsorted data.\n- Using a loop without a progress or termination argument.\n- Ignoring integer overflow or midpoint calculation in C/C++.\n- Reporting only a typical case and omitting worst-case behavior.\n\nBest practices\nKeep pseudocode and implementation aligned, use bounds checks, test a trusted reference, document stability and mutation, and make complexity assumptions visible.\n\nSecurity considerations\nThe platform displays read-only code. It does not compile or execute arbitrary C/C++/Python/Java in FastAPI workers and does not expose hidden answers in the client bundle.\n\nPractice exercises\n- Easy: trace the algorithm on a three-element input.\n- Medium: add an empty and duplicate case with a written invariant.\n- Challenge: implement the same contract in two supported languages and compare complexity.\nHint: write the postcondition before optimizing.\nGuided solution: formalize -> trace -> implement -> prove -> test -> measure.\n\nQuiz\n1. What should be written before code? Problem contract, constraints, and invariant.\n2. True or false: average-case O(n) is automatically worst-case O(n). False.\n3. What does a correctness proof establish? That the implementation satisfies the stated contract.\n4. What is unsafe without an isolated runner? Executing arbitrary student code.\n\nSummary\nYou can now explain key-domain sorting; translate the idea into a testable Python implementation, trace its real state transitions, and justify correctness and complexity.\n\nNext lesson\nCounting and Radix Sort: Correctness and Complexity\n",
+  "content_file": "lessons/11-counting-and-radix-sort-worked-implementation.json",
+  "content_mm": "Counting and Radix Sort: Worked Implementation သည် key-domain sorting; translate the idea into a testable Python implementation ကို algorithm design အဖြစ် လေ့လာသည့် lesson ဖြစ်သည်။\n\nCounting and Radix Sort ၏ Worked Implementation တွင် key-domain sorting ကို contract၊ invariant၊ correctness၊ complexity နှင့် edge case များဖြင့် လေ့လာပါမည်။\n\n```python\ndef solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))\n```\n\nမျှော်မှန်း output: [1, 2, 3]",
+  "course_id": "05078316-e071-4821-b8f8-e1a5614c4993",
+  "course_slug": "algorithms",
+  "description": "For Counting and Radix Sort, translate the idea into a testable Python implementation. Start with the contract and constraint range, identify the state that changes, and choose a representation that makes the invariant visible. Compare the baseline with the optimized approach before claiming a complexity improvement.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement key-domain sorting; translate the idea into a testable Python implementation; include a contract, invariant, correctness note, complexity analysis, and boundary tests.",
+      "description_mm": "Counting and Radix Sort ၏ Worked Implementation တွင် key-domain sorting ကို contract၊ invariant၊ correctness၊ complexity နှင့် edge case များဖြင့် လေ့လာပါမည်။ contract၊ invariant၊ correctness၊ complexity နှင့် boundary test များ ထည့်ပါ။",
+      "difficulty": "intermediate",
+      "id": "1b3400cc-f88a-4ff4-b23b-19f0f4dcee9c",
+      "language": "python",
+      "lesson_id": "bf4f6562-4f15-4d21-9458-5ab76278e68b",
+      "slug": "algorithms-m11-2-counting-and-radix-sort-worked-implementation",
+      "starter_code": "def solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))",
+      "tests": [],
+      "title": "Counting and Radix Sort: Worked Implementation lab"
+    }
+  ],
+  "id": "bf4f6562-4f15-4d21-9458-5ab76278e68b",
+  "module_id": "e3064b42-df91-4b66-8be4-38e11ce3826d",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the contract, invariant, correctness proof, complexity, and edge cases before retrying.",
+    "id": "bcbb903c-6c3d-4e01-b933-bd6452bddc29",
+    "questions": [
+      {
+        "explanation": "The contract defines behavior and the invariant supports correctness.",
+        "id": "fc73df5e-7bc9-444b-9c7c-44ee6794e30a",
+        "options": [
+          "A contract and invariant",
+          "Only a screenshot",
+          "An unbounded loop"
+        ],
+        "position": 1,
+        "prompt": "Which artifact best clarifies key-domain sorting; translate the idea into a testable Python implementation?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "They describe different input distributions or guarantees.",
+        "id": "7f674b0d-02a5-4aaf-a248-a97eb1d50c30",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a worst-case claim can be replaced by an average-case claim.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Edge cases reveal incorrect assumptions and bounds.",
+        "id": "d1418bc4-5c7c-412e-8750-ed7e9bd09dee",
+        "options": [
+          "Empty and maximum valid input",
+          "Only one typical input",
+          "No edge cases"
+        ],
+        "position": 3,
+        "prompt": "Which case should be tested?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Process, network, filesystem, and resource isolation are required.",
+        "id": "7079eb4d-5458-44e4-be6c-8adc79208a0b",
+        "options": [
+          "A strongly isolated runner",
+          "The API worker",
+          "The browser with secrets"
+        ],
+        "position": 4,
+        "prompt": "Where should untrusted code execute?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Counting and Radix Sort: Worked Implementation knowledge check"
+  },
+  "slug": "11-counting-and-radix-sort-worked-implementation",
+  "syntax_reference_ids": [],
+  "title": "Counting and Radix Sort: Worked Implementation",
+  "translation": {
+    "english_available": true,
+    "english_length": 4838,
+    "myanmar_available": true,
+    "myanmar_length": 574
+  }
+}

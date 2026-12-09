@@ -1,0 +1,112 @@
+{
+  "code_examples": [
+    {
+      "code": "uname -a\nps -eo pid,stat,comm\nfree -h",
+      "description": "Safe example for Kernel and Package Lifecycle; capture actual output in an isolated environment.",
+      "filename": "kernel-and-package-lifecycle.sh",
+      "id": "04bcadc4-979e-448b-ac84-588d61d1796f",
+      "language": "bash",
+      "lesson_id": "b1dad71a-ac9d-410c-81d9-5155d06590bd",
+      "position": 1,
+      "title": "Kernel and Package Lifecycle example"
+    },
+    {
+      "code": "Verify assumptions, platform/version, state transitions, invariants, failure behavior, actual output, and cleanup.",
+      "description": "Safe verification checklist; use a disposable VM or emulator for privileged experiments.",
+      "filename": "verification.txt",
+      "id": "d063c76d-6505-4933-a0db-4cb8c2f26cd8",
+      "language": "text",
+      "lesson_id": "b1dad71a-ac9d-410c-81d9-5155d06590bd",
+      "position": 2,
+      "title": "Kernel and Package Lifecycle verification checklist"
+    }
+  ],
+  "content_en": "Introduction\nKernel and Package Lifecycle develops practical understanding of kernel and package lifecycle within Production Linux Engineering.\n\nLearning objectives\n- Explain the abstraction, state, and ownership model behind kernel and package lifecycle.\n- Trace its kernel or systems boundary and identify a failure mode.\n- Verify behavior with a safe, reproducible observation.\n\nPrerequisites\nComplete the preceding lesson in this module, basic C or command-line work, and safe lab practice.\n\nDetailed theory\nKernel and package lifecycle is a contract between programs, the operating system, and hardware. A professional design names the resource owner, validates inputs at the boundary, preserves invariants, handles partial or failed operations, and emits enough evidence to diagnose a fault. The same concept can be simulated in memory before it is attempted in a disposable VM.\n\nArchitecture explanation\napplication -> API/system call -> kernel subsystem -> resource or device -> observable result\n\nTerminology\n- Boundary: where authority, validation, or trust changes.\n- Invariant: a property that must remain true across transitions.\n- Backpressure: limiting producers when consumers or resources are full.\n\nPractical demonstration (bash)\n```bash\nuname -a\nps -eo pid,stat,comm\nfree -h\n```\n\nExpected output\nThe command output is captured with platform-specific details noted. Exact identifiers and timings vary by platform; record actual output and environment instead of inventing results.\n\nStep-by-step explanation\n1. Define the resource, input, and safety boundary.\n2. Run the smallest deterministic or read-only example.\n3. Trace state, ownership, ordering, and permission checks.\n4. Compare observed behavior with the contract.\n5. Test one failure path and document cleanup.\n\nCommon mistakes\n- Assuming one Linux implementation or scheduler policy is universal.\n- Ignoring partial I/O, races, stale state, permissions, or resource limits.\n- Running privileged or destructive commands on a host OS.\n\nDebugging guidance\nCheck platform/version, arguments, permissions, resource state, logs, and the smallest reproducer. Use sanitizers for C, deterministic traces for simulators, and QEMU/xv6 or a disposable Linux VM for kernel and isolation labs.\n\nSecurity considerations\nDo not execute arbitrary student commands in the API process or modify the student's host operating system. Keep credentials out of code and logs. Use least privilege, bounded inputs, snapshots, and explicit teardown.\n\nExercise\nCreate a small, reviewable experiment for kernel and package lifecycle. Define inputs, state transitions, expected behavior, one failure case, and cleanup. Use a disposable VM/emulator whenever the experiment can affect kernel, storage, device, or namespace state.\n\nHomework\nWrite an evidence report with architecture, assumptions, observed output, one failure case, and a rollback or cleanup plan.\n\nQuiz\nWhich practice makes this lesson trustworthy?\nOptions: validated, observable, isolated experiment; bypassing checks; relying on an unverified guess\nCorrect answer: validated, observable, isolated experiment\nExplanation: Systems results require a defined boundary, evidence, and safe recovery.\n\nKey takeaways\n- Kernel and package lifecycle has a measurable contract and failure behavior.\n- Invariants, least privilege, and bounded resources reduce risk.\n- Reproducible evidence is more useful than an unsupported claim.\n\nNext lesson\nCapacity and On-Call Signals\n\n\nSyntax and command notes\nUse the smallest valid syntax for Kernel and Package Lifecycle; validate arguments, handle errors, and preserve cleanup boundaries.\n\nRelevant algorithms\nTrace Kernel and Package Lifecycle as a state machine. Compare FIFO with a fair or priority policy where applicable, and record queue length, service time, failures, invariants, and cleanup state.\n\nPractical lab\nObjective: verify Kernel and Package Lifecycle in a repeatable lab. Record tool versions, run the smallest example, capture stdout/stderr, vary one input, verify the invariant, then remove temporary state or destroy the VM snapshot. Troubleshoot permissions, limits, logs, and the exact command before changing multiple variables.\n\nBest practices\nPrefer least privilege, deterministic inputs, bounded resources, explicit ownership, reproducible tests, and disposable environments for risky experiments.\n\nAnswer explanation\nThe safe answer defines the boundary, records evidence, preserves invariants, and leaves a recovery path; unsafe alternatives hide failures or create unnecessary risk.",
+  "content_file": "lessons/38-kernel-and-package-lifecycle.json",
+  "content_mm": "Kernel and Package Lifecycle\n\nရည်ရွယ်ချက်\nKernel and Package Lifecycle ကို systems engineering အမြင်ဖြင့် လေ့လာပါမည်။\n\nလေ့ကျင့်ခန်း\nCreate a small, reviewable experiment for kernel and package lifecycle. Define inputs, state transitions, expected behavior, one failure case, and cleanup. Use a disposable VM/emulator whenever the experiment can affect kernel, storage, device, or namespace state.\n\nQuiz\nမှန်ကန်သောနည်းလမ်းမှာ validated၊ observable၊ isolated experiment ဖြစ်သည်။\n\nHost OS ကို မပြုပြင်ဘဲ VM/QEMU/xv6 ထဲတွင်သာ အဆင့်မြင့် lab များ ပြုလုပ်ပါ။\n\nလေ့ကျင့်ခန်းနှင့် Quiz\nInput ကို validate လုပ်ပြီး actual output ကို မှတ်တမ်းတင်ပါ။ အဖြေများကို reviewer စစ်ဆေးပြီးမှ publish လုပ်ပါ။",
+  "course_id": "fb072486-7549-4910-8986-f98211e18baf",
+  "course_slug": "operating-systems",
+  "description": "Kernel and Package Lifecycle — Production Linux Engineering",
+  "duration_minutes": 50,
+  "exercises": [
+    {
+      "description_en": "Create a small, reviewable experiment for kernel and package lifecycle. Define inputs, state transitions, expected behavior, one failure case, and cleanup. Use a disposable VM/emulator whenever the experiment can affect kernel, storage, device, or namespace state.",
+      "description_mm": "Kernel and Package Lifecycle ကို လုံခြုံသော lab ထဲတွင် လေ့ကျင့်ပါ။ Kernel and Package Lifecycle ကို စစ်ဆေးပြီး cleanup လုပ်ပါ။",
+      "difficulty": "intermediate",
+      "id": "fbf6c6c9-36fc-4438-9860-07785fe8ad1d",
+      "language": "bash",
+      "lesson_id": "b1dad71a-ac9d-410c-81d9-5155d06590bd",
+      "slug": "os-kernel-and-package-lifecycle",
+      "starter_code": "",
+      "tests": [],
+      "title": "Kernel and Package Lifecycle lab"
+    }
+  ],
+  "id": "b1dad71a-ac9d-410c-81d9-5155d06590bd",
+  "module_id": "ac510681-a585-43e4-8b5c-001a86854743",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the contract, boundary, and failure behavior before continuing.",
+    "id": "acdb915c-e766-4637-ae18-2adf957ee2ef",
+    "questions": [
+      {
+        "explanation": "The first option is the safe, evidence-based systems approach.",
+        "id": "08d0550e-57fb-4656-8544-1091b6d4199c",
+        "options": [
+          "A validated, observable treatment of kernel and package lifecycle",
+          "Skip validation and trust the input",
+          "Change the host system first"
+        ],
+        "position": 1,
+        "prompt": "Which approach best demonstrates Kernel and Package Lifecycle?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "OS behavior varies by implementation, configuration, and version.",
+        "id": "7ef8aed6-77c0-4826-afc3-2c0ef1f37595",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a single platform observation proves every operating system behaves identically.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Snapshots and isolated environments reduce host impact.",
+        "id": "d84e28db-5c28-4818-acbe-ffcb12aac24c",
+        "options": [
+          "A disposable VM, emulator, or xv6 environment",
+          "The developer's primary host without a snapshot",
+          "An unknown production server"
+        ],
+        "position": 3,
+        "prompt": "Which lab boundary is safest for kernel, driver, or isolation experiments?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Reproducible evidence makes systems results reviewable.",
+        "id": "dc01d0c4-7d74-42f5-b7ec-ee52fdecafd7",
+        "options": [
+          "Inputs, environment, actual output, failure case, and cleanup evidence",
+          "Only an unsupported conclusion",
+          "A secret credential in logs"
+        ],
+        "position": 4,
+        "prompt": "What should a systems experiment record?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Kernel and Package Lifecycle knowledge check"
+  },
+  "slug": "38-kernel-and-package-lifecycle",
+  "syntax_reference_ids": [],
+  "title": "Kernel and Package Lifecycle",
+  "translation": {
+    "english_available": true,
+    "english_length": 4559,
+    "myanmar_available": true,
+    "myanmar_length": 687
+  }
+}

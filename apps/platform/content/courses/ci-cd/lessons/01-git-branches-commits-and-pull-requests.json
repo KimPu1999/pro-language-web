@@ -1,0 +1,89 @@
+{
+  "code_examples": [
+    {
+      "code": "git status\ngit log --oneline -5\n# Run locally; examples are not executed by CodeMaster Academy",
+      "description": "Read-only configuration example. The platform never executes learner workflow or shell content.",
+      "filename": "workflow.yml",
+      "id": "154a3f18-3db5-4be9-a725-96723f4715e3",
+      "language": "yaml",
+      "lesson_id": "5043f4ca-11a5-453a-96d4-dfb1520617c8",
+      "position": 1,
+      "title": "Git Branches, Commits, and Pull Requests — workflow example"
+    }
+  ],
+  "content_en": "Introduction\nGit Branches, Commits, and Pull Requests introduces version history as the input to automation through a theory-first, read-only workflow. CodeMaster Academy displays configuration examples but never executes learner YAML, Bash, Docker, Kubernetes, Terraform, or cloud commands.\n\nLearning objectives\n- Explain version history as the input to automation and its role in a delivery system.\n- Identify inputs, outputs, dependencies, failure behavior, and evidence.\n- Apply least privilege, secret protection, and rollback thinking.\n\nPrerequisites\nBasic programming and Git concepts.\n\nPipeline diagram\nsource -> lint -> test -> build -> security scan -> package -> publish -> staging -> approval -> production -> verify -> rollback\n\nTheory\nAutomation starts with trustworthy source history. Small commits, protected branches, reviewed pull requests, and reproducible tags make failures traceable. Never put credentials in commits; rotate anything exposed and treat history as persistent evidence.\n\nYAML or script example\n```yaml\ngit status\ngit log --oneline -5\n# Run locally; examples are not executed by CodeMaster Academy\n```\nThis is a read-only example. Pin third-party actions to reviewed immutable references for production, and do not place secrets in source control.\n\nLine-by-line explanation\n- The trigger or input starts a bounded workflow.\n- Each job should have a clear dependency and least-privilege permission.\n- Outputs should be traceable artifacts or reviewable logs.\n- A failure must stop or route to an explicit recovery path.\n\nCLI commands\nUse local documentation and a disposable repository for commands. The platform does not execute untrusted scripts or contact external services.\n\nExpected logs/output\nExample only: a successful check reports its status and an artifact identifier; a failed check reports the stage and exit code. No displayed output is live.\n\nHands-on lab\nModel version history as the input to automation using a local README and a simulated pipeline. Record the trigger, stage dependencies, artifact, approval gate, verification signal, and rollback action.\n\nVerification steps\n1. Confirm the workflow is syntactically valid with the relevant official tool locally.\n2. Check permissions and secret references.\n3. Trace one success and one failure path.\n4. Confirm the cleanup and rollback procedure.\n\nTroubleshooting\nRead the first failing stage, preserve logs, verify the working directory and dependency versions, then reproduce locally. Retry only idempotent steps; do not hide a failure with `|| true`.\n\nSecurity considerations\nUse least-privilege runner permissions, OIDC or short-lived credentials, protected environments, pinned dependencies, secret scanning, and redacted logs. Untrusted pull requests must not access privileged secrets.\n\nCost considerations\nHosted runners, artifact storage, registries, cloud services, and observability can incur charges. Review quotas, retention, concurrency, and cloud pricing before enabling a real pipeline.\n\nCleanup instructions\nThis lesson creates no external resource. Remove local containers, temporary artifacts, test credentials, and disposable branches after practice. Never delete shared production resources from a learning exercise.\n\nCommon mistakes\n- Treating a green unit test as proof of production readiness.\n- Giving every job administrator permissions.\n- Running untrusted pull-request code with deployment secrets.\n- Retrying non-idempotent deployment steps without review.\n\nBest practices\nKeep workflows small, observable, reproducible, reviewable, and reversible. Document ownership, artifact provenance, approval policy, and rollback signals.\n\nPractice exercises\n- Easy: label each pipeline stage and its output.\n- Medium: repair a workflow with an excessive permission and missing test dependency.\n- Challenge: design parallel test jobs followed by one protected deployment gate.\n\nQuiz\n1. What should protect production deployment? A policy-based approval and verification gate.\n2. True or false: pipeline simulation is an actual provider run. False.\n3. What should never be committed? Credentials and long-lived secrets.\n\nMini project\nCreate a local pipeline decision record for Git Branches, Commits, and Pull Requests with a diagram, sample configuration, security controls, cost risks, and rollback procedure.\n\nSummary\nYou can now reason about version history as the input to automation as a verifiable delivery system instead of a collection of commands.\n\nNext lesson\nContinue to the next CI/CD foundation.",
+  "content_file": "lessons/01-git-branches-commits-and-pull-requests.json",
+  "content_mm": "Git Branches, Commits, and Pull Requests ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nGit history သည် pipeline အတွက် source of truth ဖြစ်သောကြောင့် commit နှင့် pull request များကို သေချာစွာ review လုပ်ပါ။\n\nPlatform သည် YAML သို့မဟုတ် shell command များကို မ run ပါ။",
+  "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+  "course_slug": "ci-cd",
+  "description": "Automation starts with trustworthy source history. Small commits, protected branches, reviewed pull requests, and reproducible tags make failures traceable. Never put credentials in commits; rotate anything exposed and treat history as persistent evidence.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "5043f4ca-11a5-453a-96d4-dfb1520617c8",
+  "module_id": "33bd9e8e-b82b-4eac-829c-69be53bc873a",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review stage contracts, identity, secrets, evidence, cost, and rollback.",
+    "id": "1b77f026-df46-4f1e-afbd-3511fb693b9a",
+    "questions": [
+      {
+        "explanation": "A stage needs a contract and evidence that can be inspected.",
+        "id": "db706c1a-4e00-484a-bfe8-07bae6de870d",
+        "options": [
+          "Explicit input, output, and evidence",
+          "Only a green icon",
+          "A shared root credential"
+        ],
+        "position": 1,
+        "prompt": "What makes a version history as the input to automation stage reviewable?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The simulator models deterministic state transitions only.",
+        "id": "0025598c-e6f7-4f55-8109-12f319768e40",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a simulated pipeline is an actual provider run.",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Short-lived access reduces exposure and supports auditable trust.",
+        "id": "2c42a12a-9a77-4a6c-9087-f9538a83cd72",
+        "options": [
+          "Short-lived identity or OIDC",
+          "A key committed to YAML",
+          "A shared root password"
+        ],
+        "position": 3,
+        "prompt": "Which credential pattern is preferred for cloud delivery?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Failure handling must be explicit and proportionate.",
+        "id": "a3b2113e-e8e4-4fa1-a676-f3ea0adef135",
+        "options": [
+          "A tested rollback or recovery path",
+          "An ignored error",
+          "An automatic destructive retry"
+        ],
+        "position": 4,
+        "prompt": "What should a failed deployment have?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Git Branches, Commits, and Pull Requests knowledge check"
+  },
+  "slug": "01-git-branches-commits-and-pull-requests",
+  "syntax_reference_ids": [],
+  "title": "Git Branches, Commits, and Pull Requests",
+  "translation": {
+    "english_available": true,
+    "english_length": 4530,
+    "myanmar_available": true,
+    "myanmar_length": 267
+  }
+}

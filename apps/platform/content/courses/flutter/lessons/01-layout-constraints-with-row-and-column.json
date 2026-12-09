@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "Scaffold(\n  body: Padding(\n    padding: const EdgeInsets.all(16),\n    child: Row(\n      children: [\n        Expanded(child: Text('A flexible title')),\n        const SizedBox(width: 12),\n        const Icon(Icons.check),\n      ],\n    ),\n  ),\n)",
+      "description": "Read-only Flutter/Dart example. Run only in your own local project; the Academy does not execute learner code.",
+      "filename": "lib/screens/summary_screen.dart",
+      "id": "4e6e3370-1093-45f9-b5c0-87e3c880bad4",
+      "language": "dart",
+      "lesson_id": "40b4fffd-ad3e-4a43-9681-4a5ddc4f9d79",
+      "position": 1,
+      "title": "Layout Constraints with Row and Column example"
+    }
+  ],
+  "content_en": "Introduction\nLayout Constraints with Row and Column introduces constraints, axes, spacing, and overflow prevention through a production-minded Flutter workflow.\n\nLearning objectives\n- Explain constraints, axes, spacing, and overflow prevention in your own words.\n- Build a small, readable Dart/Flutter example.\n- Identify widget, state, responsive layout, and security boundaries.\n\nPrerequisites\nComplete Module 1 lesson 5 first.\n\nFlutter architecture explanation\nUser interaction → widget tree → state change → rebuild → platform/rendering output\n\nComplete theory\nFlutter layout follows constraints go down, sizes go up, and parents set positions. Row lays children horizontally and Column vertically. Expanded or Flexible shares available space; without it, long content can overflow. Test narrow mobile, tablet, and text-scale configurations instead of assuming one screen size.\n\nStep-by-step Dart example\n1. Create or open the file shown below.\n2. Run it on your own local emulator/device or review the widget tree.\n3. Change one property and observe the expected UI.\n4. Verify narrow layout, dark mode, and accessibility behavior.\n\nFile path and folder structure\n```text\nlib/screens/summary_screen.dart\n```\n\nCode\n```dart\nScaffold(\n  body: Padding(\n    padding: const EdgeInsets.all(16),\n    child: Row(\n      children: [\n        Expanded(child: Text('A flexible title')),\n        const SizedBox(width: 12),\n        const Icon(Icons.check),\n      ],\n    ),\n  ),\n)\n```\n\nCommands\nUse `flutter pub get`, `flutter analyze`, and `flutter test` in your local project. The Academy does not execute learner Flutter/Dart code.\n\nExpected UI/output\nThe example should render a predictable local widget state or print the described value. Verify behavior on a real target rather than treating a browser simulation as Flutter execution.\n\nWidget tree explanation\nThe root widget owns app configuration, screen widgets compose layout, and leaf widgets render text or controls. State should live at the smallest scope that owns the behavior; shared state should use a deliberate architecture.\n\nCommon errors\n- Flutter SDK or device setup is incomplete.\n- A Row/Column overflows at a narrow width.\n- State changes without setState or a chosen state-management solution.\n- Client validation is mistaken for backend authorization.\n\nTroubleshooting\nRun `flutter doctor`, `flutter analyze`, and the smallest relevant test. Inspect the widget tree, check constraints, verify controller lifecycle, and reproduce on a narrow target with larger text.\n\nBest practices\n- Keep screens composable, use theme tokens, dispose controllers, and model loading/error/empty states explicitly.\n- Treat client code as untrusted and keep server-owned permissions on FastAPI.\n- Prefer typed models, secure storage, retries with limits, and tests around state transitions.\n\nSecurity considerations\nNever embed PostgreSQL credentials, Firebase service-account keys, or long-lived secrets in a Flutter client. Use authenticated backend APIs, secure token storage, certificate/platform guidance where appropriate, and server-side authorization.\n\nHands-on exercise\nBuild a row with a title and trailing icon at a narrow width. Fix the overflow using Expanded and verify with larger text settings.\n\nQuiz\nRow ထဲတွင် flexible space ပေးရန် ဘာသုံးနိုင်သနည်း?\nOptions: Expanded | Hardcoded overflow | A database migration\n\nMini project\nBuild a small Learning Welcome screen with a theme, responsive widget tree, one validated form, explicit loading/error states, and a test plan. Document which data must come from a FastAPI backend.\n\nSummary\nYou can now reason about constraints, axes, spacing, and overflow prevention as a widget and application boundary rather than a collection of visual snippets.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nFlutter layout တွင် constraint သည် parent မှ child သို့ ဆင်းပြီး size သည် child မှ parent သို့ တက်သည်။ Row သည် horizontal၊ Column သည် vertical layout ဖြစ်သည်။ Long text အတွက် Expanded/Flexible သုံးပါ။\n\nSafety note\nDo not hide overflow blindly; make important content accessible at small widths and large text sizes.\n",
+  "content_file": "lessons/01-layout-constraints-with-row-and-column.json",
+  "content_mm": "Layout Constraints with Row and Column\n\nFlutter layout တွင် constraint သည် parent မှ child သို့ ဆင်းပြီး size သည် child မှ parent သို့ တက်သည်။ Row သည် horizontal၊ Column သည် vertical layout ဖြစ်သည်။ Long text အတွက် Expanded/Flexible သုံးပါ။\n\nလေ့ကျင့်ခန်း\nBuild a row with a title and trailing icon at a narrow width. Fix the overflow using Expanded and verify with larger text settings.",
+  "course_id": "42c1f71a-63ba-45ac-b306-079275e2fe30",
+  "course_slug": "flutter",
+  "description": "constraints, axes, spacing, and overflow prevention",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "40b4fffd-ad3e-4a43-9681-4a5ddc4f9d79",
+  "module_id": "7500bac4-f63d-4250-9454-85d76812918f",
+  "order_index": 6,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the widget tree and retry after explaining the state and security boundary.",
+    "id": "864480e9-b852-4aa4-8ffc-a3a1bcb6b908",
+    "questions": [
+      {
+        "explanation": "Expanded allocates remaining flex space to a child.",
+        "id": "bfb4feb5-9a75-4019-bb71-2cb9beef3891",
+        "options": [
+          "Expanded",
+          "Hardcoded overflow",
+          "A database migration"
+        ],
+        "position": 1,
+        "prompt": "Row ထဲတွင် flexible space ပေးရန် ဘာသုံးနိုင်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Examples are displayed as read-only learning content.",
+        "id": "74cbc63d-cc46-4f8b-ba05-734d4dc17561",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes student Flutter code on its application host.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Client code is inspectable; sensitive access decisions belong to the backend.",
+        "id": "bce4756e-47dc-4405-9ce9-49a8d3182235",
+        "options": [
+          "Keep secrets out of the client and authorize on the server",
+          "Embed a PostgreSQL password",
+          "Trust client validation alone"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a Flutter application?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Layout Constraints with Row and Column knowledge check"
+  },
+  "slug": "01-layout-constraints-with-row-and-column",
+  "syntax_reference_ids": [],
+  "title": "Layout Constraints with Row and Column",
+  "translation": {
+    "english_available": true,
+    "english_length": 4143,
+    "myanmar_available": true,
+    "myanmar_length": 386
+  }
+}

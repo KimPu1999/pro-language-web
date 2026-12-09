@@ -1,0 +1,92 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, World!\\n\");\n    printf(\"I am learning C.\\n\");\n    return 0;\n}\n",
+      "description": "Expected output:\nHello, World!\nI am learning C.\n\nLine-by-line explanation:\nLine 1 provides the declaration of printf. Line 3 defines main with no parameters and an int return type. Line 4 prints Hello, World! followed by a newline. Line 5 prints the second sentence followed by a newline. Line 6 returns zero, and line 7 closes the function. The two printf calls run in order, which is why the lines appear in the order you wrote them.",
+      "filename": "main.c",
+      "id": "3f79cfec-e593-4050-916c-c2428b42618f",
+      "language": "c",
+      "lesson_id": "eaf352eb-7fd6-46df-9eee-eb2d77b15614",
+      "position": 1,
+      "title": "Writing Your First C Program — complete example"
+    }
+  ],
+  "content_en": "Introduction\nThis lesson is a guided build. You will create a source file, write a complete program, compile it with warnings enabled, run it, and then change it deliberately. The goal is not to memorise a command. The goal is to become comfortable with the edit-compile-run cycle that every C programmer repeats.\n\nLearning objectives\n- Create a C source file with the correct .c extension.\n- Write and explain a complete Hello World program.\n- Compile with -std=c11 -Wall -Wextra -Wpedantic and run the executable.\n- Change a program safely by predicting the output before rebuilding.\n\nPrerequisites\nA working C compiler and a terminal or editor from Module 2. You should have a writable project folder.\n\nDetailed theory\nStart with a folder for your practice work. Keeping every source file in a project folder makes compiler commands short and predictable. Create a file named hello.c. The .c extension tells you and your tools that this is C source, although the compiler ultimately cares about the contents, not the name.\n\nA first program should do one small thing and do it correctly. Write the include, the main function, one printf call, and return 0. Compile it before adding features. If something fails, you then know the problem is in the small program in front of you rather than in a large unfinished experiment.\n\nThe command shown in this course is one command that performs preprocessing, compilation, assembly, and linking. The option -std=c11 asks for the C11 language standard. -Wall and -Wextra turn on useful warnings. -Wpedantic asks the compiler to warn about extensions outside the standard. -o hello chooses the output name. On Windows with GCC, the output is often hello.exe and may be started as hello.exe or ./hello.exe depending on the terminal.\n\nAfter a successful build, run the executable from the same folder. On macOS and Linux, use ./hello. The dot-slash matters because many shells do not search the current directory for commands. On Windows with MSYS2, ./hello.exe is a reliable form. Compare the observed output with the output you predicted. That comparison is the beginning of testing.\n\nVisual explanation\nEdit          Compile                    Run\nhello.c  ->  gcc/clang ... -o hello  ->  ./hello\n   ^                                          |\n   |                                          v\n   +-------- change one thing <--------- compare output\n\nhello.c\n#include <stdio.h>\nint main(void) { printf(\"Hello, World!\\n\"); return 0; }\n\nKey definitions\n- Source file: the .c text file you edit.\n- Build: the process of turning source into an executable.\n- Warning: a diagnostic about suspicious code that may still compile.\n- Exit status: the integer value a program returns to its caller or shell.\n- Working directory: the folder a terminal uses to resolve relative file names.\n\nSyntax example\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, World!\\n\");\n    return 0;\n}\n```\n\nComplete C program — your first complete program\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, World!\\n\");\n    printf(\"I am learning C.\\n\");\n    return 0;\n}\n```\n\nExpected output\n```text\nHello, World!\nI am learning C.\n```\n\nLine-by-line explanation\nLine 1 provides the declaration of printf. Line 3 defines main with no parameters and an int return type. Line 4 prints Hello, World! followed by a newline. Line 5 prints the second sentence followed by a newline. Line 6 returns zero, and line 7 closes the function. The two printf calls run in order, which is why the lines appear in the order you wrote them.\n\nCommon mistakes\n- Saving the file as hello.txt or hello.c.txt and then wondering why the compiler cannot find hello.c.\n- Compiling from a different folder than the one that contains hello.c.\n- Using curly quotes from a word processor instead of straight double quotes.\n- Forgetting a semicolon after the printf statement.\n- Running the source file itself instead of the executable produced by the compiler.\n\nPractice exercises\n1. Compile hello.c into an executable named hello, run it, and write down the exact command that worked on your system.\n   Solution:\n```c\ngcc -std=c11 -Wall -Wextra -Wpedantic hello.c -o hello\n./hello\n```\n   Why it works: The compiler creates hello; the shell then runs that executable from the current folder.\n\n2. Change the first message to Hello, C! and add a third line with your country. Predict the output before compiling.\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, C!\\n\");\n    printf(\"I am learning C.\\n\");\n    printf(\"Country: Myanmar\\n\");\n    return 0;\n}\n```\n   Why it works: Each printf writes one line. The program still has one entry point and one success return value.\n\n3. Remove the newline from the first printf and describe the changed output.\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, World!\");\n    printf(\"I am learning C.\\n\");\n    return 0;\n}\n```\n   Why it works: The two messages join on one line because the first printf no longer moves to a new line.\n\nSummary\nYou created, compiled, ran, and modified a complete C program. You also practised predicting output, which is more valuable than copying a working result.\n\nNext lesson\nLesson 03 explains the syntax rules that decide whether your program is valid C in the first place.\n",
+  "content_file": "lessons/03-writing-your-first-c-program.json",
+  "content_mm": "ပထမဆုံး C program ကို `hello.c` ဖိုင်အဖြစ် သိမ်းပြီး `gcc -std=c11 -Wall -Wextra -Wpedantic hello.c -o hello` ဖြင့် compile လုပ်ပါ။ macOS/Linux တွင် `./hello` ဖြင့် run ပြီး Windows တွင် `./hello.exe` ဖြစ်နိုင်သည်။ `printf` သည် စာသားကို output ထုတ်ပြီး `\\n` သည် နောက်လိုင်းသို့ ရွှေ့သည်။ Program ကို run ပြီးနောက် output နှင့် မိမိကြိုတင်ခန့်မှန်းထားသည့် ရလဒ်ကို နှိုင်းယှဉ်ပါ။ ပြောင်းလဲမှုတစ်ခုကို တစ်ကြိမ်လျှင် တစ်ခုသာ လုပ်ပြီး ပြန် compile လုပ်ခြင်းသည် အမှားရှာရန် အလွယ်ဆုံးနည်းလမ်းဖြစ်သည်။ C keyword များကို မပြောင်းလဲပါ။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "This lesson is a guided build. You will create a source file, write a complete program, compile it with warnings enabled, run it, and then change it deliberately. The goal is not to memorise a command. The goal is to become comfortable with",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "eaf352eb-7fd6-46df-9eee-eb2d77b15614",
+  "module_id": "b8f6bc69-e005-4618-bcce-e97bb4e91c43",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Read each answer explanation, revisit the relevant section, and compile the example again before retrying.",
+    "id": "cfbe87dd-86e8-4318-8bf7-97961bbe20e8",
+    "questions": [
+      {
+        "explanation": "C source files conventionally use the .c extension.",
+        "id": "76f5948e-41f8-4e70-af1e-bb8a5d27d618",
+        "options": [
+          "hello.c",
+          "hello.txt",
+          "hello.exe",
+          "hello.html"
+        ],
+        "position": 1,
+        "prompt": "Which file name is the conventional C source file for this lesson?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The flags choose C11 and enable warnings; -o names the executable.",
+        "id": "eb53c483-e8ec-440c-8727-8da616f32729",
+        "options": [
+          "gcc -std=c11 -Wall -Wextra -Wpedantic hello.c -o hello",
+          "gcc --run hello.c",
+          "gcc hello.c --publish",
+          "run hello.c"
+        ],
+        "position": 2,
+        "prompt": "Which command compiles hello.c into hello with strict C11 warnings?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Each newline moves output to the next line, so the messages occupy separate lines.",
+        "id": "ab4629f1-4525-48df-bdb6-102a4bcac48d",
+        "options": [
+          "They produce two separate output lines",
+          "They always produce one line",
+          "The program fails to compile",
+          "The second call is ignored"
+        ],
+        "position": 3,
+        "prompt": "What happens when two printf calls both end with \\n?",
+        "question_type": "code_output"
+      },
+      {
+        "explanation": "The compiler produces an executable, such as hello, and that executable is what runs.",
+        "id": "b30f9ec0-0d30-4f00-897e-bf563cc7a539",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 4,
+        "prompt": "True or false: you run the hello.c source file directly instead of the compiled executable.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Module 3 review: Writing Your First C Program"
+  },
+  "slug": "03-writing-your-first-c-program",
+  "syntax_reference_ids": [],
+  "title": "Writing Your First C Program",
+  "translation": {
+    "english_available": true,
+    "english_length": 5294,
+    "myanmar_available": true,
+    "myanmar_length": 525
+  }
+}

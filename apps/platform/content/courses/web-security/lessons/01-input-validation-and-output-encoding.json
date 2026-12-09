@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "python -c 'value = \"<script>\"; print(\"validate type, length, and context before output\")'",
+      "description": "Defensive example for an authorized local environment; the Academy does not execute it.",
+      "filename": "python",
+      "id": "64de0cd3-9054-4378-9074-af5b407d58f6",
+      "language": "python",
+      "lesson_id": "439e4cb8-8cdb-4f6a-b990-4855f5c95dae",
+      "position": 1,
+      "title": "Input Validation and Output Encoding example"
+    },
+    {
+      "code": "Verify scope/authorization, trust boundary, root cause, server-side fix, positive/negative/regression tests, safe logs, dependencies, monitoring, and residual risk.",
+      "description": "Defensive web security verification checklist.",
+      "filename": "verification.txt",
+      "id": "f9967589-3c19-433b-bbe4-6578f5043dfd",
+      "language": "text",
+      "lesson_id": "439e4cb8-8cdb-4f6a-b990-4855f5c95dae",
+      "position": 2,
+      "title": "Input Validation and Output Encoding verification"
+    }
+  ],
+  "content_en": "Introduction\nInput Validation and Output Encoding introduces allowlists, canonicalization, context-aware encoding, and safe errors through authorized defensive practice.\n\nLearning objectives\n- Explain allowlists, canonicalization, context-aware encoding, and safe errors and its place in a secure web architecture.\n- Identify trust boundaries, root causes, and safe remediation.\n- Keep all testing inside an authorized local training environment.\n\nPrerequisites\nComplete Module 1 lesson 5 first.\n\nSecurity architecture explanation\nbrowser -> TLS/HTTP boundary -> application/API -> authorization -> data store -> audit and monitoring\n\nDetailed theory\nValidation checks type, length, format, and business constraints at trust boundaries. Encoding must match the output context: HTML, attribute, URL, JavaScript, and SQL are different. Reject unsafe input where appropriate and avoid returning stack traces or secrets.\n\nSafe code and command examples\npython -c 'value = \"<script>\"; print(\"validate type, length, and context before output\")'\n\nExpected results\nUse the local simulator or a disposable training app. Expected output should show the security decision, validation result, or remediation state; do not test public websites.\n\nRoot cause analysis\nDescribe which trust boundary failed, what the attacker-controlled input or identity could influence, why existing controls were insufficient, and which server-side control closes the gap.\n\nSecure implementation\nUse allowlists and context-aware encoding, parameterized database queries, server-side authorization, secure cookies, safe errors, secret managers, dependency updates, and regression tests.\n\nCommon mistakes\n- Treating client-side checks or hidden buttons as authorization.\n- Testing public targets without written permission.\n- Logging passwords, tokens, or sensitive request bodies.\n- Copying exploit payloads without understanding scope and remediation.\n\nTroubleshooting\nConfirm the local app, test account, scope, browser origin, request method, server logs, and expected security policy. Minimize reproduction and remove sensitive evidence before sharing.\n\nBest practices\n- Define scope and rules of engagement before testing.\n- Use least privilege, secure defaults, defense in depth, and threat modeling.\n- Fix root causes and add a regression test after each finding.\n\nPrevention and remediation\nReview the secure code path, validate on the server, authorize the requested object/action, encode output for its context, rotate or revoke secrets, and monitor the outcome.\n\nSecurity and ethics\nThe Academy does not scan external targets, execute arbitrary student code, access host filesystems, or collect credentials. Practice only on local or explicitly authorized environments.\n\nHands-on exercise\nDesign validation for a username and a markdown comment; include safe error responses.\n\nQuiz\nOutput encoding ကို ဘာအတွက် context အလိုက်လုပ်ရသနည်း?\nOptions: Different interpreters parse HTML, URLs, JS, and SQL differently | All contexts share one escaping rule | Encoding replaces authorization\nCorrect answer: Different interpreters parse HTML, URLs, JS, and SQL differently\nExplanation: Context-aware encoding prevents misinterpretation.\n\nMini project\nCreate a local feature threat model, document one safe reproduction, implement a defensive fix, add a regression test, and write a remediation report. Do not target any public system.\n\nSummary\nYou can now approach web security as authorized risk reduction: scope, evidence, root cause, remediation, and verification.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nInput validation သည် type၊ length၊ format နှင့် business constraint ကို စစ်သည်။ Output encoding သည် HTML/URL/JavaScript context အလိုက် ကွာခြားသည်။\n\nSafety note\nExamples are defensive and predefined. Never use them to test systems without explicit authorization.\n",
+  "content_file": "lessons/01-input-validation-and-output-encoding.json",
+  "content_mm": "Input Validation and Output Encoding\n\nInput validation သည် type၊ length၊ format နှင့် business constraint ကို စစ်သည်။ Output encoding သည် HTML/URL/JavaScript context အလိုက် ကွာခြားသည်။\n\nလေ့ကျင့်ခန်း\nDesign validation for a username and a markdown comment; include safe error responses.",
+  "course_id": "2f675a75-782c-4747-9e7a-d0c8b4cc1494",
+  "course_slug": "web-security",
+  "description": "allowlists, canonicalization, context-aware encoding, and safe errors",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "439e4cb8-8cdb-4f6a-b990-4855f5c95dae",
+  "module_id": "c9190612-5bb1-465b-8fd4-68dcfbe8aa8c",
+  "order_index": 6,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review authorization, root cause, remediation, and safe testing boundaries before retrying.",
+    "id": "a87b24f6-c5fc-420a-96eb-3d4d0a34ad35",
+    "questions": [
+      {
+        "explanation": "Context-aware encoding prevents misinterpretation.",
+        "id": "8a1235ad-0afe-4a20-8e0c-bb6b50bea355",
+        "options": [
+          "Different interpreters parse HTML, URLs, JS, and SQL differently",
+          "All contexts share one escaping rule",
+          "Encoding replaces authorization"
+        ],
+        "position": 1,
+        "prompt": "Output encoding ကို ဘာအတွက် context အလိုက်လုပ်ရသနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Practice is limited to local or explicitly authorized environments.",
+        "id": "e03e89c2-a545-4968-9866-e9de26f7334d",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy authorizes testing public websites by default.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Server-side remediation and verification provide durable protection.",
+        "id": "1fab2b3a-c95a-4e4b-9b6e-87e78f5fbbf8",
+        "options": [
+          "Fix the root cause and add a regression test",
+          "Hide the button only",
+          "Publish a credential"
+        ],
+        "position": 3,
+        "prompt": "Which response best closes a web security finding?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Security work needs authorized, scoped, reproducible, and operational evidence.",
+        "id": "c82a5be4-43de-4435-be92-5db62b33d487",
+        "options": [
+          "Authorized scope, threat model, root-cause fix, regression tests, monitoring, and rollback evidence",
+          "Only a scanner screenshot",
+          "A public target list"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional web security release?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Input Validation and Output Encoding knowledge check"
+  },
+  "slug": "01-input-validation-and-output-encoding",
+  "syntax_reference_ids": [],
+  "title": "Input Validation and Output Encoding",
+  "translation": {
+    "english_available": true,
+    "english_length": 3872,
+    "myanmar_available": true,
+    "myanmar_length": 285
+  }
+}

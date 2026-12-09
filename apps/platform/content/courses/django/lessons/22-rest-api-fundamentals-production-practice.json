@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "from django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'operating-and-reviewing-resource-contracts-serializers-status-codes-and-pagination-in-production', 'status': 'ok'})",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "views.py",
+      "id": "2c9d7a64-d130-499b-8bed-2ce4e5d0c637",
+      "language": "python",
+      "lesson_id": "43ba1b17-986d-4fcf-a4b5-792a19a7688d",
+      "position": 1,
+      "title": "REST API Fundamentals: Production Practice — python example"
+    },
+    {
+      "code": "<h1>{{ status }}</h1>\n<!-- Render only escaped, validated context. -->",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "health.html",
+      "id": "535959cd-5def-45f9-ac2d-dd25cc78e1f1",
+      "language": "html",
+      "lesson_id": "43ba1b17-986d-4fcf-a4b5-792a19a7688d",
+      "position": 2,
+      "title": "REST API Fundamentals: Production Practice — html example"
+    }
+  ],
+  "content_en": "# REST API Fundamentals: Production Practice\n\n## Introduction\nThis lesson covers operating and reviewing resource contracts, serializers, status codes, and pagination in production in a production-minded Django application.\n\n## Learning objectives\n- Explain the framework boundary and its trade-offs.\n- Build a small, testable example with explicit validation.\n- Identify authorization, privacy, deployment, and recovery concerns.\n\n## Prerequisites\nComplete the earlier Django modules and use an isolated project with pinned dependencies.\n\n## Detailed theory\nOperating and reviewing resource contracts, serializers, status codes, and pagination in production requires a clear contract between the request, application code, database or external service, and response. Keep server-side decisions authoritative, validate untrusted input, and document failure behavior before adding complexity.\n\n## Code example\n```python\nfrom django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'operating-and-reviewing-resource-contracts-serializers-status-codes-and-pagination-in-production', 'status': 'ok'})\n```\n\n## Expected output\nAn authorized local request returns a small JSON health response with synthetic lesson metadata. This platform does not execute learner code.\n\n## Line-by-line explanation\nThe view receives a request, performs one bounded deterministic operation, and returns a response. In a real application, add authentication and authorization where the resource is protected, then test success and failure paths.\n\n## Practical exercise\nCreate a local Django app for operating and reviewing resource contracts, serializers, status codes, and pagination in production, write a request test, and document its input, output, validation, permission boundary, and cleanup steps.\n\n## Testing and troubleshooting\nRun `python manage.py check` and focused tests first. Inspect the first traceback line in project code, verify settings and URL names, and reproduce one failure at a time.\n\n## Security considerations\nUse CSRF protection, auto-escaping, secure cookies, least privilege, bounded queries, redacted logs, environment-based secrets, and server-side authorization. Never expose credentials or personal data in examples.\n\n## Best practices\nKeep the feature small, make errors deliberate, pin dependencies, add observability, and document rollback or recovery before deployment.\n\n## Summary\nYou can now apply operating and reviewing resource contracts, serializers, status codes, and pagination in production with an explicit Django contract and a reviewable test plan.\n",
+  "content_file": "lessons/22-rest-api-fundamentals-production-practice.json",
+  "content_mm": "REST API Fundamentals: Production Practice ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nresource contracts, serializers, status codes, and pagination အတွက် validation၊ authorization၊ testing နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "Review operating and reviewing resource contracts, serializers, status codes, and pagination in production with a safe Django boundary.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "43ba1b17-986d-4fcf-a4b5-792a19a7688d",
+  "module_id": "f32e979b-26bc-42d2-be7e-5ed089938d69",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review contracts, validation, authorization, testing, and operations.",
+    "id": "df26576e-6b0e-4aab-b6cf-450fe09208ef",
+    "questions": [
+      {
+        "explanation": "A clear contract makes behavior and trust boundaries reviewable.",
+        "id": "8b4e38a0-251f-49d1-ac29-2640f0dc4db9",
+        "options": [
+          "Input, output, validation, and authorization",
+          "Only the button color",
+          "A shared root password"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing operating and reviewing resource contracts, serializers, status codes, and pagination in production?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "0c50e8fc-dbce-40fa-a4da-d6181a1c7a0a",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden UI control is server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "The system check framework catches many configuration problems early.",
+        "id": "006c862a-b102-4008-a2f4-508bc67f7c98",
+        "options": [
+          "python manage.py check",
+          "python manage.py expose-secrets",
+          "python manage.py skip-tests"
+        ],
+        "position": 3,
+        "prompt": "Which command checks a Django project configuration?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "REST API Fundamentals: Production Practice knowledge check"
+  },
+  "slug": "22-rest-api-fundamentals-production-practice",
+  "syntax_reference_ids": [],
+  "title": "REST API Fundamentals: Production Practice",
+  "translation": {
+    "english_available": true,
+    "english_length": 2607,
+    "myanmar_available": true,
+    "myanmar_length": 274
+  }
+}

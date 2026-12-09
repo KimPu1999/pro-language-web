@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "public final class Example2403 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"distributed-transactions-sagas\", \"validation-failure-handling-observability-and-safe-defaults\", true);\n        System.out.println(value);\n    }\n}",
+      "description": "Reviewable Java example. Expected output: Observation[module=distributed-transactions-sagas, focus=validation-failure-handling-observability-and-safe-defaults, safe=true]",
+      "filename": "Example01.java",
+      "id": "7ab67b8d-bca1-4b7e-abf2-e75a5a0919a4",
+      "language": "java",
+      "lesson_id": "60550e0a-3dd3-45fd-9b76-d0f7c39a0833",
+      "position": 1,
+      "title": "Sagas and Compensation: Failure, Security, and Operations complete source"
+    },
+    {
+      "code": "public final class ValidationExample { public static void main(String[] args) { System.out.println(\"validate -> Sagas and Compensation\"); } }",
+      "description": "Reviewable Java example. Expected output: validate -> Sagas and Compensation",
+      "filename": "Example02.java",
+      "id": "0b35a501-ae83-4281-8bc9-44ec328164b3",
+      "language": "java",
+      "lesson_id": "60550e0a-3dd3-45fd-9b76-d0f7c39a0833",
+      "position": 2,
+      "title": "Sagas and Compensation: Failure, Security, and Operations validation"
+    },
+    {
+      "code": "public final class OperationsExample { public static void main(String[] args) { System.out.println(\"metrics=enabled; timeout=bounded; owner=assigned\"); } }",
+      "description": "Reviewable Java example. Expected output: metrics=enabled; timeout=bounded; owner=assigned",
+      "filename": "Example03.java",
+      "id": "c3a7974c-ddb7-4849-b55c-9c6e5889a544",
+      "language": "java",
+      "lesson_id": "60550e0a-3dd3-45fd-9b76-d0f7c39a0833",
+      "position": 3,
+      "title": "Sagas and Compensation: Failure, Security, and Operations operations note"
+    }
+  ],
+  "content_en": "Introduction\nSagas and Compensation: Failure, Security, and Operations introduces distributed transaction alternatives; validation, failure handling, observability, and safe defaults for Java 25 LTS enterprise services.\n\nLearning objectives\n- Explain distributed transaction alternatives; validation, failure handling, observability, and safe defaults and identify its boundary in a backend system.\n- Read and write maintainable Java with explicit failure and security boundaries.\n- Connect the example to tests, observability, and deployment decisions.\n\nPrerequisites\nComplete Module 23 and the previous lesson in this module.\n\nDetailed theory\nStudy validation, failure handling, observability, and safe defaults for Sagas and Compensation. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.\n\nArchitecture explanation\nPlace this responsibility behind a small application boundary. Keep domain decisions independent from HTTP, database drivers, cloud SDKs, and framework annotations where practical. Document the owner, data flow, failure modes, authorization rule, and operational signal before implementation.\n\nJava syntax and example\nrecord Observation(String module, String focus, boolean safe) {}\n\nComplete source code\n```java\npublic final class Example2403 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"distributed-transactions-sagas\", \"validation-failure-handling-observability-and-safe-defaults\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output\nObservation[module=distributed-transactions-sagas, focus=validation-failure-handling-observability-and-safe-defaults, safe=true]\n\nLine-by-line explanation\nThe class provides a runnable entry point. Local variables make the important state visible. The central statement demonstrates the lesson topic, and the final output is deterministic so a learner can compare behavior. In a real service, replace console output with a tested application boundary and structured logs.\n\nCommon mistakes\n- Coupling business rules directly to controllers or framework globals.\n- Retrying non-idempotent writes without an idempotency key.\n- Logging tokens, passwords, private payloads, or stack traces to users.\n- Using dependency versions without checking Java and framework compatibility.\n\nSecurity considerations\nValidate untrusted input, authorize every protected operation, use parameterized SQL, keep secrets outside source control, limit resources, and return redacted errors. Do not execute arbitrary student code inside the API process.\n\nBest practices\nUse constructor injection, immutable values, focused tests, explicit transactions, timeouts, metrics, trace correlation, dependency scanning, and documented Java 25 toolchains.\n\nPractical exercises\n- Easy: reproduce the example and document its boundary.\n- Medium: add validation and a failure test.\n- Advanced: design an adapter, integration test, metric, and security control for the same use case.\n\nQuiz\n1. Which boundary should own authorization? The protected application operation, enforced server-side.\n2. True or false: framework compatibility should be recorded and tested. True.\n3. What makes a retry safer? Idempotency or a reliable idempotency key.\n4. What must not appear in user-facing errors? Secrets, SQL, internal topology, and raw stack traces.\n\nSummary\nYou can now explain distributed transaction alternatives; validation, failure handling, observability, and safe defaults and evaluate its reliability, security, and operational consequences.\n\nNext lesson\nSagas and Compensation: Architecture Workshop\n",
+  "content_file": "lessons/24-sagas-and-compensation-failure-security-and-operations.json",
+  "content_mm": "Sagas and Compensation: Failure, Security, and Operations သည် distributed transaction alternatives; validation, failure handling, observability, and safe defaults ကို Java enterprise backend အတွင်း လေ့လာသည့် reviewable lesson ဖြစ်သည်။\n\nSagas and Compensation ၏ Failure, Security, and Operations ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။\n\nJava example ကို compile/run လုပ်ပြီး validation၊ security၊ failure handling၊ testing နှင့် operational evidence ကို မှတ်တမ်းတင်ပါ။\n\n```java\npublic final class Example2403 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"distributed-transactions-sagas\", \"validation-failure-handling-observability-and-safe-defaults\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output: Observation[module=distributed-transactions-sagas, focus=validation-failure-handling-observability-and-safe-defaults, safe=true]",
+  "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+  "course_slug": "advanced-java",
+  "description": "Study validation, failure handling, observability, and safe defaults for Sagas and Compensation. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement distributed transaction alternatives; validation, failure handling, observability, and safe defaults with a failure case, focused test, and operations note.",
+      "description_mm": "Sagas and Compensation ၏ Failure, Security, and Operations ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။ failure case၊ focused test နှင့် operations note ထည့်ပြီး implement လုပ်ပါ။",
+      "difficulty": "advanced",
+      "id": "98f51dbc-5a2c-4eb3-8f86-2b833399fc14",
+      "language": "java",
+      "lesson_id": "60550e0a-3dd3-45fd-9b76-d0f7c39a0833",
+      "slug": "advanced-java-m24-3-sagas-and-compensation-failure-security-and-operations",
+      "starter_code": "public final class Example2403 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"distributed-transactions-sagas\", \"validation-failure-handling-observability-and-safe-defaults\", true);\n        System.out.println(value);\n    }\n}",
+      "tests": [],
+      "title": "Sagas and Compensation: Failure, Security, and Operations lab"
+    }
+  ],
+  "id": "60550e0a-3dd3-45fd-9b76-d0f7c39a0833",
+  "module_id": "ec0c48d0-a76b-408e-8808-3c463f200d95",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the boundary, failure behavior, security control, and evidence before retrying.",
+    "id": "3f53a388-232b-4ff7-8cb8-56a47994ce57",
+    "questions": [
+      {
+        "explanation": "Explicit boundaries and tests make enterprise behavior reviewable.",
+        "id": "eb587239-4272-4eb5-be6a-041786ce6fd3",
+        "options": [
+          "Documented boundaries and tests",
+          "Global mutable state",
+          "Secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports distributed transaction alternatives; validation, failure handling, observability, and safe defaults?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authentication identifies a caller; authorization checks permission.",
+        "id": "5d61d8cc-fc0d-4fb2-8b93-9f8f255cfe8e",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: authentication and authorization are the same check.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Prepared statements keep values separate from SQL instructions.",
+        "id": "1f65d7e4-dc25-4fa6-96b4-9d5f925850e2",
+        "options": [
+          "Prepared statements",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for user input?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A declared compatibility matrix prevents unreliable builds.",
+        "id": "08740776-c7ab-45dc-be92-c53a969cbede",
+        "options": [
+          "Java and framework compatibility",
+          "Only its logo",
+          "No information"
+        ],
+        "position": 4,
+        "prompt": "What should be verified before using a framework dependency?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Sagas and Compensation: Failure, Security, and Operations assessment"
+  },
+  "slug": "24-sagas-and-compensation-failure-security-and-operations",
+  "syntax_reference_ids": [],
+  "title": "Sagas and Compensation: Failure, Security, and Operations",
+  "translation": {
+    "english_available": true,
+    "english_length": 3747,
+    "myanmar_available": true,
+    "myanmar_length": 1018
+  }
+}

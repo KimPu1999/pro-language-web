@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "export function Welcome({ name }: { name: string }) { return <h1>Welcome, {name}</h1>; }",
+      "description": "Safe Next.js example for an isolated project; the Academy does not execute arbitrary code.",
+      "filename": "tsx",
+      "id": "7fa58232-3366-410f-8636-98c6c35019d0",
+      "language": "tsx",
+      "lesson_id": "1c5595b3-91b7-4f9d-a760-6b3e230bcc1a",
+      "position": 1,
+      "title": "React Components and Composition example"
+    }
+  ],
+  "content_en": "Introduction\nReact Components and Composition introduces props, composition, reusable UI, and rendering responsibilities through an App Router workflow.\n\nLearning objectives\n- Explain props, composition, reusable UI, and rendering responsibilities and its place in a full-stack Next.js application.\n- Choose server/client, route, data, and UI boundaries deliberately.\n- Keep secrets, authorization, and untrusted input on safe server boundaries.\n\nPrerequisites\nComplete Module 1 lesson 1 first.\n\nNext.js architecture explanation\nbrowser -> route segment -> server/client component boundary -> FastAPI/database -> rendered UI\n\nDetailed theory\nComponents are functions that describe UI from inputs. Props should be typed, composition should express structure, and shared components should not own unrelated data fetching. Keep secrets and privileged operations outside browser bundles.\n\nTypeScript/TSX and folder examples\nexport function Welcome({ name }: { name: string }) { return <h1>Welcome, {name}</h1>; }\n\nExpected UI output\nVerify route structure, rendered states, accessible labels, and data boundaries. Exact output depends on the project version and API response; never assume external data is valid without runtime validation.\n\nStep-by-step implementation\n1. Identify the route and layout boundary.\n2. Define a typed data contract and loading/error/empty states.\n3. Keep server-only fetching and credentials on the server.\n4. Add client behavior only where state, events, or browser APIs require it.\n5. Verify authorization, accessibility, and tests.\n\nArchitecture diagram\nbrowser -> Next.js App Router -> server component/route handler -> FastAPI -> PostgreSQL\n\nCommon errors\n- Adding 'use client' to a whole route unnecessarily.\n- Exposing secrets through public environment variables.\n- Trusting client-supplied user IDs or unvalidated JSON.\n- Omitting loading, error, not-found, or empty states.\n\nTroubleshooting\nCheck route segment names, params, server logs, API response shape, serialization boundaries, environment variables, network errors, and the smallest reproducible component. Confirm that the authenticated user is scoped server-side.\n\nBest practices\n- Keep server data access close to server components or route handlers.\n- Use runtime validation, least privilege, secure sessions, and explicit cache/revalidation choices.\n- Prefer accessible semantic HTML, responsive states, tests, and small client boundaries.\n\nSecurity considerations\nThe Academy playground uses predefined examples and simulated output. It does not execute arbitrary student code, access host filesystems, or expose server secrets. Never put database credentials or private API tokens in client bundles.\n\nHands-on exercise\nCreate a typed CourseCard component with title, progress, and an accessible resume action.\n\nQuiz\nComponent props ကို ဘာကြောင့် type လုပ်သင့်သနည်း?\nOptions: Expected inputs နှင့် UI contract ကိုရှင်းလင်းစေရန် | Secrets ကို encrypt လုပ်ရန် | Routing ကိုအလိုအလျောက်ဖန်တီးရန်\nCorrect answer: Expected inputs နှင့် UI contract ကိုရှင်းလင်းစေရန်\nExplanation: Types make component contracts explicit.\n\nMini project\nBuild a small typed course route with a nested layout, server-side data boundary, client search control, loading/error/empty states, and an authorization checklist. Do not execute untrusted code on the Academy host.\n\nSummary\nYou can now reason about props, composition, reusable UI, and rendering responsibilities using explicit App Router, rendering, data, security, and UI boundaries.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nComponent များသည် input အပေါ်မူတည်ပြီး UI ကိုဖော်ပြသည်။ Props ကို type လုပ်ပြီး composition ဖြင့် structure ကိုဖော်ပြပါ။\n\nSafety note\nExamples are predefined educational content. No arbitrary TypeScript/TSX execution is available.\n",
+  "content_file": "lessons/01-react-components-and-composition.json",
+  "content_mm": "React Components and Composition\n\nComponent များသည် input အပေါ်မူတည်ပြီး UI ကိုဖော်ပြသည်။ Props ကို type လုပ်ပြီး composition ဖြင့် structure ကိုဖော်ပြပါ။\n\nလေ့ကျင့်ခန်း\nCreate a typed CourseCard component with title, progress, and an accessible resume action.",
+  "course_id": "2aae0ba2-a7ba-492c-8d46-c3c6437e431a",
+  "course_slug": "next-js",
+  "description": "props, composition, reusable UI, and rendering responsibilities",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "1c5595b3-91b7-4f9d-a760-6b3e230bcc1a",
+  "module_id": "0afe6dfd-bad7-447a-ab4d-3a6f8a7724e3",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review route boundaries, server/client capabilities, authorization, and validation before retrying.",
+    "id": "113e6667-1d25-4428-990e-fa4aa60e5c72",
+    "questions": [
+      {
+        "explanation": "Types make component contracts explicit.",
+        "id": "e80e6814-a7bc-4f7a-a85e-3450f248a4d9",
+        "options": [
+          "Expected inputs နှင့် UI contract ကိုရှင်းလင်းစေရန်",
+          "Secrets ကို encrypt လုပ်ရန်",
+          "Routing ကိုအလိုအလျောက်ဖန်တီးရန်"
+        ],
+        "position": 1,
+        "prompt": "Component props ကို ဘာကြောင့် type လုပ်သင့်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The playground displays predefined examples and simulated output.",
+        "id": "8700f423-a7af-49e0-a9f0-b23fc1fcc107",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes arbitrary student TSX on the production host.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Security boundaries must remain server-side.",
+        "id": "60bfb4d3-3d98-4b3f-a850-921ee45b349d",
+        "options": [
+          "Server-side authorization and keeping secrets out of client bundles",
+          "Trusting a client user ID",
+          "Putting tokens in public environment variables"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a Next.js full-stack route?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "React Components and Composition knowledge check"
+  },
+  "slug": "01-react-components-and-composition",
+  "syntax_reference_ids": [],
+  "title": "React Components and Composition",
+  "translation": {
+    "english_available": true,
+    "english_length": 3817,
+    "myanmar_available": true,
+    "myanmar_length": 259
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "code_examples": [
+    {
+      "code": "stat sample\ndf -T\n# use a disposable directory for writes",
+      "description": "Safe example for Device Drivers and DMA; capture actual output in an isolated environment.",
+      "filename": "device-drivers-and-dma.sh",
+      "id": "a35505ca-7de5-45f7-b1dc-09c5b3624145",
+      "language": "bash",
+      "lesson_id": "1e739d4a-8fb8-4745-9597-2c78a9b753e9",
+      "position": 1,
+      "title": "Device Drivers and DMA example"
+    },
+    {
+      "code": "Verify assumptions, platform/version, state transitions, invariants, failure behavior, actual output, and cleanup.",
+      "description": "Safe verification checklist; use a disposable VM or emulator for privileged experiments.",
+      "filename": "verification.txt",
+      "id": "c1ee3ae9-19bf-4e7e-8e78-e4c5af7e00d4",
+      "language": "text",
+      "lesson_id": "1e739d4a-8fb8-4745-9597-2c78a9b753e9",
+      "position": 2,
+      "title": "Device Drivers and DMA verification checklist"
+    }
+  ],
+  "content_en": "Introduction\nDevice Drivers and DMA develops practical understanding of device drivers and dma within Interrupts and Device I/O.\n\nLearning objectives\n- Explain the abstraction, state, and ownership model behind device drivers and dma.\n- Trace its kernel or systems boundary and identify a failure mode.\n- Verify behavior with a safe, reproducible observation.\n\nPrerequisites\nComplete the preceding lesson in this module, basic C or command-line work, and safe lab practice.\n\nDetailed theory\nDevice drivers and dma is a contract between programs, the operating system, and hardware. A professional design names the resource owner, validates inputs at the boundary, preserves invariants, handles partial or failed operations, and emits enough evidence to diagnose a fault. The same concept can be simulated in memory before it is attempted in a disposable VM.\n\nArchitecture explanation\napplication -> API/system call -> kernel subsystem -> resource or device -> observable result\n\nTerminology\n- Boundary: where authority, validation, or trust changes.\n- Invariant: a property that must remain true across transitions.\n- Backpressure: limiting producers when consumers or resources are full.\n\nPractical demonstration (bash)\n```bash\nstat sample\ndf -T\n# use a disposable directory for writes\n```\n\nExpected output\nMetadata and storage observations are recorded without host mutation. Exact identifiers and timings vary by platform; record actual output and environment instead of inventing results.\n\nStep-by-step explanation\n1. Define the resource, input, and safety boundary.\n2. Run the smallest deterministic or read-only example.\n3. Trace state, ownership, ordering, and permission checks.\n4. Compare observed behavior with the contract.\n5. Test one failure path and document cleanup.\n\nCommon mistakes\n- Assuming one Linux implementation or scheduler policy is universal.\n- Ignoring partial I/O, races, stale state, permissions, or resource limits.\n- Running privileged or destructive commands on a host OS.\n\nDebugging guidance\nCheck platform/version, arguments, permissions, resource state, logs, and the smallest reproducer. Use sanitizers for C, deterministic traces for simulators, and QEMU/xv6 or a disposable Linux VM for kernel and isolation labs.\n\nSecurity considerations\nDo not execute arbitrary student commands in the API process or modify the student's host operating system. Keep credentials out of code and logs. Use least privilege, bounded inputs, snapshots, and explicit teardown.\n\nExercise\nCreate a small, reviewable experiment for device drivers and dma. Define inputs, state transitions, expected behavior, one failure case, and cleanup. Use a disposable VM/emulator whenever the experiment can affect kernel, storage, device, or namespace state.\n\nHomework\nWrite an evidence report with architecture, assumptions, observed output, one failure case, and a rollback or cleanup plan.\n\nQuiz\nWhich practice makes this lesson trustworthy?\nOptions: validated, observable, isolated experiment; bypassing checks; relying on an unverified guess\nCorrect answer: validated, observable, isolated experiment\nExplanation: Systems results require a defined boundary, evidence, and safe recovery.\n\nKey takeaways\n- Device drivers and dma has a measurable contract and failure behavior.\n- Invariants, least privilege, and bounded resources reduce risk.\n- Reproducible evidence is more useful than an unsupported claim.\n\nNext lesson\nBlocking, Polling, and Async I/O\n\n\nSyntax and command notes\nUse the smallest valid syntax for Device Drivers and DMA; validate arguments, handle errors, and preserve cleanup boundaries.\n\nRelevant algorithms\nTrace Device Drivers and DMA as a state machine. Compare FIFO with a fair or priority policy where applicable, and record queue length, service time, failures, invariants, and cleanup state.\n\nPractical lab\nObjective: verify Device Drivers and DMA in a repeatable lab. Record tool versions, run the smallest example, capture stdout/stderr, vary one input, verify the invariant, then remove temporary state or destroy the VM snapshot. Troubleshoot permissions, limits, logs, and the exact command before changing multiple variables.\n\nBest practices\nPrefer least privilege, deterministic inputs, bounded resources, explicit ownership, reproducible tests, and disposable environments for risky experiments.\n\nAnswer explanation\nThe safe answer defines the boundary, records evidence, preserves invariants, and leaves a recovery path; unsafe alternatives hide failures or create unnecessary risk.",
+  "content_file": "lessons/14-device-drivers-and-dma.json",
+  "content_mm": "Device Drivers and DMA\n\nရည်ရွယ်ချက်\nDevice Drivers and DMA ကို systems engineering အမြင်ဖြင့် လေ့လာပါမည်။\n\nလေ့ကျင့်ခန်း\nCreate a small, reviewable experiment for device drivers and dma. Define inputs, state transitions, expected behavior, one failure case, and cleanup. Use a disposable VM/emulator whenever the experiment can affect kernel, storage, device, or namespace state.\n\nQuiz\nမှန်ကန်သောနည်းလမ်းမှာ validated၊ observable၊ isolated experiment ဖြစ်သည်။\n\nHost OS ကို မပြုပြင်ဘဲ VM/QEMU/xv6 ထဲတွင်သာ အဆင့်မြင့် lab များ ပြုလုပ်ပါ။\n\nလေ့ကျင့်ခန်းနှင့် Quiz\nInput ကို validate လုပ်ပြီး actual output ကို မှတ်တမ်းတင်ပါ။ အဖြေများကို reviewer စစ်ဆေးပြီးမှ publish လုပ်ပါ။",
+  "course_id": "fb072486-7549-4910-8986-f98211e18baf",
+  "course_slug": "operating-systems",
+  "description": "Device Drivers and DMA — Interrupts and Device I/O",
+  "duration_minutes": 50,
+  "exercises": [
+    {
+      "description_en": "Create a small, reviewable experiment for device drivers and dma. Define inputs, state transitions, expected behavior, one failure case, and cleanup. Use a disposable VM/emulator whenever the experiment can affect kernel, storage, device, or namespace state.",
+      "description_mm": "Device Drivers and DMA ကို လုံခြုံသော lab ထဲတွင် လေ့ကျင့်ပါ။ Device Drivers and DMA ကို စစ်ဆေးပြီး cleanup လုပ်ပါ။",
+      "difficulty": "intermediate",
+      "id": "f603d39b-36c2-40bd-ba6e-14edcedac69d",
+      "language": "bash",
+      "lesson_id": "1e739d4a-8fb8-4745-9597-2c78a9b753e9",
+      "slug": "os-device-drivers-and-dma",
+      "starter_code": "",
+      "tests": [],
+      "title": "Device Drivers and DMA lab"
+    }
+  ],
+  "id": "1e739d4a-8fb8-4745-9597-2c78a9b753e9",
+  "module_id": "0086d50e-0128-46c9-8c3b-0b9a35cbeb5d",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the contract, boundary, and failure behavior before continuing.",
+    "id": "f6882db2-f49e-47cb-9ff6-739eeeaf9b54",
+    "questions": [
+      {
+        "explanation": "The first option is the safe, evidence-based systems approach.",
+        "id": "e6a19db0-d023-41a5-8e17-9eeee0e7f9d1",
+        "options": [
+          "A validated, observable treatment of device drivers and dma",
+          "Skip validation and trust the input",
+          "Change the host system first"
+        ],
+        "position": 1,
+        "prompt": "Which approach best demonstrates Device Drivers and DMA?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "OS behavior varies by implementation, configuration, and version.",
+        "id": "054a716a-e50b-491b-9e61-59adec7dc701",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a single platform observation proves every operating system behaves identically.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Snapshots and isolated environments reduce host impact.",
+        "id": "8d9d7aaa-e3f3-42e3-94c1-9dc07d13136f",
+        "options": [
+          "A disposable VM, emulator, or xv6 environment",
+          "The developer's primary host without a snapshot",
+          "An unknown production server"
+        ],
+        "position": 3,
+        "prompt": "Which lab boundary is safest for kernel, driver, or isolation experiments?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Reproducible evidence makes systems results reviewable.",
+        "id": "53a8d995-e91e-420a-ba98-e9258c7ee0e1",
+        "options": [
+          "Inputs, environment, actual output, failure case, and cleanup evidence",
+          "Only an unsupported conclusion",
+          "A secret credential in logs"
+        ],
+        "position": 4,
+        "prompt": "What should a systems experiment record?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Device Drivers and DMA knowledge check"
+  },
+  "slug": "14-device-drivers-and-dma",
+  "syntax_reference_ids": [],
+  "title": "Device Drivers and DMA",
+  "translation": {
+    "english_available": true,
+    "english_length": 4527,
+    "myanmar_available": true,
+    "myanmar_length": 669
+  }
+}

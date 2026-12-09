@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "go version\ngo env GOPATH GOMODCACHE\ngofmt -h\ngo test -h",
+      "description": "Read-only Go example. Run locally in an isolated workspace; the Academy does not execute code on its host.",
+      "filename": "terminal",
+      "id": "e8350560-746b-4b7a-a3ba-cd283d5668ad",
+      "language": "bash",
+      "lesson_id": "a2f9786f-95e6-4545-8909-2680c21ce1e1",
+      "position": 1,
+      "title": "Install Go and Verify the Environment example"
+    }
+  ],
+  "content_en": "Introduction\nInstall Go and Verify the Environment introduces version checks, workspace boundaries, and reproducible setup through small, runnable Go examples.\n\nLearning objectives\n- Explain version checks, workspace boundaries, and reproducible setup in your own words.\n- Predict the result before running the example.\n- Identify input, dependency, build, and security boundaries.\n\nPrerequisites\nComplete Module 1 lesson 1 first.\n\nGo architecture explanation\nsource files -> package -> module -> compiler/toolchain -> executable or test\n\nDetailed theory\nInstall Go from the official distribution and verify the version in a disposable workspace. GOPATH and the module cache are environment details, while a project module defines dependencies. Avoid copying binaries or dependencies from untrusted sources.\n\nStep-by-step code and commands\ngo version\ngo env GOPATH GOMODCACHE\ngofmt -h\ngo test -h\n\nFile paths and folder structure\nproject/\n  go.mod\n  main.go\n  internal/\n  tests/\n\nExpected output\nExact output depends on the Go version and local files. Verify the state with the relevant Go command instead of copying unverified output.\n\nCode explanation\nRead each declaration and command, identify its package and scope, then explain how data moves through the program. Keep examples in an isolated workspace.\n\nCommon errors\n- Running commands outside the module root.\n- Mixing package names in one directory.\n- Ignoring returned errors or using an unsafe type conversion.\n- Assuming a successful build proves runtime correctness.\n\nTroubleshooting\nCheck go version, go env, go mod tidy output, package names, compiler errors, and the smallest failing test. Preserve the error context before changing multiple files.\n\nBest practices\n- Format with gofmt, test with go test, inspect dependencies, and keep functions focused.\n- Validate external input and return explicit errors.\n- Keep secrets out of source, examples, logs, and committed configuration.\n\nSecurity considerations\nDo not hardcode credentials, execute untrusted code, or expose filesystem paths in an API response. Use least-privilege configuration and review dependencies.\n\nHands-on exercise\nRecord a fictional setup checklist that includes the Go version, operating system, and module policy.\n\nQuiz\nDependency များအတွက် ဘာကို verify လုပ်သင့်သနည်း?\nOptions: Source, version, and module integrity | A random binary URL | A production secret\nCorrect answer: Source, version, and module integrity\nExplanation: Reproducible builds require known tool and dependency inputs.\n\nMini project\nCreate a small isolated Go package with a README, one focused function, a test, and a clean gofmt/go test workflow. Use placeholder data only.\n\nSummary\nYou can now reason about version checks, workspace boundaries, and reproducible setup as a typed, testable Go program state transition.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nOfficial Go distribution ကို install ပြီး version နှင့် environment ကို verify လုပ်ပါ။ Project module သည် dependency များကို သတ်မှတ်သည်။\n\nSafety note\nThe Academy displays Go examples and does not execute untrusted code on its application host.\n",
+  "content_file": "lessons/01-install-go-and-verify-the-environment.json",
+  "content_mm": "Install Go and Verify the Environment\n\nOfficial Go distribution ကို install ပြီး version နှင့် environment ကို verify လုပ်ပါ။ Project module သည် dependency များကို သတ်မှတ်သည်။\n\nလေ့ကျင့်ခန်း\nRecord a fictional setup checklist that includes the Go version, operating system, and module policy.",
+  "course_id": "42e48473-8424-497e-bbaa-92c39ba0af5a",
+  "course_slug": "go",
+  "description": "version checks, workspace boundaries, and reproducible setup",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "a2f9786f-95e6-4545-8909-2680c21ce1e1",
+  "module_id": "52d23036-a07e-4fcd-ae64-02eaeaf227b8",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the Go state transition and safety boundary before retrying.",
+    "id": "9093aabd-983d-48bc-a29d-fcac2b5385ac",
+    "questions": [
+      {
+        "explanation": "Reproducible builds require known tool and dependency inputs.",
+        "id": "2deaa653-5d0a-4e9d-bc3f-45b1e14bd5e2",
+        "options": [
+          "Source, version, and module integrity",
+          "A random binary URL",
+          "A production secret"
+        ],
+        "position": 1,
+        "prompt": "Dependency များအတွက် ဘာကို verify လုပ်သင့်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Examples are displayed as read-only learning content.",
+        "id": "7234dd61-4e73-49e7-bdd8-8baf8a95ff10",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes arbitrary Go code on its application host.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Tooling, explicit errors, validation, and secret hygiene reduce risk.",
+        "id": "45d8e7ec-9d01-474c-acc3-e0195eece50e",
+        "options": [
+          "Format, test, validate inputs, and keep secrets out of source",
+          "Ignore errors and hardcode tokens",
+          "Run untrusted code in production"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves Go reliability?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Install Go and Verify the Environment knowledge check"
+  },
+  "slug": "01-install-go-and-verify-the-environment",
+  "syntax_reference_ids": [],
+  "title": "Install Go and Verify the Environment",
+  "translation": {
+    "english_available": true,
+    "english_length": 3148,
+    "myanmar_available": true,
+    "myanmar_length": 291
+  }
+}

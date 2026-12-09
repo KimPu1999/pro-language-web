@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Result:\n    value: str\n\nprint(Result('safe Python example'))",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "main.py",
+      "id": "3adac452-7aed-4309-9c07-616ba852dfb3",
+      "language": "python",
+      "lesson_id": "4fb3f93a-d63e-4ff2-ae0b-10d6d4545e54",
+      "position": 1,
+      "title": "Automation & Scripting: Security, performance, and operations — python example"
+    },
+    {
+      "code": "Verify inputs, return types, normal and error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "verification.txt",
+      "id": "ea6b3e0f-4a50-4799-9ee2-b78c6a1b255e",
+      "language": "text",
+      "lesson_id": "4fb3f93a-d63e-4ff2-ae0b-10d6d4545e54",
+      "position": 2,
+      "title": "Automation & Scripting: Security, performance, and operations — text example"
+    }
+  ],
+  "content_en": "Introduction\nAutomation & Scripting: Security, performance, and operations introduces safe inputs, resource use, observability, and deployment concerns for automation & scripting through a deterministic Modern Python 3 example.\n\nLearning objectives\n- Explain safe inputs, resource use, observability, and deployment concerns for automation & scripting in your own words.\n- Write readable Python and predict its behavior.\n- Validate inputs and identify the correct failure boundary.\n\nPrerequisites\nComplete the earlier Python lesson in Module 26.\n\nDetailed theory\nsafe inputs, resource use, observability, and deployment concerns for automation & scripting requires explicit inputs, types, failure handling, tests, and safe resource boundaries. Use the standard library first, isolate dependencies, and keep secrets out of source code. Python's standard library provides strong building blocks, but production code still needs explicit validation, tests, dependency control, and secure handling of files, network data, and credentials.\n\nPython syntax\nfrom typing import TypeVar\nT = TypeVar('T')\n\nCode example\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass Result:\n    value: str\n\nprint(Result('validated Python result'))\n```\n\nExpected output\nRun the example locally with Python 3. The example is deterministic where it prints output; filesystem, network, and browser examples require the matching local environment and should be reviewed before execution.\n\nLine-by-line explanation\nThe imports provide only the APIs used by the example. The declarations establish input or state, the central expression performs one focused operation, and the final statement exposes a result. Read the traceback from the exception type to the source line when behavior differs.\n\nCommon mistakes\n- Mixing tabs and spaces or using a variable before assigning it.\n- Mutating shared data unexpectedly or assuming input has the correct type.\n- Catching every exception and hiding the real failure.\n- Opening files, building SQL, or calling APIs without safe boundaries.\n\nBest practices\nUse four-space indentation, type hints where helpful, context managers for resources, parameterized SQL, explicit exception handling, environment-based configuration, tests, and small functions. Never put private credentials in source code.\n\nPractice exercises\n- Easy: reproduce the example and change one input.\n- Medium: validate a bad input and return a useful error.\n- Challenge: refactor the behavior into a tested function with a type hint.\nHints: identify inputs, transformations, outputs, and failure cases first.\nGuided solution: implement the smallest valid function, test the normal path, test an invalid path, then connect it to files or services.\n\nSummary\nYou can now explain safe inputs, resource use, observability, and deployment concerns for automation & scripting, write modern Python, predict output, and choose safer boundaries for real programs.\n\nNext lesson\nContinue to the next Python lesson.\n\nMyanmar explanation\nPython feature ကို validation၊ testing၊ security နှင့် maintainability အမြင်ဖြင့် လေ့လာပါမည်။\n",
+  "content_file": "lessons/27-automation-scripting-security-performance-and-operations.json",
+  "content_mm": "Automation & Scripting: Security, performance, and operations\n\nAutomation & Scripting အတွက် safe inputs, resource use, observability, and deployment concerns for ကို Python 3 ဖြင့် လေ့လာပါမည်။ Input validation၊ type hints၊ exception handling၊ test နှင့် security boundary များကို ထည့်သွင်းပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic data ဖြင့် function သို့မဟုတ် component တစ်ခုရေးပြီး normal/error path နှစ်မျိုးကို စစ်ဆေးပါ။",
+  "course_id": "53caa9ca-7dbb-41b0-baeb-0741012cd77a",
+  "course_slug": "python",
+  "description": "safe inputs, resource use, observability, and deployment concerns for automation & scripting",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "4fb3f93a-d63e-4ff2-ae0b-10d6d4545e54",
+  "module_id": "13af5d7d-bf14-4af9-b6ff-176728898f32",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Python syntax, validation, testing, security, and operational boundaries.",
+    "id": "975b1462-dd1d-4578-8383-85b740fe07ff",
+    "questions": [
+      {
+        "explanation": "Clear boundaries and validation make Python programs easier to test and maintain.",
+        "id": "8f32b495-69b5-48d8-a0c4-3e6f10879c38",
+        "options": [
+          "Use explicit validation and readable Python",
+          "Catch every error silently",
+          "Put secrets in source code"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports Automation & Scripting?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Indentation defines blocks in Python.",
+        "id": "471d54ce-2aae-4237-aa58-e41d77e752d7",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: indentation is part of Python syntax.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Parameterized queries keep values separate from SQL instructions.",
+        "id": "00aaf871-9915-4031-a72b-71b3307fe616",
+        "options": [
+          "Use parameterized queries",
+          "Build SQL with string concatenation",
+          "Trust every input"
+        ],
+        "position": 3,
+        "prompt": "Which pattern is recommended for database values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Explicit error handling gives users and maintainers useful information.",
+        "id": "f86c40f7-8a4f-4dbc-8123-4e1e0d60d3be",
+        "options": [
+          "Handle them explicitly",
+          "Hide every exception",
+          "Ignore the traceback"
+        ],
+        "position": 4,
+        "prompt": "What should a reliable program do with expected failures?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Automation & Scripting: Security, performance, and operations knowledge check"
+  },
+  "slug": "27-automation-scripting-security-performance-and-operations",
+  "syntax_reference_ids": [],
+  "title": "Automation & Scripting: Security, performance, and operations",
+  "translation": {
+    "english_available": true,
+    "english_length": 3110,
+    "myanmar_available": true,
+    "myanmar_length": 417
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "type Course = { id: string; title: string };\n\nconst course: Course = { id: '1', title: 'TypeScript' };\nconsole.log(course);",
+      "description": "Read-only TypeScript example with local placeholders; hosted arbitrary runtime execution is disabled.",
+      "filename": "main.ts",
+      "id": "96883355-cef1-46cd-9058-c9b869fe9f71",
+      "language": "typescript",
+      "lesson_id": "60f5cfd9-14a2-4d2a-a3fe-9be6a8f6ac01",
+      "position": 1,
+      "title": "Your First Typed Program — typescript example"
+    },
+    {
+      "code": "Verify strict compiler settings, runtime validation, emitted JavaScript, tests, API authorization, dependencies, and performance evidence.",
+      "description": "Read-only TypeScript example with local placeholders; hosted arbitrary runtime execution is disabled.",
+      "filename": "verification.txt",
+      "id": "fd54fbe4-2e9b-4712-929b-1df1d986ab47",
+      "language": "text",
+      "lesson_id": "60f5cfd9-14a2-4d2a-a3fe-9be6a8f6ac01",
+      "position": 2,
+      "title": "Your First Typed Program — text example"
+    }
+  ],
+  "content_en": "Introduction\nYour First Typed Program introduces annotations, inference, and emitted JavaScript with modern TypeScript and JavaScript runtime behavior.\n\nLearning objectives\n- Explain annotations, inference, and emitted JavaScript and distinguish static checks from runtime behavior.\n- Read and write strict TypeScript with useful contracts and safe boundaries.\n- Inspect compiler diagnostics and understand the emitted JavaScript.\n\nPrerequisites\nJavaScript fundamentals and a terminal. JavaScript Programming is recommended.\n\nDetailed theory\nAnnotations describe contracts at boundaries. Inference lets the compiler determine obvious local types, so adding types everywhere is not the goal. The compiler emits JavaScript and removes annotations; type checking and runtime execution are separate steps.\n\nTypeScript syntax\nfunction name(parameter: type): returnType { return value; }\n\nWorking code example\n```typescript\nfunction greet(name: string): string {\n  return `Hello, ${name}`;\n}\nconsole.log(greet(\"CodeMaster\"));\n```\n\nExpected output\nThe program prints the documented deterministic result after compiling and running the emitted JavaScript.\n\nType-checking explanation\nRun `tsc --noEmit` to check types without producing files. A successful type check does not validate network data, user input, or business rules at runtime. Use schemas and tests at those boundaries.\n\nJavaScript transpiled output\nType annotations, interfaces, and type aliases are erased. The emitted JavaScript keeps executable statements and uses the configured target/module settings. Inspect actual compiler output rather than assuming every target emits the same syntax.\n\nLine-by-line explanation\nThe type or signature describes a contract. The implementation performs runtime work. The final statement demonstrates output. Compiler diagnostics should be fixed at the smallest responsible line instead of silenced with an unsafe assertion.\n\nJavaScript vs TypeScript\nJavaScript executes directly in a runtime. TypeScript adds compile-time analysis and emits JavaScript; it cannot enforce types after data crosses a network or JSON boundary.\n\nCommon mistakes\n- Using any or an assertion to hide an unresolved design problem.\n- Assuming a type annotation validates runtime input.\n- Ignoring strictNullChecks or compiler diagnostics.\n- Publishing declarations that do not match the JavaScript implementation.\n\nBest practices\nUse strict mode, infer obvious locals, type public boundaries, prefer unknown over any, validate external data, keep modules small, and test runtime behavior as well as compiler behavior.\n\nPractice exercises\n- Easy: reproduce the example and introduce one intentional type error.\n- Medium: fix it without using any or an unsafe assertion.\n- Challenge: add runtime validation and a behavioral test for invalid input.\nHints: identify what the compiler knows, what the runtime receives, and where validation belongs.\nGuided solution: run the checker first, inspect the error, then add the smallest explicit contract or guard.\n\nQuiz\n1. What does TypeScript emit? JavaScript.\n2. True or false: a type annotation validates JSON at runtime. False.\n3. Which type is safer for unknown input? unknown.\n4. What does strict mode provide? Stronger compile-time checks.\n\nSummary\nYou can now explain annotations, inference, and emitted JavaScript, interpret diagnostics, and separate static guarantees from runtime validation.\n\nNext lesson\nContinue to the next lesson.\n",
+  "content_file": "lessons/01-your-first-typed-program.json",
+  "content_mm": "Your First Typed Program ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nTyped program တွင် parameter နှင့် return type များကို သတ်မှတ်ပြီး compiler က error များကို ကြိုတင်ပြသည်။",
+  "course_id": "d7136c36-9700-4527-a449-75065f542d29",
+  "course_slug": "typescript",
+  "description": "validation, diagnostics, testing, security, and maintenance concerns for introduction to typescript",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "60f5cfd9-14a2-4d2a-a3fe-9be6a8f6ac01",
+  "module_id": "c0a415d9-63c6-4efa-924a-9083ab8c9bd2",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the type-system explanation and retry missed concepts.",
+    "id": "5249ce19-927d-480c-a32d-189eaceb95e8",
+    "questions": [
+      {
+        "explanation": "Professional TypeScript makes compile-time and runtime boundaries visible.",
+        "id": "84c5daa5-31c2-4d76-a7c3-8926d0816b85",
+        "options": [
+          "Static contract, runtime validation, tests, security, owner, and rollback",
+          "Only a successful type-check",
+          "A secret in a public bundle"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping introduction to typescript?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Types are erased; external data needs runtime validation.",
+        "id": "7ea56a93-8656-4c22-87df-9d318cce50f5",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a TypeScript annotation validates arbitrary JSON at runtime.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Static and runtime evidence must work together.",
+        "id": "1de01857-72f9-47b3-8ca4-e9e86fb7acf7",
+        "options": [
+          "Strict checks, unknown at untrusted boundaries, runtime validation, tests, and reviewed dependencies",
+          "Use any everywhere and skip tests",
+          "Ignore compiler diagnostics"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves TypeScript reliability?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Types alone do not validate network data or authorize actions.",
+        "id": "3bad1baf-3375-4542-b6ef-44d5e66e685a",
+        "options": [
+          "Validated input/output schemas, safe errors, authorization, and versioned contracts",
+          "Trust client types and expose secrets",
+          "Assertions without runtime checks"
+        ],
+        "position": 4,
+        "prompt": "What should a typed API boundary include?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Your First Typed Program knowledge check"
+  },
+  "slug": "01-your-first-typed-program",
+  "syntax_reference_ids": [],
+  "title": "Your First Typed Program",
+  "translation": {
+    "english_available": true,
+    "english_length": 3455,
+    "myanmar_available": true,
+    "myanmar_length": 176
+  }
+}

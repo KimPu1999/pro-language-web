@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "def ways(n):\n    table = [0] * (n + 1)\n    table[0] = 1\n    for step in range(1, n + 1):\n        table[step] = table[step - 1]\n        if step >= 2:\n            table[step] += table[step - 2]\n    return table[n]\n\nprint(ways(5))",
+      "description": "Runnable read-only example. Expected output: 8",
+      "filename": "example_1.py",
+      "id": "ddd14f99-ecff-4d2e-b14c-2510feb3eb4a",
+      "language": "python",
+      "lesson_id": "d6ba0b29-8fb6-47d6-8829-1a9d2864af82",
+      "position": 1,
+      "title": "DP State Design: Concept and Contract — primary implementation"
+    },
+    {
+      "code": "values = []\nprint('empty input ->', values)",
+      "description": "Runnable read-only example. Expected output: empty input -> []",
+      "filename": "example_2.py",
+      "id": "9a19430d-0c31-4622-bd8e-b3bbf89d26f7",
+      "language": "python",
+      "lesson_id": "d6ba0b29-8fb6-47d6-8829-1a9d2864af82",
+      "position": 2,
+      "title": "DP State Design: Concept and Contract — edge case"
+    },
+    {
+      "code": "n = 1000\nprint('state transitions are bounded by n =', n)",
+      "description": "Runnable read-only example. Expected output: state transitions are bounded by n = 1000",
+      "filename": "example_3.py",
+      "id": "fa5b7714-b36b-42a9-abb2-3ad42efbf321",
+      "language": "python",
+      "lesson_id": "d6ba0b29-8fb6-47d6-8829-1a9d2864af82",
+      "position": 3,
+      "title": "DP State Design: Concept and Contract — complexity check"
+    }
+  ],
+  "content_en": "Introduction\nDP State Design: Concept and Contract introduces overlapping subproblems; define the input, output, constraints, and invariant through a deterministic algorithm trace.\n\nLearning objectives\n- State the problem, inputs, outputs, constraints, and correctness condition.\n- Write pseudocode and preserve an invariant while implementing overlapping subproblems; define the input, output, constraints, and invariant.\n- Explain correctness, edge cases, and time and space complexity.\n\nPrerequisites\nComplete Module 18 and the preceding lesson in this module.\n\nProblem statement\nGiven a valid input and the stated constraints, apply overlapping subproblems; define the input, output, constraints, and invariant and return a result without changing the contract.\n\nInput and output examples\nInput: [5, 1, 4, 2], target=4\nOutput: a valid index or ordered result.\n\nConstraints\nState input size, ordering, duplicate behavior, numeric range, and whether mutation is allowed before implementation.\n\nComplete theory\nFor DP State Design, define the input, output, constraints, and invariant. Start with the contract and constraint range, identify the state that changes, and choose a representation that makes the invariant visible. Compare the baseline with the optimized approach before claiming a complexity improvement.\n\nPseudocode\n```text\nread input and constraints\ninitialize state and invariant\nrepeat while the search/work condition holds\n  apply one valid transition\nreturn the postcondition\n```\n\nFlowchart\n`start -> validate assumptions -> process one state -> condition? -> next state / return -> end`\n\nInteractive visualization\nUse `/courses/algorithms/visualizer` to step through deterministic search and sorting traces. The visual state represents the actual values and operation counters; it is not a decorative animation.\n\nWorking implementations\n```python\ndef ways(n):\n    table = [0] * (n + 1)\n    table[0] = 1\n    for step in range(1, n + 1):\n        table[step] = table[step - 1]\n        if step >= 2:\n            table[step] += table[step - 2]\n    return table[n]\n\nprint(ways(5))\n```\n\nExpected output\nThe sample produces deterministic output. Run equivalent examples locally with the documented compiler or interpreter; hosted arbitrary execution is disabled.\n\nLine-by-line explanation\nThe input establishes the state, each loop transition reduces or advances the remaining work, and the return value satisfies the postcondition. Check the first, last, empty, duplicate, and already-solved cases.\n\nCorrectness explanation\nThe invariant is true before the first iteration, preserved by every transition, and strong enough at termination to prove the result. If the algorithm uses recursion, prove the base case and that each call moves toward it.\n\nTime complexity\nState best, average, and worst cases separately. Use O notation for growth, identify amortized assumptions, and do not call an average-case bound a guaranteed worst-case bound.\n\nSpace complexity\nReport auxiliary memory separately from input storage, including recursion depth, queues, temporary arrays, and graph metadata.\n\nEdge cases\nEmpty input, one element, duplicate values, already sorted input, reverse order, missing target, maximum constraint, and invalid assumptions must be tested explicitly.\n\nCommon mistakes\n- Applying binary search to unsorted data.\n- Using a loop without a progress or termination argument.\n- Ignoring integer overflow or midpoint calculation in C/C++.\n- Reporting only a typical case and omitting worst-case behavior.\n\nBest practices\nKeep pseudocode and implementation aligned, use bounds checks, test a trusted reference, document stability and mutation, and make complexity assumptions visible.\n\nSecurity considerations\nThe platform displays read-only code. It does not compile or execute arbitrary C/C++/Python/Java in FastAPI workers and does not expose hidden answers in the client bundle.\n\nPractice exercises\n- Easy: trace the algorithm on a three-element input.\n- Medium: add an empty and duplicate case with a written invariant.\n- Challenge: implement the same contract in two supported languages and compare complexity.\nHint: write the postcondition before optimizing.\nGuided solution: formalize -> trace -> implement -> prove -> test -> measure.\n\nQuiz\n1. What should be written before code? Problem contract, constraints, and invariant.\n2. True or false: average-case O(n) is automatically worst-case O(n). False.\n3. What does a correctness proof establish? That the implementation satisfies the stated contract.\n4. What is unsafe without an isolated runner? Executing arbitrary student code.\n\nSummary\nYou can now explain overlapping subproblems; define the input, output, constraints, and invariant, trace its real state transitions, and justify correctness and complexity.\n\nNext lesson\nDP State Design: Worked Implementation\n",
+  "content_file": "lessons/19-dp-state-design-concept-and-contract.json",
+  "content_mm": "DP State Design: Concept and Contract သည် overlapping subproblems; define the input, output, constraints, and invariant ကို algorithm design အဖြစ် လေ့လာသည့် lesson ဖြစ်သည်။\n\nDP State Design ၏ Concept and Contract တွင် overlapping subproblems ကို contract၊ invariant၊ correctness၊ complexity နှင့် edge case များဖြင့် လေ့လာပါမည်။\n\n```python\ndef ways(n):\n    table = [0] * (n + 1)\n    table[0] = 1\n    for step in range(1, n + 1):\n        table[step] = table[step - 1]\n        if step >= 2:\n            table[step] += table[step - 2]\n    return table[n]\n\nprint(ways(5))\n```\n\nမျှော်မှန်း output: 8",
+  "course_id": "05078316-e071-4821-b8f8-e1a5614c4993",
+  "course_slug": "algorithms",
+  "description": "For DP State Design, define the input, output, constraints, and invariant. Start with the contract and constraint range, identify the state that changes, and choose a representation that makes the invariant visible. Compare the baseline with the optimized approach before claiming a complexity improvement.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement overlapping subproblems; define the input, output, constraints, and invariant; include a contract, invariant, correctness note, complexity analysis, and boundary tests.",
+      "description_mm": "DP State Design ၏ Concept and Contract တွင် overlapping subproblems ကို contract၊ invariant၊ correctness၊ complexity နှင့် edge case များဖြင့် လေ့လာပါမည်။ contract၊ invariant၊ correctness၊ complexity နှင့် boundary test များ ထည့်ပါ။",
+      "difficulty": "advanced",
+      "id": "79a414d9-d075-4b9f-b1cc-5d1d0478ba0b",
+      "language": "python",
+      "lesson_id": "d6ba0b29-8fb6-47d6-8829-1a9d2864af82",
+      "slug": "algorithms-m19-1-dp-state-design-concept-and-contract",
+      "starter_code": "def ways(n):\n    table = [0] * (n + 1)\n    table[0] = 1\n    for step in range(1, n + 1):\n        table[step] = table[step - 1]\n        if step >= 2:\n            table[step] += table[step - 2]\n    return table[n]\n\nprint(ways(5))",
+      "tests": [],
+      "title": "DP State Design: Concept and Contract lab"
+    }
+  ],
+  "id": "d6ba0b29-8fb6-47d6-8829-1a9d2864af82",
+  "module_id": "23fdb6ae-9aa8-4179-94e8-d3f46272a326",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the contract, invariant, correctness proof, complexity, and edge cases before retrying.",
+    "id": "208042a4-27b4-4979-b1bc-59993f4f33cc",
+    "questions": [
+      {
+        "explanation": "The contract defines behavior and the invariant supports correctness.",
+        "id": "4f490250-f7c6-42a0-9874-c6e28b67934a",
+        "options": [
+          "A contract and invariant",
+          "Only a screenshot",
+          "An unbounded loop"
+        ],
+        "position": 1,
+        "prompt": "Which artifact best clarifies overlapping subproblems; define the input, output, constraints, and invariant?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "They describe different input distributions or guarantees.",
+        "id": "33ddba1e-b01a-4971-9a8e-361d2d17c6c0",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a worst-case claim can be replaced by an average-case claim.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Edge cases reveal incorrect assumptions and bounds.",
+        "id": "6444647f-bfd2-4470-ac03-6d060020d329",
+        "options": [
+          "Empty and maximum valid input",
+          "Only one typical input",
+          "No edge cases"
+        ],
+        "position": 3,
+        "prompt": "Which case should be tested?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Process, network, filesystem, and resource isolation are required.",
+        "id": "d3f912db-1a36-49b1-b701-a38a6c8de311",
+        "options": [
+          "A strongly isolated runner",
+          "The API worker",
+          "The browser with secrets"
+        ],
+        "position": 4,
+        "prompt": "Where should untrusted code execute?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "DP State Design: Concept and Contract knowledge check"
+  },
+  "slug": "19-dp-state-design-concept-and-contract",
+  "syntax_reference_ids": [],
+  "title": "DP State Design: Concept and Contract",
+  "translation": {
+    "english_available": true,
+    "english_length": 4848,
+    "myanmar_available": true,
+    "myanmar_length": 594
+  }
+}

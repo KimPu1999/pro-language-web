@@ -1,0 +1,76 @@
+{
+  "code_examples": [
+    {
+      "code": "docker run --rm alpine:3.20 uname -a\n# Compare with a VM conceptually",
+      "description": "Read-only Docker example. Run only in a disposable local context; the Academy does not execute Docker commands.",
+      "filename": "docker run --rm alpine:3.20 uname -a",
+      "id": "91179c00-0114-473d-85e2-3ab0babc0d80",
+      "language": "bash",
+      "lesson_id": "7c7103a7-a160-487d-822b-dcb39719da4d",
+      "position": 1,
+      "title": "Containers vs Virtual Machines example"
+    }
+  ],
+  "content_en": "Introduction\nContainers vs Virtual Machines introduces isolation boundaries, images, kernels, and resource trade-offs through a safe, local-first Docker workflow.\n\nLearning objectives\n- Explain isolation boundaries, images, kernels, and resource trade-offs and its operational boundary.\n- Read the commands and predict their effect before running them.\n- Apply least privilege, cleanup, and supply-chain thinking.\n\nPrerequisites\nComplete Module 1 lesson 1 first.\n\nArchitecture diagram\nCLI → Docker API → daemon → image / container / network / volume\nRegistry ↔ image artifact\n\nComplete theory\nA virtual machine contains a guest operating system and virtual hardware, while a container normally shares the host kernel and isolates processes, filesystems, networking, and capabilities. Containers often start faster and use fewer resources, but their boundary is different. Choose isolation based on threat model, workload, compliance, and operational requirements rather than speed alone.\n\nStep-by-step commands\n```bash\ndocker run --rm alpine:3.20 uname -a\n# Compare with a VM conceptually\n```\nThe Academy displays commands as read-only instructional examples. Run them only in your own disposable local Docker context.\n\nExpected output\nThe exact output depends on the installed Docker version and local platform. Verify the stated resource, status, logs, or cleanup result rather than copying an unverified output.\n\nCommand explanation\nRead each command left to right: identify the client action, the selected image or resource, the ports or filesystem effects, and the cleanup boundary. Avoid broad deletion commands until you have inspected ownership.\n\nCommon errors\n- Docker CLI is installed but the daemon is stopped or the wrong context is active.\n- A tag points to a different image than expected because tags can change.\n- The build context includes secrets, .git, virtual environments, or large artifacts.\n- A container exits because its foreground process finished or configuration is invalid.\n\nTroubleshooting\nRun `docker context show`, `docker info`, `docker ps --all`, and `docker logs <name>` in a disposable local context. Read the first useful error, inspect before deleting, and do not expose the Docker socket to untrusted code.\n\nBest practices\n- Use small maintained base images and pin dependencies or digests where reproducibility matters.\n- Add a .dockerignore, run as non-root, log to stdout/stderr, and define health checks for services.\n- Keep one clear process per container and document ports, volumes, environment variables, and cleanup.\n\nSecurity considerations\nNever hardcode secrets, use privileged mode casually, mount the host filesystem, or publish unnecessary ports. Apply least privilege, read-only filesystems and resource limits where appropriate. Image scanning and signing complement, but do not replace, patching and review.\n\nHands-on exercise\nCreate a comparison table with kernel, startup time, image contents, isolation assumptions, and common use cases.\n\nQuiz\nContainer သည် VM နှင့် လုံးဝတူသည်ဟု ယူဆခြင်းသည် မှားသည်။\n\nMini project\nCreate a small README and Dockerfile for a deterministic hello service. Include the folder tree, .dockerignore, build/run commands, expected output, cleanup commands, and a security checklist. Do not run it on the CodeMaster Academy host.\n\nSummary\nYou can now reason about isolation boundaries, images, kernels, and resource trade-offs and verify its effect without treating a Docker command as harmless by default.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nContainer နှင့် VM တို့၏ isolation boundary မတူပါ။ VM တွင် guest OS ပါပြီး container တွင် host kernel ကို share လုပ်တတ်သည်။ Resource သက်သာခြင်းတစ်ခုတည်းဖြင့် architecture ဆုံးဖြတ်ခြင်းမပြုဘဲ security၊ compliance နှင့် workload ကို ထည့်သွင်းစဉ်းစားပါ။\n\nSafety note\nThis comparison is conceptual and does not create a VM or container on the Academy host.\n",
+  "content_file": "lessons/01-containers-vs-virtual-machines.json",
+  "content_mm": "Containers vs Virtual Machines\n\nContainer နှင့် VM တို့၏ isolation boundary မတူပါ။ VM တွင် guest OS ပါပြီး container တွင် host kernel ကို share လုပ်တတ်သည်။ Resource သက်သာခြင်းတစ်ခုတည်းဖြင့် architecture ဆုံးဖြတ်ခြင်းမပြုဘဲ security၊ compliance နှင့် workload ကို ထည့်သွင်းစဉ်းစားပါ။\n\nလေ့ကျင့်ခန်း\nCreate a comparison table with kernel, startup time, image contents, isolation assumptions, and common use cases.",
+  "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+  "course_slug": "docker",
+  "description": "isolation boundaries, images, kernels, and resource trade-offs",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "7c7103a7-a160-487d-822b-dcb39719da4d",
+  "module_id": "2ef5d7e1-7a3c-4d20-9d95-9d25661ff9c9",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanation and retry after identifying the resource and security boundary.",
+    "id": "6f0ded5a-93af-421d-9c2e-f54b99dd1a89",
+    "questions": [
+      {
+        "explanation": "They provide different isolation and operational models.",
+        "id": "858c7a07-cb3e-4275-a997-35068b10750f",
+        "options": [
+          "False",
+          "True"
+        ],
+        "position": 1,
+        "prompt": "Container သည် VM နှင့် လုံးဝတူသည်ဟု ယူဆခြင်းသည် မှားသည်။",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The platform only displays safe instructional examples.",
+        "id": "087a4f9d-8641-4ddd-951c-caf04eb40219",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: Docker commands in this course are executed on the Academy host.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Least privilege and non-root execution reduce blast radius.",
+        "id": "d055bc72-bcb4-4069-867f-993ce8a0464b",
+        "options": [
+          "Run as non-root and minimize privileges",
+          "Mount the host filesystem by default",
+          "Commit credentials into the image"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves container security?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Containers vs Virtual Machines knowledge check"
+  },
+  "slug": "01-containers-vs-virtual-machines",
+  "syntax_reference_ids": [],
+  "title": "Containers vs Virtual Machines",
+  "translation": {
+    "english_available": true,
+    "english_length": 3916,
+    "myanmar_available": true,
+    "myanmar_length": 410
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "import 'package:flutter/material.dart';\n\nclass LearningScreen extends StatelessWidget {\n  const LearningScreen({super.key});\n\n  @override\n  Widget build(BuildContext context) {\n    return const Scaffold(body: Center(child: Text('performance-release-observability-and-recovery-for-provider-changenotifier')));\n  }\n}",
+      "description": "Read-only Flutter/Dart example. Use a disposable local project; the platform does not execute it.",
+      "filename": "main.dart",
+      "id": "400067ac-a7bd-4172-9ce6-b804d713d51a",
+      "language": "dart",
+      "lesson_id": "486ec9bf-32c9-48d4-b1be-28d4463e49c0",
+      "position": 1,
+      "title": "Provider & ChangeNotifier: Production Practice — dart example"
+    },
+    {
+      "code": "name: flutter_learning\nenvironment:\n  sdk: '>=3.0.0 <4.0.0'\ndependencies:\n  flutter:\n    sdk: flutter\n",
+      "description": "Read-only Flutter/Dart example. Use a disposable local project; the platform does not execute it.",
+      "filename": "pubspec.yaml",
+      "id": "795b6e6a-50e4-412c-a028-45015ce75129",
+      "language": "yaml",
+      "lesson_id": "486ec9bf-32c9-48d4-b1be-28d4463e49c0",
+      "position": 2,
+      "title": "Provider & ChangeNotifier: Production Practice — yaml example"
+    }
+  ],
+  "content_en": "# Provider & ChangeNotifier: Production Practice\n\n## Introduction\nThis lesson covers performance, release, observability, and recovery for provider & changenotifier through a production-minded Flutter and Dart workflow.\n\n## Learning objectives\n- Explain the widget, state, platform, API, or release boundary.\n- Build a small typed and testable Flutter example.\n- Identify accessibility, lifecycle, privacy, performance, and security risks.\n\n## Prerequisites\nComplete the earlier Flutter modules and use a disposable project with documented Dart and Flutter SDK versions.\n\n## Widget architecture\nUser interaction -> widget tree -> state change -> rebuild -> platform/rendering output\n\n## Detailed theory\nThis lesson applies performance, release, observability, and recovery for provider & changenotifier. Keep widgets composable, state at the smallest owning scope, and platform or API boundaries explicit. Test narrow layouts, text scaling, loading/error/empty states, lifecycle cleanup, and server-side authorization. Never place private service credentials in a client app.\n\n## Dart/Flutter example\n```dart\nimport 'package:flutter/material.dart';\n\nclass LearningScreen extends StatelessWidget {\n  const LearningScreen({super.key});\n\n  @override\n  Widget build(BuildContext context) {\n    return const Scaffold(body: Center(child: Text('performance-release-observability-and-recovery-for-provider-changenotifier')));\n  }\n}\n```\n\n## Project configuration example\n```yaml\nname: flutter_learning\nenvironment:\n  sdk: '>=3.0.0 <4.0.0'\ndependencies:\n  flutter:\n    sdk: flutter\n\n```\n\n## Expected output\nA local target renders a predictable widget or accepts the documented configuration. CodeMaster Academy displays examples and never executes learner Flutter/Dart code.\n\n## Line-by-line explanation\nThe widget declares immutable configuration, builds a small tree, and leaves data, permissions, and sensitive decisions to explicit application boundaries. A production feature must model loading, success, empty, and error states and test lifecycle behavior.\n\n## Troubleshooting\nRun `flutter doctor`, `flutter analyze`, and the smallest relevant `flutter test`. Check SDK constraints, widget constraints, controller disposal, platform permissions, and the first useful diagnostic.\n\n## Accessibility and responsive behavior\nTest keyboard or platform focus, semantic labels, contrast, large text, narrow widths, dark mode, reduced motion, and screen-reader output. Do not hide important content to silence overflow warnings.\n\n## Security considerations\nNever embed PostgreSQL credentials, Firebase service-account keys, or long-lived secrets in a Flutter client. Use authenticated backend APIs, secure token storage, server-side authorization, minimal permissions, and redacted diagnostics.\n\n## Practice exercise\nCreate a local Flutter feature for performance, release, observability, and recovery for provider & changenotifier. Define its state model, loading/error/empty states, accessibility checks, one widget or integration test, and cleanup or rollback behavior.\n\n## Common mistakes\n- Treating client validation or hidden controls as authorization.\n- Retaining BuildContext or controllers beyond their lifecycle.\n- Ignoring text scaling, narrow layouts, or platform permission failures.\n- Rebuilding a large subtree or making blocking work on the UI isolate.\n\n## Best practices\nUse immutable models, a deliberate state-management boundary, typed API clients, theme tokens, lifecycle cleanup, bounded retries, tests, and reproducible release configuration.\n\n## Summary\nYou can now apply performance, release, observability, and recovery for provider & changenotifier as a testable, accessible Flutter application boundary.\n",
+  "content_file": "lessons/15-provider-changenotifier-production-practice.json",
+  "content_mm": "Provider & ChangeNotifier: Production Practice ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nprovider & changenotifier အတွက် widget၊ state၊ accessibility၊ security နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။",
+  "course_id": "42c1f71a-63ba-45ac-b306-079275e2fe30",
+  "course_slug": "flutter",
+  "description": "This lesson applies performance, release, observability, and recovery for provider & changenotifier. Keep widgets composable, state at the smallest owning scope, and platform or API boundaries explicit. Test narrow layouts, text scaling, loading/error/empty states, lifecycle cleanup, and server-side authorization. Never place private service credentials in a client app.",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "486ec9bf-32c9-48d4-b1be-28d4463e49c0",
+  "module_id": "7957262b-c5e1-4e69-ab4d-127232e03adb",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review widget structure, state, accessibility, lifecycle, security, and release behavior.",
+    "id": "a2dd3166-b3f6-4410-8caa-4c882f6518bb",
+    "questions": [
+      {
+        "explanation": "Flutter features are safer when behavior and trust boundaries are reviewable.",
+        "id": "2a317b79-52ee-486a-8106-89013ce6cb02",
+        "options": [
+          "State, lifecycle, accessibility, and security boundaries",
+          "Only a color value",
+          "A database password in the app"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing performance, release, observability, and recovery for provider & changenotifier?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The backend must validate and authorize independently of the client.",
+        "id": "0e8bee81-e5b4-474f-b3b1-dceffe5d4c64",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: client-side validation replaces backend authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Real devices and accessibility settings expose behavior a single screen cannot show.",
+        "id": "e42b083b-4958-47f6-92d9-4bd24df64775",
+        "options": [
+          "Test loading/error states and large text layouts",
+          "Ignore overflow warnings",
+          "Retain every controller forever"
+        ],
+        "position": 3,
+        "prompt": "Which practice supports reliable Flutter UI?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Provider & ChangeNotifier: Production Practice knowledge check"
+  },
+  "slug": "15-provider-changenotifier-production-practice",
+  "syntax_reference_ids": [],
+  "title": "Provider & ChangeNotifier: Production Practice",
+  "translation": {
+    "english_available": true,
+    "english_length": 3720,
+    "myanmar_available": true,
+    "myanmar_length": 246
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "<?php\ndeclare(strict_types=1);\necho htmlspecialchars('safe PHP example', ENT_QUOTES, 'UTF-8');",
+      "description": "Safe PHP 8.x example with synthetic data and placeholders; arbitrary PHP execution is disabled.",
+      "filename": "index.php",
+      "id": "f1a878e4-e909-4e55-b29b-f02b9bef5ee9",
+      "language": "php",
+      "lesson_id": "8cf4cab3-e894-44e5-a200-f81651b4208f",
+      "position": 1,
+      "title": "Operators & Expressions: Guided implementation — php example"
+    },
+    {
+      "code": "Verify input validation, output context, response status, authorization, tests, and cleanup.",
+      "description": "Safe PHP 8.x example with synthetic data and placeholders; arbitrary PHP execution is disabled.",
+      "filename": "verification.txt",
+      "id": "1c56cf3c-de46-4dad-9699-821b2c518fa7",
+      "language": "text",
+      "lesson_id": "8cf4cab3-e894-44e5-a200-f81651b4208f",
+      "position": 2,
+      "title": "Operators & Expressions: Guided implementation — text example"
+    }
+  ],
+  "content_en": "Introduction\nOperators & Expressions: Guided implementation introduces a typed implementation with validation and explicit failure handling for operators & expressions with Modern PHP 8.x.\n\nLearning objectives\n- Explain a typed implementation with validation and explicit failure handling for operators & expressions and identify the relevant request, application, or persistence boundary.\n- Read and write PHP with strict types, safe output, and explicit failure handling.\n- Connect the example to authentication, database, testing, and deployment concerns.\n\nPrerequisites\nComplete the preceding PHP lesson.\n\nDetailed theory\na typed implementation with validation and explicit failure handling for operators & expressions requires explicit contracts, validation, safe output, and a tested failure path. Safe calculations should stay behind a server-side boundary and use least privilege where data or identity is involved.\n\nPHP syntax\ndeclare(strict_types=1);\nfunction handle(string $value): string { }\n\nWorking code example\n```php\n<?php\ndeclare(strict_types=1);\n\n$value = filter_input(INPUT_GET, 'value', FILTER_DEFAULT);\nif (!is_string($value)) {\n    http_response_code(400);\n    exit('Invalid input');\n}\necho htmlspecialchars($value, ENT_QUOTES, 'UTF-8');\n```\n\nExpected output\nRun the example with a supported PHP 8.x CLI or within the documented local web environment. The output is deterministic for the shown input.\n\nLine-by-line explanation\nThe PHP tag begins executable source. Declarations establish strict contracts and variables hold validated values. The central statement performs one focused operation; output should be escaped for its actual context. Read the first PHP diagnostic before changing other lines.\n\nCommon mistakes\n- Trusting request data, file names, or database values without validation.\n- Printing user data into HTML without context-aware escaping.\n- Building SQL with string concatenation instead of prepared statements.\n- Storing passwords, tokens, or connection strings in source code.\n- Using deprecated framework or WordPress APIs without checking current guidance.\n\nBest practices\nUse strict_types, typed parameters and returns, password_hash/password_verify, prepared statements, CSRF protection, secure session flags, Composer lock files, dependency updates, tests, structured logs, and least-privilege database accounts.\n\nSecurity considerations\nNever execute untrusted PHP in the API process. Isolate runtime execution, disable network by default, restrict filesystem and process access, cap resources, rate-limit requests, and destroy execution environments after each run. Escape output for HTML and authorize every state-changing operation.\n\nPractice exercises\n- Easy: reproduce the example and change one validated input.\n- Medium: add an error path and a focused function with a return type.\n- Challenge: add a test, prepared SQL boundary, or authorization rule appropriate to the topic.\nHints: classify input as trusted or untrusted, identify its output context, and write the failure case first.\nGuided solution: make the smallest valid script, run it locally, then add validation and a test.\n\nQuiz\n1. Which API should protect HTML output? htmlspecialchars with the correct context.\n2. True or false: PHP configuration alone is a sufficient sandbox for arbitrary code. False.\n3. Which SQL technique is recommended? Prepared statements.\n4. What must authorization check? Whether the identified user may perform the operation.\n\nSummary\nYou can now explain a typed implementation with validation and explicit failure handling for operators & expressions, write safer PHP 8.x, and identify the boundary that needs validation or authorization.\n\nNext lesson\nContinue to the next PHP lesson.\n",
+  "content_file": "lessons/05-operators-expressions-guided-implementation.json",
+  "content_mm": "Operators & Expressions: Guided implementation\n\nOperators & Expressions အတွက် a typed implementation with validation and explicit failure handling for ကို Modern PHP 8.x ဖြင့် လေ့လာပါမည်။ Strict types၊ input validation၊ safe output၊ prepared statement နှင့် authorization ကို သင့်တော်သလို အသုံးပြုပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic data ဖြင့် feature တစ်ခုရေးပြီး success/error path၊ test နှင့် security boundary ကို မှတ်တမ်းတင်ပါ။",
+  "course_id": "faa6961d-6c02-49dd-8312-cd478a300f0f",
+  "course_slug": "php",
+  "description": "a typed implementation with validation and explicit failure handling for operators & expressions",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "8cf4cab3-e894-44e5-a200-f81651b4208f",
+  "module_id": "2587574f-18f0-478e-9e83-96d81cddf131",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review strict types, validation, safe output, database boundaries, testing, and authorization.",
+    "id": "d2dc7654-ef43-4b21-a2f6-bcd1dc320acf",
+    "questions": [
+      {
+        "explanation": "Typed contracts and validation make PHP behavior easier to review.",
+        "id": "f4405842-43e6-4f7a-9dfa-d810ba62f754",
+        "options": [
+          "Strict contracts and validated boundaries",
+          "Trusting every request",
+          "Secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports safe calculations?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Output escaping must match the destination context.",
+        "id": "8cc92cf8-bfc3-4502-8394-afa28269dc77",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: htmlspecialchars is useful when placing untrusted text into HTML.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Prepared statements separate SQL instructions from values.",
+        "id": "cabb7d98-7958-4535-a7bd-e35a0d49c87b",
+        "options": [
+          "Prepared statements",
+          "SQL concatenation",
+          "Ignoring input"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "PHP configuration flags alone are not a sufficient security boundary.",
+        "id": "356a2bc4-1405-43b2-b53c-6fdedf544241",
+        "options": [
+          "Use a strongly isolated sandbox",
+          "Run it in FastAPI",
+          "Disable all validation"
+        ],
+        "position": 4,
+        "prompt": "What should be done before running arbitrary PHP?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Operators & Expressions: Guided implementation knowledge check"
+  },
+  "slug": "05-operators-expressions-guided-implementation",
+  "syntax_reference_ids": [],
+  "title": "Operators & Expressions: Guided implementation",
+  "translation": {
+    "english_available": true,
+    "english_length": 3735,
+    "myanmar_available": true,
+    "myanmar_length": 431
+  }
+}

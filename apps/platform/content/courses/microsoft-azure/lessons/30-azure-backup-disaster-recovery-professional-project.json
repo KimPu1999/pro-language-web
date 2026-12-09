@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "az monitor activity-log list --resource-group learn-rg\n# Define health signals, alert thresholds, retention, and recovery evidence",
+      "description": "Safe Azure example with placeholders. Review scope, identity, cost, and cleanup; the Academy does not execute it.",
+      "filename": "azure-workflow.azcli",
+      "id": "540fae09-826d-4570-b75f-a3a72c19528a",
+      "language": "azure-cli",
+      "lesson_id": "3ed03ab6-cce0-4994-a145-7558cf161af9",
+      "position": 1,
+      "title": "Azure Backup & Disaster Recovery: Professional project — azure-cli example"
+    },
+    {
+      "code": "[azure-training]\n\tenvironment = disposable-lab\n\tpolicy = inspect-approve-verify\n\tidentity = managed-or-least-privilege",
+      "description": "Safe Azure example with placeholders. Review scope, identity, cost, and cleanup; the Academy does not execute it.",
+      "filename": "azure-lab.ini",
+      "id": "f7c6242e-477e-49f6-ae00-525f40a30a18",
+      "language": "ini",
+      "lesson_id": "3ed03ab6-cce0-4994-a145-7558cf161af9",
+      "position": 2,
+      "title": "Azure Backup & Disaster Recovery: Professional project — ini example"
+    }
+  ],
+  "content_en": "Introduction\nAzure Backup & Disaster Recovery: Professional project develops a portfolio-ready Azure cloud or DevOps project applying azure backup & disaster recovery through safe, review-first Azure administration.\n\nLearning objectives\n- Explain the Azure service, resource, identity, network, cost, or delivery boundary involved.\n- Inspect scope and evidence before creating, changing, or deleting cloud state.\n- Design a workflow with least privilege, monitoring, governance, and recovery.\n\nPrerequisites\nComplete Module 1 and the earlier Azure lessons. Use the local educational simulator or a disposable, approved subscription with budget and expiry controls.\n\nCore model\ntenant -> subscription -> resource group -> resource -> identity/policy/network dependencies -> logs/metrics -> recovery\n\nDetailed theory\nAzure administration is scoped state management. Resources have dependencies, identities, policies, regions, quotas, lifecycle, and cost. A successful deployment or healthy portal blade proves only a configured condition. Verify authorization, service health, network exposure, billing impact, data protection, and rollback evidence separately.\n\nStep-by-step workflow\n1. Confirm tenant, subscription, resource group, region, identity, policy, and approved change scope.\n2. Inspect current resources, tags, activity history, dependencies, quotas, security alerts, and estimated cost.\n3. Prepare a least-privilege, versioned change using Bicep, Terraform, CLI, or a reviewed portal action.\n4. Run what-if or a dry-run where available, review the plan, then apply only with approved access.\n5. Verify health, logs, metrics, data protection, cost signals, and a tested recovery path.\n\nAzure CLI or IaC example\n```bash\naz monitor activity-log list --resource-group learn-rg\n# Define health signals, alert thresholds, retention, and recovery evidence\n```\n\nConfiguration example\n```ini\n[azure-training]\n\tenvironment = disposable-lab\n\tpolicy = inspect-approve-verify\n\tidentity = managed-or-least-privilege\n```\n\nExpected result\nYou should be able to explain which Azure resource changed, under which subscription and identity, what evidence supports success, what it costs, and how to recover. The Academy simulator never connects to a real Azure account or creates billable resources.\n\nTroubleshooting\nCheck `az account show`, subscription context, resource group, region support, RBAC, policy, quota, activity history, deployment output, service health, logs, and billing scope. Preserve evidence before changing shared infrastructure.\n\nSecurity and cost considerations\nUse managed identities, least-privilege RBAC, private connectivity where appropriate, Key Vault or an approved secret manager, encryption, policy, budgets, tags, expiry, and cleanup. Never expose tokens, passwords, signing keys, or customer data.\n\nPractice exercise\nDesign a disposable azure backup & disaster recovery workflow with a scope statement, architecture diagram, pre-change evidence, what-if or review step, health check, cost guard, monitoring signal, and rollback plan. Use placeholders only.\n\nCommon mistakes\n- Operating in the wrong tenant, subscription, region, resource group, or identity.\n- Creating public endpoints or broad RBAC assignments without a reviewed need.\n- Assuming a service, region, SKU, or quota is available or permanently free.\n- Applying infrastructure changes without a plan, approval, health check, or cleanup record.\n\nBest practices\nUse versioned IaC, policy-as-code, managed identities, protected deployments, private-by-default networking, budgets, observability, backups, change records, and explicit ownership.\n\nSummary\nYou can now apply professional project to azure backup & disaster recovery as a governed Azure state transition with evidence, cost awareness, and recovery.\n",
+  "content_file": "lessons/30-azure-backup-disaster-recovery-professional-project.json",
+  "content_mm": "Azure Backup & Disaster Recovery: Professional project ကို Azure cloud workflow နှင့်အတူ လေ့လာနိုင်ပါသည်။ a portfolio-ready Azure cloud or DevOps project applying azure backup & disaster recovery ကို subscription၊ identity၊ RBAC၊ network၊ cost၊ monitoring နှင့် recovery boundary များဖြင့် နားလည်ပါမည်။ Academy သည် real Azure resource မဖန်တီးပါ။",
+  "course_id": "95d5bf28-2d32-4255-bd54-f5bd95dda05d",
+  "course_slug": "microsoft-azure",
+  "description": "a portfolio-ready Azure cloud or DevOps project applying azure backup & disaster recovery",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "3ed03ab6-cce0-4994-a145-7558cf161af9",
+  "module_id": "df47b295-f4ab-450c-85ac-2df030fea52b",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Azure scope, identity, security, cost, governance, and recovery.",
+    "id": "6d9b09fb-ea87-4c3c-b1a7-7f6c4c6aa612",
+    "questions": [
+      {
+        "explanation": "Cloud changes are safe only when ownership and recovery are visible.",
+        "id": "665793c1-d0ea-4c81-8268-dd65412331ae",
+        "options": [
+          "Tenant, subscription, identity, scope, cost, evidence, and recovery",
+          "Only the portal color",
+          "A token in a script"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before applying professional project?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Deployment success does not replace security review, monitoring, governance, or cost controls.",
+        "id": "e8f29f1c-d5ab-4373-8bed-c11a87fd062c",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful Azure deployment proves that the architecture is secure and cost-safe.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Scoped identities reduce accidental and credential exposure risk.",
+        "id": "13f5a942-3e88-4856-a7ae-bad9187f06bd",
+        "options": [
+          "Least-privilege RBAC and managed identities",
+          "Broad Owner access for every user",
+          "Secrets in source control"
+        ],
+        "position": 3,
+        "prompt": "Which Azure security practice is recommended?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Lifecycle and cost controls belong in the lab design.",
+        "id": "e6bea9e7-46c6-4e8d-99f0-383f29c74d38",
+        "options": [
+          "Budget, expiry, tags, verification, and cleanup",
+          "Unlimited resources without monitoring",
+          "A shared production subscription"
+        ],
+        "position": 4,
+        "prompt": "What should a disposable lab include?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Azure Backup & Disaster Recovery: Professional project knowledge check"
+  },
+  "slug": "30-azure-backup-disaster-recovery-professional-project",
+  "syntax_reference_ids": [],
+  "title": "Azure Backup & Disaster Recovery: Professional project",
+  "translation": {
+    "english_available": true,
+    "english_length": 3799,
+    "myanmar_available": true,
+    "myanmar_length": 345
+  }
+}

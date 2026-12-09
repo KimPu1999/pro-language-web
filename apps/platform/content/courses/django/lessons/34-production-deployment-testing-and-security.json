@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "from django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'testing-validation-and-security-for-asgi-wsgi-static-assets-database-safety-and-release-checks', 'status': 'ok'})",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "views.py",
+      "id": "8d32c2a6-00bc-4afc-a3c6-cde886558705",
+      "language": "python",
+      "lesson_id": "7f4242f4-5cdd-480d-94be-b768bffbf7e7",
+      "position": 1,
+      "title": "Production Deployment: Testing and Security — python example"
+    },
+    {
+      "code": "<h1>{{ status }}</h1>\n<!-- Render only escaped, validated context. -->",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "health.html",
+      "id": "2595ada6-a87d-4e00-98dc-93d4c0e0622e",
+      "language": "html",
+      "lesson_id": "7f4242f4-5cdd-480d-94be-b768bffbf7e7",
+      "position": 2,
+      "title": "Production Deployment: Testing and Security — html example"
+    }
+  ],
+  "content_en": "# Production Deployment: Testing and Security\n\n## Introduction\nThis lesson covers testing, validation, and security for ASGI/WSGI, static assets, database safety, and release checks in a production-minded Django application.\n\n## Learning objectives\n- Explain the framework boundary and its trade-offs.\n- Build a small, testable example with explicit validation.\n- Identify authorization, privacy, deployment, and recovery concerns.\n\n## Prerequisites\nComplete the earlier Django modules and use an isolated project with pinned dependencies.\n\n## Detailed theory\nTesting, validation, and security for asgi/wsgi, static assets, database safety, and release checks requires a clear contract between the request, application code, database or external service, and response. Keep server-side decisions authoritative, validate untrusted input, and document failure behavior before adding complexity.\n\n## Code example\n```python\nfrom django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'testing-validation-and-security-for-asgi-wsgi-static-assets-database-safety-and-release-checks', 'status': 'ok'})\n```\n\n## Expected output\nAn authorized local request returns a small JSON health response with synthetic lesson metadata. This platform does not execute learner code.\n\n## Line-by-line explanation\nThe view receives a request, performs one bounded deterministic operation, and returns a response. In a real application, add authentication and authorization where the resource is protected, then test success and failure paths.\n\n## Practical exercise\nCreate a local Django app for testing, validation, and security for ASGI/WSGI, static assets, database safety, and release checks, write a request test, and document its input, output, validation, permission boundary, and cleanup steps.\n\n## Testing and troubleshooting\nRun `python manage.py check` and focused tests first. Inspect the first traceback line in project code, verify settings and URL names, and reproduce one failure at a time.\n\n## Security considerations\nUse CSRF protection, auto-escaping, secure cookies, least privilege, bounded queries, redacted logs, environment-based secrets, and server-side authorization. Never expose credentials or personal data in examples.\n\n## Best practices\nKeep the feature small, make errors deliberate, pin dependencies, add observability, and document rollback or recovery before deployment.\n\n## Summary\nYou can now apply testing, validation, and security for ASGI/WSGI, static assets, database safety, and release checks with an explicit Django contract and a reviewable test plan.\n",
+  "content_file": "lessons/34-production-deployment-testing-and-security.json",
+  "content_mm": "Production Deployment: Testing and Security ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nASGI/WSGI, static assets, database safety, and release checks အတွက် validation၊ authorization၊ testing နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "Review testing, validation, and security for ASGI/WSGI, static assets, database safety, and release checks with a safe Django boundary.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "7f4242f4-5cdd-480d-94be-b768bffbf7e7",
+  "module_id": "f3d5713f-a3e9-4031-948b-0b1644650eb1",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review contracts, validation, authorization, testing, and operations.",
+    "id": "08c6113f-36f9-4f0f-ad98-391ac5991de3",
+    "questions": [
+      {
+        "explanation": "A clear contract makes behavior and trust boundaries reviewable.",
+        "id": "d51b0127-08f5-4ac9-8eba-903501532b6d",
+        "options": [
+          "Input, output, validation, and authorization",
+          "Only the button color",
+          "A shared root password"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing testing, validation, and security for ASGI/WSGI, static assets, database safety, and release checks?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "d03f9b53-aae0-44c7-a8a9-6651c9b3ff1d",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden UI control is server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "The system check framework catches many configuration problems early.",
+        "id": "fc92195e-74ff-4af8-bb8d-ff24a12c28c9",
+        "options": [
+          "python manage.py check",
+          "python manage.py expose-secrets",
+          "python manage.py skip-tests"
+        ],
+        "position": 3,
+        "prompt": "Which command checks a Django project configuration?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Production Deployment: Testing and Security knowledge check"
+  },
+  "slug": "34-production-deployment-testing-and-security",
+  "syntax_reference_ids": [],
+  "title": "Production Deployment: Testing and Security",
+  "translation": {
+    "english_available": true,
+    "english_length": 2606,
+    "myanmar_available": true,
+    "myanmar_length": 275
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    puts(\"Windows C setup works.\");\n    return 0;\n}",
+      "description": "Expected output:\nWindows C setup works.\n\nLine-by-line explanation:\nThe program is portable C. On Windows, GCC produces hello.exe; the source does not depend on a Windows-only API.",
+      "filename": "main.c",
+      "id": "47826517-6861-4025-9ce6-850192294b5a",
+      "language": "c",
+      "lesson_id": "0a579764-ef3f-4650-b541-5482a06278d2",
+      "position": 1,
+      "title": "Installing C on Windows — complete example"
+    }
+  ],
+  "content_en": "Introduction\nWindows does not include a C compiler in the base operating system. MSYS2 provides a Unix-like terminal and package manager; its UCRT64 environment provides a modern GCC toolchain. Install MSYS2 from its official source, open the MSYS2 UCRT64 terminal, update packages when prompted, and install the toolchain with `pacman -S --needed mingw-w64-ucrt-x86_64-toolchain`. Use the UCRT64 terminal to verify `gcc --version`, or configure a deliberate PATH entry only after understanding which bin directory belongs to the installed environment. VS Code can then use the same compiler through its integrated terminal.\n\nLearning objectives\n- Explain the role of the tools used to develop C programs.\n- Follow the setup and verification steps for the relevant operating system.\n- Compile, run, diagnose, and debug a small portable C program.\n\nPrerequisites\nComplete Module 1 and have access to a supported computer account where you can create a project folder. No administrator access is required for the source-code exercises.\n\nTechnical definitions\nA source file is human-readable C text. A compiler translates it. A linker combines object code and libraries. PATH is the list of directories a shell searches for commands. A debugger is a tool that pauses execution and exposes program state.\n\nStep-by-step setup\nInstall MSYS2, open MSYS2 UCRT64, update the package database and core packages as instructed by the installer, install the UCRT64 GCC toolchain, close and reopen the terminal, and run gcc --version. Install VS Code and the Microsoft C/C++ extension, open the c-practice folder, create hello.c, and compile with `gcc -std=c11 -Wall -Wextra -Wpedantic hello.c -o hello.exe`.\n\nPortable VS Code workspace examples\nThese are valid JSON examples. They use the compiler name available on the current machine and workspace variables instead of a personal absolute path. On Windows, select the matching executable name in the debugger configuration.\n\n```json\n{\n  \"version\": \"2.0.0\",\n  \"tasks\": [\n    {\n      \"label\": \"build current C file\",\n      \"type\": \"shell\",\n      \"command\": \"gcc\",\n      \"args\": [\"-std=c11\", \"-Wall\", \"-Wextra\", \"-Wpedantic\", \"${file}\", \"-o\", \"${fileDirname}/${fileBasenameNoExtension}\"],\n      \"group\": {\"kind\": \"build\", \"isDefault\": true},\n      \"problemMatcher\": [\"$gcc\"]\n    }\n  ]\n}\n```\n\n```json\n{\n  \"version\": \"0.2.0\",\n  \"configurations\": [\n    {\n      \"name\": \"Debug current C program\",\n      \"type\": \"cppdbg\",\n      \"request\": \"launch\",\n      \"program\": \"${fileDirname}/${fileBasenameNoExtension}\",\n      \"cwd\": \"${fileDirname}\",\n      \"stopAtEntry\": false,\n      \"MIMode\": \"gdb\",\n      \"externalConsole\": false\n    }\n  ]\n}\n```\n\nComplete C example\n```c\n#include <stdio.h>\n\nint main(void) {\n    puts(\"Windows C setup works.\");\n    return 0;\n}\n```\n\nExpected output\n```text\nWindows C setup works.\n```\n\nLine-by-line explanation\nThe program is portable C. On Windows, GCC produces hello.exe; the source does not depend on a Windows-only API. The example stays portable C11 so you can compare toolchains across Windows, macOS, and Linux.\n\nTroubleshooting\nIf `gcc` is not recognized in PowerShell, either compile from the MSYS2 UCRT64 terminal or add the correct UCRT64 bin directory to the user PATH and reopen the terminal. Do not add the MSYS2 root directory as a substitute. If VS Code uses a different compiler, compare the integrated terminal's `where gcc` output with the terminal where the command succeeds.\n\nCommon beginner mistakes\n- Running a compiler command from a different directory than the source file.\n- Copying an operating-system command into another operating system without adapting it.\n- Ignoring the first compiler diagnostic or hiding warnings instead of fixing the cause.\n- Using a hardcoded path from someone else's computer.\n\nExercises\n1. Using MSYS2 UCRT64, compile hello.c into hello.exe, run it, and write down whether the command works in the MSYS2 terminal, VS Code terminal, or both.\n2. Repeat the verification command and write down the exact version reported by your toolchain.\n3. Change one safe line in the C example, predict the output, then rebuild with -std=c11 -Wall -Wextra -Wpedantic.\n\nMyanmar explanation\nWindows တွင် C compiler မပါဝင်သောကြောင့် MSYS2 ကို install လုပ်ပြီး UCRT64 environment မှ GCC toolchain ကို install လုပ်ပါ။ `gcc --version` ဖြင့် စစ်ဆေးပြီး VS Code တွင် C/C++ extension ထည့်ပါ။ PowerShell တွင် gcc မတွေ့ပါက PATH သို့မဟုတ် UCRT64 terminal ကို စစ်ဆေးပါ။\n\nSummary\nYou practiced installing c on windows and can verify the toolchain, interpret its output, and choose a safe next troubleshooting step.\n",
+  "content_file": "lessons/02-installing-c-on-windows.json",
+  "content_mm": "Windows တွင် C compiler မပါဝင်သောကြောင့် MSYS2 ကို install လုပ်ပြီး UCRT64 environment မှ GCC toolchain ကို install လုပ်ပါ။ `gcc --version` ဖြင့် စစ်ဆေးပြီး VS Code တွင် C/C++ extension ထည့်ပါ။ PowerShell တွင် gcc မတွေ့ပါက PATH သို့မဟုတ် UCRT64 terminal ကို စစ်ဆေးပါ။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "Windows does not include a C compiler in the base operating system. MSYS2 provides a Unix-like terminal and package manager; its UCRT64 environment provides a modern GCC toolchain. Install MSYS2 from its official source, open the MSYS2 UCRT",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "0a579764-ef3f-4650-b541-5482a06278d2",
+  "module_id": "d776a345-97fd-426b-a3f2-67edcb3b672e",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the commands and diagnostics, then retry after completing the exercise.",
+    "id": "b5ed649d-cda6-4e67-9304-94e5366e6dc1",
+    "questions": [
+      {
+        "explanation": "The UCRT64 environment supplies the toolchain used by the commands here.",
+        "id": "07ef59c0-757d-42ba-afff-62cf7bf3af0c",
+        "options": [
+          "UCRT64",
+          "ARM64-only",
+          "Browser"
+        ],
+        "position": 1,
+        "prompt": "Which MSYS2 environment is used by this course for modern GCC on Windows?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "pacman installs the selected MSYS2 package group.",
+        "id": "1253cbea-48cc-4653-bacf-09045841088a",
+        "options": [
+          "pacman -S --needed mingw-w64-ucrt-x86_64-toolchain",
+          "gcc --remove-all",
+          "code --install-c"
+        ],
+        "position": 2,
+        "prompt": "Which command installs the UCRT64 GCC toolchain?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A newly opened shell reads the updated environment more reliably.",
+        "id": "0cf8065f-6095-45f8-9533-e07d2be5783a",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: A terminal must be reopened after a PATH change.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Review quiz: Installing C on Windows"
+  },
+  "slug": "02-installing-c-on-windows",
+  "syntax_reference_ids": [],
+  "title": "Installing C on Windows",
+  "translation": {
+    "english_available": true,
+    "english_length": 4598,
+    "myanmar_available": true,
+    "myanmar_length": 267
+  }
+}

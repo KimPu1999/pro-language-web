@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "from django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'operating-and-reviewing-viewsets-serializers-routers-permissions-and-throttling-in-production', 'status': 'ok'})",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "views.py",
+      "id": "e97a42b6-34f3-43f8-9980-1281927d3eea",
+      "language": "python",
+      "lesson_id": "48220079-8dc8-4468-ad6d-3fe39cd24982",
+      "position": 1,
+      "title": "Django REST Framework: Production Practice — python example"
+    },
+    {
+      "code": "<h1>{{ status }}</h1>\n<!-- Render only escaped, validated context. -->",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "health.html",
+      "id": "17cf46fd-179f-489b-a371-7f9f9c1de501",
+      "language": "html",
+      "lesson_id": "48220079-8dc8-4468-ad6d-3fe39cd24982",
+      "position": 2,
+      "title": "Django REST Framework: Production Practice — html example"
+    }
+  ],
+  "content_en": "# Django REST Framework: Production Practice\n\n## Introduction\nThis lesson covers operating and reviewing viewsets, serializers, routers, permissions, and throttling in production in a production-minded Django application.\n\n## Learning objectives\n- Explain the framework boundary and its trade-offs.\n- Build a small, testable example with explicit validation.\n- Identify authorization, privacy, deployment, and recovery concerns.\n\n## Prerequisites\nComplete the earlier Django modules and use an isolated project with pinned dependencies.\n\n## Detailed theory\nOperating and reviewing viewsets, serializers, routers, permissions, and throttling in production requires a clear contract between the request, application code, database or external service, and response. Keep server-side decisions authoritative, validate untrusted input, and document failure behavior before adding complexity.\n\n## Code example\n```python\nfrom django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'operating-and-reviewing-viewsets-serializers-routers-permissions-and-throttling-in-production', 'status': 'ok'})\n```\n\n## Expected output\nAn authorized local request returns a small JSON health response with synthetic lesson metadata. This platform does not execute learner code.\n\n## Line-by-line explanation\nThe view receives a request, performs one bounded deterministic operation, and returns a response. In a real application, add authentication and authorization where the resource is protected, then test success and failure paths.\n\n## Practical exercise\nCreate a local Django app for operating and reviewing viewsets, serializers, routers, permissions, and throttling in production, write a request test, and document its input, output, validation, permission boundary, and cleanup steps.\n\n## Testing and troubleshooting\nRun `python manage.py check` and focused tests first. Inspect the first traceback line in project code, verify settings and URL names, and reproduce one failure at a time.\n\n## Security considerations\nUse CSRF protection, auto-escaping, secure cookies, least privilege, bounded queries, redacted logs, environment-based secrets, and server-side authorization. Never expose credentials or personal data in examples.\n\n## Best practices\nKeep the feature small, make errors deliberate, pin dependencies, add observability, and document rollback or recovery before deployment.\n\n## Summary\nYou can now apply operating and reviewing viewsets, serializers, routers, permissions, and throttling in production with an explicit Django contract and a reviewable test plan.\n",
+  "content_file": "lessons/23-django-rest-framework-production-practice.json",
+  "content_mm": "Django REST Framework: Production Practice ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nviewsets, serializers, routers, permissions, and throttling အတွက် validation၊ authorization၊ testing နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "Review operating and reviewing viewsets, serializers, routers, permissions, and throttling in production with a safe Django boundary.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "48220079-8dc8-4468-ad6d-3fe39cd24982",
+  "module_id": "719949e5-34b5-4299-bd85-2c35a2e4861a",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review contracts, validation, authorization, testing, and operations.",
+    "id": "4976be3d-7b04-427c-abba-3345d539de34",
+    "questions": [
+      {
+        "explanation": "A clear contract makes behavior and trust boundaries reviewable.",
+        "id": "a9893cc1-06d0-45c8-af29-637606a0d9f8",
+        "options": [
+          "Input, output, validation, and authorization",
+          "Only the button color",
+          "A shared root password"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing operating and reviewing viewsets, serializers, routers, permissions, and throttling in production?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "d2079ece-6c21-4345-95e6-b1a883a79e33",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden UI control is server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "The system check framework catches many configuration problems early.",
+        "id": "ee2b5cc3-4844-45b5-a9a8-16bf7060607e",
+        "options": [
+          "python manage.py check",
+          "python manage.py expose-secrets",
+          "python manage.py skip-tests"
+        ],
+        "position": 3,
+        "prompt": "Which command checks a Django project configuration?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Django REST Framework: Production Practice knowledge check"
+  },
+  "slug": "23-django-rest-framework-production-practice",
+  "syntax_reference_ids": [],
+  "title": "Django REST Framework: Production Practice",
+  "translation": {
+    "english_available": true,
+    "english_length": 2596,
+    "myanmar_available": true,
+    "myanmar_length": 272
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "code_examples": [
+    {
+      "code": "class CourseList(APIView):\n    def get(self, request):\n        data = Course.objects.filter(published=True).values(\"id\", \"title\")\n        return Response({\"items\": list(data)})",
+      "description": "Expected output: The list view returns only published course fields selected for the contract.\n\nRun only in an isolated local Django project.",
+      "filename": "api/views.py",
+      "id": "97ad10e9-27c5-471e-851f-68c0f935d0e6",
+      "language": "python",
+      "lesson_id": "52ec58e5-9cf6-4c8b-a4d0-6ad95edaae0c",
+      "position": 1,
+      "title": "API Views and ViewSets example"
+    }
+  ],
+  "content_en": "# API Views and ViewSets\n\n## Introduction\nAPI Views and ViewSets covers request dispatch, CRUD operations, and explicit action boundaries in a maintainable Django application.\n\n## Learning objectives\n- Explain the boundary and trade-offs of request dispatch, CRUD operations, and explicit action boundaries.\n- Build the smallest useful example and verify its expected behavior.\n- Identify validation, authorization, and operational risks before shipping.\n\n## Prerequisites\nComplete the earlier lessons in Module 8, then verify the previous exercise.\n\n## Detailed theory\nAPI views coordinate authentication, validation, service calls, and response formatting. ViewSets can reduce repeated routing for standard resources, but custom actions should be named and permissioned explicitly. Use a service for multi-step writes instead of embedding transaction logic in a serializer method without tests.\n\n## Core concepts\nThe framework feature is a boundary, not a substitute for domain rules. Keep inputs explicit, make server-side decisions authoritative, and record the assumptions that make the example reproducible.\n\n## Syntax and usage\n```text\nclass CourseViewSet(viewsets.ModelViewSet):\n    queryset = Course.objects.filter(published=True)\n    serializer_class = CourseSerializer\n```\n\n## Practical code example\nFile: `api/views.py`\n```python\nclass CourseList(APIView):\n    def get(self, request):\n        data = Course.objects.filter(published=True).values(\"id\", \"title\")\n        return Response({\"items\": list(data)})\n```\n\n## Setup and run\nUse an isolated virtual environment, install the project's pinned dependencies, and run `python manage.py check` before exercising the example. Use a disposable test database; never paste production credentials into a lesson or terminal.\n\n## Expected output\nThe list view returns only published course fields selected for the contract.\n\n## Line-by-line explanation\n1. The first step establishes the Django boundary or input used by the example.\n2. The middle statements apply the feature and keep the decision explicit.\n3. The final statement returns, stores, or verifies the result described above.\nRead the first traceback line that points to your code when the result differs.\n\n## Common mistakes\n- Trusting browser-supplied identity, role, or publication fields.\n- Skipping CSRF, validation, authorization, or bounded query results.\n- Running outside the virtual environment or mixing local and production settings.\n\n## Best practices\n- Prefer named URLs, explicit allowlists, server-side authorization, and focused tests.\n- Measure database behavior before adding indexes, caches, or async complexity.\n- Keep secrets out of source, logs, examples, images, and uploaded files.\n\n## Practical exercises\nImplement a published course list view and test that draft rows and private fields are excluded.\n\n## Homework\nCompare APIView and ViewSet for one resource and record the routing and permission implications.\n\n## Knowledge quiz\n1. What is the main responsibility of the feature in this lesson? Explain it using the example above.\n2. Which trust boundary must be validated before the feature is used?\n3. True or false: a hidden UI control is sufficient server-side authorization. (Answer: False.)\n\n## Related references\n- Django documentation: https://docs.djangoproject.com/\n- Django security topics: https://docs.djangoproject.com/en/stable/topics/security/\n- Use the project's installed Django version and review release notes before copying an API.\n\n## Lesson summary\nYou can now apply request dispatch, CRUD operations, and explicit action boundaries, verify the output, and describe the security and operational boundary.\n\n## Next lesson\nContinue to the next lesson in this module.\n",
+  "content_file": "lessons/08-api-views-and-viewsets.json",
+  "content_mm": "# API Views and ViewSets\n\n## မိတ်ဆက်\nဤသင်ခန်းစာတွင် API view သည် authentication၊ validation၊ service call နှင့် response formatting ကို စုစည်းသည်။ ViewSet သုံးပါက custom action ကို explicit name နှင့် permission ထားပါ။ Multi-step write ကို service ဖြင့် ခွဲထားပါ။ ကို Django application အတွင်း လက်တွေ့လေ့လာပါမည်။\n\n## လေ့လာရမည့် ရည်မှန်းချက်များ\n- API view သည် authentication၊ validation၊ service call နှင့် response formatting ကို စုစည်းသည်။ ViewSet သုံးပါက custom action ကို explicit name နှင့် permission ထားပါ။ Multi-step write ကို service ဖြင့် ခွဲထားပါ။ ၏ အဓိပ္ပါယ်နှင့် boundary ကို ရှင်းပြနိုင်ရန်။\n- ဥပမာကို isolated environment တွင် run ပြီး result စစ်နိုင်ရန်။\n- Validation၊ authorization နှင့် production risk များကို ခွဲခြားနိုင်ရန်။\n\n## လိုအပ်သော ကြိုတင်သိထားရမည့်အရာ\nယခင် Django lesson များနှင့် Python၊ terminal အခြေခံများကို ပြန်လည်လေ့လာထားပါ။\n\n## အသေးစိတ်သီအိုရီ\nAPI view သည် authentication၊ validation၊ service call နှင့် response formatting ကို စုစည်းသည်။ ViewSet သုံးပါက custom action ကို explicit name နှင့် permission ထားပါ။ Multi-step write ကို service ဖြင့် ခွဲထားပါ။\n\n## အဓိကအယူအဆများ\nFramework feature သည် domain rule ကို အစားမထိုးပါ။ Input ကို စစ်ဆေးပြီး server-side ဆုံးဖြတ်ချက်ကို authoritative ထားကာ assumptions များကို မှတ်တမ်းတင်ပါ။\n\n## Syntax နှင့် အသုံးပြုပုံ\nExecutable keywords၊ Django API နှင့် CLI command များကို မူရင်းအတိုင်း ထားပါသည်။\n```text\nclass CourseViewSet(viewsets.ModelViewSet):\n    queryset = Course.objects.filter(published=True)\n    serializer_class = CourseSerializer\n```\n\n## လက်တွေ့ code ဥပမာ\nFile: `api/views.py`\n```python\nclass CourseList(APIView):\n    def get(self, request):\n        data = Course.objects.filter(published=True).values(\"id\", \"title\")\n        return Response({\"items\": list(data)})\n```\n\n## Setup နှင့် run\nVirtual environment သီးခြားဖန်တီးပြီး project ၏ pinned dependencies ကို install လုပ်ပါ။ `python manage.py check` ကို အရင် run လုပ်ပါ။ Production credential များကို lesson သို့ မထည့်ပါနှင့်။\n\n## မျှော်မှန်းရလဒ်\nThe list view returns only published course fields selected for the contract.\n\n## Code ရှင်းလင်းချက်\nအစပိုင်းတွင် Django boundary သို့မဟုတ် input ကို သတ်မှတ်သည်။ အလယ်ပိုင်းတွင် feature ကို အသုံးပြုပြီး ဆုံးဖြတ်ချက်ကို ရှင်းလင်းစွာထားသည်။ နောက်ဆုံးတွင် result ကို ပြန်ပေး သို့မဟုတ် စစ်ဆေးသည်။ Error ဖြစ်ပါက ကိုယ်ရေးထားသော code ကိုညွှန်ပြသော ပထမဆုံး traceback ကို ဖတ်ပါ။\n\n## အများဆုံးမှားတတ်သောအချက်များ\n- Browser မှပို့သော identity၊ role သို့မဟုတ် publication field ကို ယုံခြင်း။\n- CSRF၊ validation၊ authorization သို့မဟုတ် query limit မထည့်ခြင်း။\n- Virtual environment မဖွင့်ဘဲ command run ခြင်း။\n\n## ကောင်းမွန်သောနည်းလမ်းများ\n- Named URL၊ explicit allowlist၊ server-side authorization နှင့် focused test သုံးပါ။\n- Index၊ cache သို့မဟုတ် async complexity မထည့်မီ အမှန်တကယ် တိုင်းတာပါ။\n- Secret များကို source၊ log၊ example နှင့် upload file ထဲ မထားပါနှင့်။\n\n## လက်တွေ့လေ့ကျင့်ခန်း\nImplement a published course list view and test that draft rows and private fields are excluded.\n\n## အိမ်စာ\nCompare APIView and ViewSet for one resource and record the routing and permission implications.\n\n## အသိပညာစစ်ဆေးရန်\n1. ဤ lesson မှ feature ၏ အဓိကတာဝန်ကို ဥပမာဖြင့် ရှင်းပြပါ။\n2. Feature ကို အသုံးမပြုမီ ဘယ် trust boundary ကို စစ်ရမလဲ။\n3. UI control ကို ဖျောက်ထားရုံဖြင့် server-side authorization ပြည့်စုံသည်။ (အဖြေ: မမှန်ပါ။)\n\n## ဆက်စပ်ရည်ညွှန်းချက်များ\n- Django documentation: https://docs.djangoproject.com/\n- Django security topics: https://docs.djangoproject.com/en/stable/topics/security/\n- Project ထဲတွင် install လုပ်ထားသော Django version နှင့် release notes ကို စစ်ပါ။\n\n## သင်ခန်းစာအနှစ်ချုပ်\nAPI view သည် authentication၊ validation၊ service call နှင့် response formatting ကို စုစည်းသည်။ ViewSet သုံးပါက custom action ကို explicit name နှင့် permission ထားပါ။ Multi-step write ကို service ဖြင့် ခွဲထားပါ။ ကို လက်တွေ့အသုံးပြုပြီး output၊ security နှင့် operational boundary ကို ရှင်းပြနိုင်ပါပြီ။\n\n## နောက် lesson\nနောက် lesson သို့ ဆက်လက်လေ့လာပါ။\n",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "request dispatch, CRUD operations, and explicit action boundaries",
+  "duration_minutes": 45,
+  "exercises": [
+    {
+      "description_en": "Implement a published course list view and test that draft rows and private fields are excluded.",
+      "description_mm": "API view သည် authentication၊ validation၊ service call နှင့် response formatting ကို စုစည်းသည်။ ViewSet သုံးပါက custom action ကို explicit name နှင့် permission ထားပါ။ Multi-step write ကို service ဖြင့် ခွဲထားပါ။ ကို isolated Django project ထဲတွင် လက်တွေ့လေ့ကျင့်ပါ။",
+      "difficulty": "intermediate",
+      "id": "14cd7d3e-0f0b-4b28-bf50-437ad131641c",
+      "language": "python",
+      "lesson_id": "52ec58e5-9cf6-4c8b-a4d0-6ad95edaae0c",
+      "slug": "django-08-api-views-and-viewsets-practice",
+      "starter_code": "# Implement the exercise in an isolated Django project.\n",
+      "tests": [],
+      "title": "API Views and ViewSets practice"
+    }
+  ],
+  "id": "52ec58e5-9cf6-4c8b-a4d0-6ad95edaae0c",
+  "module_id": "528cb2fb-70fe-42c7-9f11-070d2d840c1c",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the lesson and verify the trust boundary before retrying.",
+    "id": "fcbd7414-7f0f-44c1-8c4c-fa636ab65a85",
+    "questions": [
+      {
+        "explanation": "Django features still need explicit validation, authorization, and tests.",
+        "id": "266f8188-5f2d-46d6-b8c1-c404d88cec04",
+        "options": [
+          "Validate input and enforce the server-side boundary",
+          "Trust every browser field",
+          "Skip tests"
+        ],
+        "position": 1,
+        "prompt": "Which practice is most important when applying request dispatch, CRUD operations, and explicit action boundaries?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is the evidence for this lesson's local example.",
+        "id": "cf70e766-fc79-4fd2-858e-ff60dd601e05",
+        "options": [
+          "The list view returns only published course fields selected for the contract.",
+          "A production database deletion",
+          "A secret printed to logs"
+        ],
+        "position": 2,
+        "prompt": "What should a learner verify after running the example?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "ef790d5f-18d7-4168-b9a6-20f3556d420a",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "A hidden UI control is sufficient server-side authorization.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "API Views and ViewSets knowledge check"
+  },
+  "slug": "08-api-views-and-viewsets",
+  "syntax_reference_ids": [],
+  "title": "API Views and ViewSets",
+  "translation": {
+    "english_available": true,
+    "english_length": 3731,
+    "myanmar_available": true,
+    "myanmar_length": 3932
+  }
+}

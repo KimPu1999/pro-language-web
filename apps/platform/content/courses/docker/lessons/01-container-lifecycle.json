@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "docker run -d --name web-demo -p 8080:80 nginx:1.27\ndocker ps\ndocker logs web-demo\ndocker stop web-demo\ndocker rm web-demo",
+      "description": "Read-only Docker example. Run only in a disposable local context; the Academy does not execute Docker commands.",
+      "filename": "docker run -d --name web-demo -p 8080:80 nginx:1.27",
+      "id": "71faec37-c897-4442-9b3e-3fb5fc5edd94",
+      "language": "bash",
+      "lesson_id": "5d91fc5e-dac0-4b45-acc6-93c1c6e9011c",
+      "position": 1,
+      "title": "Container Lifecycle example"
+    }
+  ],
+  "content_en": "Introduction\nContainer Lifecycle introduces create, start, stop, restart, logs, and removal through a safe, local-first Docker workflow.\n\nLearning objectives\n- Explain create, start, stop, restart, logs, and removal and its operational boundary.\n- Read the commands and predict their effect before running them.\n- Apply least privilege, cleanup, and supply-chain thinking.\n\nPrerequisites\nComplete Module 1 lesson 5 first.\n\nArchitecture diagram\nCLI → Docker API → daemon → image / container / network / volume\nRegistry ↔ image artifact\n\nComplete theory\nA container moves through created, running, stopped, and removed states. `docker run` creates and starts by default; a restart policy can affect recovery but is not a substitute for health checks and observability. Publish only required ports and bind development services deliberately. Remove disposable resources during cleanup.\n\nStep-by-step commands\n```bash\ndocker run -d --name web-demo -p 8080:80 nginx:1.27\ndocker ps\ndocker logs web-demo\ndocker stop web-demo\ndocker rm web-demo\n```\nThe Academy displays commands as read-only instructional examples. Run them only in your own disposable local Docker context.\n\nExpected output\nThe exact output depends on the installed Docker version and local platform. Verify the stated resource, status, logs, or cleanup result rather than copying an unverified output.\n\nCommand explanation\nRead each command left to right: identify the client action, the selected image or resource, the ports or filesystem effects, and the cleanup boundary. Avoid broad deletion commands until you have inspected ownership.\n\nCommon errors\n- Docker CLI is installed but the daemon is stopped or the wrong context is active.\n- A tag points to a different image than expected because tags can change.\n- The build context includes secrets, .git, virtual environments, or large artifacts.\n- A container exits because its foreground process finished or configuration is invalid.\n\nTroubleshooting\nRun `docker context show`, `docker info`, `docker ps --all`, and `docker logs <name>` in a disposable local context. Read the first useful error, inspect before deleting, and do not expose the Docker socket to untrusted code.\n\nBest practices\n- Use small maintained base images and pin dependencies or digests where reproducibility matters.\n- Add a .dockerignore, run as non-root, log to stdout/stderr, and define health checks for services.\n- Keep one clear process per container and document ports, volumes, environment variables, and cleanup.\n\nSecurity considerations\nNever hardcode secrets, use privileged mode casually, mount the host filesystem, or publish unnecessary ports. Apply least privilege, read-only filesystems and resource limits where appropriate. Image scanning and signing complement, but do not replace, patching and review.\n\nHands-on exercise\nUse a disposable local container, inspect it after stopping, and remove it only after saving the evidence you need.\n\nQuiz\nContainer run သည် ဘာလုပ်သနည်း?\n\nMini project\nCreate a small README and Dockerfile for a deterministic hello service. Include the folder tree, .dockerignore, build/run commands, expected output, cleanup commands, and a security checklist. Do not run it on the CodeMaster Academy host.\n\nSummary\nYou can now reason about create, start, stop, restart, logs, and removal and verify its effect without treating a Docker command as harmless by default.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nContainer lifecycle တွင် create၊ running၊ stopped နှင့် removed states ရှိသည်။ restart policy သည် health check နှင့် observability ကို အစားမထိုးနိုင်ပါ။ လိုအပ်သော port များကိုသာ publish လုပ်ပါ။\n\nSafety note\nUse a disposable local Docker context and remove resources after practice.\n",
+  "content_file": "lessons/01-container-lifecycle.json",
+  "content_mm": "Container Lifecycle\n\nContainer lifecycle တွင် create၊ running၊ stopped နှင့် removed states ရှိသည်။ restart policy သည် health check နှင့် observability ကို အစားမထိုးနိုင်ပါ။ လိုအပ်သော port များကိုသာ publish လုပ်ပါ။\n\nလေ့ကျင့်ခန်း\nUse a disposable local container, inspect it after stopping, and remove it only after saving the evidence you need.",
+  "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+  "course_slug": "docker",
+  "description": "create, start, stop, restart, logs, and removal",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "5d91fc5e-dac0-4b45-acc6-93c1c6e9011c",
+  "module_id": "2ef5d7e1-7a3c-4d20-9d95-9d25661ff9c9",
+  "order_index": 6,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanation and retry after identifying the resource and security boundary.",
+    "id": "a3bf76d3-3979-469b-af59-6aa41fd5d51c",
+    "questions": [
+      {
+        "explanation": "docker run creates a container from an image and starts it unless configured otherwise.",
+        "id": "9b7eca14-d30f-421a-8462-98924471abbf",
+        "options": [
+          "Create and start a container",
+          "Push secrets to a registry",
+          "Format a host disk"
+        ],
+        "position": 1,
+        "prompt": "Container run သည် ဘာလုပ်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The platform only displays safe instructional examples.",
+        "id": "2ada2a56-db37-452f-9383-5accbe6a57cb",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: Docker commands in this course are executed on the Academy host.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Least privilege and non-root execution reduce blast radius.",
+        "id": "4d83dab2-d7b1-4778-bc0c-8e7f6e7212c7",
+        "options": [
+          "Run as non-root and minimize privileges",
+          "Mount the host filesystem by default",
+          "Commit credentials into the image"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves container security?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Container Lifecycle knowledge check"
+  },
+  "slug": "01-container-lifecycle",
+  "syntax_reference_ids": [],
+  "title": "Container Lifecycle",
+  "translation": {
+    "english_available": true,
+    "english_length": 3754,
+    "myanmar_available": true,
+    "myanmar_length": 344
+  }
+}

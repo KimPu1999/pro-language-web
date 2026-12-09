@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "<?php\ndeclare(strict_types=1);\necho htmlspecialchars('safe PHP example', ENT_QUOTES, 'UTF-8');",
+      "description": "Safe PHP 8.x example with synthetic data and placeholders; arbitrary PHP execution is disabled.",
+      "filename": "index.php",
+      "id": "41fba4ea-f4a9-43f6-8946-92d61cfbd02b",
+      "language": "php",
+      "lesson_id": "c10541a3-1bce-478e-9527-ff4db7917986",
+      "position": 1,
+      "title": "Modern PHP 8 Features — php example"
+    },
+    {
+      "code": "Verify input validation, output context, response status, authorization, tests, and cleanup.",
+      "description": "Safe PHP verification checklist with synthetic data.",
+      "filename": "verification.txt",
+      "id": "65394450-4ffe-4f24-a546-41e440bf7e95",
+      "language": "text",
+      "lesson_id": "c10541a3-1bce-478e-9527-ff4db7917986",
+      "position": 2,
+      "title": "Modern PHP 8 Features verification"
+    },
+    {
+      "code": "Verify input validation, output context, response status, authorization, tests, and cleanup.",
+      "description": "Safe PHP 8.x example with synthetic data and placeholders; arbitrary PHP execution is disabled.",
+      "filename": "verification.txt",
+      "id": "d4db5f03-6a41-405e-8929-6a3b2fc9ba1d",
+      "language": "text",
+      "lesson_id": "c10541a3-1bce-478e-9527-ff4db7917986",
+      "position": 2,
+      "title": "Modern PHP 8 Features — text example"
+    }
+  ],
+  "content_en": "Introduction\nModern PHP 8 Features introduces attributes, enums, and readonly data with Modern PHP 8.x.\n\nLearning objectives\n- Explain attributes, enums, and readonly data and identify the relevant request, application, or persistence boundary.\n- Read and write PHP with strict types, safe output, and explicit failure handling.\n- Connect the example to authentication, database, testing, and deployment concerns.\n\nPrerequisites\nComplete the earlier lessons in Module 27.\n\nDetailed theory\nThis foundation lesson explains attributes, enums, and readonly data. Apply the concept to a small PHP feature, then test invalid input, safe output, and the relevant failure path.\n\nPHP syntax\ndeclare(strict_types=1);\nfunction name(Type $value): ReturnType { }\n\nWorking code example\n```php\n<?php\ndeclare(strict_types=1);\n$status = \"modern-php-8-features ready\";\necho $status . PHP_EOL;\n```\n\nExpected output\nRun the example with a supported PHP 8.x CLI or within the documented local web environment. The output is deterministic for the shown input.\n\nLine-by-line explanation\nThe PHP tag begins executable source. Declarations establish strict contracts and variables hold validated values. The central statement performs one focused operation; output should be escaped for its actual context. Read the first PHP diagnostic before changing other lines.\n\nCommon mistakes\n- Trusting request data, file names, or database values without validation.\n- Printing user data into HTML without context-aware escaping.\n- Building SQL with string concatenation instead of prepared statements.\n- Storing passwords, tokens, or connection strings in source code.\n- Using deprecated framework or WordPress APIs without checking current guidance.\n\nBest practices\nUse strict_types, typed parameters and returns, password_hash/password_verify, prepared statements, CSRF protection, secure session flags, Composer lock files, dependency updates, tests, structured logs, and least-privilege database accounts.\n\nSecurity considerations\nNever execute untrusted PHP in the API process. Isolate runtime execution, disable network by default, restrict filesystem and process access, cap resources, rate-limit requests, and destroy execution environments after each run. Escape output for HTML and authorize every state-changing operation.\n\nPractice exercises\n- Easy: reproduce the example and change one validated input.\n- Medium: add an error path and a focused function with a return type.\n- Challenge: add a test, prepared SQL boundary, or authorization rule appropriate to the topic.\nHints: classify input as trusted or untrusted, identify its output context, and write the failure case first.\nGuided solution: make the smallest valid script, run it locally, then add validation and a test.\n\nQuiz\n1. Which API should protect HTML output? htmlspecialchars with the correct context.\n2. True or false: PHP configuration alone is a sufficient sandbox for arbitrary code. False.\n3. Which SQL technique is recommended? Prepared statements.\n4. What must authorization check? Whether the identified user may perform the operation.\n\nSummary\nYou can now explain attributes, enums, and readonly data, write safer PHP 8.x, and identify the boundary that needs validation or authorization.\n\nNext lesson\nContinue to the next lesson.\n",
+  "content_file": "lessons/28-modern-php-8-features.json",
+  "content_mm": "Modern PHP 8 Features ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nဤ lesson တွင် attributes, enums, and readonly data ကို Modern PHP 8.x ဖြင့် လေ့လာပါမည်။",
+  "course_id": "faa6961d-6c02-49dd-8312-cd478a300f0f",
+  "course_slug": "php",
+  "description": "the language, request, application, or persistence concepts behind modern php features",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "c10541a3-1bce-478e-9527-ff4db7917986",
+  "module_id": "63cc778f-e351-4cd9-bb81-ceb4b6e57ccc",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the PHP and security explanation, then retry missed concepts.",
+    "id": "e2233302-2620-46c4-8334-2f0213cfd570",
+    "questions": [
+      {
+        "explanation": "Typed contracts and validation make PHP behavior easier to review.",
+        "id": "908cabd4-88ad-446d-b7fb-54f59198cee3",
+        "options": [
+          "Strict contracts and validated boundaries",
+          "Trusting every request",
+          "Secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports attributes, enums, and readonly data?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Output escaping must match the destination context.",
+        "id": "04808f0f-e0c6-42ff-8a1b-274791c7cd44",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: htmlspecialchars is useful when placing untrusted text into HTML.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Prepared statements separate SQL instructions from values.",
+        "id": "e001752f-7ee8-4709-80b8-ddaef1611738",
+        "options": [
+          "Prepared statements",
+          "SQL concatenation",
+          "Ignoring input"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "PHP configuration flags alone are not a sufficient security boundary.",
+        "id": "c266bb4f-0c67-4c36-8862-4f26c1176eea",
+        "options": [
+          "Use a strongly isolated sandbox",
+          "Run it in FastAPI",
+          "Disable all validation"
+        ],
+        "position": 4,
+        "prompt": "What should be done before running arbitrary PHP?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Modern PHP 8 Features knowledge check"
+  },
+  "slug": "28-modern-php-8-features",
+  "syntax_reference_ids": [],
+  "title": "Modern PHP 8 Features",
+  "translation": {
+    "english_available": true,
+    "english_length": 3286,
+    "myanmar_available": true,
+    "myanmar_length": 155
+  }
+}

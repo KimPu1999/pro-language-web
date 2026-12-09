@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "from django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'request-middleware-session-state-and-safe-cookie-policy-concepts-and-boundaries', 'status': 'ok'})",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "views.py",
+      "id": "abacb5a8-a67f-4ee4-bbc5-110151e888a1",
+      "language": "python",
+      "lesson_id": "e34e452c-67ab-456d-8c2b-53ec386d028a",
+      "position": 1,
+      "title": "Sessions, Cookies & Middleware: Foundations — python example"
+    },
+    {
+      "code": "<h1>{{ status }}</h1>\n<!-- Render only escaped, validated context. -->",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "health.html",
+      "id": "00aefdcf-bd15-4c9a-a839-9b94fe6f9533",
+      "language": "html",
+      "lesson_id": "e34e452c-67ab-456d-8c2b-53ec386d028a",
+      "position": 2,
+      "title": "Sessions, Cookies & Middleware: Foundations — html example"
+    }
+  ],
+  "content_en": "# Sessions, Cookies & Middleware: Foundations\n\n## Introduction\nThis lesson covers request middleware, session state, and safe cookie policy, concepts, and boundaries in a production-minded Django application.\n\n## Learning objectives\n- Explain the framework boundary and its trade-offs.\n- Build a small, testable example with explicit validation.\n- Identify authorization, privacy, deployment, and recovery concerns.\n\n## Prerequisites\nComplete the earlier Django modules and use an isolated project with pinned dependencies.\n\n## Detailed theory\nRequest middleware, session state, and safe cookie policy, concepts, and boundaries requires a clear contract between the request, application code, database or external service, and response. Keep server-side decisions authoritative, validate untrusted input, and document failure behavior before adding complexity.\n\n## Code example\n```python\nfrom django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'request-middleware-session-state-and-safe-cookie-policy-concepts-and-boundaries', 'status': 'ok'})\n```\n\n## Expected output\nAn authorized local request returns a small JSON health response with synthetic lesson metadata. This platform does not execute learner code.\n\n## Line-by-line explanation\nThe view receives a request, performs one bounded deterministic operation, and returns a response. In a real application, add authentication and authorization where the resource is protected, then test success and failure paths.\n\n## Practical exercise\nCreate a local Django app for request middleware, session state, and safe cookie policy, concepts, and boundaries, write a request test, and document its input, output, validation, permission boundary, and cleanup steps.\n\n## Testing and troubleshooting\nRun `python manage.py check` and focused tests first. Inspect the first traceback line in project code, verify settings and URL names, and reproduce one failure at a time.\n\n## Security considerations\nUse CSRF protection, auto-escaping, secure cookies, least privilege, bounded queries, redacted logs, environment-based secrets, and server-side authorization. Never expose credentials or personal data in examples.\n\n## Best practices\nKeep the feature small, make errors deliberate, pin dependencies, add observability, and document rollback or recovery before deployment.\n\n## Summary\nYou can now apply request middleware, session state, and safe cookie policy, concepts, and boundaries with an explicit Django contract and a reviewable test plan.\n",
+  "content_file": "lessons/19-sessions-cookies-middleware-foundations.json",
+  "content_mm": "Sessions, Cookies & Middleware: Foundations ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nrequest middleware, session state, and safe cookie policy အတွက် validation၊ authorization၊ testing နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "Review request middleware, session state, and safe cookie policy, concepts, and boundaries with a safe Django boundary.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "e34e452c-67ab-456d-8c2b-53ec386d028a",
+  "module_id": "2b57bd46-6645-47e2-82bc-e7ad674d9d7b",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review contracts, validation, authorization, testing, and operations.",
+    "id": "6f3bb370-83c8-41e3-a197-13e473fabc59",
+    "questions": [
+      {
+        "explanation": "A clear contract makes behavior and trust boundaries reviewable.",
+        "id": "5feb822b-ced7-4608-ad25-2a22e1c30316",
+        "options": [
+          "Input, output, validation, and authorization",
+          "Only the button color",
+          "A shared root password"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing request middleware, session state, and safe cookie policy, concepts, and boundaries?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "04e8b869-d0f0-420a-a789-9f62a57204d4",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden UI control is server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "The system check framework catches many configuration problems early.",
+        "id": "8a914972-07c9-455a-a587-8b5de29aa672",
+        "options": [
+          "python manage.py check",
+          "python manage.py expose-secrets",
+          "python manage.py skip-tests"
+        ],
+        "position": 3,
+        "prompt": "Which command checks a Django project configuration?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Sessions, Cookies & Middleware: Foundations knowledge check"
+  },
+  "slug": "19-sessions-cookies-middleware-foundations",
+  "syntax_reference_ids": [],
+  "title": "Sessions, Cookies & Middleware: Foundations",
+  "translation": {
+    "english_available": true,
+    "english_length": 2527,
+    "myanmar_available": true,
+    "myanmar_length": 271
+  }
+}

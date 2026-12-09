@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "using System;\nusing System.Collections.Generic;\n\nvar values = new List<int> { 3, 1, 2 };\nvalues.Sort();\nConsole.WriteLine(string.Join(\",\", values));",
+      "description": "Read-only C# example for a supported .NET SDK. Expected result: Typed .NET example",
+      "filename": "Program.cs",
+      "id": "73445688-1fed-4aa1-9cb2-c07ba4c97626",
+      "language": "csharp",
+      "lesson_id": "080d2f4a-52b6-4cdf-8718-28bbee1e0111",
+      "position": 1,
+      "title": "LINQ Performance: Implementation Pattern primary C# example"
+    },
+    {
+      "code": "string? value = null;\nConsole.WriteLine(value ?? \"safe default\");",
+      "description": "Read-only C# example for a supported .NET SDK. Expected result: safe default",
+      "filename": "Program.cs",
+      "id": "6076013b-6a54-4177-b403-ea67d9ac27e5",
+      "language": "csharp",
+      "lesson_id": "080d2f4a-52b6-4cdf-8718-28bbee1e0111",
+      "position": 2,
+      "title": "LINQ Performance: Implementation Pattern nullable check"
+    },
+    {
+      "code": "using System.Threading.Tasks;\nawait Task.CompletedTask;\nConsole.WriteLine(\"async boundary ready\");",
+      "description": "Read-only C# example for a supported .NET SDK. Expected result: async boundary ready",
+      "filename": "Program.cs",
+      "id": "4db4253b-baf6-4702-aef2-600c51c878c7",
+      "language": "csharp",
+      "lesson_id": "080d2f4a-52b6-4cdf-8718-28bbee1e0111",
+      "position": 3,
+      "title": "LINQ Performance: Implementation Pattern async boundary"
+    }
+  ],
+  "content_en": "Introduction\nLINQ Performance: Implementation Pattern introduces deferred execution and measurement; a complete typed C# implementation with explicit failure handling using modern C# and a supported .NET SDK.\n\nLearning objectives\n- Explain deferred execution and measurement; a complete typed C# implementation with explicit failure handling and identify its compile-time or runtime boundary.\n- Read and write C# with nullable awareness, explicit contracts, and safe failures.\n- Connect the example to APIs, databases, testing, security, and deployment choices.\n\nPrerequisites\nComplete Module 19 and the preceding C# lesson.\n\nChosen compatibility\nUse a supported .NET SDK documented by the project, enable nullable analysis and analyzers, and declare the target framework in the .csproj. Verify the exact SDK, ASP.NET Core, EF Core, and database-provider versions before running framework examples.\n\nDetailed theory\nFor LINQ Performance, a complete typed C# implementation with explicit failure handling. Begin with a typed contract and identify what the compiler can prove versus what runtime input can violate. Use the smallest .NET API that fits, add diagnostics and tests, and document SDK, target framework, package, database, and deployment compatibility.\n\nC# syntax\nType name = value;\nif (condition) { /* guarded operation */ }\n\nWorking code example\n```csharp\nusing System;\nusing System.Collections.Generic;\n\nvar values = new List<int> { 3, 1, 2 };\nvalues.Sort();\nConsole.WriteLine(string.Join(\",\", values));\n```\n\nExpected output\nRun the example with `dotnet run` in a local project using the documented SDK. The shown input produces deterministic output.\n\nLine-by-line explanation\nThe using directive or project context supplies APIs. Declarations establish compile-time types. The central statement performs one focused operation, and the final statement exposes a result. Read compiler diagnostics from the first reported line before changing unrelated code.\n\nCompiler error explanation\nCommon diagnostics include assigning a value of the wrong type, possible null dereference, missing namespace/reference, and invalid overload arguments. Fix the underlying contract or guard instead of suppressing the warning globally.\n\nCommon mistakes\n- Running a project with an unsupported SDK or target framework.\n- Disabling nullable warnings instead of handling a possible null.\n- Blocking on async work with .Result or .Wait in server code.\n- Building SQL by concatenation or logging secrets and tokens.\n\nBest practices\nEnable nullable reference types, use analyzers, prefer immutable records where appropriate, validate external input, use parameterized SQL, dispose resources with using, add cancellation and timeouts, test behavior, and document runtime compatibility.\n\nSecurity considerations\nNever execute arbitrary C# inside FastAPI workers. A runner must isolate processes, network, filesystem, CPU, memory, output, concurrency, and cleanup. Enforce authentication and authorization server-side and keep secrets outside source code.\n\nPractice exercises\n- Easy: reproduce the example and introduce one intentional compiler error.\n- Medium: fix it without suppressing the diagnostic.\n- Challenge: add validation, cancellation, or a database boundary appropriate to the topic.\nHints: identify what the compiler proves, what runtime input can violate, and where the boundary should validate.\nGuided solution: run `dotnet build`, fix the first diagnostic, then add a focused test for the failure case.\n\nQuiz\n1. What should be enabled for null analysis? Nullable reference types.\n2. True or false: the client may decide whether a server request is authorized. False.\n3. Which SQL approach is recommended? Parameterized commands.\n4. What must a code runner isolate? Process, network, filesystem, and resources.\n\nSummary\nYou can now explain deferred execution and measurement; a complete typed C# implementation with explicit failure handling, interpret C# diagnostics, and separate compile-time checks from runtime validation.\n\nNext lesson\nLINQ Performance: Testing and Security\n",
+  "content_file": "lessons/20-linq-performance-implementation-pattern.json",
+  "content_mm": "LINQ Performance: Implementation Pattern ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nLINQ Performance ၏ Implementation Pattern တွင် deferred execution and measurement ကို typed contract၊ runtime validation၊ testing၊ security နှင့် deployment အမြင်ဖြင့် လေ့လာပါမည်။\n\n```csharp\nusing System;\nusing System.Collections.Generic;\n\nvar values = new List<int> { 3, 1, 2 };\nvalues.Sort();\nConsole.WriteLine(string.Join(\",\", values));\n```",
+  "course_id": "f325565d-0623-4dc8-8b3a-48950f3fb559",
+  "course_slug": "csharp",
+  "description": "For LINQ Performance, a complete typed C# implementation with explicit failure handling. Begin with a typed contract and identify what the compiler can prove versus what runtime input can violate. Use the smallest .NET API that fits, add diagnostics and tests, and document SDK, target framework, package, database, and deployment compatibility.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "080d2f4a-52b6-4cdf-8718-28bbee1e0111",
+  "module_id": "4c4a6202-4d4d-430c-842f-90e426f88bfa",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the type, runtime, security, and compatibility decisions before retrying missed concepts.",
+    "id": "a723a941-c96f-434a-89fa-c025fd74682a",
+    "questions": [
+      {
+        "explanation": "Compiler analysis is useful when contracts and runtime validation are both respected.",
+        "id": "4ee62061-5add-4d1b-9209-0496488e2d6c",
+        "options": [
+          "Nullable analysis and explicit contracts",
+          "Suppressing all warnings",
+          "Trusting client flags"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports deferred execution and measurement; a complete typed C# implementation with explicit failure handling?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Blocking can cause poor throughput and deadlocks; await asynchronously with cancellation.",
+        "id": "87109034-ddf8-434e-9fd6-1e7e11fc12a9",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: async server code should block on .Result by default.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Parameters keep values separate from SQL instructions.",
+        "id": "af596ba2-c7de-4c14-ab48-fb2c7a00b808",
+        "options": [
+          "Parameterized commands",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Declared compatibility makes builds repeatable.",
+        "id": "8e39efa2-d33c-4011-9077-ebd3bff476f6",
+        "options": [
+          "SDK and package compatibility",
+          "Only a logo",
+          "No version information"
+        ],
+        "position": 4,
+        "prompt": "What should be documented for framework lessons?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "LINQ Performance: Implementation Pattern knowledge check"
+  },
+  "slug": "20-linq-performance-implementation-pattern",
+  "syntax_reference_ids": [],
+  "title": "LINQ Performance: Implementation Pattern",
+  "translation": {
+    "english_available": true,
+    "english_length": 4081,
+    "myanmar_available": true,
+    "myanmar_length": 430
+  }
+}

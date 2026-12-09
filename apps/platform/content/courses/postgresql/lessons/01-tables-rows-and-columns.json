@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "CREATE TABLE lessons (\n  id bigint PRIMARY KEY,\n  course_id bigint NOT NULL,\n  title text NOT NULL\n);",
+      "description": "Safe PostgreSQL example for an isolated learning database; never run it against platform production data.",
+      "filename": "sql",
+      "id": "6668d53d-6223-4e95-84b3-ba5141c5fc46",
+      "language": "sql",
+      "lesson_id": "1d6ed564-858e-45b5-9d23-6f2c93a7e5d0",
+      "position": 1,
+      "title": "Tables, Rows, and Columns SQL example"
+    },
+    {
+      "code": "Verify database identity, role, scope, columns, counts, query plan, permissions, and rollback/restore evidence.",
+      "description": "Safe PostgreSQL verification checklist with synthetic data.",
+      "filename": "verification.txt",
+      "id": "ff86c171-23b6-4cd8-9b33-52fe8f023176",
+      "language": "text",
+      "lesson_id": "1d6ed564-858e-45b5-9d23-6f2c93a7e5d0",
+      "position": 2,
+      "title": "Tables, Rows, and Columns verification"
+    }
+  ],
+  "content_en": "Introduction\nTables, Rows, and Columns introduces relations, keys, data types, and schema ownership through a safe, reproducible database workflow.\n\nLearning objectives\n- Explain relations, keys, data types, and schema ownership and its role in PostgreSQL.\n- Design explicit schema, query, transaction, and verification boundaries.\n- Keep credentials, production data, and unsafe execution outside the learning environment.\n\nPrerequisites\nComplete Module 1 lesson 1 first.\n\nOfficial database boundary\nThe Academy playground is a deterministic in-memory simulation. It never executes student SQL against platform PostgreSQL or exposes production tables.\n\nDetailed theory\nA table models a relation with columns and rows. Primary keys identify rows, foreign keys represent relationships, and data types express valid values. Names and constraints should reflect business invariants rather than relying on application code alone.\n\nSchema diagram\ncourses (id PK) 1 ---- * lessons (id PK, course_id FK)\nusers (id PK)   1 ---- * enrollments (student_id FK, course_id FK)\n\nSQL example (sql)\nCREATE TABLE lessons (\n  id bigint PRIMARY KEY,\n  course_id bigint NOT NULL,\n  title text NOT NULL\n);\n\nExpected query result\nOutput depends on the disposable local dataset. Verify database name, role, affected rows, constraints, and result ordering; never assume an empty or missing result is a server failure.\n\nStep-by-step implementation\n1. Confirm the isolated target database and role.\n2. Define or inspect the schema and constraints.\n3. Use parameterized values and a bounded query.\n4. Verify expected results and transaction behavior.\n5. Commit only after review, then document cleanup and recovery.\n\nCode explanation\nSeparate schema definition, query intent, parameters, result interpretation, and operational evidence. PostgreSQL constraints protect invariants even when multiple application clients write concurrently.\n\nCommon errors\n- Running DDL or DELETE against the wrong database.\n- Omitting a WHERE clause or deterministic ORDER BY.\n- Treating application validation as a database constraint.\n- Exposing connection strings or using platform tables in a playground.\n\nTroubleshooting\nCheck connection identity, schema search path, role privileges, data types, constraints, locks, transaction state, and the exact query plan. Reproduce with synthetic data and reset disposable state before retrying.\n\nBest practices\n- Use migrations, explicit columns, parameterized queries, least-privilege roles, backups, bounded reads, indexes based on evidence, and tested recovery.\n- Prefer transactions for related writes and verify affected rows.\n- Keep database secrets server-side and use TLS for remote connections.\n\nSecurity considerations\nStudent SQL must never run against the Academy production database. Use the in-memory simulator or an isolated disposable database with restrictions, timeouts, and no platform-data access.\n\nHands-on exercise\nChoose types and constraints for a lessons table and explain why course_id should reference courses.\n\nQuiz\nPrimary key ၏ ရည်ရွယ်ချက်က ဘာလဲ?\nOptions: Identify a row uniquely | Encrypt every value | Replace backups\nCorrect answer: Identify a row uniquely\nExplanation: A primary key provides row identity and uniqueness.\n\nMini project\nDesign a small course database with an ERD, constraints, migration plan, two verified queries, one transaction, test data, rollback steps, and a least-privilege role plan.\n\nSummary\nYou can now reason about relations, keys, data types, and schema ownership using schema, query, transaction, security, and operations boundaries.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nTable တွင် column နှင့် row များရှိပြီး primary key က row identity၊ foreign key က relationship ကိုဖော်ပြသည်။ Constraint များကို database တွင်ပါ ထိန်းပါ။\n",
+  "content_file": "lessons/01-tables-rows-and-columns.json",
+  "content_mm": "Tables, Rows, and Columns\n\nTable တွင် column နှင့် row များရှိပြီး primary key က row identity၊ foreign key က relationship ကိုဖော်ပြသည်။ Constraint များကို database တွင်ပါ ထိန်းပါ။\n\nလေ့ကျင့်ခန်း\nChoose types and constraints for a lessons table and explain why course_id should reference courses.",
+  "course_id": "e52a6353-b5be-44c1-90b7-e085d1d0a1e9",
+  "course_slug": "postgresql",
+  "description": "relations, keys, data types, and schema ownership",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "1d6ed564-858e-45b5-9d23-6f2c93a7e5d0",
+  "module_id": "687e290d-4e32-42df-9274-71636612d638",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review target database identity, schema constraints, parameterization, transactions, and cleanup before retrying.",
+    "id": "24f4f929-eb56-4705-a6c4-dbcfed6b9f0d",
+    "questions": [
+      {
+        "explanation": "A primary key provides row identity and uniqueness.",
+        "id": "ea4aa82d-76e8-4160-8034-a467fc5095d9",
+        "options": [
+          "Identify a row uniquely",
+          "Encrypt every value",
+          "Replace backups"
+        ],
+        "position": 1,
+        "prompt": "Primary key ၏ ရည်ရွယ်ချက်က ဘာလဲ?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The playground uses deterministic in-memory state.",
+        "id": "30336fc2-80f9-4d08-93fd-3ac457ad31b7",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy playground executes student SQL against production PostgreSQL.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Safe database work is explicit, bounded, and isolated.",
+        "id": "1d55c3f8-07aa-475a-abc1-db2b565acdb0",
+        "options": [
+          "Verify target, use parameters, and use a deliberate transaction",
+          "Run DELETE without a WHERE clause",
+          "Embed credentials in frontend code"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a database write workflow?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Database tuning needs workload evidence and trade-off analysis.",
+        "id": "4bb1f007-04de-4305-becd-a1f0c2521811",
+        "options": [
+          "After measuring workload, EXPLAIN output, correctness, and write cost",
+          "For every column automatically",
+          "Without checking the workload"
+        ],
+        "position": 4,
+        "prompt": "When should a PostgreSQL performance change be made?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Tables, Rows, and Columns knowledge check"
+  },
+  "slug": "01-tables-rows-and-columns",
+  "syntax_reference_ids": [],
+  "title": "Tables, Rows, and Columns",
+  "translation": {
+    "english_available": true,
+    "english_length": 3821,
+    "myanmar_available": true,
+    "myanmar_length": 294
+  }
+}

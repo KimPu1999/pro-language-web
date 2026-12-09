@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "from django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'testing-validation-and-security-for-query-planning-select-related-prefetch-related-and-bounded-reads', 'status': 'ok'})",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "views.py",
+      "id": "f7264a9a-9dc6-4fb4-a9c1-ce245f8e520d",
+      "language": "python",
+      "lesson_id": "aadd0088-383f-427d-b7c7-8431269cae41",
+      "position": 1,
+      "title": "Advanced ORM & Query Optimization: Testing and Security — python example"
+    },
+    {
+      "code": "<h1>{{ status }}</h1>\n<!-- Render only escaped, validated context. -->",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "health.html",
+      "id": "396761c5-926e-4800-844a-b3abcf3f84b5",
+      "language": "html",
+      "lesson_id": "aadd0088-383f-427d-b7c7-8431269cae41",
+      "position": 2,
+      "title": "Advanced ORM & Query Optimization: Testing and Security — html example"
+    }
+  ],
+  "content_en": "# Advanced ORM & Query Optimization: Testing and Security\n\n## Introduction\nThis lesson covers testing, validation, and security for query planning, select_related, prefetch_related, and bounded reads in a production-minded Django application.\n\n## Learning objectives\n- Explain the framework boundary and its trade-offs.\n- Build a small, testable example with explicit validation.\n- Identify authorization, privacy, deployment, and recovery concerns.\n\n## Prerequisites\nComplete the earlier Django modules and use an isolated project with pinned dependencies.\n\n## Detailed theory\nTesting, validation, and security for query planning, select_related, prefetch_related, and bounded reads requires a clear contract between the request, application code, database or external service, and response. Keep server-side decisions authoritative, validate untrusted input, and document failure behavior before adding complexity.\n\n## Code example\n```python\nfrom django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'testing-validation-and-security-for-query-planning-select-related-prefetch-related-and-bounded-reads', 'status': 'ok'})\n```\n\n## Expected output\nAn authorized local request returns a small JSON health response with synthetic lesson metadata. This platform does not execute learner code.\n\n## Line-by-line explanation\nThe view receives a request, performs one bounded deterministic operation, and returns a response. In a real application, add authentication and authorization where the resource is protected, then test success and failure paths.\n\n## Practical exercise\nCreate a local Django app for testing, validation, and security for query planning, select_related, prefetch_related, and bounded reads, write a request test, and document its input, output, validation, permission boundary, and cleanup steps.\n\n## Testing and troubleshooting\nRun `python manage.py check` and focused tests first. Inspect the first traceback line in project code, verify settings and URL names, and reproduce one failure at a time.\n\n## Security considerations\nUse CSRF protection, auto-escaping, secure cookies, least privilege, bounded queries, redacted logs, environment-based secrets, and server-side authorization. Never expose credentials or personal data in examples.\n\n## Best practices\nKeep the feature small, make errors deliberate, pin dependencies, add observability, and document rollback or recovery before deployment.\n\n## Summary\nYou can now apply testing, validation, and security for query planning, select_related, prefetch_related, and bounded reads with an explicit Django contract and a reviewable test plan.\n",
+  "content_file": "lessons/17-advanced-orm-query-optimization-testing-and-security.json",
+  "content_mm": "Advanced ORM & Query Optimization: Testing and Security ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nquery planning, select_related, prefetch_related, and bounded reads အတွက် validation၊ authorization၊ testing နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "Review testing, validation, and security for query planning, select_related, prefetch_related, and bounded reads with a safe Django boundary.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "aadd0088-383f-427d-b7c7-8431269cae41",
+  "module_id": "6149eab7-74e7-43cf-882a-144a757c1267",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review contracts, validation, authorization, testing, and operations.",
+    "id": "a3c4c1a0-96ad-4215-a135-1ed489ccee7c",
+    "questions": [
+      {
+        "explanation": "A clear contract makes behavior and trust boundaries reviewable.",
+        "id": "13658ec4-82ef-4074-b2e3-3731ecfc85c3",
+        "options": [
+          "Input, output, validation, and authorization",
+          "Only the button color",
+          "A shared root password"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing testing, validation, and security for query planning, select_related, prefetch_related, and bounded reads?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "36f52053-6f08-4f7c-854a-c2f55595ff69",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden UI control is server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "The system check framework catches many configuration problems early.",
+        "id": "9765b0e9-2685-4155-94e9-9ce7e5a34b92",
+        "options": [
+          "python manage.py check",
+          "python manage.py expose-secrets",
+          "python manage.py skip-tests"
+        ],
+        "position": 3,
+        "prompt": "Which command checks a Django project configuration?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Advanced ORM & Query Optimization: Testing and Security knowledge check"
+  },
+  "slug": "17-advanced-orm-query-optimization-testing-and-security",
+  "syntax_reference_ids": [],
+  "title": "Advanced ORM & Query Optimization: Testing and Security",
+  "translation": {
+    "english_available": true,
+    "english_length": 2648,
+    "myanmar_available": true,
+    "myanmar_length": 293
+  }
+}

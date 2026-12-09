@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "<article class=\"component\"><h2>Adaptive card</h2></article>",
+      "description": "The semantic markup rendered by the CSS preview.",
+      "filename": "index.html",
+      "id": "49a24f9a-2309-46c3-bc6a-fdd3ab7f4f87",
+      "language": "html",
+      "lesson_id": "7c5c693f-19a3-410c-8c04-4c4b0f98b6c0",
+      "position": 1,
+      "title": "Container Queries and Logical Properties — HTML structure"
+    },
+    {
+      "code": ".component { container-type: inline-size; padding-inline: 1rem; }\n@container (min-width: 30rem) { .component { display: grid; } }",
+      "description": "The stylesheet applied inside the CSS preview.",
+      "filename": "styles.css",
+      "id": "0f84da76-6b9e-46f1-9db0-eeae22b4cf43",
+      "language": "css",
+      "lesson_id": "7c5c693f-19a3-410c-8c04-4c4b0f98b6c0",
+      "position": 2,
+      "title": "Container Queries and Logical Properties — CSS stylesheet"
+    }
+  ],
+  "content_en": "Introduction\nContainer Queries and Logical Properties introduces modern component-aware CSS through a small, inspectable component.\n\nLearning objectives\n- Explain modern component-aware CSS in your own words.\n- Write readable CSS using modern, maintainable patterns.\n- Preview the result and check keyboard accessibility.\n\nPrerequisites\nComplete the earlier lessons in Module 18.\n\nDetailed theory\nThis lesson explains modern component-aware CSS and shows how it supports a clear, resilient interface. CSS rules are matched against the HTML document tree. The browser resolves the cascade, computes values, and paints the result. Prefer semantic HTML, external stylesheets, logical properties, and progressive enhancement.\n\nCSS syntax\nUse the relevant CSS feature deliberately: modern component-aware CSS.\n\nHTML example\n```html\n<article class=\"component\"><h2>Adaptive card</h2></article>\n```\n\nCSS example\n```css\n.component { container-type: inline-size; padding-inline: 1rem; }\n@container (min-width: 30rem) { .component { display: grid; } }\n```\n\nBrowser preview\nThe CSS playground renders the HTML and CSS inside a sandboxed iframe. Scripts are disabled and the preview cannot access the parent application.\n\nLine-by-line explanation\nThe HTML supplies the content and class hooks. The selector identifies the intended element. Each declaration names one property and value; the browser applies the winning declarations after resolving the cascade. Layout and spacing should be tested at more than one viewport width.\n\nVisual explanation\nHTML document → selector matching → cascade and inheritance → computed style → layout → paint. Use developer tools to inspect each stage rather than guessing.\n\nCommon mistakes\n- Writing a selector that does not match the intended element.\n- Using fixed pixels everywhere instead of scalable units and constraints.\n- Removing focus outlines or relying on hover for an essential action.\n- Creating animation without a reduced-motion alternative.\n\nBest practices\nUse semantic HTML, keep selectors focused, prefer class and component-level styles, use custom properties for repeated tokens, use logical properties for international layouts, and test keyboard navigation and contrast.\n\nPractice exercises\n- Easy: reproduce the example and change one property.\n- Medium: add a second component state and explain the cascade.\n- Challenge: make the component responsive and add a visible focus state.\nHints: inspect the matched rules first; change one declaration at a time.\nGuided solution: start with semantic HTML, add the smallest selector, preview at narrow and wide widths, then add the accessibility check.\n\nSummary\nYou can now explain modern component-aware CSS, write the matching CSS, preview it safely, and evaluate its responsive and accessible behavior.\n\nNext lesson\nContinue with the next lesson.\n\nMyanmar explanation\nဒီ lesson တွင် CSS feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။\n",
+  "content_file": "lessons/19-container-queries-and-logical-properties.json",
+  "content_mm": "Container Queries and Logical Properties ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nဒီ lesson တွင် CSS feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။",
+  "course_id": "322df06b-1cb9-4fae-b430-639cc1de6b23",
+  "course_slug": "css",
+  "description": "This lesson explains modern component-aware CSS and shows how it supports a clear, resilient interface.",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "7c5c693f-19a3-410c-8c04-4c4b0f98b6c0",
+  "module_id": "4725321b-f569-47fa-92ed-96032af15175",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanations and retry after studying missed concepts.",
+    "id": "4094f0a7-0939-4168-8082-b3be7fc2532f",
+    "questions": [
+      {
+        "explanation": "CSS is easier to maintain when its rules and layout choices have a clear purpose.",
+        "id": "d2fecf1e-8ded-47a1-9ebf-9e6c23393785",
+        "options": [
+          "Use modern component-aware CSS intentionally",
+          "Put every style inline",
+          "Ignore the cascade"
+        ],
+        "position": 1,
+        "prompt": "What is the main CSS idea in Container Queries and Logical Properties?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Visible focus is an important accessibility requirement.",
+        "id": "ced78365-5c46-43c0-b3ef-2fb27ee0746e",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a keyboard user should be able to see focus on interactive controls.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Semantic structure and focused rules support maintainability and accessibility.",
+        "id": "d0a41778-16d4-45f2-ba8d-c7337f488e4e",
+        "options": [
+          "Use semantic HTML and focused CSS selectors",
+          "Remove focus outlines",
+          "Use fixed widths for every device"
+        ],
+        "position": 3,
+        "prompt": "Which pattern is recommended?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Users can request reduced motion, so non-essential motion should have a safe alternative.",
+        "id": "ae776085-1674-497d-ab0d-c0817d0ead2c",
+        "options": [
+          "Animations and transitions",
+          "Text content",
+          "HTML headings"
+        ],
+        "position": 4,
+        "prompt": "Which feature should respect reduced motion?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Container Queries and Logical Properties knowledge check"
+  },
+  "slug": "19-container-queries-and-logical-properties",
+  "syntax_reference_ids": [],
+  "title": "Container Queries and Logical Properties",
+  "translation": {
+    "english_available": true,
+    "english_length": 2936,
+    "myanmar_available": true,
+    "myanmar_length": 161
+  }
+}

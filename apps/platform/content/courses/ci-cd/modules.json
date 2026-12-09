@@ -1,0 +1,1830 @@
+{
+  "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+  "course_slug": "ci-cd",
+  "modules": [
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "33bd9e8e-b82b-4eac-829c-69be53bc873a",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/01-what-is-ci-cd.json",
+          "description": "CI integrates small changes frequently and runs automated checks. Continuous delivery keeps a releasable artifact ready; continuous deployment additionally releases automatically under approved policy. DevOps is a collaboration and systems practice, not a tool brand. Measure feedback time, failure recovery, and change risk.",
+          "id": "f2f12747-f125-4dd1-9d8b-dcaae80ff35d",
+          "order_index": 1,
+          "slug": "01-what-is-ci-cd",
+          "title": "What Is CI/CD?"
+        },
+        {
+          "content_file": "lessons/01-software-delivery-flow.json",
+          "description": "A delivery pipeline is a set of explicit stages with inputs, outputs, dependencies, and failure handling. A green build means only that the defined checks passed; it is not proof of production safety. Add approvals, rollback signals, and environment boundaries where risk requires them.",
+          "id": "b5347b56-957f-4c5c-8554-f300cef3de41",
+          "order_index": 2,
+          "slug": "01-software-delivery-flow",
+          "title": "Software Delivery Flow"
+        },
+        {
+          "content_file": "lessons/01-git-branches-commits-and-pull-requests.json",
+          "description": "Automation starts with trustworthy source history. Small commits, protected branches, reviewed pull requests, and reproducible tags make failures traceable. Never put credentials in commits; rotate anything exposed and treat history as persistent evidence.",
+          "id": "5043f4ca-11a5-453a-96d4-dfb1520617c8",
+          "order_index": 3,
+          "slug": "01-git-branches-commits-and-pull-requests",
+          "title": "Git Branches, Commits, and Pull Requests"
+        },
+        {
+          "content_file": "lessons/01-github-collaboration-and-protected-environments.json",
+          "description": "Repository settings are part of the security model. Use least-privilege workflow permissions, protected branches, environment approvals, and separate deployment identities. Untrusted pull requests must not receive privileged secrets. OIDC is preferable to long-lived cloud keys when a provider supports it.",
+          "id": "3025d911-bab8-4307-bea0-7d4937846fcb",
+          "order_index": 4,
+          "slug": "01-github-collaboration-and-protected-environments",
+          "title": "GitHub Collaboration and Protected Environments"
+        },
+        {
+          "content_file": "lessons/01-linux-and-bash-for-automation.json",
+          "description": "A shell script is an interface with quoting, inputs, exit codes, and side effects. Use strict modes deliberately, validate paths, avoid secret leakage, and make destructive operations opt-in. The platform displays scripts but never runs learner-provided shell on the host.",
+          "id": "8e82398e-bbea-44fa-923d-d147ac120ab1",
+          "order_index": 5,
+          "slug": "01-linux-and-bash-for-automation",
+          "title": "Linux and Bash for Automation"
+        },
+        {
+          "content_file": "lessons/01-your-first-ci-pipeline.json",
+          "description": "A minimal pipeline checks out source and runs a deterministic validation step. Pin actions to reviewed immutable references for production, restrict permissions, cache only safe dependencies, and upload artifacts only when their contents are understood. This example is for reading and local review.",
+          "id": "52c03d9d-63ae-42c5-beaa-6edc053a5b42",
+          "order_index": 6,
+          "slug": "01-your-first-ci-pipeline",
+          "title": "Your First CI Pipeline"
+        },
+        {
+          "content_file": "lessons/01-module-1-review-and-pipeline-assessment.json",
+          "description": "A professional pipeline makes quality, security, and release decisions visible. Define the artifact contract, test evidence, approval gate, deployment identity, environment configuration, monitoring signal, and rollback procedure before enabling automation. A simulator is not an actual GitHub Actions or production run.",
+          "id": "7c9b709e-2229-4ce0-8086-6ffc9845aed2",
+          "order_index": 7,
+          "slug": "01-module-1-review-and-pipeline-assessment",
+          "title": "Module 1 Review and Pipeline Assessment"
+        }
+      ],
+      "order_index": 1,
+      "title": "Introduction to CI/CD & DevOps",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "963d5965-49dd-44b9-98c6-2c9f1c651b37",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/02-sdlc-and-feedback-loops.json",
+          "description": "This lesson applies planning, implementation, validation, release, and learning loops, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "31d4ec21-3922-41b4-b3f1-635f21728157",
+          "order_index": 1,
+          "slug": "02-sdlc-and-feedback-loops",
+          "title": "SDLC and Feedback Loops"
+        },
+        {
+          "content_file": "lessons/02-sdlc-and-feedback-loops-implementation.json",
+          "description": "This lesson applies implementing planning, implementation, validation, release, and learning loops with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "1b1c027f-f5ec-414b-bac1-b8b164d46756",
+          "order_index": 2,
+          "slug": "02-sdlc-and-feedback-loops-implementation",
+          "title": "SDLC and Feedback Loops: Implementation"
+        },
+        {
+          "content_file": "lessons/02-sdlc-and-feedback-loops-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for planning, implementation, validation, release, and learning loops. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "a2c8dc7c-ba3f-491a-a0a2-5826be86eb92",
+          "order_index": 3,
+          "slug": "02-sdlc-and-feedback-loops-verification",
+          "title": "SDLC and Feedback Loops: Verification"
+        },
+        {
+          "content_file": "lessons/02-sdlc-and-feedback-loops-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering planning, implementation, validation, release, and learning loops in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "e77d35b9-e1a7-44dc-848e-d44eff1eec23",
+          "order_index": 4,
+          "slug": "02-sdlc-and-feedback-loops-recovery-and-operations",
+          "title": "SDLC and Feedback Loops: Recovery and Operations"
+        }
+      ],
+      "order_index": 2,
+      "title": "Software Development Lifecycle",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "f64e8338-c953-4bc5-a170-f9a3e2e52ef7",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/03-git-internals.json",
+          "description": "This lesson applies objects, refs, merges, rebases, and safe history, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "d49e5436-3fd9-49e3-a28c-9042f6189c5c",
+          "order_index": 1,
+          "slug": "03-git-internals",
+          "title": "Git Internals"
+        },
+        {
+          "content_file": "lessons/03-git-internals-implementation.json",
+          "description": "This lesson applies implementing objects, refs, merges, rebases, and safe history with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "793ba032-5fdf-44bd-8d29-420e42db7734",
+          "order_index": 2,
+          "slug": "03-git-internals-implementation",
+          "title": "Git Internals: Implementation"
+        },
+        {
+          "content_file": "lessons/03-git-internals-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for objects, refs, merges, rebases, and safe history. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "2dcd8124-7fef-47dc-95e0-67437c84350c",
+          "order_index": 3,
+          "slug": "03-git-internals-verification",
+          "title": "Git Internals: Verification"
+        },
+        {
+          "content_file": "lessons/03-git-internals-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering objects, refs, merges, rebases, and safe history in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "11efe669-06f2-47c3-9ca5-bf3a97c16471",
+          "order_index": 4,
+          "slug": "03-git-internals-recovery-and-operations",
+          "title": "Git Internals: Recovery and Operations"
+        }
+      ],
+      "order_index": 3,
+      "title": "Git Fundamentals",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "faba7de0-3f52-4e7b-8e59-f47d2c0193b9",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/04-github-repository-operations.json",
+          "description": "This lesson applies issues, reviews, permissions, and collaboration, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "86712e5e-deee-411b-b22b-40cdf0a1bc3c",
+          "order_index": 1,
+          "slug": "04-github-repository-operations",
+          "title": "GitHub Repository Operations"
+        },
+        {
+          "content_file": "lessons/04-github-repository-operations-implementation.json",
+          "description": "This lesson applies implementing issues, reviews, permissions, and collaboration with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "f822544b-5d28-4e75-a0d6-b40da662905e",
+          "order_index": 2,
+          "slug": "04-github-repository-operations-implementation",
+          "title": "GitHub Repository Operations: Implementation"
+        },
+        {
+          "content_file": "lessons/04-github-repository-operations-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for issues, reviews, permissions, and collaboration. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "2430fb90-910e-412d-8d14-59b20d82589a",
+          "order_index": 3,
+          "slug": "04-github-repository-operations-verification",
+          "title": "GitHub Repository Operations: Verification"
+        },
+        {
+          "content_file": "lessons/04-github-repository-operations-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering issues, reviews, permissions, and collaboration in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "a942701d-f004-4fed-972f-9f8d79782024",
+          "order_index": 4,
+          "slug": "04-github-repository-operations-recovery-and-operations",
+          "title": "GitHub Repository Operations: Recovery and Operations"
+        }
+      ],
+      "order_index": 4,
+      "title": "GitHub & Collaboration",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "ed2feccb-d514-4980-8517-0962345f370b",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/05-shell-automation.json",
+          "description": "This lesson applies portable Bash, exit codes, and safe side effects, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "25b3fd8c-54dc-4cd6-bd78-da86d96b80a4",
+          "order_index": 1,
+          "slug": "05-shell-automation",
+          "title": "Shell Automation"
+        },
+        {
+          "content_file": "lessons/05-shell-automation-implementation.json",
+          "description": "This lesson applies implementing portable Bash, exit codes, and safe side effects with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "09cccfd8-567a-4b64-8106-566e1790a548",
+          "order_index": 2,
+          "slug": "05-shell-automation-implementation",
+          "title": "Shell Automation: Implementation"
+        },
+        {
+          "content_file": "lessons/05-shell-automation-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for portable Bash, exit codes, and safe side effects. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "0437eba0-beeb-46c4-bf18-88de72c79922",
+          "order_index": 3,
+          "slug": "05-shell-automation-verification",
+          "title": "Shell Automation: Verification"
+        },
+        {
+          "content_file": "lessons/05-shell-automation-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering portable Bash, exit codes, and safe side effects in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "fb5f268e-f1d0-46df-9a0b-e75ef7aaa3d5",
+          "order_index": 4,
+          "slug": "05-shell-automation-recovery-and-operations",
+          "title": "Shell Automation: Recovery and Operations"
+        }
+      ],
+      "order_index": 5,
+      "title": "Linux & Shell Scripting",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "ee431dbd-1f4d-45ae-bdf8-5139f895e1c0",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/06-ci-concepts.json",
+          "description": "This lesson applies triggers, runners, jobs, steps, and artifacts, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "d6a59f00-80ed-4403-96b2-e79bdb972603",
+          "order_index": 1,
+          "slug": "06-ci-concepts",
+          "title": "CI Concepts"
+        },
+        {
+          "content_file": "lessons/06-ci-concepts-implementation.json",
+          "description": "This lesson applies implementing triggers, runners, jobs, steps, and artifacts with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "6d3065e3-e398-4c83-97c3-7b52a9c2ffec",
+          "order_index": 2,
+          "slug": "06-ci-concepts-implementation",
+          "title": "CI Concepts: Implementation"
+        },
+        {
+          "content_file": "lessons/06-ci-concepts-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for triggers, runners, jobs, steps, and artifacts. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "9a6c8a9a-33d1-4e74-b82c-a0899e5943c0",
+          "order_index": 3,
+          "slug": "06-ci-concepts-verification",
+          "title": "CI Concepts: Verification"
+        },
+        {
+          "content_file": "lessons/06-ci-concepts-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering triggers, runners, jobs, steps, and artifacts in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "a8f324eb-817a-450e-8031-90ca1e37624c",
+          "order_index": 4,
+          "slug": "06-ci-concepts-recovery-and-operations",
+          "title": "CI Concepts: Recovery and Operations"
+        }
+      ],
+      "order_index": 6,
+      "title": "CI Pipeline Fundamentals",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "5fa82c75-9345-467d-88ad-6ee22a8bc173",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/07-github-actions-basics.json",
+          "description": "This lesson applies workflow syntax, permissions, and event filters, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "fcccd521-fc9b-4f3d-a18c-0d30e197ffb6",
+          "order_index": 1,
+          "slug": "07-github-actions-basics",
+          "title": "GitHub Actions Basics"
+        },
+        {
+          "content_file": "lessons/07-github-actions-basics-implementation.json",
+          "description": "This lesson applies implementing workflow syntax, permissions, and event filters with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "f9857d47-2557-4d88-81cd-24aaa2e17e56",
+          "order_index": 2,
+          "slug": "07-github-actions-basics-implementation",
+          "title": "GitHub Actions Basics: Implementation"
+        },
+        {
+          "content_file": "lessons/07-github-actions-basics-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for workflow syntax, permissions, and event filters. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "23357531-243d-4317-8f62-1bcd9f832d5f",
+          "order_index": 3,
+          "slug": "07-github-actions-basics-verification",
+          "title": "GitHub Actions Basics: Verification"
+        },
+        {
+          "content_file": "lessons/07-github-actions-basics-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering workflow syntax, permissions, and event filters in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "12a6b7dd-3161-428f-93ca-3ee045b44f40",
+          "order_index": 4,
+          "slug": "07-github-actions-basics-recovery-and-operations",
+          "title": "GitHub Actions Basics: Recovery and Operations"
+        }
+      ],
+      "order_index": 7,
+      "title": "GitHub Actions Fundamentals",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "d77d94a7-8f9b-45a1-9cc6-a27d14b309f2",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/08-github-actions-at-scale.json",
+          "description": "This lesson applies matrices, reusable workflows, environments, and approvals, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "883fa585-7685-482c-9265-1b0d21fe2884",
+          "order_index": 1,
+          "slug": "08-github-actions-at-scale",
+          "title": "GitHub Actions at Scale"
+        },
+        {
+          "content_file": "lessons/08-github-actions-at-scale-implementation.json",
+          "description": "This lesson applies implementing matrices, reusable workflows, environments, and approvals with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "5568f42d-efbe-498d-9534-5a07381284f2",
+          "order_index": 2,
+          "slug": "08-github-actions-at-scale-implementation",
+          "title": "GitHub Actions at Scale: Implementation"
+        },
+        {
+          "content_file": "lessons/08-github-actions-at-scale-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for matrices, reusable workflows, environments, and approvals. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "d7ccf73c-f12a-40c4-b5df-b1801da50063",
+          "order_index": 3,
+          "slug": "08-github-actions-at-scale-verification",
+          "title": "GitHub Actions at Scale: Verification"
+        },
+        {
+          "content_file": "lessons/08-github-actions-at-scale-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering matrices, reusable workflows, environments, and approvals in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "074fb73e-bc45-40a5-82ad-b0d99d2adf6b",
+          "order_index": 4,
+          "slug": "08-github-actions-at-scale-recovery-and-operations",
+          "title": "GitHub Actions at Scale: Recovery and Operations"
+        }
+      ],
+      "order_index": 8,
+      "title": "Advanced GitHub Actions",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "581fb4b2-daf8-46df-97d3-a157ea250c76",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/09-testing-in-ci.json",
+          "description": "This lesson applies unit, integration, contract, and end-to-end checks, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "fb475241-8df8-4c52-a761-15a41e50e6db",
+          "order_index": 1,
+          "slug": "09-testing-in-ci",
+          "title": "Testing in CI"
+        },
+        {
+          "content_file": "lessons/09-testing-in-ci-implementation.json",
+          "description": "This lesson applies implementing unit, integration, contract, and end-to-end checks with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "d6cc4f91-b926-4d02-a3d0-cf0426d8f8ef",
+          "order_index": 2,
+          "slug": "09-testing-in-ci-implementation",
+          "title": "Testing in CI: Implementation"
+        },
+        {
+          "content_file": "lessons/09-testing-in-ci-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for unit, integration, contract, and end-to-end checks. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "527c9213-a53d-4e13-a227-735e7f2249f5",
+          "order_index": 3,
+          "slug": "09-testing-in-ci-verification",
+          "title": "Testing in CI: Verification"
+        },
+        {
+          "content_file": "lessons/09-testing-in-ci-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering unit, integration, contract, and end-to-end checks in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "b7a4a0cb-d1e2-46e4-8ca9-feecfbcf35ed",
+          "order_index": 4,
+          "slug": "09-testing-in-ci-recovery-and-operations",
+          "title": "Testing in CI: Recovery and Operations"
+        }
+      ],
+      "order_index": 9,
+      "title": "Automated Testing in CI",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "f30923a4-725b-4955-a88f-944f6e7a98c2",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/10-builds-and-artifacts.json",
+          "description": "This lesson applies reproducible builds, provenance, and retention, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "bf72af7c-8a6e-48ec-aae8-a8502d169d08",
+          "order_index": 1,
+          "slug": "10-builds-and-artifacts",
+          "title": "Builds and Artifacts"
+        },
+        {
+          "content_file": "lessons/10-builds-and-artifacts-implementation.json",
+          "description": "This lesson applies implementing reproducible builds, provenance, and retention with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "f071806d-84a5-4f84-9eb0-721f0f310890",
+          "order_index": 2,
+          "slug": "10-builds-and-artifacts-implementation",
+          "title": "Builds and Artifacts: Implementation"
+        },
+        {
+          "content_file": "lessons/10-builds-and-artifacts-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for reproducible builds, provenance, and retention. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "b85b99f9-6f0f-4c60-8ae8-b91c803e4332",
+          "order_index": 3,
+          "slug": "10-builds-and-artifacts-verification",
+          "title": "Builds and Artifacts: Verification"
+        },
+        {
+          "content_file": "lessons/10-builds-and-artifacts-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering reproducible builds, provenance, and retention in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "f6ef58b1-f2a3-484b-a805-95f2c25c52b0",
+          "order_index": 4,
+          "slug": "10-builds-and-artifacts-recovery-and-operations",
+          "title": "Builds and Artifacts: Recovery and Operations"
+        }
+      ],
+      "order_index": 10,
+      "title": "Build Automation & Artifacts",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "ec664150-3aaa-4e71-8768-bed6f5de7a11",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/11-gitlab-ci-basics.json",
+          "description": "This lesson applies stages, jobs, runners, and variables, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "f1a312e2-609f-42e8-926a-1c679fecc9e4",
+          "order_index": 1,
+          "slug": "11-gitlab-ci-basics",
+          "title": "GitLab CI Basics"
+        },
+        {
+          "content_file": "lessons/11-gitlab-ci-basics-implementation.json",
+          "description": "This lesson applies implementing stages, jobs, runners, and variables with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "12de4d5d-8a63-4ee6-8405-26ac7c29bddd",
+          "order_index": 2,
+          "slug": "11-gitlab-ci-basics-implementation",
+          "title": "GitLab CI Basics: Implementation"
+        },
+        {
+          "content_file": "lessons/11-gitlab-ci-basics-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for stages, jobs, runners, and variables. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "c978886a-1fa3-4731-9052-e512e7d7118e",
+          "order_index": 3,
+          "slug": "11-gitlab-ci-basics-verification",
+          "title": "GitLab CI Basics: Verification"
+        },
+        {
+          "content_file": "lessons/11-gitlab-ci-basics-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering stages, jobs, runners, and variables in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "793237e9-5f9f-4cd5-b168-a51654e4ca07",
+          "order_index": 4,
+          "slug": "11-gitlab-ci-basics-recovery-and-operations",
+          "title": "GitLab CI Basics: Recovery and Operations"
+        }
+      ],
+      "order_index": 11,
+      "title": "GitLab CI/CD Fundamentals",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "3bb97f63-cade-47fb-8601-d70c29981bc6",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/12-gitlab-pipeline-design.json",
+          "description": "This lesson applies rules, needs, environments, and protected variables, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "1bc4a248-6371-45b8-99ea-decb8a9392b3",
+          "order_index": 1,
+          "slug": "12-gitlab-pipeline-design",
+          "title": "GitLab Pipeline Design"
+        },
+        {
+          "content_file": "lessons/12-gitlab-pipeline-design-implementation.json",
+          "description": "This lesson applies implementing rules, needs, environments, and protected variables with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "b5769018-b95a-4c68-b149-fe16ce217cc5",
+          "order_index": 2,
+          "slug": "12-gitlab-pipeline-design-implementation",
+          "title": "GitLab Pipeline Design: Implementation"
+        },
+        {
+          "content_file": "lessons/12-gitlab-pipeline-design-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for rules, needs, environments, and protected variables. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "539d60c9-400d-40cd-ad9e-2948f32727c8",
+          "order_index": 3,
+          "slug": "12-gitlab-pipeline-design-verification",
+          "title": "GitLab Pipeline Design: Verification"
+        },
+        {
+          "content_file": "lessons/12-gitlab-pipeline-design-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering rules, needs, environments, and protected variables in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "def755fb-4ba1-4deb-be8c-03bad8a38c37",
+          "order_index": 4,
+          "slug": "12-gitlab-pipeline-design-recovery-and-operations",
+          "title": "GitLab Pipeline Design: Recovery and Operations"
+        }
+      ],
+      "order_index": 12,
+      "title": "Advanced GitLab Pipelines",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "a46d3dd0-6419-4a51-b806-afbbe6309219",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/13-jenkins-fundamentals.json",
+          "description": "This lesson applies controllers, agents, credentials, and jobs, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "d6e296db-1d9a-431f-89d2-2b293a3cbadd",
+          "order_index": 1,
+          "slug": "13-jenkins-fundamentals",
+          "title": "Jenkins Fundamentals"
+        },
+        {
+          "content_file": "lessons/13-jenkins-fundamentals-implementation.json",
+          "description": "This lesson applies implementing controllers, agents, credentials, and jobs with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "1dd6f611-7dfb-4aee-b7f1-96599ed69465",
+          "order_index": 2,
+          "slug": "13-jenkins-fundamentals-implementation",
+          "title": "Jenkins Fundamentals: Implementation"
+        },
+        {
+          "content_file": "lessons/13-jenkins-fundamentals-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for controllers, agents, credentials, and jobs. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "4a773eb4-1f2e-42d3-8300-6f24085fb557",
+          "order_index": 3,
+          "slug": "13-jenkins-fundamentals-verification",
+          "title": "Jenkins Fundamentals: Verification"
+        },
+        {
+          "content_file": "lessons/13-jenkins-fundamentals-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering controllers, agents, credentials, and jobs in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "6aea8231-0a83-4f5d-abbc-0bdda2494196",
+          "order_index": 4,
+          "slug": "13-jenkins-fundamentals-recovery-and-operations",
+          "title": "Jenkins Fundamentals: Recovery and Operations"
+        }
+      ],
+      "order_index": 13,
+      "title": "Jenkins Fundamentals",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "413a4722-b925-4149-b1fa-f3df953d0a1c",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/14-jenkins-declarative-pipelines.json",
+          "description": "This lesson applies Jenkinsfile stages, post actions, and approvals, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "fe4bd78a-323d-404b-9e2f-b7f63507e815",
+          "order_index": 1,
+          "slug": "14-jenkins-declarative-pipelines",
+          "title": "Jenkins Declarative Pipelines"
+        },
+        {
+          "content_file": "lessons/14-jenkins-declarative-pipelines-implementation.json",
+          "description": "This lesson applies implementing Jenkinsfile stages, post actions, and approvals with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "1b6283bb-7ebc-47f6-9c3e-f58403050f4c",
+          "order_index": 2,
+          "slug": "14-jenkins-declarative-pipelines-implementation",
+          "title": "Jenkins Declarative Pipelines: Implementation"
+        },
+        {
+          "content_file": "lessons/14-jenkins-declarative-pipelines-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for Jenkinsfile stages, post actions, and approvals. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "0db5f8c5-45d6-437b-9183-858285ba24a7",
+          "order_index": 3,
+          "slug": "14-jenkins-declarative-pipelines-verification",
+          "title": "Jenkins Declarative Pipelines: Verification"
+        },
+        {
+          "content_file": "lessons/14-jenkins-declarative-pipelines-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering Jenkinsfile stages, post actions, and approvals in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "b1aadd20-4987-4c2c-81ce-5a06e4bc8808",
+          "order_index": 4,
+          "slug": "14-jenkins-declarative-pipelines-recovery-and-operations",
+          "title": "Jenkins Declarative Pipelines: Recovery and Operations"
+        }
+      ],
+      "order_index": 14,
+      "title": "Jenkins Declarative Pipelines",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "5eeb5d2b-3da5-4c96-ae76-fcb6095d3aaa",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/15-jenkins-automation.json",
+          "description": "This lesson applies shared libraries, agents, and safe credentials, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "1ad2ba42-2f54-4696-9b25-a1ab3ca21ee3",
+          "order_index": 1,
+          "slug": "15-jenkins-automation",
+          "title": "Jenkins Automation"
+        },
+        {
+          "content_file": "lessons/15-jenkins-automation-implementation.json",
+          "description": "This lesson applies implementing shared libraries, agents, and safe credentials with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "8b9094aa-0afd-4187-a176-0792883f42b9",
+          "order_index": 2,
+          "slug": "15-jenkins-automation-implementation",
+          "title": "Jenkins Automation: Implementation"
+        },
+        {
+          "content_file": "lessons/15-jenkins-automation-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for shared libraries, agents, and safe credentials. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "1fa3464b-3a14-4131-8fb0-f32855810421",
+          "order_index": 3,
+          "slug": "15-jenkins-automation-verification",
+          "title": "Jenkins Automation: Verification"
+        },
+        {
+          "content_file": "lessons/15-jenkins-automation-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering shared libraries, agents, and safe credentials in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "034e437d-b7b5-45a9-847a-4cbfd854cf9e",
+          "order_index": 4,
+          "slug": "15-jenkins-automation-recovery-and-operations",
+          "title": "Jenkins Automation: Recovery and Operations"
+        }
+      ],
+      "order_index": 15,
+      "title": "Advanced Jenkins Automation",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "81ab5759-847e-407b-8fbb-7e8dd7b2b4ec",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/16-docker-fundamentals.json",
+          "description": "This lesson applies images, containers, layers, and lifecycle, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "8204c4fb-bb69-4fc4-9fe4-a71172c511b5",
+          "order_index": 1,
+          "slug": "16-docker-fundamentals",
+          "title": "Docker Fundamentals"
+        },
+        {
+          "content_file": "lessons/16-docker-fundamentals-implementation.json",
+          "description": "This lesson applies implementing images, containers, layers, and lifecycle with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "333be57c-decf-4216-80d7-eeca8bb1c2bd",
+          "order_index": 2,
+          "slug": "16-docker-fundamentals-implementation",
+          "title": "Docker Fundamentals: Implementation"
+        },
+        {
+          "content_file": "lessons/16-docker-fundamentals-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for images, containers, layers, and lifecycle. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "3ae8c54d-348a-4327-a0b8-a251702b64e2",
+          "order_index": 3,
+          "slug": "16-docker-fundamentals-verification",
+          "title": "Docker Fundamentals: Verification"
+        },
+        {
+          "content_file": "lessons/16-docker-fundamentals-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering images, containers, layers, and lifecycle in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "691e7fb7-236d-4837-84ab-86e1be2d1df5",
+          "order_index": 4,
+          "slug": "16-docker-fundamentals-recovery-and-operations",
+          "title": "Docker Fundamentals: Recovery and Operations"
+        }
+      ],
+      "order_index": 16,
+      "title": "Docker Fundamentals",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "096fef46-24d5-45a4-a2ea-a9ca98985012",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/17-docker-build-optimization.json",
+          "description": "This lesson applies multi-stage builds, caching, and small images, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "d5947a57-2484-40a9-91c4-43a0e787c51a",
+          "order_index": 1,
+          "slug": "17-docker-build-optimization",
+          "title": "Docker Build Optimization"
+        },
+        {
+          "content_file": "lessons/17-docker-build-optimization-implementation.json",
+          "description": "This lesson applies implementing multi-stage builds, caching, and small images with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "d8cbfdec-418f-44b7-a0c0-d308627098c2",
+          "order_index": 2,
+          "slug": "17-docker-build-optimization-implementation",
+          "title": "Docker Build Optimization: Implementation"
+        },
+        {
+          "content_file": "lessons/17-docker-build-optimization-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for multi-stage builds, caching, and small images. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "f3edd6d8-63f2-4577-80f1-a8a68c1e6784",
+          "order_index": 3,
+          "slug": "17-docker-build-optimization-verification",
+          "title": "Docker Build Optimization: Verification"
+        },
+        {
+          "content_file": "lessons/17-docker-build-optimization-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering multi-stage builds, caching, and small images in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "076037b7-6e81-4d34-83f2-82135ddc57a8",
+          "order_index": 4,
+          "slug": "17-docker-build-optimization-recovery-and-operations",
+          "title": "Docker Build Optimization: Recovery and Operations"
+        }
+      ],
+      "order_index": 17,
+      "title": "Docker Build Optimization",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "13387b9a-f943-458f-96cd-036c5db9ddf0",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/18-container-supply-chain.json",
+          "description": "This lesson applies registries, signing, scanning, and provenance, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "12be2b2c-f800-4664-8374-e452705ff7c3",
+          "order_index": 1,
+          "slug": "18-container-supply-chain",
+          "title": "Container Supply Chain"
+        },
+        {
+          "content_file": "lessons/18-container-supply-chain-implementation.json",
+          "description": "This lesson applies implementing registries, signing, scanning, and provenance with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "c4d35235-8cff-4070-a7bd-0c79859ce986",
+          "order_index": 2,
+          "slug": "18-container-supply-chain-implementation",
+          "title": "Container Supply Chain: Implementation"
+        },
+        {
+          "content_file": "lessons/18-container-supply-chain-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for registries, signing, scanning, and provenance. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "35cfb2e0-6699-46d4-a10a-8ec51aa9023a",
+          "order_index": 3,
+          "slug": "18-container-supply-chain-verification",
+          "title": "Container Supply Chain: Verification"
+        },
+        {
+          "content_file": "lessons/18-container-supply-chain-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering registries, signing, scanning, and provenance in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "ad85e87f-92f2-44f4-9349-19b3f723f3ae",
+          "order_index": 4,
+          "slug": "18-container-supply-chain-recovery-and-operations",
+          "title": "Container Supply Chain: Recovery and Operations"
+        }
+      ],
+      "order_index": 18,
+      "title": "Container Registries & Supply Chain",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "0ce2738c-709d-4c3c-8237-ee50273be6bd",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/19-continuous-delivery.json",
+          "description": "This lesson applies release candidates, environments, and promotion, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "e72f444f-df3f-4db1-82ea-72594067089e",
+          "order_index": 1,
+          "slug": "19-continuous-delivery",
+          "title": "Continuous Delivery"
+        },
+        {
+          "content_file": "lessons/19-continuous-delivery-implementation.json",
+          "description": "This lesson applies implementing release candidates, environments, and promotion with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "e4f984f3-867b-46fe-a9c4-e66dfde1ce5d",
+          "order_index": 2,
+          "slug": "19-continuous-delivery-implementation",
+          "title": "Continuous Delivery: Implementation"
+        },
+        {
+          "content_file": "lessons/19-continuous-delivery-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for release candidates, environments, and promotion. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "9d4a79cb-e0c3-4354-962a-31e90dd63735",
+          "order_index": 3,
+          "slug": "19-continuous-delivery-verification",
+          "title": "Continuous Delivery: Verification"
+        },
+        {
+          "content_file": "lessons/19-continuous-delivery-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering release candidates, environments, and promotion in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "9764aac1-4a63-474c-949b-77f7dc8b5f98",
+          "order_index": 4,
+          "slug": "19-continuous-delivery-recovery-and-operations",
+          "title": "Continuous Delivery: Recovery and Operations"
+        }
+      ],
+      "order_index": 19,
+      "title": "Continuous Delivery Fundamentals",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "c5527215-3923-434b-8d31-fd630c00fc17",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/20-deployment-strategies.json",
+          "description": "This lesson applies rolling, blue-green, canary, and feature flags, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "26ce1abf-3b49-4fda-ae2b-28e238038f74",
+          "order_index": 1,
+          "slug": "20-deployment-strategies",
+          "title": "Deployment Strategies"
+        },
+        {
+          "content_file": "lessons/20-deployment-strategies-implementation.json",
+          "description": "This lesson applies implementing rolling, blue-green, canary, and feature flags with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "01311fc3-277e-4bf9-9dfb-6f08692a2430",
+          "order_index": 2,
+          "slug": "20-deployment-strategies-implementation",
+          "title": "Deployment Strategies: Implementation"
+        },
+        {
+          "content_file": "lessons/20-deployment-strategies-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for rolling, blue-green, canary, and feature flags. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "5a3bbbcc-2de8-4484-91a4-a6841a5624d3",
+          "order_index": 3,
+          "slug": "20-deployment-strategies-verification",
+          "title": "Deployment Strategies: Verification"
+        },
+        {
+          "content_file": "lessons/20-deployment-strategies-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering rolling, blue-green, canary, and feature flags in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "defbfc10-eefb-4eef-be64-456c21e1a647",
+          "order_index": 4,
+          "slug": "20-deployment-strategies-recovery-and-operations",
+          "title": "Deployment Strategies: Recovery and Operations"
+        }
+      ],
+      "order_index": 20,
+      "title": "Deployment Strategies",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "93ae042f-10e1-44b1-b934-1d302c36052d",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/21-aws-ci-cd.json",
+          "description": "This lesson applies OIDC, artifacts, and service boundaries, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "65863409-a2b3-4af9-8d6b-81d1a2b0886e",
+          "order_index": 1,
+          "slug": "21-aws-ci-cd",
+          "title": "AWS CI/CD"
+        },
+        {
+          "content_file": "lessons/21-aws-ci-cd-implementation.json",
+          "description": "This lesson applies implementing OIDC, artifacts, and service boundaries with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "7c9d1273-145f-48bd-b9b8-7276abcb0e18",
+          "order_index": 2,
+          "slug": "21-aws-ci-cd-implementation",
+          "title": "AWS CI/CD: Implementation"
+        },
+        {
+          "content_file": "lessons/21-aws-ci-cd-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for OIDC, artifacts, and service boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "93b60082-24ec-4346-9593-65f6658040bc",
+          "order_index": 3,
+          "slug": "21-aws-ci-cd-verification",
+          "title": "AWS CI/CD: Verification"
+        },
+        {
+          "content_file": "lessons/21-aws-ci-cd-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering OIDC, artifacts, and service boundaries in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "cdf26431-e17d-4031-bb42-3991d7d3c0aa",
+          "order_index": 4,
+          "slug": "21-aws-ci-cd-recovery-and-operations",
+          "title": "AWS CI/CD: Recovery and Operations"
+        }
+      ],
+      "order_index": 21,
+      "title": "AWS CI/CD Fundamentals",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "e6026b43-d98f-4f27-83d1-d68784b3bf58",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/22-aws-application-delivery.json",
+          "description": "This lesson applies deploying with approvals and rollback evidence, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "07be7b2c-e3c5-454c-8199-d3b59b8ef2f8",
+          "order_index": 1,
+          "slug": "22-aws-application-delivery",
+          "title": "AWS Application Delivery"
+        },
+        {
+          "content_file": "lessons/22-aws-application-delivery-implementation.json",
+          "description": "This lesson applies implementing deploying with approvals and rollback evidence with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "ae02037b-6f95-4459-a364-c9168bec5877",
+          "order_index": 2,
+          "slug": "22-aws-application-delivery-implementation",
+          "title": "AWS Application Delivery: Implementation"
+        },
+        {
+          "content_file": "lessons/22-aws-application-delivery-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for deploying with approvals and rollback evidence. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "aef880b3-d651-436f-bc36-94baa0378160",
+          "order_index": 3,
+          "slug": "22-aws-application-delivery-verification",
+          "title": "AWS Application Delivery: Verification"
+        },
+        {
+          "content_file": "lessons/22-aws-application-delivery-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering deploying with approvals and rollback evidence in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "2eb06c31-7bd8-4a9a-87f4-3f0052f858e9",
+          "order_index": 4,
+          "slug": "22-aws-application-delivery-recovery-and-operations",
+          "title": "AWS Application Delivery: Recovery and Operations"
+        }
+      ],
+      "order_index": 22,
+      "title": "AWS Application Deployment",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "0791d953-be14-49d4-a8df-82cc56bca1e2",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/23-kubernetes-fundamentals.json",
+          "description": "This lesson applies workloads, services, namespaces, and probes, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "0e2c6cf9-09be-4502-ae37-6e24e9871c82",
+          "order_index": 1,
+          "slug": "23-kubernetes-fundamentals",
+          "title": "Kubernetes Fundamentals"
+        },
+        {
+          "content_file": "lessons/23-kubernetes-fundamentals-implementation.json",
+          "description": "This lesson applies implementing workloads, services, namespaces, and probes with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "fb8883c5-3a93-45cc-90cd-598e6aeb7e8b",
+          "order_index": 2,
+          "slug": "23-kubernetes-fundamentals-implementation",
+          "title": "Kubernetes Fundamentals: Implementation"
+        },
+        {
+          "content_file": "lessons/23-kubernetes-fundamentals-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for workloads, services, namespaces, and probes. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "e7c67730-817a-4fbc-98d9-628dd150d56d",
+          "order_index": 3,
+          "slug": "23-kubernetes-fundamentals-verification",
+          "title": "Kubernetes Fundamentals: Verification"
+        },
+        {
+          "content_file": "lessons/23-kubernetes-fundamentals-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering workloads, services, namespaces, and probes in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "aba88f4c-6716-4665-a5ed-088029c2b986",
+          "order_index": 4,
+          "slug": "23-kubernetes-fundamentals-recovery-and-operations",
+          "title": "Kubernetes Fundamentals: Recovery and Operations"
+        }
+      ],
+      "order_index": 23,
+      "title": "Kubernetes Fundamentals",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "506331ad-8598-4ec4-abf3-e2dc721e68ed",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/24-kubernetes-delivery.json",
+          "description": "This lesson applies manifests, rollout status, and safe promotion, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "111cc29e-b4fa-4148-b675-5bf1a7653a7a",
+          "order_index": 1,
+          "slug": "24-kubernetes-delivery",
+          "title": "Kubernetes Delivery"
+        },
+        {
+          "content_file": "lessons/24-kubernetes-delivery-implementation.json",
+          "description": "This lesson applies implementing manifests, rollout status, and safe promotion with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "0d9ebd53-fd3f-4986-9e7a-6498374c0fb4",
+          "order_index": 2,
+          "slug": "24-kubernetes-delivery-implementation",
+          "title": "Kubernetes Delivery: Implementation"
+        },
+        {
+          "content_file": "lessons/24-kubernetes-delivery-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for manifests, rollout status, and safe promotion. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "16247ddd-f8af-4648-911c-a2e6aaec04b6",
+          "order_index": 3,
+          "slug": "24-kubernetes-delivery-verification",
+          "title": "Kubernetes Delivery: Verification"
+        },
+        {
+          "content_file": "lessons/24-kubernetes-delivery-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering manifests, rollout status, and safe promotion in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "260cfd98-7ce4-4b06-92ac-0d41b092a8df",
+          "order_index": 4,
+          "slug": "24-kubernetes-delivery-recovery-and-operations",
+          "title": "Kubernetes Delivery: Recovery and Operations"
+        }
+      ],
+      "order_index": 24,
+      "title": "Kubernetes CI/CD",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "8a29d223-9013-4031-8690-ee70d9db6e3f",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/25-helm-and-gitops.json",
+          "description": "This lesson applies charts, values, reconciliation, and drift, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "406cb92b-23d4-48ea-b670-8f4057f6ebba",
+          "order_index": 1,
+          "slug": "25-helm-and-gitops",
+          "title": "Helm and GitOps"
+        },
+        {
+          "content_file": "lessons/25-helm-and-gitops-implementation.json",
+          "description": "This lesson applies implementing charts, values, reconciliation, and drift with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "bfcd4abf-6df3-4927-93ae-eaa70e531e26",
+          "order_index": 2,
+          "slug": "25-helm-and-gitops-implementation",
+          "title": "Helm and GitOps: Implementation"
+        },
+        {
+          "content_file": "lessons/25-helm-and-gitops-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for charts, values, reconciliation, and drift. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "2ec8f61b-dd59-4f69-90e5-3719f9f9f30b",
+          "order_index": 3,
+          "slug": "25-helm-and-gitops-verification",
+          "title": "Helm and GitOps: Verification"
+        },
+        {
+          "content_file": "lessons/25-helm-and-gitops-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering charts, values, reconciliation, and drift in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "5e9481d0-064c-415a-84b4-662b620d8c60",
+          "order_index": 4,
+          "slug": "25-helm-and-gitops-recovery-and-operations",
+          "title": "Helm and GitOps: Recovery and Operations"
+        }
+      ],
+      "order_index": 25,
+      "title": "Helm & GitOps",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "ebfccaad-c67e-4f54-9b56-8f61d4d0d321",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/26-terraform-pipelines.json",
+          "description": "This lesson applies fmt, validate, plan, apply approval, and state, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "76c9fb6b-0ce3-49e3-8817-4573d4a27480",
+          "order_index": 1,
+          "slug": "26-terraform-pipelines",
+          "title": "Terraform Pipelines"
+        },
+        {
+          "content_file": "lessons/26-terraform-pipelines-implementation.json",
+          "description": "This lesson applies implementing fmt, validate, plan, apply approval, and state with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "8fc2f916-c58d-42d0-9df0-68434a6c0fe0",
+          "order_index": 2,
+          "slug": "26-terraform-pipelines-implementation",
+          "title": "Terraform Pipelines: Implementation"
+        },
+        {
+          "content_file": "lessons/26-terraform-pipelines-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for fmt, validate, plan, apply approval, and state. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "73669484-d9fd-4782-8cf7-c5204f10e514",
+          "order_index": 3,
+          "slug": "26-terraform-pipelines-verification",
+          "title": "Terraform Pipelines: Verification"
+        },
+        {
+          "content_file": "lessons/26-terraform-pipelines-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering fmt, validate, plan, apply approval, and state in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "ac4d3142-80b2-4271-a38a-b7c0a5156b64",
+          "order_index": 4,
+          "slug": "26-terraform-pipelines-recovery-and-operations",
+          "title": "Terraform Pipelines: Recovery and Operations"
+        }
+      ],
+      "order_index": 26,
+      "title": "Terraform for CI/CD",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "18535ff8-d84e-4127-9281-6e258ad72ac4",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/27-infrastructure-pipeline-design.json",
+          "description": "This lesson applies drift, policy checks, and environment isolation, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "f656ab7b-ddcb-46b0-b09a-38d188e3c0fe",
+          "order_index": 1,
+          "slug": "27-infrastructure-pipeline-design",
+          "title": "Infrastructure Pipeline Design"
+        },
+        {
+          "content_file": "lessons/27-infrastructure-pipeline-design-implementation.json",
+          "description": "This lesson applies implementing drift, policy checks, and environment isolation with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "8fa16793-0228-4b99-9348-2209ab73f2a4",
+          "order_index": 2,
+          "slug": "27-infrastructure-pipeline-design-implementation",
+          "title": "Infrastructure Pipeline Design: Implementation"
+        },
+        {
+          "content_file": "lessons/27-infrastructure-pipeline-design-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for drift, policy checks, and environment isolation. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "6b750ed5-14d0-4fcb-9e62-2918a13db039",
+          "order_index": 3,
+          "slug": "27-infrastructure-pipeline-design-verification",
+          "title": "Infrastructure Pipeline Design: Verification"
+        },
+        {
+          "content_file": "lessons/27-infrastructure-pipeline-design-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering drift, policy checks, and environment isolation in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "b011f873-8f46-4f0b-b82e-9e65405a1924",
+          "order_index": 4,
+          "slug": "27-infrastructure-pipeline-design-recovery-and-operations",
+          "title": "Infrastructure Pipeline Design: Recovery and Operations"
+        }
+      ],
+      "order_index": 27,
+      "title": "Infrastructure as Code Pipelines",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "a80a6063-004d-4270-a7b8-a31e74bcbb7a",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/28-secrets-and-identity.json",
+          "description": "This lesson applies OIDC, vaults, rotation, and redaction, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "9f46f41a-6e3f-4f6c-9598-caa15d3a344f",
+          "order_index": 1,
+          "slug": "28-secrets-and-identity",
+          "title": "Secrets and Identity"
+        },
+        {
+          "content_file": "lessons/28-secrets-and-identity-implementation.json",
+          "description": "This lesson applies implementing OIDC, vaults, rotation, and redaction with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "eaea5344-59e5-45bf-b2c2-8fa4cfaa7259",
+          "order_index": 2,
+          "slug": "28-secrets-and-identity-implementation",
+          "title": "Secrets and Identity: Implementation"
+        },
+        {
+          "content_file": "lessons/28-secrets-and-identity-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for OIDC, vaults, rotation, and redaction. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "0e3d39e0-51a4-409f-b2ce-4bed6613a5a4",
+          "order_index": 3,
+          "slug": "28-secrets-and-identity-verification",
+          "title": "Secrets and Identity: Verification"
+        },
+        {
+          "content_file": "lessons/28-secrets-and-identity-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering OIDC, vaults, rotation, and redaction in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "cb49645e-ed79-4e6b-b434-8b9a389528e9",
+          "order_index": 4,
+          "slug": "28-secrets-and-identity-recovery-and-operations",
+          "title": "Secrets and Identity: Recovery and Operations"
+        }
+      ],
+      "order_index": 28,
+      "title": "Secrets & Identity Management",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "b0ade7a0-91fb-4d61-bb9e-d863f50e70e7",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/29-devsecops-scanning.json",
+          "description": "This lesson applies SAST, dependency, container, and IaC checks, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "22b028c2-eceb-42be-8a6b-9f252fde6eb9",
+          "order_index": 1,
+          "slug": "29-devsecops-scanning",
+          "title": "DevSecOps Scanning"
+        },
+        {
+          "content_file": "lessons/29-devsecops-scanning-implementation.json",
+          "description": "This lesson applies implementing SAST, dependency, container, and IaC checks with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "f6e16d36-8308-45b5-b416-7dfadf279f9e",
+          "order_index": 2,
+          "slug": "29-devsecops-scanning-implementation",
+          "title": "DevSecOps Scanning: Implementation"
+        },
+        {
+          "content_file": "lessons/29-devsecops-scanning-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for SAST, dependency, container, and IaC checks. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "f7956f5a-950a-4d5d-a0d7-22b71c43e176",
+          "order_index": 3,
+          "slug": "29-devsecops-scanning-verification",
+          "title": "DevSecOps Scanning: Verification"
+        },
+        {
+          "content_file": "lessons/29-devsecops-scanning-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering SAST, dependency, container, and IaC checks in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "c9fa12a8-744f-40f8-a455-31bf3d4cf143",
+          "order_index": 4,
+          "slug": "29-devsecops-scanning-recovery-and-operations",
+          "title": "DevSecOps Scanning: Recovery and Operations"
+        }
+      ],
+      "order_index": 29,
+      "title": "DevSecOps & Security Scanning",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "9c648d32-f475-4eee-851f-bef89eae4658",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/30-software-supply-chain.json",
+          "description": "This lesson applies SBOMs, signing, attestations, and trusted inputs, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "433baf9b-0e81-4eed-bd9b-9b7db1c82abf",
+          "order_index": 1,
+          "slug": "30-software-supply-chain",
+          "title": "Software Supply Chain"
+        },
+        {
+          "content_file": "lessons/30-software-supply-chain-implementation.json",
+          "description": "This lesson applies implementing SBOMs, signing, attestations, and trusted inputs with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "fadfcbda-686b-4374-b69d-504d15cb1174",
+          "order_index": 2,
+          "slug": "30-software-supply-chain-implementation",
+          "title": "Software Supply Chain: Implementation"
+        },
+        {
+          "content_file": "lessons/30-software-supply-chain-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for SBOMs, signing, attestations, and trusted inputs. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "376ab90d-73f0-4bb7-ae0b-07732d9f6929",
+          "order_index": 3,
+          "slug": "30-software-supply-chain-verification",
+          "title": "Software Supply Chain: Verification"
+        },
+        {
+          "content_file": "lessons/30-software-supply-chain-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering SBOMs, signing, attestations, and trusted inputs in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "1254670b-0b2f-4b00-8f72-3480e8a24a10",
+          "order_index": 4,
+          "slug": "30-software-supply-chain-recovery-and-operations",
+          "title": "Software Supply Chain: Recovery and Operations"
+        }
+      ],
+      "order_index": 30,
+      "title": "Software Supply Chain Security",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "4674e157-959f-4939-a3af-c006d70ca487",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/31-pipeline-observability.json",
+          "description": "This lesson applies logs, metrics, traces, and failure alerts, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "99aa0831-155f-4405-b4c1-4c80783315e7",
+          "order_index": 1,
+          "slug": "31-pipeline-observability",
+          "title": "Pipeline Observability"
+        },
+        {
+          "content_file": "lessons/31-pipeline-observability-implementation.json",
+          "description": "This lesson applies implementing logs, metrics, traces, and failure alerts with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "72fca3ef-145d-4c37-b2da-45ce97299a91",
+          "order_index": 2,
+          "slug": "31-pipeline-observability-implementation",
+          "title": "Pipeline Observability: Implementation"
+        },
+        {
+          "content_file": "lessons/31-pipeline-observability-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for logs, metrics, traces, and failure alerts. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "d4c6aa5b-b098-4ca1-8a43-1f6299a1c047",
+          "order_index": 3,
+          "slug": "31-pipeline-observability-verification",
+          "title": "Pipeline Observability: Verification"
+        },
+        {
+          "content_file": "lessons/31-pipeline-observability-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering logs, metrics, traces, and failure alerts in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "c5f95ac4-0979-40d7-a383-52744a57573f",
+          "order_index": 4,
+          "slug": "31-pipeline-observability-recovery-and-operations",
+          "title": "Pipeline Observability: Recovery and Operations"
+        }
+      ],
+      "order_index": 31,
+      "title": "Pipeline Monitoring & Observability",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "91118e73-752c-4067-9861-c765602b3911",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/32-failed-pipeline-troubleshooting.json",
+          "description": "This lesson applies failure isolation, evidence, and safe retries, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "643a6681-ee1c-4ee3-a7e4-44736a361c06",
+          "order_index": 1,
+          "slug": "32-failed-pipeline-troubleshooting",
+          "title": "Failed Pipeline Troubleshooting"
+        },
+        {
+          "content_file": "lessons/32-failed-pipeline-troubleshooting-implementation.json",
+          "description": "This lesson applies implementing failure isolation, evidence, and safe retries with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "e2ad384e-d0c0-406e-aefb-7977e3eaaaaa",
+          "order_index": 2,
+          "slug": "32-failed-pipeline-troubleshooting-implementation",
+          "title": "Failed Pipeline Troubleshooting: Implementation"
+        },
+        {
+          "content_file": "lessons/32-failed-pipeline-troubleshooting-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for failure isolation, evidence, and safe retries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "d833b9d5-369a-402d-91f1-3fe66c37b349",
+          "order_index": 3,
+          "slug": "32-failed-pipeline-troubleshooting-verification",
+          "title": "Failed Pipeline Troubleshooting: Verification"
+        },
+        {
+          "content_file": "lessons/32-failed-pipeline-troubleshooting-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering failure isolation, evidence, and safe retries in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "40ed09f0-186e-4e9d-81a3-6bc3d410b101",
+          "order_index": 4,
+          "slug": "32-failed-pipeline-troubleshooting-recovery-and-operations",
+          "title": "Failed Pipeline Troubleshooting: Recovery and Operations"
+        }
+      ],
+      "order_index": 32,
+      "title": "Troubleshooting Failed Pipelines",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "f4c36c47-1f58-47ed-9f00-c3ef438a996e",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/33-pipeline-performance-and-cost.json",
+          "description": "This lesson applies caching, concurrency, and runner economics, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "0e3892eb-a4cc-42ab-bc16-96867a53103b",
+          "order_index": 1,
+          "slug": "33-pipeline-performance-and-cost",
+          "title": "Pipeline Performance and Cost"
+        },
+        {
+          "content_file": "lessons/33-pipeline-performance-and-cost-implementation.json",
+          "description": "This lesson applies implementing caching, concurrency, and runner economics with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "4a6d706d-b2ce-40a0-82cb-0b895875f93c",
+          "order_index": 2,
+          "slug": "33-pipeline-performance-and-cost-implementation",
+          "title": "Pipeline Performance and Cost: Implementation"
+        },
+        {
+          "content_file": "lessons/33-pipeline-performance-and-cost-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for caching, concurrency, and runner economics. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "d504031e-e978-42aa-bdf1-79cbdda087c6",
+          "order_index": 3,
+          "slug": "33-pipeline-performance-and-cost-verification",
+          "title": "Pipeline Performance and Cost: Verification"
+        },
+        {
+          "content_file": "lessons/33-pipeline-performance-and-cost-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering caching, concurrency, and runner economics in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "88031871-7a08-44b8-9ef3-66d079733224",
+          "order_index": 4,
+          "slug": "33-pipeline-performance-and-cost-recovery-and-operations",
+          "title": "Pipeline Performance and Cost: Recovery and Operations"
+        }
+      ],
+      "order_index": 33,
+      "title": "Performance & Cost Optimization",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "c5df59ec-781a-4ed3-b696-486f7d135337",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/34-release-and-rollback.json",
+          "description": "This lesson applies versioning, approvals, health checks, and recovery, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "56d7d5c3-3714-4291-99ef-bf435ba721f0",
+          "order_index": 1,
+          "slug": "34-release-and-rollback",
+          "title": "Release and Rollback"
+        },
+        {
+          "content_file": "lessons/34-release-and-rollback-implementation.json",
+          "description": "This lesson applies implementing versioning, approvals, health checks, and recovery with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "030891d8-ac98-4405-ad0e-ce2fbb3a2dab",
+          "order_index": 2,
+          "slug": "34-release-and-rollback-implementation",
+          "title": "Release and Rollback: Implementation"
+        },
+        {
+          "content_file": "lessons/34-release-and-rollback-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for versioning, approvals, health checks, and recovery. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "365db44f-36c1-44c0-a5c0-5e729afa03f0",
+          "order_index": 3,
+          "slug": "34-release-and-rollback-verification",
+          "title": "Release and Rollback: Verification"
+        },
+        {
+          "content_file": "lessons/34-release-and-rollback-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering versioning, approvals, health checks, and recovery in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "d69b77f4-99a7-4cd3-af9e-862046b7566c",
+          "order_index": 4,
+          "slug": "34-release-and-rollback-recovery-and-operations",
+          "title": "Release and Rollback: Recovery and Operations"
+        }
+      ],
+      "order_index": 34,
+      "title": "Release Management & Rollbacks",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "2c129061-a3b4-480c-ab40-c3467f828621",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/35-multi-environment-delivery.json",
+          "description": "This lesson applies development, staging, production, and configuration, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "3587133c-7be7-4d32-bf7e-b133c074b1ca",
+          "order_index": 1,
+          "slug": "35-multi-environment-delivery",
+          "title": "Multi-Environment Delivery"
+        },
+        {
+          "content_file": "lessons/35-multi-environment-delivery-implementation.json",
+          "description": "This lesson applies implementing development, staging, production, and configuration with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "333885d1-a8f3-4725-974a-d8ba127c3628",
+          "order_index": 2,
+          "slug": "35-multi-environment-delivery-implementation",
+          "title": "Multi-Environment Delivery: Implementation"
+        },
+        {
+          "content_file": "lessons/35-multi-environment-delivery-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for development, staging, production, and configuration. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "bf071c8b-9373-4eec-a3c9-c9941e3fe989",
+          "order_index": 3,
+          "slug": "35-multi-environment-delivery-verification",
+          "title": "Multi-Environment Delivery: Verification"
+        },
+        {
+          "content_file": "lessons/35-multi-environment-delivery-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering development, staging, production, and configuration in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "e0c56efe-5ec2-47ce-a9e5-bc6a814c4d12",
+          "order_index": 4,
+          "slug": "35-multi-environment-delivery-recovery-and-operations",
+          "title": "Multi-Environment Delivery: Recovery and Operations"
+        }
+      ],
+      "order_index": 35,
+      "title": "Multi-Environment CI/CD",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "a213992a-72c7-4632-9eb6-ff2f3c4b890d",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/36-enterprise-pipeline-architecture.json",
+          "description": "This lesson applies governance, reusable workflows, and ownership, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "871a241d-5fef-4027-bfda-6c8a2fe3f3a5",
+          "order_index": 1,
+          "slug": "36-enterprise-pipeline-architecture",
+          "title": "Enterprise Pipeline Architecture"
+        },
+        {
+          "content_file": "lessons/36-enterprise-pipeline-architecture-implementation.json",
+          "description": "This lesson applies implementing governance, reusable workflows, and ownership with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "3f577c71-08da-4565-bb54-02141d17c6d3",
+          "order_index": 2,
+          "slug": "36-enterprise-pipeline-architecture-implementation",
+          "title": "Enterprise Pipeline Architecture: Implementation"
+        },
+        {
+          "content_file": "lessons/36-enterprise-pipeline-architecture-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for governance, reusable workflows, and ownership. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "6f15002f-e522-4eb3-a439-055399a16eca",
+          "order_index": 3,
+          "slug": "36-enterprise-pipeline-architecture-verification",
+          "title": "Enterprise Pipeline Architecture: Verification"
+        },
+        {
+          "content_file": "lessons/36-enterprise-pipeline-architecture-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering governance, reusable workflows, and ownership in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "82939472-4983-4477-8bc1-c8ef8883eeba",
+          "order_index": 4,
+          "slug": "36-enterprise-pipeline-architecture-recovery-and-operations",
+          "title": "Enterprise Pipeline Architecture: Recovery and Operations"
+        }
+      ],
+      "order_index": 36,
+      "title": "Enterprise Pipeline Architecture",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "992f3494-dc78-4450-bcc7-282f69230a0e",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/37-full-stack-ci-cd.json",
+          "description": "This lesson applies React, Next.js, FastAPI, Laravel, and database checks, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "068a5595-3bfe-4768-8535-36f83b48aaab",
+          "order_index": 1,
+          "slug": "37-full-stack-ci-cd",
+          "title": "Full-Stack CI/CD"
+        },
+        {
+          "content_file": "lessons/37-full-stack-ci-cd-implementation.json",
+          "description": "This lesson applies implementing React, Next.js, FastAPI, Laravel, and database checks with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "09b02fa5-e5f3-47be-8ac6-3fadb42c171d",
+          "order_index": 2,
+          "slug": "37-full-stack-ci-cd-implementation",
+          "title": "Full-Stack CI/CD: Implementation"
+        },
+        {
+          "content_file": "lessons/37-full-stack-ci-cd-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for React, Next.js, FastAPI, Laravel, and database checks. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "e3bbb86c-d104-4cd5-8d12-232ca9841985",
+          "order_index": 3,
+          "slug": "37-full-stack-ci-cd-verification",
+          "title": "Full-Stack CI/CD: Verification"
+        },
+        {
+          "content_file": "lessons/37-full-stack-ci-cd-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering React, Next.js, FastAPI, Laravel, and database checks in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "e2e481c3-8c8c-4487-9d8a-d2d8c753e1a9",
+          "order_index": 4,
+          "slug": "37-full-stack-ci-cd-recovery-and-operations",
+          "title": "Full-Stack CI/CD: Recovery and Operations"
+        }
+      ],
+      "order_index": 37,
+      "title": "CI/CD for Full-Stack Applications",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "e26bf37f-883d-4355-8098-1c106abd136c",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/38-quality-engineering.json",
+          "description": "This lesson applies test strategy, flaky tests, and quality gates, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "88225b4a-cbe7-4aa7-93c0-781ee14ce491",
+          "order_index": 1,
+          "slug": "38-quality-engineering",
+          "title": "Quality Engineering"
+        },
+        {
+          "content_file": "lessons/38-quality-engineering-implementation.json",
+          "description": "This lesson applies implementing test strategy, flaky tests, and quality gates with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "09868ba8-f9c1-4586-b971-5c058187af55",
+          "order_index": 2,
+          "slug": "38-quality-engineering-implementation",
+          "title": "Quality Engineering: Implementation"
+        },
+        {
+          "content_file": "lessons/38-quality-engineering-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for test strategy, flaky tests, and quality gates. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "f1f76027-9083-4ac7-94d9-2ca4f0c388f5",
+          "order_index": 3,
+          "slug": "38-quality-engineering-verification",
+          "title": "Quality Engineering: Verification"
+        },
+        {
+          "content_file": "lessons/38-quality-engineering-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering test strategy, flaky tests, and quality gates in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "9b9267b1-9e08-4377-9945-dfc788965ecc",
+          "order_index": 4,
+          "slug": "38-quality-engineering-recovery-and-operations",
+          "title": "Quality Engineering: Recovery and Operations"
+        }
+      ],
+      "order_index": 38,
+      "title": "CI/CD Testing & Quality Engineering",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "7e5c29af-8864-49c5-9c60-8e745c4ff0d3",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/39-ci-cd-projects.json",
+          "description": "This lesson applies scoping, documentation, verification, and teardown, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "2c4399f6-4f11-424e-b321-9c3a27535e7b",
+          "order_index": 1,
+          "slug": "39-ci-cd-projects",
+          "title": "CI/CD Projects"
+        },
+        {
+          "content_file": "lessons/39-ci-cd-projects-implementation.json",
+          "description": "This lesson applies implementing scoping, documentation, verification, and teardown with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "ba82fbb3-dbd9-43a1-a841-d90a52f89106",
+          "order_index": 2,
+          "slug": "39-ci-cd-projects-implementation",
+          "title": "CI/CD Projects: Implementation"
+        },
+        {
+          "content_file": "lessons/39-ci-cd-projects-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for scoping, documentation, verification, and teardown. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "9b025538-96ff-4efb-bd4e-1bb50d5a1039",
+          "order_index": 3,
+          "slug": "39-ci-cd-projects-verification",
+          "title": "CI/CD Projects: Verification"
+        },
+        {
+          "content_file": "lessons/39-ci-cd-projects-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering scoping, documentation, verification, and teardown in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "46ae2a7f-56f3-492e-a521-a5831748c7a6",
+          "order_index": 4,
+          "slug": "39-ci-cd-projects-recovery-and-operations",
+          "title": "CI/CD Projects: Recovery and Operations"
+        }
+      ],
+      "order_index": 39,
+      "title": "Real-World CI/CD Projects",
+      "title_mm": ""
+    },
+    {
+      "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+      "description": "",
+      "description_mm": "",
+      "id": "79d7660f-3c5a-4303-9fa5-06315d6465a8",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/40-ci-cd-capstone.json",
+          "description": "This lesson applies defending a secure pipeline architecture and trade-offs, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "a87ebb27-4f45-49cb-81d0-00aa9ff2290d",
+          "order_index": 1,
+          "slug": "40-ci-cd-capstone",
+          "title": "CI/CD Capstone"
+        },
+        {
+          "content_file": "lessons/40-ci-cd-capstone-implementation.json",
+          "description": "This lesson applies implementing defending a secure pipeline architecture and trade-offs with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "2915ff2d-fcd1-4793-aeaa-7a2a86c97510",
+          "order_index": 2,
+          "slug": "40-ci-cd-capstone-implementation",
+          "title": "CI/CD Capstone: Implementation"
+        },
+        {
+          "content_file": "lessons/40-ci-cd-capstone-verification.json",
+          "description": "This lesson applies testing, evidence, and failure isolation for defending a secure pipeline architecture and trade-offs. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "3358f407-3b38-4017-9f30-3d747b39a676",
+          "order_index": 3,
+          "slug": "40-ci-cd-capstone-verification",
+          "title": "CI/CD Capstone: Verification"
+        },
+        {
+          "content_file": "lessons/40-ci-cd-capstone-recovery-and-operations.json",
+          "description": "This lesson applies operating, securing, and recovering defending a secure pipeline architecture and trade-offs in production. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+          "id": "ad4c3a85-63cc-466b-b884-c44181d399d5",
+          "order_index": 4,
+          "slug": "40-ci-cd-capstone-recovery-and-operations",
+          "title": "CI/CD Capstone: Recovery and Operations"
+        }
+      ],
+      "order_index": 40,
+      "title": "Final CI/CD Capstone & Assessment",
+      "title_mm": ""
+    }
+  ]
+}

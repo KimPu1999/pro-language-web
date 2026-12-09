@@ -1,0 +1,89 @@
+{
+  "code_examples": [
+    {
+      "code": "package lessons;\n\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Package boundary\");\n    }\n}",
+      "description": "Read-only example. Copy it to a local Java 25 LTS environment to compile safely.",
+      "filename": "Main.java",
+      "id": "afb80264-4b8e-40ed-8af7-2aa646130728",
+      "language": "java",
+      "lesson_id": "09e2b55b-c108-4856-bb5a-97fbd09049e9",
+      "position": 1,
+      "title": "Java Files and Packages example"
+    }
+  ],
+  "content_en": "Introduction\nJava Files and Packages introduces source layout and package names using Modern Java targeting Java 25 LTS.\n\nLearning objectives\n- Explain source layout and package names in your own words.\n- Read and write type-safe Java with predictable behavior.\n- Identify compatibility, error handling, and resource boundaries.\n\nPrerequisites\nNo Java experience is required. Examples target Java 25 LTS.\n\nDetailed theory\nPackages organize classes and prevent naming collisions. The package declaration must match the directory layout used by the build tool. Keep public APIs small and avoid relying on default-package code in real projects. The examples target Java 25 LTS and use standard language or library features. Check both javac and java versions before compiling; build tools should declare a compatible toolchain rather than relying on an undocumented local JDK.\n\nJava syntax\npackage name;\npublic class ClassName { ... }\n\nCode example\n```java\npackage lessons;\n\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Package boundary\");\n    }\n}\n```\n\nExpected output\nCompile examples locally with Java 25 LTS using `javac Main.java` and run with `java Main`. Examples involving packages, build tools, databases, or Spring require the matching project structure and dependencies.\n\nLine-by-line explanation\nImports provide the APIs used by the example. Declarations establish typed state, the central statement performs one focused operation, and the final statement exposes a result. Read compiler diagnostics from the first reported source line and fix the smallest cause first.\n\nCommon mistakes\n- Using the wrong JDK, filename, package path, or language level.\n- Forgetting null handling, resource cleanup, or thread shutdown.\n- Catching broad exceptions and hiding the root cause.\n- Building SQL with string concatenation or placing credentials in source code.\n\nBest practices\nPrefer immutable values, records for simple data, try-with-resources, parameterized SQL, explicit exception handling, tests, clear package boundaries, and a declared Java 25 toolchain. Keep secrets in environment or secret-management systems.\n\nPractice exercises\n- Easy: reproduce the example and change one input.\n- Medium: add validation and a useful error path.\n- Challenge: refactor the behavior into a tested method with clear types.\nHints: identify types, inputs, state changes, outputs, and failure cases first.\nGuided solution: compile the smallest program, read the first diagnostic, test the normal path, then test an invalid path.\n\nSummary\nYou can now explain source layout and package names, write modern Java, predict output, and choose safer boundaries for real applications.\n\nNext lesson\nContinue with the next lesson.\n\nMyanmar explanation\nPackage များသည် class များကို စနစ်တကျခွဲပြီး naming collision ကို လျှော့ချပေးသည်။\n",
+  "content_file": "lessons/01-java-files-and-packages.json",
+  "content_mm": "Java Files and Packages ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nPackage များသည် class များကို စနစ်တကျခွဲပြီး naming collision ကို လျှော့ချပေးသည်။",
+  "course_id": "e8ad4314-496a-426d-acb0-fa6b56b06996",
+  "course_slug": "java",
+  "description": "Packages organize classes and prevent naming collisions. The package declaration must match the directory layout used by the build tool. Keep public APIs small and avoid relying on default-package code in real projects.",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "09e2b55b-c108-4856-bb5a-97fbd09049e9",
+  "module_id": "603bfc37-18ff-410d-9d50-a498ca3cfe59",
+  "order_index": 6,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanations and retry after studying missed concepts.",
+    "id": "a7c04262-f7e3-4723-a1c9-8879ca211bcb",
+    "questions": [
+      {
+        "explanation": "Java's type system and explicit resource boundaries make behavior easier to verify.",
+        "id": "e4215e1e-6642-4609-aa35-de0553845290",
+        "options": [
+          "Use explicit types and resource-safe code",
+          "Ignore compiler diagnostics",
+          "Put secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports source layout and package names?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A public class name and source filename must match for the normal javac workflow.",
+        "id": "cf8eb6a1-7c8c-46f4-9653-c9cb4e55c994",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: Java source with a public class must use the matching filename.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Prepared statements separate SQL instructions from values.",
+        "id": "5d59a4f0-a5cb-4eb3-869c-cc1abd2cb6df",
+        "options": [
+          "Prepared statements",
+          "SQL string concatenation",
+          "Trust all input"
+        ],
+        "position": 3,
+        "prompt": "Which database pattern is recommended?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Explicit handling preserves useful context for users and maintainers.",
+        "id": "cec44350-a63e-476f-bef9-76169b1ce289",
+        "options": [
+          "Handle them explicitly",
+          "Catch everything silently",
+          "Ignore compiler and runtime diagnostics"
+        ],
+        "position": 4,
+        "prompt": "What should reliable Java code do with expected failures?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Java Files and Packages knowledge check"
+  },
+  "slug": "01-java-files-and-packages",
+  "syntax_reference_ids": [],
+  "title": "Java Files and Packages",
+  "translation": {
+    "english_available": true,
+    "english_length": 2863,
+    "myanmar_available": true,
+    "myanmar_length": 151
+  }
+}

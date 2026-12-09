@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Result:\n    value: str\n\nprint(Result('safe Python example'))",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "main.py",
+      "id": "e0d73e7d-4ee9-4da6-9183-4dbf57c1575d",
+      "language": "python",
+      "lesson_id": "64f2493a-a733-461d-ae67-2b052d70e87d",
+      "position": 1,
+      "title": "HTTP Requests and JSON — python example"
+    },
+    {
+      "code": "Verify inputs, return types, normal and error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "verification.txt",
+      "id": "9aa67723-ffbd-405c-bb3d-0c3fd0328416",
+      "language": "text",
+      "lesson_id": "64f2493a-a733-461d-ae67-2b052d70e87d",
+      "position": 2,
+      "title": "HTTP Requests and JSON — text example"
+    },
+    {
+      "code": "Verify inputs, output, error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python verification checklist with synthetic data.",
+      "filename": "verification.txt",
+      "id": "eb1d0576-6651-4f34-8709-a0a3d75f1c41",
+      "language": "text",
+      "lesson_id": "64f2493a-a733-461d-ae67-2b052d70e87d",
+      "position": 2,
+      "title": "HTTP Requests and JSON verification"
+    }
+  ],
+  "content_en": "Introduction\nHTTP Requests and JSON introduces API client boundaries through a deterministic Modern Python 3 example.\n\nLearning objectives\n- Explain API client boundaries in your own words.\n- Write readable Python and predict its behavior.\n- Validate inputs and identify the correct failure boundary.\n\nPrerequisites\nComplete the earlier lessons in Module 23.\n\nDetailed theory\nThis lesson explains API client boundaries and shows how it supports a reliable Python program. Python's standard library provides strong building blocks, but production code still needs explicit validation, tests, dependency control, and secure handling of files, network data, and credentials.\n\nPython syntax\nUse the Python feature deliberately: API client boundaries.\n\nCode example\n```python\nimport json\npayload = json.dumps({'ok': True})\nprint(json.loads(payload)['ok'])\n```\n\nExpected output\nRun the example locally with Python 3. The example is deterministic where it prints output; filesystem, network, and browser examples require the matching local environment and should be reviewed before execution.\n\nLine-by-line explanation\nThe imports provide only the APIs used by the example. The declarations establish input or state, the central expression performs one focused operation, and the final statement exposes a result. Read the traceback from the exception type to the source line when behavior differs.\n\nCommon mistakes\n- Mixing tabs and spaces or using a variable before assigning it.\n- Mutating shared data unexpectedly or assuming input has the correct type.\n- Catching every exception and hiding the real failure.\n- Opening files, building SQL, or calling APIs without safe boundaries.\n\nBest practices\nUse four-space indentation, type hints where helpful, context managers for resources, parameterized SQL, explicit exception handling, environment-based configuration, tests, and small functions. Never put private credentials in source code.\n\nPractice exercises\n- Easy: reproduce the example and change one input.\n- Medium: validate a bad input and return a useful error.\n- Challenge: refactor the behavior into a tested function with a type hint.\nHints: identify inputs, transformations, outputs, and failure cases first.\nGuided solution: implement the smallest valid function, test the normal path, test an invalid path, then connect it to files or services.\n\nSummary\nYou can now explain API client boundaries, write modern Python, predict output, and choose safer boundaries for real programs.\n\nNext lesson\nContinue with the next lesson.\n\nMyanmar explanation\nဒီ lesson တွင် Python feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။\n",
+  "content_file": "lessons/24-http-requests-and-json.json",
+  "content_mm": "HTTP Requests and JSON ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nဒီ lesson တွင် Python feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။",
+  "course_id": "53caa9ca-7dbb-41b0-baeb-0741012cd77a",
+  "course_slug": "python",
+  "description": "the core concepts, data flow, and failure boundaries behind working with apis & http",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "64f2493a-a733-461d-ae67-2b052d70e87d",
+  "module_id": "3cc7f9aa-9f94-478d-8bb0-ed75179ee34c",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanations and retry after studying missed concepts.",
+    "id": "3ff47716-d91b-46dc-b732-2435e125f317",
+    "questions": [
+      {
+        "explanation": "Clear boundaries and validation make Python programs easier to test and maintain.",
+        "id": "ea19ee45-f4c0-4ed4-85a9-550445e8c3b5",
+        "options": [
+          "Use explicit validation and readable Python",
+          "Catch every error silently",
+          "Put secrets in source code"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports Working with APIs & HTTP?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Indentation defines blocks in Python.",
+        "id": "3b94caf1-4360-4fa4-9d6e-82788c71eec6",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: indentation is part of Python syntax.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Parameterized queries keep values separate from SQL instructions.",
+        "id": "400b9960-aae4-4056-9f1c-7b78c87760ef",
+        "options": [
+          "Use parameterized queries",
+          "Build SQL with string concatenation",
+          "Trust every input"
+        ],
+        "position": 3,
+        "prompt": "Which pattern is recommended for database values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Explicit error handling gives users and maintainers useful information.",
+        "id": "76ce8591-3ef8-4f4a-86ba-fcef03ce6da3",
+        "options": [
+          "Handle them explicitly",
+          "Hide every exception",
+          "Ignore the traceback"
+        ],
+        "position": 4,
+        "prompt": "What should a reliable program do with expected failures?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "HTTP Requests and JSON knowledge check"
+  },
+  "slug": "24-http-requests-and-json",
+  "syntax_reference_ids": [],
+  "title": "HTTP Requests and JSON",
+  "translation": {
+    "english_available": true,
+    "english_length": 2634,
+    "myanmar_available": true,
+    "myanmar_length": 146
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "set -euo pipefail\ninput=${1:-sample}\nprintf '%s\\n' \"$input\"\n# Quote variables and validate external input",
+      "description": "Read-only Linux example with placeholders. Use an isolated lab; the Academy does not execute commands.",
+      "filename": "admin-workflow.sh",
+      "id": "d8e2e8fc-4797-449a-858b-a6941e56110b",
+      "language": "bash",
+      "lesson_id": "68dc36f0-6482-4766-8374-b292e2771dba",
+      "position": 1,
+      "title": "Terminal & Shell Fundamentals: Professional project — bash example"
+    },
+    {
+      "code": "[linux-training]\n\tenvironment = isolated-lab\n\tpolicy = inspect-review-recover\n\tprivilege = least",
+      "description": "Read-only Linux example with placeholders. Use an isolated lab; the Academy does not execute commands.",
+      "filename": "linux-lab.ini",
+      "id": "cf060f58-aa64-420a-82a4-e8e44f3c5837",
+      "language": "ini",
+      "lesson_id": "68dc36f0-6482-4766-8374-b292e2771dba",
+      "position": 2,
+      "title": "Terminal & Shell Fundamentals: Professional project — ini example"
+    }
+  ],
+  "content_en": "Introduction\nTerminal & Shell Fundamentals: Professional project develops a portfolio-ready administration or DevOps project applying terminal & shell fundamentals through safe, observable Linux administration practice.\n\nLearning objectives\n- Explain the system, process, filesystem, network, privilege, or delivery boundary involved.\n- Predict command effects and capture evidence before changing shared state.\n- Design a workflow with least privilege, failure handling, monitoring, and recovery.\n\nPrerequisites\nComplete Module 1 and the earlier Linux lessons. Use a disposable VM or approved container with a documented snapshot and network boundary.\n\nCore model\noperator -> shell/tool -> process/service -> kernel/resource -> logs/metrics -> recovery evidence\n\nDetailed theory\nLinux administration is state management. Commands can change files, permissions, processes, services, network exposure, storage, packages, or deployment artifacts. Distribution defaults differ, and a successful command or service status proves only a narrow condition. Always identify the target, privilege, side effect, evidence, and rollback path.\n\nStep-by-step workflow\n1. Confirm hostname, user, current path, distribution, environment, and approved scope.\n2. Inspect configuration, ownership, process state, logs, network listeners, or storage before mutation.\n3. Apply one narrow, reversible change with the least privilege required.\n4. Verify state and behavior using independent evidence such as logs, status, checksums, or a test request.\n5. Record the change, security impact, monitoring signal, and recovery procedure.\n\nCommand example\n```bash\nset -euo pipefail\ninput=${1:-sample}\nprintf '%s\\n' \"$input\"\n# Quote variables and validate external input\n```\n\nConfiguration example\n```ini\n[linux-training]\n\tenvironment = isolated-lab\n\tpolicy = inspect-review-recover\n\tprivilege = least\n```\n\nExpected result\nYou should be able to explain which resource changed, which identity performed the action, which evidence supports success, and how to recover. The Academy displays Linux commands and does not execute arbitrary shell commands on its application host.\n\nTroubleshooting\nStart with `pwd`, `whoami`, `id`, `uname -a`, `cat /etc/os-release`, `command -v`, `systemctl status`, relevant logs, and the smallest reproducible check. Preserve evidence before changing permissions, services, storage, firewall rules, or packages.\n\nSecurity considerations\nNever run destructive commands on production or student data. Protect SSH keys and secrets, use least-privilege sudo, restrict file permissions, verify package sources, avoid broad globs, redact logs, and isolate practice environments.\n\nPractice exercise\nDesign a disposable terminal & shell fundamentals workflow with a scope statement, pre-change evidence, one reversible action, verification command, alert or log signal, and rollback plan. Use placeholder hosts and credentials only.\n\nCommon mistakes\n- Operating on the wrong host, directory, device, service, or environment.\n- Using sudo, root shells, wildcards, or force flags without reviewing the target.\n- Treating a green command exit status as proof of service health or security.\n- Committing secrets, copying private logs, or changing production without a recovery plan.\n\nBest practices\nUse idempotent automation, explicit paths, least privilege, immutable or versioned configuration, health checks, checksums, centralized logs, backups, and documented ownership.\n\nSummary\nYou can now apply professional project to terminal & shell fundamentals as a reviewable Linux state transition with evidence and recovery.\n",
+  "content_file": "lessons/03-terminal-shell-fundamentals-professional-project.json",
+  "content_mm": "Terminal & Shell Fundamentals: Professional project ကို Linux administration နှင့် DevOps workflow အဖြစ် လေ့လာနိုင်ပါသည်။ a portfolio-ready administration or DevOps project applying terminal & shell fundamentals ကို scope၊ privilege၊ evidence၊ security နှင့် recovery boundary များဖြင့် နားလည်ပါမည်။ Platform သည် arbitrary shell command များကို မ run ပါ။",
+  "course_id": "b6a8629a-665d-4493-8e6b-74d9c340d24c",
+  "course_slug": "linux",
+  "description": "a portfolio-ready administration or DevOps project applying terminal & shell fundamentals",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "68dc36f0-6482-4766-8374-b292e2771dba",
+  "module_id": "5dffce11-65bc-4519-9ee6-c65c0944cf0a",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review scope, privilege, evidence, security, and recovery before retrying.",
+    "id": "2896fff2-7b74-4376-9832-dd08a504838b",
+    "questions": [
+      {
+        "explanation": "Safe administration makes scope and recovery visible.",
+        "id": "725f66d9-e036-4eb6-afa2-449e7bea4361",
+        "options": [
+          "Target, identity, side effect, evidence, and recovery",
+          "Only the command color",
+          "A shared root password"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before applying professional project?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Exit status is one signal; inspect behavior, logs, metrics, and security separately.",
+        "id": "ffe2f1fa-29e3-4222-a2d6-3a5c3c2e1058",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful command exit status proves that a production service is healthy.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Narrow privileges and evidence reduce accidental impact.",
+        "id": "9b866279-c063-4e73-b797-a75a8f05634c",
+        "options": [
+          "Least privilege, inspection, verification, and documented rollback",
+          "Run every command as root",
+          "Publish SSH private keys"
+        ],
+        "position": 3,
+        "prompt": "Which Linux practice reduces operational risk?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Isolation limits the impact of mistakes.",
+        "id": "c81c8cf5-c566-4f09-bd01-b4f6f77666a3",
+        "options": [
+          "An isolated, approved lab",
+          "An unknown production host",
+          "A shared secrets directory"
+        ],
+        "position": 4,
+        "prompt": "Where should destructive administration practice happen?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Terminal & Shell Fundamentals: Professional project knowledge check"
+  },
+  "slug": "03-terminal-shell-fundamentals-professional-project",
+  "syntax_reference_ids": [],
+  "title": "Terminal & Shell Fundamentals: Professional project",
+  "translation": {
+    "english_available": true,
+    "english_length": 3612,
+    "myanmar_available": true,
+    "myanmar_length": 354
+  }
+}

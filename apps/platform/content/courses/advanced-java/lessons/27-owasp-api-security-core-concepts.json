@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"owasp-api-security boundary ready\");\n    }\n}",
+      "description": "Read-only source viewer. Hosted execution is disabled until an isolated, verified enterprise Java runner is configured.",
+      "filename": "Main.java",
+      "id": "fb6911a1-bab1-4938-b998-a2cbf988e16f",
+      "language": "java",
+      "lesson_id": "63be97f9-db48-4eb7-9806-62b826049ce9",
+      "position": 1,
+      "title": "OWASP API Security example"
+    },
+    {
+      "code": "public final class ValidationExample { public static void main(String[] args) { System.out.println(\"validate -> OWASP API Security\"); } }",
+      "description": "Reviewable Java example. Expected output: validate -> OWASP API Security",
+      "filename": "Example02.java",
+      "id": "49b2088b-73cf-4a88-9d93-f486e639baf9",
+      "language": "java",
+      "lesson_id": "63be97f9-db48-4eb7-9806-62b826049ce9",
+      "position": 2,
+      "title": "OWASP API Security: Core Concepts validation"
+    },
+    {
+      "code": "public final class OperationsExample { public static void main(String[] args) { System.out.println(\"metrics=enabled; timeout=bounded; owner=assigned\"); } }",
+      "description": "Reviewable Java example. Expected output: metrics=enabled; timeout=bounded; owner=assigned",
+      "filename": "Example03.java",
+      "id": "69f310a0-e8df-4e4f-a6c2-0c24b78cc5d0",
+      "language": "java",
+      "lesson_id": "63be97f9-db48-4eb7-9806-62b826049ce9",
+      "position": 3,
+      "title": "OWASP API Security: Core Concepts operations note"
+    }
+  ],
+  "content_en": "Introduction\nOWASP API Security: Core Concepts introduces threat modeling and defensive controls; vocabulary, boundaries, and the Java design decision for Java 25 LTS enterprise services.\n\nLearning objectives\n- Explain threat modeling and defensive controls; vocabulary, boundaries, and the Java design decision and identify its boundary in a backend system.\n- Read and write maintainable Java with explicit failure and security boundaries.\n- Connect the example to tests, observability, and deployment decisions.\n\nPrerequisites\nComplete Module 26 and the previous lesson in this module.\n\nDetailed theory\nStudy vocabulary, boundaries, and the Java design decision for OWASP API Security. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.\n\nArchitecture explanation\nPlace this responsibility behind a small application boundary. Keep domain decisions independent from HTTP, database drivers, cloud SDKs, and framework annotations where practical. Document the owner, data flow, failure modes, authorization rule, and operational signal before implementation.\n\nJava syntax and example\nrecord Observation(String module, String focus, boolean safe) {}\n\nComplete source code\n```java\npublic final class Example2701 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"application-security-owasp\", \"vocabulary-boundaries-and-the-java-design-decision\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output\nObservation[module=application-security-owasp, focus=vocabulary-boundaries-and-the-java-design-decision, safe=true]\n\nLine-by-line explanation\nThe class provides a runnable entry point. Local variables make the important state visible. The central statement demonstrates the lesson topic, and the final output is deterministic so a learner can compare behavior. In a real service, replace console output with a tested application boundary and structured logs.\n\nCommon mistakes\n- Coupling business rules directly to controllers or framework globals.\n- Retrying non-idempotent writes without an idempotency key.\n- Logging tokens, passwords, private payloads, or stack traces to users.\n- Using dependency versions without checking Java and framework compatibility.\n\nSecurity considerations\nValidate untrusted input, authorize every protected operation, use parameterized SQL, keep secrets outside source control, limit resources, and return redacted errors. Do not execute arbitrary student code inside the API process.\n\nBest practices\nUse constructor injection, immutable values, focused tests, explicit transactions, timeouts, metrics, trace correlation, dependency scanning, and documented Java 25 toolchains.\n\nPractical exercises\n- Easy: reproduce the example and document its boundary.\n- Medium: add validation and a failure test.\n- Advanced: design an adapter, integration test, metric, and security control for the same use case.\n\nQuiz\n1. Which boundary should own authorization? The protected application operation, enforced server-side.\n2. True or false: framework compatibility should be recorded and tested. True.\n3. What makes a retry safer? Idempotency or a reliable idempotency key.\n4. What must not appear in user-facing errors? Secrets, SQL, internal topology, and raw stack traces.\n\nSummary\nYou can now explain threat modeling and defensive controls; vocabulary, boundaries, and the Java design decision and evaluate its reliability, security, and operational consequences.\n\nNext lesson\nOWASP API Security: Implementation Patterns\n",
+  "content_file": "lessons/27-owasp-api-security-core-concepts.json",
+  "content_mm": "OWASP API Security: Core Concepts သည် threat modeling and defensive controls; vocabulary, boundaries, and the Java design decision ကို Java enterprise backend အတွင်း လေ့လာသည့် reviewable lesson ဖြစ်သည်။\n\nOWASP API Security ၏ Core Concepts ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။\n\nJava example ကို compile/run လုပ်ပြီး validation၊ security၊ failure handling၊ testing နှင့် operational evidence ကို မှတ်တမ်းတင်ပါ။\n\n```java\npublic final class Example2701 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"application-security-owasp\", \"vocabulary-boundaries-and-the-java-design-decision\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output: Observation[module=application-security-owasp, focus=vocabulary-boundaries-and-the-java-design-decision, safe=true]",
+  "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+  "course_slug": "advanced-java",
+  "description": "Study vocabulary, boundaries, and the Java design decision for OWASP API Security. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement threat modeling and defensive controls; vocabulary, boundaries, and the Java design decision with a failure case, focused test, and operations note.",
+      "description_mm": "OWASP API Security ၏ Core Concepts ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။ failure case၊ focused test နှင့် operations note ထည့်ပြီး implement လုပ်ပါ။",
+      "difficulty": "advanced",
+      "id": "8ba1399f-7816-4bad-b4b9-d05fefa609d4",
+      "language": "java",
+      "lesson_id": "63be97f9-db48-4eb7-9806-62b826049ce9",
+      "slug": "advanced-java-m27-1-owasp-api-security-core-concepts",
+      "starter_code": "public final class Example2701 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"application-security-owasp\", \"vocabulary-boundaries-and-the-java-design-decision\", true);\n        System.out.println(value);\n    }\n}",
+      "tests": [],
+      "title": "OWASP API Security: Core Concepts lab"
+    }
+  ],
+  "id": "63be97f9-db48-4eb7-9806-62b826049ce9",
+  "module_id": "2f306fbd-7567-4ac0-9c57-0a760a148c38",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the architecture and security explanations, then retry missed concepts.",
+    "id": "b4cc34fe-836d-4ef3-9403-4a6117d00bd5",
+    "questions": [
+      {
+        "explanation": "Explicit boundaries and tests make enterprise behavior reviewable.",
+        "id": "d70b7aa5-6554-42fa-bbc2-4795d9138f1c",
+        "options": [
+          "Documented boundaries and tests",
+          "Global mutable state",
+          "Secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports threat modeling and defensive controls?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authentication identifies a caller; authorization checks permission.",
+        "id": "e7c313db-ad9d-48b6-8a4a-802c3bf32e57",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: authentication and authorization are the same check.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Prepared statements keep values separate from SQL instructions.",
+        "id": "135f9926-4f0d-44f2-8ea4-863bc48159cf",
+        "options": [
+          "Prepared statements",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for user input?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A declared compatibility matrix prevents unreliable builds.",
+        "id": "aa1a4083-25d5-407b-85d7-0b7eb0049301",
+        "options": [
+          "Java and framework compatibility",
+          "Only its logo",
+          "No information"
+        ],
+        "position": 4,
+        "prompt": "What should be verified before using a framework dependency?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "OWASP API Security knowledge check"
+  },
+  "slug": "27-owasp-api-security-core-concepts",
+  "syntax_reference_ids": [],
+  "title": "OWASP API Security: Core Concepts",
+  "translation": {
+    "english_available": true,
+    "english_length": 3657,
+    "myanmar_available": true,
+    "myanmar_length": 936
+  }
+}

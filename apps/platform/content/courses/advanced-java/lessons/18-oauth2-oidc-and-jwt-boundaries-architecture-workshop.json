@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "public final class Example1804 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"oauth2-oidc-jwt\", \"a-design-review-with-trade-offs-evidence-and-rollback\", true);\n        System.out.println(value);\n    }\n}",
+      "description": "Reviewable Java example. Expected output: Observation[module=oauth2-oidc-jwt, focus=a-design-review-with-trade-offs-evidence-and-rollback, safe=true]",
+      "filename": "Example01.java",
+      "id": "9542005b-d47c-433b-874d-e0cfe11e9170",
+      "language": "java",
+      "lesson_id": "a6c8fd4e-8d98-4893-a40c-0d563e9fd833",
+      "position": 1,
+      "title": "OAuth2, OIDC, and JWT Boundaries: Architecture Workshop complete source"
+    },
+    {
+      "code": "public final class ValidationExample { public static void main(String[] args) { System.out.println(\"validate -> OAuth2, OIDC, and JWT Boundaries\"); } }",
+      "description": "Reviewable Java example. Expected output: validate -> OAuth2, OIDC, and JWT Boundaries",
+      "filename": "Example02.java",
+      "id": "8b3020d9-3010-4126-9884-32ea6827b86d",
+      "language": "java",
+      "lesson_id": "a6c8fd4e-8d98-4893-a40c-0d563e9fd833",
+      "position": 2,
+      "title": "OAuth2, OIDC, and JWT Boundaries: Architecture Workshop validation"
+    },
+    {
+      "code": "public final class OperationsExample { public static void main(String[] args) { System.out.println(\"metrics=enabled; timeout=bounded; owner=assigned\"); } }",
+      "description": "Reviewable Java example. Expected output: metrics=enabled; timeout=bounded; owner=assigned",
+      "filename": "Example03.java",
+      "id": "2aaf7e96-5e05-429b-9fd7-aa6e7b0654ef",
+      "language": "java",
+      "lesson_id": "a6c8fd4e-8d98-4893-a40c-0d563e9fd833",
+      "position": 3,
+      "title": "OAuth2, OIDC, and JWT Boundaries: Architecture Workshop operations note"
+    }
+  ],
+  "content_en": "Introduction\nOAuth2, OIDC, and JWT Boundaries: Architecture Workshop introduces token validation and audience checks; a design review with trade-offs, evidence, and rollback for Java 25 LTS enterprise services.\n\nLearning objectives\n- Explain token validation and audience checks; a design review with trade-offs, evidence, and rollback and identify its boundary in a backend system.\n- Read and write maintainable Java with explicit failure and security boundaries.\n- Connect the example to tests, observability, and deployment decisions.\n\nPrerequisites\nComplete Module 17 and the previous lesson in this module.\n\nDetailed theory\nStudy a design review with trade-offs, evidence, and rollback for OAuth2, OIDC, and JWT Boundaries. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.\n\nArchitecture explanation\nPlace this responsibility behind a small application boundary. Keep domain decisions independent from HTTP, database drivers, cloud SDKs, and framework annotations where practical. Document the owner, data flow, failure modes, authorization rule, and operational signal before implementation.\n\nJava syntax and example\nrecord Observation(String module, String focus, boolean safe) {}\n\nComplete source code\n```java\npublic final class Example1804 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"oauth2-oidc-jwt\", \"a-design-review-with-trade-offs-evidence-and-rollback\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output\nObservation[module=oauth2-oidc-jwt, focus=a-design-review-with-trade-offs-evidence-and-rollback, safe=true]\n\nLine-by-line explanation\nThe class provides a runnable entry point. Local variables make the important state visible. The central statement demonstrates the lesson topic, and the final output is deterministic so a learner can compare behavior. In a real service, replace console output with a tested application boundary and structured logs.\n\nCommon mistakes\n- Coupling business rules directly to controllers or framework globals.\n- Retrying non-idempotent writes without an idempotency key.\n- Logging tokens, passwords, private payloads, or stack traces to users.\n- Using dependency versions without checking Java and framework compatibility.\n\nSecurity considerations\nValidate untrusted input, authorize every protected operation, use parameterized SQL, keep secrets outside source control, limit resources, and return redacted errors. Do not execute arbitrary student code inside the API process.\n\nBest practices\nUse constructor injection, immutable values, focused tests, explicit transactions, timeouts, metrics, trace correlation, dependency scanning, and documented Java 25 toolchains.\n\nPractical exercises\n- Easy: reproduce the example and document its boundary.\n- Medium: add validation and a failure test.\n- Advanced: design an adapter, integration test, metric, and security control for the same use case.\n\nQuiz\n1. Which boundary should own authorization? The protected application operation, enforced server-side.\n2. True or false: framework compatibility should be recorded and tested. True.\n3. What makes a retry safer? Idempotency or a reliable idempotency key.\n4. What must not appear in user-facing errors? Secrets, SQL, internal topology, and raw stack traces.\n\nSummary\nYou can now explain token validation and audience checks; a design review with trade-offs, evidence, and rollback and evaluate its reliability, security, and operational consequences.\n\nNext lesson\nRedis & Caching Strategies\n",
+  "content_file": "lessons/18-oauth2-oidc-and-jwt-boundaries-architecture-workshop.json",
+  "content_mm": "OAuth2, OIDC, and JWT Boundaries: Architecture Workshop သည် token validation and audience checks; a design review with trade-offs, evidence, and rollback ကို Java enterprise backend အတွင်း လေ့လာသည့် reviewable lesson ဖြစ်သည်။\n\nOAuth2, OIDC, and JWT Boundaries ၏ Architecture Workshop ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။\n\nJava example ကို compile/run လုပ်ပြီး validation၊ security၊ failure handling၊ testing နှင့် operational evidence ကို မှတ်တမ်းတင်ပါ။\n\n```java\npublic final class Example1804 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"oauth2-oidc-jwt\", \"a-design-review-with-trade-offs-evidence-and-rollback\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output: Observation[module=oauth2-oidc-jwt, focus=a-design-review-with-trade-offs-evidence-and-rollback, safe=true]",
+  "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+  "course_slug": "advanced-java",
+  "description": "Study a design review with trade-offs, evidence, and rollback for OAuth2, OIDC, and JWT Boundaries. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement token validation and audience checks; a design review with trade-offs, evidence, and rollback with a failure case, focused test, and operations note.",
+      "description_mm": "OAuth2, OIDC, and JWT Boundaries ၏ Architecture Workshop ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။ failure case၊ focused test နှင့် operations note ထည့်ပြီး implement လုပ်ပါ။",
+      "difficulty": "advanced",
+      "id": "d4e9cda9-30ec-482f-bd5e-f4b37e0566ca",
+      "language": "java",
+      "lesson_id": "a6c8fd4e-8d98-4893-a40c-0d563e9fd833",
+      "slug": "advanced-java-m18-4-oauth2-oidc-and-jwt-boundaries-architecture-workshop",
+      "starter_code": "public final class Example1804 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"oauth2-oidc-jwt\", \"a-design-review-with-trade-offs-evidence-and-rollback\", true);\n        System.out.println(value);\n    }\n}",
+      "tests": [],
+      "title": "OAuth2, OIDC, and JWT Boundaries: Architecture Workshop lab"
+    }
+  ],
+  "id": "a6c8fd4e-8d98-4893-a40c-0d563e9fd833",
+  "module_id": "16067d75-9833-4cb6-97c0-3f03cf0ff819",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the boundary, failure behavior, security control, and evidence before retrying.",
+    "id": "2699322c-bd43-4671-8631-e6f0cf1dfc9a",
+    "questions": [
+      {
+        "explanation": "Explicit boundaries and tests make enterprise behavior reviewable.",
+        "id": "98b63e2b-5284-4a97-9865-840d9e5eb879",
+        "options": [
+          "Documented boundaries and tests",
+          "Global mutable state",
+          "Secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports token validation and audience checks; a design review with trade-offs, evidence, and rollback?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authentication identifies a caller; authorization checks permission.",
+        "id": "a9ae81dc-2d67-499b-a310-b705f55f4792",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: authentication and authorization are the same check.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Prepared statements keep values separate from SQL instructions.",
+        "id": "feae8054-2792-4d3c-bf2d-f2bb5a92a668",
+        "options": [
+          "Prepared statements",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for user input?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A declared compatibility matrix prevents unreliable builds.",
+        "id": "8ffee326-f0b3-4e28-9ff1-78fd1b61bfb7",
+        "options": [
+          "Java and framework compatibility",
+          "Only its logo",
+          "No information"
+        ],
+        "position": 4,
+        "prompt": "What should be verified before using a framework dependency?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "OAuth2, OIDC, and JWT Boundaries: Architecture Workshop assessment"
+  },
+  "slug": "18-oauth2-oidc-and-jwt-boundaries-architecture-workshop",
+  "syntax_reference_ids": [],
+  "title": "OAuth2, OIDC, and JWT Boundaries: Architecture Workshop",
+  "translation": {
+    "english_available": true,
+    "english_length": 3666,
+    "myanmar_available": true,
+    "myanmar_length": 965
+  }
+}

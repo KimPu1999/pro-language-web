@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nstatic int next_value(int value) {\n    int result = value + 1;\n    return result;\n}\n\nint main(void) {\n    int value = next_value(7);\n    printf(\"%d\\n\", value);\n    return 0;\n}",
+      "description": "Expected output:\n8\n\nLine-by-line explanation:\nresult is local to next_value, but its value is copied into value before the function ends.",
+      "filename": "main.c",
+      "id": "45a63001-4977-49db-b161-5472c49ac4bd",
+      "language": "c",
+      "lesson_id": "d5fe93aa-db90-4e04-b8a8-b2abe9b7bb46",
+      "position": 1,
+      "title": "Scope and Local Variables — complete example"
+    }
+  ],
+  "content_en": "Introduction\nA local variable exists only inside the block where it is declared. A parameter is local to its function. Keeping variables local reduces accidental coupling and makes a function easier to test. Do not return the address of a local automatic object because it stops existing when the function returns.\n\nLearning objectives\n- Explain scope and local variables using correct C terminology.\n- Read, modify, compile, and test a complete portable C11 program.\n- Predict output and identify a boundary or failure case.\n\nPrerequisites\nComplete the earlier lessons in Module 9 and use a compiler with -std=c11 -Wall -Wextra -Wpedantic.\n\nDetailed theory and syntax\nA local variable exists only inside the block where it is declared. A parameter is local to its function. Keeping variables local reduces accidental coupling and makes a function easier to test. Do not return the address of a local automatic object because it stops existing when the function returns.\n\nThe syntax in this lesson is shown by the complete program below. Prefer explicit names, checked return values, bounded storage, and one responsibility per function.\n\nComplete C example\n```c\n#include <stdio.h>\n\nstatic int next_value(int value) {\n    int result = value + 1;\n    return result;\n}\n\nint main(void) {\n    int value = next_value(7);\n    printf(\"%d\\n\", value);\n    return 0;\n}\n```\n\nExpected output\n```text\n8\n```\n\nLine-by-line explanation\nresult is local to next_value, but its value is copied into value before the function ends. The include lines declare the standard operations used by the example; main controls execution; each statement has a deliberate role; and return 0 reports success.\n\nCommon beginner mistakes\n- Ignoring compiler warnings or changing many lines before retesting.\n- Using an object outside its lifetime or outside an array's valid bounds.\n- Assuming input, allocation, or file operations cannot fail.\n- Copying an example without explaining its assumptions and expected output.\n\nPractice exercises\n1. Re-type and compile the example, then change one input or constant and predict the new output.\n2. Explain the boundary or failure case implied by scope and local variables and write a test for it.\n3. Add one clear comment explaining why the program is safe and rerun the strict compiler command.\n\nMyanmar explanation\nLocal variable သည် ကိုယ်ပိုင် block အတွင်းသာ အသက်ရှင်သည်။ Function ပြီးဆုံးပြီးနောက် local object ၏ address ကို ပြန်မပေးရပါ။\n\nSummary\nYou practiced scope and local variables with a complete C example, expected output, testing guidance, and a safety-focused explanation.\n\nNext lesson\nRecursion with a Clear Base Case\n",
+  "content_file": "lessons/09-scope-and-local-variables.json",
+  "content_mm": "Local variable သည် ကိုယ်ပိုင် block အတွင်းသာ အသက်ရှင်သည်။ Function ပြီးဆုံးပြီးနောက် local object ၏ address ကို ပြန်မပေးရပါ။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "A local variable exists only inside the block where it is declared. A parameter is local to its function. Keeping variables local reduces accidental coupling and makes a function easier to test. Do not return the address of a local automati",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "d5fe93aa-db90-4e04-b8a8-b2abe9b7bb46",
+  "module_id": "c30a4d96-798d-4510-8ca7-00a541f0859b",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the answer explanations and compile the example again before retrying.",
+    "id": "e8bcdd24-9a81-45b8-8337-8376e060b7e3",
+    "questions": [
+      {
+        "explanation": "keeping state inside the correct scope is the focus of this lesson.",
+        "id": "62bb3b62-d5b3-4e1d-8e72-5a2240a68d68",
+        "options": [
+          "keeping state inside the correct scope",
+          "Returning a pointer to a local variable",
+          "Ignoring program output"
+        ],
+        "position": 1,
+        "prompt": "Which idea is central to scope and local variables?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is shown before the program runs so it can be checked after compilation.",
+        "id": "c389e657-7500-4cd4-bd11-ff406ccf595e",
+        "options": [
+          "8",
+          "No output",
+          "A compiler command"
+        ],
+        "position": 2,
+        "prompt": "What does this lesson's example print?",
+        "question_type": "code_output"
+      },
+      {
+        "explanation": "Warnings provide useful feedback while learning and maintaining C code.",
+        "id": "cd8e4396-4253-4445-b9ae-c5977007a2eb",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: The example should be compiled with warnings enabled.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Module 9 review: Scope and Local Variables"
+  },
+  "slug": "09-scope-and-local-variables",
+  "syntax_reference_ids": [],
+  "title": "Scope and Local Variables",
+  "translation": {
+    "english_available": true,
+    "english_length": 2642,
+    "myanmar_available": true,
+    "myanmar_length": 124
+  }
+}

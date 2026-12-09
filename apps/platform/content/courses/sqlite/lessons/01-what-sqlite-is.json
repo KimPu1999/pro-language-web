@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "CREATE TABLE courses (id INTEGER PRIMARY KEY, title TEXT NOT NULL);\nINSERT INTO courses(title) VALUES ('SQLite Foundations');\nSELECT * FROM courses;",
+      "description": "Safe SQLite example for local study; the Academy does not execute student SQL against production PostgreSQL.",
+      "filename": "sql",
+      "id": "d5a2e1b1-9d75-4871-876a-44b0fab58e76",
+      "language": "sql",
+      "lesson_id": "a3c29cca-ae38-48f7-a8f3-c13d270ac910",
+      "position": 1,
+      "title": "What SQLite Is query example"
+    },
+    {
+      "code": "Verify SQLite version, pragmas, schema/foreign keys, parameters, results, affected rows, lock behavior, integrity, backup/restore, and permissions.",
+      "description": "Safe SQLite verification checklist.",
+      "filename": "verification.txt",
+      "id": "fa6a725d-e6d8-4031-9f46-cad224ed042a",
+      "language": "text",
+      "lesson_id": "a3c29cca-ae38-48f7-a8f3-c13d270ac910",
+      "position": 2,
+      "title": "What SQLite Is verification"
+    }
+  ],
+  "content_en": "Introduction\nWhat SQLite Is introduces embedded database files, zero-configuration operation, and application boundaries through safe, dialect-labelled SQLite practice.\n\nLearning objectives\n- Explain embedded database files, zero-configuration operation, and application boundaries and its embedded database boundary.\n- Write queries and schema changes with parameters, constraints, and verification.\n- Keep experiments isolated from platform PostgreSQL and private database files.\n\nPrerequisites\nNo SQLite experience is required; basic SQL concepts help.\n\nSQLite architecture diagram\napplication -> sqlite connection -> database file/:memory: -> tables/indexes -> journal/WAL -> result\n\nDetailed theory\nSQLite is a small embedded relational database engine stored in a file or memory. It is useful for local apps, tests, mobile, prototypes, and some production workloads. It is not the platform's PostgreSQL database and must be selected with concurrency, durability, backup, and access requirements in mind.\n\nSQLite example (sql; SQLite syntax)\nCREATE TABLE courses (id INTEGER PRIMARY KEY, title TEXT NOT NULL);\nINSERT INTO courses(title) VALUES ('SQLite Foundations');\nSELECT * FROM courses;\n\nExpected query output\nExact rows, affinity conversions, pragma values, and error wording vary by SQLite version and client. Verify schema, values, affected rows, transaction state, and integrity.\n\nStep-by-step implementation\n1. Use an isolated :memory: database or disposable local file.\n2. Inspect schema and enable required connection settings such as foreign_keys.\n3. Use parameters, explicit columns, constraints, bounded result sets, and precise predicates.\n4. Test empty, invalid, rollback, lock, and restore cases.\n5. Reset disposable state and document backup/cleanup before changing files.\n\nInteractive visualizer\nUse the SQLite playground, schema designer, query visualizer, index lab, transaction lab, ERD designer, and guided labs. They are deterministic simulations and never execute student SQL against platform PostgreSQL.\n\nCommon SQLite errors\n- Foreign keys silently not enforced because the connection pragma was not enabled.\n- Type affinity conversion differs from a server database expectation.\n- `database is locked` during concurrent writes.\n- Unsupported ALTER TABLE or dialect-specific syntax.\n- UPDATE/DELETE without a precise predicate.\n\nTroubleshooting\nCheck SQLite version, connection pragmas, file permissions, journal mode, busy timeout, schema, parameters, indexes, transaction state, and `PRAGMA integrity_check`. Reset the simulator when its state is unclear.\n\nBest practices\n- Use parameterized queries, constraints, foreign keys, strict tables where appropriate, least file permissions, WAL with a tested backup plan, migrations, bounded queries, and integrity checks.\n- Keep secrets server-side and do not replace the platform PostgreSQL source of truth with a course practice database.\n\nSecurity considerations\nThe Academy uses isolated sample data and deterministic SQLite simulations. It does not run arbitrary student SQL against platform PostgreSQL, open private files, expose credentials, or provide unrestricted server-side query execution.\n\nHands-on exercise\nList three SQLite use cases and one workload better served by a client/server database.\n\nQuiz\nSQLite ၏ အဓိကလက္ခဏာက ဘာလဲ?\nOptions: An embedded relational database | A CSS framework | A public database service\nCorrect answer: An embedded relational database\nExplanation: SQLite runs inside an application process and stores data in a database file or memory.\n\nMini project\nBuild an isolated SQLite course catalog with STRICT or documented affinity choices, keys, foreign keys, a JOIN report, a transaction, integrity check, backup note, and reset plan.\n\nSummary\nYou can now reason about embedded database files, zero-configuration operation, and application boundaries with file, schema, query, transaction, security, and recovery boundaries in view.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nSQLite သည် file သို့မဟုတ် memory ထဲတွင် embedded relational database အဖြစ် run သည်။ Local app၊ test နှင့် mobile အတွက်အသုံးဝင်ပြီး platform PostgreSQL ကိုအစားမထိုးပါ။\n",
+  "content_file": "lessons/01-what-sqlite-is.json",
+  "content_mm": "What SQLite Is\n\nSQLite သည် file သို့မဟုတ် memory ထဲတွင် embedded relational database အဖြစ် run သည်။ Local app၊ test နှင့် mobile အတွက်အသုံးဝင်ပြီး platform PostgreSQL ကိုအစားမထိုးပါ။\n\nလေ့ကျင့်ခန်း\nList three SQLite use cases and one workload better served by a client/server database.",
+  "course_id": "b9dcfc91-d3a8-4614-86cf-1b1bca26b0ea",
+  "course_slug": "sqlite",
+  "description": "embedded database files, zero-configuration operation, and application boundaries",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "a3c29cca-ae38-48f7-a8f3-c13d270ac910",
+  "module_id": "3b69d94d-0733-4bf8-bc90-b6ba40f45fc4",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review SQLite file boundaries, affinity, schema, joins, transactions, WAL, security, and cleanup before retrying.",
+    "id": "0604d165-10b3-447f-bfb1-6d1e145b60d5",
+    "questions": [
+      {
+        "explanation": "SQLite runs inside an application process and stores data in a database file or memory.",
+        "id": "9faa545e-2f8c-4e93-b4ff-47db50190418",
+        "options": [
+          "An embedded relational database",
+          "A CSS framework",
+          "A public database service"
+        ],
+        "position": 1,
+        "prompt": "SQLite ၏ အဓိကလက္ခဏာက ဘာလဲ?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Practice must use isolated SQLite memory or disposable files.",
+        "id": "9beff0a2-6c57-4141-b272-a577b14daa38",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: SQLite practice should use the platform PostgreSQL database.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Safe database work combines query and operational controls.",
+        "id": "17aec955-97c9-44c0-a4a5-3badfc9b5084",
+        "options": [
+          "Parameters, constraints, scoped access, and isolated execution",
+          "A filename alone",
+          "A public database URL"
+        ],
+        "position": 3,
+        "prompt": "What protects a SQLite query boundary?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "SQLite systems need reproducible, secure, correct, and recoverable evidence.",
+        "id": "e55b02f5-d6ef-483f-8d86-83b7bc78bf3e",
+        "options": [
+          "Schema/pragma checks, tests, integrity, backup/restore, secure files, and recovery evidence",
+          "Only a copied query",
+          "A database file committed with secrets"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional SQLite workflow?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "What SQLite Is knowledge check"
+  },
+  "slug": "01-what-sqlite-is",
+  "syntax_reference_ids": [],
+  "title": "What SQLite Is",
+  "translation": {
+    "english_available": true,
+    "english_length": 4188,
+    "myanmar_available": true,
+    "myanmar_length": 284
+  }
+}

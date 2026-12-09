@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "$(function () {\n  $(\"#demo\").text(\"client-state-and-storage ready\");\n});",
+      "description": "Beginner explanation: start with one selector and one visible result. The ready handler runs after the document can be queried; text() inserts a value as text instead of interpreting it as HTML. Expected result: the selected element changes safely. Practice: alter the selector and test an empty collection.",
+      "filename": "app.js",
+      "id": "d5eb60d0-0351-4231-b79c-478f7cbd6d0b",
+      "language": "jquery",
+      "lesson_id": "eaff6aeb-f1ff-4488-b58e-f76271dfdf0d",
+      "position": 1,
+      "title": "Client State and Storage — Beginner"
+    },
+    {
+      "code": "$(function () {\n  const $root = $(\"[data-course-root]\");\n  $root.on(\"click.jqueryCourse\", \"[data-action='toggle']\", function () {\n    $(this).closest(\"[data-course-root]\").toggleClass(\"is-open\");\n  });\n});",
+      "description": "Intermediate explanation: use a stable data boundary, a small traversal, and a namespaced handler. This keeps dynamic UI behavior testable and makes cleanup explicit. Expected result: repeated initialization does not duplicate events. Practice: add keyboard support and an empty state.",
+      "filename": "practice.js",
+      "id": "ffc248db-f700-4859-8e31-207751428ae8",
+      "language": "jquery",
+      "lesson_id": "eaff6aeb-f1ff-4488-b58e-f76271dfdf0d",
+      "position": 2,
+      "title": "Client State and Storage — Intermediate"
+    },
+    {
+      "code": "$(function () {\n  const $root = $(\"[data-course-root]\");\n  $root.off(\"click.jqueryCourse\").on(\"click.jqueryCourse\", \"[data-action='load']\", function () {\n    const $status = $root.find(\"[data-status]\").text(\"Loading…\");\n    $.ajax({ url: \"/api/courses\", method: \"GET\" })\n      .done(function (data) { $status.text(\"Loaded \" + (data.items || []).length + \" courses\"); })\n      .fail(function () { $status.text(\"Unable to load courses\"); });\n  });\n});",
+      "description": "Advanced explanation: compose the jQuery behavior with loading, success, failure, accessibility, security, and cleanup states. Validate response data, render untrusted values with text(), and protect state-changing requests server-side. Expected result: predictable behavior under slow, empty, and failed requests. Practice: add a reduced-motion branch and an automated browser test.",
+      "filename": "advanced.js",
+      "id": "27a1c7d4-4c62-4d1a-8be4-da8d2a9e6687",
+      "language": "jquery",
+      "lesson_id": "eaff6aeb-f1ff-4488-b58e-f76271dfdf0d",
+      "position": 3,
+      "title": "Client State and Storage — Advanced"
+    }
+  ],
+  "content_en": "Introduction\nClient State and Storage introduces privacy-aware browser state with modern jQuery 4.x syntax and a compatibility note for maintained jQuery 3.x applications.\n\nLearning objectives\n- Explain privacy-aware browser state and identify the browser boundary involved.\n- Read and write jQuery with safe text handling, accessible state, and predictable cleanup.\n- Compare the jQuery approach with the underlying browser API when choosing an implementation.\n\nPrerequisites\nComplete the earlier lessons in Module 17.\n\nDetailed theory\nThis foundation lesson explains privacy-aware browser state. Apply the pattern to a small accessible feature, then test it with missing data, keyboard input, and network failure where relevant.\n\njQuery syntax\n$(function () { /* initialize a component */ });\n\nHTML/CSS/JavaScript example\n```javascript\n$(function () {\n  $(\"#demo\").text(\"client-state-and-storage ready\");\n});\n```\n\nExpected result\nThe example updates only the intended element or reports the documented local state. Use a real browser page with the pinned, reviewed jQuery version to observe the interaction.\n\nLive preview\nHosted arbitrary JavaScript execution is disabled until an isolated preview is configured and verified. Copy the example into a local test page using a pinned jQuery build; never load unknown scripts or put secrets in browser code.\n\nLine-by-line explanation\nThe selector identifies a small DOM boundary. The jQuery method performs one focused operation, and the event or callback controls when it runs. Read the DOM state after each line and verify the result with browser developer tools.\n\nVanilla JavaScript comparison\nThe equivalent browser API may use querySelector, addEventListener, classList, textContent, fetch, or closest. jQuery is useful in existing applications and WordPress themes; choose native APIs for new code when they provide the same clarity without adding a dependency.\n\nCommon mistakes\n- Running initialization before the document exists.\n- Using html() with untrusted input instead of text().\n- Binding the same handler repeatedly after partial page updates.\n- Relying on fragile selectors or ignoring empty collections.\n- Treating jQuery 3.x compatibility as automatic without migration testing.\n\nSecurity considerations\nValidate server responses, use text() for untrusted strings, protect state-changing requests with server-side CSRF controls, avoid secrets in browser code, and keep preview execution out of the parent application.\n\nBest practices\nPin and audit the jQuery version, use namespaced handlers, support keyboard interaction, honor prefers-reduced-motion, handle AJAX failures, clean up handlers, and document browser compatibility.\n\nPractice exercises\n- Easy: reproduce the example and change one selector.\n- Medium: add an empty-state message and keyboard support.\n- Challenge: implement the same behavior with a native browser API and compare trade-offs.\nHints: identify the DOM boundary, input trust level, event lifecycle, and failure state before coding.\nGuided solution: start with one element, test missing elements, then add repeated and keyboard interactions.\n\nQuiz\n1. Which method is safer for untrusted text? text().\n2. True or false: jQuery should be loaded from an unknown unpinned URL. False.\n3. What should AJAX code handle? Success, failure, timeout, and loading states.\n4. Why compare vanilla APIs? To choose the smallest clear dependency for the project.\n\nSummary\nYou can now explain privacy-aware browser state, apply safe jQuery patterns, and compare them with native browser APIs.\n\nNext lesson\nContinue to the next lesson.\n",
+  "content_file": "lessons/18-client-state-and-storage.json",
+  "content_mm": "Client State and Storage ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nဤ lesson တွင် privacy-aware browser state ကို လေ့လာပြီး accessible feature အဖြစ် အသုံးချပါမည်။",
+  "course_id": "7c55cbc9-0b91-4804-b6df-3ecb545baca6",
+  "course_slug": "jquery",
+  "description": "This foundation lesson explains privacy-aware browser state. Apply the pattern to a small accessible feature, then test it with missing data, keyboard input, and network failure where relevant.",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "eaff6aeb-f1ff-4488-b58e-f76271dfdf0d",
+  "module_id": "29974d15-b7d2-4176-be0c-d173f3dc0b17",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanation and retry after studying missed concepts.",
+    "id": "74da3932-4eb6-48f1-a3ca-5e8e417c367e",
+    "questions": [
+      {
+        "explanation": "Small boundaries are easier to test, clean up, and make accessible.",
+        "id": "e4832358-4882-4ffd-8470-990a7b639bf7",
+        "options": [
+          "Small selectors and explicit states",
+          "Global handlers everywhere",
+          "Unknown library versions"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports Client State and Storage?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "text() does not interpret the value as HTML markup.",
+        "id": "4f029a12-f58f-4ab8-8c3f-052db7f22e49",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: text() is preferred for untrusted user text.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Network and server failures are normal application states.",
+        "id": "d1cccd3f-ae41-4272-8eb3-73d36186a922",
+        "options": [
+          "Success and failure states",
+          "Only success",
+          "Passwords in browser source"
+        ],
+        "position": 3,
+        "prompt": "What must AJAX code handle?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Pinning makes behavior and security reviewable.",
+        "id": "9eb17df2-bae7-47bf-acee-dae15eb0a32e",
+        "options": [
+          "The jQuery version and dependencies",
+          "Any URL without a checksum",
+          "Nothing"
+        ],
+        "position": 4,
+        "prompt": "What should be pinned and reviewed?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Client State and Storage knowledge check"
+  },
+  "slug": "18-client-state-and-storage",
+  "syntax_reference_ids": [],
+  "title": "Client State and Storage",
+  "translation": {
+    "english_available": true,
+    "english_length": 3608,
+    "myanmar_available": true,
+    "myanmar_length": 165
+  }
+}

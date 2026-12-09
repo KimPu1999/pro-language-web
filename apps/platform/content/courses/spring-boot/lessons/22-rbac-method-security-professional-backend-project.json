@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "public record CourseDto(String title) {}\n\nSystem.out.println(new CourseDto(\"safe example\"));",
+      "description": "Safe Spring Boot example with local placeholders; the Academy does not execute arbitrary Java.",
+      "filename": "Example.java",
+      "id": "c3d25eb7-0512-4ff1-b4f4-31e2416a187d",
+      "language": "java",
+      "lesson_id": "7342bd36-80ee-44b6-974f-e0119f89c272",
+      "position": 1,
+      "title": "RBAC & Method Security: Professional backend project — java example"
+    },
+    {
+      "code": "Verify DTO/input contract, authorization, transaction, tests, dependency versions, secrets, health, metrics, and rollback evidence.",
+      "description": "Safe Spring Boot example with local placeholders; the Academy does not execute arbitrary Java.",
+      "filename": "verification.txt",
+      "id": "0a8e3e3a-001b-4c46-85b0-eb045c0adff2",
+      "language": "text",
+      "lesson_id": "7342bd36-80ee-44b6-974f-e0119f89c272",
+      "position": 2,
+      "title": "RBAC & Method Security: Professional backend project — text example"
+    }
+  ],
+  "content_en": "# RBAC & Method Security: Professional backend project\n\n## Introduction\nThis lesson develops a portfolio-ready backend project applying rbac & method security in a secure, testable Spring Boot service.\n\n## Learning objectives\n- Explain the Spring, Java, API, persistence, security, or operations boundary involved.\n- Build a typed implementation with DTOs, validation, explicit errors, and bounded work.\n- Verify authorization, tests, observability, dependency safety, and deployment evidence.\n\n## Prerequisites\nComplete Module 1 and earlier Spring Boot lessons. Use a disposable local project, supported JDK, pinned dependencies, and synthetic data.\n\n## Detailed theory\nA portfolio-ready backend project applying is reliable only when request contracts, bean ownership, transaction boundaries, persistence identity, authorization, dependency versions, and operational ownership are explicit. Spring auto-configuration accelerates setup but does not replace validation, object authorization, secure secrets, tests, or rollback planning. Keep the platform FastAPI backend separate from student Spring applications.\n\n## Spring Boot example\n```java\n@PreAuthorize(\"hasAuthority('course:read')\")\n@GetMapping(\"/{id}\")\nCourseDto get(@PathVariable UUID id) {\n    return service.getAuthorized(id);\n}\n```\n\n## Step-by-step workflow\n1. Define the API or service contract, DTOs, validation, ownership, and failure cases.\n2. Use constructor injection and keep Controller-Service-Repository responsibilities explicit.\n3. Enforce authentication, object authorization, parameterized data access, transactions, and safe errors server-side.\n4. Add unit, MVC, integration, contract, security, and migration tests using disposable dependencies.\n5. Measure query, memory, latency, retry, and resource behavior before optimization.\n6. Review dependency changes, secrets, health checks, monitoring, staged rollout, and rollback before release.\n\n## Expected result\nThe example should produce an inspectable typed response, test result, query plan, event, health signal, or build result. Verify status, response shape, authorization, transaction behavior, and assumptions locally.\n\n## Common mistakes\n- Returning persistence entities directly, trusting frontend guards, or skipping DTO validation.\n- Missing transaction boundaries, N+1 queries, unbounded pagination, or non-idempotent retries.\n- Hardcoding secrets, exposing stack traces, accepting invalid tokens, or logging private data.\n- Changing schemas destructively or deploying without health, metrics, dependency, and rollback evidence.\n\n## Security, testing, and operations\nUse constructor injection, Bean Validation, least privilege, secure password hashing, server-side RBAC/object authorization, parameterized queries, additive migrations, dependency review, deterministic tests, structured logs, safe health checks, metrics/traces, secret managers, and rollback triggers.\n\n## Practical exercise\nDesign an isolated rbac & method security feature with a typed contract, validation, authorization matrix, test plan, migration or dependency note, observability signal, and recovery plan.\n\n## Mini project\nBuild a small Spring Boot backend feature with DTOs, Controller-Service-Repository layers, secure API behavior, persistence or messaging boundaries, tests, health checks, and a production handoff runbook.\n\n## Summary\nYou can now apply a portfolio-ready backend project applying rbac & method security with explicit Java, Spring, data, security, testing, and operational boundaries.\n",
+  "content_file": "lessons/22-rbac-method-security-professional-backend-project.json",
+  "content_mm": "RBAC & Method Security: Professional backend project\n\nဤသင်ခန်းစာတွင် RBAC & Method Security အတွက် a portfolio-ready backend project applying ကို Spring Boot ဖြင့် လေ့လာမည်။ DTO၊ validation၊ constructor injection၊ authorization၊ transaction၊ test၊ dependency၊ secret၊ observability နှင့် rollback ကို ရှင်းလင်းစွာ သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nDisposable Spring Boot project နှင့် synthetic data ဖြင့် feature တစ်ခုတည်ဆောက်ပြီး expected result၊ authorization matrix၊ test plan၊ migration/dependency note၊ monitoring signal နှင့် recovery plan ထည့်ပါ။",
+  "course_id": "e60520bf-4ea9-4108-b15f-1d140f43b8b3",
+  "course_slug": "spring-boot",
+  "description": "a portfolio-ready backend project applying rbac & method security",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "7342bd36-80ee-44b6-974f-e0119f89c272",
+  "module_id": "fa2e8224-b2b8-48eb-9fd3-6d03aee6d7b6",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Spring contracts, validation, authorization, persistence, testing, observability, and deployment boundaries.",
+    "id": "507b5bfe-f766-4de0-b90a-cfa9d582354b",
+    "questions": [
+      {
+        "explanation": "Professional Spring services make data and operational boundaries visible.",
+        "id": "ce06697d-e464-4439-a123-90cb5626561c",
+        "options": [
+          "Contract, validation, authorization, tests, owner, and rollback",
+          "Only a successful local start",
+          "A secret in application.properties"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping rbac & method security?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authorization must be enforced server-side for every protected object and action.",
+        "id": "5b5007a1-18bc-45f0-ac6b-c92d3774073c",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a frontend route guard replaces Spring Security authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Backend reliability needs explicit contracts, security, testing, and observability.",
+        "id": "61a9ec6c-0878-44a6-abcc-ef0ab05f900a",
+        "options": [
+          "DTOs, bounded queries, transactions, tests, dependency review, health checks, and metrics",
+          "Return entities and trust all client IDs",
+          "Log tokens for debugging"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves Spring Boot reliability?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Secrets belong in controlled configuration and must not be exposed to clients.",
+        "id": "a3242198-a7a7-4cfb-91a6-6cba4783afa6",
+        "options": [
+          "Externalized server-side secret configuration",
+          "Source code or public application properties",
+          "A DTO returned to the browser"
+        ],
+        "position": 4,
+        "prompt": "Where should Spring credentials be stored?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "RBAC & Method Security: Professional backend project knowledge check"
+  },
+  "slug": "22-rbac-method-security-professional-backend-project",
+  "syntax_reference_ids": [],
+  "title": "RBAC & Method Security: Professional backend project",
+  "translation": {
+    "english_available": true,
+    "english_length": 3521,
+    "myanmar_available": true,
+    "myanmar_length": 551
+  }
+}

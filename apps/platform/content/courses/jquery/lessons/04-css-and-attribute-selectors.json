@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "$(function () {\n  $(\"#demo\").text(\"css-and-attribute-selectors ready\");\n});",
+      "description": "Beginner explanation: start with one selector and one visible result. The ready handler runs after the document can be queried; text() inserts a value as text instead of interpreting it as HTML. Expected result: the selected element changes safely. Practice: alter the selector and test an empty collection.",
+      "filename": "app.js",
+      "id": "a10a838b-bbf9-4299-9f6b-f16f46f25bbf",
+      "language": "jquery",
+      "lesson_id": "e65e6385-4536-4c99-8a86-b6ce40756349",
+      "position": 1,
+      "title": "CSS and Attribute Selectors — Beginner"
+    },
+    {
+      "code": "$(function () {\n  const $root = $(\"[data-course-root]\");\n  $root.on(\"click.jqueryCourse\", \"[data-action='toggle']\", function () {\n    $(this).closest(\"[data-course-root]\").toggleClass(\"is-open\");\n  });\n});",
+      "description": "Intermediate explanation: use a stable data boundary, a small traversal, and a namespaced handler. This keeps dynamic UI behavior testable and makes cleanup explicit. Expected result: repeated initialization does not duplicate events. Practice: add keyboard support and an empty state.",
+      "filename": "practice.js",
+      "id": "e1c388c2-0647-48b5-814d-dbf6e882d615",
+      "language": "jquery",
+      "lesson_id": "e65e6385-4536-4c99-8a86-b6ce40756349",
+      "position": 2,
+      "title": "CSS and Attribute Selectors — Intermediate"
+    },
+    {
+      "code": "$(function () {\n  const $root = $(\"[data-course-root]\");\n  $root.off(\"click.jqueryCourse\").on(\"click.jqueryCourse\", \"[data-action='load']\", function () {\n    const $status = $root.find(\"[data-status]\").text(\"Loading…\");\n    $.ajax({ url: \"/api/courses\", method: \"GET\" })\n      .done(function (data) { $status.text(\"Loaded \" + (data.items || []).length + \" courses\"); })\n      .fail(function () { $status.text(\"Unable to load courses\"); });\n  });\n});",
+      "description": "Advanced explanation: compose the jQuery behavior with loading, success, failure, accessibility, security, and cleanup states. Validate response data, render untrusted values with text(), and protect state-changing requests server-side. Expected result: predictable behavior under slow, empty, and failed requests. Practice: add a reduced-motion branch and an automated browser test.",
+      "filename": "advanced.js",
+      "id": "4593cec4-697f-425a-9c02-f6ae0da9483a",
+      "language": "jquery",
+      "lesson_id": "e65e6385-4536-4c99-8a86-b6ce40756349",
+      "position": 3,
+      "title": "CSS and Attribute Selectors — Advanced"
+    }
+  ],
+  "content_en": "Introduction\nCSS and Attribute Selectors introduces precise element targeting with modern jQuery 4.x syntax and a compatibility note for maintained jQuery 3.x applications.\n\nLearning objectives\n- Explain precise element targeting and identify the browser boundary involved.\n- Read and write jQuery with safe text handling, accessible state, and predictable cleanup.\n- Compare the jQuery approach with the underlying browser API when choosing an implementation.\n\nPrerequisites\nComplete the earlier lessons in Module 3.\n\nDetailed theory\nThis foundation lesson explains precise element targeting. Apply the pattern to a small accessible feature, then test it with missing data, keyboard input, and network failure where relevant.\n\njQuery syntax\n$(function () { /* initialize a component */ });\n\nHTML/CSS/JavaScript example\n```javascript\n$(function () {\n  $(\"#demo\").text(\"css-and-attribute-selectors ready\");\n});\n```\n\nExpected result\nThe example updates only the intended element or reports the documented local state. Use a real browser page with the pinned, reviewed jQuery version to observe the interaction.\n\nLive preview\nHosted arbitrary JavaScript execution is disabled until an isolated preview is configured and verified. Copy the example into a local test page using a pinned jQuery build; never load unknown scripts or put secrets in browser code.\n\nLine-by-line explanation\nThe selector identifies a small DOM boundary. The jQuery method performs one focused operation, and the event or callback controls when it runs. Read the DOM state after each line and verify the result with browser developer tools.\n\nVanilla JavaScript comparison\nThe equivalent browser API may use querySelector, addEventListener, classList, textContent, fetch, or closest. jQuery is useful in existing applications and WordPress themes; choose native APIs for new code when they provide the same clarity without adding a dependency.\n\nCommon mistakes\n- Running initialization before the document exists.\n- Using html() with untrusted input instead of text().\n- Binding the same handler repeatedly after partial page updates.\n- Relying on fragile selectors or ignoring empty collections.\n- Treating jQuery 3.x compatibility as automatic without migration testing.\n\nSecurity considerations\nValidate server responses, use text() for untrusted strings, protect state-changing requests with server-side CSRF controls, avoid secrets in browser code, and keep preview execution out of the parent application.\n\nBest practices\nPin and audit the jQuery version, use namespaced handlers, support keyboard interaction, honor prefers-reduced-motion, handle AJAX failures, clean up handlers, and document browser compatibility.\n\nPractice exercises\n- Easy: reproduce the example and change one selector.\n- Medium: add an empty-state message and keyboard support.\n- Challenge: implement the same behavior with a native browser API and compare trade-offs.\nHints: identify the DOM boundary, input trust level, event lifecycle, and failure state before coding.\nGuided solution: start with one element, test missing elements, then add repeated and keyboard interactions.\n\nQuiz\n1. Which method is safer for untrusted text? text().\n2. True or false: jQuery should be loaded from an unknown unpinned URL. False.\n3. What should AJAX code handle? Success, failure, timeout, and loading states.\n4. Why compare vanilla APIs? To choose the smallest clear dependency for the project.\n\nSummary\nYou can now explain precise element targeting, apply safe jQuery patterns, and compare them with native browser APIs.\n\nNext lesson\nContinue to the next lesson.\n",
+  "content_file": "lessons/04-css-and-attribute-selectors.json",
+  "content_mm": "CSS and Attribute Selectors ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nဤ lesson တွင် precise element targeting ကို လေ့လာပြီး accessible feature အဖြစ် အသုံးချပါမည်။",
+  "course_id": "7c55cbc9-0b91-4804-b6df-3ecb545baca6",
+  "course_slug": "jquery",
+  "description": "This foundation lesson explains precise element targeting. Apply the pattern to a small accessible feature, then test it with missing data, keyboard input, and network failure where relevant.",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "e65e6385-4536-4c99-8a86-b6ce40756349",
+  "module_id": "13e3c86a-f8eb-4107-be7e-3194a140bbee",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanation and retry after studying missed concepts.",
+    "id": "98dc9727-1f4f-431d-ac2c-d7f414733da4",
+    "questions": [
+      {
+        "explanation": "Small boundaries are easier to test, clean up, and make accessible.",
+        "id": "706bd6bf-f0cd-40a4-80f7-121be72b0095",
+        "options": [
+          "Small selectors and explicit states",
+          "Global handlers everywhere",
+          "Unknown library versions"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports CSS and Attribute Selectors?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "text() does not interpret the value as HTML markup.",
+        "id": "7496db36-c301-4115-a187-0125baf9c686",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: text() is preferred for untrusted user text.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Network and server failures are normal application states.",
+        "id": "6596230f-40c6-4027-8d8e-472042e4950e",
+        "options": [
+          "Success and failure states",
+          "Only success",
+          "Passwords in browser source"
+        ],
+        "position": 3,
+        "prompt": "What must AJAX code handle?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Pinning makes behavior and security reviewable.",
+        "id": "d1350c17-9559-49e6-b4ce-52f5426af89f",
+        "options": [
+          "The jQuery version and dependencies",
+          "Any URL without a checksum",
+          "Nothing"
+        ],
+        "position": 4,
+        "prompt": "What should be pinned and reviewed?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "CSS and Attribute Selectors knowledge check"
+  },
+  "slug": "04-css-and-attribute-selectors",
+  "syntax_reference_ids": [],
+  "title": "CSS and Attribute Selectors",
+  "translation": {
+    "english_available": true,
+    "english_length": 3605,
+    "myanmar_available": true,
+    "myanmar_length": 166
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "go test ./...\n# Load connection details from environment or a secret manager\n# Never print credentials or commit them",
+      "description": "Read-only Go example with placeholders. The Academy does not execute code on its host.",
+      "filename": "main.go",
+      "id": "81d1d6ad-e9ee-42cc-b4a6-3b3706e93531",
+      "language": "go",
+      "lesson_id": "aa31a2d3-c101-47f2-bd46-e14b232d990e",
+      "position": 1,
+      "title": "Authentication & API Security: Professional project — go example"
+    },
+    {
+      "code": "[go]\n\tmodule = example.com/service\n\tpolicy = format-test-review",
+      "description": "Read-only Go example with placeholders. The Academy does not execute code on its host.",
+      "filename": "go-course.ini",
+      "id": "d71c878d-924b-497e-8295-36251384f0f9",
+      "language": "ini",
+      "lesson_id": "aa31a2d3-c101-47f2-bd46-e14b232d990e",
+      "position": 2,
+      "title": "Authentication & API Security: Professional project — ini example"
+    }
+  ],
+  "content_en": "Introduction\nAuthentication & API Security: Professional project develops a portfolio-ready Go service or library applying authentication & api security through small, reviewable Go examples.\n\nLearning objectives\n- Explain the Go language, package, build, and runtime boundaries involved.\n- Implement a focused change with explicit errors, tests, and documented assumptions.\n- Identify performance, dependency, input-validation, concurrency, and secret-handling risks.\n\nPrerequisites\nComplete Module 1 and the preceding Go lessons. Use a disposable module and placeholder configuration.\n\nGo workflow\nsource -> package -> module dependencies -> gofmt/test/vet -> build -> isolated verification -> release evidence\n\nDetailed theory\nGo's standard library and toolchain reward small packages, explicit data flow, and visible failure handling. Treat module versions, compiler behavior, goroutine lifetimes, network boundaries, database connections, configuration, and build artifacts as part of the application contract. A passing test covers only its assertions and environment.\n\nStep-by-step workflow\n1. Confirm the module root, Go version, package names, and dependency policy.\n2. Read the smallest relevant implementation and test before changing it.\n3. Implement one focused change with explicit error paths and bounded resource use.\n4. Run formatting, focused tests, the full test suite, vet, and race checks where applicable.\n5. Record assumptions, security impact, observability, rollback, and deployment evidence.\n\nCommand example\n```bash\ngo test ./...\n# Load connection details from environment or a secret manager\n# Never print credentials or commit them\n```\n\nConfiguration example\n```ini\n[go]\n\tmodule = example.com/service\n\tpolicy = format-test-review\n```\n\nExpected result\nYou should be able to explain the package boundary, inputs, outputs, failure behavior, test evidence, and recovery path. The Academy displays Go examples and does not execute untrusted code on its application host.\n\nTroubleshooting\nCheck `go version`, `go env`, `go list -m all`, compiler output, package names, test isolation, goroutine cancellation, and the smallest failing test. Preserve the original error and logs before changing multiple variables.\n\nSecurity considerations\nNever hardcode credentials, execute untrusted input, expose stack traces or filesystem paths, or trust unvalidated network data. Use context deadlines, parameterized queries, least-privilege identities, dependency review, and redacted logs.\n\nPractice exercise\nDesign a small authentication & api security project with a README, package boundary, focused API, test plan, failure cases, observability notes, and rollback procedure. Use placeholder data only.\n\nCommon mistakes\n- Running commands outside the module root or mixing package names.\n- Ignoring returned errors, leaking goroutines, or sharing mutable state without a contract.\n- Treating a passing build as proof of correctness, security, or production readiness.\n- Committing credentials, generated private data, or unreviewed dependencies.\n\nBest practices\nKeep packages cohesive, format and test every change, use explicit errors and context cancellation, validate external input, pin and review dependencies, and document operational ownership.\n\nSummary\nYou can now apply professional project to authentication & api security as a typed, testable, observable Go workflow.\n",
+  "content_file": "lessons/33-authentication-api-security-professional-project.json",
+  "content_mm": "Authentication & API Security: Professional project ကို လေ့လာရာတွင် a portfolio-ready Go service or library applying authentication & api security ကို package boundary၊ error handling၊ testing၊ security နှင့် deployment evidence များဖြင့် နားလည်ပါမည်။\n\nGo version၊ dependency၊ input validation၊ resource lifecycle နှင့် recovery path များကို စစ်ဆေးပြီးမှ ပြင်ဆင်ပါ။ Platform သည် untrusted Go code ကို မ run ပါ။",
+  "course_id": "42e48473-8424-497e-bbaa-92c39ba0af5a",
+  "course_slug": "go",
+  "description": "a portfolio-ready Go service or library applying authentication & api security",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "aa31a2d3-c101-47f2-bd46-e14b232d990e",
+  "module_id": "9142265e-fbbc-4257-a869-6313c1d0bcfb",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Go package boundaries, errors, tests, security, and recovery.",
+    "id": "7fa53d75-dd25-4d3a-ba89-d22fb1255a82",
+    "questions": [
+      {
+        "explanation": "Professional Go work makes behavior and operational boundaries visible.",
+        "id": "640af6b4-276a-4313-905e-3f79520b8435",
+        "options": [
+          "Module scope, inputs, errors, tests, and recovery",
+          "Only whether it compiles",
+          "A credential copied into source"
+        ],
+        "position": 1,
+        "prompt": "What should be verified before implementing professional project?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A build proves compilation; tests, review, security, and operations need separate evidence.",
+        "id": "df6495dd-5b53-40e9-9ce9-c6e8dc254b6b",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful go build proves that a service is secure and production-ready.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Explicit failure handling and bounded resources reduce operational risk.",
+        "id": "7e921de6-3b36-44f7-99ac-5e83e28184ac",
+        "options": [
+          "Format, test, validate input, bound resources, and handle errors",
+          "Ignore errors and leak goroutines",
+          "Commit secrets for convenience"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves Go service reliability?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Authentication & API Security: Professional project knowledge check"
+  },
+  "slug": "33-authentication-api-security-professional-project",
+  "syntax_reference_ids": [],
+  "title": "Authentication & API Security: Professional project",
+  "translation": {
+    "english_available": true,
+    "english_length": 3394,
+    "myanmar_available": true,
+    "myanmar_length": 410
+  }
+}

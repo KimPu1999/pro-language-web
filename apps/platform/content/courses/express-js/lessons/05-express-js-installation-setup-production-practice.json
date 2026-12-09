@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "import express from 'express';\n\nconst app = express();\napp.use(express.json());\napp.get('/health', (_request, response) => response.json({ topic: 'observability-performance-delivery-and-recovery-for-express-js-installation-setup', status: 'ok' }));\nexport default app;",
+      "description": "Read-only Express.js example. Use a disposable local Node.js project; the platform does not execute it.",
+      "filename": "server.js",
+      "id": "ca128fae-f2e6-4c28-abf4-183d35ea2ba5",
+      "language": "javascript",
+      "lesson_id": "6c395a91-bbce-456e-890a-f65a8540be9c",
+      "position": 1,
+      "title": "Express.js Installation & Setup: Production Practice — javascript example"
+    },
+    {
+      "code": "{\n  \"status\": \"ok\",\n  \"source\": \"synthetic-example\"\n}",
+      "description": "Read-only Express.js example. Use a disposable local Node.js project; the platform does not execute it.",
+      "filename": "response.json",
+      "id": "228138c2-fff8-41d4-b9ed-c1f9960f50d2",
+      "language": "json",
+      "lesson_id": "6c395a91-bbce-456e-890a-f65a8540be9c",
+      "position": 2,
+      "title": "Express.js Installation & Setup: Production Practice — json example"
+    }
+  ],
+  "content_en": "# Express.js Installation & Setup: Production Practice\n\n## Introduction\nThis lesson covers observability, performance, delivery, and recovery for express.js installation & setup through a production-minded Express.js workflow.\n\n## Learning objectives\n- Explain the HTTP, Node.js, middleware, data, or deployment boundary.\n- Build a small testable example with explicit input and output contracts.\n- Identify validation, authentication, authorization, logging, and recovery risks.\n\n## Prerequisites\nComplete the earlier Express.js modules and use a disposable local Node.js project with a lockfile.\n\n## Request architecture\nClient -> HTTP request -> middleware -> router -> controller -> service -> data boundary -> response\n\n## Detailed theory\nThis lesson applies observability, performance, delivery, and recovery for express.js installation & setup. Keep transport code thin, validate path/query/body inputs before using them, enforce authorization on the server, return deliberate status codes, and forward asynchronous errors to one safe error boundary. Keep secrets and personal data out of logs and examples.\n\n## JavaScript example\n```javascript\nimport express from 'express';\n\nconst app = express();\napp.use(express.json());\napp.get('/health', (_request, response) => response.json({ topic: 'observability-performance-delivery-and-recovery-for-express-js-installation-setup', status: 'ok' }));\nexport default app;\n```\n\n## JSON contract example\n```json\n{\n  \"status\": \"ok\",\n  \"source\": \"synthetic-example\"\n}\n```\n\n## Expected output\nA local authorized request returns a small JSON response with synthetic metadata. CodeMaster Academy displays examples and never executes learner Express.js code.\n\n## Line-by-line explanation\nThe app is created once, JSON parsing is registered before routes, and the route returns a bounded response. A real feature must add its own validation, authentication, authorization, persistence policy, tests, and safe error handling.\n\n## Troubleshooting\nCheck the Node.js version, current project directory, package-lock.json, middleware order, request method/path, and the first useful stack frame. Redact tokens, cookies, passwords, and personal data from logs.\n\n## Security considerations\nUse parameterized queries, secure password hashing, safe cookies, CSRF defenses for cookie-authenticated browser flows, rate limits, bounded pagination, generic public errors, and server-side ownership checks. Never evaluate user code or create an unrestricted proxy.\n\n## Practice exercise\nCreate a local Express route for observability, performance, delivery, and recovery for express.js installation & setup. Write a request contract, validate one invalid input, add a focused test, document the permission boundary, and define cleanup or rollback behavior.\n\n## Common mistakes\n- Trusting a client-supplied user id or role.\n- Registering middleware after the route that depends on it.\n- Sending a response twice or swallowing rejected promises.\n- Logging authorization headers or returning stack traces publicly.\n\n## Best practices\nUse project-local dependencies, stable API versions, thin routes, service boundaries, structured redacted logs, health checks, bounded resources, and a reproducible deployment artifact.\n\n## Summary\nYou can now apply observability, performance, delivery, and recovery for express.js installation & setup as a testable Express.js backend boundary.\n",
+  "content_file": "lessons/05-express-js-installation-setup-production-practice.json",
+  "content_mm": "Express.js Installation & Setup: Production Practice ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nexpress.js installation & setup အတွက် routing၊ middleware၊ validation၊ security နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။",
+  "course_id": "7bce1d69-5d57-4aec-9de1-5a1eb3e63509",
+  "course_slug": "express-js",
+  "description": "This lesson applies observability, performance, delivery, and recovery for express.js installation & setup. Keep transport code thin, validate path/query/body inputs before using them, enforce authorization on the server, return deliberate status codes, and forward asynchronous errors to one safe error boundary. Keep secrets and personal data out of logs and examples.",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "6c395a91-bbce-456e-890a-f65a8540be9c",
+  "module_id": "eb76588b-b846-49e2-ab69-2df1470e9cf9",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review HTTP contracts, validation, authorization, errors, observability, and delivery.",
+    "id": "dcfb9299-9042-4c79-9959-4cf009aebfb2",
+    "questions": [
+      {
+        "explanation": "A clear backend contract makes behavior and trust boundaries reviewable.",
+        "id": "b0631206-edd9-4aa0-816a-7c8f24e27c6c",
+        "options": [
+          "Input, output, validation, and authorization",
+          "Only a browser label",
+          "A shared root credential"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing observability, performance, delivery, and recovery for express.js installation & setup?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "84d2a13c-8d94-4ac6-8284-0fbcdc6849f9",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden UI control is server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Validation and safe errors limit misuse and information disclosure.",
+        "id": "379fda05-fa32-4324-ab3c-e660c5303393",
+        "options": [
+          "Validate input and use safe error boundaries",
+          "Return stack traces publicly",
+          "Trust client-supplied ownership"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a production Express API?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Express.js Installation & Setup: Production Practice knowledge check"
+  },
+  "slug": "05-express-js-installation-setup-production-practice",
+  "syntax_reference_ids": [],
+  "title": "Express.js Installation & Setup: Production Practice",
+  "translation": {
+    "english_available": true,
+    "english_length": 3403,
+    "myanmar_available": true,
+    "myanmar_length": 261
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int values[] = {1, 3, 5, 8};\n    int target = 5;\n    for (size_t i = 0; i < 4; ++i) {\n        if (values[i] == target) { printf(\"%zu\\n\", i); return 0; }\n    }\n    puts(\"-1\");\n}",
+      "description": "Read-only example; run locally with the documented toolchain.",
+      "filename": "main.c",
+      "id": "36ab397a-538a-448c-92e4-9b599c081aae",
+      "language": "c",
+      "lesson_id": "e4d80da5-4e4a-4ba9-b908-e98e93a68f8e",
+      "position": 1,
+      "title": "Linear Search — c"
+    },
+    {
+      "code": "#include <algorithm>\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> values{5, 1, 4, 2};\n    std::sort(values.begin(), values.end());\n    for (int value : values) std::cout << value << ' ';\n    std::cout << '\\n';\n}",
+      "description": "Read-only example; run locally with the documented toolchain.",
+      "filename": "main.cpp",
+      "id": "9ff2fdc0-37c0-43c5-8766-967e5874fe06",
+      "language": "cpp",
+      "lesson_id": "e4d80da5-4e4a-4ba9-b908-e98e93a68f8e",
+      "position": 2,
+      "title": "Linear Search — cpp"
+    },
+    {
+      "code": "values = [5, 1, 4, 2]\nprint(sorted(values))",
+      "description": "Read-only example; run locally with the documented toolchain.",
+      "filename": "main.python",
+      "id": "ddd10592-bb49-4bc9-aea6-e9930c4cb11f",
+      "language": "python",
+      "lesson_id": "e4d80da5-4e4a-4ba9-b908-e98e93a68f8e",
+      "position": 3,
+      "title": "Linear Search — python"
+    },
+    {
+      "code": "import java.util.Arrays;\n\nclass Main {\n    public static void main(String[] args) {\n        int[] values = {5, 1, 4, 2};\n        Arrays.sort(values);\n        System.out.println(Arrays.toString(values));\n    }\n}",
+      "description": "Read-only example; run locally with the documented toolchain.",
+      "filename": "main.java",
+      "id": "aa68e313-f383-4bd9-baff-c925c79f015b",
+      "language": "java",
+      "lesson_id": "e4d80da5-4e4a-4ba9-b908-e98e93a68f8e",
+      "position": 4,
+      "title": "Linear Search — java"
+    }
+  ],
+  "content_en": "Introduction\nLinear Search introduces checking candidates in a defined order through a deterministic algorithm trace.\n\nLearning objectives\n- State the problem, inputs, outputs, constraints, and correctness condition.\n- Write pseudocode and preserve an invariant while implementing checking candidates in a defined order.\n- Explain correctness, edge cases, and time and space complexity.\n\nPrerequisites\nPseudocode and Flowcharts\n\nProblem statement\nGiven a valid input and the stated constraints, apply checking candidates in a defined order and return a result without changing the contract.\n\nInput and output examples\nInput: [5, 1, 4, 2], target=4\nOutput: a valid index or ordered result.\n\nConstraints\nState input size, ordering, duplicate behavior, numeric range, and whether mutation is allowed before implementation.\n\nComplete theory\nLinear search checks each candidate until it finds a match or exhausts the input. It works on unsorted data, has best-case O(1), worst-case O(n), and O(1) auxiliary space. The returned index is a postcondition that can be tested.\n\nPseudocode\n```text\nread input and constraints\ninitialize state and invariant\nrepeat while the search/work condition holds\n  apply one valid transition\nreturn the postcondition\n```\n\nFlowchart\n`start -> validate assumptions -> process one state -> condition? -> next state / return -> end`\n\nInteractive visualization\nUse `/courses/algorithms/visualizer` to step through deterministic search and sorting traces. The visual state represents the actual values and operation counters; it is not a decorative animation.\n\nWorking implementations\n```python\ndef linear_search(values, target):\n    for index, value in enumerate(values):\n        if value == target:\n            return index\n    return -1\n\nprint(linear_search([5, 3, 8], 8))\n```\n\nExpected output\nThe sample produces deterministic output. Run equivalent examples locally with the documented compiler or interpreter; hosted arbitrary execution is disabled.\n\nLine-by-line explanation\nThe input establishes the state, each loop transition reduces or advances the remaining work, and the return value satisfies the postcondition. Check the first, last, empty, duplicate, and already-solved cases.\n\nCorrectness explanation\nThe invariant is true before the first iteration, preserved by every transition, and strong enough at termination to prove the result. If the algorithm uses recursion, prove the base case and that each call moves toward it.\n\nTime complexity\nState best, average, and worst cases separately. Use O notation for growth, identify amortized assumptions, and do not call an average-case bound a guaranteed worst-case bound.\n\nSpace complexity\nReport auxiliary memory separately from input storage, including recursion depth, queues, temporary arrays, and graph metadata.\n\nEdge cases\nEmpty input, one element, duplicate values, already sorted input, reverse order, missing target, maximum constraint, and invalid assumptions must be tested explicitly.\n\nCommon mistakes\n- Applying binary search to unsorted data.\n- Using a loop without a progress or termination argument.\n- Ignoring integer overflow or midpoint calculation in C/C++.\n- Reporting only a typical case and omitting worst-case behavior.\n\nBest practices\nKeep pseudocode and implementation aligned, use bounds checks, test a trusted reference, document stability and mutation, and make complexity assumptions visible.\n\nSecurity considerations\nThe platform displays read-only code. It does not compile or execute arbitrary C/C++/Python/Java in FastAPI workers and does not expose hidden answers in the client bundle.\n\nPractice exercises\n- Easy: trace the algorithm on a three-element input.\n- Medium: add an empty and duplicate case with a written invariant.\n- Challenge: implement the same contract in two supported languages and compare complexity.\nHint: write the postcondition before optimizing.\nGuided solution: formalize -> trace -> implement -> prove -> test -> measure.\n\nQuiz\n1. What should be written before code? Problem contract, constraints, and invariant.\n2. True or false: average-case O(n) is automatically worst-case O(n). False.\n3. What does a correctness proof establish? That the implementation satisfies the stated contract.\n4. What is unsafe without an isolated runner? Executing arbitrary student code.\n\nSummary\nYou can now explain checking candidates in a defined order, trace its real state transitions, and justify correctness and complexity.\n\nNext lesson\nBinary Search\n",
+  "content_file": "lessons/01-linear-search.json",
+  "content_mm": "Linear Search ကို checking candidates in a defined order နှင့်အတူ လေ့လာပါမည်။\n\nLinear search သည် sorted မဖြစ်သော data တွင်ပါ အသုံးပြုနိုင်ပြီး worst case O(n) ဖြစ်သည်။",
+  "course_id": "05078316-e071-4821-b8f8-e1a5614c4993",
+  "course_slug": "algorithms",
+  "description": "Linear search checks each candidate until it finds a match or exhausts the input. It works on unsorted data, has best-case O(1), worst-case O(n), and O(1) auxiliary space. The returned index is a postcondition that can be tested.",
+  "duration_minutes": 75,
+  "exercises": [
+    {
+      "description_en": "Implement checking candidates in a defined order; state input/output, add empty, duplicate, missing-target, and maximum-size tests, then explain the invariant and complexity.",
+      "description_mm": "checking candidates in a defined order ကို implement လုပ်ပြီး empty၊ duplicate၊ missing target နှင့် maximum-size test များ ထည့်ကာ invariant နှင့် complexity ကို ရှင်းပြပါ။",
+      "difficulty": "beginner",
+      "id": "1e7f0dd0-8bf8-490b-a785-e8bd9f755370",
+      "language": "python",
+      "lesson_id": "e4d80da5-4e4a-4ba9-b908-e98e93a68f8e",
+      "slug": "algorithms-m01-4-linear-search",
+      "starter_code": "def linear_search(values, target):\n    for index, value in enumerate(values):\n        if value == target:\n            return index\n    return -1\n\nprint(linear_search([5, 3, 8], 8))",
+      "tests": [],
+      "title": "Linear Search lab"
+    }
+  ],
+  "id": "e4d80da5-4e4a-4ba9-b908-e98e93a68f8e",
+  "module_id": "52a99e9d-6d6c-4dba-aff1-27e67fbfa366",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the contract, invariant, edge cases, and complexity before retrying missed questions.",
+    "id": "4e35a30b-31b8-469f-8ac3-fe5ac830977a",
+    "questions": [
+      {
+        "explanation": "The contract defines behavior and the invariant supports correctness.",
+        "id": "f8aad226-33b3-48f5-91e2-0d4092d2ff53",
+        "options": [
+          "A contract and invariant",
+          "Only a screenshot",
+          "An unbounded loop"
+        ],
+        "position": 1,
+        "prompt": "Which artifact best clarifies checking candidates in a defined order?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "They describe different input distributions or guarantees.",
+        "id": "21842280-1f3f-4565-bf93-970cb1f737f7",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a worst-case claim can be replaced by an average-case claim.",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Edge cases reveal incorrect assumptions and bounds.",
+        "id": "d957eef7-84ad-43f0-a3fc-f213822ae1bb",
+        "options": [
+          "Empty and maximum valid input",
+          "Only one typical input",
+          "No edge cases"
+        ],
+        "position": 3,
+        "prompt": "Which case should be tested?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Process, network, filesystem, and resource isolation are required.",
+        "id": "199cb54d-dc45-48af-a49f-a95f54b62b9f",
+        "options": [
+          "A strongly isolated runner",
+          "The API worker",
+          "The browser with secrets"
+        ],
+        "position": 4,
+        "prompt": "Where should untrusted code execute?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Linear Search knowledge check"
+  },
+  "slug": "01-linear-search",
+  "syntax_reference_ids": [
+    "8651dfed-b7ae-4da1-bd4b-f20fd3541137"
+  ],
+  "title": "Linear Search",
+  "translation": {
+    "english_available": true,
+    "english_length": 4485,
+    "myanmar_available": true,
+    "myanmar_length": 167
+  }
+}

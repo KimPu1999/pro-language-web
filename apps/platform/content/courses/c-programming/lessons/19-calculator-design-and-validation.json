@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    char operation = '+';\n    int left = 7, right = 5;\n    if (operation == '+') printf(\"%d\\n\", left + right);\n    return 0;\n}",
+      "description": "Expected output:\n12\n\nLine-by-line explanation:\nThe chosen operation is addition, so the program prints 7 + 5.",
+      "filename": "main.c",
+      "id": "483c3a80-1b86-4725-9d50-808a6f4597aa",
+      "language": "c",
+      "lesson_id": "46e9d12d-f194-4e21-8636-9e315db2fb4b",
+      "position": 1,
+      "title": "Calculator Design and Validation — complete example"
+    }
+  ],
+  "content_en": "Introduction\nA console calculator combines input, parsing, branching, and arithmetic. Keep the operation choice separate from the calculation and reject division by zero. A first project can use fixed values while you test the design, then add validated input as a separate change.\n\nLearning objectives\n- Explain calculator design and validation using correct C terminology.\n- Read, modify, compile, and test a complete portable C11 program.\n- Predict output and identify a boundary or failure case.\n\nPrerequisites\nComplete the earlier lessons in Module 19 and use a compiler with -std=c11 -Wall -Wextra -Wpedantic.\n\nDetailed theory and syntax\nA console calculator combines input, parsing, branching, and arithmetic. Keep the operation choice separate from the calculation and reject division by zero. A first project can use fixed values while you test the design, then add validated input as a separate change.\n\nThe syntax in this lesson is shown by the complete program below. Prefer explicit names, checked return values, bounded storage, and one responsibility per function.\n\nComplete C example\n```c\n#include <stdio.h>\n\nint main(void) {\n    char operation = '+';\n    int left = 7, right = 5;\n    if (operation == '+') printf(\"%d\\n\", left + right);\n    return 0;\n}\n```\n\nExpected output\n```text\n12\n```\n\nLine-by-line explanation\nThe chosen operation is addition, so the program prints 7 + 5. The include lines declare the standard operations used by the example; main controls execution; each statement has a deliberate role; and return 0 reports success.\n\nCommon beginner mistakes\n- Ignoring compiler warnings or changing many lines before retesting.\n- Using an object outside its lifetime or outside an array's valid bounds.\n- Assuming input, allocation, or file operations cannot fail.\n- Copying an example without explaining its assumptions and expected output.\n\nPractice exercises\n1. Re-type and compile the example, then change one input or constant and predict the new output.\n2. Explain the boundary or failure case implied by calculator design and validation and write a test for it.\n3. Add one clear comment explaining why the program is safe and rerun the strict compiler command.\n\nMyanmar explanation\nCalculator project တွင် operation ရွေးခြင်းနှင့် calculation ကို ခွဲထားပြီး division by zero ကို ငြင်းပယ်ရမည်။\n\nSummary\nYou practiced calculator design and validation with a complete C example, expected output, testing guidance, and a safety-focused explanation.\n\nNext lesson\nNumber Guessing and Loop State\n",
+  "content_file": "lessons/19-calculator-design-and-validation.json",
+  "content_mm": "Calculator project တွင် operation ရွေးခြင်းနှင့် calculation ကို ခွဲထားပြီး division by zero ကို ငြင်းပယ်ရမည်။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "A console calculator combines input, parsing, branching, and arithmetic. Keep the operation choice separate from the calculation and reject division by zero. A first project can use fixed values while you test the design, then add validated",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "46e9d12d-f194-4e21-8636-9e315db2fb4b",
+  "module_id": "636e2ec0-3ecc-4ea4-8e6f-6274a6fc19ab",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the answer explanations and compile the example again before retrying.",
+    "id": "80388ecb-9df0-49e9-91b3-b68d19522972",
+    "questions": [
+      {
+        "explanation": "structuring a safe calculator is the focus of this lesson.",
+        "id": "842ea13b-ff67-4bb9-b168-c3659408f2c2",
+        "options": [
+          "structuring a safe calculator",
+          "Calculating before validating the operation",
+          "Ignoring program output"
+        ],
+        "position": 1,
+        "prompt": "Which idea is central to calculator design and validation?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is shown before the program runs so it can be checked after compilation.",
+        "id": "edce6025-50f3-49dd-8078-c42f9850e00d",
+        "options": [
+          "12",
+          "No output",
+          "A compiler command"
+        ],
+        "position": 2,
+        "prompt": "What does this lesson's example print?",
+        "question_type": "code_output"
+      },
+      {
+        "explanation": "Warnings provide useful feedback while learning and maintaining C code.",
+        "id": "1c13c536-be55-4a0f-8db7-62f479cbe4f2",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: The example should be compiled with warnings enabled.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Module 19 review: Calculator Design and Validation"
+  },
+  "slug": "19-calculator-design-and-validation",
+  "syntax_reference_ids": [],
+  "title": "Calculator Design and Validation",
+  "translation": {
+    "english_available": true,
+    "english_length": 2522,
+    "myanmar_available": true,
+    "myanmar_length": 110
+  }
+}

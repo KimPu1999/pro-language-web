@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "from django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'implementing-cache-keys-invalidation-query-budgets-and-profiling-in-a-small-django-feature', 'status': 'ok'})",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "views.py",
+      "id": "f27ae0f2-db12-46b1-aec2-14d59ed55133",
+      "language": "python",
+      "lesson_id": "287e011a-5283-419f-8bd1-6f9c9f4c71b1",
+      "position": 1,
+      "title": "Caching & Performance: Implementation — python example"
+    },
+    {
+      "code": "<h1>{{ status }}</h1>\n<!-- Render only escaped, validated context. -->",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "health.html",
+      "id": "1351800f-281f-425d-9d1c-c7c1d4fd03bb",
+      "language": "html",
+      "lesson_id": "287e011a-5283-419f-8bd1-6f9c9f4c71b1",
+      "position": 2,
+      "title": "Caching & Performance: Implementation — html example"
+    }
+  ],
+  "content_en": "# Caching & Performance: Implementation\n\n## Introduction\nThis lesson covers implementing cache keys, invalidation, query budgets, and profiling in a small Django feature in a production-minded Django application.\n\n## Learning objectives\n- Explain the framework boundary and its trade-offs.\n- Build a small, testable example with explicit validation.\n- Identify authorization, privacy, deployment, and recovery concerns.\n\n## Prerequisites\nComplete the earlier Django modules and use an isolated project with pinned dependencies.\n\n## Detailed theory\nImplementing cache keys, invalidation, query budgets, and profiling in a small django feature requires a clear contract between the request, application code, database or external service, and response. Keep server-side decisions authoritative, validate untrusted input, and document failure behavior before adding complexity.\n\n## Code example\n```python\nfrom django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'implementing-cache-keys-invalidation-query-budgets-and-profiling-in-a-small-django-feature', 'status': 'ok'})\n```\n\n## Expected output\nAn authorized local request returns a small JSON health response with synthetic lesson metadata. This platform does not execute learner code.\n\n## Line-by-line explanation\nThe view receives a request, performs one bounded deterministic operation, and returns a response. In a real application, add authentication and authorization where the resource is protected, then test success and failure paths.\n\n## Practical exercise\nCreate a local Django app for implementing cache keys, invalidation, query budgets, and profiling in a small Django feature, write a request test, and document its input, output, validation, permission boundary, and cleanup steps.\n\n## Testing and troubleshooting\nRun `python manage.py check` and focused tests first. Inspect the first traceback line in project code, verify settings and URL names, and reproduce one failure at a time.\n\n## Security considerations\nUse CSRF protection, auto-escaping, secure cookies, least privilege, bounded queries, redacted logs, environment-based secrets, and server-side authorization. Never expose credentials or personal data in examples.\n\n## Best practices\nKeep the feature small, make errors deliberate, pin dependencies, add observability, and document rollback or recovery before deployment.\n\n## Summary\nYou can now apply implementing cache keys, invalidation, query budgets, and profiling in a small Django feature with an explicit Django contract and a reviewable test plan.\n",
+  "content_file": "lessons/30-caching-performance-implementation.json",
+  "content_mm": "Caching & Performance: Implementation ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\ncache keys, invalidation, query budgets, and profiling အတွက် validation၊ authorization၊ testing နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "Review implementing cache keys, invalidation, query budgets, and profiling in a small Django feature with a safe Django boundary.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "287e011a-5283-419f-8bd1-6f9c9f4c71b1",
+  "module_id": "480b0d0e-8e65-4b50-83f5-19cd6b36beda",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review contracts, validation, authorization, testing, and operations.",
+    "id": "c203e52b-39d1-4bd1-85ce-f6e4a1b7e52c",
+    "questions": [
+      {
+        "explanation": "A clear contract makes behavior and trust boundaries reviewable.",
+        "id": "eece03d0-b703-4594-be01-3a21ca67e18d",
+        "options": [
+          "Input, output, validation, and authorization",
+          "Only the button color",
+          "A shared root password"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing implementing cache keys, invalidation, query budgets, and profiling in a small Django feature?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "cac75d07-2057-4b2f-9a2c-c15f3c33abb3",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden UI control is server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "The system check framework catches many configuration problems early.",
+        "id": "864fcd4e-8c1c-4669-abaa-37aafa3203d7",
+        "options": [
+          "python manage.py check",
+          "python manage.py expose-secrets",
+          "python manage.py skip-tests"
+        ],
+        "position": 3,
+        "prompt": "Which command checks a Django project configuration?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Caching & Performance: Implementation knowledge check"
+  },
+  "slug": "30-caching-performance-implementation",
+  "syntax_reference_ids": [],
+  "title": "Caching & Performance: Implementation",
+  "translation": {
+    "english_available": true,
+    "english_length": 2572,
+    "myanmar_available": true,
+    "myanmar_length": 262
+  }
+}

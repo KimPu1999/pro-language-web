@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "git diff main...feature/readme\ngit log --oneline main..feature/readme\n# Open the pull request in GitHub UI",
+      "description": "Read-only GitHub example. Use placeholders and an isolated repository; the Academy does not execute commands or modify GitHub.",
+      "filename": "terminal",
+      "id": "d4f1fc1f-a50b-4405-9916-931b3a7e50fd",
+      "language": "bash",
+      "lesson_id": "e4a88bcb-176c-40e1-a868-74b87cbe17c5",
+      "position": 1,
+      "title": "Open and Understand a Pull Request example"
+    }
+  ],
+  "content_en": "Introduction\nOpen and Understand a Pull Request introduces changes, checks, review, and merge decisions through a safe, review-first GitHub workflow.\n\nLearning objectives\n- Explain changes, checks, review, and merge decisions in your own words.\n- Distinguish local Git state from GitHub-hosted state.\n- Identify authentication, permission, secret, and review boundaries.\n\nPrerequisites\nComplete Module 1 lesson 5 first.\n\nGitHub workflow explanation\nlocal repository -> remote repository -> pull request -> checks/review -> protected merge\n\nDetailed theory\nA pull request compares a source branch with a base branch. Reviewers inspect the diff, commit context, checks, and requested changes. A green check is evidence for configured checks only.\n\nStep-by-step instructions\ngit diff main...feature/readme\ngit log --oneline main..feature/readme\n# Open the pull request in GitHub UI\n\nRepository structure\nproject/\n  .git/\n  .github/workflows/\n  README.md\n  src/\n\nExpected results\nThe exact result depends on account permissions and repository settings. Verify each state in the local repository or GitHub UI.\n\nCommand explanation\nIdentify whether each command changes local files, Git history, a remote repository, or only displays information. Use an isolated practice repository.\n\nCommon errors\n- Using the wrong repository owner or remote URL.\n- Storing a token in a URL, shell history, or workflow file.\n- Opening a pull request from the wrong base branch.\n- Assuming checks replace human review.\n\nTroubleshooting\nStart with git remote -v, git status, branch names, repository visibility, and the authenticated account. Preserve evidence before changing remotes or rewriting history.\n\nBest practices\n- Use protected default branches, focused pull requests, and least-privilege permissions.\n- Review diffs, workflow permissions, and third-party actions before merge.\n- Use credential managers or SSH agents; never commit secrets.\n\nSecurity considerations\nNever expose GitHub tokens, SSH private keys, recovery codes, or production secrets. Do not grant privileged secrets to untrusted pull-request code.\n\nHands-on exercise\nWrite one correctness comment, one test request, and one documentation suggestion.\n\nQuiz\nPull request review သည် ဘာကို ပေးသနည်း?\nOptions: A visible change and decision workflow | Automatic code ownership | Secret storage\nCorrect answer: A visible change and decision workflow\nExplanation: Pull requests make proposed changes explicit.\n\nMini project\nDesign a disposable GitHub collaboration workflow with a README, feature branch, pull request, required check, and protected default branch. Use placeholders only.\n\nSummary\nYou can now reason about changes, checks, review, and merge decisions as explicit local, remote, review, and permission state transitions.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nPull request သည် source branch နှင့် base branch ကို နှိုင်းယှဉ်သည်။ Reviewer သည် diff၊ commit context နှင့် checks ကို စစ်သည်။\n\nSafety note\nUse placeholders only. The Academy does not connect to GitHub, execute commands, or modify repositories.\n",
+  "content_file": "lessons/01-open-and-understand-a-pull-request.json",
+  "content_mm": "Open and Understand a Pull Request\n\nPull request သည် source branch နှင့် base branch ကို နှိုင်းယှဉ်သည်။ Reviewer သည် diff၊ commit context နှင့် checks ကို စစ်သည်။\n\nလေ့ကျင့်ခန်း\nWrite one correctness comment, one test request, and one documentation suggestion.",
+  "course_id": "cdbf70b7-7ac6-4622-9e4d-3b0fc0e36a35",
+  "course_slug": "github",
+  "description": "changes, checks, review, and merge decisions",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "e4a88bcb-176c-40e1-a868-74b87cbe17c5",
+  "module_id": "272ab1c0-219a-405a-89b9-47a6de0539ef",
+  "order_index": 6,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review local/remote and permission boundaries before retrying.",
+    "id": "76127080-3546-4ba0-8b64-40f52d5cb17f",
+    "questions": [
+      {
+        "explanation": "Pull requests make proposed changes explicit.",
+        "id": "9c4cea1b-2755-40ed-8451-2e5fa58e62ec",
+        "options": [
+          "A visible change and decision workflow",
+          "Automatic code ownership",
+          "Secret storage"
+        ],
+        "position": 1,
+        "prompt": "Pull request review သည် ဘာကို ပေးသနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The examples and simulator are read-only and in-memory.",
+        "id": "c47e5c6b-1040-4866-b791-21c0d2e0a777",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes arbitrary GitHub commands or changes repositories.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Review, protected branches, and scoped credentials reduce risk.",
+        "id": "7dc84089-450e-4824-89a6-446fb8e5d0c2",
+        "options": [
+          "Use least privilege and review changes before merge",
+          "Commit access tokens to YAML",
+          "Give every workflow admin permissions"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a GitHub workflow?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Open and Understand a Pull Request knowledge check"
+  },
+  "slug": "01-open-and-understand-a-pull-request",
+  "syntax_reference_ids": [],
+  "title": "Open and Understand a Pull Request",
+  "translation": {
+    "english_available": true,
+    "english_length": 3101,
+    "myanmar_available": true,
+    "myanmar_length": 260
+  }
+}

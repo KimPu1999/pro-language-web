@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "SELECT id, title\nFROM courses\nWHERE published = :published\nORDER BY id\nLIMIT :limit;",
+      "description": "Safe SQL example with parameters and synthetic data; the Academy does not execute student queries against production databases.",
+      "filename": "query.sql",
+      "id": "1ee45e5d-c264-4add-89f7-66bbab299241",
+      "language": "sql",
+      "lesson_id": "b62554f2-d05e-48b5-9a32-0c3cb7e10eda",
+      "position": 1,
+      "title": "DELETE Statements: Professional database project — sql example"
+    },
+    {
+      "code": "Verify dialect, columns, parameters, predicates, joins, NULLs, affected rows, authorization, query plan, and rollback evidence.",
+      "description": "Safe SQL example with parameters and synthetic data; the Academy does not execute student queries against production databases.",
+      "filename": "verification.txt",
+      "id": "3c83c46d-5b5d-4b61-a669-d8221c71c416",
+      "language": "text",
+      "lesson_id": "b62554f2-d05e-48b5-9a32-0c3cb7e10eda",
+      "position": 2,
+      "title": "DELETE Statements: Professional database project — text example"
+    }
+  ],
+  "content_en": "# DELETE Statements: Professional database project\n\n## Introduction\nThis lesson develops a portfolio-ready database project applying delete statements through safe, dialect-labelled SQL practice.\n\n## Learning objectives\n- Explain the schema, query, transaction, security, or operations boundary involved.\n- Write explicit, parameterized SQL with bounded output and predictable behavior.\n- Verify rows, nulls, affected counts, query plans, integrity, and authorization evidence.\n\n## Prerequisites\nComplete Module 1 and earlier SQL lessons. Use a disposable sample database or deterministic simulator with synthetic data only.\n\n## Detailed theory\nA portfolio-ready database project applying is reliable only when schema constraints, keys, join cardinality, null behavior, parameters, authorization scope, transaction boundaries, indexes, and migration ownership are explicit. SQL syntax alone does not prevent injection or authorize a user. Keep credentials server-side and label dialect differences.\n\n## SQL example\n```sql\nSELECT id, title\nFROM courses\nWHERE published = :published\nORDER BY id\nLIMIT :limit;\n```\n\n## Step-by-step workflow\n1. Define the dialect, schema, ownership, expected rows, and authorization scope.\n2. Use explicit columns, parameters, precise predicates, stable ordering, and bounded limits.\n3. Test empty, duplicate, null, malformed, unauthorized, and concurrent cases.\n4. Use transactions for related mutations and verify affected rows and rollback behavior.\n5. Inspect measured query plans, indexes, locks, and resource limits before optimizing.\n6. Review migrations, least privilege, backups, monitoring, audit evidence, and rollback before release.\n\n## Expected result\nThe query should return an inspectable result or affected-row count in an approved isolated environment. Verify columns, ordering, null behavior, transaction state, and assumptions rather than copying output blindly.\n\n## Common SQL mistakes\n- Ambiguous joins, accidental Cartesian products, incorrect NULL comparisons, or missing GROUP BY columns.\n- UPDATE/DELETE without a precise predicate, unbounded pagination, or SELECT * exposing extra data.\n- Concatenating user input, trusting client authorization, or logging credentials and private rows.\n- Adding indexes without a measured workload or ignoring locks, isolation, migrations, and recovery.\n\n## Integrity, security, and operations\nUse primary/foreign keys, constraints, parameterized values, allowlisted identifiers, least-privilege roles, transactions, timeouts, stable pagination, tested migrations, backups, audit logs, query metrics, and documented rollback triggers. Keep PostgreSQL or another durable database authoritative for relational integrity.\n\n## Practical exercise\nDesign an isolated delete statements experiment with schema/query contract, expected output, parameter and authorization rules, transaction behavior, performance budget, test matrix, and reset plan.\n\n## Mini project\nBuild a report or backend data workflow with constraints, parameterized filters, joins or analytics, stable pagination, measured query plan, authorization note, tests, and migration/recovery checklist.\n\n## Summary\nYou can now apply a portfolio-ready database project applying delete statements with explicit schema, query, integrity, security, performance, and operational boundaries.\n",
+  "content_file": "lessons/11-delete-statements-professional-database-project.json",
+  "content_mm": "DELETE Statements: Professional database project\n\nဤသင်ခန်းစာတွင် DELETE Statements အတွက် a portfolio-ready database project applying ကို SQL ဖြင့် လေ့လာမည်။ Schema constraint၊ key၊ parameter၊ null behavior၊ join၊ transaction၊ authorization၊ index၊ migration နှင့် recovery ကို ရှင်းလင်းစွာ သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic data ပါသော disposable database ဖြင့် query တစ်ခုရေးပြီး expected output၊ authorization rule၊ transaction behavior၊ performance budget၊ test matrix နှင့် reset plan ထည့်ပါ။",
+  "course_id": "a3172e5d-613b-40aa-8e23-bb16c91ac1ff",
+  "course_slug": "sql",
+  "description": "a portfolio-ready database project applying delete statements",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "b62554f2-d05e-48b5-9a32-0c3cb7e10eda",
+  "module_id": "39a10118-0be7-489f-99cd-ffd513650ba4",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review SQL structure, schema, parameters, integrity, transactions, authorization, performance, and cleanup boundaries.",
+    "id": "9f021fc1-847e-4fca-a3d7-46998d353b78",
+    "questions": [
+      {
+        "explanation": "Professional SQL work makes data, access, and operational boundaries visible.",
+        "id": "bd7732d1-bc86-4765-a0b9-7d7080025262",
+        "options": [
+          "Schema/query contract, parameters, authorization, integrity, owner, and rollback",
+          "Only a screenshot of rows",
+          "A database password in source code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping delete statements?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Parameters protect query structure; authorization still scopes the current user's access.",
+        "id": "7f923fbd-bcda-40ee-b52f-86c673a61b24",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: SQL parameters replace server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Database reliability needs integrity, security, performance, and recovery evidence.",
+        "id": "1e73545a-6039-4ad7-b35c-6d7d32680b4b",
+        "options": [
+          "Constraints, precise predicates, transactions, measured plans, tests, backups, and recovery",
+          "Unbounded mutations and SELECT * everywhere",
+          "Concatenating user input into SQL"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves SQL reliability?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The backend must protect data and control query behavior.",
+        "id": "c65df745-3991-44f7-8e2e-e1efc2d25eac",
+        "options": [
+          "Parameterized values, input validation, authorization, bounded output, safe errors, and metrics",
+          "Trust every client ID and log credentials",
+          "A public connection string"
+        ],
+        "position": 4,
+        "prompt": "What should a backend SQL boundary include?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "DELETE Statements: Professional database project knowledge check"
+  },
+  "slug": "11-delete-statements-professional-database-project",
+  "syntax_reference_ids": [],
+  "title": "DELETE Statements: Professional database project",
+  "translation": {
+    "english_available": true,
+    "english_length": 3333,
+    "myanmar_available": true,
+    "myanmar_length": 503
+  }
+}

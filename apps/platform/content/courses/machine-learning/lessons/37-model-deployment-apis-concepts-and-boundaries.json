@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "from pydantic import BaseModel\n\nclass Features(BaseModel):\n    value: float\n\nprint(Features(value=1.0))",
+      "description": "Synthetic-data ML example with explicit provenance and limitations. The Academy does not execute code.",
+      "filename": "lesson.py",
+      "id": "dbaf5445-6961-4892-ab47-87f665d65b47",
+      "language": "python",
+      "lesson_id": "33dc54cd-ccfb-4b1e-8d20-b8c819920109",
+      "position": 1,
+      "title": "Model Deployment & APIs: Concepts and boundaries — python example"
+    },
+    {
+      "code": "data_version: synthetic-v1\nseed: 42\nmetric: documented\nproduction_ready: false",
+      "description": "Synthetic-data ML example with explicit provenance and limitations. The Academy does not execute code.",
+      "filename": "experiment.yaml",
+      "id": "66e9f918-5fd9-4292-9836-ba80e9de6289",
+      "language": "yaml",
+      "lesson_id": "33dc54cd-ccfb-4b1e-8d20-b8c819920109",
+      "position": 2,
+      "title": "Model Deployment & APIs: Concepts and boundaries — yaml example"
+    }
+  ],
+  "content_en": "# Model Deployment & APIs: Concepts and boundaries\n\n## Introduction\nThis lesson develops the modeling, data, or production concepts behind model deployment & apis as part of a professional, reproducible ML engineering workflow.\n\n## Prerequisites\nComplete the earlier modules and use an isolated Python environment with recorded package versions and synthetic or approved public data.\n\n## Learning objectives\n- Explain the modeling, data, or production concepts behind model deployment & apis and its place in a production ML system.\n- Build a small, testable example with explicit data and evaluation boundaries.\n- Identify leakage, privacy, fairness, reliability, deployment, and rollback risks.\n\n## Detailed theory\nModel Deployment & APIs: Concepts and boundaries is useful only when the data contract, target or transformation, evaluation evidence, model version, operational owner, and limitations are explicit. Separate training, validation, and test evidence. A score, explanation, or health signal is evidence for a bounded question and does not guarantee safe real-world behavior.\n\n## Main workflow\nproblem -> approved data -> feature/target contract -> reproducible training -> evaluation -> review -> deployment -> monitoring -> rollback\n\n## Python example\n```python\nfrom pydantic import BaseModel\n\nclass Features(BaseModel):\n    value: float\n\nprint(Features(value=1.0))\n```\n\n## Practical examples\n1. Reproduce the synthetic example with recorded Python and library versions.\n2. Change one input or parameter and predict the direction before running it.\n3. Add a schema, shape, metric, latency, or artifact-provenance assertion.\n\n## Expected output\nThe example should produce a small inspectable result related to the modeling, data, or production concepts behind model deployment & apis. Verify assumptions, shape, direction, and evidence rather than inventing a metric or claiming production readiness.\n\n## Evaluation and data notes\nRecord source, license, row meaning, feature and target definitions, split strategy, seed, package lock, metric, subgroup behavior, uncertainty, and known limitations. Keep private records and secrets out of notebooks, logs, artifacts, and examples.\n\n## Common mistakes\n- Tuning on the final test set or fitting preprocessing outside the training boundary.\n- Confusing correlation, feature importance, or model output with causation.\n- Ignoring drift, class imbalance, temporal ordering, privacy, or human oversight.\n- Loading untrusted artifacts or deploying without health checks and rollback evidence.\n\n## Security and responsible ML\nUse approved data, least privilege, redacted logs, signed or provenance-tracked artifacts, dependency review, input validation, authorization, and explicit human review for consequential decisions. Document intended use, prohibited use, fairness limits, and incident response.\n\n## Practical exercise\nDesign a synthetic model deployment & apis experiment with a baseline, validation plan, failure cases, monitoring signal, model card entry, and rollback owner. Use placeholders only.\n\n## Mini project\nAdd the concept to a reproducible ML service or notebook. Include tests for data contracts, a task-appropriate metric, error analysis, an experiment record, and one limitation that would block production release.\n\n## Summary\nYou can now apply concepts and boundaries to model deployment & apis with reproducible evidence, responsible-use boundaries, and an operational recovery plan.\n",
+  "content_file": "lessons/37-model-deployment-apis-concepts-and-boundaries.json",
+  "content_mm": "Model Deployment & APIs: Concepts and boundaries ကို the modeling, data, or production concepts behind model deployment & apis အဖြစ် လေ့လာပါမည်။ Data contract၊ evaluation၊ reproducibility၊ privacy၊ fairness၊ monitoring နှင့် rollback evidence များကို ရှင်းလင်းစွာ မှတ်တမ်းတင်ပြီး synthetic/approved data ဖြင့်သာ လေ့ကျင့်ပါ။ Platform သည် untrusted code သို့မဟုတ် model artifact ကို မ run ပါ။",
+  "course_id": "4ca523a8-98bc-41d5-8856-7c9c5e1d9d60",
+  "course_slug": "machine-learning",
+  "description": "the modeling, data, or production concepts behind model deployment & apis",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "33dc54cd-ccfb-4b1e-8d20-b8c819920109",
+  "module_id": "a2f90874-ea12-448e-b87a-fd82aa4507c9",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review data contracts, evaluation evidence, responsible ML, and operations.",
+    "id": "d9cb0f3a-0dae-49dc-8899-75552fbff8a9",
+    "questions": [
+      {
+        "explanation": "Professional ML work makes evidence and operational ownership visible.",
+        "id": "7f62d76b-96a7-47eb-a3af-fbd351e8baa1",
+        "options": [
+          "Data contract, evaluation, ownership, limitations, and recovery",
+          "Only the best score",
+          "A private credential in a notebook"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit in concepts and boundaries?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Deployment also needs privacy, fairness, security, monitoring, authorization, and rollback evidence.",
+        "id": "97a78078-8a41-4d18-9643-4036b65fe5ad",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a model metric alone proves that deployment is safe.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Reproducible experiments require recorded inputs and decisions.",
+        "id": "386da302-69d2-497d-ab65-c255c365a3a3",
+        "options": [
+          "Version data/code/environment, record seeds and metrics",
+          "Tune on the final test set",
+          "Hide the dataset source"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects reproducibility?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Model Deployment & APIs: Concepts and boundaries knowledge check"
+  },
+  "slug": "37-model-deployment-apis-concepts-and-boundaries",
+  "syntax_reference_ids": [],
+  "title": "Model Deployment & APIs: Concepts and boundaries",
+  "translation": {
+    "english_available": true,
+    "english_length": 3466,
+    "myanmar_available": true,
+    "myanmar_length": 390
+  }
+}

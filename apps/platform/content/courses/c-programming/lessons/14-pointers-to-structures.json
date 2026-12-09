@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nstruct Student { char name[20]; int score; };\n\nstatic void add_bonus(struct Student *student) {\n    if (student != NULL) student->score += 5;\n}\n\nint main(void) {\n    struct Student student = {\"Mya\", 80};\n    add_bonus(&student);\n    printf(\"%s: %d\\n\", student.name, student.score);\n    return 0;\n}",
+      "description": "Expected output:\nMya: 85\n\nLine-by-line explanation:\nThe arrow operator updates score through the pointer to student.",
+      "filename": "main.c",
+      "id": "ef0b478c-a718-4b60-9ea3-863afea70f17",
+      "language": "c",
+      "lesson_id": "54195a55-c012-421b-a7ef-fdc0dbf42996",
+      "position": 1,
+      "title": "Pointers to Structures — complete example"
+    }
+  ],
+  "content_en": "Introduction\nWhen a function receives a pointer to a structure, use the arrow operator to access a field through that pointer. Check the pointer when NULL is possible. Passing a pointer avoids copying a large record and allows a function to update the original.\n\nLearning objectives\n- Explain pointers to structures using correct C terminology.\n- Read, modify, compile, and test a complete portable C11 program.\n- Predict output and identify a boundary or failure case.\n\nPrerequisites\nComplete the earlier lessons in Module 14 and use a compiler with -std=c11 -Wall -Wextra -Wpedantic.\n\nDetailed theory and syntax\nWhen a function receives a pointer to a structure, use the arrow operator to access a field through that pointer. Check the pointer when NULL is possible. Passing a pointer avoids copying a large record and allows a function to update the original.\n\nThe syntax in this lesson is shown by the complete program below. Prefer explicit names, checked return values, bounded storage, and one responsibility per function.\n\nComplete C example\n```c\n#include <stdio.h>\n\nstruct Student { char name[20]; int score; };\n\nstatic void add_bonus(struct Student *student) {\n    if (student != NULL) student->score += 5;\n}\n\nint main(void) {\n    struct Student student = {\"Mya\", 80};\n    add_bonus(&student);\n    printf(\"%s: %d\\n\", student.name, student.score);\n    return 0;\n}\n```\n\nExpected output\n```text\nMya: 85\n```\n\nLine-by-line explanation\nThe arrow operator updates score through the pointer to student. The include lines declare the standard operations used by the example; main controls execution; each statement has a deliberate role; and return 0 reports success.\n\nCommon beginner mistakes\n- Ignoring compiler warnings or changing many lines before retesting.\n- Using an object outside its lifetime or outside an array's valid bounds.\n- Assuming input, allocation, or file operations cannot fail.\n- Copying an example without explaining its assumptions and expected output.\n\nPractice exercises\n1. Re-type and compile the example, then change one input or constant and predict the new output.\n2. Explain the boundary or failure case implied by pointers to structures and write a test for it.\n3. Add one clear comment explaining why the program is safe and rerun the strict compiler command.\n\nMyanmar explanation\nStruct pointer မှ field အသုံးပြုရန် `->` သုံးသည်။ Pointer ဖြင့် original record ကို ပြောင်းနိုင်ပြီး NULL စစ်ဆေးသင့်သည်။\n\nSummary\nYou practiced pointers to structures with a complete C example, expected output, testing guidance, and a safety-focused explanation.\n\nNext lesson\nEnums and Unions\n",
+  "content_file": "lessons/14-pointers-to-structures.json",
+  "content_mm": "Struct pointer မှ field အသုံးပြုရန် `->` သုံးသည်။ Pointer ဖြင့် original record ကို ပြောင်းနိုင်ပြီး NULL စစ်ဆေးသင့်သည်။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "When a function receives a pointer to a structure, use the arrow operator to access a field through that pointer. Check the pointer when NULL is possible. Passing a pointer avoids copying a large record and allows a function to update the o",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "54195a55-c012-421b-a7ef-fdc0dbf42996",
+  "module_id": "c754c7c0-463e-4d28-b2b3-4ee31bdc6216",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the answer explanations and compile the example again before retrying.",
+    "id": "4d0cc1b5-ee2b-435d-aaa9-65ed303eb833",
+    "questions": [
+      {
+        "explanation": "updating a structure through a pointer is the focus of this lesson.",
+        "id": "bb83e2ee-8789-4ab6-b4ab-6cd163359e45",
+        "options": [
+          "updating a structure through a pointer",
+          "Using dot on a structure pointer",
+          "Ignoring program output"
+        ],
+        "position": 1,
+        "prompt": "Which idea is central to pointers to structures?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is shown before the program runs so it can be checked after compilation.",
+        "id": "31d526cf-52a0-4849-a1db-cd025caf767e",
+        "options": [
+          "Mya: 85",
+          "No output",
+          "A compiler command"
+        ],
+        "position": 2,
+        "prompt": "What does this lesson's example print?",
+        "question_type": "code_output"
+      },
+      {
+        "explanation": "Warnings provide useful feedback while learning and maintaining C code.",
+        "id": "8626a435-867f-413d-ad7d-2cfb06f47d6e",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: The example should be compiled with warnings enabled.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Module 14 review: Pointers to Structures"
+  },
+  "slug": "14-pointers-to-structures",
+  "syntax_reference_ids": [],
+  "title": "Pointers to Structures",
+  "translation": {
+    "english_available": true,
+    "english_length": 2609,
+    "myanmar_available": true,
+    "myanmar_length": 120
+  }
+}

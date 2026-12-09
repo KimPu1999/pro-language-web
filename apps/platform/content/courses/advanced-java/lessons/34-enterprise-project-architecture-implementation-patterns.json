@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "public final class Example3402 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"real-world-enterprise-projects\", \"a-complete-java-implementation-with-a-testable-seam\", true);\n        System.out.println(value);\n    }\n}",
+      "description": "Reviewable Java example. Expected output: Observation[module=real-world-enterprise-projects, focus=a-complete-java-implementation-with-a-testable-seam, safe=true]",
+      "filename": "Example01.java",
+      "id": "ab08b1b7-2e98-45d9-8f57-0fa7e94292e3",
+      "language": "java",
+      "lesson_id": "fb4785f0-1216-49cb-876e-536ddfc80173",
+      "position": 1,
+      "title": "Enterprise Project Architecture: Implementation Patterns complete source"
+    },
+    {
+      "code": "public final class ValidationExample { public static void main(String[] args) { System.out.println(\"validate -> Enterprise Project Architecture\"); } }",
+      "description": "Reviewable Java example. Expected output: validate -> Enterprise Project Architecture",
+      "filename": "Example02.java",
+      "id": "906a9329-2ede-455b-83ae-f82b1eef3264",
+      "language": "java",
+      "lesson_id": "fb4785f0-1216-49cb-876e-536ddfc80173",
+      "position": 2,
+      "title": "Enterprise Project Architecture: Implementation Patterns validation"
+    },
+    {
+      "code": "public final class OperationsExample { public static void main(String[] args) { System.out.println(\"metrics=enabled; timeout=bounded; owner=assigned\"); } }",
+      "description": "Reviewable Java example. Expected output: metrics=enabled; timeout=bounded; owner=assigned",
+      "filename": "Example03.java",
+      "id": "6d461340-ac2e-42e6-83b0-c3c3b9923659",
+      "language": "java",
+      "lesson_id": "fb4785f0-1216-49cb-876e-536ddfc80173",
+      "position": 3,
+      "title": "Enterprise Project Architecture: Implementation Patterns operations note"
+    }
+  ],
+  "content_en": "Introduction\nEnterprise Project Architecture: Implementation Patterns introduces delivery of a maintainable backend; a complete Java implementation with a testable seam for Java 25 LTS enterprise services.\n\nLearning objectives\n- Explain delivery of a maintainable backend; a complete Java implementation with a testable seam and identify its boundary in a backend system.\n- Read and write maintainable Java with explicit failure and security boundaries.\n- Connect the example to tests, observability, and deployment decisions.\n\nPrerequisites\nComplete Module 33 and the previous lesson in this module.\n\nDetailed theory\nStudy a complete Java implementation with a testable seam for Enterprise Project Architecture. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.\n\nArchitecture explanation\nPlace this responsibility behind a small application boundary. Keep domain decisions independent from HTTP, database drivers, cloud SDKs, and framework annotations where practical. Document the owner, data flow, failure modes, authorization rule, and operational signal before implementation.\n\nJava syntax and example\nrecord Observation(String module, String focus, boolean safe) {}\n\nComplete source code\n```java\npublic final class Example3402 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"real-world-enterprise-projects\", \"a-complete-java-implementation-with-a-testable-seam\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output\nObservation[module=real-world-enterprise-projects, focus=a-complete-java-implementation-with-a-testable-seam, safe=true]\n\nLine-by-line explanation\nThe class provides a runnable entry point. Local variables make the important state visible. The central statement demonstrates the lesson topic, and the final output is deterministic so a learner can compare behavior. In a real service, replace console output with a tested application boundary and structured logs.\n\nCommon mistakes\n- Coupling business rules directly to controllers or framework globals.\n- Retrying non-idempotent writes without an idempotency key.\n- Logging tokens, passwords, private payloads, or stack traces to users.\n- Using dependency versions without checking Java and framework compatibility.\n\nSecurity considerations\nValidate untrusted input, authorize every protected operation, use parameterized SQL, keep secrets outside source control, limit resources, and return redacted errors. Do not execute arbitrary student code inside the API process.\n\nBest practices\nUse constructor injection, immutable values, focused tests, explicit transactions, timeouts, metrics, trace correlation, dependency scanning, and documented Java 25 toolchains.\n\nPractical exercises\n- Easy: reproduce the example and document its boundary.\n- Medium: add validation and a failure test.\n- Advanced: design an adapter, integration test, metric, and security control for the same use case.\n\nQuiz\n1. Which boundary should own authorization? The protected application operation, enforced server-side.\n2. True or false: framework compatibility should be recorded and tested. True.\n3. What makes a retry safer? Idempotency or a reliable idempotency key.\n4. What must not appear in user-facing errors? Secrets, SQL, internal topology, and raw stack traces.\n\nSummary\nYou can now explain delivery of a maintainable backend; a complete Java implementation with a testable seam and evaluate its reliability, security, and operational consequences.\n\nNext lesson\nEnterprise Project Architecture: Failure, Security, and Operations\n",
+  "content_file": "lessons/34-enterprise-project-architecture-implementation-patterns.json",
+  "content_mm": "Enterprise Project Architecture: Implementation Patterns သည် delivery of a maintainable backend; a complete Java implementation with a testable seam ကို Java enterprise backend အတွင်း လေ့လာသည့် reviewable lesson ဖြစ်သည်။\n\nEnterprise Project Architecture ၏ Implementation Patterns ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။\n\nJava example ကို compile/run လုပ်ပြီး validation၊ security၊ failure handling၊ testing နှင့် operational evidence ကို မှတ်တမ်းတင်ပါ။\n\n```java\npublic final class Example3402 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"real-world-enterprise-projects\", \"a-complete-java-implementation-with-a-testable-seam\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output: Observation[module=real-world-enterprise-projects, focus=a-complete-java-implementation-with-a-testable-seam, safe=true]",
+  "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+  "course_slug": "advanced-java",
+  "description": "Study a complete Java implementation with a testable seam for Enterprise Project Architecture. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement delivery of a maintainable backend; a complete Java implementation with a testable seam with a failure case, focused test, and operations note.",
+      "description_mm": "Enterprise Project Architecture ၏ Implementation Patterns ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။ failure case၊ focused test နှင့် operations note ထည့်ပြီး implement လုပ်ပါ။",
+      "difficulty": "advanced",
+      "id": "90ff7a52-0222-422b-83a0-847b8df3bc04",
+      "language": "java",
+      "lesson_id": "fb4785f0-1216-49cb-876e-536ddfc80173",
+      "slug": "advanced-java-m34-2-enterprise-project-architecture-implementation-patterns",
+      "starter_code": "public final class Example3402 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"real-world-enterprise-projects\", \"a-complete-java-implementation-with-a-testable-seam\", true);\n        System.out.println(value);\n    }\n}",
+      "tests": [],
+      "title": "Enterprise Project Architecture: Implementation Patterns lab"
+    }
+  ],
+  "id": "fb4785f0-1216-49cb-876e-536ddfc80173",
+  "module_id": "164b4825-e239-42d8-bee5-ac933bc76d53",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the boundary, failure behavior, security control, and evidence before retrying.",
+    "id": "af83b677-c739-4d69-837a-53ee5db2728b",
+    "questions": [
+      {
+        "explanation": "Explicit boundaries and tests make enterprise behavior reviewable.",
+        "id": "4db5ceb0-f3fe-40cd-be54-30bca98f3a27",
+        "options": [
+          "Documented boundaries and tests",
+          "Global mutable state",
+          "Secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports delivery of a maintainable backend; a complete Java implementation with a testable seam?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authentication identifies a caller; authorization checks permission.",
+        "id": "249ed16b-2b34-4bb6-a815-1e5b9f8fad61",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: authentication and authorization are the same check.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Prepared statements keep values separate from SQL instructions.",
+        "id": "2f0e3229-e2db-456a-97f0-2ba3660bd770",
+        "options": [
+          "Prepared statements",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for user input?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A declared compatibility matrix prevents unreliable builds.",
+        "id": "8f439c9e-e16a-4a04-b337-82ba784b116c",
+        "options": [
+          "Java and framework compatibility",
+          "Only its logo",
+          "No information"
+        ],
+        "position": 4,
+        "prompt": "What should be verified before using a framework dependency?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Enterprise Project Architecture: Implementation Patterns assessment"
+  },
+  "slug": "34-enterprise-project-architecture-implementation-patterns",
+  "syntax_reference_ids": [],
+  "title": "Enterprise Project Architecture: Implementation Patterns",
+  "translation": {
+    "english_available": true,
+    "english_length": 3710,
+    "myanmar_available": true,
+    "myanmar_length": 987
+  }
+}

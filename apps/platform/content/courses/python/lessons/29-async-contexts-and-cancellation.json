@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Result:\n    value: str\n\nprint(Result('safe Python example'))",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "main.py",
+      "id": "4428ae5b-aaf8-4d27-83b4-a79611ecc665",
+      "language": "python",
+      "lesson_id": "d2e1245b-cbbc-414c-957a-458e1b6cd262",
+      "position": 1,
+      "title": "Async Contexts and Cancellation — python example"
+    },
+    {
+      "code": "Verify inputs, return types, normal and error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "verification.txt",
+      "id": "ebcea4d8-803c-4cce-a241-dd1e639aa596",
+      "language": "text",
+      "lesson_id": "d2e1245b-cbbc-414c-957a-458e1b6cd262",
+      "position": 2,
+      "title": "Async Contexts and Cancellation — text example"
+    },
+    {
+      "code": "Verify inputs, output, error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python verification checklist with synthetic data.",
+      "filename": "verification.txt",
+      "id": "b27da711-1431-4a02-aaf0-472564b63649",
+      "language": "text",
+      "lesson_id": "d2e1245b-cbbc-414c-957a-458e1b6cd262",
+      "position": 2,
+      "title": "Async Contexts and Cancellation verification"
+    }
+  ],
+  "content_en": "Introduction\nAsync Contexts and Cancellation introduces reliable async services through a deterministic Modern Python 3 example.\n\nLearning objectives\n- Explain reliable async services in your own words.\n- Write readable Python and predict its behavior.\n- Validate inputs and identify the correct failure boundary.\n\nPrerequisites\nComplete the earlier lessons in Module 28.\n\nDetailed theory\nThis lesson explains reliable async services and shows how it supports a reliable Python program. Python's standard library provides strong building blocks, but production code still needs explicit validation, tests, dependency control, and secure handling of files, network data, and credentials.\n\nPython syntax\nUse the Python feature deliberately: reliable async services.\n\nCode example\n```python\nimport asyncio\nasync def work():\n    await asyncio.sleep(0)\n    return 'done'\nprint(asyncio.run(work()))\n```\n\nExpected output\nRun the example locally with Python 3. The example is deterministic where it prints output; filesystem, network, and browser examples require the matching local environment and should be reviewed before execution.\n\nLine-by-line explanation\nThe imports provide only the APIs used by the example. The declarations establish input or state, the central expression performs one focused operation, and the final statement exposes a result. Read the traceback from the exception type to the source line when behavior differs.\n\nCommon mistakes\n- Mixing tabs and spaces or using a variable before assigning it.\n- Mutating shared data unexpectedly or assuming input has the correct type.\n- Catching every exception and hiding the real failure.\n- Opening files, building SQL, or calling APIs without safe boundaries.\n\nBest practices\nUse four-space indentation, type hints where helpful, context managers for resources, parameterized SQL, explicit exception handling, environment-based configuration, tests, and small functions. Never put private credentials in source code.\n\nPractice exercises\n- Easy: reproduce the example and change one input.\n- Medium: validate a bad input and return a useful error.\n- Challenge: refactor the behavior into a tested function with a type hint.\nHints: identify inputs, transformations, outputs, and failure cases first.\nGuided solution: implement the smallest valid function, test the normal path, test an invalid path, then connect it to files or services.\n\nSummary\nYou can now explain reliable async services, write modern Python, predict output, and choose safer boundaries for real programs.\n\nNext lesson\nContinue with the next lesson.\n\nMyanmar explanation\nဒီ lesson တွင် Python feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။\n",
+  "content_file": "lessons/29-async-contexts-and-cancellation.json",
+  "content_mm": "Async Contexts and Cancellation ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nဒီ lesson တွင် Python feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။",
+  "course_id": "53caa9ca-7dbb-41b0-baeb-0741012cd77a",
+  "course_slug": "python",
+  "description": "a readable implementation with validation and tests for concurrency & async python",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "d2e1245b-cbbc-414c-957a-458e1b6cd262",
+  "module_id": "cc2ac47d-73b9-49ef-8017-33d6fd703632",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanations and retry after studying missed concepts.",
+    "id": "381e43ab-d5b5-41f8-8616-a148cf7994cf",
+    "questions": [
+      {
+        "explanation": "Clear boundaries and validation make Python programs easier to test and maintain.",
+        "id": "26181957-4032-4736-919d-0bb17da8c09d",
+        "options": [
+          "Use explicit validation and readable Python",
+          "Catch every error silently",
+          "Put secrets in source code"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports Concurrency & Async Python?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Indentation defines blocks in Python.",
+        "id": "071b8bee-20da-4971-83c0-9912cdfa1823",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: indentation is part of Python syntax.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Parameterized queries keep values separate from SQL instructions.",
+        "id": "166bcee0-cdc0-42e3-817d-1aeea483b0ca",
+        "options": [
+          "Use parameterized queries",
+          "Build SQL with string concatenation",
+          "Trust every input"
+        ],
+        "position": 3,
+        "prompt": "Which pattern is recommended for database values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Explicit error handling gives users and maintainers useful information.",
+        "id": "6a528086-a31c-4c9e-8c9a-b17aaa44e32f",
+        "options": [
+          "Handle them explicitly",
+          "Hide every exception",
+          "Ignore the traceback"
+        ],
+        "position": 4,
+        "prompt": "What should a reliable program do with expected failures?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Async Contexts and Cancellation knowledge check"
+  },
+  "slug": "29-async-contexts-and-cancellation",
+  "syntax_reference_ids": [],
+  "title": "Async Contexts and Cancellation",
+  "translation": {
+    "english_available": true,
+    "english_length": 2678,
+    "myanmar_available": true,
+    "myanmar_length": 155
+  }
+}

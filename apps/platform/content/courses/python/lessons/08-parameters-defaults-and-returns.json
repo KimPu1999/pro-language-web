@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Result:\n    value: str\n\nprint(Result('safe Python example'))",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "main.py",
+      "id": "3abd5d75-4aa5-412c-9805-90d5c3b43da2",
+      "language": "python",
+      "lesson_id": "271b6b9d-3877-4d10-9bb2-cff6c7eaeb47",
+      "position": 1,
+      "title": "Parameters, Defaults, and Returns — python example"
+    },
+    {
+      "code": "Verify inputs, return types, normal and error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "verification.txt",
+      "id": "5c6b4bf8-41e0-4c29-b064-2ffe41b8c973",
+      "language": "text",
+      "lesson_id": "271b6b9d-3877-4d10-9bb2-cff6c7eaeb47",
+      "position": 2,
+      "title": "Parameters, Defaults, and Returns — text example"
+    },
+    {
+      "code": "Verify inputs, output, error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python verification checklist with synthetic data.",
+      "filename": "verification.txt",
+      "id": "3d7862d4-f98c-4b78-8190-9c201960dae7",
+      "language": "text",
+      "lesson_id": "271b6b9d-3877-4d10-9bb2-cff6c7eaeb47",
+      "position": 2,
+      "title": "Parameters, Defaults, and Returns verification"
+    }
+  ],
+  "content_en": "Introduction\nParameters, Defaults, and Returns introduces function interfaces through a deterministic Modern Python 3 example.\n\nLearning objectives\n- Explain function interfaces in your own words.\n- Write readable Python and predict its behavior.\n- Validate inputs and identify the correct failure boundary.\n\nPrerequisites\nComplete the earlier lessons in Module 7.\n\nDetailed theory\nThis lesson explains function interfaces and shows how it supports a reliable Python program. Python's standard library provides strong building blocks, but production code still needs explicit validation, tests, dependency control, and secure handling of files, network data, and credentials.\n\nPython syntax\nUse the Python feature deliberately: function interfaces.\n\nCode example\n```python\ndef power(value, exponent=2):\n    return value ** exponent\nprint(power(3))\n```\n\nExpected output\nRun the example locally with Python 3. The example is deterministic where it prints output; filesystem, network, and browser examples require the matching local environment and should be reviewed before execution.\n\nLine-by-line explanation\nThe imports provide only the APIs used by the example. The declarations establish input or state, the central expression performs one focused operation, and the final statement exposes a result. Read the traceback from the exception type to the source line when behavior differs.\n\nCommon mistakes\n- Mixing tabs and spaces or using a variable before assigning it.\n- Mutating shared data unexpectedly or assuming input has the correct type.\n- Catching every exception and hiding the real failure.\n- Opening files, building SQL, or calling APIs without safe boundaries.\n\nBest practices\nUse four-space indentation, type hints where helpful, context managers for resources, parameterized SQL, explicit exception handling, environment-based configuration, tests, and small functions. Never put private credentials in source code.\n\nPractice exercises\n- Easy: reproduce the example and change one input.\n- Medium: validate a bad input and return a useful error.\n- Challenge: refactor the behavior into a tested function with a type hint.\nHints: identify inputs, transformations, outputs, and failure cases first.\nGuided solution: implement the smallest valid function, test the normal path, test an invalid path, then connect it to files or services.\n\nSummary\nYou can now explain function interfaces, write modern Python, predict output, and choose safer boundaries for real programs.\n\nNext lesson\nContinue with the next lesson.\n\nMyanmar explanation\nဒီ lesson တွင် Python feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။\n",
+  "content_file": "lessons/08-parameters-defaults-and-returns.json",
+  "content_mm": "Parameters, Defaults, and Returns ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nဒီ lesson တွင် Python feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။",
+  "course_id": "53caa9ca-7dbb-41b0-baeb-0741012cd77a",
+  "course_slug": "python",
+  "description": "a readable implementation with validation and tests for functions",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "271b6b9d-3877-4d10-9bb2-cff6c7eaeb47",
+  "module_id": "5aef75c3-f7b7-4853-9332-0b16cb357793",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanations and retry after studying missed concepts.",
+    "id": "9abb472b-bdbe-4954-9a2b-a33279090d46",
+    "questions": [
+      {
+        "explanation": "Clear boundaries and validation make Python programs easier to test and maintain.",
+        "id": "8094bbf8-92f9-4ede-b3cf-343e439065ab",
+        "options": [
+          "Use explicit validation and readable Python",
+          "Catch every error silently",
+          "Put secrets in source code"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports Functions?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Indentation defines blocks in Python.",
+        "id": "09cf39f4-354c-4dee-b026-5a515550a7f1",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: indentation is part of Python syntax.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Parameterized queries keep values separate from SQL instructions.",
+        "id": "2d69038c-73dd-4c5e-8d57-d6e8a0b386f9",
+        "options": [
+          "Use parameterized queries",
+          "Build SQL with string concatenation",
+          "Trust every input"
+        ],
+        "position": 3,
+        "prompt": "Which pattern is recommended for database values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Explicit error handling gives users and maintainers useful information.",
+        "id": "8e7dd824-34ab-4a98-b987-5991089cf9aa",
+        "options": [
+          "Handle them explicitly",
+          "Hide every exception",
+          "Ignore the traceback"
+        ],
+        "position": 4,
+        "prompt": "What should a reliable program do with expected failures?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Parameters, Defaults, and Returns knowledge check"
+  },
+  "slug": "08-parameters-defaults-and-returns",
+  "syntax_reference_ids": [],
+  "title": "Parameters, Defaults, and Returns",
+  "translation": {
+    "english_available": true,
+    "english_length": 2629,
+    "myanmar_available": true,
+    "myanmar_length": 157
+  }
+}

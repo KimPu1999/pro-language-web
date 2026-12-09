@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "BEGIN;\nUPDATE courses SET title = :title WHERE id = :id;\nCOMMIT;\nPRAGMA journal_mode = WAL;",
+      "description": "Safe SQLite example for local study; the Academy does not execute student SQL against production PostgreSQL.",
+      "filename": "sql",
+      "id": "86bbcd76-949b-4671-b011-accb0c0191de",
+      "language": "sql",
+      "lesson_id": "5f2a665c-7982-4c73-a920-7f498341204f",
+      "position": 1,
+      "title": "Transactions, WAL, and Safe SQLite Workflow query example"
+    },
+    {
+      "code": "Verify SQLite version, pragmas, schema/foreign keys, parameters, results, affected rows, lock behavior, integrity, backup/restore, and permissions.",
+      "description": "Safe SQLite verification checklist.",
+      "filename": "verification.txt",
+      "id": "85243d0f-effd-4d6b-8da5-7822cb1e9e17",
+      "language": "text",
+      "lesson_id": "5f2a665c-7982-4c73-a920-7f498341204f",
+      "position": 2,
+      "title": "Transactions, WAL, and Safe SQLite Workflow verification"
+    }
+  ],
+  "content_en": "Introduction\nTransactions, WAL, and Safe SQLite Workflow introduces BEGIN, COMMIT, ROLLBACK, SAVEPOINT, WAL, and cleanup through safe, dialect-labelled SQLite practice.\n\nLearning objectives\n- Explain BEGIN, COMMIT, ROLLBACK, SAVEPOINT, WAL, and cleanup and its embedded database boundary.\n- Write queries and schema changes with parameters, constraints, and verification.\n- Keep experiments isolated from platform PostgreSQL and private database files.\n\nPrerequisites\nComplete Module 1 lesson 7 first.\n\nSQLite architecture diagram\napplication -> sqlite connection -> database file/:memory: -> tables/indexes -> journal/WAL -> result\n\nDetailed theory\nTransactions provide atomicity and rollback; SAVEPOINT supports nested recovery points. WAL can improve reader/writer behavior but does not remove locking, busy timeouts, backup, or filesystem concerns. A safe workflow uses isolated sample data, parameters, expected output, integrity checks, and reset.\n\nSQLite example (sql; SQLite syntax)\nBEGIN;\nUPDATE courses SET title = :title WHERE id = :id;\nCOMMIT;\nPRAGMA journal_mode = WAL;\n\nExpected query output\nExact rows, affinity conversions, pragma values, and error wording vary by SQLite version and client. Verify schema, values, affected rows, transaction state, and integrity.\n\nStep-by-step implementation\n1. Use an isolated :memory: database or disposable local file.\n2. Inspect schema and enable required connection settings such as foreign_keys.\n3. Use parameters, explicit columns, constraints, bounded result sets, and precise predicates.\n4. Test empty, invalid, rollback, lock, and restore cases.\n5. Reset disposable state and document backup/cleanup before changing files.\n\nInteractive visualizer\nUse the SQLite playground, schema designer, query visualizer, index lab, transaction lab, ERD designer, and guided labs. They are deterministic simulations and never execute student SQL against platform PostgreSQL.\n\nCommon SQLite errors\n- Foreign keys silently not enforced because the connection pragma was not enabled.\n- Type affinity conversion differs from a server database expectation.\n- `database is locked` during concurrent writes.\n- Unsupported ALTER TABLE or dialect-specific syntax.\n- UPDATE/DELETE without a precise predicate.\n\nTroubleshooting\nCheck SQLite version, connection pragmas, file permissions, journal mode, busy timeout, schema, parameters, indexes, transaction state, and `PRAGMA integrity_check`. Reset the simulator when its state is unclear.\n\nBest practices\n- Use parameterized queries, constraints, foreign keys, strict tables where appropriate, least file permissions, WAL with a tested backup plan, migrations, bounded queries, and integrity checks.\n- Keep secrets server-side and do not replace the platform PostgreSQL source of truth with a course practice database.\n\nSecurity considerations\nThe Academy uses isolated sample data and deterministic SQLite simulations. It does not run arbitrary student SQL against platform PostgreSQL, open private files, expose credentials, or provide unrestricted server-side query execution.\n\nHands-on exercise\nSimulate a successful update, rollback, savepoint, WAL mode note, busy timeout, and reset plan.\n\nQuiz\nStudent SQLite query သည် ဘယ်နေရာမှာ run သင့်သနည်း?\nOptions: An isolated browser/local SQLite environment | Platform production database | A private file copied without permission\nCorrect answer: An isolated browser/local SQLite environment\nExplanation: SQLite practice must be isolated, bounded, and authorized.\n\nMini project\nBuild an isolated SQLite course catalog with STRICT or documented affinity choices, keys, foreign keys, a JOIN report, a transaction, integrity check, backup note, and reset plan.\n\nSummary\nYou can now reason about BEGIN, COMMIT, ROLLBACK, SAVEPOINT, WAL, and cleanup with file, schema, query, transaction, security, and recovery boundaries in view.\n\nNext lesson\nNext: open the SQLite playground, schema designer, and transaction lab.\n\nMyanmar explanation\nTransaction သည် atomicity နှင့် rollback ကိုပေးပြီး WAL သည် read/write behavior ကိုကူညီနိုင်သော်လည်း lock/backup ကိုမဖျောက်နိုင်ပါ။\n",
+  "content_file": "lessons/01-transactions-wal-and-safe-sqlite-workflow.json",
+  "content_mm": "Transactions, WAL, and Safe SQLite Workflow\n\nTransaction သည် atomicity နှင့် rollback ကိုပေးပြီး WAL သည် read/write behavior ကိုကူညီနိုင်သော်လည်း lock/backup ကိုမဖျောက်နိုင်ပါ။\n\nလေ့ကျင့်ခန်း\nSimulate a successful update, rollback, savepoint, WAL mode note, busy timeout, and reset plan.",
+  "course_id": "b9dcfc91-d3a8-4614-86cf-1b1bca26b0ea",
+  "course_slug": "sqlite",
+  "description": "BEGIN, COMMIT, ROLLBACK, SAVEPOINT, WAL, and cleanup",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "5f2a665c-7982-4c73-a920-7f498341204f",
+  "module_id": "3b69d94d-0733-4bf8-bc90-b6ba40f45fc4",
+  "order_index": 8,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review SQLite file boundaries, affinity, schema, joins, transactions, WAL, security, and cleanup before retrying.",
+    "id": "d8b1e1d0-ee37-4819-8f9c-f9f357e3dd2f",
+    "questions": [
+      {
+        "explanation": "SQLite practice must be isolated, bounded, and authorized.",
+        "id": "2b3b8680-2710-467b-a91d-1802b9c61340",
+        "options": [
+          "An isolated browser/local SQLite environment",
+          "Platform production database",
+          "A private file copied without permission"
+        ],
+        "position": 1,
+        "prompt": "Student SQLite query သည် ဘယ်နေရာမှာ run သင့်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Practice must use isolated SQLite memory or disposable files.",
+        "id": "5e656bc7-a819-47f4-8843-52ddd85edf94",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: SQLite practice should use the platform PostgreSQL database.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Safe database work combines query and operational controls.",
+        "id": "532ce526-6c6f-49f6-9eb8-8ee635c721a7",
+        "options": [
+          "Parameters, constraints, scoped access, and isolated execution",
+          "A filename alone",
+          "A public database URL"
+        ],
+        "position": 3,
+        "prompt": "What protects a SQLite query boundary?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "SQLite systems need reproducible, secure, correct, and recoverable evidence.",
+        "id": "3efc4f5c-6b02-4d5a-b773-0447c89e9361",
+        "options": [
+          "Schema/pragma checks, tests, integrity, backup/restore, secure files, and recovery evidence",
+          "Only a copied query",
+          "A database file committed with secrets"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional SQLite workflow?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Transactions, WAL, and Safe SQLite Workflow knowledge check"
+  },
+  "slug": "01-transactions-wal-and-safe-sqlite-workflow",
+  "syntax_reference_ids": [],
+  "title": "Transactions, WAL, and Safe SQLite Workflow",
+  "translation": {
+    "english_available": true,
+    "english_length": 4102,
+    "myanmar_available": true,
+    "myanmar_length": 286
+  }
+}

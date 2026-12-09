@@ -1,0 +1,104 @@
+{
+  "code_examples": [
+    {
+      "code": "public class Main {\n    public static void main(String[] args) {\n        String[] boundaries = {\"api\", \"application\", \"domain\", \"persistence\"};\n        System.out.println(String.join(\" -> \", boundaries));\n    }\n}",
+      "description": "Read-only source viewer. Hosted execution is disabled until an isolated, verified enterprise Java runner is configured.",
+      "filename": "Main.java",
+      "id": "481024fa-54de-404a-b58b-f1b4b0abf1c1",
+      "language": "java",
+      "lesson_id": "3545d04a-007b-48f9-b084-9b25f9274022",
+      "position": 1,
+      "title": "What Makes Java Enterprise? example"
+    }
+  ],
+  "content_en": "Introduction\nWhat Makes Java Enterprise? is a production-oriented study of the boundaries and operational expectations of backend systems. The lesson connects a Java 25 LTS language feature or enterprise boundary to data ownership, failure behavior, security, testing, and operations.\n\nLearning objectives\n- Explain the boundary and name the component that owns each decision.\n- Implement and test the Java example without relying on hidden framework behavior.\n- Review compatibility, validation, failure handling, logging, and idempotency before shipping.\n\nPrerequisites\nJava classes, interfaces, exceptions, SQL basics, HTTP, and Git.\n\nDetailed theory\nEnterprise Java is not a single framework. It is a set of engineering practices for software that serves many users, integrates with other systems, protects data, and can be operated safely. A useful boundary separates HTTP delivery, application use cases, domain rules, persistence, and infrastructure. Java 25 LTS is the course target; Spring Boot 4.x examples require Java 17+ and should be checked against the selected Spring release before use.\nAn enterprise design is reviewable when its inputs, outputs, invariants, dependency direction, transaction scope, and operational signals are explicit. Prefer small interfaces, immutable values, constructor injection, and a single use-case boundary. Treat every network, database, filesystem, and queue call as fallible.\n\nArchitecture explanation\nThe API adapter should translate transport data into an application command. The application service coordinates the use case and owns the transaction boundary. Domain code protects business invariants without importing HTTP or SQL types. Infrastructure adapters implement ports and add timeouts, metrics, structured logs, retries, and redaction. A test should prove both the happy path and the failure path.\n\nJava syntax and example\n```java\npublic final class OrderService {\n    public Order place(PlaceOrder command) {\n        return repository.save(factory.create(command));\n    }\n}\n```\n\nComplete source code\n```java\npublic class Main {\n    public static void main(String[] args) {\n        String[] boundaries = {\"api\", \"application\", \"domain\", \"persistence\"};\n        System.out.println(String.join(\" -> \", boundaries));\n    }\n}\n```\n\nExpected output\n```text\napi -> application -> domain -> persistence\n```\n\nStep-by-step explanation\n1. Start at the main entry point and identify the input values.\n2. Follow the named boundary or state transition in order.\n3. Check which object owns the decision and which collaborator is injected.\n4. Compare the deterministic output with the expected output.\n5. Add a test for invalid input, a dependency failure, and a repeated request.\n\nCommon mistakes\n- Constructing collaborators inside a service and making tests depend on global state.\n- Treating authentication as authorization or accepting unvalidated identifiers.\n- Retrying a write without an idempotency key or recording partial work.\n- Logging tokens, passwords, raw SQL, payloads, or stack traces.\n- Claiming a dependency is compatible without checking its official support matrix.\n\nSecurity considerations\nValidate length, format, and ownership at the API boundary; authorize the use case server-side; use parameterized SQL; keep secrets in environment or a secret manager; return a stable redacted error; enforce rate, time, and memory limits; and record a correlation ID without sensitive payload data.\n\nBest practices\nUse Java 25 toolchains in Maven or Gradle, constructor injection, immutable records where appropriate, explicit transaction boundaries, bounded retries, metrics for success/failure/latency, trace correlation, dependency scanning, and a rollback plan.\n\nPractical lab\nBuild the smallest version of this boundary, then add one invalid-input test, one dependency-failure test, and one repeat-request test. Run the test suite twice and verify that the second run does not duplicate state. Record the command, output, and Java version in the README.\n\nHomework\nWrite a one-page design note showing the request flow, owned data, dependency direction, authorization rule, transaction/failure boundary, idempotency key, logs/metrics, and the compatibility checks needed before deployment.\n\nProject connection\nThis lesson contributes one vertical slice to the final enterprise service: a validated adapter, application use case, domain rule, infrastructure port, test boundary, and operational signal.\n\nKey takeaways\nA reliable Java service is an explicit set of boundaries, not a collection of annotations. Every external call needs a failure policy, every protected operation needs authorization, and every published change needs evidence.\n\nNext lesson\nAdvanced Java Toolchain and Compatibility\n",
+  "content_file": "lessons/01-what-makes-java-enterprise.json",
+  "content_mm": "မိတ်ဆက်\nWhat Makes Java Enterprise? သည် the boundaries and operational expectations of backend systems ကို Java 25 LTS enterprise service အတွင်း လက်တွေ့အသုံးချနည်းဖြင့် လေ့လာသည့် lesson ဖြစ်သည်။ Input၊ output၊ business rule၊ dependency၊ failure၊ security၊ testing နှင့် operations ကို တစ်စုတစ်စည်းတည်း စဉ်းစားရမည်။\n\nလေ့လာပြီးနောက်\n- Boundary တစ်ခုချင်းစီ၏ တာဝန်နှင့် data ownership ကို ရှင်းပြနိုင်မည်။\n- Java example ကို ကိုယ်တိုင် run/test လုပ်နိုင်မည်။\n- Validation၊ authorization၊ transaction၊ idempotency၊ logging နှင့် compatibility ကို review လုပ်နိုင်မည်။\n\nလိုအပ်သောအခြေခံ\nJava classes, interfaces, exceptions, SQL basics, HTTP, and Git.\n\nအသေးစိတ်သီအိုရီ\nEnterprise Java is not a single framework. It is a set of engineering practices for software that serves many users, integrates with other systems, protects data, and can be operated safely. A useful boundary separates HTTP delivery, application use cases, domain rules, persistence, and infrastructure. Java 25 LTS is the course target; Spring Boot 4.x examples require Java 17+ and should be checked against the selected Spring release before use. Enterprise design သည် input/output၊ invariant၊ dependency direction၊ transaction scope နှင့် operational signal များ ရှင်းလင်းပါက ပြန်လည်စစ်ဆေးနိုင်သည်။ Network၊ database၊ filesystem နှင့် queue call များကို fallible အဖြစ်ယူဆပြီး small interface၊ immutable value နှင့် constructor injection ကို ဦးစားပေးပါ။\n\nArchitecture ရှင်းလင်းချက်\nAPI adapter က transport data ကို application command အဖြစ် ပြောင်းပေးရမည်။ Application service က use case နှင့် transaction boundary ကို ထိန်းရမည်။ Domain code သည် HTTP/SQL များမသိဘဲ business invariant ကို ကာကွယ်ရမည်။ Infrastructure adapter က port ကို implement လုပ်ပြီး timeout၊ metric၊ structured log၊ retry နှင့် redaction ထည့်ရမည်။ Happy path နှင့် failure path နှစ်မျိုးလုံးကို test လုပ်ပါ။\n\nJava syntax နှင့် example\n```java\npublic final class OrderService {\n    public Order place(PlaceOrder command) {\n        return repository.save(factory.create(command));\n    }\n}\n```\n\nအပြည့်အစုံ source code\n```java\npublic class Main {\n    public static void main(String[] args) {\n        String[] boundaries = {\"api\", \"application\", \"domain\", \"persistence\"};\n        System.out.println(String.join(\" -> \", boundaries));\n    }\n}\n```\n\nမျှော်မှန်း output\n```text\napi -> application -> domain -> persistence\n```\n\nအဆင့်လိုက်ရှင်းလင်းချက်\n1. Main entry point မှ input ကို ရှာပါ။\n2. Named boundary သို့မဟုတ် state transition ကို အစဉ်လိုက် လိုက်ကြည့်ပါ။\n3. Decision ကို ဘယ် object က ပိုင်ဆိုင်ပြီး ဘယ် collaborator ကို inject လုပ်ထားသည်ကို စစ်ပါ။\n4. Output ကို expected output နှင့် နှိုင်းယှဉ်ပါ။\n5. Invalid input၊ dependency failure နှင့် repeated request အတွက် test ထည့်ပါ။\n\nအဖြစ်များသောအမှားများ\n- Service အတွင်း collaborator ကို တိုက်ရိုက်တည်ဆောက်ခြင်း။\n- Authentication နှင့် authorization ကို တူသည်ဟုယူဆခြင်း။\n- Idempotency key မရှိဘဲ write ကို retry လုပ်ခြင်း။\n- Token၊ password၊ SQL နှင့် stack trace ကို log/error ထဲ ထည့်ခြင်း။\n- Official compatibility matrix မစစ်ဘဲ dependency သုံးခြင်း။\n\nSecurity နှင့် best practices\nAPI boundary တွင် format/length/ownership ကို validate လုပ်ပါ။ Server-side authorization၊ parameterized SQL၊ secret manager၊ redacted error၊ resource limit နှင့် correlation ID ကို သုံးပါ။ Maven/Gradle toolchain၊ constructor injection၊ explicit transaction၊ bounded retry၊ metrics၊ tracing၊ dependency scanning နှင့် rollback plan ထည့်သွင်းပါ။\n\nလက်တွေ့ lab နှင့် homework\nဒီ boundary ၏ အငယ်ဆုံး version ကို တည်ဆောက်ပြီး invalid-input test၊ dependency-failure test နှင့် repeat-request test တစ်ခုစီ ထည့်ပါ။ Test suite ကို နှစ်ကြိမ် run လုပ်ပြီး ဒုတိယအကြိမ်တွင် state မပွားကြောင်း စစ်ပါ။ Command၊ output နှင့် Java version ကို README တွင် မှတ်တမ်းတင်ပါ။ Request flow၊ data ownership၊ authorization၊ transaction/failure boundary၊ idempotency key၊ logs/metrics နှင့် compatibility check များပါသော design note တစ်မျက်နှာရေးပါ။\n\nProject connection\nဒီ lesson သည် final enterprise service အတွက် validated adapter၊ application use case၊ domain rule၊ infrastructure port၊ test boundary နှင့် operational signal ပါသော vertical slice တစ်ခုအဖြစ် ဆက်စပ်သည်။\n\nအနှစ်ချုပ်\nReliable Java service သည် annotation အစုမဟုတ်ဘဲ ရှင်းလင်းသော boundary များ၏ စနစ်တစ်ခုဖြစ်သည်။ External call တိုင်းအတွက် failure policy၊ protected operation တိုင်းအတွက် authorization နှင့် published change တိုင်းအတွက် evidence လိုအပ်သည်။\n\nနောက် lesson\nAdvanced Java Toolchain and Compatibility\n",
+  "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+  "course_slug": "advanced-java",
+  "description": "Enterprise Java is not a single framework. It is a set of engineering practices for software that serves many users, integrates with other systems, protects data, and can be operated safely. A useful boundary separates HTTP delivery, application use cases, domain rules, persistence, and infrastructure. Java 25 LTS is the course target; Spring Boot 4.x examples require Java 17+ and should be checked against the selected Spring release before use.",
+  "duration_minutes": 75,
+  "exercises": [
+    {
+      "description_en": "Implement the boundary, add invalid-input/dependency-failure/repeat-request tests, and document command plus output.",
+      "description_mm": "Boundary ကို implement လုပ်ပြီး invalid input၊ dependency failure နှင့် repeated request test များ ထည့်ကာ command/output ကို မှတ်တမ်းတင်ပါ။",
+      "difficulty": "advanced",
+      "id": "d645d03b-1f89-4940-9056-fc8b41d54813",
+      "language": "java",
+      "lesson_id": "3545d04a-007b-48f9-b084-9b25f9274022",
+      "slug": "advanced-java-m01-1-what-makes-java-enterprise",
+      "starter_code": "public class Main {\n    public static void main(String[] args) {\n        String[] boundaries = {\"api\", \"application\", \"domain\", \"persistence\"};\n        System.out.println(String.join(\" -> \", boundaries));\n    }\n}",
+      "tests": [],
+      "title": "What Makes Java Enterprise? enterprise lab"
+    }
+  ],
+  "id": "3545d04a-007b-48f9-b084-9b25f9274022",
+  "module_id": "838354a4-8410-42b5-82b0-5ddfc86e5072",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the architecture and security explanations, then retry missed concepts.",
+    "id": "f06f4a5f-98e0-4585-a3c4-e7dbb434d4a1",
+    "questions": [
+      {
+        "explanation": "Explicit boundaries and tests make enterprise behavior reviewable.",
+        "id": "093bfdba-44d2-4103-854b-a2eafd45a043",
+        "options": [
+          "Documented boundaries and tests",
+          "Global mutable state",
+          "Secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports the boundaries and operational expectations of backend systems?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authentication identifies a caller; authorization checks permission.",
+        "id": "dd59031f-20e4-41f0-8c7d-ff158846299b",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: authentication and authorization are the same check.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Prepared statements keep values separate from SQL instructions.",
+        "id": "b4ea3e2b-ddc9-4d0b-a24d-9d718fe3be1e",
+        "options": [
+          "Prepared statements",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for user input?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A declared compatibility matrix prevents unreliable builds.",
+        "id": "06e5789b-2dab-4bb6-ac26-03334f0cde38",
+        "options": [
+          "Java and framework compatibility",
+          "Only its logo",
+          "No information"
+        ],
+        "position": 4,
+        "prompt": "What should be verified before using a framework dependency?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "What Makes Java Enterprise? knowledge check"
+  },
+  "slug": "01-what-makes-java-enterprise",
+  "syntax_reference_ids": [
+    "d8b255ae-8a56-4ccd-9f57-0273f658226c"
+  ],
+  "title": "What Makes Java Enterprise?",
+  "translation": {
+    "english_available": true,
+    "english_length": 4760,
+    "myanmar_available": true,
+    "myanmar_length": 4415
+  }
+}

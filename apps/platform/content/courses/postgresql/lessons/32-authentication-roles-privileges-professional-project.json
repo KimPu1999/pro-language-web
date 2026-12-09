@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "SELECT id, title, published FROM courses WHERE published = $1 ORDER BY title, id LIMIT 20;",
+      "description": "Safe PostgreSQL example with placeholders and synthetic data; the Academy does not execute it against production.",
+      "filename": "query.sql",
+      "id": "2f0cc72d-e25e-4ed3-97d5-914d48d5e522",
+      "language": "sql",
+      "lesson_id": "9a185fb8-5abc-4d7e-959a-48f92761490e",
+      "position": 1,
+      "title": "Authentication, Roles & Privileges: Professional project — sql example"
+    },
+    {
+      "code": "Verify database identity, role, scope, columns, counts, query plan, permissions, and rollback/restore evidence.",
+      "description": "Safe PostgreSQL example with placeholders and synthetic data; the Academy does not execute it against production.",
+      "filename": "verification.txt",
+      "id": "95194090-4679-47e9-828d-665a2fad6e15",
+      "language": "text",
+      "lesson_id": "9a185fb8-5abc-4d7e-959a-48f92761490e",
+      "position": 2,
+      "title": "Authentication, Roles & Privileges: Professional project — text example"
+    }
+  ],
+  "content_en": "# Authentication, Roles & Privileges: Professional project\n\n## Introduction\nThis lesson develops a portfolio-ready PostgreSQL project applying authentication, roles & privileges through safe, reproducible PostgreSQL practice.\n\n## Learning objectives\n- Explain the schema, SQL, transaction, security, performance, or operations boundary involved.\n- Write a precise, parameterized workflow with explicit expected results.\n- Verify correctness, permissions, performance, backup, and recovery evidence.\n\n## Prerequisites\nComplete Module 1 and earlier PostgreSQL lessons. Use the Academy simulator or an approved disposable database with synthetic data.\n\n## Detailed theory\nA portfolio-ready postgresql project applying requires an explicit data contract, types, constraints, ownership, access pattern, transaction boundary, and recovery plan. SQL syntax alone does not prove correctness: the target database, role, search path, isolation behavior, query plan, and result scope must be verified. Separate schema migrations, application authorization, operational monitoring, and backup responsibilities.\n\n## PostgreSQL example\n```sql\nCREATE ROLE report_reader LOGIN PASSWORD '<secret-from-secret-manager>';\nGRANT CONNECT ON DATABASE academy TO report_reader;\n-- Add least-privilege table grants and RLS policies.\n```\n\n## Step-by-step workflow\n1. Confirm `current_database()`, role, schema, migration version, and approved scope.\n2. Inspect a small dataset with explicit columns and check constraints and indexes.\n3. Apply a parameterized, bounded query or transaction using synthetic data.\n4. Verify rows, affected-row counts, constraints, locks, EXPLAIN output, logs, or backup evidence.\n5. Commit only after review, or roll back and document cleanup and restore evidence.\n\n## Expected result\nThe example should produce a small, inspectable result related to a portfolio-ready PostgreSQL project applying authentication, roles & privileges. Exact rows and plans vary by PostgreSQL version and dataset; verify identity, columns, counts, order, warnings, and transaction state instead of assuming success.\n\n## Common mistakes\n- Running DDL, UPDATE, or DELETE against the wrong database or schema.\n- Omitting a precise WHERE clause or deterministic ORDER BY.\n- Adding indexes without checking selectivity, write cost, and EXPLAIN output.\n- Treating application validation as a replacement for database constraints or RLS.\n- Declaring backup, replication, or recovery success without a tested restore.\n\n## Troubleshooting\nCheck connection identity, `search_path`, SQL mode and types, constraints, role grants, locks, transaction state, pool limits, WAL/replication state, and the smallest reproducible query. Use EXPLAIN for query shape and redacted logs for operational failures.\n\n## Security, performance, and recovery\nUse parameterized statements, least-privilege roles, TLS, secret managers, RLS where appropriate, bounded pagination, measured indexes, redacted logs, encrypted backups, restore drills, and documented recovery objectives. Never place credentials in frontend code or source control.\n\n## Practical exercise\nDesign a disposable authentication, roles & privileges workflow with a schema/query contract, expected result, verification evidence, security control, performance signal, and rollback or restore plan.\n\n## Mini project\nBuild a course database with normalized tables, constraints, migrations, safe CRUD, joins, transactions, indexes, an application integration, roles/RLS, backup evidence, monitoring, and a documented restore procedure.\n\n## Summary\nYou can now apply a portfolio-ready PostgreSQL project applying authentication, roles & privileges with explicit PostgreSQL schema, SQL, security, performance, and recovery boundaries.\n",
+  "content_file": "lessons/32-authentication-roles-privileges-professional-project.json",
+  "content_mm": "Authentication, Roles & Privileges: Professional project\n\nဤသင်ခန်းစာတွင် Authentication, Roles & Privileges အတွက် a portfolio-ready PostgreSQL project applying ကို PostgreSQL schema၊ SQL၊ transaction၊ security၊ performance နှင့် recovery evidence များဖြင့် လေ့လာမည်။ `current_database()` နှင့် role ကိုစစ်ပြီး parameterized query၊ least privilege၊ backup နှင့် restore test ကို အသုံးပြုပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic data ဖြင့် disposable workflow တစ်ခုရေးပြီး expected result၊ verification၊ security control နှင့် rollback/restore plan ထည့်ပါ။\n\nAcademy သည် student SQL ကို platform production PostgreSQL တွင် မ execute လုပ်ပါ။",
+  "course_id": "e52a6353-b5be-44c1-90b7-e085d1d0a1e9",
+  "course_slug": "postgresql",
+  "description": "a portfolio-ready PostgreSQL project applying authentication, roles & privileges",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "9a185fb8-5abc-4d7e-959a-48f92761490e",
+  "module_id": "f20d474f-45e8-42c9-a731-2b5b11fa01b4",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review database identity, schema, parameterization, transactions, security, performance, and recovery.",
+    "id": "bbd86e3c-f5a5-4518-9102-53a1ff568d97",
+    "questions": [
+      {
+        "explanation": "Reliable PostgreSQL work makes data and operational boundaries visible.",
+        "id": "3cdfb5b0-c6a1-4d8d-9d16-b80dbc71e6e9",
+        "options": [
+          "Target, role, schema/query contract, security, evidence, and recovery",
+          "Only the database color",
+          "A credential in frontend code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before applying authentication, roles & privileges?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Permissions, backup, monitoring, and restore tests need separate evidence.",
+        "id": "4ceb6bbb-9487-4f5a-a468-43b8049f255f",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful SQL command proves backup and authorization are fully handled.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Scoped server-side query construction reduces injection and data exposure.",
+        "id": "975f1eca-c209-4337-a3f1-e9c3e1b24dba",
+        "options": [
+          "Parameterized values, least privilege, bounded results, and verified scope",
+          "String concatenation and SELECT *",
+          "An unrestricted DELETE"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a PostgreSQL application query?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Database performance changes need evidence and trade-off analysis.",
+        "id": "faa905c5-d2ee-424d-88b1-1021366269d0",
+        "options": [
+          "After measuring workload, EXPLAIN output, correctness, and write cost",
+          "For every column automatically",
+          "Without checking production-like data"
+        ],
+        "position": 4,
+        "prompt": "When should an index or tuning change be made?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Authentication, Roles & Privileges: Professional project knowledge check"
+  },
+  "slug": "32-authentication-roles-privileges-professional-project",
+  "syntax_reference_ids": [],
+  "title": "Authentication, Roles & Privileges: Professional project",
+  "translation": {
+    "english_available": true,
+    "english_length": 3752,
+    "myanmar_available": true,
+    "myanmar_length": 631
+  }
+}

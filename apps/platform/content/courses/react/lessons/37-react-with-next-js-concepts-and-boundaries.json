@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "type Props = { label: string };\n\nexport function Action({ label }: Props) {\n  return <button type=\"button\" aria-label={label}>{label}</button>;\n}",
+      "description": "Safe React example with local placeholders; the Academy does not evaluate arbitrary JSX/TSX.",
+      "filename": "App.tsx",
+      "id": "2346dd8c-cb4c-4494-b9f0-65577560fe47",
+      "language": "tsx",
+      "lesson_id": "fcab3ebc-7797-4dfe-9c83-8e2a16940f7a",
+      "position": 1,
+      "title": "React with Next.js: Concepts and boundaries — tsx example"
+    },
+    {
+      "code": "Verify component state, accessibility, API authorization, privacy, performance, and rollback evidence.",
+      "description": "Safe React example with local placeholders; the Academy does not evaluate arbitrary JSX/TSX.",
+      "filename": "verification.txt",
+      "id": "ddd8496f-fdcd-49d7-ac18-861ab698d8bf",
+      "language": "text",
+      "lesson_id": "fcab3ebc-7797-4dfe-9c83-8e2a16940f7a",
+      "position": 2,
+      "title": "React with Next.js: Concepts and boundaries — text example"
+    }
+  ],
+  "content_en": "# React with Next.js: Concepts and boundaries\n\n## Introduction\nThis lesson develops the component, browser, data, and server concepts behind react with next.js in a production-minded React workflow.\n\n## Learning objectives\n- Explain the component, browser, state, data, or server boundary involved.\n- Build a typed, accessible, responsive example with explicit assumptions.\n- Verify behavior, privacy, performance, and release evidence.\n\n## Prerequisites\nComplete Module 1 and earlier React lessons. Use a disposable Vite project, pinned dependencies, and approved test data.\n\n## Detailed theory\nThe component, browser, data, and server concepts behind is reliable only when component contracts, state transitions, API schemas, accessibility, browser behavior, privacy, and deployment ownership are explicit. A frontend route guard or hidden button does not provide authorization. Keep secrets outside browser bundles and validate untrusted responses.\n\n## React example\n```tsx\nimport { Link } from 'react-router-dom';\n\nexport function CourseLink() {\n  return <Link to=\"/courses/react\">Open course</Link>;\n}\n```\n\n## Step-by-step workflow\n1. Define typed props, component state, route parameters, and the backend contract.\n2. Build semantic, keyboard-friendly UI with stable keys and explicit loading/error/empty states.\n3. Validate API responses and enforce authentication and object authorization on the server.\n4. Test responsive layout, keyboard navigation, screen readers, network failures, and browser differences.\n5. Measure rendering, bundle size, network, and interaction performance before optimizing.\n6. Check dependency, build, secret, deployment, monitoring, and rollback evidence before release.\n\n## Expected result\nThe example should produce an inspectable component, state, route, API, test, or build result. Verify labels, types, response handling, security boundaries, and assumptions locally.\n\n## Common mistakes\n- Mutating props or state, unstable list keys, unnecessary effects, or missing dependency handling.\n- Assuming a browser preview proves every environment or accessibility behavior.\n- Exposing API keys, private data, or authorization decisions in client code.\n- Shipping without loading, error, empty, keyboard, mobile, and rollback states.\n\n## Testing, security, and deployment\nUse typechecking, linting, component and end-to-end tests, semantic HTML, CSP and dependency review, HTTPS, redacted logs, server authorization, performance budgets, CI build checks, monitoring, staged rollout, and documented rollback triggers.\n\n## Practical exercise\nDesign an isolated react with next.js feature with a component contract, accessibility checklist, API authorization boundary, test matrix, privacy control, performance budget, and rollback plan.\n\n## Mini project\nBuild an accessible React feature with typed components, routing, authenticated API loading, explicit data states, tests, performance evidence, and a production deployment checklist.\n\n## Summary\nYou can now apply the component, browser, data, and server concepts behind react with next.js with explicit component, browser, backend, security, and release boundaries.\n",
+  "content_file": "lessons/37-react-with-next-js-concepts-and-boundaries.json",
+  "content_mm": "React with Next.js: Concepts and boundaries\n\nဤသင်ခန်းစာတွင် React with Next.js အတွက် the component, browser, data, and server concepts behind ကို React ဖြင့် လေ့လာမည်။ Typed component၊ accessibility၊ API authorization၊ error/loading state၊ privacy၊ performance နှင့် deployment verification ကို သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nခွင့်ပြုထားသော test data ဖြင့် feature တစ်ခုတည်ဆောက်ပြီး expected result၊ test၊ security control၊ performance budget နှင့် rollback plan ထည့်ပါ။",
+  "course_id": "55eb6c6b-c09b-4179-8fd1-8bdfeebebb63",
+  "course_slug": "react",
+  "description": "the component, browser, data, and server concepts behind react with next.js",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "fcab3ebc-7797-4dfe-9c83-8e2a16940f7a",
+  "module_id": "ed15e336-187e-4b87-94e4-8266c3178a06",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review component contracts, state, accessibility, authorization, testing, performance, and deployment safety.",
+    "id": "55259aa5-d948-42aa-ba19-2ef53fede95c",
+    "questions": [
+      {
+        "explanation": "Professional frontend work makes UI, backend, security, and release boundaries visible.",
+        "id": "609f0fbf-3e85-4dd7-a6b6-53de2612f13a",
+        "options": [
+          "Component contract, data state, accessibility, authorization, owner, and rollback",
+          "Only a screenshot",
+          "A private key in browser code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping react with next.js?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authorization must be enforced by the server for the authenticated user and resource.",
+        "id": "dd02bd4b-37bd-4549-ad5a-bee5c9b7972f",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden button or client route guard proves that a protected action is authorized.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Reproducible releases need explicit dependencies, configuration, and evidence.",
+        "id": "6dfaa29e-87ed-4bd6-8807-b908385151cf",
+        "options": [
+          "Pinned dependencies, typecheck, tests, lockfile, and versioned builds",
+          "Manual unrecorded edits in production",
+          "Committing API secrets"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves frontend release reproducibility?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The browser handles UX while the server protects data and actions.",
+        "id": "a2b66ab9-f6a7-4247-9742-0145faf3246b",
+        "options": [
+          "Response validation, loading/error states, server authorization, and safe logging",
+          "Trust every JSON field and log tokens",
+          "Use a public client key as authorization"
+        ],
+        "position": 4,
+        "prompt": "What should a React API boundary include?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "React with Next.js: Concepts and boundaries knowledge check"
+  },
+  "slug": "37-react-with-next-js-concepts-and-boundaries",
+  "syntax_reference_ids": [],
+  "title": "React with Next.js: Concepts and boundaries",
+  "translation": {
+    "english_available": true,
+    "english_length": 3154,
+    "myanmar_available": true,
+    "myanmar_length": 471
+  }
+}

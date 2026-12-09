@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "git status\ngit branch --show-current\ngh repo view OWNER/REPO\n# Review repository settings and checks before changing shared state",
+      "description": "Read-only GitHub example with placeholders. The Academy does not execute commands or modify repositories.",
+      "filename": "github-workflow.sh",
+      "id": "551982d1-4436-42e0-a808-45a05e39048b",
+      "language": "bash",
+      "lesson_id": "c8058312-9b60-44de-89ad-4a483d1363ba",
+      "position": 1,
+      "title": "Push, Pull, Fetch & Clone: Guided workflow — bash example"
+    },
+    {
+      "code": "[github]\n\towner = OWNER\n\trepository = REPO\n\tpolicy = review-before-mutate",
+      "description": "Read-only GitHub example with placeholders. The Academy does not execute commands or modify repositories.",
+      "filename": ".github-training.ini",
+      "id": "01298483-f5f3-4f2a-89db-ddcc3be51493",
+      "language": "ini",
+      "lesson_id": "c8058312-9b60-44de-89ad-4a483d1363ba",
+      "position": 2,
+      "title": "Push, Pull, Fetch & Clone: Guided workflow — ini example"
+    }
+  ],
+  "content_en": "Introduction\nPush, Pull, Fetch & Clone: Guided workflow develops a safe, reviewable workflow for practicing push, pull, fetch & clone through a safe, review-first GitHub workflow.\n\nLearning objectives\n- Explain a safe, reviewable workflow for practicing push, pull, fetch & clone and identify the local, hosted, and organizational boundaries.\n- Read the relevant repository state, diff, check, permission, or audit evidence.\n- Design a workflow that can be reviewed, tested, recovered, and handed to a team.\n\nPrerequisites\nComplete Module 1 and the preceding GitHub lessons. Use a disposable repository and placeholders.\n\nCore model\nlocal Git repository -> GitHub repository -> review/checks -> policy decision -> documented outcome\n\nDetailed theory\nGitHub features are collaboration and governance boundaries around Git. Treat repository settings, branch rules, workflow permissions, identities, secrets, artifacts, and public visibility as part of the system. A successful UI action or green check proves only the configured scope; verify ownership, inputs, output, and rollback evidence.\n\nStep-by-step workflow\n1. Confirm the repository owner, name, visibility, default branch, and authenticated identity.\n2. Read the current state and capture the relevant diff, issue, check, alert, or audit evidence.\n3. Make the smallest focused change with placeholders and least-privilege access.\n4. Validate locally or in an isolated test repository before opening a review.\n5. Review the pull request, checks, permissions, logs, and recovery path before merging or changing shared state.\n\nCommand example\n```bash\ngit status\ngit branch --show-current\ngh repo view OWNER/REPO\n# Review repository settings and checks before changing shared state\n```\n\nConfiguration example\n```ini\n[github]\n\towner = OWNER\n\trepository = REPO\n\tpolicy = review-before-mutate\n```\n\nExpected result\nYou should be able to explain which state changed, who could approve it, which check or policy supports it, and how to recover. The Academy does not connect to GitHub, execute commands, or modify repositories.\n\nTroubleshooting\nStart with `git remote -v`, `git status`, `gh auth status`, repository visibility, branch names, workflow permissions, and the exact API or UI response. Preserve evidence before changing remotes, deleting branches, rerunning workflows, or dismissing alerts.\n\nSecurity considerations\nNever expose access tokens, SSH private keys, recovery codes, production secrets, or personal data. Do not grant privileged secrets to untrusted pull-request code. Use protected branches, least privilege, reviewed action references, dependency updates, and a documented incident response path.\n\nPractice exercise\nCreate a fictional push, pull, fetch & clone plan with a repository owner, focused issue, feature branch, pull request, required checks, reviewer decision, and recovery note. Record the evidence a teammate would need to reproduce the decision.\n\nCommon mistakes\n- Acting on the wrong repository, organization, branch, or account.\n- Treating a green check, approval, or successful command as proof of overall security.\n- Using broad workflow permissions or copying secrets into logs, issues, or commits.\n- Mutating shared state before recording the current configuration and recovery path.\n\nBest practices\nUse focused pull requests, CODEOWNERS where appropriate, protected default branches, reviewable workflow changes, immutable action references, scoped credentials, audit evidence, and explicit ownership for every automation path.\n\nSummary\nYou can now apply guided workflow to push, pull, fetch & clone with visible evidence, safe permissions, and a documented recovery boundary.\n",
+  "content_file": "lessons/08-push-pull-fetch-clone-guided-workflow.json",
+  "content_mm": "Push, Pull, Fetch & Clone: Guided workflow ကို လေ့လာရာတွင် a safe, reviewable workflow for practicing push, pull, fetch & clone ကို GitHub repository၊ review၊ permission နှင့် security boundary များဖြင့် နားလည်ပါမည်။\n\nRepository owner၊ branch၊ check၊ credential နှင့် recovery evidence များကို စစ်ဆေးပြီးမှ shared state ကို ပြောင်းလဲပါ။ Platform သည် GitHub command များကို မ run ပါ။",
+  "course_id": "cdbf70b7-7ac6-4622-9e4d-3b0fc0e36a35",
+  "course_slug": "github",
+  "description": "a safe, reviewable workflow for practicing push, pull, fetch & clone",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "c8058312-9b60-44de-89ad-4a483d1363ba",
+  "module_id": "38188afc-3aa8-444f-8674-dea0ffb903d2",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review repository scope, evidence, permissions, security, and recovery.",
+    "id": "1be620f0-4b94-42f1-a215-237a12888f31",
+    "questions": [
+      {
+        "explanation": "A professional GitHub workflow makes scope and recovery visible.",
+        "id": "b0a0f993-c8c7-43ae-aa1b-a5907aca3f7f",
+        "options": [
+          "Repository scope, evidence, permissions, and recovery",
+          "Only the repository icon",
+          "A token pasted into a command"
+        ],
+        "position": 1,
+        "prompt": "What should be verified before applying guided workflow?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A check proves only the configured check scope; review and security controls still matter.",
+        "id": "80a2dd48-69b0-4103-bb14-8519dfb6c578",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a green GitHub check proves that every security risk is resolved.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Scoped permissions and review reduce accidental and malicious impact.",
+        "id": "0ab75e20-2865-4af9-af79-83d9abb9ea78",
+        "options": [
+          "Least privilege and reviewed changes",
+          "Admin permissions for every workflow",
+          "Secrets in public issues"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects collaborative GitHub work?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Push, Pull, Fetch & Clone: Guided workflow knowledge check"
+  },
+  "slug": "08-push-pull-fetch-clone-guided-workflow",
+  "syntax_reference_ids": [],
+  "title": "Push, Pull, Fetch & Clone: Guided workflow",
+  "translation": {
+    "english_available": true,
+    "english_length": 3670,
+    "myanmar_available": true,
+    "myanmar_length": 382
+  }
+}

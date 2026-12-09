@@ -1,0 +1,112 @@
+{
+  "code_examples": [
+    {
+      "code": "import assert from 'node:assert/strict';\nassert.equal(2 + 2, 4);\nconsole.log('test passed');\n",
+      "description": "Safe Node.js example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "service.mjs",
+      "id": "710e9f54-752e-4055-85d0-ade4db894d62",
+      "language": "javascript",
+      "lesson_id": "839d1dfc-b24f-4a1e-9c36-ad836d1e2cb6",
+      "position": 1,
+      "title": "JavaScript Testing Basics — javascript example"
+    },
+    {
+      "code": "Verify contract, status, error path, authorization, logs, metrics, and rollback evidence.",
+      "description": "Safe Node.js example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "verification.txt",
+      "id": "8dbcedd8-df46-4e04-8790-54c87da9900a",
+      "language": "text",
+      "lesson_id": "839d1dfc-b24f-4a1e-9c36-ad836d1e2cb6",
+      "position": 2,
+      "title": "JavaScript Testing Basics — text example"
+    }
+  ],
+  "content_en": "# JavaScript Testing Basics\n\n## Introduction\nThis lesson develops assertions, unit tests, and regression protection as part of a secure, observable Node.js service.\n\n## Prerequisites\nComplete the preceding lesson in Module 2; use a supported Node.js LTS version and a project lockfile.\n\n## Learning objectives\n- Explain assertions, unit tests, and regression protection in a real Node.js application.\n- Build or inspect a bounded example with explicit inputs and outputs.\n- Identify async, data, security, testing, and operational risks.\n\n## Detailed theory\nJavaScript Testing Basics is useful only when its input contract, failure behavior, ownership, and runtime boundary are explicit. Keep credentials server-side, validate untrusted input, and separate tests from production data. A successful response is not proof that an API is secure or reliable.\n\n## Main concepts\nRuntime version, module boundary, request/response contract, timeout, cancellation, validation, authorization, structured errors, observability, and rollback are the core concepts.\n\n## Syntax / API / command\n```javascript\nimport assert from 'node:assert/strict';\nassert.equal(2 + 2, 4);\nconsole.log('test passed');\n```\n\n## Practical examples\n### Example 1 — inspect\nRun the safe example in an isolated local project and inspect its type, order, status, or schema.\n\n### Example 2 — extend\nChange one input or option, predict the result, and record the observed behavior. Add timeout or validation where the boundary is untrusted.\n\n### Example 3 — verify\nAdd an assertion, HTTP contract check, error-path test, or structured log field. Compare with the stated expectation.\n\n## Dataset and reproducibility notes\nUse synthetic records and local fixtures. Record Node.js version, package-lock version, command, input contract, expected output, and limitation. Never put tokens, database passwords, or personal data in examples or logs.\n\n## Expected output\nThe example should produce a small inspectable result related to assertions, unit tests, and regression protection. Exact ordering or timing can vary; verify the contract, status, error behavior, and resource boundary instead of inventing a performance claim.\n\n## Line-by-line explanation\n1. The first lines import or define a bounded input.\n2. The central operation applies assertions, unit tests, and regression protection without accessing host secrets or unrestricted files.\n3. The final statement prints or asserts a result that should be compared with the expectation.\n\n## Common mistakes\n- Forgetting to await promises or handling only the happy path.\n- Trusting client IDs, paths, headers, or query values without validation.\n- Leaking stack traces, tokens, SQL text, or personal data into responses/logs.\n- Blocking the event loop or retrying a non-idempotent operation blindly.\n\n## Best practices\n- Use supported LTS releases, lockfiles, schemas, parameterized queries, least privilege, and focused tests.\n- Define timeouts, rate limits, request IDs, metrics, health checks, and rollback criteria.\n- Keep configuration and secrets server-only; return stable error envelopes.\n\n## Security considerations\nThe Academy displays safe examples and does not execute arbitrary Node.js or shell code, access host files, or provide an unrestricted proxy. Apply authentication, authorization, input validation, redaction, and dependency review at every trust boundary.\n\n## Exercises\n1. Reproduce the example with synthetic input.\n2. Add one boundary or error case and predict the result before running it.\n3. Write one test and one security risk for this lesson.\n\n## Practical exercises\nBuild a small local service component for assertions, unit tests, and regression protection. Include a contract, validation rule, expected response/error, focused test, and one limitation.\n\n## Homework\nWrite an implementation note with runtime/package versions, route or function contract, observed behavior, test evidence, and rollback or recovery plan.\n\n## Quiz\n1. What protects a private credential? Server-only configuration and server-side authorization.\n2. True or false: a 200 response alone proves production safety. False.\n3. What improves reproducibility? Versioned dependencies, deterministic fixtures, tests, and documented assumptions.\n\n## Mini project\nExtend a local courses API with safe validation, structured errors, authorization, tests, request IDs, health checks, and a deployment note. Do not connect private production data.\n\n## Summary\nYou can now apply assertions, unit tests, and regression protection with explicit runtime, async, data, security, and operational boundaries.\n\n## Key takeaways\nReliable Node.js services make contracts, failures, permissions, tests, and observability visible.\n\n## References\n- Node.js documentation: https://nodejs.org/docs/latest/api/\n- Express documentation: https://expressjs.com/\n- OWASP API Security: https://owasp.org/www-project-api-security/\n\n## Next lesson\nModule 3 review\n",
+  "content_file": "lessons/02-javascript-testing-basics.json",
+  "content_mm": "# JavaScript Testing Basics\n\n## မိတ်ဆက်\nဤ lesson တွင် Normal၊ boundary နှင့် error path များကို test ရေးပါ။ ကို secure၊ observable Node.js service အတွင်း လေ့လာပါမည်။\n\n## လိုအပ်ချက်\nModule JavaScript Testing Basics မတိုင်မီ lesson များကို ပြီးစီးထားပြီး supported Node.js LTS နှင့် lockfile သုံးပါ။\n\n## လေ့လာရမည့် ရည်မှန်းချက်များ\n- Normal၊ boundary နှင့် error path များကို test ရေးပါ။ ကို real Node.js application ထဲတွင် ရှင်းပြနိုင်ရန်။\n- Bounded example ၏ input၊ output နှင့် failure ကို စစ်နိုင်ရန်။\n- Async၊ data၊ security၊ testing နှင့် operations risk ကို ဖော်ထုတ်နိုင်ရန်။\n\n## အသေးစိတ်သီအိုရီ\nNormal၊ boundary နှင့် error path များကို test ရေးပါ။ ကို အသုံးပြုရာတွင် input contract၊ failure behavior၊ ownership နှင့် runtime boundary ကို ရှင်းလင်းရပါမည်။ Credential ကို server-side ထားပြီး untrusted input ကို validate လုပ်ပါ။ Success response တစ်ခုတည်းဖြင့် API လုံခြုံ/ယုံကြည်ရသည်ဟု မဆိုနိုင်ပါ။\n\n## အဓိကအယူအဆများ\nRuntime version၊ module boundary၊ request/response contract၊ timeout၊ cancellation၊ validation၊ authorization၊ structured error၊ observability နှင့် rollback ကို မှတ်တမ်းတင်ပါ။\n\n## Syntax / API / command\n```javascript\nimport assert from 'node:assert/strict';\nassert.equal(2 + 2, 4);\nconsole.log('test passed');\n```\n\n## လက်တွေ့ဥပမာများ\nSynthetic input ဖြင့် example ကို run ပါ။ Parameter တစ်ခု ပြောင်းပြီး result ကို ကြိုခန့်မှန်းပါ။ နောက်ဆုံးတွင် assertion၊ contract check သို့မဟုတ် error-path test တစ်ခုထည့်ပါ။\n\n## Dataset နှင့် ပြန်လည်လုပ်ဆောင်နိုင်မှု\nLocal fixture နှင့် synthetic record သုံးပါ။ Node version၊ package lock၊ command၊ input contract၊ expected output နှင့် limitation ကို မှတ်တမ်းတင်ပါ။ Token၊ password နှင့် personal data မထည့်ပါနှင့်။\n\n## မျှော်မှန်းရလဒ်\nExample သည် Normal၊ boundary နှင့် error path များကို test ရေးပါ။ နှင့် သက်ဆိုင်သော inspect လုပ်နိုင်သည့် result ကို ပေးရမည်။ Timing ကွာနိုင်သော်လည်း contract၊ status၊ error behavior နှင့် resource boundary ကို စစ်ပါ။\n\n## Code ရှင်းလင်းချက်\nအစတွင် bounded input သို့မဟုတ် module ကို သတ်မှတ်သည်။ အလယ်တွင် feature ကို အသုံးပြုပြီး host secret/file ကို မထိတွေ့စေပါ။ နောက်ဆုံးတွင် result ကို print/assert လုပ်သည်။\n\n## အများဆုံးမှားတတ်သောအချက်များ\n- Promise await/rejection မစီမံခြင်း။\n- Client ID၊ path၊ header နှင့် query ကို မစစ်ဘဲ ယုံခြင်း။\n- Stack trace၊ token၊ SQL နှင့် personal data ကို response/log ထဲ ဖော်ပြခြင်း။\n- Event loop ကို block လုပ်ခြင်း သို့မဟုတ် non-idempotent retry ပြုလုပ်ခြင်း။\n\n## ကောင်းမွန်သောနည်းလမ်းများ\nSupported LTS၊ lockfile၊ schema၊ parameterized query၊ least privilege၊ focused test၊ timeout၊ rate limit၊ request ID၊ metric၊ health check နှင့် rollback သုံးပါ။\n\n## Security considerations\nAcademy သည် arbitrary Node.js/shell code ကို execute မလုပ်ပါ။ Trust boundary တိုင်းတွင် authentication၊ authorization၊ validation၊ redaction နှင့် dependency review ထည့်ပါ။\n\n## လေ့ကျင့်ခန်း\n1. Synthetic input ဖြင့် example ကို ပြန်လုပ်ပါ။\n2. Boundary/error case တစ်ခု ထည့်ပြီး result ကို ကြိုခန့်မှန်းပါ။\n3. Test တစ်ခုနှင့် security risk တစ်ခု ရေးပါ။\n\n## Practical exercises\nassertions, unit tests, and regression protection အတွက် local component တစ်ခု တည်ဆောက်ပြီး contract၊ validation၊ response/error၊ test နှင့် limitation ပါစေ။\n\n## အိမ်စာ\nRuntime/package version၊ contract၊ observed behavior၊ test evidence နှင့် recovery plan ပါသော implementation note ရေးပါ။\n\n## Quiz\n1. Private credential ကို ဘာက ကာကွယ်သနည်း။ Server-only configuration နှင့် server-side authorization ဖြစ်သည်။\n2. 200 response တစ်ခုတည်းဖြင့် production safety ကို အာမခံနိုင်သလား။ မနိုင်ပါ။\n3. Reproducibility အတွက် versioned dependency၊ deterministic fixture၊ test နှင့် assumption documentation လိုသည်။\n\n## Mini project\nLocal courses API တစ်ခုတွင် validation၊ structured error၊ authorization၊ test၊ request ID၊ health check နှင့် deployment note ထည့်ပါ။ Production private data မချိတ်ပါနှင့်။\n\n## အနှစ်ချုပ်\nNormal၊ boundary နှင့် error path များကို test ရေးပါ။ ကို runtime၊ async၊ data၊ security နှင့် operation boundary များဖြင့် အသုံးပြုနိုင်ပါပြီ။\n\n## Key takeaways\nReliable Node.js service သည် contract၊ failure၊ permission၊ test နှင့် observability ကို ရှင်းလင်းစွာ ဖော်ပြရသည်။\n\n## References\nNode.js၊ Express နှင့် OWASP API Security documentation ကို project version နှင့် ကိုက်ညီအောင် ဖတ်ပါ။\n\n## နောက် lesson\nModule 3 review\n",
+  "course_id": "7e411a0f-2209-4d9c-afb0-384a60397f22",
+  "course_slug": "node-js",
+  "description": "assertions, unit tests, and regression protection",
+  "duration_minutes": 50,
+  "exercises": [
+    {
+      "description_en": "Practice assertions, unit tests, and regression protection with a local synthetic fixture. Include validation, a focused test, safe error handling, and one limitation. Do not use private data.",
+      "description_mm": "Normal၊ boundary နှင့် error path များကို test ရေးပါ။ ကို local synthetic fixture ဖြင့် လေ့ကျင့်ပါ။ Validation၊ focused test၊ safe error နှင့် limitation ထည့်ပါ။ Private data မသုံးပါနှင့်။",
+      "difficulty": "intermediate",
+      "id": "890fc03f-30a4-4ce2-8d44-2c318786888a",
+      "language": "javascript",
+      "lesson_id": "839d1dfc-b24f-4a1e-9c36-ad836d1e2cb6",
+      "slug": "node-js-02-javascript-testing-basics-practice",
+      "starter_code": "// Work in an isolated local Node.js project.\n",
+      "tests": [],
+      "title": "JavaScript Testing Basics practice"
+    }
+  ],
+  "id": "839d1dfc-b24f-4a1e-9c36-ad836d1e2cb6",
+  "module_id": "a79e4bf2-bc3d-4285-9bb4-19c7aaacbf5f",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review runtime, validation, security, testing, and operational boundaries before retrying.",
+    "id": "2cc1eabd-3f17-47e4-890c-38f4fe943a16",
+    "questions": [
+      {
+        "explanation": "Reliable services make contracts and trust boundaries explicit.",
+        "id": "35cc6143-9921-479e-a539-2cc1a8cb46a2",
+        "options": [
+          "Validate inputs, document the contract, and verify the result",
+          "Trust every client value",
+          "Hide all failures"
+        ],
+        "position": 1,
+        "prompt": "Which practice supports a portfolio-ready backend project and verification plan?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authorization, tests, monitoring, and recovery need separate evidence.",
+        "id": "15f86713-6e58-48a0-bd6a-51a1042e8bb4",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a 200 response alone proves production safety.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Credentials must not be exposed to clients or logs.",
+        "id": "48553697-64c6-41d6-8ea2-4b037aeb7d5d",
+        "options": [
+          "Server-only configuration",
+          "Browser source",
+          "URL query string"
+        ],
+        "position": 3,
+        "prompt": "Where should a database credential remain?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Performance decisions need workload evidence.",
+        "id": "d785cced-7596-45bf-83a8-8b5920916790",
+        "options": [
+          "Latency, errors, resource use, and workload shape",
+          "Only a developer's intuition",
+          "A random timeout"
+        ],
+        "position": 4,
+        "prompt": "What should be measured before a performance change?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "JavaScript Testing Basics knowledge check"
+  },
+  "slug": "02-javascript-testing-basics",
+  "syntax_reference_ids": [],
+  "title": "JavaScript Testing Basics",
+  "translation": {
+    "english_available": true,
+    "english_length": 4950,
+    "myanmar_available": true,
+    "myanmar_length": 4222
+  }
+}

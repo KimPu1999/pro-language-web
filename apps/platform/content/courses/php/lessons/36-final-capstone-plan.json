@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "<?php\ndeclare(strict_types=1);\necho htmlspecialchars('safe PHP example', ENT_QUOTES, 'UTF-8');",
+      "description": "Safe PHP 8.x example with synthetic data and placeholders; arbitrary PHP execution is disabled.",
+      "filename": "index.php",
+      "id": "b7e67025-a4bc-4a84-b68b-cb4db86175a4",
+      "language": "php",
+      "lesson_id": "9600f7d7-5024-4562-9304-9d7ee23ffe89",
+      "position": 1,
+      "title": "Final Capstone Plan — php example"
+    },
+    {
+      "code": "Verify input validation, output context, response status, authorization, tests, and cleanup.",
+      "description": "Safe PHP verification checklist with synthetic data.",
+      "filename": "verification.txt",
+      "id": "c34f8ca4-f061-425d-98e1-57eb76337a16",
+      "language": "text",
+      "lesson_id": "9600f7d7-5024-4562-9304-9d7ee23ffe89",
+      "position": 2,
+      "title": "Final Capstone Plan verification"
+    },
+    {
+      "code": "Verify input validation, output context, response status, authorization, tests, and cleanup.",
+      "description": "Safe PHP 8.x example with synthetic data and placeholders; arbitrary PHP execution is disabled.",
+      "filename": "verification.txt",
+      "id": "65427ab7-635a-42cd-9e87-a7c2d6f236dd",
+      "language": "text",
+      "lesson_id": "9600f7d7-5024-4562-9304-9d7ee23ffe89",
+      "position": 2,
+      "title": "Final Capstone Plan — text example"
+    }
+  ],
+  "content_en": "Introduction\nFinal Capstone Plan introduces integrating secure PHP systems with Modern PHP 8.x.\n\nLearning objectives\n- Explain integrating secure PHP systems and identify the relevant request, application, or persistence boundary.\n- Read and write PHP with strict types, safe output, and explicit failure handling.\n- Connect the example to authentication, database, testing, and deployment concerns.\n\nPrerequisites\nComplete the earlier lessons in Module 35.\n\nDetailed theory\nThis foundation lesson explains integrating secure PHP systems. Apply the concept to a small PHP feature, then test invalid input, safe output, and the relevant failure path.\n\nPHP syntax\ndeclare(strict_types=1);\nfunction name(Type $value): ReturnType { }\n\nWorking code example\n```php\n<?php\ndeclare(strict_types=1);\n$status = \"final-capstone-plan ready\";\necho $status . PHP_EOL;\n```\n\nExpected output\nRun the example with a supported PHP 8.x CLI or within the documented local web environment. The output is deterministic for the shown input.\n\nLine-by-line explanation\nThe PHP tag begins executable source. Declarations establish strict contracts and variables hold validated values. The central statement performs one focused operation; output should be escaped for its actual context. Read the first PHP diagnostic before changing other lines.\n\nCommon mistakes\n- Trusting request data, file names, or database values without validation.\n- Printing user data into HTML without context-aware escaping.\n- Building SQL with string concatenation instead of prepared statements.\n- Storing passwords, tokens, or connection strings in source code.\n- Using deprecated framework or WordPress APIs without checking current guidance.\n\nBest practices\nUse strict_types, typed parameters and returns, password_hash/password_verify, prepared statements, CSRF protection, secure session flags, Composer lock files, dependency updates, tests, structured logs, and least-privilege database accounts.\n\nSecurity considerations\nNever execute untrusted PHP in the API process. Isolate runtime execution, disable network by default, restrict filesystem and process access, cap resources, rate-limit requests, and destroy execution environments after each run. Escape output for HTML and authorize every state-changing operation.\n\nPractice exercises\n- Easy: reproduce the example and change one validated input.\n- Medium: add an error path and a focused function with a return type.\n- Challenge: add a test, prepared SQL boundary, or authorization rule appropriate to the topic.\nHints: classify input as trusted or untrusted, identify its output context, and write the failure case first.\nGuided solution: make the smallest valid script, run it locally, then add validation and a test.\n\nQuiz\n1. Which API should protect HTML output? htmlspecialchars with the correct context.\n2. True or false: PHP configuration alone is a sufficient sandbox for arbitrary code. False.\n3. Which SQL technique is recommended? Prepared statements.\n4. What must authorization check? Whether the identified user may perform the operation.\n\nSummary\nYou can now explain integrating secure PHP systems, write safer PHP 8.x, and identify the boundary that needs validation or authorization.\n\nNext lesson\nContinue to the final capstone review.\n",
+  "content_file": "lessons/36-final-capstone-plan.json",
+  "content_mm": "Final Capstone Plan ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nဤ lesson တွင် integrating secure PHP systems ကို Modern PHP 8.x ဖြင့် လေ့လာပါမည်။",
+  "course_id": "faa6961d-6c02-49dd-8312-cd478a300f0f",
+  "course_slug": "php",
+  "description": "the language, request, application, or persistence concepts behind final php capstone & assessment",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "9600f7d7-5024-4562-9304-9d7ee23ffe89",
+  "module_id": "278a66c1-ae71-4575-bddd-3903c4650ec3",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the PHP and security explanation, then retry missed concepts.",
+    "id": "c0a4d7db-5d55-4a6f-bba9-cafb9f97c92c",
+    "questions": [
+      {
+        "explanation": "Typed contracts and validation make PHP behavior easier to review.",
+        "id": "85b78219-9054-48cd-8c06-7681ceb12d49",
+        "options": [
+          "Strict contracts and validated boundaries",
+          "Trusting every request",
+          "Secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports integrating secure PHP systems?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Output escaping must match the destination context.",
+        "id": "37172de6-d6e5-477d-b229-77b46b30d515",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: htmlspecialchars is useful when placing untrusted text into HTML.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Prepared statements separate SQL instructions from values.",
+        "id": "0a6ca6df-2495-4549-a7b1-c8f7dbb896d0",
+        "options": [
+          "Prepared statements",
+          "SQL concatenation",
+          "Ignoring input"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "PHP configuration flags alone are not a sufficient security boundary.",
+        "id": "689ab954-f5da-4572-8274-cc2a34e81be3",
+        "options": [
+          "Use a strongly isolated sandbox",
+          "Run it in FastAPI",
+          "Disable all validation"
+        ],
+        "position": 4,
+        "prompt": "What should be done before running arbitrary PHP?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Final Capstone Plan knowledge check"
+  },
+  "slug": "36-final-capstone-plan",
+  "syntax_reference_ids": [],
+  "title": "Final Capstone Plan",
+  "translation": {
+    "english_available": true,
+    "english_length": 3268,
+    "myanmar_available": true,
+    "myanmar_length": 147
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "using System;\nusing System.Collections.Generic;\n\nvar values = new List<int> { 3, 1, 2 };\nvalues.Sort();\nConsole.WriteLine(string.Join(\",\", values));",
+      "description": "Read-only C# example for a supported .NET SDK. Expected result: Typed .NET example",
+      "filename": "Program.cs",
+      "id": "c022215c-f58f-4dab-8d54-4fd90df81fe2",
+      "language": "csharp",
+      "lesson_id": "1aa138b9-025b-4b68-b2c8-c371d3e5a7cc",
+      "position": 1,
+      "title": "Testing and Security: Implementation Pattern primary C# example"
+    },
+    {
+      "code": "string? value = null;\nConsole.WriteLine(value ?? \"safe default\");",
+      "description": "Read-only C# example for a supported .NET SDK. Expected result: safe default",
+      "filename": "Program.cs",
+      "id": "24612ae5-14d9-4eb1-878b-561e3917580e",
+      "language": "csharp",
+      "lesson_id": "1aa138b9-025b-4b68-b2c8-c371d3e5a7cc",
+      "position": 2,
+      "title": "Testing and Security: Implementation Pattern nullable check"
+    },
+    {
+      "code": "using System.Threading.Tasks;\nawait Task.CompletedTask;\nConsole.WriteLine(\"async boundary ready\");",
+      "description": "Read-only C# example for a supported .NET SDK. Expected result: async boundary ready",
+      "filename": "Program.cs",
+      "id": "5da1b1e1-bd2f-40fa-9421-8e2746b945cd",
+      "language": "csharp",
+      "lesson_id": "1aa138b9-025b-4b68-b2c8-c371d3e5a7cc",
+      "position": 3,
+      "title": "Testing and Security: Implementation Pattern async boundary"
+    }
+  ],
+  "content_en": "Introduction\nTesting and Security: Implementation Pattern introduces confidence and threat boundaries; a complete typed C# implementation with explicit failure handling using modern C# and a supported .NET SDK.\n\nLearning objectives\n- Explain confidence and threat boundaries; a complete typed C# implementation with explicit failure handling and identify its compile-time or runtime boundary.\n- Read and write C# with nullable awareness, explicit contracts, and safe failures.\n- Connect the example to APIs, databases, testing, security, and deployment choices.\n\nPrerequisites\nComplete Module 29 and the preceding C# lesson.\n\nChosen compatibility\nUse a supported .NET SDK documented by the project, enable nullable analysis and analyzers, and declare the target framework in the .csproj. Verify the exact SDK, ASP.NET Core, EF Core, and database-provider versions before running framework examples.\n\nDetailed theory\nFor Testing and Security, a complete typed C# implementation with explicit failure handling. Begin with a typed contract and identify what the compiler can prove versus what runtime input can violate. Use the smallest .NET API that fits, add diagnostics and tests, and document SDK, target framework, package, database, and deployment compatibility.\n\nC# syntax\nType name = value;\nif (condition) { /* guarded operation */ }\n\nWorking code example\n```csharp\nusing System;\nusing System.Collections.Generic;\n\nvar values = new List<int> { 3, 1, 2 };\nvalues.Sort();\nConsole.WriteLine(string.Join(\",\", values));\n```\n\nExpected output\nRun the example with `dotnet run` in a local project using the documented SDK. The shown input produces deterministic output.\n\nLine-by-line explanation\nThe using directive or project context supplies APIs. Declarations establish compile-time types. The central statement performs one focused operation, and the final statement exposes a result. Read compiler diagnostics from the first reported line before changing unrelated code.\n\nCompiler error explanation\nCommon diagnostics include assigning a value of the wrong type, possible null dereference, missing namespace/reference, and invalid overload arguments. Fix the underlying contract or guard instead of suppressing the warning globally.\n\nCommon mistakes\n- Running a project with an unsupported SDK or target framework.\n- Disabling nullable warnings instead of handling a possible null.\n- Blocking on async work with .Result or .Wait in server code.\n- Building SQL by concatenation or logging secrets and tokens.\n\nBest practices\nEnable nullable reference types, use analyzers, prefer immutable records where appropriate, validate external input, use parameterized SQL, dispose resources with using, add cancellation and timeouts, test behavior, and document runtime compatibility.\n\nSecurity considerations\nNever execute arbitrary C# inside FastAPI workers. A runner must isolate processes, network, filesystem, CPU, memory, output, concurrency, and cleanup. Enforce authentication and authorization server-side and keep secrets outside source code.\n\nPractice exercises\n- Easy: reproduce the example and introduce one intentional compiler error.\n- Medium: fix it without suppressing the diagnostic.\n- Challenge: add validation, cancellation, or a database boundary appropriate to the topic.\nHints: identify what the compiler proves, what runtime input can violate, and where the boundary should validate.\nGuided solution: run `dotnet build`, fix the first diagnostic, then add a focused test for the failure case.\n\nQuiz\n1. What should be enabled for null analysis? Nullable reference types.\n2. True or false: the client may decide whether a server request is authorized. False.\n3. Which SQL approach is recommended? Parameterized commands.\n4. What must a code runner isolate? Process, network, filesystem, and resources.\n\nSummary\nYou can now explain confidence and threat boundaries; a complete typed C# implementation with explicit failure handling, interpret C# diagnostics, and separate compile-time checks from runtime validation.\n\nNext lesson\nTesting and Security: Testing and Security\n",
+  "content_file": "lessons/30-testing-and-security-implementation-pattern.json",
+  "content_mm": "Testing and Security: Implementation Pattern ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nTesting and Security ၏ Implementation Pattern တွင် confidence and threat boundaries ကို typed contract၊ runtime validation၊ testing၊ security နှင့် deployment အမြင်ဖြင့် လေ့လာပါမည်။\n\n```csharp\nusing System;\nusing System.Collections.Generic;\n\nvar values = new List<int> { 3, 1, 2 };\nvalues.Sort();\nConsole.WriteLine(string.Join(\",\", values));\n```",
+  "course_id": "f325565d-0623-4dc8-8b3a-48950f3fb559",
+  "course_slug": "csharp",
+  "description": "For Testing and Security, a complete typed C# implementation with explicit failure handling. Begin with a typed contract and identify what the compiler can prove versus what runtime input can violate. Use the smallest .NET API that fits, add diagnostics and tests, and document SDK, target framework, package, database, and deployment compatibility.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "1aa138b9-025b-4b68-b2c8-c371d3e5a7cc",
+  "module_id": "cf66b3d6-16a8-4975-99fa-3a05ced29aec",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the type, runtime, security, and compatibility decisions before retrying missed concepts.",
+    "id": "a093da3c-6f10-4951-9e0b-c091b0b92fc0",
+    "questions": [
+      {
+        "explanation": "Compiler analysis is useful when contracts and runtime validation are both respected.",
+        "id": "b4fa226e-3247-4db9-9e96-7863ed645a18",
+        "options": [
+          "Nullable analysis and explicit contracts",
+          "Suppressing all warnings",
+          "Trusting client flags"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports confidence and threat boundaries; a complete typed C# implementation with explicit failure handling?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Blocking can cause poor throughput and deadlocks; await asynchronously with cancellation.",
+        "id": "1b30a0a3-27eb-4a8d-a0af-8b0f8b88b25d",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: async server code should block on .Result by default.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Parameters keep values separate from SQL instructions.",
+        "id": "9beadcbb-807a-4090-9b77-209ba6549db0",
+        "options": [
+          "Parameterized commands",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Declared compatibility makes builds repeatable.",
+        "id": "1fefc019-126e-48d8-8862-f9d2b99d1376",
+        "options": [
+          "SDK and package compatibility",
+          "Only a logo",
+          "No version information"
+        ],
+        "position": 4,
+        "prompt": "What should be documented for framework lessons?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Testing and Security: Implementation Pattern knowledge check"
+  },
+  "slug": "30-testing-and-security-implementation-pattern",
+  "syntax_reference_ids": [],
+  "title": "Testing and Security: Implementation Pattern",
+  "translation": {
+    "english_available": true,
+    "english_length": 4087,
+    "myanmar_available": true,
+    "myanmar_length": 436
+  }
+}

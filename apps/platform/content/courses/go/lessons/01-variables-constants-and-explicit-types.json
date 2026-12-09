@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "var count int\nconst serviceName = \"learning-api\"\nmessage := \"hello\"\n_ = count\n_ = serviceName\n_ = message",
+      "description": "Read-only Go example. Run locally in an isolated workspace; the Academy does not execute code on its host.",
+      "filename": "go",
+      "id": "5153765b-37ac-4702-bcf3-a8b0278a4757",
+      "language": "go",
+      "lesson_id": "edd8dca1-3c83-4955-a1f7-e40fd1634240",
+      "position": 1,
+      "title": "Variables, Constants, and Explicit Types example"
+    }
+  ],
+  "content_en": "Introduction\nVariables, Constants, and Explicit Types introduces declarations, zero values, and readable data flow through small, runnable Go examples.\n\nLearning objectives\n- Explain declarations, zero values, and readable data flow in your own words.\n- Predict the result before running the example.\n- Identify input, dependency, build, and security boundaries.\n\nPrerequisites\nComplete Module 1 lesson 3 first.\n\nGo architecture explanation\nsource files -> package -> module -> compiler/toolchain -> executable or test\n\nDetailed theory\nGo declarations make types and zero values predictable. Short declarations are convenient inside functions, while constants represent values that should not change. Prefer clear names and narrow scopes; do not hide configuration or credentials in source.\n\nStep-by-step code and commands\nvar count int\nconst serviceName = \"learning-api\"\nmessage := \"hello\"\n_ = count\n_ = serviceName\n_ = message\n\nFile paths and folder structure\nproject/\n  go.mod\n  main.go\n  internal/\n  tests/\n\nExpected output\nExact output depends on the Go version and local files. Verify the state with the relevant Go command instead of copying unverified output.\n\nCode explanation\nRead each declaration and command, identify its package and scope, then explain how data moves through the program. Keep examples in an isolated workspace.\n\nCommon errors\n- Running commands outside the module root.\n- Mixing package names in one directory.\n- Ignoring returned errors or using an unsafe type conversion.\n- Assuming a successful build proves runtime correctness.\n\nTroubleshooting\nCheck go version, go env, go mod tidy output, package names, compiler errors, and the smallest failing test. Preserve the error context before changing multiple files.\n\nBest practices\n- Format with gofmt, test with go test, inspect dependencies, and keep functions focused.\n- Validate external input and return explicit errors.\n- Keep secrets out of source, examples, logs, and committed configuration.\n\nSecurity considerations\nDo not hardcode credentials, execute untrusted code, or expose filesystem paths in an API response. Use least-privilege configuration and review dependencies.\n\nHands-on exercise\nExplain when a constant is more appropriate than a variable and identify the type of each example.\n\nQuiz\nShort declaration := ကို ဘယ်နေရာတွင် သုံးသနည်း?\nOptions: Inside functions | Only in package comments | In a SQL database\nCorrect answer: Inside functions\nExplanation: The short declaration form is scoped to function bodies.\n\nMini project\nCreate a small isolated Go package with a README, one focused function, a test, and a clean gofmt/go test workflow. Use placeholder data only.\n\nSummary\nYou can now reason about declarations, zero values, and readable data flow as a typed, testable Go program state transition.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nGo declaration များသည် type နှင့် zero value ကို predictable ဖြစ်စေသည်။ Function အတွင်း short declaration ကို သုံးနိုင်ပြီး constant သည် မပြောင်းလဲသင့်သော value များအတွက် ဖြစ်သည်။\n\nSafety note\nThe Academy displays Go examples and does not execute untrusted code on its application host.\n",
+  "content_file": "lessons/01-variables-constants-and-explicit-types.json",
+  "content_mm": "Variables, Constants, and Explicit Types\n\nGo declaration များသည် type နှင့် zero value ကို predictable ဖြစ်စေသည်။ Function အတွင်း short declaration ကို သုံးနိုင်ပြီး constant သည် မပြောင်းလဲသင့်သော value များအတွက် ဖြစ်သည်။\n\nလေ့ကျင့်ခန်း\nExplain when a constant is more appropriate than a variable and identify the type of each example.",
+  "course_id": "42e48473-8424-497e-bbaa-92c39ba0af5a",
+  "course_slug": "go",
+  "description": "declarations, zero values, and readable data flow",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "edd8dca1-3c83-4955-a1f7-e40fd1634240",
+  "module_id": "52d23036-a07e-4fcd-ae64-02eaeaf227b8",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the Go state transition and safety boundary before retrying.",
+    "id": "2d0981b3-f207-4794-ad23-d87f6a6f6a73",
+    "questions": [
+      {
+        "explanation": "The short declaration form is scoped to function bodies.",
+        "id": "843b79e2-43c9-410c-b796-90f2bb055955",
+        "options": [
+          "Inside functions",
+          "Only in package comments",
+          "In a SQL database"
+        ],
+        "position": 1,
+        "prompt": "Short declaration := ကို ဘယ်နေရာတွင် သုံးသနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Examples are displayed as read-only learning content.",
+        "id": "1d5ed3a5-b03f-417e-8499-0cfbc25610f8",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes arbitrary Go code on its application host.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Tooling, explicit errors, validation, and secret hygiene reduce risk.",
+        "id": "91014d22-7570-4c70-8e87-020e271d117d",
+        "options": [
+          "Format, test, validate inputs, and keep secrets out of source",
+          "Ignore errors and hardcode tokens",
+          "Run untrusted code in production"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves Go reliability?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Variables, Constants, and Explicit Types knowledge check"
+  },
+  "slug": "01-variables-constants-and-explicit-types",
+  "syntax_reference_ids": [],
+  "title": "Variables, Constants, and Explicit Types",
+  "translation": {
+    "english_available": true,
+    "english_length": 3165,
+    "myanmar_available": true,
+    "myanmar_length": 334
+  }
+}

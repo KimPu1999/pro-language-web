@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "from django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'implementing-safe-admin-interfaces-filters-actions-and-permissions-in-a-small-django-feature', 'status': 'ok'})",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "views.py",
+      "id": "b69055ec-02a1-4053-9e0e-3873f1a0e5ed",
+      "language": "python",
+      "lesson_id": "6dc107a8-428e-45e4-99ab-00555c3c203d",
+      "position": 1,
+      "title": "Django Admin Customization: Implementation — python example"
+    },
+    {
+      "code": "<h1>{{ status }}</h1>\n<!-- Render only escaped, validated context. -->",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "health.html",
+      "id": "b571604f-08d6-4825-b79e-0e2109deea61",
+      "language": "html",
+      "lesson_id": "6dc107a8-428e-45e4-99ab-00555c3c203d",
+      "position": 2,
+      "title": "Django Admin Customization: Implementation — html example"
+    }
+  ],
+  "content_en": "# Django Admin Customization: Implementation\n\n## Introduction\nThis lesson covers implementing safe admin interfaces, filters, actions, and permissions in a small Django feature in a production-minded Django application.\n\n## Learning objectives\n- Explain the framework boundary and its trade-offs.\n- Build a small, testable example with explicit validation.\n- Identify authorization, privacy, deployment, and recovery concerns.\n\n## Prerequisites\nComplete the earlier Django modules and use an isolated project with pinned dependencies.\n\n## Detailed theory\nImplementing safe admin interfaces, filters, actions, and permissions in a small django feature requires a clear contract between the request, application code, database or external service, and response. Keep server-side decisions authoritative, validate untrusted input, and document failure behavior before adding complexity.\n\n## Code example\n```python\nfrom django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'implementing-safe-admin-interfaces-filters-actions-and-permissions-in-a-small-django-feature', 'status': 'ok'})\n```\n\n## Expected output\nAn authorized local request returns a small JSON health response with synthetic lesson metadata. This platform does not execute learner code.\n\n## Line-by-line explanation\nThe view receives a request, performs one bounded deterministic operation, and returns a response. In a real application, add authentication and authorization where the resource is protected, then test success and failure paths.\n\n## Practical exercise\nCreate a local Django app for implementing safe admin interfaces, filters, actions, and permissions in a small Django feature, write a request test, and document its input, output, validation, permission boundary, and cleanup steps.\n\n## Testing and troubleshooting\nRun `python manage.py check` and focused tests first. Inspect the first traceback line in project code, verify settings and URL names, and reproduce one failure at a time.\n\n## Security considerations\nUse CSRF protection, auto-escaping, secure cookies, least privilege, bounded queries, redacted logs, environment-based secrets, and server-side authorization. Never expose credentials or personal data in examples.\n\n## Best practices\nKeep the feature small, make errors deliberate, pin dependencies, add observability, and document rollback or recovery before deployment.\n\n## Summary\nYou can now apply implementing safe admin interfaces, filters, actions, and permissions in a small Django feature with an explicit Django contract and a reviewable test plan.\n",
+  "content_file": "lessons/13-django-admin-customization-implementation.json",
+  "content_mm": "Django Admin Customization: Implementation ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nsafe admin interfaces, filters, actions, and permissions အတွက် validation၊ authorization၊ testing နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "Review implementing safe admin interfaces, filters, actions, and permissions in a small Django feature with a safe Django boundary.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "6dc107a8-428e-45e4-99ab-00555c3c203d",
+  "module_id": "da0b5f9a-d2e2-4f9f-bb66-de684917eb8c",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review contracts, validation, authorization, testing, and operations.",
+    "id": "eb8d0f8b-6e54-41f7-b8fa-338ebe55cb61",
+    "questions": [
+      {
+        "explanation": "A clear contract makes behavior and trust boundaries reviewable.",
+        "id": "ef5c6831-7c92-4966-9441-d579610498ea",
+        "options": [
+          "Input, output, validation, and authorization",
+          "Only the button color",
+          "A shared root password"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing implementing safe admin interfaces, filters, actions, and permissions in a small Django feature?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "7161caf5-3d22-44af-88ee-cbbabce66e73",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden UI control is server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "The system check framework catches many configuration problems early.",
+        "id": "9bced4d2-a190-4f4d-8d7d-9a79f5a08f3d",
+        "options": [
+          "python manage.py check",
+          "python manage.py expose-secrets",
+          "python manage.py skip-tests"
+        ],
+        "position": 3,
+        "prompt": "Which command checks a Django project configuration?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Django Admin Customization: Implementation knowledge check"
+  },
+  "slug": "13-django-admin-customization-implementation",
+  "syntax_reference_ids": [],
+  "title": "Django Admin Customization: Implementation",
+  "translation": {
+    "english_available": true,
+    "english_length": 2587,
+    "myanmar_available": true,
+    "myanmar_length": 269
+  }
+}

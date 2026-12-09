@@ -1,0 +1,45 @@
+{
+  "phase": "01",
+  "status": "complete-with-follow-ups",
+  "generated_at": "2026-12-09T08:14:57+06:30",
+  "database": {
+    "identity": "PostgreSQL database codemaster, public schema, configured through backend/.env",
+    "credentials_recorded": false,
+    "source_rows": {
+      "courses": 52,
+      "published_courses": 50,
+      "modules": 1918,
+      "lessons": 8004,
+      "published_lessons": 7598,
+      "lesson_content_drafts": 328,
+      "published_projects": 13
+    }
+  },
+  "backup": {
+    "status": "created-and-verified",
+    "private_path": "/private/tmp/learn-coding-codemaster-20261209.dump",
+    "format": "PostgreSQL custom",
+    "sha256": "254986068c371f1d902aaf59b5d0028c7aa372133f9d01f1ac7e7d4d8190ee7d",
+    "pg_restore_list_entries": 2953,
+    "git_tracked": false,
+    "restore_drill": "procedure documented; production was not overwritten"
+  },
+  "reports": {
+    "architecture": "migration/reports/architecture-report.md",
+    "course_and_lesson_inventory": "migration/reports/course-inventory.json",
+    "public_routes": "migration/reports/public-route-inventory.json",
+    "api_dependencies": "migration/reports/api-dependency-matrix.json",
+    "public_export": "migration/local-export/index.json"
+  },
+  "static_export": {
+    "visibility": "published-public",
+    "excludes": ["credentials", "private personal data", "unpublished drafts", "hidden challenge tests", "quiz correct answers", "admin documents", "system secrets"],
+    "checksum_strategy": "sha256 for private database backup; JSON reports are regenerated from source and verified by verify_content.py"
+  },
+  "known_follow_ups": [
+    "Perform an isolated pg_restore drill before production migration.",
+    "Resolve the legacy committed report discrepancy: older reports describe 54 or 56 courses; this manifest reflects the 2026-12-09 live snapshot of 52.",
+    "Review 519 API path patterns and decide which authenticated product areas remain backend-backed after the public course export.",
+    "Add asset URL existence checks for media storage before publishing static course assets."
+  ]
+}

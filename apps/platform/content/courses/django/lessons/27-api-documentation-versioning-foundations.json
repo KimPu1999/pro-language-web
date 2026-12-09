@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "from django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'openapi-contracts-compatibility-and-deprecation-concepts-and-boundaries', 'status': 'ok'})",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "views.py",
+      "id": "07d51e3b-ebdd-480f-a3ec-f49c6780fe29",
+      "language": "python",
+      "lesson_id": "acb181c4-eb8c-4f67-beb2-71863cca463c",
+      "position": 1,
+      "title": "API Documentation & Versioning: Foundations — python example"
+    },
+    {
+      "code": "<h1>{{ status }}</h1>\n<!-- Render only escaped, validated context. -->",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "health.html",
+      "id": "75232557-e2ff-40b5-ad60-0c5d235f76ff",
+      "language": "html",
+      "lesson_id": "acb181c4-eb8c-4f67-beb2-71863cca463c",
+      "position": 2,
+      "title": "API Documentation & Versioning: Foundations — html example"
+    }
+  ],
+  "content_en": "# API Documentation & Versioning: Foundations\n\n## Introduction\nThis lesson covers OpenAPI contracts, compatibility, and deprecation, concepts, and boundaries in a production-minded Django application.\n\n## Learning objectives\n- Explain the framework boundary and its trade-offs.\n- Build a small, testable example with explicit validation.\n- Identify authorization, privacy, deployment, and recovery concerns.\n\n## Prerequisites\nComplete the earlier Django modules and use an isolated project with pinned dependencies.\n\n## Detailed theory\nOpenapi contracts, compatibility, and deprecation, concepts, and boundaries requires a clear contract between the request, application code, database or external service, and response. Keep server-side decisions authoritative, validate untrusted input, and document failure behavior before adding complexity.\n\n## Code example\n```python\nfrom django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'openapi-contracts-compatibility-and-deprecation-concepts-and-boundaries', 'status': 'ok'})\n```\n\n## Expected output\nAn authorized local request returns a small JSON health response with synthetic lesson metadata. This platform does not execute learner code.\n\n## Line-by-line explanation\nThe view receives a request, performs one bounded deterministic operation, and returns a response. In a real application, add authentication and authorization where the resource is protected, then test success and failure paths.\n\n## Practical exercise\nCreate a local Django app for OpenAPI contracts, compatibility, and deprecation, concepts, and boundaries, write a request test, and document its input, output, validation, permission boundary, and cleanup steps.\n\n## Testing and troubleshooting\nRun `python manage.py check` and focused tests first. Inspect the first traceback line in project code, verify settings and URL names, and reproduce one failure at a time.\n\n## Security considerations\nUse CSRF protection, auto-escaping, secure cookies, least privilege, bounded queries, redacted logs, environment-based secrets, and server-side authorization. Never expose credentials or personal data in examples.\n\n## Best practices\nKeep the feature small, make errors deliberate, pin dependencies, add observability, and document rollback or recovery before deployment.\n\n## Summary\nYou can now apply OpenAPI contracts, compatibility, and deprecation, concepts, and boundaries with an explicit Django contract and a reviewable test plan.\n",
+  "content_file": "lessons/27-api-documentation-versioning-foundations.json",
+  "content_mm": "API Documentation & Versioning: Foundations ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nOpenAPI contracts, compatibility, and deprecation အတွက် validation၊ authorization၊ testing နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "Review OpenAPI contracts, compatibility, and deprecation, concepts, and boundaries with a safe Django boundary.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "acb181c4-eb8c-4f67-beb2-71863cca463c",
+  "module_id": "4d5dbefd-843f-4a5f-96ec-a7fa5d1994e8",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review contracts, validation, authorization, testing, and operations.",
+    "id": "a8c69584-c71b-41d1-916d-62db7dafe2ff",
+    "questions": [
+      {
+        "explanation": "A clear contract makes behavior and trust boundaries reviewable.",
+        "id": "4584bc70-5d75-441f-a8a8-0700e3906fba",
+        "options": [
+          "Input, output, validation, and authorization",
+          "Only the button color",
+          "A shared root password"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing OpenAPI contracts, compatibility, and deprecation, concepts, and boundaries?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "b06f1b90-40bf-4756-960a-222322b7108a",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden UI control is server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "The system check framework catches many configuration problems early.",
+        "id": "51f7f106-cad9-4b8f-9c42-84defb872a97",
+        "options": [
+          "python manage.py check",
+          "python manage.py expose-secrets",
+          "python manage.py skip-tests"
+        ],
+        "position": 3,
+        "prompt": "Which command checks a Django project configuration?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "API Documentation & Versioning: Foundations knowledge check"
+  },
+  "slug": "27-api-documentation-versioning-foundations",
+  "syntax_reference_ids": [],
+  "title": "API Documentation & Versioning: Foundations",
+  "translation": {
+    "english_available": true,
+    "english_length": 2487,
+    "myanmar_available": true,
+    "myanmar_length": 263
+  }
+}

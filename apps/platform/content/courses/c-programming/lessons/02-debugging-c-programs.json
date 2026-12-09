@@ -1,0 +1,78 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nstatic int add(int left, int right) {\n    return left + right;\n}\n\nint main(void) {\n    int total = add(4, 5);\n    printf(\"total=%d\\n\", total);\n    return 0;\n}",
+      "description": "Expected output:\ntotal=9\n\nLine-by-line explanation:\nSet a breakpoint in main, step over the call to add, or step into add to inspect its parameters. After the return, inspect total before printf displays it.",
+      "filename": "main.c",
+      "id": "a6ee9a12-96d9-4ba3-bac0-9a22f6865030",
+      "language": "c",
+      "lesson_id": "2e192c77-adb2-4688-a8df-3c1702652ab1",
+      "position": 1,
+      "title": "Debugging C Programs — complete example"
+    }
+  ],
+  "content_en": "Introduction\nDebugging is a disciplined process of finding why observed behavior differs from the intended behavior. Compile with debug symbols using `-g`, set a breakpoint at a useful line, step over a statement without entering called functions, step into a function when its internals matter, inspect variables, and read the call stack to see how execution arrived there. GDB and the VS Code debugger provide these operations. A debugger does not replace tests: reproduce the issue, form a hypothesis, inspect evidence, make a small fix, and rerun the test.\n\nLearning objectives\n- Explain the role of the tools used to develop C programs.\n- Follow the setup and verification steps for the relevant operating system.\n- Compile, run, diagnose, and debug a small portable C program.\n\nPrerequisites\nComplete Module 1 and have access to a supported computer account where you can create a project folder. No administrator access is required for the source-code exercises.\n\nTechnical definitions\nA source file is human-readable C text. A compiler translates it. A linker combines object code and libraries. PATH is the list of directories a shell searches for commands. A debugger is a tool that pauses execution and exposes program state.\n\nStep-by-step setup\nCompile with `gcc -std=c11 -Wall -Wextra -Wpedantic -g debug.c -o debug`. In GDB, start with `gdb ./debug`, set a breakpoint with `break main`, run with `run`, step with `next`, inspect with `print total`, and leave with `quit`. In VS Code, create a launch configuration through the C/C++ extension and select the executable produced by the task. Never hardcode a path that only exists on one computer.\n\nPortable VS Code workspace examples\nThese are valid JSON examples. They use the compiler name available on the current machine and workspace variables instead of a personal absolute path. On Windows, select the matching executable name in the debugger configuration.\n\n```json\n{\n  \"version\": \"2.0.0\",\n  \"tasks\": [\n    {\n      \"label\": \"build current C file\",\n      \"type\": \"shell\",\n      \"command\": \"gcc\",\n      \"args\": [\"-std=c11\", \"-Wall\", \"-Wextra\", \"-Wpedantic\", \"${file}\", \"-o\", \"${fileDirname}/${fileBasenameNoExtension}\"],\n      \"group\": {\"kind\": \"build\", \"isDefault\": true},\n      \"problemMatcher\": [\"$gcc\"]\n    }\n  ]\n}\n```\n\n```json\n{\n  \"version\": \"0.2.0\",\n  \"configurations\": [\n    {\n      \"name\": \"Debug current C program\",\n      \"type\": \"cppdbg\",\n      \"request\": \"launch\",\n      \"program\": \"${fileDirname}/${fileBasenameNoExtension}\",\n      \"cwd\": \"${fileDirname}\",\n      \"stopAtEntry\": false,\n      \"MIMode\": \"gdb\",\n      \"externalConsole\": false\n    }\n  ]\n}\n```\n\nComplete C example\n```c\n#include <stdio.h>\n\nstatic int add(int left, int right) {\n    return left + right;\n}\n\nint main(void) {\n    int total = add(4, 5);\n    printf(\"total=%d\\n\", total);\n    return 0;\n}\n```\n\nExpected output\n```text\ntotal=9\n```\n\nLine-by-line explanation\nSet a breakpoint in main, step over the call to add, or step into add to inspect its parameters. After the return, inspect total before printf displays it. The example stays portable C11 so you can compare toolchains across Windows, macOS, and Linux.\n\nTroubleshooting\nIf a breakpoint is not hit, check that the executable was rebuilt with -g and that the source matches the executable. If a variable is optimized away, use a debug build and inspect it while it is in scope. If the program crashes, capture the call stack and reproduce with the smallest input that still fails.\n\nCommon beginner mistakes\n- Running a compiler command from a different directory than the source file.\n- Copying an operating-system command into another operating system without adapting it.\n- Ignoring the first compiler diagnostic or hiding warnings instead of fixing the cause.\n- Using a hardcoded path from someone else's computer.\n\nExercises\n1. Build with -g, use GDB or VS Code to stop at main, inspect total after add returns, step through printf, and record the call stack while paused.\n2. Repeat the verification command and write down the exact version reported by your toolchain.\n3. Change one safe line in the C example, predict the output, then rebuild with -std=c11 -Wall -Wextra -Wpedantic.\n\nMyanmar explanation\nDebugging သည် မျှော်မှန်းရလဒ်နှင့် အမှန်တကယ်ရလဒ် မတူသောအကြောင်းရင်းကို အထောက်အထားဖြင့် ရှာဖွေခြင်း ဖြစ်သည်။ `-g` ဖြင့် debug symbols ထည့်ပြီး breakpoint၊ step over၊ step into၊ variable inspection နှင့် call stack ကို အသုံးပြုပါ။ Debugger သည် test များကို အစားထိုးမည့်အရာ မဟုတ်ပါ။\n\nSummary\nYou practiced debugging c programs and can verify the toolchain, interpret its output, and choose a safe next troubleshooting step.\n",
+  "content_file": "lessons/02-debugging-c-programs.json",
+  "content_mm": "Debugging သည် မျှော်မှန်းရလဒ်နှင့် အမှန်တကယ်ရလဒ် မတူသောအကြောင်းရင်းကို အထောက်အထားဖြင့် ရှာဖွေခြင်း ဖြစ်သည်။ `-g` ဖြင့် debug symbols ထည့်ပြီး breakpoint၊ step over၊ step into၊ variable inspection နှင့် call stack ကို အသုံးပြုပါ။ Debugger သည် test များကို အစားထိုးမည့်အရာ မဟုတ်ပါ။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "Debugging is a disciplined process of finding why observed behavior differs from the intended behavior. Compile with debug symbols using `-g`, set a breakpoint at a useful line, step over a statement without entering called functions, step ",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "2e192c77-adb2-4688-a8df-3c1702652ab1",
+  "module_id": "d776a345-97fd-426b-a3f2-67edcb3b672e",
+  "order_index": 8,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the commands and diagnostics, then retry after completing the exercise.",
+    "id": "6e4bc522-1ec9-4e15-9d31-b8e47cfb56fd",
+    "questions": [
+      {
+        "explanation": "Debuggers use symbols to map machine instructions back to source information.",
+        "id": "01c0dc96-8c93-4fcb-9fa3-cb530b564a0c",
+        "options": [
+          "-g",
+          "-o",
+          "-std"
+        ],
+        "position": 1,
+        "prompt": "Which flag includes debug symbols?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Step into is useful when inspecting the function's internal execution.",
+        "id": "0287f5c0-b6f2-4b4e-9b39-6a876c9085c5",
+        "options": [
+          "Enters a called function",
+          "Deletes a breakpoint",
+          "Reinstalls GCC"
+        ],
+        "position": 2,
+        "prompt": "What does step into do?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Those artifacts help explain and reproduce the failure.",
+        "id": "2c1ac0d5-e644-4484-907f-7d0e475188fd",
+        "options": [
+          "A reproducible input and call stack",
+          "Only a screenshot of the desktop",
+          "The password"
+        ],
+        "position": 3,
+        "prompt": "What should be preserved after a crash?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Review quiz: Debugging C Programs"
+  },
+  "slug": "02-debugging-c-programs",
+  "syntax_reference_ids": [],
+  "title": "Debugging C Programs",
+  "translation": {
+    "english_available": true,
+    "english_length": 4633,
+    "myanmar_available": true,
+    "myanmar_length": 279
+  }
+}

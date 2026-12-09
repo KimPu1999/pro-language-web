@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "authenticate identity -> issue session\nauthorize action + resource -> audit decision",
+      "description": "Safe synthetic security example; the Academy does not execute arbitrary code or attack live targets.",
+      "filename": "text",
+      "id": "2c91220a-631b-4fbe-89c5-d015850e9c00",
+      "language": "text",
+      "lesson_id": "c638a85a-5242-474d-8b62-709408553d06",
+      "position": 1,
+      "title": "Authentication, Authorization, and Sessions defensive example"
+    }
+  ],
+  "content_en": "Introduction\nAuthentication, Authorization, and Sessions introduces identity proof, session lifecycle, ownership, roles, and revocation with an authorized, defensive learning scope.\n\nLearning objectives\n- Explain identity proof, session lifecycle, ownership, roles, and revocation and connect it to a security control.\n- Identify root cause, risk, impact, detection, and remediation.\n- Separate client hints from server-side security decisions.\n\nPrerequisites\nComplete Module 1 lesson 3 first.\n\nOfficial reference\nOWASP Top 10:2025: https://top10.owasp.org/2025/\nThis lesson uses the 2025 categories and explicitly distinguishes them from historical 2021 names.\n\nDetailed theory\nAuthentication answers who the subject is; authorization answers what that subject may do to a specific resource. Sessions need secure cookies or tokens, expiry, rotation, revocation, CSRF considerations, and server-side ownership checks.\n\nSecurity architecture diagram\nasset -> entry point -> trust boundary -> control -> telemetry -> response\n\nRoot cause, risk, and impact\nRoot cause is the design or implementation decision that permits the weakness. Risk depends on likelihood, exposure, and impact. Impact can include unauthorized data access, integrity loss, service disruption, privacy harm, and recovery cost; validate claims with evidence.\n\nSafe scenario\nA synthetic Academy API receives a request from one student for another student's progress. The server derives the authenticated identity, checks ownership, records a redacted decision, and returns a safe denial.\n\nVulnerable concept and secure example (text)\nauthenticate identity -> issue session\nauthorize action + resource -> audit decision\n\nSecure prevention guidance\nUse server-side authorization, validation, least privilege, safe defaults, parameterized queries, secure session handling, dependency review, redacted structured logs, and tested recovery. Do not rely on hidden UI controls.\n\nDetection guidance\nAdd deterministic tests, structured security events without secrets, anomaly review, dependency checks, and explicit owner/action/resource evidence. A tool result is not automatically a confirmed vulnerability.\n\nRemediation checklist\n1. Confirm scope and authorization.\n2. Reproduce only with synthetic data in an isolated environment.\n3. Fix the server-side control and add a regression test.\n4. Review logs, privacy, and related endpoints.\n5. Record residual risk, owner, verification, and recovery.\n\nHands-on exercise\nWrite an authorization matrix for student, instructor, and admin actions over one course resource.\n\nQuiz\nAuthorization စစ်ရာတွင် ဘာနှစ်ခုကို စစ်သင့်သနည်း?\nOptions: Action permission and resource ownership | Only display name | Only URL color\nCorrect answer: Action permission and resource ownership\nExplanation: Role permission alone is insufficient without object-level scope.\n\nInteractive visualizer\nUse the OWASP visualizer to step through identity, policy, validation, telemetry, and remediation. It is a conceptual simulation and does not attack a live target.\n\nMini project\nWrite a defensive review for Authentication, Authorization, and Sessions: asset, trust boundaries, root cause, impact, secure fix, detection evidence, test cases, cleanup, and responsible-disclosure path.\n\nCommon errors\n- Treating client-side hiding as access control.\n- Testing public or unauthorized systems.\n- Collecting real credentials or sensitive personal data.\n- Publishing exploit details before owner coordination.\n\nTroubleshooting\nCheck the local scope, synthetic inputs, server logs, response status, validation schema, authorization policy, dependency versions, and redaction. Stop if an action could affect a system outside the approved lab.\n\nBest practices\nUse least privilege, secure defaults, explicit ownership, reproducible tests, privacy minimization, clear evidence, and responsible disclosure. Keep security controls close to the server boundary.\n\nSecurity ethics\nOnly test systems you own or have explicit permission to assess. The Academy never scans public targets, collects credentials, executes arbitrary code, or provides an unrestricted proxy.\n\nSummary\nYou can now analyze identity proof, session lifecycle, ownership, roles, and revocation by root cause, risk, impact, prevention, detection, and remediation.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nAuthentication သည် identity ကိုသတ်မှတ်ပြီး authorization သည် resource/action ကိုခွင့်ပြုမပြုဆုံးဖြတ်သည်။ Session တွင် expiry၊ rotation နှင့် revocation လိုအပ်သည်။\n",
+  "content_file": "lessons/01-authentication-authorization-and-sessions.json",
+  "content_mm": "Authentication, Authorization, and Sessions\n\nAuthentication သည် identity ကိုသတ်မှတ်ပြီး authorization သည် resource/action ကိုခွင့်ပြုမပြုဆုံးဖြတ်သည်။ Session တွင် expiry၊ rotation နှင့် revocation လိုအပ်သည်။\n\nလေ့ကျင့်ခန်း\nWrite an authorization matrix for student, instructor, and admin actions over one course resource.",
+  "course_id": "a31de619-f918-44f5-b50a-70a8a33d0468",
+  "course_slug": "owasp-top-10",
+  "description": "identity proof, session lifecycle, ownership, roles, and revocation",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "c638a85a-5242-474d-8b62-709408553d06",
+  "module_id": "c7a1447f-b683-4b9c-8676-6a0f6e4b7706",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review scope, trust boundaries, server-side controls, evidence, and responsible disclosure before retrying.",
+    "id": "f45848c6-a4c1-4aa7-8a39-dc40de2ea474",
+    "questions": [
+      {
+        "explanation": "Role permission alone is insufficient without object-level scope.",
+        "id": "3b932aff-56c8-4d00-9aed-2d9648ca231c",
+        "options": [
+          "Action permission and resource ownership",
+          "Only display name",
+          "Only URL color"
+        ],
+        "position": 1,
+        "prompt": "Authorization စစ်ရာတွင် ဘာနှစ်ခုကို စစ်သင့်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authorization must be enforced server-side for the action and resource.",
+        "id": "c368e953-aff2-4519-9fce-88df8ce571c5",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden client button is sufficient authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Defensive testing must be authorized and bounded.",
+        "id": "308fb5e7-3e87-4979-aa7a-8bd41bd1c1da",
+        "options": [
+          "Explicit scope and authorization",
+          "A copied production token",
+          "An unknown public target"
+        ],
+        "position": 3,
+        "prompt": "Which practice is required before a security lab?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Authentication, Authorization, and Sessions knowledge check"
+  },
+  "slug": "01-authentication-authorization-and-sessions",
+  "syntax_reference_ids": [],
+  "title": "Authentication, Authorization, and Sessions",
+  "translation": {
+    "english_available": true,
+    "english_length": 4534,
+    "myanmar_available": true,
+    "myanmar_length": 320
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nstatic char grade_for(int score) {\n    if (score >= 80) return 'A';\n    if (score >= 60) return 'B';\n    if (score >= 40) return 'C';\n    return 'F';\n}\n\nint main(void) {\n    printf(\"%c\\n\", grade_for(86));\n    return 0;\n}",
+      "description": "Expected output:\nA\n\nLine-by-line explanation:\n86 meets the first threshold, so the function returns A.",
+      "filename": "main.c",
+      "id": "e25b15c5-d237-4236-91ea-596e15c67140",
+      "language": "c",
+      "lesson_id": "542cd1d2-7519-4ebe-8390-de1340441bc3",
+      "position": 1,
+      "title": "Student Grade Calculation — complete example"
+    }
+  ],
+  "content_en": "Introduction\nA grade calculator must define boundaries before implementation. Put higher thresholds first, keep the score range validated, and test values exactly at each boundary. The calculation logic should be separate from input and display when the project grows.\n\nLearning objectives\n- Explain student grade calculation using correct C terminology.\n- Read, modify, compile, and test a complete portable C11 program.\n- Predict output and identify a boundary or failure case.\n\nPrerequisites\nComplete the earlier lessons in Module 19 and use a compiler with -std=c11 -Wall -Wextra -Wpedantic.\n\nDetailed theory and syntax\nA grade calculator must define boundaries before implementation. Put higher thresholds first, keep the score range validated, and test values exactly at each boundary. The calculation logic should be separate from input and display when the project grows.\n\nThe syntax in this lesson is shown by the complete program below. Prefer explicit names, checked return values, bounded storage, and one responsibility per function.\n\nComplete C example\n```c\n#include <stdio.h>\n\nstatic char grade_for(int score) {\n    if (score >= 80) return 'A';\n    if (score >= 60) return 'B';\n    if (score >= 40) return 'C';\n    return 'F';\n}\n\nint main(void) {\n    printf(\"%c\\n\", grade_for(86));\n    return 0;\n}\n```\n\nExpected output\n```text\nA\n```\n\nLine-by-line explanation\n86 meets the first threshold, so the function returns A. The include lines declare the standard operations used by the example; main controls execution; each statement has a deliberate role; and return 0 reports success.\n\nCommon beginner mistakes\n- Ignoring compiler warnings or changing many lines before retesting.\n- Using an object outside its lifetime or outside an array's valid bounds.\n- Assuming input, allocation, or file operations cannot fail.\n- Copying an example without explaining its assumptions and expected output.\n\nPractice exercises\n1. Re-type and compile the example, then change one input or constant and predict the new output.\n2. Explain the boundary or failure case implied by student grade calculation and write a test for it.\n3. Add one clear comment explaining why the program is safe and rerun the strict compiler command.\n\nMyanmar explanation\nGrade calculator တွင် boundary ကို အရင်သတ်မှတ်ပြီး threshold အမြင့်ဆုံးမှ စစ်ပါ။ 80၊ 60၊ 40 အတိအကျတန်ဖိုးများကို စမ်းသပ်ပါ။\n\nSummary\nYou practiced student grade calculation with a complete C example, expected output, testing guidance, and a safety-focused explanation.\n\nNext lesson\nContinue to the next module.\n",
+  "content_file": "lessons/19-student-grade-calculation.json",
+  "content_mm": "Grade calculator တွင် boundary ကို အရင်သတ်မှတ်ပြီး threshold အမြင့်ဆုံးမှ စစ်ပါ။ 80၊ 60၊ 40 အတိအကျတန်ဖိုးများကို စမ်းသပ်ပါ။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "A grade calculator must define boundaries before implementation. Put higher thresholds first, keep the score range validated, and test values exactly at each boundary. The calculation logic should be separate from input and display when the",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "542cd1d2-7519-4ebe-8390-de1340441bc3",
+  "module_id": "636e2ec0-3ecc-4ea4-8e6f-6274a6fc19ab",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the answer explanations and compile the example again before retrying.",
+    "id": "433f47f5-84a5-4118-b57b-b23ec447a238",
+    "questions": [
+      {
+        "explanation": "implementing boundary-based grading is the focus of this lesson.",
+        "id": "31873c3a-d168-4ccf-b536-cce1229b55b1",
+        "options": [
+          "implementing boundary-based grading",
+          "Testing only score 86",
+          "Ignoring program output"
+        ],
+        "position": 1,
+        "prompt": "Which idea is central to student grade calculation?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is shown before the program runs so it can be checked after compilation.",
+        "id": "8110f64d-67ea-4543-a2e7-0b670fac5387",
+        "options": [
+          "A",
+          "No output",
+          "A compiler command"
+        ],
+        "position": 2,
+        "prompt": "What does this lesson's example print?",
+        "question_type": "code_output"
+      },
+      {
+        "explanation": "Warnings provide useful feedback while learning and maintaining C code.",
+        "id": "dd956041-ee7b-45a1-97dc-c3f804d68516",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: The example should be compiled with warnings enabled.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Module 19 review: Student Grade Calculation"
+  },
+  "slug": "19-student-grade-calculation",
+  "syntax_reference_ids": [],
+  "title": "Student Grade Calculation",
+  "translation": {
+    "english_available": true,
+    "english_length": 2556,
+    "myanmar_available": true,
+    "myanmar_length": 123
+  }
+}

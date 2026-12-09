@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "type Props = { label: string };\n\nexport function Action({ label }: Props) {\n  return <Text accessibilityRole=\"button\">{label}</Text>;\n}",
+      "description": "Safe React Native example with local placeholders; the Academy does not execute arbitrary mobile code.",
+      "filename": "App.tsx",
+      "id": "0bc8af67-b987-460b-aa5e-1089b8698a52",
+      "language": "tsx",
+      "lesson_id": "3692e283-a400-45d9-97a2-7bddabaf8734",
+      "position": 1,
+      "title": "Stack, Tabs & Drawer Navigation: Testing, performance, and security — tsx example"
+    },
+    {
+      "code": "Verify component state, accessibility, platform behavior, API authorization, privacy, performance, and rollback evidence.",
+      "description": "Safe React Native example with local placeholders; the Academy does not execute arbitrary mobile code.",
+      "filename": "verification.txt",
+      "id": "229b0a78-424c-49f6-bda2-30386822a73d",
+      "language": "text",
+      "lesson_id": "3692e283-a400-45d9-97a2-7bddabaf8734",
+      "position": 2,
+      "title": "Stack, Tabs & Drawer Navigation: Testing, performance, and security — text example"
+    }
+  ],
+  "content_en": "# Stack, Tabs & Drawer Navigation: Testing, performance, and security\n\n## Introduction\nThis lesson develops reliability, privacy, performance, and release concerns for stack, tabs & drawer navigation in a production-minded React Native and Expo workflow.\n\n## Learning objectives\n- Explain the mobile, component, navigation, state, or platform boundary involved.\n- Build a typed, accessible, responsive Android and iOS example with explicit assumptions.\n- Verify behavior, privacy, performance, permissions, and release evidence.\n\n## Prerequisites\nComplete Module 1 and earlier React Native lessons. Use a disposable Expo project, pinned dependencies, and approved local emulators or devices.\n\n## Detailed theory\nReliability, privacy, performance, and release concerns for is reliable only when screen contracts, state transitions, API authorization, platform differences, accessibility, offline behavior, and release ownership are explicit. A web preview or client route guard does not prove native runtime behavior or server authorization. Keep secrets, signing keys, and private data outside source control.\n\n## React Native example\n```tsx\nimport { router } from 'expo-router';\n\nrouter.push('/courses/react-native');\n```\n\n## Step-by-step workflow\n1. Define typed props, screen state, navigation parameters, and the backend contract.\n2. Build accessible UI with stable keys, safe areas, responsive StyleSheet rules, and explicit loading/error/empty states.\n3. Validate API responses and enforce authentication and object authorization on the server.\n4. Test Android and iOS differences, narrow and large screens, light/dark mode, dynamic text, offline mode, and permissions.\n5. Measure startup, render, list, network, memory, and battery behavior before optimizing.\n6. Check build configuration, secrets, signing, monitoring, staged rollout, and rollback before release.\n\n## Expected result\nThe example should produce an inspectable mobile state, navigation, API, or platform result. Verify labels, types, route boundaries, response handling, permissions, and assumptions on an approved local environment.\n\n## Common mistakes\n- Treating browser preview, local state, or route parameters as proof of native behavior or authorization.\n- Hard-coding dimensions, ignoring safe areas, dynamic text, keyboard behavior, or platform lifecycle.\n- Storing tokens, API keys, or signing credentials in source code or unprotected storage.\n- Requesting broad permissions, logging private data, or shipping without offline and error states.\n\n## Testing, security, and release\nUse linting, unit/component tests, typed API contracts, redacted logs, HTTPS, secure storage, least-privilege permissions, dependency audits, crash monitoring, performance budgets, staged rollout, and documented rollback triggers. Keep native configuration and signing credentials in controlled build systems.\n\n## Practical exercise\nDesign an isolated stack, tabs & drawer navigation feature with a screen contract, accessibility checklist, API authorization boundary, platform verification matrix, privacy control, performance budget, and rollback plan.\n\n## Mini project\nBuild a small Expo feature with typed components, navigation, authenticated API loading, offline retry, accessible labels, Android/iOS notes, tests, monitoring, and a release checklist.\n\n## Summary\nYou can now apply reliability, privacy, performance, and release concerns for stack, tabs & drawer navigation with explicit component, device, backend, security, and release boundaries.\n",
+  "content_file": "lessons/13-stack-tabs-drawer-navigation-testing-performance-and-security.json",
+  "content_mm": "Stack, Tabs & Drawer Navigation: Testing, performance, and security\n\nဤသင်ခန်းစာတွင် Stack, Tabs & Drawer Navigation အတွက် reliability, privacy, performance, and release concerns for ကို React Native နှင့် Expo ဖြင့် လေ့လာမည်။ Typed UI၊ accessibility၊ API authorization၊ platform difference၊ offline/error state၊ privacy၊ performance နှင့် release verification ကို သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nခွင့်ပြုထားသော local emulator/device ဖြင့် feature တစ်ခုတည်ဆောက်ပြီး expected result၊ test၊ security control၊ performance budget နှင့် rollback plan ထည့်ပါ။",
+  "course_id": "9dcbbde4-e2ba-4d25-8aaf-85782171b15e",
+  "course_slug": "react-native",
+  "description": "reliability, privacy, performance, and release concerns for stack, tabs & drawer navigation",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "3692e283-a400-45d9-97a2-7bddabaf8734",
+  "module_id": "bbfc7fde-b7bb-4cbb-9933-83a20748b7c0",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review mobile boundaries, accessibility, authorization, platform verification, performance, and release safety.",
+    "id": "77382002-2ebf-4558-bf6b-291acd3ca9e7",
+    "questions": [
+      {
+        "explanation": "Professional mobile work makes UX, backend, platform, and release boundaries visible.",
+        "id": "1df538e2-eebb-49a3-92fa-135b532f6817",
+        "options": [
+          "Screen contract, API authorization, platform behavior, safety, owner, and rollback",
+          "Only a browser screenshot",
+          "A signing key in source code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping stack, tabs & drawer navigation?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Permissions, lifecycle, device APIs, performance, and layout still need platform verification.",
+        "id": "bc5fdd04-fd0b-4ffa-8516-d79c50ad93d7",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a web preview proves identical Android and iOS runtime behavior.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Reproducible builds need explicit dependencies, configuration, and evidence.",
+        "id": "d30c1773-06c6-4226-943f-78ec8d21f167",
+        "options": [
+          "Pinned dependencies, checked configuration, tests, and versioned builds",
+          "Manual unrecorded edits on a production device",
+          "Committing signing credentials"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves mobile release reproducibility?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Client controls improve UX but cannot authorize protected data.",
+        "id": "cf32594f-584a-4870-9ff5-7f7d323bd1a6",
+        "options": [
+          "Server-side authentication and object authorization",
+          "A hidden tab or client route guard",
+          "A user ID supplied by the client"
+        ],
+        "position": 4,
+        "prompt": "What is the correct authorization boundary for a mobile resource?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Stack, Tabs & Drawer Navigation: Testing, performance, and security knowledge check"
+  },
+  "slug": "13-stack-tabs-drawer-navigation-testing-performance-and-security",
+  "syntax_reference_ids": [],
+  "title": "Stack, Tabs & Drawer Navigation: Testing, performance, and security",
+  "translation": {
+    "english_available": true,
+    "english_length": 3518,
+    "myanmar_available": true,
+    "myanmar_length": 552
+  }
+}

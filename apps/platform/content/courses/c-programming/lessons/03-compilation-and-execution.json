@@ -1,0 +1,105 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int width = 6;\n    int height = 4;\n    printf(\"Rectangle area: %d\\n\", width * height);\n    return 0;\n}\n",
+      "description": "Expected output:\nRectangle area: 24\n\nLine-by-line explanation:\nThe preprocessor supplies the declaration of printf. The compiler checks the declarations, the multiplication expression, and the printf call. The linker supplies the implementation of printf from the C standard library. At runtime the operating system starts main, width * height evaluates to 24, printf writes the line, and return 0 reports success. If the program printed a wrong number, the build would still have succeeded, which would make it a logical error rather than a compiler error.",
+      "filename": "main.c",
+      "id": "82678f3a-64c1-48bc-8a74-6ee1383fb84c",
+      "language": "c",
+      "lesson_id": "6b35f51a-9b70-46ac-b618-e4707b91be37",
+      "position": 1,
+      "title": "Compilation & Execution — complete example"
+    }
+  ],
+  "content_en": "Introduction\nCompilation turns your readable C source into an executable program. The process has several conceptual stages, and understanding them makes compiler messages much less mysterious. In this lesson you will build with C11 and strict warnings on Windows, macOS, and Linux, run the result, and interpret the most common diagnostics.\n\nLearning objectives\n- Describe preprocessing, compilation, assembly, and linking.\n- Compile a C11 program with -Wall -Wextra -Wpedantic on three operating systems.\n- Run an executable and inspect its exit status.\n- Distinguish compiler errors, linker errors, warnings, and logical errors.\n\nPrerequisites\nLessons 01–07 and a working GCC or Clang installation from Module 2.\n\nDetailed theory\nThe preprocessor handles lines that begin with #. It expands #include directives, substitutes macros, and evaluates conditional compilation. The compiler then parses the resulting translation unit, checks syntax and types, and produces assembly or object code. The assembler turns that into machine-code object files. The linker combines your object file with library object code and startup code to produce the final executable. A single gcc or clang command normally performs all of these stages.\n\nUse explicit options while learning. -std=c11 selects the C11 standard. -Wall enables a broad set of warnings. -Wextra adds more warnings. -Wpedantic warns about language extensions that are not standard C. -o names the output file.\n\nWindows: install MSYS2, open the UCRT64 terminal, then run pacman -S mingw-w64-ucrt-x86_64-gcc. The same gcc and clang commands work in PowerShell, Command Prompt, and the MSYS2 shell; type hello.exe or .\\hello.exe to run the program.\n\nmacOS: install the Apple Command Line Tools with xcode-select --install. Both clang and gcc are available, and ./hello runs the executable.\n\nLinux: install a compiler with sudo apt install build-essential (Debian/Ubuntu) or sudo dnf install gcc (Fedora). Use clang instead of gcc when you prefer Clang; the warning flags are the same.\n\nThe shell runs the executable you produced, not the source file. On macOS and Linux, ./hello means run hello from the current directory. On Windows, hello.exe or .\\hello.exe is typical. After the program ends, the shell can report its exit status. In a POSIX shell, echo $? shows the status of the previous command. A status of 0 means success by convention.\n\nA compiler error means translation could not produce a valid program. A warning means the compiler found something suspicious but could still produce an executable. A linker error occurs after compilation when a referenced symbol has no definition. A runtime error occurs while the program runs, for example a division by zero. A logical error is worse in a different way: the program compiles, links, and runs, but produces the wrong answer. Tests and careful reasoning are required to catch logical errors.\n\nRead diagnostics from the first reported line. Fix one issue, rebuild, and read again. Chasing later messages before resolving the first one often wastes time because one syntax mistake can produce a cascade of misleading diagnostics.\n\nVisual explanation\nhello.c\n   | preprocessor: includes, macros\n   v\ntranslation unit\n   | compiler: syntax and types\n   v\nassembly / object code\n   | assembler + linker + libraries\n   v\nhello (or hello.exe)\n   | operating system starts main\n   v\nprogram output + exit status\n\nKey definitions\n- Preprocessing: expanding directives and macros before compilation.\n- Translation unit: the source file after preprocessing, as seen by the compiler.\n- Object code: machine-oriented code that is not yet a complete executable.\n- Linking: combining object code and libraries into an executable.\n- Exit status: the integer value returned by main to the operating system.\n- Diagnostic: a compiler or linker message describing a problem.\n\nSyntax example\n```c\n# macOS: install the compiler once\nxcode-select --install\nclang -std=c11 -Wall -Wextra -Wpedantic hello.c -o hello\n./hello\n\n# Linux (Debian/Ubuntu): install the compiler once\nsudo apt install build-essential\ngcc -std=c11 -Wall -Wextra -Wpedantic hello.c -o hello\n./hello\n\n# Windows: install MSYS2 UCRT64, then build\ngcc -std=c11 -Wall -Wextra -Wpedantic hello.c -o hello.exe\nhello.exe\n\n# Windows PowerShell uses the same build command\n.\\hello.exe\n```\n\nComplete C program — a build-and-run test program\n```c\n#include <stdio.h>\n\nint main(void) {\n    int width = 6;\n    int height = 4;\n    printf(\"Rectangle area: %d\\n\", width * height);\n    return 0;\n}\n```\n\nExpected output\n```text\nRectangle area: 24\n```\n\nLine-by-line explanation\nThe preprocessor supplies the declaration of printf. The compiler checks the declarations, the multiplication expression, and the printf call. The linker supplies the implementation of printf from the C standard library. At runtime the operating system starts main, width * height evaluates to 24, printf writes the line, and return 0 reports success. If the program printed a wrong number, the build would still have succeeded, which would make it a logical error rather than a compiler error.\n\nCommon mistakes\n- Typing gcc hello.c -o hello and then running hello.c instead of ./hello.\n- Compiling an old file because the terminal is in the wrong directory.\n- Ignoring warnings that identify a format-specifier mismatch.\n- Assuming a successful compile proves the output is correct.\n- Trying to run an executable after a linker error produced no new executable.\n\nPractice exercises\n1. Compile the example with all three warning flags, run it, and report the exit status.\n   Solution:\n```c\ngcc -std=c11 -Wall -Wextra -Wpedantic build.c -o build\n./build\necho $?\n```\n   Why it works: The program prints the area and returns 0, so the shell reports 0.\n\n2. Change width to 7 and height to 3, predict the output, and rebuild.\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    int width = 7;\n    int height = 3;\n    printf(\"Rectangle area: %d\\n\", width * height);\n    return 0;\n}\n```\n   Why it works: The multiplication now evaluates to 21, so the output is Rectangle area: 21.\n\n3. Introduce an unused variable, compile with -Wall -Wextra, and explain the warning.\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    int unused = 5;\n    printf(\"Warnings are useful.\\n\");\n    return 0;\n}\n```\n   Why it works: The compiler warns that unused is set but not used, which often reveals leftover or misspelled code.\n\n4. Remove a semicolon from the printf statement and classify the resulting problem.\n   Solution:\n```c\nprintf(\"Rectangle area: %d\\n\", width * height);\n```\n   Why it works: The missing semicolon is a compile-time syntax error; the compiler stops before producing a reliable executable.\n\nSummary\nA C build moves from source through preprocessing, compilation, assembly, and linking to an executable. Use -std=c11 -Wall -Wextra -Wpedantic, run the produced file, and separate compiler, linker, runtime, and logical errors.\n\nNext lesson\nLesson 09 collects the most common beginner mistakes and shows how to diagnose each one.\n",
+  "content_file": "lessons/03-compilation-and-execution.json",
+  "content_mm": "C build သည် preprocessing၊ compilation၊ assembly နှင့် linking အဆင့်များဖြင့် source ကို executable အဖြစ် ပြောင်းသည်။ `-std=c11` သည် C11 standard ကို ရွေးပြီး `-Wall -Wextra -Wpedantic` သည် warning များကို ဖွင့်ပေးသည်။ `-o hello` သည် output အမည်ကို သတ်မှတ်သည်။ macOS/Linux တွင် `./hello` ဖြင့် run ပြီး Windows တွင် `hello.exe` ဖြစ်နိုင်သည်။ Compiler error သည် ဘာသာပြန်ခြင်း မအောင်မြင်ခြင်း၊ linker error သည် symbol definition မတွေ့ခြင်း၊ logical error သည် run ဖြစ်သော်လည်း ရလဒ်မှားခြင်း ဖြစ်သည်။ ပထမဆုံး diagnostic ကို အရင်ဖတ်ပါ။ C keyword များနှင့် command များကို မပြောင်းလဲပါ။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "Compilation turns your readable C source into an executable program. The process has several conceptual stages, and understanding them makes compiler messages much less mysterious. In this lesson you will build with C11 and strict warnings ",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "6b35f51a-9b70-46ac-b618-e4707b91be37",
+  "module_id": "b8f6bc69-e005-4618-bcce-e97bb4e91c43",
+  "order_index": 8,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Read each answer explanation, revisit the relevant section, and compile the example again before retrying.",
+    "id": "03349b45-d777-447c-867b-2a1a6cc8461b",
+    "questions": [
+      {
+        "explanation": "The -std option selects the language standard used by the compiler.",
+        "id": "fe5f2abe-003c-4148-8946-9ee5baf70dc4",
+        "options": [
+          "-std=c11",
+          "-o",
+          "-Wall",
+          "-Wpedantic"
+        ],
+        "position": 1,
+        "prompt": "Which flag selects the C11 language standard?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The source file comes before -o, and the desired output name follows -o.",
+        "id": "856bdafc-1a15-493f-91db-c8823d3f09f3",
+        "options": [
+          "clang -std=c11 -Wall -Wextra -Wpedantic hello.c -o hello",
+          "clang hello.c --execute",
+          "run hello.c",
+          "clang -o hello.c hello"
+        ],
+        "position": 2,
+        "prompt": "Which command compiles hello.c into an executable named hello on macOS or Linux?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Linker errors occur when a symbol is used but no definition or required library is supplied.",
+        "id": "5345d3de-42d1-4b83-b34e-5fcbd5eef4b6",
+        "options": [
+          "The linker cannot find a referenced definition",
+          "The source file has a comment",
+          "The program printed too much",
+          "The terminal is too small"
+        ],
+        "position": 3,
+        "prompt": "What usually causes an undefined reference error?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Logical errors can survive compilation and warnings; tests are still required.",
+        "id": "2f9ac9d7-42a6-45eb-b362-bc07f63b19ec",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 4,
+        "prompt": "True or false: a program that compiles without warnings is guaranteed to produce the correct answer.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "The argument after -o is the path or name of the produced file.",
+        "id": "92aa21a6-f621-4d72-a273-d9cd715d08a9",
+        "options": [
+          "Names the output executable",
+          "Turns off all warnings",
+          "Runs the program",
+          "Selects the C standard"
+        ],
+        "position": 5,
+        "prompt": "What does the -o option do?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Module 3 review: Compilation & Execution"
+  },
+  "slug": "03-compilation-and-execution",
+  "syntax_reference_ids": [],
+  "title": "Compilation & Execution",
+  "translation": {
+    "english_available": true,
+    "english_length": 7062,
+    "myanmar_available": true,
+    "myanmar_length": 580
+  }
+}

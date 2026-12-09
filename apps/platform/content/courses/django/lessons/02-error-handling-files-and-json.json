@@ -1,0 +1,197 @@
+{
+  "code_examples": [
+    {
+      "code": "def parse_score(raw: str) -> int:\n    score = int(raw)\n    if not 0 <= score <= 100:\n        raise ValueError(\"score out of range\")\n    return score\n\ntry:\n    print(parse_score(\"82\"))\nexcept ValueError:\n    print(\"Please enter a score from 0 to 100\")",
+      "description": "Expected output: 82\n\nA Django form can show a friendly validation error while logging no sensitive input.",
+      "filename": "lesson-05.py",
+      "id": "3f6a636a-60ba-405d-bf6d-45749f5fedf9",
+      "language": "python",
+      "lesson_id": "6f00ddfc-6d79-43a0-a78b-79d09c2530aa",
+      "position": 1,
+      "title": "Handle invalid student scores"
+    },
+    {
+      "code": "class InvalidStudentError(ValueError):\n    pass\n\ndef require_name(name: str) -> str:\n    if not name.strip():\n        raise InvalidStudentError(\"name is required\")\n    return name.strip()\n\nprint(require_name(\" Aye \"))",
+      "description": "Expected output: Aye\n\nServices can translate this exception into a form error without exposing a traceback.",
+      "filename": "lesson-05.py",
+      "id": "9160795a-9573-4e05-a11d-4d0ed39e5784",
+      "language": "python",
+      "lesson_id": "6f00ddfc-6d79-43a0-a78b-79d09c2530aa",
+      "position": 2,
+      "title": "Custom validation exception"
+    },
+    {
+      "code": "from pathlib import Path\n\npath = Path(\"notes.txt\")\npath.write_text(\"Python\\nDjango\\n\", encoding=\"utf-8\")\nwith path.open(encoding=\"utf-8\") as handle:\n    lines = [line.strip() for line in handle]\nprint(lines)",
+      "description": "Expected output: ['Python', 'Django']\n\nUse a configured storage service for uploads; do not expose arbitrary local paths in a web request.",
+      "filename": "lesson-05.py",
+      "id": "9407cde4-6b1d-4e9c-b437-f2ed37204679",
+      "language": "python",
+      "lesson_id": "6f00ddfc-6d79-43a0-a78b-79d09c2530aa",
+      "position": 3,
+      "title": "Read a text file safely"
+    },
+    {
+      "code": "import json\nfrom pathlib import Path\n\nrecords = [{\"id\": 1, \"name\": \"Aye\", \"score\": 88}]\nPath(\"students.json\").write_text(\n    json.dumps(records, ensure_ascii=False, indent=2), encoding=\"utf-8\"\n)\nprint(\"saved\", len(records))",
+      "description": "Expected output: saved 1\n\nThis is suitable for a small CLI exercise, not concurrent production enrollment storage.",
+      "filename": "lesson-05.py",
+      "id": "c570f104-f81d-4112-9be2-68c794ffbef4",
+      "language": "python",
+      "lesson_id": "6f00ddfc-6d79-43a0-a78b-79d09c2530aa",
+      "position": 4,
+      "title": "Save student data as JSON"
+    },
+    {
+      "code": "import json\nfrom pathlib import Path\n\ndata = json.loads(Path(\"students.json\").read_text(encoding=\"utf-8\"))\nvalid = [row for row in data if isinstance(row.get(\"score\"), int)]\nprint(valid[0][\"name\"])",
+      "description": "Expected output: Aye\n\nNever trust a JSON file as validated just because it parsed successfully.",
+      "filename": "lesson-05.py",
+      "id": "ae971d64-1653-4397-b763-516eb99e6680",
+      "language": "python",
+      "lesson_id": "6f00ddfc-6d79-43a0-a78b-79d09c2530aa",
+      "position": 5,
+      "title": "Load and validate student data"
+    }
+  ],
+  "content_en": "# Error Handling, Files and JSON\n\nIntroduction\nHandle failures deliberately and use files or JSON as a safe learning boundary without confusing them with production database storage.\n\nLearning objectives\n- Explain specific exceptions, context managers, pathlib, JSON, safe paths, and logging in your own words.\n- Build and inspect five executable Python examples.\n- Identify how the concept becomes a safe Django boundary.\n\nPrerequisites\nBasic Python syntax, a terminal, and the completed previous lesson. Run examples in an isolated temporary project; never execute learner code inside the live Learn-Coding application.\n\nDetailed theory\nExceptions communicate that an operation could not complete normally. Catch the narrowest expected exception, recover or translate it at the correct boundary, and preserve useful context through logging or exception chaining. Context managers close files even when code fails. pathlib makes path operations explicit. JSON is excellent for a small learning project and interchange, but concurrent production writes, indexing, and transactions belong in a database. Never allow unvalidated user input to choose arbitrary filesystem paths.\n\nCore concepts\nspecific exceptions, context managers, pathlib, JSON, safe paths, and logging. Values cross trust boundaries only after validation. Keep domain decisions in Python code and keep framework adapters thin.\n\nSyntax and usage\n```python\ntry:\n    value = operation()\nexcept SpecificError as exc:\n    recover(exc)\nelse:\n    use(value)\nfinally:\n    cleanup()\n\nwith path.open(encoding=\"utf-8\") as handle:\n    text = handle.read()\n```\n\nCode examples\n### Example 1: Handle invalid student scores\n\n\"\n            f\"Introduction\nHandle invalid student scores demonstrates one focused specific exceptions, context managers, pathlib, JSON, safe paths, and logging idea.\n\n\"\n            f\"Input\nThe input string is converted and checked.\n\n\"\n            f\"Code\n```python\ndef parse_score(raw: str) -> int:\n    score = int(raw)\n    if not 0 <= score <= 100:\n        raise ValueError(\"score out of range\")\n    return score\n\ntry:\n    print(parse_score(\"82\"))\nexcept ValueError:\n    print(\"Please enter a score from 0 to 100\")\n```\n\n\"\n            f\"Expected output\n82\n\n\"\n            f\"Line-by-line explanation\nValueError covers both non-numeric input and an out-of-range score in this boundary. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nCatching Exception and silently ignoring it.; Using a user-provided path without resolving it under an allowed directory.\n\n\"\n            f\"Real-world relevance\nA Django form can show a friendly validation error while logging no sensitive input.\n### Example 2: Custom validation exception\n\n\"\n            f\"Introduction\nCustom validation exception demonstrates one focused specific exceptions, context managers, pathlib, JSON, safe paths, and logging idea.\n\n\"\n            f\"Input\nThe input has surrounding spaces.\n\n\"\n            f\"Code\n```python\nclass InvalidStudentError(ValueError):\n    pass\n\ndef require_name(name: str) -> str:\n    if not name.strip():\n        raise InvalidStudentError(\"name is required\")\n    return name.strip()\n\nprint(require_name(\" Aye \"))\n```\n\n\"\n            f\"Expected output\nAye\n\n\"\n            f\"Line-by-line explanation\nA domain-specific exception distinguishes invalid student data from unrelated failures. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nCatching Exception and silently ignoring it.; Using a user-provided path without resolving it under an allowed directory.\n\n\"\n            f\"Real-world relevance\nServices can translate this exception into a form error without exposing a traceback.\n### Example 3: Read a text file safely\n\n\"\n            f\"Introduction\nRead a text file safely demonstrates one focused specific exceptions, context managers, pathlib, JSON, safe paths, and logging idea.\n\n\"\n            f\"Input\nThe example creates notes.txt in an isolated working directory.\n\n\"\n            f\"Code\n```python\nfrom pathlib import Path\n\npath = Path(\"notes.txt\")\npath.write_text(\"Python\\nDjango\\n\", encoding=\"utf-8\")\nwith path.open(encoding=\"utf-8\") as handle:\n    lines = [line.strip() for line in handle]\nprint(lines)\n```\n\n\"\n            f\"Expected output\n['Python', 'Django']\n\n\"\n            f\"Line-by-line explanation\nwith closes the handle and encoding makes the text interpretation explicit. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nCatching Exception and silently ignoring it.; Using a user-provided path without resolving it under an allowed directory.\n\n\"\n            f\"Real-world relevance\nUse a configured storage service for uploads; do not expose arbitrary local paths in a web request.\n### Example 4: Save student data as JSON\n\n\"\n            f\"Introduction\nSave student data as JSON demonstrates one focused specific exceptions, context managers, pathlib, JSON, safe paths, and logging idea.\n\n\"\n            f\"Input\nrecords is a list of JSON-compatible dictionaries.\n\n\"\n            f\"Code\n```python\nimport json\nfrom pathlib import Path\n\nrecords = [{\"id\": 1, \"name\": \"Aye\", \"score\": 88}]\nPath(\"students.json\").write_text(\n    json.dumps(records, ensure_ascii=False, indent=2), encoding=\"utf-8\"\n)\nprint(\"saved\", len(records))\n```\n\n\"\n            f\"Expected output\nsaved 1\n\n\"\n            f\"Line-by-line explanation\njson.dumps serializes Python data and UTF-8 stores readable text. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nCatching Exception and silently ignoring it.; Using a user-provided path without resolving it under an allowed directory.\n\n\"\n            f\"Real-world relevance\nThis is suitable for a small CLI exercise, not concurrent production enrollment storage.\n### Example 5: Load and validate student data\n\n\"\n            f\"Introduction\nLoad and validate student data demonstrates one focused specific exceptions, context managers, pathlib, JSON, safe paths, and logging idea.\n\n\"\n            f\"Input\nstudents.json contains a JSON array with score fields.\n\n\"\n            f\"Code\n```python\nimport json\nfrom pathlib import Path\n\ndata = json.loads(Path(\"students.json\").read_text(encoding=\"utf-8\"))\nvalid = [row for row in data if isinstance(row.get(\"score\"), int)]\nprint(valid[0][\"name\"])\n```\n\n\"\n            f\"Expected output\nAye\n\n\"\n            f\"Line-by-line explanation\nLoading is followed by shape validation before the value is used. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nCatching Exception and silently ignoring it.; Using a user-provided path without resolving it under an allowed directory.\n\n\"\n            f\"Real-world relevance\nNever trust a JSON file as validated just because it parsed successfully.\n\nCommon mistakes\n- Catching Exception and silently ignoring it.\n- Using a user-provided path without resolving it under an allowed directory.\n- Writing JSON without encoding or atomic replacement considerations.\n- Returning internal exception details to a student or browser.\n\nBest practices\nCatch specific errors, log safe context, use UTF-8, use with blocks, validate paths, and separate educational JSON storage from database-backed production data.\n\nPractical exercises\n1. Validate integer input and report a friendly error.\n2. Handle a missing file without swallowing unrelated errors.\n3. Create a custom InvalidStudentError.\n4. Save student records to JSON with UTF-8.\n5. Load, validate, and reject malformed records.\n6. Add a safe allowed-directory path check.\n\nHomework\nJSON-Based Student Record Management: create add/list/search/update operations, use pathlib and context managers, validate every loaded record, and document why a database is needed for concurrent production writes.\n\nKnowledge quiz\nAnswer the lesson quiz after running the examples. Explain the reason for each answer instead of memorizing a keyword.\n\nLesson summary\nReliable Python programs distinguish expected invalid input from unexpected failures and treat files as an explicit trust boundary.\n\nFurther learning\nRead the official Python documentation for the relevant language feature and the Django documentation for the integration boundary. Continue with the next lesson only after the exercises and tests pass.",
+  "content_file": "lessons/02-error-handling-files-and-json.json",
+  "content_mm": "# Error Handling, Files and JSON\n\nမိတ်ဆက်\nHandle failures deliberately and use files or JSON as a safe learning boundary without confusing them with production database storage. ကို Python နှင့် Django ဆက်စပ်အသုံးပြုနိုင်အောင် လေ့လာမည်။\n\nသင်ယူပြီးနောက် လုပ်နိုင်ရမည့်အရာများ\n- specific exceptions, context managers, pathlib, JSON, safe paths, and logging ကို ကိုယ်ပိုင်စကားဖြင့် ရှင်းပြနိုင်ရန်။\n- Python example ငါးခုကို isolated environment တွင် run/test လုပ်နိုင်ရန်။\n- Concept ကို Django boundary အဖြစ် လုံခြုံစွာ ချိတ်ဆက်နိုင်ရန်။\n\nလိုအပ်ချက်\nPython syntax အခြေခံ၊ terminal အသုံးပြုနိုင်မှုနှင့် ယခင် lesson ပြီးမြောက်မှု လိုအပ်သည်။ Example များကို temporary project ထဲတွင်သာ run ပါ။ Live Learn-Coding application ထဲတွင် learner code မ run ပါနှင့်။\n\nအသေးစိတ်သီအိုရီ\nException သည် operation တစ်ခု ပုံမှန်မပြီးဆုံးနိုင်ကြောင်း ဖော်ပြသည်။ မျှော်လင့်ထားသော exception ကိုသာ ကျဉ်းမြောင်းစွာ catch လုပ်ပြီး သင့်တော်သော boundary တွင် recover သို့မဟုတ် translate လုပ်ပါ။ Context manager သည် error ဖြစ်သော်လည်း file ကို ပိတ်ပေးသည်။ pathlib သည် path operation ကို ရှင်းလင်းစေသည်။ JSON သည် learning project နှင့် သေးငယ်သော interchange အတွက် သင့်တော်သော်လည်း production concurrent write၊ index နှင့် transaction အတွက် database လိုသည်။ User input ဖြင့် arbitrary path ကို မရွေးစေပါနှင့်။\n\nအဓိကအယူအဆများ\nspecific exceptions, context managers, pathlib, JSON, safe paths, and logging ကို နားလည်ပြီး user input သို့မဟုတ် file data များကို trust boundary တွင် validate လုပ်ပါ။ Business rule များကို Python code ထဲတွင်ထားပြီး framework adapter ကို သေးငယ်စွာထားပါ။\n\nSyntax နှင့် အသုံးပြုပုံ\n```python\ntry:\n    value = operation()\nexcept SpecificError as exc:\n    recover(exc)\nelse:\n    use(value)\nfinally:\n    cleanup()\n\nwith path.open(encoding=\"utf-8\") as handle:\n    text = handle.read()\n```\n\nCode ဥပမာများ\n### ဥပမာ 1: Handle invalid student scores\n\n\"\n            f\"မိတ်ဆက်\nString score ကို integer ပြောင်းပြီး 0–100 အတွင်း စစ်သည်။\n\n\"\n            f\"Input\nThe input string is converted and checked.\n\n\"\n            f\"Code\n```python\ndef parse_score(raw: str) -> int:\n    score = int(raw)\n    if not 0 <= score <= 100:\n        raise ValueError(\"score out of range\")\n    return score\n\ntry:\n    print(parse_score(\"82\"))\nexcept ValueError:\n    print(\"Please enter a score from 0 to 100\")\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\n82\n\n\"\n            f\"ရှင်းလင်းချက်\nString score ကို integer ပြောင်းပြီး 0–100 အတွင်း စစ်သည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nException အားလုံးကို catch လုပ်ပြီး တိတ်တဆိတ် လျစ်လျူရှုခြင်း။; User ပေးသော path ကို allowed directory အောက်ဟုတ်မဟုတ် မစစ်ဘဲ သုံးခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nDjango form သည် user ကို friendly validation error ပြနိုင်သည်.\n### ဥပမာ 2: Custom validation exception\n\n\"\n            f\"မိတ်ဆက်\nမမှန်ကန်သော student data အတွက် custom exception သတ်မှတ်ပြီး name ကို trim လုပ်သည်။\n\n\"\n            f\"Input\nThe input has surrounding spaces.\n\n\"\n            f\"Code\n```python\nclass InvalidStudentError(ValueError):\n    pass\n\ndef require_name(name: str) -> str:\n    if not name.strip():\n        raise InvalidStudentError(\"name is required\")\n    return name.strip()\n\nprint(require_name(\" Aye \"))\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\nAye\n\n\"\n            f\"ရှင်းလင်းချက်\nမမှန်ကန်သော student data အတွက် custom exception သတ်မှတ်ပြီး name ကို trim လုပ်သည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nException အားလုံးကို catch လုပ်ပြီး တိတ်တဆိတ် လျစ်လျူရှုခြင်း။; User ပေးသော path ကို allowed directory အောက်ဟုတ်မဟုတ် မစစ်ဘဲ သုံးခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nService သည် traceback မဖော်ပြဘဲ form error အဖြစ် ပြောင်းနိုင်သည်.\n### ဥပမာ 3: Read a text file safely\n\n\"\n            f\"မိတ်ဆက်\nIsolated folder ထဲတွင် UTF-8 text file ရေးပြီး with ဖြင့် ဖတ်သည်။\n\n\"\n            f\"Input\nThe example creates notes.txt in an isolated working directory.\n\n\"\n            f\"Code\n```python\nfrom pathlib import Path\n\npath = Path(\"notes.txt\")\npath.write_text(\"Python\\nDjango\\n\", encoding=\"utf-8\")\nwith path.open(encoding=\"utf-8\") as handle:\n    lines = [line.strip() for line in handle]\nprint(lines)\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\n['Python', 'Django']\n\n\"\n            f\"ရှင်းလင်းချက်\nIsolated folder ထဲတွင် UTF-8 text file ရေးပြီး with ဖြင့် ဖတ်သည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nException အားလုံးကို catch လုပ်ပြီး တိတ်တဆိတ် လျစ်လျူရှုခြင်း။; User ပေးသော path ကို allowed directory အောက်ဟုတ်မဟုတ် မစစ်ဘဲ သုံးခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nWeb upload အတွက် storage service သုံးပြီး arbitrary local path မပေးသင့်ပါ.\n### ဥပမာ 4: Save student data as JSON\n\n\"\n            f\"မိတ်ဆက်\nPython record များကို JSON string အဖြစ် serialize လုပ်ပြီး UTF-8 file ထဲ သိမ်းသည်။\n\n\"\n            f\"Input\nrecords is a list of JSON-compatible dictionaries.\n\n\"\n            f\"Code\n```python\nimport json\nfrom pathlib import Path\n\nrecords = [{\"id\": 1, \"name\": \"Aye\", \"score\": 88}]\nPath(\"students.json\").write_text(\n    json.dumps(records, ensure_ascii=False, indent=2), encoding=\"utf-8\"\n)\nprint(\"saved\", len(records))\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\nsaved 1\n\n\"\n            f\"ရှင်းလင်းချက်\nPython record များကို JSON string အဖြစ် serialize လုပ်ပြီး UTF-8 file ထဲ သိမ်းသည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nException အားလုံးကို catch လုပ်ပြီး တိတ်တဆိတ် လျစ်လျူရှုခြင်း။; User ပေးသော path ကို allowed directory အောက်ဟုတ်မဟုတ် မစစ်ဘဲ သုံးခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nသေးငယ်သော CLI အတွက် သင့်တော်သော်လည်း production enrollment database ကို အစားမထိုးပါ.\n### ဥပမာ 5: Load and validate student data\n\n\"\n            f\"မိတ်ဆက်\nJSON ဖတ်ပြီး data shape ကို validate လုပ်ကာ name ကို သုံးသည်။\n\n\"\n            f\"Input\nstudents.json contains a JSON array with score fields.\n\n\"\n            f\"Code\n```python\nimport json\nfrom pathlib import Path\n\ndata = json.loads(Path(\"students.json\").read_text(encoding=\"utf-8\"))\nvalid = [row for row in data if isinstance(row.get(\"score\"), int)]\nprint(valid[0][\"name\"])\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\nAye\n\n\"\n            f\"ရှင်းလင်းချက်\nJSON ဖတ်ပြီး data shape ကို validate လုပ်ကာ name ကို သုံးသည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nException အားလုံးကို catch လုပ်ပြီး တိတ်တဆိတ် လျစ်လျူရှုခြင်း။; User ပေးသော path ကို allowed directory အောက်ဟုတ်မဟုတ် မစစ်ဘဲ သုံးခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nParse အောင်မြင်ရုံဖြင့် data မှန်သည်ဟု မယူဆဘဲ shape စစ်ရသည်.\n\nတွေ့ရများသောအမှားများ\n- Exception အားလုံးကို catch လုပ်ပြီး တိတ်တဆိတ် လျစ်လျူရှုခြင်း။\n- User ပေးသော path ကို allowed directory အောက်ဟုတ်မဟုတ် မစစ်ဘဲ သုံးခြင်း။\n- Encoding နှင့် safe replacement မစဉ်းစားဘဲ JSON ရေးခြင်း။\n- အတွင်းပိုင်း error detail ကို student/browser သို့ ပြန်ပေးခြင်း။\n\nအကောင်းဆုံးနည်းလမ်းများ\nSpecific error ကိုသာ catch လုပ်ပါ၊ safe context ကို log လုပ်ပါ၊ UTF-8 သုံးပါ၊ with block သုံးပြီး path validate လုပ်ပါ။ JSON learning storage နှင့် production database ကို ခွဲခြားပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းများ\n၁။ Integer input ကို validate လုပ်ပြီး friendly error ပြပါ။\n၂။ Missing file ကို handle လုပ်ပြီး မဆိုင်သော error များကို မဖုံးကွယ်ပါနှင့်။\n၃။ InvalidStudentError custom exception တည်ဆောက်ပါ။\n၄။ Student record များကို UTF-8 JSON အဖြစ် သိမ်းပါ။\n၅။ Record များကို load/validate လုပ်ပြီး malformed data ကို ပယ်ချပါ။\n၆။ Allowed directory အောက် path ဟုတ်မဟုတ် စစ်ပါ။\n\nအိမ်စာ\nJSON-Based Student Record Management တည်ဆောက်ပါ။ add/list/search/update operation များ၊ pathlib၊ context manager နှင့် loaded record validation ပါစေ။ Concurrent production write အတွက် database လိုရခြင်းကို ရှင်းပြပါ။\n\nအသိပညာစစ်ဆေးမှု\nExample များကို run ပြီး lesson quiz ကို ဖြေပါ။ အဖြေကို မှတ်မိရုံမဟုတ်ဘဲ အကြောင်းရင်းကို ရှင်းပြပါ။\n\nLesson အနှစ်ချုပ်\nယုံကြည်စိတ်ချရသော Python program သည် မျှော်လင့်ထားသော invalid input နှင့် မမျှော်လင့်သော failure ကို ခွဲပြီး file ကို trust boundary အဖြစ် စီမံသည်။\n\nဆက်လက်လေ့လာရန်\nသက်ဆိုင်ရာ Python official documentation နှင့် Django integration documentation ကို project version နှင့် ကိုက်ညီအောင် ဖတ်ပါ။ Exercise နှင့် test များ အောင်မြင်ပြီးမှ နောက် lesson သို့ ဆက်ပါ။",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "Handle failures deliberately and use files or JSON as a safe learning boundary without confusing them with production database storage.",
+  "duration_minutes": 60,
+  "exercises": [
+    {
+      "description_en": "1. Validate integer input and report a friendly error.\n2. Handle a missing file without swallowing unrelated errors.\n3. Create a custom InvalidStudentError.\n4. Save student records to JSON with UTF-8.\n5. Load, validate, and reject malformed records.\n6. Add a safe allowed-directory path check.",
+      "description_mm": "၁။ Integer input ကို validate လုပ်ပြီး friendly error ပြပါ။\n၂။ Missing file ကို handle လုပ်ပြီး မဆိုင်သော error များကို မဖုံးကွယ်ပါနှင့်။\n၃။ InvalidStudentError custom exception တည်ဆောက်ပါ။\n၄။ Student record များကို UTF-8 JSON အဖြစ် သိမ်းပါ။\n၅။ Record များကို load/validate လုပ်ပြီး malformed data ကို ပယ်ချပါ။\n၆။ Allowed directory အောက် path ဟုတ်မဟုတ် စစ်ပါ။",
+      "difficulty": "intermediate",
+      "id": "417cd423-400a-4fd5-8b48-41cd791d20c0",
+      "language": "python",
+      "lesson_id": "6f00ddfc-6d79-43a0-a78b-79d09c2530aa",
+      "slug": "django-python-foundations-5-practice",
+      "starter_code": "# Implement the exercise in an isolated project.\n",
+      "tests": [],
+      "title": "Error Handling, Files and JSON practice"
+    }
+  ],
+  "id": "6f00ddfc-6d79-43a0-a78b-79d09c2530aa",
+  "module_id": "1378d755-6f72-492b-aaaa-f857a26e1ea6",
+  "order_index": 5,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the examples and explain each boundary before retrying.",
+    "id": "89a62e1e-ffb3-404f-ba80-64bb35612766",
+    "questions": [
+      {
+        "explanation": "int() raises ValueError for invalid numeric text.",
+        "id": "d9b43d6b-92c3-4b85-b78f-a8581a2c6568",
+        "options": [
+          "ValueError",
+          "KeyError",
+          "IndexError",
+          "FileExistsError"
+        ],
+        "position": 1,
+        "prompt": "Which exception should be caught when int('x') fails?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Context managers perform cleanup.",
+        "id": "36234277-199c-4d4d-8cb5-2c901b0af76d",
+        "options": [
+          "It closes the file reliably",
+          "It encrypts every line",
+          "It creates a database",
+          "It skips validation"
+        ],
+        "position": 2,
+        "prompt": "Why use a with block for a file?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Parsing proves syntax, not domain shape or authorization.",
+        "id": "6f070729-8b6e-48ea-8526-8240bf745e70",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: parsing JSON proves every record is valid for the domain.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "pathlib models and manipulates paths.",
+        "id": "c603bf3d-0962-4c00-a9e6-d51811aa4830",
+        "options": [
+          "Explicit filesystem path operations",
+          "A template engine",
+          "A quiz answer key",
+          "A password hash"
+        ],
+        "position": 4,
+        "prompt": "What does pathlib provide?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Unexpected errors need visibility and safe handling.",
+        "id": "bd389e5b-f34e-4ea7-9cd2-27ef65b5414d",
+        "options": [
+          "It hides bugs and loses useful context",
+          "It improves type checking",
+          "It creates indexes",
+          "It validates all inputs"
+        ],
+        "position": 5,
+        "prompt": "Why avoid catching Exception silently?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "UTF-8 handles Burmese and other Unicode text.",
+        "id": "60510971-b596-4477-bfd9-d876b85d6922",
+        "options": [
+          "UTF-8",
+          "Unknown binary",
+          "ASCII only",
+          "Random"
+        ],
+        "position": 6,
+        "prompt": "Which encoding is a good default for text examples?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Callers can handle the domain boundary intentionally.",
+        "id": "507413cb-3d7d-472d-8853-83b6c8d8a983",
+        "options": [
+          "Naming a domain-specific failure",
+          "Skipping every test",
+          "Making paths public",
+          "Replacing JSON"
+        ],
+        "position": 7,
+        "prompt": "What is a custom exception useful for?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Production persistence has operational requirements beyond serialization.",
+        "id": "15af11d2-5232-4945-89a8-030511eaf827",
+        "options": [
+          "Concurrency, indexing, and transactions need stronger storage",
+          "JSON cannot contain text",
+          "Python cannot read JSON",
+          "Files are always encrypted"
+        ],
+        "position": 8,
+        "prompt": "Why is a JSON file not a full production database replacement?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Error Handling, Files and JSON knowledge check"
+  },
+  "slug": "02-error-handling-files-and-json",
+  "syntax_reference_ids": [],
+  "title": "Error Handling, Files and JSON",
+  "translation": {
+    "english_available": true,
+    "english_length": 8702,
+    "myanmar_available": true,
+    "myanmar_length": 8396
+  }
+}

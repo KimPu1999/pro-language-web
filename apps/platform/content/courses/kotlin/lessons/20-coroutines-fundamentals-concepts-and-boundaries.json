@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "suspend fun loadTitle(): String = coroutineScope {\n    withContext(Dispatchers.IO) { \"Loaded safely\" }\n}",
+      "description": "Read-only Kotlin example with placeholders. The Academy does not execute code on its host.",
+      "filename": "Main.kt",
+      "id": "f8d2511f-a3bc-4a06-8159-a3223f79a58c",
+      "language": "kotlin",
+      "lesson_id": "857bef4d-b5ad-42da-b1c1-3043e9a0715b",
+      "position": 1,
+      "title": "Coroutines Fundamentals: Concepts and boundaries — kotlin example"
+    },
+    {
+      "code": "format -> test -> inspect dependencies -> review privacy -> document rollback",
+      "description": "Read-only Kotlin example with placeholders. The Academy does not execute code on its host.",
+      "filename": "review-checklist.txt",
+      "id": "4802af1b-6ec3-4311-b770-a0e4fc22c568",
+      "language": "text",
+      "lesson_id": "857bef4d-b5ad-42da-b1c1-3043e9a0715b",
+      "position": 2,
+      "title": "Coroutines Fundamentals: Concepts and boundaries — text example"
+    }
+  ],
+  "content_en": "Introduction\nCoroutines Fundamentals: Concepts and boundaries develops the Kotlin, JVM, Android, or multiplatform concepts behind coroutines fundamentals using Kotlin's type system and a review-first workflow.\n\nLearning objectives\n- Explain the Kotlin, JVM, Android, or multiplatform boundary involved.\n- Implement a focused feature with explicit state, lifecycle, errors, and tests.\n- Identify dependency, nullability, concurrency, privacy, performance, and release risks.\n\nPrerequisites\nComplete Module 1 and the earlier Kotlin lessons. Use an isolated Gradle project with placeholder data and a declared toolchain.\n\nCore model\ninput/state -> typed Kotlin boundary -> lifecycle or runtime -> test evidence -> artifact/release\n\nDetailed theory\nKotlin's null safety, immutable values, extension APIs, coroutines, and Java interoperability support maintainable applications when lifecycle and ownership are explicit. Android adds Activity and Compose lifecycles, permissions, storage, network, and process boundaries. A successful build or preview proves only the configured path; test failure, offline, rotation, cancellation, and permission states separately.\n\nStep-by-step workflow\n1. Confirm the Kotlin, JDK, Gradle, Android SDK, target device, and dependency versions.\n2. Read the smallest relevant state holder, composable, repository, or test before changing behavior.\n3. Implement one focused change with explicit null, lifecycle, cancellation, and error handling.\n4. Run formatting, unit tests, instrumentation or UI checks where applicable, and inspect dependencies.\n5. Record privacy impact, permissions, observability, compatibility, rollback, and release evidence.\n\nCode example\n```kotlin\nsuspend fun loadTitle(): String = coroutineScope {\n    withContext(Dispatchers.IO) { \"Loaded safely\" }\n}\n```\n\nExpected result\nYou should be able to explain the typed inputs, state transitions, lifecycle or runtime boundary, failure behavior, test evidence, and recovery path. The Academy displays Kotlin examples and does not execute untrusted code on its application host.\n\nTroubleshooting\nCheck `java -version`, `./gradlew --version`, dependency resolution, the first compiler error, lifecycle logs, coroutine cancellation, device state, and the smallest failing test. Preserve original error context before changing multiple components.\n\nSecurity considerations\nNever hardcode credentials, expose private user data, trust unvalidated network input, or request unnecessary Android permissions. Use encrypted or appropriately scoped storage, TLS, parameterized persistence, least privilege, redacted logs, dependency review, and secure release signing.\n\nPractice exercise\nDesign a small coroutines fundamentals feature with a state model, user flow, failure states, lifecycle or cancellation plan, test cases, privacy note, and rollback procedure. Use placeholder data only.\n\nCommon mistakes\n- Using incompatible Kotlin, JDK, Gradle, Android SDK, or library versions.\n- Leaking Activity/context references, launching work without cancellation, or ignoring configuration changes.\n- Putting business logic directly in UI code or hiding errors behind broad catches.\n- Committing signing keys, API credentials, personal data, or generated private artifacts.\n\nBest practices\nPrefer val and immutable state, unidirectional data flow, lifecycle-aware collection, structured concurrency, small composables, repository boundaries, deterministic tests, dependency pinning, and documented ownership.\n\nSummary\nYou can now apply concepts and boundaries to coroutines fundamentals as a typed, lifecycle-aware, secure, and testable Kotlin workflow.\n",
+  "content_file": "lessons/20-coroutines-fundamentals-concepts-and-boundaries.json",
+  "content_mm": "Coroutines Fundamentals: Concepts and boundaries ကို Kotlin/Android project နှင့်အတူ လေ့လာနိုင်ပါသည်။ the Kotlin, JVM, Android, or multiplatform concepts behind coroutines fundamentals ကို state၊ lifecycle၊ coroutine၊ security၊ testing နှင့် release boundary များဖြင့် နားလည်ပါမည်။ Platform သည် untrusted Kotlin code ကို မ run ပါ။",
+  "course_id": "31c8073f-2d3a-4a95-9fac-d6f403a8801e",
+  "course_slug": "kotlin",
+  "description": "the Kotlin, JVM, Android, or multiplatform concepts behind coroutines fundamentals",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "857bef4d-b5ad-42da-b1c1-3043e9a0715b",
+  "module_id": "57b7ef53-32af-493d-8f1d-e859d8a1c2a7",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Kotlin types, lifecycle, cancellation, privacy, testing, and release boundaries.",
+    "id": "5f39eb9f-f02f-4dbf-b0a3-8b714aa70fba",
+    "questions": [
+      {
+        "explanation": "Explicit ownership and lifecycle boundaries make Kotlin applications reviewable.",
+        "id": "5812aee4-f354-427d-ad6f-f0cb2d4888c7",
+        "options": [
+          "State, lifecycle, inputs, errors, tests, and privacy boundaries",
+          "Only the icon color",
+          "A signing key in source code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing concepts and boundaries?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A build proves compilation; lifecycle, privacy, device, and failure states need separate evidence.",
+        "id": "f6ff4215-0305-4218-9555-d33778dbe0ba",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful Android build proves that lifecycle, privacy, and offline behavior are correct.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Structured concurrency keeps work tied to an owner and makes cancellation visible.",
+        "id": "c5eccee8-baa4-4013-b359-664c2a59938b",
+        "options": [
+          "Use structured concurrency and cancellation",
+          "Launch unbounded work from global scope",
+          "Ignore failures"
+        ],
+        "position": 3,
+        "prompt": "Which practice is recommended for coroutine work?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Least privilege and secure data handling reduce mobile application risk.",
+        "id": "6c28dd3f-d209-45e1-a8ea-a6728b676363",
+        "options": [
+          "Request least privilege and protect sensitive data",
+          "Commit signing keys and API secrets",
+          "Request every permission by default"
+        ],
+        "position": 4,
+        "prompt": "Which Android security practice is appropriate?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Coroutines Fundamentals: Concepts and boundaries knowledge check"
+  },
+  "slug": "20-coroutines-fundamentals-concepts-and-boundaries",
+  "syntax_reference_ids": [],
+  "title": "Coroutines Fundamentals: Concepts and boundaries",
+  "translation": {
+    "english_available": true,
+    "english_length": 3636,
+    "myanmar_available": true,
+    "myanmar_length": 330
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "<link rel=\"stylesheet\" href=\"styles.css\">\n<h1 class=\"page-title\">A maintainable page</h1>",
+      "description": "The semantic markup rendered by the CSS preview.",
+      "filename": "index.html",
+      "id": "e3df58fc-f9a8-47fc-a9b6-1d8ef27c6cb0",
+      "language": "html",
+      "lesson_id": "cb5c2ff8-56b0-43cc-a797-48edb1c1c606",
+      "position": 1,
+      "title": "HTML and CSS Integration — HTML structure"
+    },
+    {
+      "code": ".page-title {\n  color: #264de4;\n  margin-block: 0 1rem;\n}",
+      "description": "The stylesheet applied inside the CSS preview.",
+      "filename": "styles.css",
+      "id": "43175d0c-8c8a-4bda-b77d-df8862a5349d",
+      "language": "css",
+      "lesson_id": "cb5c2ff8-56b0-43cc-a797-48edb1c1c606",
+      "position": 2,
+      "title": "HTML and CSS Integration — CSS stylesheet"
+    }
+  ],
+  "content_en": "Introduction\nHTML and CSS Integration introduces external, internal, and inline styles through a small, inspectable component.\n\nLearning objectives\n- Explain external, internal, and inline styles in your own words.\n- Write readable CSS using modern, maintainable patterns.\n- Preview the result and check keyboard accessibility.\n\nPrerequisites\nBasic HTML knowledge is helpful; no CSS experience is required.\n\nDetailed theory\nExternal stylesheets are the preferred default for maintainability and caching. Internal style blocks can be useful for a small document, while inline style is best reserved for carefully controlled one-off values. CSS rules are matched against the HTML document tree. The browser resolves the cascade, computes values, and paints the result. Prefer semantic HTML, external stylesheets, logical properties, and progressive enhancement.\n\nCSS syntax\n<link>; <style>; style=\"property: value\"\n\nHTML example\n```html\n<link rel=\"stylesheet\" href=\"styles.css\">\n<h1 class=\"page-title\">A maintainable page</h1>\n```\n\nCSS example\n```css\n.page-title {\n  color: #264de4;\n  margin-block: 0 1rem;\n}\n```\n\nBrowser preview\nThe CSS playground renders the HTML and CSS inside a sandboxed iframe. Scripts are disabled and the preview cannot access the parent application.\n\nLine-by-line explanation\nThe HTML supplies the content and class hooks. The selector identifies the intended element. Each declaration names one property and value; the browser applies the winning declarations after resolving the cascade. Layout and spacing should be tested at more than one viewport width.\n\nVisual explanation\nHTML document → selector matching → cascade and inheritance → computed style → layout → paint. Use developer tools to inspect each stage rather than guessing.\n\nCommon mistakes\n- Writing a selector that does not match the intended element.\n- Using fixed pixels everywhere instead of scalable units and constraints.\n- Removing focus outlines or relying on hover for an essential action.\n- Creating animation without a reduced-motion alternative.\n\nBest practices\nUse semantic HTML, keep selectors focused, prefer class and component-level styles, use custom properties for repeated tokens, use logical properties for international layouts, and test keyboard navigation and contrast.\n\nPractice exercises\n- Easy: reproduce the example and change one property.\n- Medium: add a second component state and explain the cascade.\n- Challenge: make the component responsive and add a visible focus state.\nHints: inspect the matched rules first; change one declaration at a time.\nGuided solution: start with semantic HTML, add the smallest selector, preview at narrow and wide widths, then add the accessibility check.\n\nSummary\nYou can now explain external, internal, and inline styles, write the matching CSS, preview it safely, and evaluate its responsive and accessible behavior.\n\nNext lesson\nContinue with the next lesson.\n\nMyanmar explanation\nExternal stylesheet သည် maintainable ဖြစ်၍ page များစွာတွင် ပြန်လည်အသုံးပြုနိုင်သည်။\n",
+  "content_file": "lessons/01-html-and-css-integration.json",
+  "content_mm": "HTML and CSS Integration ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nExternal stylesheet သည် maintainable ဖြစ်၍ page များစွာတွင် ပြန်လည်အသုံးပြုနိုင်သည်။",
+  "course_id": "322df06b-1cb9-4fae-b430-639cc1de6b23",
+  "course_slug": "css",
+  "description": "External stylesheets are the preferred default for maintainability and caching. Internal style blocks can be useful for a small document, while inline style is best reserved for carefully controlled one-off values.",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "cb5c2ff8-56b0-43cc-a797-48edb1c1c606",
+  "module_id": "835891ea-b285-4a22-98fe-6713e984f2e1",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanations and retry after studying missed concepts.",
+    "id": "c6590af8-f2c1-4a54-85b9-d2b649400e7c",
+    "questions": [
+      {
+        "explanation": "CSS is easier to maintain when its rules and layout choices have a clear purpose.",
+        "id": "18cb8c5d-eda3-464c-8810-a673c59d060a",
+        "options": [
+          "Use external, internal, and inline styles intentionally",
+          "Put every style inline",
+          "Ignore the cascade"
+        ],
+        "position": 1,
+        "prompt": "What is the main CSS idea in HTML and CSS Integration?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Visible focus is an important accessibility requirement.",
+        "id": "6359fec7-5b42-4efc-af3e-e99163c3ee20",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a keyboard user should be able to see focus on interactive controls.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Semantic structure and focused rules support maintainability and accessibility.",
+        "id": "b323897a-e089-41f1-a65a-8d003e3bf14c",
+        "options": [
+          "Use semantic HTML and focused CSS selectors",
+          "Remove focus outlines",
+          "Use fixed widths for every device"
+        ],
+        "position": 3,
+        "prompt": "Which pattern is recommended?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Users can request reduced motion, so non-essential motion should have a safe alternative.",
+        "id": "57c8ffae-b133-4f7e-bce9-847e28a38596",
+        "options": [
+          "Animations and transitions",
+          "Text content",
+          "HTML headings"
+        ],
+        "position": 4,
+        "prompt": "Which feature should respect reduced motion?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "HTML and CSS Integration knowledge check"
+  },
+  "slug": "01-html-and-css-integration",
+  "syntax_reference_ids": [],
+  "title": "HTML and CSS Integration",
+  "translation": {
+    "english_available": true,
+    "english_length": 3023,
+    "myanmar_available": true,
+    "myanmar_length": 155
+  }
+}

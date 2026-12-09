@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "const [count, setCount] = useState(0);\n<button onClick={() => setCount(value => value + 1)}>{count}</button>",
+      "description": "Safe React example for local study; the Academy does not evaluate arbitrary JSX/TSX.",
+      "filename": "tsx",
+      "id": "1d4ccd8d-c6f9-48cf-986b-ddb09cf63203",
+      "language": "tsx",
+      "lesson_id": "4b489863-9ff1-489e-a645-f387a56a795b",
+      "position": 1,
+      "title": "State with useState example"
+    },
+    {
+      "code": "Verify component state, accessibility, API authorization, privacy, performance, and rollback evidence.",
+      "description": "Safe React verification checklist.",
+      "filename": "verification.txt",
+      "id": "c56436a4-3309-4c5c-9bef-2fd25439dada",
+      "language": "text",
+      "lesson_id": "4b489863-9ff1-489e-a645-f387a56a795b",
+      "position": 2,
+      "title": "State with useState verification"
+    }
+  ],
+  "content_en": "Introduction\nState with useState introduces local state, event handlers, functional updates, and state ownership through a safe React UI workflow.\n\nLearning objectives\n- Explain local state, event handlers, functional updates, and state ownership and its role in a React application.\n- Use typed components, explicit state, accessible UI, and predictable data flow.\n- Separate browser interaction from server-side authorization and private data.\n\nPrerequisites\nComplete Module 1 lesson 5 first.\n\nReact architecture diagram\nroute -> component tree -> props/state -> event -> render -> API boundary -> server authorization\n\nDetailed theory\nuseState stores local interactive state. Updates schedule a render; they should be based on the previous value when updates may be batched. Keep state at the smallest component that owns the behavior and do not use UI state as authorization.\n\nJSX/TSX example (tsx)\nconst [count, setCount] = useState(0);\n<button onClick={() => setCount(value => value + 1)}>{count}</button>\n\nComponent structure\nAppShell -> DashboardPage -> CourseList -> CourseCard -> ResumeButton\n\nExpected UI output\nVerify semantic markup, keyboard interaction, loading/error/empty states, and responsive layout. Exact API data depends on the authenticated response and must be runtime-validated.\n\nStep-by-step implementation\n1. Define the component and prop contract.\n2. Keep state at the smallest owner that needs it.\n3. Render explicit loading, error, empty, and success states.\n4. Validate API data and keep protected decisions server-side.\n5. Run lint, typecheck, tests, and a production build.\n\nInteractive visualizer\nUse the React visualizer to step through component tree, props, state, effects, and rendering. It is a conceptual simulation and does not evaluate arbitrary student code.\n\nCommon errors\n- Mutating props or arrays instead of creating new state.\n- Using array index as a key for reordered data.\n- Missing effect dependencies or creating unnecessary effects.\n- Treating a hidden button or route guard as authorization.\n\nTroubleshooting\nCheck component props, state transitions, browser console, network response shape, effect dependencies, key stability, TypeScript errors, and the smallest reproducible component. Keep secrets out of public environment variables.\n\nBest practices\n- Prefer semantic HTML, typed props, small components, explicit states, stable keys, focused hooks, accessible labels, and measured memoization.\n- Use a server-authorized API, validate untrusted JSON, handle errors deliberately, and test user-visible behavior.\n\nSecurity considerations\nThe Academy playground uses predefined examples and simulated previews. It does not evaluate arbitrary JSX/TSX in the privileged platform context, expose cookies or internal APIs, or provide secrets. Frontend guards never replace server-side authorization.\n\nHands-on exercise\nBuild a daily-goal control with increment, decrement, and a bounded functional update.\n\nQuiz\nPrevious state ပေါ်မူတည်သော update တွင် ဘာသုံးသင့်သနည်း?\nOptions: Functional state updater | Direct mutation | A URL parameter\nCorrect answer: Functional state updater\nExplanation: Functional updates avoid stale values when updates are batched.\n\nMini project\nBuild an accessible typed course dashboard with a component tree, search control, local state, explicit data states, secure API boundary, and tests. Keep protected actions authorized by the server.\n\nSummary\nYou can now reason about local state, event handlers, functional updates, and state ownership using component, state, rendering, accessibility, and security boundaries.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nuseState သည် local interactive state သိမ်းပြီး update လုပ်သောအခါ component ပြန် render ဖြစ်သည်။ Authorization အဖြစ် UI state ကို မယုံပါနှင့်။\n",
+  "content_file": "lessons/01-state-with-usestate.json",
+  "content_mm": "State with useState\n\nuseState သည် local interactive state သိမ်းပြီး update လုပ်သောအခါ component ပြန် render ဖြစ်သည်။ Authorization အဖြစ် UI state ကို မယုံပါနှင့်။\n\nလေ့ကျင့်ခန်း\nBuild a daily-goal control with increment, decrement, and a bounded functional update.",
+  "course_id": "55eb6c6b-c09b-4179-8fd1-8bdfeebebb63",
+  "course_slug": "react",
+  "description": "local state, event handlers, functional updates, and state ownership",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "4b489863-9ff1-489e-a645-f387a56a795b",
+  "module_id": "68cbdcfe-0fa4-47b5-8387-298690d2a90b",
+  "order_index": 6,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review component contracts, state ownership, rendering, accessibility, and server boundaries before retrying.",
+    "id": "e338759d-57b0-433a-bf0c-d1cc3c4ea66b",
+    "questions": [
+      {
+        "explanation": "Functional updates avoid stale values when updates are batched.",
+        "id": "0aa878c5-9b81-41fa-b0cd-86e478118635",
+        "options": [
+          "Functional state updater",
+          "Direct mutation",
+          "A URL parameter"
+        ],
+        "position": 1,
+        "prompt": "Previous state ပေါ်မူတည်သော update တွင် ဘာသုံးသင့်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The playground uses predefined examples and simulated previews.",
+        "id": "f705cbef-b208-4936-b85c-84ee4b95241f",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy evaluates arbitrary student JSX/TSX in the production application context.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Frontend UX controls do not replace server authorization.",
+        "id": "a44376c0-1394-4d34-8165-6d57a0c7065c",
+        "options": [
+          "Server-side authorization and user-scoped API data",
+          "A hidden button",
+          "A public environment variable"
+        ],
+        "position": 3,
+        "prompt": "Which boundary protects a private course action?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "React releases need reproducible, secure, accessible, and observable evidence.",
+        "id": "cf04da9f-2929-413f-aa79-968b796911f1",
+        "options": [
+          "Tests, accessibility checks, secure configuration, monitoring, and rollback evidence",
+          "Only a screenshot",
+          "A credential committed to source"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional React release?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "State with useState knowledge check"
+  },
+  "slug": "01-state-with-usestate",
+  "syntax_reference_ids": [],
+  "title": "State with useState",
+  "translation": {
+    "english_available": true,
+    "english_length": 3813,
+    "myanmar_available": true,
+    "myanmar_length": 263
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "using System;\nusing System.Collections.Generic;\n\nvar values = new List<int> { 3, 1, 2 };\nvalues.Sort();\nConsole.WriteLine(string.Join(\",\", values));",
+      "description": "Read-only C# example for a supported .NET SDK. Expected result: Typed .NET example",
+      "filename": "Program.cs",
+      "id": "19f84873-3123-46e5-99be-b32a567be018",
+      "language": "csharp",
+      "lesson_id": "ff8fb3f8-fc38-46d0-ad89-8d44c8085ee2",
+      "position": 1,
+      "title": "Install a Supported .NET SDK: Implementation Pattern primary C# example"
+    },
+    {
+      "code": "string? value = null;\nConsole.WriteLine(value ?? \"safe default\");",
+      "description": "Read-only C# example for a supported .NET SDK. Expected result: safe default",
+      "filename": "Program.cs",
+      "id": "38216e68-1faa-4c23-abdd-391a1d002fd0",
+      "language": "csharp",
+      "lesson_id": "ff8fb3f8-fc38-46d0-ad89-8d44c8085ee2",
+      "position": 2,
+      "title": "Install a Supported .NET SDK: Implementation Pattern nullable check"
+    },
+    {
+      "code": "using System.Threading.Tasks;\nawait Task.CompletedTask;\nConsole.WriteLine(\"async boundary ready\");",
+      "description": "Read-only C# example for a supported .NET SDK. Expected result: async boundary ready",
+      "filename": "Program.cs",
+      "id": "8023fa2e-df77-4d8b-845c-ea4e4639a77d",
+      "language": "csharp",
+      "lesson_id": "ff8fb3f8-fc38-46d0-ad89-8d44c8085ee2",
+      "position": 3,
+      "title": "Install a Supported .NET SDK: Implementation Pattern async boundary"
+    }
+  ],
+  "content_en": "Introduction\nInstall a Supported .NET SDK: Implementation Pattern introduces SDK and target framework compatibility; a complete typed C# implementation with explicit failure handling using modern C# and a supported .NET SDK.\n\nLearning objectives\n- Explain SDK and target framework compatibility; a complete typed C# implementation with explicit failure handling and identify its compile-time or runtime boundary.\n- Read and write C# with nullable awareness, explicit contracts, and safe failures.\n- Connect the example to APIs, databases, testing, security, and deployment choices.\n\nPrerequisites\nComplete Module 1 and the preceding C# lesson.\n\nChosen compatibility\nUse a supported .NET SDK documented by the project, enable nullable analysis and analyzers, and declare the target framework in the .csproj. Verify the exact SDK, ASP.NET Core, EF Core, and database-provider versions before running framework examples.\n\nDetailed theory\nFor Install a Supported .NET SDK, a complete typed C# implementation with explicit failure handling. Begin with a typed contract and identify what the compiler can prove versus what runtime input can violate. Use the smallest .NET API that fits, add diagnostics and tests, and document SDK, target framework, package, database, and deployment compatibility.\n\nC# syntax\nType name = value;\nif (condition) { /* guarded operation */ }\n\nWorking code example\n```csharp\nusing System;\nusing System.Collections.Generic;\n\nvar values = new List<int> { 3, 1, 2 };\nvalues.Sort();\nConsole.WriteLine(string.Join(\",\", values));\n```\n\nExpected output\nRun the example with `dotnet run` in a local project using the documented SDK. The shown input produces deterministic output.\n\nLine-by-line explanation\nThe using directive or project context supplies APIs. Declarations establish compile-time types. The central statement performs one focused operation, and the final statement exposes a result. Read compiler diagnostics from the first reported line before changing unrelated code.\n\nCompiler error explanation\nCommon diagnostics include assigning a value of the wrong type, possible null dereference, missing namespace/reference, and invalid overload arguments. Fix the underlying contract or guard instead of suppressing the warning globally.\n\nCommon mistakes\n- Running a project with an unsupported SDK or target framework.\n- Disabling nullable warnings instead of handling a possible null.\n- Blocking on async work with .Result or .Wait in server code.\n- Building SQL by concatenation or logging secrets and tokens.\n\nBest practices\nEnable nullable reference types, use analyzers, prefer immutable records where appropriate, validate external input, use parameterized SQL, dispose resources with using, add cancellation and timeouts, test behavior, and document runtime compatibility.\n\nSecurity considerations\nNever execute arbitrary C# inside FastAPI workers. A runner must isolate processes, network, filesystem, CPU, memory, output, concurrency, and cleanup. Enforce authentication and authorization server-side and keep secrets outside source code.\n\nPractice exercises\n- Easy: reproduce the example and introduce one intentional compiler error.\n- Medium: fix it without suppressing the diagnostic.\n- Challenge: add validation, cancellation, or a database boundary appropriate to the topic.\nHints: identify what the compiler proves, what runtime input can violate, and where the boundary should validate.\nGuided solution: run `dotnet build`, fix the first diagnostic, then add a focused test for the failure case.\n\nQuiz\n1. What should be enabled for null analysis? Nullable reference types.\n2. True or false: the client may decide whether a server request is authorized. False.\n3. Which SQL approach is recommended? Parameterized commands.\n4. What must a code runner isolate? Process, network, filesystem, and resources.\n\nSummary\nYou can now explain SDK and target framework compatibility; a complete typed C# implementation with explicit failure handling, interpret C# diagnostics, and separate compile-time checks from runtime validation.\n\nNext lesson\nInstall a Supported .NET SDK: Testing and Security\n",
+  "content_file": "lessons/02-install-a-supported-net-sdk-implementation-pattern.json",
+  "content_mm": "Install a Supported .NET SDK: Implementation Pattern ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nInstall a Supported .NET SDK ၏ Implementation Pattern တွင် SDK and target framework compatibility ကို typed contract၊ runtime validation၊ testing၊ security နှင့် deployment အမြင်ဖြင့် လေ့လာပါမည်။\n\n```csharp\nusing System;\nusing System.Collections.Generic;\n\nvar values = new List<int> { 3, 1, 2 };\nvalues.Sort();\nConsole.WriteLine(string.Join(\",\", values));\n```",
+  "course_id": "f325565d-0623-4dc8-8b3a-48950f3fb559",
+  "course_slug": "csharp",
+  "description": "For Install a Supported .NET SDK, a complete typed C# implementation with explicit failure handling. Begin with a typed contract and identify what the compiler can prove versus what runtime input can violate. Use the smallest .NET API that fits, add diagnostics and tests, and document SDK, target framework, package, database, and deployment compatibility.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "ff8fb3f8-fc38-46d0-ad89-8d44c8085ee2",
+  "module_id": "a5b24a9f-db55-4817-9242-af59ea2bd587",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the type, runtime, security, and compatibility decisions before retrying missed concepts.",
+    "id": "13b14ad7-6347-49b3-be99-48674d5e7329",
+    "questions": [
+      {
+        "explanation": "Compiler analysis is useful when contracts and runtime validation are both respected.",
+        "id": "07a72c52-c245-4ced-b17c-7b0400eade18",
+        "options": [
+          "Nullable analysis and explicit contracts",
+          "Suppressing all warnings",
+          "Trusting client flags"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports SDK and target framework compatibility; a complete typed C# implementation with explicit failure handling?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Blocking can cause poor throughput and deadlocks; await asynchronously with cancellation.",
+        "id": "b4b1c697-919f-4643-850e-8d4f20ef3dc4",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: async server code should block on .Result by default.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Parameters keep values separate from SQL instructions.",
+        "id": "92d6d36e-a72e-42e5-97f2-cbbb2f211122",
+        "options": [
+          "Parameterized commands",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Declared compatibility makes builds repeatable.",
+        "id": "dcbf6d5c-d629-462e-bf70-1d05a9bd27fb",
+        "options": [
+          "SDK and package compatibility",
+          "Only a logo",
+          "No version information"
+        ],
+        "position": 4,
+        "prompt": "What should be documented for framework lessons?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Install a Supported .NET SDK: Implementation Pattern knowledge check"
+  },
+  "slug": "02-install-a-supported-net-sdk-implementation-pattern",
+  "syntax_reference_ids": [],
+  "title": "Install a Supported .NET SDK: Implementation Pattern",
+  "translation": {
+    "english_available": true,
+    "english_length": 4128,
+    "myanmar_available": true,
+    "myanmar_length": 458
+  }
+}

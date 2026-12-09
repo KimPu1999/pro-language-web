@@ -1,0 +1,112 @@
+{
+  "code_examples": [
+    {
+      "code": "@Service\npublic class CourseService {\n    private final CourseRepository repository;\n\n    public CourseService(CourseRepository repository) {\n        this.repository = repository;\n    }\n}",
+      "description": "Safe Spring Boot example for local study; the Academy does not execute arbitrary Java.",
+      "filename": "java",
+      "id": "d59bf11d-a3d3-48bc-9298-fb901d05fa41",
+      "language": "java",
+      "lesson_id": "640d49b2-aaec-4deb-bfc9-a2c43fca62c6",
+      "position": 1,
+      "title": "Spring Application Context example"
+    },
+    {
+      "code": "Verify DTO/input contract, authorization, transaction, tests, dependency versions, secrets, health, metrics, and rollback evidence.",
+      "description": "Safe Spring Boot verification checklist.",
+      "filename": "verification.txt",
+      "id": "1e36ba9f-fc3d-416d-ac66-997a4154069b",
+      "language": "text",
+      "lesson_id": "640d49b2-aaec-4deb-bfc9-a2c43fca62c6",
+      "position": 2,
+      "title": "Spring Application Context verification"
+    }
+  ],
+  "content_en": "Introduction\nSpring Application Context introduces IoC, components, beans, and dependency injection through safe, reproducible Spring Boot practice.\n\nLearning objectives\n- Explain IoC, components, beans, and dependency injection and its Spring/Java/runtime boundary.\n- Design typed API, persistence, validation, and authorization contracts.\n- Verify behavior with tests without running untrusted applications on platform infrastructure.\n\nPrerequisites\nComplete Module 1 lesson 2 first.\n\nSpring architecture diagram\nHTTP client -> Security filter chain -> Controller -> Service -> Repository/JPA -> PostgreSQL\n                                      |-> validation/errors/observability\n\nDetailed theory\nThe application context creates and wires managed beans. Constructor injection makes dependencies visible, supports testing, and avoids partially initialized objects. Component scanning and auto-configuration should be bounded and understood; do not treat a bean annotation as an authorization policy.\n\nJava/Spring example (java)\n@Service\npublic class CourseService {\n    private final CourseRepository repository;\n\n    public CourseService(CourseRepository repository) {\n        this.repository = repository;\n    }\n}\n\nExpected API output\nExact JSON and stack traces vary by Spring Boot and JDK versions. Verify status code, response shape, validation behavior, logs, and transaction outcome.\n\nStep-by-step implementation\n1. Create a disposable project with a supported JDK and reviewed dependencies.\n2. Define DTOs and validation before exposing a controller endpoint.\n3. Keep business rules in services and data access behind repository boundaries.\n4. Enforce authentication, object authorization, safe errors, and least privilege server-side.\n5. Add unit/MVC/integration tests, dependency checks, and cleanup before release.\n\nInteractive visualizer\nUse the Spring Boot playground, REST API lab, architecture explorer, database lab, security lab, and guided labs. They are deterministic simulations and do not run arbitrary Java or contact platform databases.\n\nCommon errors\n- Treating auto-configuration as a security policy.\n- Returning entities directly instead of controlled DTOs.\n- Missing transaction boundaries or unbounded queries.\n- Relying on frontend route guards instead of backend authorization.\n- Hardcoding secrets or accepting invalid DTOs.\n\nTroubleshooting\nCheck JDK and dependency versions, package scanning, profile configuration, route mappings, validation messages, transaction logs, database schema, security filter order, and the first stack trace line you own.\n\nBest practices\n- Use constructor injection, DTOs, validation, parameterized queries, pagination, secure password hashing, least privilege, structured logs, tests, dependency review, and externalized secrets.\n- Keep PostgreSQL authoritative when durability and relational integrity are required; use Redis only for explicit cache or coordination needs.\n\nSecurity considerations\nThe Academy displays predefined Java/Spring examples and simulated requests only. It does not execute arbitrary student Java, expose credentials, connect to platform PostgreSQL, call production APIs, or provide unrestricted sandbox access.\n\nHands-on exercise\nSketch a Controller-Service-Repository dependency graph and identify where authorization belongs.\n\nQuiz\nConstructor injection ၏ အကျိုးက ဘာလဲ?\nOptions: Dependencies are explicit and testable | It bypasses authentication | It stores secrets automatically\nCorrect answer: Dependencies are explicit and testable\nExplanation: Explicit dependencies improve design and test isolation.\n\nMini project\nBuild a small typed Spring Boot course API design with Controller-Service-Repository boundaries, DTO validation, an authorization rule, a safe error contract, and tests for success and denial.\n\nSummary\nYou can now reason about IoC, components, beans, and dependency injection with Spring boundaries, data contracts, security, testing, and operations in view.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nApplication context သည် managed bean များကိုဖန်တီးပြီး dependency injection ဖြင့်ချိတ်ဆက်သည်။ Constructor injection သည် dependency ကို explicit ဖြစ်စေသည်။\n\n\n## Detailed theory\nThe application context creates and wires managed beans. Constructor injection makes dependencies visible, supports testing, and avoids partially initialized objects. Component scanning and auto-configuration should be bounded and understood; do not treat a bean annotation as an authorization policy.\n\n## Core concepts\nIoC boundaries, typed contracts, validation, transactions, authorization, observability, and recovery are the core concepts for this lesson.\n\n## Syntax and usage\n```java\n@Service\npublic class CourseService {\n    private final CourseRepository repository;\n\n    public CourseService(CourseRepository repository) {\n        this.repository = repository;\n    }\n}\n```\n\n## Expected output\nInspect the type, response, configuration, database, or test result and compare it with the stated contract. Exact runtime output can vary by JDK and dependency version.\n\n## Line-by-line explanation\nRead declarations first, trace input through the Spring boundary, and compare the result with the expectation. Change one value at a time and rerun the focused test.\n\n## Common mistakes\n- Returning entities directly, skipping validation, or trusting frontend-only route guards.\n- Missing transaction boundaries, unbounded queries, or N+1 access.\n- Hardcoding secrets, exposing stack traces, or accepting invalid tokens.\n\n## Best practices\n- Use constructor injection, DTOs, Bean Validation, parameterized queries, pagination, least privilege, tests, and additive migrations.\n- Externalize secrets, emit structured logs, expose safe health checks, and define rollback criteria.\n\n## Practical exercises\nSketch a Controller-Service-Repository dependency graph and identify where authorization belongs.\n\n## Homework\nWrite a Spring implementation note with JDK/dependency versions, contract, test evidence, security boundary, migration note, and recovery plan.\n\n## Related references\n- Spring Boot documentation: https://docs.spring.io/spring-boot/docs/current/reference/html/\n- Spring Security documentation: https://docs.spring.io/spring-security/reference/\n- OWASP API Security: https://owasp.org/www-project-api-security/\n\n## Key takeaways\nProfessional Spring Boot services make dependencies, contracts, authorization, persistence, tests, and recovery visible.\n",
+  "content_file": "lessons/01-spring-application-context.json",
+  "content_mm": "Spring Application Context\n\nApplication context သည် managed bean များကိုဖန်တီးပြီး dependency injection ဖြင့်ချိတ်ဆက်သည်။ Constructor injection သည် dependency ကို explicit ဖြစ်စေသည်။\n\nလေ့ကျင့်ခန်း\nSketch a Controller-Service-Repository dependency graph and identify where authorization belongs.\n\n## အသေးစိတ်သီအိုရီ\nApplication context သည် managed bean များကိုဖန်တီးပြီး dependency injection ဖြင့်ချိတ်ဆက်သည်။ Constructor injection သည် dependency ကို explicit ဖြစ်စေသည်။\n\n## လက်တွေ့လေ့ကျင့်ခန်း\nSketch a Controller-Service-Repository dependency graph and identify where authorization belongs.\n\n## အိမ်စာ\nJDK/dependency version၊ contract၊ test evidence၊ security boundary၊ migration note နှင့် recovery plan ကို မှတ်တမ်းတင်ပါ။\n\n## ဆက်စပ်ရည်ညွှန်းချက်\nSpring Boot၊ Spring Security နှင့် OWASP API Security documentation ကို project version နှင့် ကိုက်ညီအောင် ဖတ်ပါ။\n",
+  "course_id": "e60520bf-4ea9-4108-b15f-1d140f43b8b3",
+  "course_slug": "spring-boot",
+  "description": "IoC, components, beans, and dependency injection",
+  "duration_minutes": 55,
+  "exercises": [
+    {
+      "description_en": "Practice Sketch a Controller-Service-Repository dependency graph and identify where authorization belongs. in a disposable Spring Boot project with DTO validation, a focused test, safe errors, and one limitation. Do not connect platform infrastructure.",
+      "description_mm": "Disposable Spring Boot project တွင် Application context သည် managed bean များကိုဖန်တီးပြီး dependency injection ဖြင့်ချိတ်ဆက်သည်။ Constructor injection သည် dependency ကို explicit ဖြစ်စေသည်။ ကို disposable Spring Boot project ထဲတွင် လက်တွေ့လေ့ကျင့်ပါ။ ကို လေ့ကျင့်ပါ။ DTO validation၊ focused test၊ safe error နှင့် limitation ထည့်ပါ။ Platform infrastructure မချိတ်ပါနှင့်။",
+      "difficulty": "intermediate",
+      "id": "4f51a44c-f04b-4510-9cce-21fa52078083",
+      "language": "java",
+      "lesson_id": "640d49b2-aaec-4deb-bfc9-a2c43fca62c6",
+      "slug": "spring-boot-01-spring-application-context-practice",
+      "starter_code": "// Work in a disposable local Spring Boot project.\n",
+      "tests": [],
+      "title": "Spring Application Context practice"
+    }
+  ],
+  "id": "640d49b2-aaec-4deb-bfc9-a2c43fca62c6",
+  "module_id": "e0693a5f-78a6-490e-90c8-15584e4ebdd9",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Spring boundaries, DTOs, data access, authorization, tests, and secure configuration before retrying.",
+    "id": "281967e9-11a6-4175-9d4b-ecf21bae5b7e",
+    "questions": [
+      {
+        "explanation": "Explicit dependencies improve design and test isolation.",
+        "id": "df211d95-c6fb-4bb1-b06d-5dabeab057ba",
+        "options": [
+          "Dependencies are explicit and testable",
+          "It bypasses authentication",
+          "It stores secrets automatically"
+        ],
+        "position": 1,
+        "prompt": "Constructor injection ၏ အကျိုးက ဘာလဲ?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authorization must be enforced server-side for every protected object and action.",
+        "id": "739ec05f-e9a9-45c4-bf43-3cf4432ae2f3",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a frontend route guard replaces Spring Security authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Practice code and database work must stay isolated from platform infrastructure.",
+        "id": "8e3ed442-a5d4-44ba-a323-86e65f283f55",
+        "options": [
+          "A disposable local project or isolated sandbox",
+          "The platform production host",
+          "The platform PostgreSQL server"
+        ],
+        "position": 3,
+        "prompt": "Where should student Spring applications run for practice?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Spring Boot releases need reproducible, secure, tested, and observable evidence.",
+        "id": "b9a240cf-e96a-4132-a1cb-2cdfb9abbeba",
+        "options": [
+          "Tests, secure configuration, dependency review, health checks, metrics, and rollback evidence",
+          "Only a browser screenshot",
+          "A credential committed to source"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional Spring Boot release?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Spring Application Context knowledge check"
+  },
+  "slug": "01-spring-application-context",
+  "syntax_reference_ids": [],
+  "title": "Spring Application Context",
+  "translation": {
+    "english_available": true,
+    "english_length": 6484,
+    "myanmar_available": true,
+    "myanmar_length": 863
+  }
+}

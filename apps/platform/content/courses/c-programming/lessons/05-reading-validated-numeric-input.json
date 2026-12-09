@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int number = 0;\n    printf(\"Enter a number: \");\n    if (scanf(\"%d\", &number) == 1) {\n        printf(\"You entered %d.\\n\", number);\n    } else {\n        puts(\"Invalid integer.\");\n    }\n    return 0;\n}",
+      "description": "Expected output:\nInput 7: You entered 7.\n\nLine-by-line explanation:\nscanf returns the number of assignments completed, so 1 means an integer was read.",
+      "filename": "main.c",
+      "id": "8ab74e0b-03b1-4ba4-9122-e32378da8673",
+      "language": "c",
+      "lesson_id": "36f429cb-d8c7-43d6-bb3d-0a68c3be4928",
+      "position": 1,
+      "title": "Reading Validated Numeric Input — complete example"
+    }
+  ],
+  "content_en": "Introduction\nscanf can read simple numeric input when its return value is checked. The address operator & gives scanf a location where it may store the result. Always handle invalid input instead of assuming the user typed the requested type.\n\nLearning objectives\n- Explain reading validated numeric input using correct C terminology.\n- Read, modify, compile, and test a complete portable C11 program.\n- Predict output and identify a boundary or failure case.\n\nPrerequisites\nComplete the earlier lessons in Module 5 and use a compiler with -std=c11 -Wall -Wextra -Wpedantic.\n\nDetailed theory and syntax\nscanf can read simple numeric input when its return value is checked. The address operator & gives scanf a location where it may store the result. Always handle invalid input instead of assuming the user typed the requested type.\n\nThe syntax in this lesson is shown by the complete program below. Prefer explicit names, checked return values, bounded storage, and one responsibility per function.\n\nComplete C example\n```c\n#include <stdio.h>\n\nint main(void) {\n    int number = 0;\n    printf(\"Enter a number: \");\n    if (scanf(\"%d\", &number) == 1) {\n        printf(\"You entered %d.\\n\", number);\n    } else {\n        puts(\"Invalid integer.\");\n    }\n    return 0;\n}\n```\n\nExpected output\n```text\nInput 7: You entered 7.\n```\n\nLine-by-line explanation\nscanf returns the number of assignments completed, so 1 means an integer was read. The include lines declare the standard operations used by the example; main controls execution; each statement has a deliberate role; and return 0 reports success.\n\nCommon beginner mistakes\n- Ignoring compiler warnings or changing many lines before retesting.\n- Using an object outside its lifetime or outside an array's valid bounds.\n- Assuming input, allocation, or file operations cannot fail.\n- Copying an example without explaining its assumptions and expected output.\n\nPractice exercises\n1. Re-type and compile the example, then change one input or constant and predict the new output.\n2. Explain the boundary or failure case implied by reading validated numeric input and write a test for it.\n3. Add one clear comment explaining why the program is safe and rerun the strict compiler command.\n\nMyanmar explanation\nscanf အသုံးပြုရာတွင် return value ကို စစ်ဆေးပါ။ `&number` သည် scanf က တန်ဖိုးထည့်နိုင်ရန် number ၏ address ကို ပေးသည်။\n\nSummary\nYou practiced reading validated numeric input with a complete C example, expected output, testing guidance, and a safety-focused explanation.\n\nNext lesson\nLine Input and Whitespace\n",
+  "content_file": "lessons/05-reading-validated-numeric-input.json",
+  "content_mm": "scanf အသုံးပြုရာတွင် return value ကို စစ်ဆေးပါ။ `&number` သည် scanf က တန်ဖိုးထည့်နိုင်ရန် number ၏ address ကို ပေးသည်။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "scanf can read simple numeric input when its return value is checked. The address operator & gives scanf a location where it may store the result. Always handle invalid input instead of assuming the user typed the requested type.",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "36f429cb-d8c7-43d6-bb3d-0a68c3be4928",
+  "module_id": "f87adffc-7220-4276-937b-1228d9bbb5d2",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the answer explanations and compile the example again before retrying.",
+    "id": "25ff315f-9c55-4d2f-9e79-ea3de279b9ee",
+    "questions": [
+      {
+        "explanation": "checking scanf's return value is the focus of this lesson.",
+        "id": "3db22499-4e32-49dc-aaac-1b21309c3b60",
+        "options": [
+          "checking scanf's return value",
+          "Assuming input is always valid",
+          "Ignoring program output"
+        ],
+        "position": 1,
+        "prompt": "Which idea is central to reading validated numeric input?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is shown before the program runs so it can be checked after compilation.",
+        "id": "51574386-46aa-4819-a1ce-cab9631aeab5",
+        "options": [
+          "Input 7: You entered 7.",
+          "No output",
+          "A compiler command"
+        ],
+        "position": 2,
+        "prompt": "What does this lesson's example print?",
+        "question_type": "code_output"
+      },
+      {
+        "explanation": "Warnings provide useful feedback while learning and maintaining C code.",
+        "id": "ede1b355-193f-448b-a377-7e45e652b2d2",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: The example should be compiled with warnings enabled.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Module 5 review: Reading Validated Numeric Input"
+  },
+  "slug": "05-reading-validated-numeric-input",
+  "syntax_reference_ids": [],
+  "title": "Reading Validated Numeric Input",
+  "translation": {
+    "english_available": true,
+    "english_length": 2560,
+    "myanmar_available": true,
+    "myanmar_length": 118
+  }
+}

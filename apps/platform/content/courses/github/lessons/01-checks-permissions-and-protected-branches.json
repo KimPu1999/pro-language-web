@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "git status\n# Example policy: require review, passing checks, and no force pushes\n# Review repository settings before enabling a rule",
+      "description": "Read-only GitHub example. Use placeholders and an isolated repository; the Academy does not execute commands or modify GitHub.",
+      "filename": "terminal",
+      "id": "992bf2f7-15e3-4cb1-9779-7d5515323ea0",
+      "language": "bash",
+      "lesson_id": "1ca9d01c-5369-4730-84d8-c4899c158e3c",
+      "position": 1,
+      "title": "Checks, Permissions, and Protected Branches example"
+    }
+  ],
+  "content_en": "Introduction\nChecks, Permissions, and Protected Branches introduces repository rules, least privilege, and merge gates through a safe, review-first GitHub workflow.\n\nLearning objectives\n- Explain repository rules, least privilege, and merge gates in your own words.\n- Distinguish local Git state from GitHub-hosted state.\n- Identify authentication, permission, secret, and review boundaries.\n\nPrerequisites\nComplete Module 1 lesson 6 first.\n\nGitHub workflow explanation\nlocal repository -> remote repository -> pull request -> checks/review -> protected merge\n\nDetailed theory\nBranch protection and rulesets turn team expectations into enforceable merge gates. Require appropriate reviews and passing checks. Workflow permissions should be least privilege; untrusted pull requests must not receive privileged secrets.\n\nStep-by-step instructions\ngit status\n# Example policy: require review, passing checks, and no force pushes\n# Review repository settings before enabling a rule\n\nRepository structure\nproject/\n  .git/\n  .github/workflows/\n  README.md\n  src/\n\nExpected results\nThe exact result depends on account permissions and repository settings. Verify each state in the local repository or GitHub UI.\n\nCommand explanation\nIdentify whether each command changes local files, Git history, a remote repository, or only displays information. Use an isolated practice repository.\n\nCommon errors\n- Using the wrong repository owner or remote URL.\n- Storing a token in a URL, shell history, or workflow file.\n- Opening a pull request from the wrong base branch.\n- Assuming checks replace human review.\n\nTroubleshooting\nStart with git remote -v, git status, branch names, repository visibility, and the authenticated account. Preserve evidence before changing remotes or rewriting history.\n\nBest practices\n- Use protected default branches, focused pull requests, and least-privilege permissions.\n- Review diffs, workflow permissions, and third-party actions before merge.\n- Use credential managers or SSH agents; never commit secrets.\n\nSecurity considerations\nNever expose GitHub tokens, SSH private keys, recovery codes, or production secrets. Do not grant privileged secrets to untrusted pull-request code.\n\nHands-on exercise\nDesign a protection policy for main and identify quality versus security rules.\n\nQuiz\nLeast privilege ဆိုသည်မှာ ဘာလဲ?\nOptions: Grant only needed permissions | Give every workflow admin access | Publish all secrets\nCorrect answer: Grant only needed permissions\nExplanation: Smaller permission scope limits impact.\n\nMini project\nDesign a disposable GitHub collaboration workflow with a README, feature branch, pull request, required check, and protected default branch. Use placeholders only.\n\nSummary\nYou can now reason about repository rules, least privilege, and merge gates as explicit local, remote, review, and permission state transitions.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nBranch protection သည် team expectation များကို merge gate အဖြစ် enforce လုပ်သည်။ Review နှင့် least-privilege permissions ကို သတ်မှတ်ပါ။\n\nSafety note\nUse placeholders only. The Academy does not connect to GitHub, execute commands, or modify repositories.\n",
+  "content_file": "lessons/01-checks-permissions-and-protected-branches.json",
+  "content_mm": "Checks, Permissions, and Protected Branches\n\nBranch protection သည် team expectation များကို merge gate အဖြစ် enforce လုပ်သည်။ Review နှင့် least-privilege permissions ကို သတ်မှတ်ပါ။\n\nလေ့ကျင့်ခန်း\nDesign a protection policy for main and identify quality versus security rules.",
+  "course_id": "cdbf70b7-7ac6-4622-9e4d-3b0fc0e36a35",
+  "course_slug": "github",
+  "description": "repository rules, least privilege, and merge gates",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "1ca9d01c-5369-4730-84d8-c4899c158e3c",
+  "module_id": "272ab1c0-219a-405a-89b9-47a6de0539ef",
+  "order_index": 7,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review local/remote and permission boundaries before retrying.",
+    "id": "29825ae0-b7bb-4e31-8625-1f447e315217",
+    "questions": [
+      {
+        "explanation": "Smaller permission scope limits impact.",
+        "id": "8a2eeb3a-da50-4875-811c-58228a90fbcb",
+        "options": [
+          "Grant only needed permissions",
+          "Give every workflow admin access",
+          "Publish all secrets"
+        ],
+        "position": 1,
+        "prompt": "Least privilege ဆိုသည်မှာ ဘာလဲ?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The examples and simulator are read-only and in-memory.",
+        "id": "98ebac14-8dee-4c64-9e6e-618e00248010",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes arbitrary GitHub commands or changes repositories.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Review, protected branches, and scoped credentials reduce risk.",
+        "id": "b3968f09-62dc-4459-b37a-adc9f0fc342c",
+        "options": [
+          "Use least privilege and review changes before merge",
+          "Commit access tokens to YAML",
+          "Give every workflow admin permissions"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a GitHub workflow?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Checks, Permissions, and Protected Branches knowledge check"
+  },
+  "slug": "01-checks-permissions-and-protected-branches",
+  "syntax_reference_ids": [],
+  "title": "Checks, Permissions, and Protected Branches",
+  "translation": {
+    "english_available": true,
+    "english_length": 3193,
+    "myanmar_available": true,
+    "myanmar_length": 275
+  }
+}

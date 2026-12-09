@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "data class LessonExample(val topic: String, val ready: Boolean)\nval example = LessonExample(\"Kotlin\", true)\nprintln(example)",
+      "description": "Read-only Kotlin example with placeholders. The Academy does not execute code on its host.",
+      "filename": "Main.kt",
+      "id": "58757a55-3762-4aa9-858d-2aa5f4105524",
+      "language": "kotlin",
+      "lesson_id": "700ae6f1-ac2c-45e0-b520-7c06e0a8ffe8",
+      "position": 1,
+      "title": "Kotlin Syntax & First Program: Testing, security, and performance — kotlin example"
+    },
+    {
+      "code": "format -> test -> inspect dependencies -> review privacy -> document rollback",
+      "description": "Read-only Kotlin example with placeholders. The Academy does not execute code on its host.",
+      "filename": "review-checklist.txt",
+      "id": "52f1e2f5-f648-4dfb-a61c-c6dacef1872f",
+      "language": "text",
+      "lesson_id": "700ae6f1-ac2c-45e0-b520-7c06e0a8ffe8",
+      "position": 2,
+      "title": "Kotlin Syntax & First Program: Testing, security, and performance — text example"
+    }
+  ],
+  "content_en": "Introduction\nKotlin Syntax & First Program: Testing, security, and performance develops failure handling, lifecycle, security, and performance for kotlin syntax & first program using Kotlin's type system and a review-first workflow.\n\nLearning objectives\n- Explain the Kotlin, JVM, Android, or multiplatform boundary involved.\n- Implement a focused feature with explicit state, lifecycle, errors, and tests.\n- Identify dependency, nullability, concurrency, privacy, performance, and release risks.\n\nPrerequisites\nComplete Module 1 and the earlier Kotlin lessons. Use an isolated Gradle project with placeholder data and a declared toolchain.\n\nCore model\ninput/state -> typed Kotlin boundary -> lifecycle or runtime -> test evidence -> artifact/release\n\nDetailed theory\nKotlin's null safety, immutable values, extension APIs, coroutines, and Java interoperability support maintainable applications when lifecycle and ownership are explicit. Android adds Activity and Compose lifecycles, permissions, storage, network, and process boundaries. A successful build or preview proves only the configured path; test failure, offline, rotation, cancellation, and permission states separately.\n\nStep-by-step workflow\n1. Confirm the Kotlin, JDK, Gradle, Android SDK, target device, and dependency versions.\n2. Read the smallest relevant state holder, composable, repository, or test before changing behavior.\n3. Implement one focused change with explicit null, lifecycle, cancellation, and error handling.\n4. Run formatting, unit tests, instrumentation or UI checks where applicable, and inspect dependencies.\n5. Record privacy impact, permissions, observability, compatibility, rollback, and release evidence.\n\nCode example\n```kotlin\ndata class LessonExample(val topic: String, val ready: Boolean)\nval example = LessonExample(\"Kotlin\", true)\nprintln(example)\n```\n\nExpected result\nYou should be able to explain the typed inputs, state transitions, lifecycle or runtime boundary, failure behavior, test evidence, and recovery path. The Academy displays Kotlin examples and does not execute untrusted code on its application host.\n\nTroubleshooting\nCheck `java -version`, `./gradlew --version`, dependency resolution, the first compiler error, lifecycle logs, coroutine cancellation, device state, and the smallest failing test. Preserve original error context before changing multiple components.\n\nSecurity considerations\nNever hardcode credentials, expose private user data, trust unvalidated network input, or request unnecessary Android permissions. Use encrypted or appropriately scoped storage, TLS, parameterized persistence, least privilege, redacted logs, dependency review, and secure release signing.\n\nPractice exercise\nDesign a small kotlin syntax & first program feature with a state model, user flow, failure states, lifecycle or cancellation plan, test cases, privacy note, and rollback procedure. Use placeholder data only.\n\nCommon mistakes\n- Using incompatible Kotlin, JDK, Gradle, Android SDK, or library versions.\n- Leaking Activity/context references, launching work without cancellation, or ignoring configuration changes.\n- Putting business logic directly in UI code or hiding errors behind broad catches.\n- Committing signing keys, API credentials, personal data, or generated private artifacts.\n\nBest practices\nPrefer val and immutable state, unidirectional data flow, lifecycle-aware collection, structured concurrency, small composables, repository boundaries, deterministic tests, dependency pinning, and documented ownership.\n\nSummary\nYou can now apply testing, security, and performance to kotlin syntax & first program as a typed, lifecycle-aware, secure, and testable Kotlin workflow.\n",
+  "content_file": "lessons/03-kotlin-syntax-first-program-testing-security-and-performance.json",
+  "content_mm": "Kotlin Syntax & First Program: Testing, security, and performance ကို Kotlin/Android project နှင့်အတူ လေ့လာနိုင်ပါသည်။ failure handling, lifecycle, security, and performance for kotlin syntax & first program ကို state၊ lifecycle၊ coroutine၊ security၊ testing နှင့် release boundary များဖြင့် နားလည်ပါမည်။ Platform သည် untrusted Kotlin code ကို မ run ပါ။",
+  "course_id": "31c8073f-2d3a-4a95-9fac-d6f403a8801e",
+  "course_slug": "kotlin",
+  "description": "failure handling, lifecycle, security, and performance for kotlin syntax & first program",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "700ae6f1-ac2c-45e0-b520-7c06e0a8ffe8",
+  "module_id": "ab05da92-34ba-45dc-ae1c-94fbbade5e05",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Kotlin types, lifecycle, cancellation, privacy, testing, and release boundaries.",
+    "id": "d208ffcc-e95c-48b9-aba5-37aeecf2649c",
+    "questions": [
+      {
+        "explanation": "Explicit ownership and lifecycle boundaries make Kotlin applications reviewable.",
+        "id": "5216f8c6-dd19-4fb0-a2f7-01eaa191cd44",
+        "options": [
+          "State, lifecycle, inputs, errors, tests, and privacy boundaries",
+          "Only the icon color",
+          "A signing key in source code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing testing, security, and performance?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A build proves compilation; lifecycle, privacy, device, and failure states need separate evidence.",
+        "id": "94728ade-511d-4097-848a-822cd1066e31",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful Android build proves that lifecycle, privacy, and offline behavior are correct.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Structured concurrency keeps work tied to an owner and makes cancellation visible.",
+        "id": "82fb25b3-6be5-4ecd-95fd-6f34012c1d9e",
+        "options": [
+          "Use structured concurrency and cancellation",
+          "Launch unbounded work from global scope",
+          "Ignore failures"
+        ],
+        "position": 3,
+        "prompt": "Which practice is recommended for coroutine work?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Least privilege and secure data handling reduce mobile application risk.",
+        "id": "1dd449eb-ee0d-4e39-9927-65b40b1c7dbf",
+        "options": [
+          "Request least privilege and protect sensitive data",
+          "Commit signing keys and API secrets",
+          "Request every permission by default"
+        ],
+        "position": 4,
+        "prompt": "Which Android security practice is appropriate?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Kotlin Syntax & First Program: Testing, security, and performance knowledge check"
+  },
+  "slug": "03-kotlin-syntax-first-program-testing-security-and-performance",
+  "syntax_reference_ids": [],
+  "title": "Kotlin Syntax & First Program: Testing, security, and performance",
+  "translation": {
+    "english_available": true,
+    "english_length": 3702,
+    "myanmar_available": true,
+    "myanmar_length": 353
+  }
+}

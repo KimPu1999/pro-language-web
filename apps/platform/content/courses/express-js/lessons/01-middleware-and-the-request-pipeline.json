@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "app.use(express.json());\n\napp.use((request, _response, next) => {\n  request.receivedAt = new Date().toISOString();\n  next();\n});\n\napp.get('/profile', requireUser, profileController);",
+      "description": "Read-only Express.js example. Run only in a disposable local Node.js project; the Academy does not execute student code.",
+      "filename": "src/middleware.js",
+      "id": "d6167f91-2565-40d2-b0d8-c72100f2f1f0",
+      "language": "javascript",
+      "lesson_id": "73c26f44-100a-4b60-ac20-4c5a7cd6d8df",
+      "position": 1,
+      "title": "Middleware and the Request Pipeline example"
+    }
+  ],
+  "content_en": "Introduction\nMiddleware and the Request Pipeline introduces ordered functions, next, authentication boundaries, and request parsing through a production-minded Express.js workflow.\n\nLearning objectives\n- Explain ordered functions, next, authentication boundaries, and request parsing in your own words.\n- Build a small, testable Node.js/Express example.\n- Identify validation, authorization, logging, and security boundaries.\n\nPrerequisites\nComplete Module 1 lesson 5 first.\n\nArchitecture explanation\nClient → HTTP request → router → middleware → controller → service → data boundary → response\n\nDetailed theory\nMiddleware runs in registration order and can inspect or change the request, end the response, or pass control with next. A middleware that neither responds nor calls next will hang a request. Authentication middleware establishes identity; authorization middleware checks permissions for a specific action or record. Keep these concerns separate.\n\nStep-by-step code example\n1. Create or open the file below.\n2. Install only reviewed project-local dependencies.\n3. Run the command or request described in Expected output.\n4. Change one input and observe the status, headers, and JSON response.\n\nFile path\n```text\nsrc/middleware.js\n```\n\nCode\n```javascript\napp.use(express.json());\n\napp.use((request, _response, next) => {\n  request.receivedAt = new Date().toISOString();\n  next();\n});\n\napp.get('/profile', requireUser, profileController);\n```\n\nCommands\nUse `npm ci` when a lockfile is available and run the server only in a disposable local environment. Never place credentials in source, request bodies, or examples.\n\nExpected output\nThe example should produce a predictable local response or console result. Verify status codes and response shape rather than trusting a client display.\n\nCode explanation\nThe request enters through a public boundary, middleware parses or checks it, application code makes an explicit decision, and the response communicates the outcome. Keep database and authorization decisions on the server.\n\nCommon errors\n- Running a module with the wrong Node.js version or outside the project folder.\n- Forgetting `express.json()` before reading a JSON body.\n- Registering middleware after a route that needs it.\n- Returning a response and then calling `next()` or sending another response.\n\nTroubleshooting\nRead the first stack frame in your own code, inspect the request method/path/body, verify middleware order, and reproduce with a local request. Log structured metadata but redact tokens, passwords, cookies, and personal data.\n\nBest practices\n- Keep routes thin and move business decisions into services.\n- Validate path, query, body, and headers before database access.\n- Use stable API versions, bounded pagination, tests, and explicit error contracts.\n\nSecurity considerations\nUse parameterized queries, secure password hashing, authorization checks, rate limiting, safe cookies, CSRF defenses where cookie auth is used, and generic public error messages. Never build an unrestricted URL fetch proxy or execute user code.\n\nHands-on exercise\nWrite a request timer middleware, then place it before a route. Add a second middleware that rejects a missing authorization header without logging its value.\n\nQuiz\nMiddleware က request ဆက်သွားရန် ဘာလုပ်ရမည်နည်း?\nOptions: Call next() or send a response | Wait forever | Delete the route\n\nMini project\nBuild a small `/api/v1/courses` read-only endpoint with a request contract, validation, safe errors, one service function, and a test plan. Document its folder structure and security checklist.\n\nSummary\nYou can now reason about ordered functions, next, authentication boundaries, and request parsing as a verifiable backend boundary rather than a collection of route snippets.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nMiddleware များသည် register လုပ်ထားသော order အတိုင်း run သည်။ Response မပြန်ဘဲ next မခေါ်ပါက request hang ဖြစ်နိုင်သည်။ Authentication သည် identity ကိုစစ်ပြီး authorization သည် action/resource permission ကို ထပ်စစ်သည်။\n\nSafety note\nDo not log raw tokens or use client-supplied user ids for ownership decisions.\n",
+  "content_file": "lessons/01-middleware-and-the-request-pipeline.json",
+  "content_mm": "Middleware and the Request Pipeline\n\nMiddleware များသည် register လုပ်ထားသော order အတိုင်း run သည်။ Response မပြန်ဘဲ next မခေါ်ပါက request hang ဖြစ်နိုင်သည်။ Authentication သည် identity ကိုစစ်ပြီး authorization သည် action/resource permission ကို ထပ်စစ်သည်။\n\nလေ့ကျင့်ခန်း\nWrite a request timer middleware, then place it before a route. Add a second middleware that rejects a missing authorization header without logging its value.",
+  "course_id": "7bce1d69-5d57-4aec-9de1-5a1eb3e63509",
+  "course_slug": "express-js",
+  "description": "ordered functions, next, authentication boundaries, and request parsing",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "73c26f44-100a-4b60-ac20-4c5a7cd6d8df",
+  "module_id": "3ebaa707-47cf-4300-942a-1a1984f593b5",
+  "order_index": 6,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the request flow and retry after explaining the security boundary.",
+    "id": "957a8866-c219-47b8-a575-92ac465efa4a",
+    "questions": [
+      {
+        "explanation": "Each middleware must pass control or complete the response.",
+        "id": "1e9810bc-9d06-46ac-a7ac-f2b4915eb51d",
+        "options": [
+          "Call next() or send a response",
+          "Wait forever",
+          "Delete the route"
+        ],
+        "position": 1,
+        "prompt": "Middleware က request ဆက်သွားရန် ဘာလုပ်ရမည်နည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Examples are displayed as read-only learning content.",
+        "id": "4379e359-a536-44ad-9148-887c436e0eec",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes student Express.js code on its application host.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Backend boundaries must validate and authorize independently of the browser.",
+        "id": "75456541-1db4-44ab-b033-0af0b7ddc0c1",
+        "options": [
+          "Validate input and authorize records server-side",
+          "Trust a client user id",
+          "Return stack traces publicly"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects an Express API?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Middleware and the Request Pipeline knowledge check"
+  },
+  "slug": "01-middleware-and-the-request-pipeline",
+  "syntax_reference_ids": [],
+  "title": "Middleware and the Request Pipeline",
+  "translation": {
+    "english_available": true,
+    "english_length": 4147,
+    "myanmar_available": true,
+    "myanmar_length": 428
+  }
+}

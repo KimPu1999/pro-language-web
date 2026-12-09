@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "go version\ngo fmt ./...\ngo test ./...\ngo vet ./...",
+      "description": "Read-only Go example with placeholders. The Academy does not execute code on its host.",
+      "filename": "main.go",
+      "id": "2251d6ee-4707-4fa4-9fdc-050e52f05e3f",
+      "language": "go",
+      "lesson_id": "65959802-9404-49f0-980c-9ead5a979608",
+      "position": 1,
+      "title": "Packages & Modules: Concepts and boundaries — go example"
+    },
+    {
+      "code": "[go]\n\tmodule = example.com/service\n\tpolicy = format-test-review",
+      "description": "Read-only Go example with placeholders. The Academy does not execute code on its host.",
+      "filename": "go-course.ini",
+      "id": "7b3cecc8-d7a7-41c8-98f7-2e6ece7fa0fa",
+      "language": "ini",
+      "lesson_id": "65959802-9404-49f0-980c-9ead5a979608",
+      "position": 2,
+      "title": "Packages & Modules: Concepts and boundaries — ini example"
+    }
+  ],
+  "content_en": "Introduction\nPackages & Modules: Concepts and boundaries develops the Go concepts, types, package boundaries, and runtime behavior behind packages & modules through small, reviewable Go examples.\n\nLearning objectives\n- Explain the Go language, package, build, and runtime boundaries involved.\n- Implement a focused change with explicit errors, tests, and documented assumptions.\n- Identify performance, dependency, input-validation, concurrency, and secret-handling risks.\n\nPrerequisites\nComplete Module 1 and the preceding Go lessons. Use a disposable module and placeholder configuration.\n\nGo workflow\nsource -> package -> module dependencies -> gofmt/test/vet -> build -> isolated verification -> release evidence\n\nDetailed theory\nGo's standard library and toolchain reward small packages, explicit data flow, and visible failure handling. Treat module versions, compiler behavior, goroutine lifetimes, network boundaries, database connections, configuration, and build artifacts as part of the application contract. A passing test covers only its assertions and environment.\n\nStep-by-step workflow\n1. Confirm the module root, Go version, package names, and dependency policy.\n2. Read the smallest relevant implementation and test before changing it.\n3. Implement one focused change with explicit error paths and bounded resource use.\n4. Run formatting, focused tests, the full test suite, vet, and race checks where applicable.\n5. Record assumptions, security impact, observability, rollback, and deployment evidence.\n\nCommand example\n```bash\ngo version\ngo fmt ./...\ngo test ./...\ngo vet ./...\n```\n\nConfiguration example\n```ini\n[go]\n\tmodule = example.com/service\n\tpolicy = format-test-review\n```\n\nExpected result\nYou should be able to explain the package boundary, inputs, outputs, failure behavior, test evidence, and recovery path. The Academy displays Go examples and does not execute untrusted code on its application host.\n\nTroubleshooting\nCheck `go version`, `go env`, `go list -m all`, compiler output, package names, test isolation, goroutine cancellation, and the smallest failing test. Preserve the original error and logs before changing multiple variables.\n\nSecurity considerations\nNever hardcode credentials, execute untrusted input, expose stack traces or filesystem paths, or trust unvalidated network data. Use context deadlines, parameterized queries, least-privilege identities, dependency review, and redacted logs.\n\nPractice exercise\nDesign a small packages & modules project with a README, package boundary, focused API, test plan, failure cases, observability notes, and rollback procedure. Use placeholder data only.\n\nCommon mistakes\n- Running commands outside the module root or mixing package names.\n- Ignoring returned errors, leaking goroutines, or sharing mutable state without a contract.\n- Treating a passing build as proof of correctness, security, or production readiness.\n- Committing credentials, generated private data, or unreviewed dependencies.\n\nBest practices\nKeep packages cohesive, format and test every change, use explicit errors and context cancellation, validate external input, pin and review dependencies, and document operational ownership.\n\nSummary\nYou can now apply concepts and boundaries to packages & modules as a typed, testable, observable Go workflow.\n",
+  "content_file": "lessons/15-packages-modules-concepts-and-boundaries.json",
+  "content_mm": "Packages & Modules: Concepts and boundaries ကို လေ့လာရာတွင် the Go concepts, types, package boundaries, and runtime behavior behind packages & modules ကို package boundary၊ error handling၊ testing၊ security နှင့် deployment evidence များဖြင့် နားလည်ပါမည်။\n\nGo version၊ dependency၊ input validation၊ resource lifecycle နှင့် recovery path များကို စစ်ဆေးပြီးမှ ပြင်ဆင်ပါ။ Platform သည် untrusted Go code ကို မ run ပါ။",
+  "course_id": "42e48473-8424-497e-bbaa-92c39ba0af5a",
+  "course_slug": "go",
+  "description": "the Go concepts, types, package boundaries, and runtime behavior behind packages & modules",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "65959802-9404-49f0-980c-9ead5a979608",
+  "module_id": "11390e7b-dc2c-4e4e-a33a-7f149ec31a67",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Go package boundaries, errors, tests, security, and recovery.",
+    "id": "7fc1f727-3185-4e18-9969-d596fd3913bc",
+    "questions": [
+      {
+        "explanation": "Professional Go work makes behavior and operational boundaries visible.",
+        "id": "dfcb9787-4f3f-45e4-bf90-34a0c9c8e7f1",
+        "options": [
+          "Module scope, inputs, errors, tests, and recovery",
+          "Only whether it compiles",
+          "A credential copied into source"
+        ],
+        "position": 1,
+        "prompt": "What should be verified before implementing concepts and boundaries?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A build proves compilation; tests, review, security, and operations need separate evidence.",
+        "id": "941af04f-906d-4dd2-a9be-c131c8aeff89",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful go build proves that a service is secure and production-ready.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Explicit failure handling and bounded resources reduce operational risk.",
+        "id": "ec63af0d-1a05-4818-a1f6-e20222d36875",
+        "options": [
+          "Format, test, validate input, bound resources, and handle errors",
+          "Ignore errors and leak goroutines",
+          "Commit secrets for convenience"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves Go service reliability?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Packages & Modules: Concepts and boundaries knowledge check"
+  },
+  "slug": "15-packages-modules-concepts-and-boundaries",
+  "syntax_reference_ids": [],
+  "title": "Packages & Modules: Concepts and boundaries",
+  "translation": {
+    "english_available": true,
+    "english_length": 3312,
+    "myanmar_available": true,
+    "myanmar_length": 414
+  }
+}

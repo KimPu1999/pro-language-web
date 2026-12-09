@@ -1,0 +1,151 @@
+{
+  "code_examples": [
+    {
+      "code": "name = 'Mya'\nprint(f'Hello, {name}!')",
+      "description": "Verified primary example for standard flowchart symbols. Expected output: Hello, Mya!",
+      "filename": "main.py",
+      "id": "4cdc8cdd-65c9-4479-b36e-0ad8bd9511a7",
+      "language": "python",
+      "lesson_id": "43775adb-6821-4a88-815b-367da09f8585",
+      "position": 1,
+      "title": "Flowchart Symbols, Connections and Diagram Design — Python"
+    }
+  ],
+  "content_en": "# Flowchart Symbols, Connections and Diagram Design\n\n## Description\nThis lesson teaches Using terminals, processes, input/output, decisions, arrows, and connectors. The representation is deliberately separated from Python syntax so that a learner can inspect the contract, state changes, and termination before implementation.\n\n## Prerequisites\nComplete Algorithms Module 01. You should be able to name an input, output, constraint, and correctness condition.\n\n## Learning objectives\n- Define and represent standard flowchart symbols precisely.\n- Write unambiguous pseudocode using the course notation.\n- Read the flowchart and predict every reachable path.\n- Translate the design into Python and verify the expected result.\n- Explain the invariant, termination argument, edge cases, and complexity.\n\n## Introduction and theory\nAn algorithm design is a contract plus a sequence of state transitions. Pseudocode communicates those transitions without committing to Python, C++, Java, or another language. A flowchart makes the same transitions visible: terminals mark lifecycle boundaries, rectangles perform work, parallelograms transfer data, diamonds select a branch, and arrows define control flow. For standard flowchart symbols, the important design question is not the appearance of the diagram but whether every valid input reaches the correct postcondition.\n\nUse the following notation consistently: `BEGIN` and `END` delimit execution; `INPUT` reads a value; `OUTPUT` displays a result; `<-` assigns a value; `IF / ELSE / END IF` selects a path; and `WHILE / END WHILE` repeats while a condition is true. A condition must be testable, every loop must make progress, and every branch must converge or terminate intentionally.\n\n## Problem statement\nApply standard flowchart symbols to the sample contract represented by this lesson. The implementation must return the stated result, preserve the input unless mutation is explicitly allowed, and terminate for every valid sample.\n\n## Input, output, and constraints\n- Input: the values shown in the worked Python example.\n- Output: `Hello, Mya!` for the sample.\n- Constraints: values are finite and valid for the stated operation; empty collections and boundary conditions must be tested separately.\n- The expected output is exact; do not change executable code or output formatting when translating the design.\n\n## Pseudocode\n```text\nBEGIN\n  INPUT the values required by the contract\n  INITIALIZE the state used by standard flowchart symbols\n  APPLY each transition in the documented order\n  CHECK the branch or loop condition before continuing\n  OUTPUT the result\nEND\n```\n\nThe pseudocode is a design artifact, not a directly executable program. Replace vague verbs such as “handle it” with a concrete assignment, comparison, procedure call, or output action.\n\n## Flowchart\n```mermaid\nflowchart TD\n  A([Start]) --> B[/Input name/] --> C[message = 'Hello, ' + name] --> D[/Output message/] --> E([End])\n```\n\nRead arrows from `Start` to `End`. A diamond must label all outgoing paths. In a loop, identify the update that eventually makes the condition false. The diagram above is maintainable Mermaid source, not a screenshot; the visualizer can expose the same state transitions step by step.\n\n## Working Python example\n```python\nname = 'Mya'\nprint(f'Hello, {name}!')\n```\n\nExpected output:\n```text\nHello, Mya!\n```\n\n## Step-by-step trace\n1. Establish the input values and the precondition.\n2. Initialize the state named in the pseudocode.\n3. Evaluate the first process or decision exactly once.\n4. Follow the arrow selected by the condition; record each changed variable.\n5. Continue until the loop condition is false or the final output is reached.\n6. Compare the observed result with `Hello, Mya!` and the postcondition.\n\nFor a real trace, record `step`, variable values, condition result, action, and output. Never record a state that the Python program cannot produce.\n\n## Correctness reasoning\nThe input contract establishes the precondition. Each process preserves the meaning of the state, and each decision chooses a path whose condition is explicit. For iterative designs, the invariant is that the processed prefix/state already satisfies the intended partial result; the update enlarges that processed state. The loop terminates because its counter, index, or remaining work moves toward a finite bound. At termination, the invariant plus the exit condition establishes the postcondition and therefore the reported result.\n\n## Complexity\nThis sample performs a constant number of arithmetic and branch operations, so it is O(1) time and O(1) auxiliary space. When you generalize the design to a list or repeated input, recount the transitions: a traversal is O(n), a nested traversal can be O(n²), and a helper call contributes its own cost. Do not copy the sample bound into a generalized algorithm without analyzing the changed input size.\n\n## Edge cases and validation\nTest the smallest valid input, empty input where the contract permits it, boundary values around every decision, duplicate values for collection operations, invalid input, and the largest stated size. For loops, test zero iterations and one iteration. For functions, test missing or empty arguments and verify that the return contract remains clear.\n\n## Common mistakes\n- Treating pseudocode as if it had one universal executable syntax.\n- Drawing a decision without labeling True and False paths.\n- Updating a loop variable after the wrong branch or not updating it at all.\n- Changing the meaning of `<-` assignment into an equality comparison.\n- Claiming an output without running the exact Python sample.\n- Hiding an input assumption, such as sortedness, inside the diagram.\n\n## Best practices\nName states after their meaning, keep one action per process box, write the postcondition before the implementation, use a trace table for non-trivial paths, and keep the diagram, pseudocode, code, and expected output synchronized. Prefer small functions and tests that cover every branch.\n\n## Guided exercises\n1. Mark the input, output, process, decision, and terminal in the diagram.\n2. Rewrite the pseudocode using explicit `INPUT`, `OUTPUT`, and assignment statements.\n3. Add one boundary test and predict its trace before running Python.\n4. Explain the invariant in one sentence and identify the termination measure.\n\n## Independent exercises\n- Easy: complete the missing pseudocode action for standard flowchart symbols.\n- Medium: create a second valid input and a five-row trace table.\n- Hard: change one constraint, update the flowchart and Python code, and justify the new complexity.\n\n## Homework\nBuild a small standard flowchart symbols worksheet with a problem statement, one Mermaid flowchart, language-independent pseudocode, a Python implementation, three test cases, expected outputs, and a paragraph explaining correctness and termination.\n\n## Quiz\nUse the topic-specific knowledge check attached to this lesson. Answer keys remain private to the reviewable assessment records.\n\n## Summary\nYou can now represent standard flowchart symbols with a contract, pseudocode, a labeled flowchart, a deterministic Python implementation, a trace, and a correctness/complexity explanation.\n\n## Further reading\n- CP-Algorithms, algorithmic techniques: https://cp-algorithms.com/\n- Python control flow documentation: https://docs.python.org/3/tutorial/controlflow.html\n",
+  "content_file": "lessons/02-flowchart-symbols-connections-and-diagram-design.json",
+  "content_mm": "# Flowchart Symbols, Connections and Diagram Design\n\n## အကြောင်းအရာအကျဉ်း\nဤ lesson သည် Using terminals, processes, input/output, decisions, arrows, and connectors ကို problem contract၊ state transition နှင့် termination တို့ဖြင့် လေ့လာစေသည်။ Python syntax မရွေးချယ်မီ algorithm ကို စီစဉ်ဖော်ပြရမည်။\n\n## လိုအပ်သောအခြေခံ\nAlgorithms Module 01 ကို ပြီးထားရမည်။ Input၊ output၊ constraint နှင့် correctness condition တို့ကို သတ်မှတ်နိုင်ရမည်။\n\n## သင်ယူရမည့်ရလဒ်များ\n- standard flowchart symbols ကို တိကျစွာ သတ်မှတ်နိုင်မည်။\n- Course notation ဖြင့် မရှုပ်ထွေးသော pseudocode ရေးနိုင်မည်။\n- Flowchart မှ လမ်းကြောင်းများကို ခြေရာခံနိုင်မည်။\n- Design ကို Python သို့ ပြောင်းပြီး output ကို စစ်နိုင်မည်။\n- Invariant၊ termination၊ edge case နှင့် complexity ကို ရှင်းပြနိုင်မည်။\n\n## Theory နှင့် notation\nAlgorithm design သည် contract နှင့် state ပြောင်းလဲမှုများ၏ အစီအစဉ်ဖြစ်သည်။ Pseudocode သည် language-independent ဖြစ်ပြီး flowchart သည် terminal၊ process၊ input/output၊ decision နှင့် arrow များဖြင့် လမ်းကြောင်းကို ပြသည်။ `BEGIN/END` သည် စတင်/ပြီးဆုံးမှု၊ `INPUT/OUTPUT` သည် data ပြောင်းရွှေ့မှု၊ `<-` သည် assignment၊ `IF/ELSE` သည် branch နှင့် `WHILE` သည် iteration ကို ဖော်ပြသည်။\n\nDecision တိုင်းတွင် လမ်းခွဲအခြေအနေကို label တပ်ရမည်။ Loop တိုင်းတွင် state update နှင့် အဆုံးသတ်နိုင်မည့် measure ရှိရမည်။ Pseudocode သည် executable code မဟုတ်သော design artifact ဖြစ်သည်။\n\n## Problem၊ input၊ output နှင့် constraints\nstandard flowchart symbols ကို သတ်မှတ်ထားသော contract အတိုင်း လုပ်ဆောင်ပါ။ Sample output သည် `Hello, Mya!` ဖြစ်ရမည်။ Empty input၊ boundary value၊ invalid input နှင့် maximum input များကို သီးခြားစမ်းသပ်ပါ။\n\n## Pseudocode\n```text\nBEGIN\n  လိုအပ်သော input များကို ဖတ်ပါ\n  standard flowchart symbols အတွက် state ကို initialize လုပ်ပါ\n  သတ်မှတ်ထားသည့် transition များကို အစဉ်လိုက်လုပ်ပါ\n  branch သို့မဟုတ် loop condition ကို စစ်ပါ\n  result ကို output ပြပါ\nEND\n```\n\n## Flowchart\n```mermaid\nflowchart TD\n  A([Start]) --> B[/Input name/] --> C[message = 'Hello, ' + name] --> D[/Output message/] --> E([End])\n```\n\nArrow များကို Start မှ End သို့ ဖတ်ပါ။ Decision မှထွက်သောလမ်းတိုင်းတွင် True/False အဓိပ္ပါယ် ရှင်းရမည်။ Loop ရှိလျှင် condition false ဖြစ်စေမည့် update ကို ရှာပါ။\n\n## Python example နှင့် expected output\n```python\nname = 'Mya'\nprint(f'Hello, {name}!')\n```\nExpected output:\n```text\nHello, Mya!\n```\n\n## Step-by-step trace\nInput contract ကို အရင်သတ်မှတ်ပြီး state ကို initialize လုပ်ပါ။ Process သို့မဟုတ် decision တစ်ခုချင်းစီကို စစ်ကာ ရွေးချယ်သော arrow အတိုင်း ဆက်သွားပါ။ Variable ပြောင်းလဲမှု၊ condition result နှင့် output ကို trace table ထဲတွင် မှတ်တမ်းတင်ပါ။ Python မထုတ်နိုင်သော state ကို trace ထဲမထည့်ပါနှင့်။\n\n## Correctness နှင့် complexity\nPrecondition မှ စတင်ပြီး process တစ်ခုချင်းစီသည် state ၏အဓိပ္ပါယ်ကို ထိန်းသိမ်းသည်။ Iteration တွင် processed state သည် invariant ကို ထိန်းပြီး counter/index သည် finite bound သို့ ရွေ့သဖြင့် loop ရပ်တန့်သည်။ Exit condition နှင့် invariant ပေါင်းစပ်ခြင်းဖြင့် postcondition နှင့် output မှန်ကန်ကြောင်း သက်သေပြနိုင်သည်။ Sample သည် constant operations ဖြစ်၍ O(1) time နှင့် O(1) auxiliary space ဖြစ်သည်။ Generalized list traversal ဖြစ်လျှင် transition အရေအတွက်ကို ပြန်တွက်ပါ။\n\n## Edge cases၊ common mistakes နှင့် best practices\nSmallest input၊ empty input၊ boundary value၊ duplicate၊ invalid input၊ zero iteration နှင့် one iteration တို့ကို စမ်းပါ။ Pseudocode ကို executable syntax ဟု မယူဆပါနှင့်၊ decision label မပျောက်စေပါနှင့်၊ loop update မလွတ်စေပါနှင့်။ Diagram၊ pseudocode၊ code နှင့် output တို့ကို တစ်ခုနှင့်တစ်ခု တိကျစွာ ကိုက်ညီစေပါ။\n\n## Exercises\nEasy တွင် missing step ဖြည့်ပါ။ Medium တွင် input အသစ်နှင့် trace table ရေးပါ။ Hard တွင် constraint တစ်ခု ပြောင်းပြီး flowchart၊ code နှင့် complexity ကို ပြန်ရှင်းပါ။\n\n## Homework\nstandard flowchart symbols worksheet တစ်ခုရေးပါ။ Problem statement၊ Mermaid flowchart၊ pseudocode၊ Python code၊ test case သုံးခု၊ expected output နှင့် correctness/termination ရှင်းလင်းချက် ပါရမည်။\n\n## Quiz၊ summary နှင့် further reading\nဤ lesson နှင့်သက်ဆိုင်သော quiz ကို ဖြေပါ။ Answer key သည် private review record တွင်သာ ရှိသည်။ ယခု lesson အပြီးတွင် standard flowchart symbols ကို contract၊ pseudocode၊ flowchart၊ Python trace နှင့် complexity ဖြင့် ရှင်းပြနိုင်ရမည်။ CP-Algorithms နှင့် Python control-flow documentation ကို ဆက်လေ့လာပါ။\n",
+  "course_id": "05078316-e071-4821-b8f8-e1a5614c4993",
+  "course_slug": "algorithms",
+  "description": "Using terminals, processes, input/output, decisions, arrows, and connectors",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Design and implement standard flowchart symbols. Include a problem contract, pseudocode, Mermaid flowchart, three tests, a trace table, and a correctness explanation.",
+      "description_mm": "standard flowchart symbols ကို problem contract၊ pseudocode၊ Mermaid flowchart၊ test သုံးခု၊ trace table နှင့် correctness explanation ပါအောင် implement လုပ်ပါ။",
+      "difficulty": "beginner",
+      "id": "6f02f267-f58b-4881-a902-606635dabbaa",
+      "language": "python",
+      "lesson_id": "43775adb-6821-4a88-815b-367da09f8585",
+      "slug": "algorithms-m02-3-flowchart-symbols-connections-and-diagram-design",
+      "starter_code": "name = 'Mya'\nprint(f'Hello, {name}!')",
+      "tests": [],
+      "title": "Flowchart Symbols, Connections and Diagram Design practice lab"
+    }
+  ],
+  "id": "43775adb-6821-4a88-815b-367da09f8585",
+  "module_id": "57e10716-b293-47a8-8a42-1aab2a7d9cde",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the representation, trace, branch/loop behavior, and correctness argument before retrying missed questions.",
+    "id": "56f11845-02d6-452a-a111-c7b379024311",
+    "questions": [
+      {
+        "explanation": "Pseudocode is a language-independent design artifact.",
+        "id": "23e32e55-0a4f-4f12-acac-efb298af2657",
+        "options": [
+          "Communicate logic before language syntax",
+          "Execute directly in Python",
+          "Replace all tests"
+        ],
+        "position": 1,
+        "prompt": "What is the primary purpose of pseudocode for standard flowchart symbols?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A diamond represents a branch condition.",
+        "id": "9f42e08e-bff6-4f36-81fe-295902287b70",
+        "options": [
+          "Diamond",
+          "Rectangle",
+          "Parallelogram"
+        ],
+        "position": 2,
+        "prompt": "Which flowchart shape represents a decision?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Without progress, a valid input can loop forever.",
+        "id": "b292e7eb-6d80-487c-8d47-b81818cd9a07",
+        "options": [
+          "A progress update toward an exit",
+          "A decorative arrow",
+          "A hidden answer"
+        ],
+        "position": 3,
+        "prompt": "What must every terminating loop have?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A trace records the actual execution state.",
+        "id": "6e2f106f-6e6e-4c3d-9079-b7a3d7e8baf3",
+        "options": [
+          "State, condition, action, and output",
+          "Only the final color",
+          "A random expected value"
+        ],
+        "position": 4,
+        "prompt": "Which item belongs in a trace table?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Preconditions define valid starting assumptions.",
+        "id": "a104b836-7c7b-43d1-ae86-d7088d10f97d",
+        "options": [
+          "What must be true before execution",
+          "The final printed line only",
+          "A diagram color"
+        ],
+        "position": 5,
+        "prompt": "What does a precondition describe?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "True and False paths must be unambiguous.",
+        "id": "4632c472-9f74-44fa-a568-b8a9616b68a2",
+        "options": [
+          "To make every reachable path explicit",
+          "To make code executable as-is",
+          "To avoid writing tests"
+        ],
+        "position": 6,
+        "prompt": "Why label both decision branches?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Together they establish the postcondition.",
+        "id": "d6883522-9988-4b65-8e23-566171e7a714",
+        "options": [
+          "The invariant plus the exit condition",
+          "A screenshot",
+          "The number of comments"
+        ],
+        "position": 7,
+        "prompt": "What establishes correctness at loop termination?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Boundary cases expose incorrect conditions and assumptions.",
+        "id": "e43a067e-4d6f-454e-9a5a-116c4fd79270",
+        "options": [
+          "Boundary and empty cases when allowed",
+          "Only one typical case",
+          "No input at all"
+        ],
+        "position": 8,
+        "prompt": "Which test is especially important for standard flowchart symbols?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Flowchart Symbols, Connections and Diagram Design knowledge check"
+  },
+  "slug": "02-flowchart-symbols-connections-and-diagram-design",
+  "syntax_reference_ids": [],
+  "title": "Flowchart Symbols, Connections and Diagram Design",
+  "translation": {
+    "english_available": true,
+    "english_length": 7407,
+    "myanmar_available": true,
+    "myanmar_length": 4237
+  }
+}

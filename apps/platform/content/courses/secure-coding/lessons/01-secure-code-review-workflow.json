@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "Review checklist:\n- input boundary\n- output context\n- authn/authz\n- secrets and dependencies\n- logging and safe errors\n- regression test",
+      "description": "Static security example for authorized study; the Academy does not execute vulnerable code.",
+      "filename": "text",
+      "id": "bf2ee1f8-e7e5-412c-adc9-07f9db5dca9d",
+      "language": "text",
+      "lesson_id": "23fe9072-948c-4537-b804-ac07dc833ee5",
+      "position": 1,
+      "title": "Secure Code Review Workflow secure example"
+    },
+    {
+      "code": "Verify input boundary, exact output context, authentication, object authorization, secrets, dependencies, regression evidence, logging, and residual risk.",
+      "description": "Static secure coding verification checklist.",
+      "filename": "verification.txt",
+      "id": "62769a69-205e-4715-ab15-1fe63eed9e91",
+      "language": "text",
+      "lesson_id": "23fe9072-948c-4537-b804-ac07dc833ee5",
+      "position": 2,
+      "title": "Secure Code Review Workflow verification"
+    }
+  ],
+  "content_en": "Introduction\nSecure Code Review Workflow introduces before/after comparison, evidence, regression tests, and responsible disclosure through authorized, synthetic security practice.\n\nLearning objectives\n- Explain before/after comparison, evidence, regression tests, and responsible disclosure, the trust boundary, and the likely failure mode.\n- Compare insecure and secure patterns without executing an attack.\n- Produce a mitigation, verification step, and security checklist item.\n\nPrerequisites\nComplete Module 1 lesson 7 first.\n\nSecure architecture diagram\nbrowser/client -> authenticated API -> validation/authorization -> safe service/database -> audit evidence\n\nDetailed theory\nA review classifies trust boundaries, data flows, dangerous sinks, missing controls, and evidence. Prefer a small reproducible finding, a secure remediation, a regression test, and a documented limitation. Heuristic playground feedback is educational and never a complete security assessment.\n\nInsecure pattern (static educational example)\nReview checklist:\n- input boundary\n- output context\n- authn/authz\n- secrets and dependencies\n- logging and safe errors\n- regression test\n\nRoot cause analysis\nThe risk appears when untrusted data, identity, or control flow crosses a boundary without a context-appropriate control. Review the source, sink, assumptions, impact, and missing evidence.\n\nSecure implementation guidance\nUse typed contracts, allowlists, context-specific encoding, parameterized queries, server-side authorization, safe errors, least privilege, secure secrets, and regression tests. Keep all vulnerable examples isolated and non-executable.\n\nExpected secure behavior\nMalformed input is rejected, unauthorized access is denied without unnecessary disclosure, data remains separate from commands or markup, and logs contain useful evidence without secrets.\n\nStep-by-step implementation\n1. Identify assets, actors, entry points, trust boundaries, and dangerous sinks.\n2. Reproduce the issue only with synthetic data in an authorized local diagram or static simulator.\n3. Apply the smallest appropriate mitigation at the server boundary.\n4. Add positive, negative, authorization, and regression tests.\n5. Review dependencies, secrets, logging, deployment, and recovery assumptions.\n\nInteractive visualizer\nUse the secure code playground, vulnerability lab, threat modeling, code review, checklist, and labs. They are educational simulations, not comprehensive security verification or public attack tools.\n\nCommon mistakes\n- Treating client validation or hidden UI as authorization.\n- Using one encoder for every output context.\n- Concatenating SQL, shell, HTML, or JavaScript with untrusted values.\n- Logging passwords, tokens, or sensitive personal data.\n- Claiming a heuristic check proves an application is secure.\n\nTroubleshooting\nCheck the exact context, identity and object scope, validation order, error behavior, dependency version, test fixture, and evidence. Keep findings reproducible and scoped to the authorized synthetic lab.\n\nBest practices\n- Deny by default, minimize privileges, use secure framework defaults, rotate secrets, patch dependencies, log security events safely, and test both allow and deny paths.\n- Document residual risk and route real findings through an authorized disclosure or incident process.\n\nSecurity checklist\nInput boundary ✓  Output context ✓  Authentication ✓  Authorization ✓  Secrets ✓  Dependencies ✓  Regression evidence ✓\n\nHands-on exercise\nReview a synthetic snippet, name the weakness, propose a fix, and write the regression test that proves the fix.\n\nQuiz\nSecurity review result ကို ဘယ်လိုဖော်ပြသင့်သနည်း?\nOptions: Finding, impact, fix, evidence, and limitation | A claim of complete security | A public exploit target\nCorrect answer: Finding, impact, fix, evidence, and limitation\nExplanation: Responsible review communicates evidence and scope honestly.\n\nMini project\nBuild a synthetic secure endpoint review: map the trust boundary, show an insecure static snippet, write the secure version, define an authorization and validation test, and document limitations.\n\nSummary\nYou can now reason about before/after comparison, evidence, regression tests, and responsible disclosure with vulnerability cause, mitigation, evidence, and scope in view.\n\nNext lesson\nNext: open the secure code playground and threat modeling tool.\n\nMyanmar explanation\nCode review တွင် trust boundary၊ data flow၊ dangerous sink၊ missing control နှင့် evidence ကိုစစ်ပြီး regression test ထည့်ပါ။ Heuristic result သည် full assessment မဟုတ်ပါ။\n",
+  "content_file": "lessons/01-secure-code-review-workflow.json",
+  "content_mm": "Secure Code Review Workflow\n\nCode review တွင် trust boundary၊ data flow၊ dangerous sink၊ missing control နှင့် evidence ကိုစစ်ပြီး regression test ထည့်ပါ။ Heuristic result သည် full assessment မဟုတ်ပါ။\n\nလေ့ကျင့်ခန်း\nReview a synthetic snippet, name the weakness, propose a fix, and write the regression test that proves the fix.",
+  "course_id": "ae4f7cb9-456d-42d1-94ec-2a4284381ff4",
+  "course_slug": "secure-coding",
+  "description": "before/after comparison, evidence, regression tests, and responsible disclosure",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "23fe9072-948c-4537-b804-ac07dc833ee5",
+  "module_id": "f3433f55-58c3-4b04-8829-8b9b0444c019",
+  "order_index": 8,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the trust boundary, secure fix, verification evidence, and remaining scope before retrying.",
+    "id": "ae3fa18f-9d03-46d5-8183-f279a83c0427",
+    "questions": [
+      {
+        "explanation": "Responsible review communicates evidence and scope honestly.",
+        "id": "2f81a3fe-6285-45dd-a0be-2ce4c90b6f8a",
+        "options": [
+          "Finding, impact, fix, evidence, and limitation",
+          "A claim of complete security",
+          "A public exploit target"
+        ],
+        "position": 1,
+        "prompt": "Security review result ကို ဘယ်လိုဖော်ပြသင့်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Clients are untrusted; authorization must be enforced server-side for each object and action.",
+        "id": "b8395e03-d4f9-4dd0-9d2f-209a1f093e9c",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: client-side validation replaces server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Training must not target public or production systems.",
+        "id": "ac8efaeb-b85b-4f02-93dc-d7d00ee9c924",
+        "options": [
+          "An authorized isolated synthetic lab",
+          "A public target",
+          "Production infrastructure"
+        ],
+        "position": 3,
+        "prompt": "Where should vulnerability exercises run?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Secure releases need reproducible, scoped, tested, and observable evidence.",
+        "id": "df3ce9cb-c88c-45ca-bdb7-db4fe02973cd",
+        "options": [
+          "Threat model, context-specific controls, tests, dependency review, monitoring, and rollback evidence",
+          "Only a scanner screenshot",
+          "A credential committed to source"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional secure coding release?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Secure Code Review Workflow knowledge check"
+  },
+  "slug": "01-secure-code-review-workflow",
+  "syntax_reference_ids": [],
+  "title": "Secure Code Review Workflow",
+  "translation": {
+    "english_available": true,
+    "english_length": 4565,
+    "myanmar_available": true,
+    "myanmar_length": 327
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "# Insecure: trust a request value\nuser_id = request.query_params[\"user_id\"]\n\n# Secure boundary: authenticate and authorize server-side\nuser = current_user(request)\nresource = load_owned_resource(user.id)",
+      "description": "Static security example for authorized study; the Academy does not execute vulnerable code.",
+      "filename": "python",
+      "id": "b31d1536-d36c-4ca0-a652-379312ef96b5",
+      "language": "python",
+      "lesson_id": "a842de1f-de46-4395-8b1a-3536ef240090",
+      "position": 1,
+      "title": "What Secure Coding Means secure example"
+    },
+    {
+      "code": "Verify input boundary, exact output context, authentication, object authorization, secrets, dependencies, regression evidence, logging, and residual risk.",
+      "description": "Static secure coding verification checklist.",
+      "filename": "verification.txt",
+      "id": "e3fa3f34-44ed-431a-b2bc-6af6055fb0a8",
+      "language": "text",
+      "lesson_id": "a842de1f-de46-4395-8b1a-3536ef240090",
+      "position": 2,
+      "title": "What Secure Coding Means verification"
+    }
+  ],
+  "content_en": "Introduction\nWhat Secure Coding Means introduces security properties, trust boundaries, and secure defaults through authorized, synthetic security practice.\n\nLearning objectives\n- Explain security properties, trust boundaries, and secure defaults, the trust boundary, and the likely failure mode.\n- Compare insecure and secure patterns without executing an attack.\n- Produce a mitigation, verification step, and security checklist item.\n\nPrerequisites\nNo security experience is required; basic web/backend concepts help.\n\nSecure architecture diagram\nbrowser/client -> authenticated API -> validation/authorization -> safe service/database -> audit evidence\n\nDetailed theory\nSecure coding reduces the likelihood and impact of vulnerabilities by treating input, identity, authorization, output, dependencies, and operational failures as explicit boundaries. It is not a single scanner or framework setting. The server must authenticate the current principal and authorize each object access; client-supplied ids are data, not proof.\n\nInsecure pattern (static educational example)\n# Insecure: trust a request value\nuser_id = request.query_params[\"user_id\"]\n\n# Secure boundary: authenticate and authorize server-side\nuser = current_user(request)\nresource = load_owned_resource(user.id)\n\nRoot cause analysis\nThe risk appears when untrusted data, identity, or control flow crosses a boundary without a context-appropriate control. Review the source, sink, assumptions, impact, and missing evidence.\n\nSecure implementation guidance\nUse typed contracts, allowlists, context-specific encoding, parameterized queries, server-side authorization, safe errors, least privilege, secure secrets, and regression tests. Keep all vulnerable examples isolated and non-executable.\n\nExpected secure behavior\nMalformed input is rejected, unauthorized access is denied without unnecessary disclosure, data remains separate from commands or markup, and logs contain useful evidence without secrets.\n\nStep-by-step implementation\n1. Identify assets, actors, entry points, trust boundaries, and dangerous sinks.\n2. Reproduce the issue only with synthetic data in an authorized local diagram or static simulator.\n3. Apply the smallest appropriate mitigation at the server boundary.\n4. Add positive, negative, authorization, and regression tests.\n5. Review dependencies, secrets, logging, deployment, and recovery assumptions.\n\nInteractive visualizer\nUse the secure code playground, vulnerability lab, threat modeling, code review, checklist, and labs. They are educational simulations, not comprehensive security verification or public attack tools.\n\nCommon mistakes\n- Treating client validation or hidden UI as authorization.\n- Using one encoder for every output context.\n- Concatenating SQL, shell, HTML, or JavaScript with untrusted values.\n- Logging passwords, tokens, or sensitive personal data.\n- Claiming a heuristic check proves an application is secure.\n\nTroubleshooting\nCheck the exact context, identity and object scope, validation order, error behavior, dependency version, test fixture, and evidence. Keep findings reproducible and scoped to the authorized synthetic lab.\n\nBest practices\n- Deny by default, minimize privileges, use secure framework defaults, rotate secrets, patch dependencies, log security events safely, and test both allow and deny paths.\n- Document residual risk and route real findings through an authorized disclosure or incident process.\n\nSecurity checklist\nInput boundary ✓  Output context ✓  Authentication ✓  Authorization ✓  Secrets ✓  Dependencies ✓  Regression evidence ✓\n\nHands-on exercise\nIdentify the trust boundaries in a course details request and write one security property for each boundary.\n\nQuiz\nSecure coding ၏ အဓိကရည်ရွယ်ချက်က ဘာလဲ?\nOptions: Protect data and behavior at explicit trust boundaries | Hide every error from developers | Trust all browser input\nCorrect answer: Protect data and behavior at explicit trust boundaries\nExplanation: Security is a set of verified properties across boundaries, not one tool.\n\nMini project\nBuild a synthetic secure endpoint review: map the trust boundary, show an insecure static snippet, write the secure version, define an authorization and validation test, and document limitations.\n\nSummary\nYou can now reason about security properties, trust boundaries, and secure defaults with vulnerability cause, mitigation, evidence, and scope in view.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nSecure coding သည် input၊ identity၊ authorization၊ output၊ dependency နှင့် failure boundary များကို explicit သတ်မှတ်ပြီး vulnerability risk ကိုလျှော့ချပေးသည်။ Client id သည် authorization proof မဟုတ်ပါ။\n",
+  "content_file": "lessons/01-what-secure-coding-means.json",
+  "content_mm": "What Secure Coding Means\n\nSecure coding သည် input၊ identity၊ authorization၊ output၊ dependency နှင့် failure boundary များကို explicit သတ်မှတ်ပြီး vulnerability risk ကိုလျှော့ချပေးသည်။ Client id သည် authorization proof မဟုတ်ပါ။\n\nလေ့ကျင့်ခန်း\nIdentify the trust boundaries in a course details request and write one security property for each boundary.",
+  "course_id": "ae4f7cb9-456d-42d1-94ec-2a4284381ff4",
+  "course_slug": "secure-coding",
+  "description": "security properties, trust boundaries, and secure defaults",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "a842de1f-de46-4395-8b1a-3536ef240090",
+  "module_id": "f3433f55-58c3-4b04-8829-8b9b0444c019",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the trust boundary, secure fix, verification evidence, and remaining scope before retrying.",
+    "id": "731f6c76-183c-4db3-9eb3-dd8097c54145",
+    "questions": [
+      {
+        "explanation": "Security is a set of verified properties across boundaries, not one tool.",
+        "id": "cf315eb1-bc46-4258-bf3b-e29c3777d0d7",
+        "options": [
+          "Protect data and behavior at explicit trust boundaries",
+          "Hide every error from developers",
+          "Trust all browser input"
+        ],
+        "position": 1,
+        "prompt": "Secure coding ၏ အဓိကရည်ရွယ်ချက်က ဘာလဲ?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Clients are untrusted; authorization must be enforced server-side for each object and action.",
+        "id": "22cf62d1-d0bd-40c1-85ae-e2a536a2a573",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: client-side validation replaces server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Training must not target public or production systems.",
+        "id": "077d5e6e-8087-4c14-9526-18e5a4eee6b4",
+        "options": [
+          "An authorized isolated synthetic lab",
+          "A public target",
+          "Production infrastructure"
+        ],
+        "position": 3,
+        "prompt": "Where should vulnerability exercises run?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Secure releases need reproducible, scoped, tested, and observable evidence.",
+        "id": "49406f0f-8da7-4bf9-92a8-48ce1ac084b6",
+        "options": [
+          "Threat model, context-specific controls, tests, dependency review, monitoring, and rollback evidence",
+          "Only a scanner screenshot",
+          "A credential committed to source"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional secure coding release?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "What Secure Coding Means knowledge check"
+  },
+  "slug": "01-what-secure-coding-means",
+  "syntax_reference_ids": [],
+  "title": "What Secure Coding Means",
+  "translation": {
+    "english_available": true,
+    "english_length": 4687,
+    "myanmar_available": true,
+    "myanmar_length": 350
+  }
+}

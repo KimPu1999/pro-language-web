@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "void main() {\n  const values = <String>['typed', 'null-safe', 'testable'];\n  print('production boundaries, security, and maintenance for explicit failure paths');\n  print(values.join(', '));\n}",
+      "description": "Read-only Dart example. Use a compatible local SDK; hosted arbitrary execution is disabled.",
+      "filename": "main.dart",
+      "id": "ea2817f9-ce3f-4e3f-a995-ebedf28d142b",
+      "language": "dart",
+      "lesson_id": "08b7fbc7-c7ac-43c5-8704-cdfc81572236",
+      "position": 1,
+      "title": "Exceptions and Diagnostics: Production Practice — example 1"
+    },
+    {
+      "code": "// Example 2: review production boundaries, security, and maintenance for explicit failure paths\nvoid main() => print('Read-only Dart example');",
+      "description": "Read-only Dart example. Use a compatible local SDK; hosted arbitrary execution is disabled.",
+      "filename": "main.dart",
+      "id": "eca12456-3c94-4b17-8cde-bafcbca18ac8",
+      "language": "dart",
+      "lesson_id": "08b7fbc7-c7ac-43c5-8704-cdfc81572236",
+      "position": 2,
+      "title": "Exceptions and Diagnostics: Production Practice — example 2"
+    },
+    {
+      "code": "// Example 3: review production boundaries, security, and maintenance for explicit failure paths\nvoid main() => print('Read-only Dart example');",
+      "description": "Read-only Dart example. Use a compatible local SDK; hosted arbitrary execution is disabled.",
+      "filename": "main.dart",
+      "id": "3a9c3357-9395-4b1f-a4de-c37123c888f2",
+      "language": "dart",
+      "lesson_id": "08b7fbc7-c7ac-43c5-8704-cdfc81572236",
+      "position": 3,
+      "title": "Exceptions and Diagnostics: Production Practice — example 3"
+    }
+  ],
+  "content_en": "Introduction\nExceptions and Diagnostics: Production Practice introduces production boundaries, security, and maintenance for explicit failure paths with Dart 3.x and compatible Flutter 3.x guidance.\n\nLearning objectives\n- Explain production boundaries, security, and maintenance for explicit failure paths and identify the language, package, platform, or runtime boundary.\n- Read and write sound null-safe Dart with explicit failure handling.\n- Connect the example to Flutter UI, networking, testing, and deployment decisions.\n\nPrerequisites\nComplete the earlier lessons in Module 11.\n\nChosen compatibility\nUse a stable Dart 3.x SDK and a compatible stable Flutter 3.x SDK. Record exact versions in each pubspec.yaml, CI environment, and project README before running framework examples. Verify `dart --version`, `flutter --version`, and `flutter doctor` locally.\n\nDetailed theory\nThis lesson applies production boundaries, security, and maintenance for explicit failure paths. Use sound null safety, explicit contracts, analyzer diagnostics, focused tests, and documented Dart or Flutter SDK compatibility. Treat network, file, JSON, and platform input as untrusted.\n\nDart syntax\nfinal value = expression;\nprint(value);\n\nWorking code example\n```dart\nvoid main() {\n  const values = <String>['typed', 'null-safe', 'testable'];\n  print('production boundaries, security, and maintenance for explicit failure paths');\n  print(values.join(', '));\n}\n```\n\nExpected output\nRun the example with `dart run` in a local Dart project using the documented SDK. The shown input produces deterministic output.\n\nLine-by-line explanation\nThe main function is the entry point. Declarations establish typed or inferred state. The central statement performs one focused operation, and the final statement exposes a result. Read the first analyzer diagnostic before changing unrelated code.\n\nCompiler error explanation\nCommon diagnostics include assigning a nullable value where a non-null value is required, using a value with the wrong type, missing imports, and invalid async return types. Fix the contract or add a real guard rather than forcing null away.\n\nCommon mistakes\n- Mixing Dart and Flutter SDK constraints without checking compatibility.\n- Using `!` to silence null safety instead of proving a value exists.\n- Ignoring Future errors or forgetting to await asynchronous work.\n- Logging tokens, API keys, or private data in mobile or web builds.\n\nBest practices\nUse sound null safety, final and const deliberately, analyzer lints, immutable models where appropriate, cancellation/timeouts for requests, tests, secure storage for secrets, and declared package constraints.\n\nSecurity considerations\nNever execute arbitrary Dart or Flutter code inside FastAPI workers. A runner must isolate processes, network, filesystem, CPU, memory, output, concurrency, and cleanup. Treat JSON and HTTP responses as untrusted input and keep credentials out of client applications.\n\nPractice exercises\n- Easy: reproduce the example and introduce one intentional analyzer error.\n- Medium: fix it with a type-safe guard or validation step.\n- Challenge: add a test, timeout, JSON model, or Flutter state boundary appropriate to the topic.\nHints: identify what static analysis proves, what runtime input can violate, and where validation belongs.\nGuided solution: run `dart analyze`, fix the first diagnostic, then add a focused test for the failure case.\n\nQuiz\n1. What protects a value that may be absent? Sound null safety and an explicit check.\n2. True or false: a client app can safely contain a private API key. False.\n3. Which command checks a Dart project? dart analyze.\n4. What should network code handle? Timeouts, non-success responses, parsing errors, and cancellation.\n\nSummary\nYou can now explain production boundaries, security, and maintenance for explicit failure paths, interpret Dart analyzer diagnostics, and separate static checks from runtime validation.\n\nNext lesson\nContinue to the next module.\n",
+  "content_file": "lessons/12-exceptions-and-diagnostics-production-practice.json",
+  "content_mm": "Exceptions and Diagnostics: Production Practice ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nexplicit failure paths အတွက် implementation၊ testing နှင့် production practice ကို လေ့လာပါမည်။",
+  "course_id": "a5e42f4a-8367-45cf-b9d0-590ca56fb26f",
+  "course_slug": "dart",
+  "description": "This lesson applies production boundaries, security, and maintenance for explicit failure paths. Use sound null safety, explicit contracts, analyzer diagnostics, focused tests, and documented Dart or Flutter SDK compatibility. Treat network, file, JSON, and platform input as untrusted.",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "08b7fbc7-c7ac-43c5-8704-cdfc81572236",
+  "module_id": "ba240eab-3bb2-4ecc-bd9c-7f4fc3339c5d",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review null safety, analyzer diagnostics, compatibility, testing, and security.",
+    "id": "80428e89-d6cd-4125-8e50-62c1079df05a",
+    "questions": [
+      {
+        "explanation": "Dart is strongest when static analysis and runtime boundary checks work together.",
+        "id": "7965d283-bef1-45f0-8148-8d3386ee7f60",
+        "options": [
+          "Null safety and runtime validation",
+          "Silencing all analyzer warnings",
+          "Secrets in the app bundle"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports production boundaries, security, and maintenance for explicit failure paths?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The operator asserts; it does not validate an external value at runtime.",
+        "id": "65ff527d-b564-4b89-8b4d-8df04dc4179e",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: `!` proves a value is non-null in every runtime situation.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "The analyzer reports many static problems before execution.",
+        "id": "1663752d-7993-4a7b-b082-b3968bf0e1f3",
+        "options": [
+          "dart analyze",
+          "Ignoring diagnostics",
+          "Only opening the file"
+        ],
+        "position": 3,
+        "prompt": "Which tool checks Dart code?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Declared constraints make builds reproducible.",
+        "id": "aa37951d-1173-4739-9e5f-cc2596328f75",
+        "options": [
+          "Dart and Flutter SDK compatibility",
+          "Only a color",
+          "No version constraints"
+        ],
+        "position": 4,
+        "prompt": "What should be documented for Flutter lessons?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Exceptions and Diagnostics: Production Practice knowledge check"
+  },
+  "slug": "12-exceptions-and-diagnostics-production-practice",
+  "syntax_reference_ids": [],
+  "title": "Exceptions and Diagnostics: Production Practice",
+  "translation": {
+    "english_available": true,
+    "english_length": 3987,
+    "myanmar_available": true,
+    "myanmar_length": 188
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "<article class=\"component\"><h2>Component</h2></article>",
+      "description": "The semantic markup rendered by the CSS preview.",
+      "filename": "index.html",
+      "id": "6b8fe155-2d32-48f4-91b7-a190cafd3538",
+      "language": "html",
+      "lesson_id": "ec3cbc46-a5c3-4270-88c1-57a14d047516",
+      "position": 1,
+      "title": "CSS Architecture and Performance — HTML structure"
+    },
+    {
+      "code": "@layer reset, base, components;\n@layer components { .component { contain: content; } }",
+      "description": "The stylesheet applied inside the CSS preview.",
+      "filename": "styles.css",
+      "id": "e0a73497-2ea8-4af4-8f0c-a6ad7255e75f",
+      "language": "css",
+      "lesson_id": "ec3cbc46-a5c3-4270-88c1-57a14d047516",
+      "position": 2,
+      "title": "CSS Architecture and Performance — CSS stylesheet"
+    }
+  ],
+  "content_en": "Introduction\nCSS Architecture and Performance introduces layers, containment, and maintainable styles through a small, inspectable component.\n\nLearning objectives\n- Explain layers, containment, and maintainable styles in your own words.\n- Write readable CSS using modern, maintainable patterns.\n- Preview the result and check keyboard accessibility.\n\nPrerequisites\nComplete the earlier lessons in Module 21.\n\nDetailed theory\nThis lesson explains layers, containment, and maintainable styles and shows how it supports a clear, resilient interface. CSS rules are matched against the HTML document tree. The browser resolves the cascade, computes values, and paints the result. Prefer semantic HTML, external stylesheets, logical properties, and progressive enhancement.\n\nCSS syntax\nUse the relevant CSS feature deliberately: layers, containment, and maintainable styles.\n\nHTML example\n```html\n<article class=\"component\"><h2>Component</h2></article>\n```\n\nCSS example\n```css\n@layer reset, base, components;\n@layer components { .component { contain: content; } }\n```\n\nBrowser preview\nThe CSS playground renders the HTML and CSS inside a sandboxed iframe. Scripts are disabled and the preview cannot access the parent application.\n\nLine-by-line explanation\nThe HTML supplies the content and class hooks. The selector identifies the intended element. Each declaration names one property and value; the browser applies the winning declarations after resolving the cascade. Layout and spacing should be tested at more than one viewport width.\n\nVisual explanation\nHTML document → selector matching → cascade and inheritance → computed style → layout → paint. Use developer tools to inspect each stage rather than guessing.\n\nCommon mistakes\n- Writing a selector that does not match the intended element.\n- Using fixed pixels everywhere instead of scalable units and constraints.\n- Removing focus outlines or relying on hover for an essential action.\n- Creating animation without a reduced-motion alternative.\n\nBest practices\nUse semantic HTML, keep selectors focused, prefer class and component-level styles, use custom properties for repeated tokens, use logical properties for international layouts, and test keyboard navigation and contrast.\n\nPractice exercises\n- Easy: reproduce the example and change one property.\n- Medium: add a second component state and explain the cascade.\n- Challenge: make the component responsive and add a visible focus state.\nHints: inspect the matched rules first; change one declaration at a time.\nGuided solution: start with semantic HTML, add the smallest selector, preview at narrow and wide widths, then add the accessibility check.\n\nSummary\nYou can now explain layers, containment, and maintainable styles, write the matching CSS, preview it safely, and evaluate its responsive and accessible behavior.\n\nNext lesson\nContinue with the next lesson.\n\nMyanmar explanation\nဒီ lesson တွင် CSS feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။\n",
+  "content_file": "lessons/22-css-architecture-and-performance.json",
+  "content_mm": "CSS Architecture and Performance ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nဒီ lesson တွင် CSS feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။",
+  "course_id": "322df06b-1cb9-4fae-b430-639cc1de6b23",
+  "course_slug": "css",
+  "description": "This lesson explains layers, containment, and maintainable styles and shows how it supports a clear, resilient interface.",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "ec3cbc46-a5c3-4270-88c1-57a14d047516",
+  "module_id": "68e03c2c-1f51-423f-b388-e3deb421caf5",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanations and retry after studying missed concepts.",
+    "id": "6a24e94b-8489-4b15-9801-460275c9228d",
+    "questions": [
+      {
+        "explanation": "CSS is easier to maintain when its rules and layout choices have a clear purpose.",
+        "id": "c799afd7-4e95-43ef-af8f-83e58d681125",
+        "options": [
+          "Use layers, containment, and maintainable styles intentionally",
+          "Put every style inline",
+          "Ignore the cascade"
+        ],
+        "position": 1,
+        "prompt": "What is the main CSS idea in CSS Architecture and Performance?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Visible focus is an important accessibility requirement.",
+        "id": "c991382c-6260-4c52-a82c-b8bb924d9985",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a keyboard user should be able to see focus on interactive controls.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Semantic structure and focused rules support maintainability and accessibility.",
+        "id": "149ece7c-eaf8-425d-9ed2-8a57a380dc24",
+        "options": [
+          "Use semantic HTML and focused CSS selectors",
+          "Remove focus outlines",
+          "Use fixed widths for every device"
+        ],
+        "position": 3,
+        "prompt": "Which pattern is recommended?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Users can request reduced motion, so non-essential motion should have a safe alternative.",
+        "id": "8c892cd2-e728-4d1e-a948-c7d3fb77c71e",
+        "options": [
+          "Animations and transitions",
+          "Text content",
+          "HTML headings"
+        ],
+        "position": 4,
+        "prompt": "Which feature should respect reduced motion?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "CSS Architecture and Performance knowledge check"
+  },
+  "slug": "22-css-architecture-and-performance",
+  "syntax_reference_ids": [],
+  "title": "CSS Architecture and Performance",
+  "translation": {
+    "english_available": true,
+    "english_length": 2971,
+    "myanmar_available": true,
+    "myanmar_length": 153
+  }
+}

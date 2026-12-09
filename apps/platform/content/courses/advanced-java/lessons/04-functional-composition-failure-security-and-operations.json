@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "public final class Example0403 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"functional-programming-in-java\", \"validation-failure-handling-observability-and-safe-defaults\", true);\n        System.out.println(value);\n    }\n}",
+      "description": "Reviewable Java example. Expected output: Observation[module=functional-programming-in-java, focus=validation-failure-handling-observability-and-safe-defaults, safe=true]",
+      "filename": "Example01.java",
+      "id": "30f7599c-6cf5-464c-bda0-8095c39e133b",
+      "language": "java",
+      "lesson_id": "3bb2828c-6730-4eb4-a727-2860ca8bb9b4",
+      "position": 1,
+      "title": "Functional Composition: Failure, Security, and Operations complete source"
+    },
+    {
+      "code": "public final class ValidationExample { public static void main(String[] args) { System.out.println(\"validate -> Functional Composition\"); } }",
+      "description": "Reviewable Java example. Expected output: validate -> Functional Composition",
+      "filename": "Example02.java",
+      "id": "028c3cb2-858b-4786-a525-52e1d85aafa9",
+      "language": "java",
+      "lesson_id": "3bb2828c-6730-4eb4-a727-2860ca8bb9b4",
+      "position": 2,
+      "title": "Functional Composition: Failure, Security, and Operations validation"
+    },
+    {
+      "code": "public final class OperationsExample { public static void main(String[] args) { System.out.println(\"metrics=enabled; timeout=bounded; owner=assigned\"); } }",
+      "description": "Reviewable Java example. Expected output: metrics=enabled; timeout=bounded; owner=assigned",
+      "filename": "Example03.java",
+      "id": "7ff6fdda-157c-4189-8cea-9f55e6e3dbba",
+      "language": "java",
+      "lesson_id": "3bb2828c-6730-4eb4-a727-2860ca8bb9b4",
+      "position": 3,
+      "title": "Functional Composition: Failure, Security, and Operations operations note"
+    }
+  ],
+  "content_en": "Introduction\nFunctional Composition: Failure, Security, and Operations introduces pure functions and side-effect boundaries; validation, failure handling, observability, and safe defaults for Java 25 LTS enterprise services.\n\nLearning objectives\n- Explain pure functions and side-effect boundaries; validation, failure handling, observability, and safe defaults and identify its boundary in a backend system.\n- Read and write maintainable Java with explicit failure and security boundaries.\n- Connect the example to tests, observability, and deployment decisions.\n\nPrerequisites\nComplete Module 3 and the previous lesson in this module.\n\nDetailed theory\nStudy validation, failure handling, observability, and safe defaults for Functional Composition. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.\n\nArchitecture explanation\nPlace this responsibility behind a small application boundary. Keep domain decisions independent from HTTP, database drivers, cloud SDKs, and framework annotations where practical. Document the owner, data flow, failure modes, authorization rule, and operational signal before implementation.\n\nJava syntax and example\nrecord Observation(String module, String focus, boolean safe) {}\n\nComplete source code\n```java\npublic final class Example0403 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"functional-programming-in-java\", \"validation-failure-handling-observability-and-safe-defaults\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output\nObservation[module=functional-programming-in-java, focus=validation-failure-handling-observability-and-safe-defaults, safe=true]\n\nLine-by-line explanation\nThe class provides a runnable entry point. Local variables make the important state visible. The central statement demonstrates the lesson topic, and the final output is deterministic so a learner can compare behavior. In a real service, replace console output with a tested application boundary and structured logs.\n\nCommon mistakes\n- Coupling business rules directly to controllers or framework globals.\n- Retrying non-idempotent writes without an idempotency key.\n- Logging tokens, passwords, private payloads, or stack traces to users.\n- Using dependency versions without checking Java and framework compatibility.\n\nSecurity considerations\nValidate untrusted input, authorize every protected operation, use parameterized SQL, keep secrets outside source control, limit resources, and return redacted errors. Do not execute arbitrary student code inside the API process.\n\nBest practices\nUse constructor injection, immutable values, focused tests, explicit transactions, timeouts, metrics, trace correlation, dependency scanning, and documented Java 25 toolchains.\n\nPractical exercises\n- Easy: reproduce the example and document its boundary.\n- Medium: add validation and a failure test.\n- Advanced: design an adapter, integration test, metric, and security control for the same use case.\n\nQuiz\n1. Which boundary should own authorization? The protected application operation, enforced server-side.\n2. True or false: framework compatibility should be recorded and tested. True.\n3. What makes a retry safer? Idempotency or a reliable idempotency key.\n4. What must not appear in user-facing errors? Secrets, SQL, internal topology, and raw stack traces.\n\nSummary\nYou can now explain pure functions and side-effect boundaries; validation, failure handling, observability, and safe defaults and evaluate its reliability, security, and operational consequences.\n\nNext lesson\nFunctional Composition: Architecture Workshop\n",
+  "content_file": "lessons/04-functional-composition-failure-security-and-operations.json",
+  "content_mm": "Functional Composition: Failure, Security, and Operations သည် pure functions and side-effect boundaries; validation, failure handling, observability, and safe defaults ကို Java enterprise backend အတွင်း လေ့လာသည့် reviewable lesson ဖြစ်သည်။\n\nFunctional Composition ၏ Failure, Security, and Operations ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။\n\nJava example ကို compile/run လုပ်ပြီး validation၊ security၊ failure handling၊ testing နှင့် operational evidence ကို မှတ်တမ်းတင်ပါ။\n\n```java\npublic final class Example0403 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"functional-programming-in-java\", \"validation-failure-handling-observability-and-safe-defaults\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output: Observation[module=functional-programming-in-java, focus=validation-failure-handling-observability-and-safe-defaults, safe=true]",
+  "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+  "course_slug": "advanced-java",
+  "description": "Study validation, failure handling, observability, and safe defaults for Functional Composition. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement pure functions and side-effect boundaries; validation, failure handling, observability, and safe defaults with a failure case, focused test, and operations note.",
+      "description_mm": "Functional Composition ၏ Failure, Security, and Operations ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။ failure case၊ focused test နှင့် operations note ထည့်ပြီး implement လုပ်ပါ။",
+      "difficulty": "advanced",
+      "id": "ca09f049-6667-4ea9-aad1-936a5da684a2",
+      "language": "java",
+      "lesson_id": "3bb2828c-6730-4eb4-a727-2860ca8bb9b4",
+      "slug": "advanced-java-m04-3-functional-composition-failure-security-and-operations",
+      "starter_code": "public final class Example0403 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"functional-programming-in-java\", \"validation-failure-handling-observability-and-safe-defaults\", true);\n        System.out.println(value);\n    }\n}",
+      "tests": [],
+      "title": "Functional Composition: Failure, Security, and Operations lab"
+    }
+  ],
+  "id": "3bb2828c-6730-4eb4-a727-2860ca8bb9b4",
+  "module_id": "255c999a-14b4-45b6-8414-980e2a8eece2",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the boundary, failure behavior, security control, and evidence before retrying.",
+    "id": "797fa151-a06e-465e-bbaa-e051d8aaddb0",
+    "questions": [
+      {
+        "explanation": "Explicit boundaries and tests make enterprise behavior reviewable.",
+        "id": "3c17cc56-348c-41df-8489-4a3cc0ab0b4b",
+        "options": [
+          "Documented boundaries and tests",
+          "Global mutable state",
+          "Secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports pure functions and side-effect boundaries; validation, failure handling, observability, and safe defaults?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authentication identifies a caller; authorization checks permission.",
+        "id": "6d4b42da-10eb-4dff-b5fc-f550aecbf84d",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: authentication and authorization are the same check.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Prepared statements keep values separate from SQL instructions.",
+        "id": "7a9d7368-a49c-4a9a-933d-0a4d1fb9cdd4",
+        "options": [
+          "Prepared statements",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for user input?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A declared compatibility matrix prevents unreliable builds.",
+        "id": "2224f630-1d4d-4c46-9283-f72689c0298a",
+        "options": [
+          "Java and framework compatibility",
+          "Only its logo",
+          "No information"
+        ],
+        "position": 4,
+        "prompt": "What should be verified before using a framework dependency?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Functional Composition: Failure, Security, and Operations assessment"
+  },
+  "slug": "04-functional-composition-failure-security-and-operations",
+  "syntax_reference_ids": [],
+  "title": "Functional Composition: Failure, Security, and Operations",
+  "translation": {
+    "english_available": true,
+    "english_length": 3761,
+    "myanmar_available": true,
+    "myanmar_length": 1023
+  }
+}

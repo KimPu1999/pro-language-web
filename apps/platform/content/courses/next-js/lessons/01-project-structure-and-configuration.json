@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "app/page.tsx\\napp/layout.tsx\\napp/loading.tsx\\napp/error.tsx\\n.env.local  # server-only values stay out of client code",
+      "description": "Safe Next.js example for an isolated project; the Academy does not execute arbitrary code.",
+      "filename": "text",
+      "id": "ec237d84-1af6-4885-b65a-dfb0f742093a",
+      "language": "text",
+      "lesson_id": "ac00f927-afe0-4e26-a7d4-a2856d0f7263",
+      "position": 1,
+      "title": "Project Structure and Configuration example"
+    }
+  ],
+  "content_en": "Introduction\nProject Structure and Configuration introduces app directory, tsconfig, environment boundaries, and conventions through an App Router workflow.\n\nLearning objectives\n- Explain app directory, tsconfig, environment boundaries, and conventions and its place in a full-stack Next.js application.\n- Choose server/client, route, data, and UI boundaries deliberately.\n- Keep secrets, authorization, and untrusted input on safe server boundaries.\n\nPrerequisites\nComplete Module 1 lesson 3 first.\n\nNext.js architecture explanation\nbrowser -> route segment -> server/client component boundary -> FastAPI/database -> rendered UI\n\nDetailed theory\nA maintainable project makes route, component, library, test, and asset boundaries clear. Environment variables need a server/client distinction: only intentionally public values receive a public prefix. Never commit secrets or expose server-only modules to client components.\n\nTypeScript/TSX and folder examples\napp/page.tsx\\napp/layout.tsx\\napp/loading.tsx\\napp/error.tsx\\n.env.local  # server-only values stay out of client code\n\nExpected UI output\nVerify route structure, rendered states, accessible labels, and data boundaries. Exact output depends on the project version and API response; never assume external data is valid without runtime validation.\n\nStep-by-step implementation\n1. Identify the route and layout boundary.\n2. Define a typed data contract and loading/error/empty states.\n3. Keep server-only fetching and credentials on the server.\n4. Add client behavior only where state, events, or browser APIs require it.\n5. Verify authorization, accessibility, and tests.\n\nArchitecture diagram\nbrowser -> Next.js App Router -> server component/route handler -> FastAPI -> PostgreSQL\n\nCommon errors\n- Adding 'use client' to a whole route unnecessarily.\n- Exposing secrets through public environment variables.\n- Trusting client-supplied user IDs or unvalidated JSON.\n- Omitting loading, error, not-found, or empty states.\n\nTroubleshooting\nCheck route segment names, params, server logs, API response shape, serialization boundaries, environment variables, network errors, and the smallest reproducible component. Confirm that the authenticated user is scoped server-side.\n\nBest practices\n- Keep server data access close to server components or route handlers.\n- Use runtime validation, least privilege, secure sessions, and explicit cache/revalidation choices.\n- Prefer accessible semantic HTML, responsive states, tests, and small client boundaries.\n\nSecurity considerations\nThe Academy playground uses predefined examples and simulated output. It does not execute arbitrary student code, access host filesystems, or expose server secrets. Never put database credentials or private API tokens in client bundles.\n\nHands-on exercise\nCreate a folder map for a course dashboard and mark server-only and client-interactive modules.\n\nQuiz\nSecret environment variable ကို ဘယ်မှာထားသင့်သနည်း?\nOptions: Server-only configuration and secret storage | A client component prop | A public image URL\nCorrect answer: Server-only configuration and secret storage\nExplanation: Secrets must not enter browser bundles.\n\nMini project\nBuild a small typed course route with a nested layout, server-side data boundary, client search control, loading/error/empty states, and an authorization checklist. Do not execute untrusted code on the Academy host.\n\nSummary\nYou can now reason about app directory, tsconfig, environment boundaries, and conventions using explicit App Router, rendering, data, security, and UI boundaries.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nProject structure တွင် route၊ component၊ library နှင့် asset boundary များရှင်းရသည်။ Secret environment variable များကို client bundle သို့မပို့ပါနှင့်။\n\nSafety note\nExamples are predefined educational content. No arbitrary TypeScript/TSX execution is available.\n",
+  "content_file": "lessons/01-project-structure-and-configuration.json",
+  "content_mm": "Project Structure and Configuration\n\nProject structure တွင် route၊ component၊ library နှင့် asset boundary များရှင်းရသည်။ Secret environment variable များကို client bundle သို့မပို့ပါနှင့်။\n\nလေ့ကျင့်ခန်း\nCreate a folder map for a course dashboard and mark server-only and client-interactive modules.",
+  "course_id": "2aae0ba2-a7ba-492c-8d46-c3c6437e431a",
+  "course_slug": "next-js",
+  "description": "app directory, tsconfig, environment boundaries, and conventions",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "ac00f927-afe0-4e26-a7d4-a2856d0f7263",
+  "module_id": "0afe6dfd-bad7-447a-ab4d-3a6f8a7724e3",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review route boundaries, server/client capabilities, authorization, and validation before retrying.",
+    "id": "60b091b4-3206-4b31-8e88-7d377745f5c6",
+    "questions": [
+      {
+        "explanation": "Secrets must not enter browser bundles.",
+        "id": "e9302fb3-406c-412d-a8b2-194c58ecfc13",
+        "options": [
+          "Server-only configuration and secret storage",
+          "A client component prop",
+          "A public image URL"
+        ],
+        "position": 1,
+        "prompt": "Secret environment variable ကို ဘယ်မှာထားသင့်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The playground displays predefined examples and simulated output.",
+        "id": "ae346fed-610a-4424-a0ff-63abcf8b9023",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes arbitrary student TSX on the production host.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Security boundaries must remain server-side.",
+        "id": "de60880b-81b0-4720-8da5-a42465959a2e",
+        "options": [
+          "Server-side authorization and keeping secrets out of client bundles",
+          "Trusting a client user ID",
+          "Putting tokens in public environment variables"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a Next.js full-stack route?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Project Structure and Configuration knowledge check"
+  },
+  "slug": "01-project-structure-and-configuration",
+  "syntax_reference_ids": [],
+  "title": "Project Structure and Configuration",
+  "translation": {
+    "english_available": true,
+    "english_length": 3895,
+    "myanmar_available": true,
+    "myanmar_length": 299
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int count = 3;\n    printf(\"count=%d\\n\", count);\n    return 0;\n}",
+      "description": "Expected output:\ncount=3\n\nLine-by-line explanation:\nEvery statement is terminated, count is initialized before use, and printf receives an int for the %d conversion. The same file is a safe baseline for experimenting with diagnostics.",
+      "filename": "main.c",
+      "id": "375d0360-8b16-44cf-ab9e-aeca8e6ba3bf",
+      "language": "c",
+      "lesson_id": "146bab0b-9daa-4546-a977-696a73017e80",
+      "position": 1,
+      "title": "Understanding Compiler Errors — complete example"
+    }
+  ],
+  "content_en": "Introduction\nCompiler diagnostics describe problems found before a program runs. A syntax error violates the grammar, such as a missing semicolon. A warning identifies suspicious but potentially valid code, such as an unused variable or a conversion that may lose information. A linker error happens after compilation when a referenced function or symbol cannot be resolved. Read diagnostics from the first reported source location, identify the line and column, make one focused change, and compile again. Warnings should be understood rather than hidden with flags.\n\nLearning objectives\n- Explain the role of the tools used to develop C programs.\n- Follow the setup and verification steps for the relevant operating system.\n- Compile, run, diagnose, and debug a small portable C program.\n\nPrerequisites\nComplete Module 1 and have access to a supported computer account where you can create a project folder. No administrator access is required for the source-code exercises.\n\nTechnical definitions\nA source file is human-readable C text. A compiler translates it. A linker combines object code and libraries. PATH is the list of directories a shell searches for commands. A debugger is a tool that pauses execution and exposes program state.\n\nStep-by-step setup\nUse the valid program below as a baseline. To study a syntax error, temporarily remove its semicolon and compile; restore it after reading the diagnostic. To study a warning, add an unused local variable and compile with -Wall -Wextra. To study a linker error safely, call a function only after declaring and defining it, then compare the broken and corrected versions in your notes.\n\nPortable VS Code workspace examples\nThese are valid JSON examples. They use the compiler name available on the current machine and workspace variables instead of a personal absolute path. On Windows, select the matching executable name in the debugger configuration.\n\n```json\n{\n  \"version\": \"2.0.0\",\n  \"tasks\": [\n    {\n      \"label\": \"build current C file\",\n      \"type\": \"shell\",\n      \"command\": \"gcc\",\n      \"args\": [\"-std=c11\", \"-Wall\", \"-Wextra\", \"-Wpedantic\", \"${file}\", \"-o\", \"${fileDirname}/${fileBasenameNoExtension}\"],\n      \"group\": {\"kind\": \"build\", \"isDefault\": true},\n      \"problemMatcher\": [\"$gcc\"]\n    }\n  ]\n}\n```\n\n```json\n{\n  \"version\": \"0.2.0\",\n  \"configurations\": [\n    {\n      \"name\": \"Debug current C program\",\n      \"type\": \"cppdbg\",\n      \"request\": \"launch\",\n      \"program\": \"${fileDirname}/${fileBasenameNoExtension}\",\n      \"cwd\": \"${fileDirname}\",\n      \"stopAtEntry\": false,\n      \"MIMode\": \"gdb\",\n      \"externalConsole\": false\n    }\n  ]\n}\n```\n\nComplete C example\n```c\n#include <stdio.h>\n\nint main(void) {\n    int count = 3;\n    printf(\"count=%d\\n\", count);\n    return 0;\n}\n```\n\nExpected output\n```text\ncount=3\n```\n\nLine-by-line explanation\nEvery statement is terminated, count is initialized before use, and printf receives an int for the %d conversion. The same file is a safe baseline for experimenting with diagnostics. The example stays portable C11 so you can compare toolchains across Windows, macOS, and Linux.\n\nTroubleshooting\nDo not assume the line reported is the only cause: a missing quote or brace can shift later diagnostics. Check spelling and case, verify that the function name and signature match, and compile the smallest reproducible file. Treat warnings as actionable during learning.\n\nCommon beginner mistakes\n- Running a compiler command from a different directory than the source file.\n- Copying an operating-system command into another operating system without adapting it.\n- Ignoring the first compiler diagnostic or hiding warnings instead of fixing the cause.\n- Using a hardcoded path from someone else's computer.\n\nExercises\n1. Compile the valid example, remove one semicolon to observe a syntax error, add an unused variable to observe a warning, then restore the clean version.\n2. Repeat the verification command and write down the exact version reported by your toolchain.\n3. Change one safe line in the C example, predict the output, then rebuild with -std=c11 -Wall -Wextra -Wpedantic.\n\nMyanmar explanation\nCompiler diagnostic များသည် program မ run မီ တွေ့သော ပြဿနာများကို ပြသည်။ Syntax error သည် grammar မမှန်ခြင်း၊ warning သည် သံသယဖြစ်ဖွယ် code၊ linker error သည် function သို့မဟုတ် symbol definition မတွေ့ခြင်း ဖြစ်သည်။ ပထမဆုံး diagnostic ကို အရင်ဖတ်ပြီး တစ်ကြိမ်လျှင် ပြောင်းလဲမှုတစ်ခုသာ လုပ်ပါ။\n\nSummary\nYou practiced understanding compiler errors and can verify the toolchain, interpret its output, and choose a safe next troubleshooting step.\n",
+  "content_file": "lessons/02-understanding-compiler-errors.json",
+  "content_mm": "Compiler diagnostic များသည် program မ run မီ တွေ့သော ပြဿနာများကို ပြသည်။ Syntax error သည် grammar မမှန်ခြင်း၊ warning သည် သံသယဖြစ်ဖွယ် code၊ linker error သည် function သို့မဟုတ် symbol definition မတွေ့ခြင်း ဖြစ်သည်။ ပထမဆုံး diagnostic ကို အရင်ဖတ်ပြီး တစ်ကြိမ်လျှင် ပြောင်းလဲမှုတစ်ခုသာ လုပ်ပါ။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "Compiler diagnostics describe problems found before a program runs. A syntax error violates the grammar, such as a missing semicolon. A warning identifies suspicious but potentially valid code, such as an unused variable or a conversion tha",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "146bab0b-9daa-4546-a977-696a73017e80",
+  "module_id": "d776a345-97fd-426b-a3f2-67edcb3b672e",
+  "order_index": 7,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the commands and diagnostics, then retry after completing the exercise.",
+    "id": "76c56967-9d26-4256-899c-05a88bd05b79",
+    "questions": [
+      {
+        "explanation": "The linker resolves references after compilation.",
+        "id": "5c66c85d-5df6-4891-b63b-6a4563e41fc5",
+        "options": [
+          "Linker error",
+          "Color error",
+          "Folder error"
+        ],
+        "position": 1,
+        "prompt": "Which error is commonly reported when a function definition cannot be found?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The first diagnostic often explains the underlying mistake.",
+        "id": "b37f5546-0217-4c10-9e45-66b49d3b485a",
+        "options": [
+          "Read the first message and its source location",
+          "Delete the project",
+          "Disable every warning"
+        ],
+        "position": 2,
+        "prompt": "What is a good first response to a compiler diagnostic?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Warnings may allow a build, but they can indicate real defects.",
+        "id": "b9f502f1-5a44-49bc-9b9b-75d8ec6079a9",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: A warning always prevents an executable from being produced.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Review quiz: Understanding Compiler Errors"
+  },
+  "slug": "02-understanding-compiler-errors",
+  "syntax_reference_ids": [],
+  "title": "Understanding Compiler Errors",
+  "translation": {
+    "english_available": true,
+    "english_length": 4564,
+    "myanmar_available": true,
+    "myanmar_length": 291
+  }
+}

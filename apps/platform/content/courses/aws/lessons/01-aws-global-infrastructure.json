@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "echo 'Example only: choose a region after checking latency, services, and pricing'",
+      "description": "Read-only educational example. The platform does not execute AWS commands or access learner accounts.",
+      "filename": "aws-model.sh",
+      "id": "57aec3cf-6550-4d8e-88a9-e5ec5ec07383",
+      "language": "bash",
+      "lesson_id": "37bf9966-a1b1-41af-9b70-40a72c00b323",
+      "position": 1,
+      "title": "AWS Global Infrastructure — read-only model"
+    },
+    {
+      "code": "response = {\"service\": 'AWS Global Infrastructure', \"observed\": \"record locally and redact identifiers\"}\nprint(response)",
+      "description": "Read-only educational example. The platform does not execute AWS commands or access learner accounts.",
+      "filename": "aws_model.py",
+      "id": "346831a2-b514-4683-a6ed-adcecd31e596",
+      "language": "python",
+      "lesson_id": "37bf9966-a1b1-41af-9b70-40a72c00b323",
+      "position": 2,
+      "title": "AWS Global Infrastructure — Python response model"
+    },
+    {
+      "code": "identity: approved temporary access\nregion: confirmed\nbudget: reviewed\ncleanup_owner: assigned",
+      "description": "Read-only educational example. The platform does not execute AWS commands or access learner accounts.",
+      "filename": "verification.txt",
+      "id": "19182958-b793-4933-b44e-66b757d5d2c4",
+      "language": "text",
+      "lesson_id": "37bf9966-a1b1-41af-9b70-40a72c00b323",
+      "position": 3,
+      "title": "AWS Global Infrastructure — verification checklist"
+    }
+  ],
+  "content_en": "Introduction\nAWS Global Infrastructure introduces regions, Availability Zones, edge locations, and fault domains using a provider-neutral mental model and AWS terminology. This is an educational, read-only lesson; no AWS resource is created by the platform.\n\nLearning objectives\n- Explain regions, Availability Zones, edge locations, and fault domains in your own words.\n- Identify the security, reliability, and cost decisions involved.\n- Verify assumptions with documentation rather than fabricated account data.\n\nPrerequisites\nBasic cloud and networking concepts.\n\nAWS service overview\nAWS services are building blocks with different management boundaries, failure modes, permissions, and pricing. Confirm the current service documentation and Region availability before applying an example.\n\nArchitecture diagram\nrequirements -> identity and network boundary -> AWS service -> logs, alerts, backup, and cleanup owner\n\nConsole walkthrough\nOpen the relevant AWS console only in your own account, confirm the account alias and Region, inspect the read-only overview, and record the setting you intend to verify. Do not share screenshots containing account identifiers or secrets.\n\nAWS CLI example\n```bash\necho 'Example only: choose a region after checking latency, services, and pricing'\n```\nThe command/output is an example. CodeMaster Academy does not execute it, access your AWS account, or display live account data.\n\nIAM permissions required\nUse the narrowest read-only permission needed for local inspection. Prefer a temporary role or approved identity provider. Never paste access keys, session tokens, or root credentials into the website.\n\nHands-on lab\nCreate a paper design or local checklist for regions, Availability Zones, edge locations, and fault domains. Mark the identity, public/private boundary, logging, budget, verification, and cleanup owner. This lab is simulation/read-only and does not provision AWS infrastructure.\n\nExpected results and verification\nYou can explain the design, name the assumptions, identify the evidence needed, and state what would prove the result. Any displayed output is illustrative, not a live result.\n\nSecurity considerations\nUse MFA for privileged access, least privilege, encryption where appropriate, private networking by default, HTTPS, and redacted logs. Do not treat a client-side UI restriction as authorization.\n\nCost considerations\nAWS infrastructure may incur charges. Check current regional pricing, quotas, budgets, and free-tier terms before creating anything; free learning content does not make AWS usage universally free.\n\nCleanup instructions\nNo resource is created by this lesson. If you run an example locally in your account, list what was created, remove it deliberately, verify dependent resources, and review billing after cleanup.\n\nTroubleshooting\nIf a command fails, confirm the selected profile, Region, permission boundary, resource identifiers, service availability, and current AWS documentation. Never solve an AccessDenied error by attaching AdministratorAccess blindly.\n\nExercises\n- Easy: summarize the service boundary and identify one read-only check.\n- Medium: draw the data flow and mark public/private components.\n- Challenge: compare two designs and document security, availability, and cost trade-offs.\n\nQuiz\n1. Should example output be treated as live account data? No; it is illustrative.\n2. What is the safest default for credentials? Temporary, least-privilege access outside this platform.\n3. What must every lab include? Verification, cost warning, and cleanup.\n\nMini project\nWrite a one-page architecture decision record for AWS Global Infrastructure, including assumptions, controls, estimated cost risks, and a rollback/cleanup plan.\n\nSummary\nYou can now reason about regions, Availability Zones, edge locations, and fault domains without confusing an architecture model with a deployed AWS resource.\n\nNext lesson\nContinue to the next AWS foundation.",
+  "content_file": "lessons/01-aws-global-infrastructure.json",
+  "content_mm": "AWS Global Infrastructure ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nRegion၊ Availability Zone နှင့် edge location တို့သည် latency၊ resilience နှင့် data residency ဆုံးဖြတ်ချက်များကို သက်ရောက်စေသည်။\n\nAWS resource များကို platform က မဖန်တီးပါ။ Cost နှင့် cleanup ကို အမြဲစစ်ဆေးပါ။",
+  "course_id": "2358692f-930e-4674-893b-e98c83630153",
+  "course_slug": "aws",
+  "description": "An AWS Region is a geographic area containing isolated Availability Zones. Availability Zones are separate locations within a Region; distributing replicas across them reduces correlated facility failure risk. Edge locations serve content closer to users. Region choice also affects legal residency, latency, service availability, and price.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "37bf9966-a1b1-41af-9b70-40a72c00b323",
+  "module_id": "f046f606-6be4-42ff-b4ba-068c027c98e6",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the security, cost, verification, and cleanup notes.",
+    "id": "70bd4dc8-0197-4e97-856f-51849f51bd34",
+    "questions": [
+      {
+        "explanation": "Reviewable evidence should come from an authorized environment and be redacted.",
+        "id": "73c06307-0707-43b4-a06e-90889d3166d9",
+        "options": [
+          "Documented read-only inspection",
+          "A fabricated account screenshot",
+          "A shared root key"
+        ],
+        "position": 1,
+        "prompt": "Which evidence is appropriate when reviewing regions, Availability Zones, edge locations, and fault domains?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "AWS usage can incur charges; pricing and cleanup must be checked.",
+        "id": "3253d811-0a60-4992-9d85-f222a2278601",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: free course content makes every AWS resource free.",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Cost and identity guardrails belong before provisioning.",
+        "id": "907e69af-a9c7-45ac-af3a-8f0d3cbf275e",
+        "options": [
+          "Set a budget and understand cleanup",
+          "Paste credentials into the browser",
+          "Skip permissions review"
+        ],
+        "position": 3,
+        "prompt": "What should happen before a chargeable lab?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The platform never executes commands against learner accounts.",
+        "id": "6953df61-acee-480b-8e9c-29393d4d1992",
+        "options": [
+          "Only in an explicitly authorized local workflow",
+          "Inside the API worker",
+          "With root credentials"
+        ],
+        "position": 4,
+        "prompt": "Where should untrusted cloud commands run?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "AWS Global Infrastructure knowledge check"
+  },
+  "slug": "01-aws-global-infrastructure",
+  "syntax_reference_ids": [],
+  "title": "AWS Global Infrastructure",
+  "translation": {
+    "english_available": true,
+    "english_length": 3952,
+    "myanmar_available": true,
+    "myanmar_length": 282
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "from django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'operating-and-reviewing-automated-checks-migrations-gates-artifacts-and-rollback-in-production', 'status': 'ok'})",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "views.py",
+      "id": "c63fe435-186b-4e92-b5e9-b13b0b3fc006",
+      "language": "python",
+      "lesson_id": "222dc48f-6fcf-46fe-ad12-44c223e23d6d",
+      "position": 1,
+      "title": "CI/CD for Django: Production Practice — python example"
+    },
+    {
+      "code": "<h1>{{ status }}</h1>\n<!-- Render only escaped, validated context. -->",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "health.html",
+      "id": "1be1cdde-0b9d-407a-9a9b-70ca2d0cdd4f",
+      "language": "html",
+      "lesson_id": "222dc48f-6fcf-46fe-ad12-44c223e23d6d",
+      "position": 2,
+      "title": "CI/CD for Django: Production Practice — html example"
+    }
+  ],
+  "content_en": "# CI/CD for Django: Production Practice\n\n## Introduction\nThis lesson covers operating and reviewing automated checks, migrations gates, artifacts, and rollback in production in a production-minded Django application.\n\n## Learning objectives\n- Explain the framework boundary and its trade-offs.\n- Build a small, testable example with explicit validation.\n- Identify authorization, privacy, deployment, and recovery concerns.\n\n## Prerequisites\nComplete the earlier Django modules and use an isolated project with pinned dependencies.\n\n## Detailed theory\nOperating and reviewing automated checks, migrations gates, artifacts, and rollback in production requires a clear contract between the request, application code, database or external service, and response. Keep server-side decisions authoritative, validate untrusted input, and document failure behavior before adding complexity.\n\n## Code example\n```python\nfrom django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'operating-and-reviewing-automated-checks-migrations-gates-artifacts-and-rollback-in-production', 'status': 'ok'})\n```\n\n## Expected output\nAn authorized local request returns a small JSON health response with synthetic lesson metadata. This platform does not execute learner code.\n\n## Line-by-line explanation\nThe view receives a request, performs one bounded deterministic operation, and returns a response. In a real application, add authentication and authorization where the resource is protected, then test success and failure paths.\n\n## Practical exercise\nCreate a local Django app for operating and reviewing automated checks, migrations gates, artifacts, and rollback in production, write a request test, and document its input, output, validation, permission boundary, and cleanup steps.\n\n## Testing and troubleshooting\nRun `python manage.py check` and focused tests first. Inspect the first traceback line in project code, verify settings and URL names, and reproduce one failure at a time.\n\n## Security considerations\nUse CSRF protection, auto-escaping, secure cookies, least privilege, bounded queries, redacted logs, environment-based secrets, and server-side authorization. Never expose credentials or personal data in examples.\n\n## Best practices\nKeep the feature small, make errors deliberate, pin dependencies, add observability, and document rollback or recovery before deployment.\n\n## Summary\nYou can now apply operating and reviewing automated checks, migrations gates, artifacts, and rollback in production with an explicit Django contract and a reviewable test plan.\n",
+  "content_file": "lessons/35-ci-cd-for-django-production-practice.json",
+  "content_mm": "CI/CD for Django: Production Practice ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nautomated checks, migrations gates, artifacts, and rollback အတွက် validation၊ authorization၊ testing နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "Review operating and reviewing automated checks, migrations gates, artifacts, and rollback in production with a safe Django boundary.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "222dc48f-6fcf-46fe-ad12-44c223e23d6d",
+  "module_id": "2cfaa781-0fc5-4c1f-920d-965f0075ea93",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review contracts, validation, authorization, testing, and operations.",
+    "id": "65a68100-87e6-4f5e-b401-15eb6f53393b",
+    "questions": [
+      {
+        "explanation": "A clear contract makes behavior and trust boundaries reviewable.",
+        "id": "35722b01-36c9-43f9-a193-4bb523c2f5b5",
+        "options": [
+          "Input, output, validation, and authorization",
+          "Only the button color",
+          "A shared root password"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing operating and reviewing automated checks, migrations gates, artifacts, and rollback in production?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "cb0e53e9-8ed8-44d4-bd7e-bec5b60e0a12",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden UI control is server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "The system check framework catches many configuration problems early.",
+        "id": "85639ec8-9737-4dcb-9350-c40866fde2f6",
+        "options": [
+          "python manage.py check",
+          "python manage.py expose-secrets",
+          "python manage.py skip-tests"
+        ],
+        "position": 3,
+        "prompt": "Which command checks a Django project configuration?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "CI/CD for Django: Production Practice knowledge check"
+  },
+  "slug": "35-ci-cd-for-django-production-practice",
+  "syntax_reference_ids": [],
+  "title": "CI/CD for Django: Production Practice",
+  "translation": {
+    "english_available": true,
+    "english_length": 2592,
+    "myanmar_available": true,
+    "myanmar_length": 267
+  }
+}

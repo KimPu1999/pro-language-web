@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "from pydantic import BaseModel\n\nclass Features(BaseModel):\n    value: float\n\nprint(Features(value=1.0))",
+      "description": "Synthetic-data ML example with explicit provenance and limitations. The Academy does not execute code.",
+      "filename": "lesson.py",
+      "id": "9c612596-a3f6-47e0-87b2-ec52bb4a48b7",
+      "language": "python",
+      "lesson_id": "380b98d1-9dfa-40e5-85a3-63cd262f2dc9",
+      "position": 1,
+      "title": "Model Deployment & APIs: Evaluation, security, and reliability — python example"
+    },
+    {
+      "code": "data_version: synthetic-v1\nseed: 42\nmetric: documented\nproduction_ready: false",
+      "description": "Synthetic-data ML example with explicit provenance and limitations. The Academy does not execute code.",
+      "filename": "experiment.yaml",
+      "id": "84ab197d-cc97-4612-851e-4cb0ea244567",
+      "language": "yaml",
+      "lesson_id": "380b98d1-9dfa-40e5-85a3-63cd262f2dc9",
+      "position": 2,
+      "title": "Model Deployment & APIs: Evaluation, security, and reliability — yaml example"
+    }
+  ],
+  "content_en": "# Model Deployment & APIs: Evaluation, security, and reliability\n\n## Introduction\nThis lesson develops evaluation, privacy, fairness, monitoring, and failure handling for model deployment & apis as part of a professional, reproducible ML engineering workflow.\n\n## Prerequisites\nComplete the earlier modules and use an isolated Python environment with recorded package versions and synthetic or approved public data.\n\n## Learning objectives\n- Explain evaluation, privacy, fairness, monitoring, and failure handling for model deployment & apis and its place in a production ML system.\n- Build a small, testable example with explicit data and evaluation boundaries.\n- Identify leakage, privacy, fairness, reliability, deployment, and rollback risks.\n\n## Detailed theory\nModel Deployment & APIs: Evaluation, security, and reliability is useful only when the data contract, target or transformation, evaluation evidence, model version, operational owner, and limitations are explicit. Separate training, validation, and test evidence. A score, explanation, or health signal is evidence for a bounded question and does not guarantee safe real-world behavior.\n\n## Main workflow\nproblem -> approved data -> feature/target contract -> reproducible training -> evaluation -> review -> deployment -> monitoring -> rollback\n\n## Python example\n```python\nfrom pydantic import BaseModel\n\nclass Features(BaseModel):\n    value: float\n\nprint(Features(value=1.0))\n```\n\n## Practical examples\n1. Reproduce the synthetic example with recorded Python and library versions.\n2. Change one input or parameter and predict the direction before running it.\n3. Add a schema, shape, metric, latency, or artifact-provenance assertion.\n\n## Expected output\nThe example should produce a small inspectable result related to evaluation, privacy, fairness, monitoring, and failure handling for model deployment & apis. Verify assumptions, shape, direction, and evidence rather than inventing a metric or claiming production readiness.\n\n## Evaluation and data notes\nRecord source, license, row meaning, feature and target definitions, split strategy, seed, package lock, metric, subgroup behavior, uncertainty, and known limitations. Keep private records and secrets out of notebooks, logs, artifacts, and examples.\n\n## Common mistakes\n- Tuning on the final test set or fitting preprocessing outside the training boundary.\n- Confusing correlation, feature importance, or model output with causation.\n- Ignoring drift, class imbalance, temporal ordering, privacy, or human oversight.\n- Loading untrusted artifacts or deploying without health checks and rollback evidence.\n\n## Security and responsible ML\nUse approved data, least privilege, redacted logs, signed or provenance-tracked artifacts, dependency review, input validation, authorization, and explicit human review for consequential decisions. Document intended use, prohibited use, fairness limits, and incident response.\n\n## Practical exercise\nDesign a synthetic model deployment & apis experiment with a baseline, validation plan, failure cases, monitoring signal, model card entry, and rollback owner. Use placeholders only.\n\n## Mini project\nAdd the concept to a reproducible ML service or notebook. Include tests for data contracts, a task-appropriate metric, error analysis, an experiment record, and one limitation that would block production release.\n\n## Summary\nYou can now apply evaluation, security, and reliability to model deployment & apis with reproducible evidence, responsible-use boundaries, and an operational recovery plan.\n",
+  "content_file": "lessons/37-model-deployment-apis-evaluation-security-and-reliability.json",
+  "content_mm": "Model Deployment & APIs: Evaluation, security, and reliability ကို evaluation, privacy, fairness, monitoring, and failure handling for model deployment & apis အဖြစ် လေ့လာပါမည်။ Data contract၊ evaluation၊ reproducibility၊ privacy၊ fairness၊ monitoring နှင့် rollback evidence များကို ရှင်းလင်းစွာ မှတ်တမ်းတင်ပြီး synthetic/approved data ဖြင့်သာ လေ့ကျင့်ပါ။ Platform သည် untrusted code သို့မဟုတ် model artifact ကို မ run ပါ။",
+  "course_id": "4ca523a8-98bc-41d5-8856-7c9c5e1d9d60",
+  "course_slug": "machine-learning",
+  "description": "evaluation, privacy, fairness, monitoring, and failure handling for model deployment & apis",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "380b98d1-9dfa-40e5-85a3-63cd262f2dc9",
+  "module_id": "a2f90874-ea12-448e-b87a-fd82aa4507c9",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review data contracts, evaluation evidence, responsible ML, and operations.",
+    "id": "6f5824d8-45a4-40c5-ae82-1f9e78db2f08",
+    "questions": [
+      {
+        "explanation": "Professional ML work makes evidence and operational ownership visible.",
+        "id": "dbde31d8-2caf-4231-ae87-9d54cf9005c9",
+        "options": [
+          "Data contract, evaluation, ownership, limitations, and recovery",
+          "Only the best score",
+          "A private credential in a notebook"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit in evaluation, security, and reliability?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Deployment also needs privacy, fairness, security, monitoring, authorization, and rollback evidence.",
+        "id": "2f3a5198-1811-41f1-bd67-40457a2c7ad6",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a model metric alone proves that deployment is safe.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Reproducible experiments require recorded inputs and decisions.",
+        "id": "3f48e8d4-2afb-46a2-823a-412f7a318184",
+        "options": [
+          "Version data/code/environment, record seeds and metrics",
+          "Tune on the final test set",
+          "Hide the dataset source"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects reproducibility?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Model Deployment & APIs: Evaluation, security, and reliability knowledge check"
+  },
+  "slug": "37-model-deployment-apis-evaluation-security-and-reliability",
+  "syntax_reference_ids": [],
+  "title": "Model Deployment & APIs: Evaluation, security, and reliability",
+  "translation": {
+    "english_available": true,
+    "english_length": 3562,
+    "myanmar_available": true,
+    "myanmar_length": 422
+  }
+}

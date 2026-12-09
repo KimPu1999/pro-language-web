@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    puts(\"macOS C setup works.\");\n    return 0;\n}",
+      "description": "Expected output:\nmacOS C setup works.\n\nLine-by-line explanation:\nClang compiles this standard C program into an executable named hello. The `./` prefix tells the shell to run the executable in the current folder.",
+      "filename": "main.c",
+      "id": "4fb5f937-9eae-4468-a79b-3f71ae51ae1d",
+      "language": "c",
+      "lesson_id": "eb96657a-ebf2-422e-98c1-967c3cd8bd2e",
+      "position": 1,
+      "title": "Installing C on macOS — complete example"
+    }
+  ],
+  "content_en": "Introduction\nmacOS commonly uses Clang from Apple Command Line Tools. Open Terminal and run `xcode-select --install`; accept the installer dialog, then verify with `clang --version`. You do not need the full Xcode application for basic command-line C work. Install VS Code from its official distribution, add the Microsoft C/C++ extension, open a project folder, and use the integrated terminal. Compile with `clang -std=c11 -Wall -Wextra -Wpedantic hello.c -o hello` and run `./hello`.\n\nLearning objectives\n- Explain the role of the tools used to develop C programs.\n- Follow the setup and verification steps for the relevant operating system.\n- Compile, run, diagnose, and debug a small portable C program.\n\nPrerequisites\nComplete Module 1 and have access to a supported computer account where you can create a project folder. No administrator access is required for the source-code exercises.\n\nTechnical definitions\nA source file is human-readable C text. A compiler translates it. A linker combines object code and libraries. PATH is the list of directories a shell searches for commands. A debugger is a tool that pauses execution and exposes program state.\n\nStep-by-step setup\nOpen Terminal, run xcode-select --install, wait for the tools to finish, run clang --version, create c-practice, save hello.c, compile with the strict warning flags, and run ./hello. If macOS asks for a developer directory, follow the command-line-tools prompt before compiling again.\n\nPortable VS Code workspace examples\nThese are valid JSON examples. They use the compiler name available on the current machine and workspace variables instead of a personal absolute path. On Windows, select the matching executable name in the debugger configuration.\n\n```json\n{\n  \"version\": \"2.0.0\",\n  \"tasks\": [\n    {\n      \"label\": \"build current C file\",\n      \"type\": \"shell\",\n      \"command\": \"gcc\",\n      \"args\": [\"-std=c11\", \"-Wall\", \"-Wextra\", \"-Wpedantic\", \"${file}\", \"-o\", \"${fileDirname}/${fileBasenameNoExtension}\"],\n      \"group\": {\"kind\": \"build\", \"isDefault\": true},\n      \"problemMatcher\": [\"$gcc\"]\n    }\n  ]\n}\n```\n\n```json\n{\n  \"version\": \"0.2.0\",\n  \"configurations\": [\n    {\n      \"name\": \"Debug current C program\",\n      \"type\": \"cppdbg\",\n      \"request\": \"launch\",\n      \"program\": \"${fileDirname}/${fileBasenameNoExtension}\",\n      \"cwd\": \"${fileDirname}\",\n      \"stopAtEntry\": false,\n      \"MIMode\": \"gdb\",\n      \"externalConsole\": false\n    }\n  ]\n}\n```\n\nComplete C example\n```c\n#include <stdio.h>\n\nint main(void) {\n    puts(\"macOS C setup works.\");\n    return 0;\n}\n```\n\nExpected output\n```text\nmacOS C setup works.\n```\n\nLine-by-line explanation\nClang compiles this standard C program into an executable named hello. The `./` prefix tells the shell to run the executable in the current folder. The example stays portable C11 so you can compare toolchains across Windows, macOS, and Linux.\n\nTroubleshooting\n`command not found: clang` means the command-line tools are missing or the shell cannot see them. `xcrun: error: invalid active developer path` means the selected developer directory needs repair; rerun the installer or use the documented xcode-select path command. For a permission error, work inside a folder you own rather than changing broad system permissions.\n\nCommon beginner mistakes\n- Running a compiler command from a different directory than the source file.\n- Copying an operating-system command into another operating system without adapting it.\n- Ignoring the first compiler diagnostic or hiding warnings instead of fixing the cause.\n- Using a hardcoded path from someone else's computer.\n\nExercises\n1. Install the command-line tools, compile the example with Clang, run it using ./hello, then change the message and compile again.\n2. Repeat the verification command and write down the exact version reported by your toolchain.\n3. Change one safe line in the C example, predict the output, then rebuild with -std=c11 -Wall -Wextra -Wpedantic.\n\nMyanmar explanation\nmacOS တွင် Apple Command Line Tools ထဲမှ Clang ကို အသုံးပြုနိုင်သည်။ Terminal တွင် `xcode-select --install` run လုပ်ပြီး `clang --version` ဖြင့် စစ်ဆေးပါ။ Permission error ဖြစ်ပါက ကိုယ်ပိုင် folder ထဲတွင် အလုပ်လုပ်ပြီး system permission များကို အကျယ်ပြန့် မပြောင်းပါနှင့်။\n\nSummary\nYou practiced installing c on macos and can verify the toolchain, interpret its output, and choose a safe next troubleshooting step.\n",
+  "content_file": "lessons/02-installing-c-on-macos.json",
+  "content_mm": "macOS တွင် Apple Command Line Tools ထဲမှ Clang ကို အသုံးပြုနိုင်သည်။ Terminal တွင် `xcode-select --install` run လုပ်ပြီး `clang --version` ဖြင့် စစ်ဆေးပါ။ Permission error ဖြစ်ပါက ကိုယ်ပိုင် folder ထဲတွင် အလုပ်လုပ်ပြီး system permission များကို အကျယ်ပြန့် မပြောင်းပါနှင့်။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "macOS commonly uses Clang from Apple Command Line Tools. Open Terminal and run `xcode-select --install`; accept the installer dialog, then verify with `clang --version`. You do not need the full Xcode application for basic command-line C wo",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "eb96657a-ebf2-422e-98c1-967c3cd8bd2e",
+  "module_id": "d776a345-97fd-426b-a3f2-67edcb3b672e",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the commands and diagnostics, then retry after completing the exercise.",
+    "id": "da93ab70-5543-444c-a0b3-52d386cd8bbd",
+    "questions": [
+      {
+        "explanation": "That command starts the command-line tools installer.",
+        "id": "25595b44-d57d-4273-9cc2-8e6d65acfcee",
+        "options": [
+          "xcode-select --install",
+          "clang --delete",
+          "mac-install-c"
+        ],
+        "position": 1,
+        "prompt": "Which command requests Apple Command Line Tools?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Many shells do not search the current directory automatically.",
+        "id": "747fda8d-4b47-471e-a95a-a2c727dcad40",
+        "options": [
+          "It runs hello from the current directory",
+          "It downloads hello",
+          "It formats C code"
+        ],
+        "position": 2,
+        "prompt": "Why is ./hello used on macOS and Linux?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Command Line Tools provide Clang for basic compilation.",
+        "id": "b3e0abbe-ee24-458a-803c-0bc339ecc662",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: The full Xcode IDE is required for basic command-line C compilation.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Review quiz: Installing C on macOS"
+  },
+  "slug": "02-installing-c-on-macos",
+  "syntax_reference_ids": [],
+  "title": "Installing C on macOS",
+  "translation": {
+    "english_available": true,
+    "english_length": 4389,
+    "myanmar_available": true,
+    "myanmar_length": 272
+  }
+}

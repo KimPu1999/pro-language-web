@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "from pydantic import BaseModel, Field\n\nclass Search(BaseModel):\n    q: str = Field(min_length=1, max_length=80)",
+      "description": "Static security example for authorized study; the Academy does not execute vulnerable code.",
+      "filename": "python",
+      "id": "2cdf70ef-da9c-4e69-a41e-c88d81416d46",
+      "language": "python",
+      "lesson_id": "755302f8-b75f-4152-bbef-2cf2cbb52985",
+      "position": 1,
+      "title": "Input Validation and Data Sanitization secure example"
+    },
+    {
+      "code": "Verify input boundary, exact output context, authentication, object authorization, secrets, dependencies, regression evidence, logging, and residual risk.",
+      "description": "Static secure coding verification checklist.",
+      "filename": "verification.txt",
+      "id": "75a877a8-0368-4f9d-b15e-f3d45f1b13d4",
+      "language": "text",
+      "lesson_id": "755302f8-b75f-4152-bbef-2cf2cbb52985",
+      "position": 2,
+      "title": "Input Validation and Data Sanitization verification"
+    }
+  ],
+  "content_en": "Introduction\nInput Validation and Data Sanitization introduces allowlists, types, bounds, canonicalization, and validation locations through authorized, synthetic security practice.\n\nLearning objectives\n- Explain allowlists, types, bounds, canonicalization, and validation locations, the trust boundary, and the likely failure mode.\n- Compare insecure and secure patterns without executing an attack.\n- Produce a mitigation, verification step, and security checklist item.\n\nPrerequisites\nComplete Module 1 lesson 3 first.\n\nSecure architecture diagram\nbrowser/client -> authenticated API -> validation/authorization -> safe service/database -> audit evidence\n\nDetailed theory\nValidate untrusted input at the server boundary with types, size limits, allowlists, canonicalization, and business rules. Sanitization is context-specific and cannot replace parameterized queries or output encoding. Reject malformed input without leaking internal details, and validate again at important downstream boundaries.\n\nInsecure pattern (static educational example)\nfrom pydantic import BaseModel, Field\n\nclass Search(BaseModel):\n    q: str = Field(min_length=1, max_length=80)\n\nRoot cause analysis\nThe risk appears when untrusted data, identity, or control flow crosses a boundary without a context-appropriate control. Review the source, sink, assumptions, impact, and missing evidence.\n\nSecure implementation guidance\nUse typed contracts, allowlists, context-specific encoding, parameterized queries, server-side authorization, safe errors, least privilege, secure secrets, and regression tests. Keep all vulnerable examples isolated and non-executable.\n\nExpected secure behavior\nMalformed input is rejected, unauthorized access is denied without unnecessary disclosure, data remains separate from commands or markup, and logs contain useful evidence without secrets.\n\nStep-by-step implementation\n1. Identify assets, actors, entry points, trust boundaries, and dangerous sinks.\n2. Reproduce the issue only with synthetic data in an authorized local diagram or static simulator.\n3. Apply the smallest appropriate mitigation at the server boundary.\n4. Add positive, negative, authorization, and regression tests.\n5. Review dependencies, secrets, logging, deployment, and recovery assumptions.\n\nInteractive visualizer\nUse the secure code playground, vulnerability lab, threat modeling, code review, checklist, and labs. They are educational simulations, not comprehensive security verification or public attack tools.\n\nCommon mistakes\n- Treating client validation or hidden UI as authorization.\n- Using one encoder for every output context.\n- Concatenating SQL, shell, HTML, or JavaScript with untrusted values.\n- Logging passwords, tokens, or sensitive personal data.\n- Claiming a heuristic check proves an application is secure.\n\nTroubleshooting\nCheck the exact context, identity and object scope, validation order, error behavior, dependency version, test fixture, and evidence. Keep findings reproducible and scoped to the authorized synthetic lab.\n\nBest practices\n- Deny by default, minimize privileges, use secure framework defaults, rotate secrets, patch dependencies, log security events safely, and test both allow and deny paths.\n- Document residual risk and route real findings through an authorized disclosure or incident process.\n\nSecurity checklist\nInput boundary ✓  Output context ✓  Authentication ✓  Authorization ✓  Secrets ✓  Dependencies ✓  Regression evidence ✓\n\nHands-on exercise\nDesign validation for a course search query, file name, and pagination limit; include rejection behavior.\n\nQuiz\nAllowlist validation ၏ အားသာချက်က ဘာလဲ?\nOptions: Accept only explicitly supported values | Accept every string | Move validation to CSS\nCorrect answer: Accept only explicitly supported values\nExplanation: Allowlists reduce unexpected input surface when the domain is known.\n\nMini project\nBuild a synthetic secure endpoint review: map the trust boundary, show an insecure static snippet, write the secure version, define an authorization and validation test, and document limitations.\n\nSummary\nYou can now reason about allowlists, types, bounds, canonicalization, and validation locations with vulnerability cause, mitigation, evidence, and scope in view.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nUntrusted input ကို server boundary တွင် type၊ size၊ allowlist နှင့် business rule ဖြင့် validate လုပ်ပါ။ Sanitization သည် context-specific ဖြစ်ပြီး parameterized query ကိုမအစားထိုးနိုင်ပါ။\n",
+  "content_file": "lessons/01-input-validation-and-data-sanitization.json",
+  "content_mm": "Input Validation and Data Sanitization\n\nUntrusted input ကို server boundary တွင် type၊ size၊ allowlist နှင့် business rule ဖြင့် validate လုပ်ပါ။ Sanitization သည် context-specific ဖြစ်ပြီး parameterized query ကိုမအစားထိုးနိုင်ပါ။\n\nလေ့ကျင့်ခန်း\nDesign validation for a course search query, file name, and pagination limit; include rejection behavior.",
+  "course_id": "ae4f7cb9-456d-42d1-94ec-2a4284381ff4",
+  "course_slug": "secure-coding",
+  "description": "allowlists, types, bounds, canonicalization, and validation locations",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "755302f8-b75f-4152-bbef-2cf2cbb52985",
+  "module_id": "f3433f55-58c3-4b04-8829-8b9b0444c019",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the trust boundary, secure fix, verification evidence, and remaining scope before retrying.",
+    "id": "2af8bc55-712e-4fc0-bdb9-04d294de7225",
+    "questions": [
+      {
+        "explanation": "Allowlists reduce unexpected input surface when the domain is known.",
+        "id": "cfbfd4f8-6b4a-4920-b8ed-467764f9cc4b",
+        "options": [
+          "Accept only explicitly supported values",
+          "Accept every string",
+          "Move validation to CSS"
+        ],
+        "position": 1,
+        "prompt": "Allowlist validation ၏ အားသာချက်က ဘာလဲ?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Clients are untrusted; authorization must be enforced server-side for each object and action.",
+        "id": "41d6bfe5-2bc7-45ca-99cf-b7e7037e5e24",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: client-side validation replaces server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Training must not target public or production systems.",
+        "id": "a53fc052-3270-4830-985c-76e795e2a4d4",
+        "options": [
+          "An authorized isolated synthetic lab",
+          "A public target",
+          "Production infrastructure"
+        ],
+        "position": 3,
+        "prompt": "Where should vulnerability exercises run?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Secure releases need reproducible, scoped, tested, and observable evidence.",
+        "id": "6c7cf6a8-3465-481d-84ea-f3ea311eb8e4",
+        "options": [
+          "Threat model, context-specific controls, tests, dependency review, monitoring, and rollback evidence",
+          "Only a scanner screenshot",
+          "A credential committed to source"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional secure coding release?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Input Validation and Data Sanitization knowledge check"
+  },
+  "slug": "01-input-validation-and-data-sanitization",
+  "syntax_reference_ids": [],
+  "title": "Input Validation and Data Sanitization",
+  "translation": {
+    "english_available": true,
+    "english_length": 4516,
+    "myanmar_available": true,
+    "myanmar_length": 349
+  }
+}

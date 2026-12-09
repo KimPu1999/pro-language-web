@@ -1,0 +1,90 @@
+{
+  "code_examples": [
+    {
+      "code": "from django.views.generic import ListView\n\n\nclass CourseListView(ListView):\n    template_name = \"courses/list.html\"\n    context_object_name = \"courses\"\n    queryset = Course.objects.filter(published=True).order_by(\"title\")",
+      "description": "Expected output: Only published courses are exposed through the list view.\n\nRun only in an isolated local Django project.",
+      "filename": "courses/views.py",
+      "id": "996cd05d-a403-4356-a86a-12955f544e27",
+      "language": "python",
+      "lesson_id": "c66fa1af-4bd6-47eb-ba94-272e7f875dd6",
+      "position": 1,
+      "title": "Class-Based Views example"
+    }
+  ],
+  "content_en": "# Class-Based Views\n\n## Introduction\nClass-Based Views covers generic views, mixins, method boundaries, and explicit overrides in a maintainable Django application.\n\n## Learning objectives\n- Explain the boundary and trade-offs of generic views, mixins, method boundaries, and explicit overrides.\n- Build the smallest useful example and verify its expected behavior.\n- Identify validation, authorization, and operational risks before shipping.\n\n## Prerequisites\nComplete the earlier lessons in Module 7, then verify the previous exercise.\n\n## Detailed theory\nClass-based views package request behavior into reusable methods and mixins. Generic views reduce repeated list, detail, and form plumbing, but they can hide control flow when over-composed. Override the smallest method, keep authorization explicit, and test the resolved behavior rather than the class shape.\n\n## Core concepts\nThe framework feature is a boundary, not a substitute for domain rules. Keep inputs explicit, make server-side decisions authoritative, and record the assumptions that make the example reproducible.\n\n## Syntax and usage\n```text\nclass CourseListView(LoginRequiredMixin, ListView):\n    model = Course\n    paginate_by = 20\n```\n\n## Practical code example\nFile: `courses/views.py`\n```python\nfrom django.views.generic import ListView\n\n\nclass CourseListView(ListView):\n    template_name = \"courses/list.html\"\n    context_object_name = \"courses\"\n    queryset = Course.objects.filter(published=True).order_by(\"title\")\n```\n\n## Setup and run\nUse an isolated virtual environment, install the project's pinned dependencies, and run `python manage.py check` before exercising the example. Use a disposable test database; never paste production credentials into a lesson or terminal.\n\n## Expected output\nOnly published courses are exposed through the list view.\n\n## Line-by-line explanation\n1. The first step establishes the Django boundary or input used by the example.\n2. The middle statements apply the feature and keep the decision explicit.\n3. The final statement returns, stores, or verifies the result described above.\nRead the first traceback line that points to your code when the result differs.\n\n## Common mistakes\n- Trusting browser-supplied identity, role, or publication fields.\n- Skipping CSRF, validation, authorization, or bounded query results.\n- Running outside the virtual environment or mixing local and production settings.\n\n## Best practices\n- Prefer named URLs, explicit allowlists, server-side authorization, and focused tests.\n- Measure database behavior before adding indexes, caches, or async complexity.\n- Keep secrets out of source, logs, examples, images, and uploaded files.\n\n## Practical exercises\nCreate a paginated published-course ListView and test its template context.\n\n## Homework\nCompare the same endpoint as a function-based view and record the readability trade-off.\n\n## Knowledge quiz\n1. What is the main responsibility of the feature in this lesson? Explain it using the example above.\n2. Which trust boundary must be validated before the feature is used?\n3. True or false: a hidden UI control is sufficient server-side authorization. (Answer: False.)\n\n## Related references\n- Django documentation: https://docs.djangoproject.com/\n- Django security topics: https://docs.djangoproject.com/en/stable/topics/security/\n- Use the project's installed Django version and review release notes before copying an API.\n\n## Lesson summary\nYou can now apply generic views, mixins, method boundaries, and explicit overrides, verify the output, and describe the security and operational boundary.\n\n## Next lesson\nContinue to the next lesson in this module.\n",
+  "content_file": "lessons/07-class-based-views.json",
+  "content_mm": "# Class-Based Views\n\n## မိတ်ဆက်\nဤသင်ခန်းစာတွင် Class-based view သည် request behavior ကို method နှင့် mixin များဖြင့် ပြန်သုံးနိုင်စေသည်။ Generic view သည် boilerplate လျှော့ပေးသော်လည်း authorization နှင့် control flow မဖျောက်ပါနှင့်။ ကို Django application အတွင်း လက်တွေ့လေ့လာပါမည်။\n\n## လေ့လာရမည့် ရည်မှန်းချက်များ\n- Class-based view သည် request behavior ကို method နှင့် mixin များဖြင့် ပြန်သုံးနိုင်စေသည်။ Generic view သည် boilerplate လျှော့ပေးသော်လည်း authorization နှင့် control flow မဖျောက်ပါနှင့်။ ၏ အဓိပ္ပါယ်နှင့် boundary ကို ရှင်းပြနိုင်ရန်။\n- ဥပမာကို isolated environment တွင် run ပြီး result စစ်နိုင်ရန်။\n- Validation၊ authorization နှင့် production risk များကို ခွဲခြားနိုင်ရန်။\n\n## လိုအပ်သော ကြိုတင်သိထားရမည့်အရာ\nယခင် Django lesson များနှင့် Python၊ terminal အခြေခံများကို ပြန်လည်လေ့လာထားပါ။\n\n## အသေးစိတ်သီအိုရီ\nClass-based view သည် request behavior ကို method နှင့် mixin များဖြင့် ပြန်သုံးနိုင်စေသည်။ Generic view သည် boilerplate လျှော့ပေးသော်လည်း authorization နှင့် control flow မဖျောက်ပါနှင့်။\n\n## အဓိကအယူအဆများ\nFramework feature သည် domain rule ကို အစားမထိုးပါ။ Input ကို စစ်ဆေးပြီး server-side ဆုံးဖြတ်ချက်ကို authoritative ထားကာ assumptions များကို မှတ်တမ်းတင်ပါ။\n\n## Syntax နှင့် အသုံးပြုပုံ\nExecutable keywords၊ Django API နှင့် CLI command များကို မူရင်းအတိုင်း ထားပါသည်။\n```text\nclass CourseListView(LoginRequiredMixin, ListView):\n    model = Course\n    paginate_by = 20\n```\n\n## လက်တွေ့ code ဥပမာ\nFile: `courses/views.py`\n```python\nfrom django.views.generic import ListView\n\n\nclass CourseListView(ListView):\n    template_name = \"courses/list.html\"\n    context_object_name = \"courses\"\n    queryset = Course.objects.filter(published=True).order_by(\"title\")\n```\n\n## Setup နှင့် run\nVirtual environment သီးခြားဖန်တီးပြီး project ၏ pinned dependencies ကို install လုပ်ပါ။ `python manage.py check` ကို အရင် run လုပ်ပါ။ Production credential များကို lesson သို့ မထည့်ပါနှင့်။\n\n## မျှော်မှန်းရလဒ်\nOnly published courses are exposed through the list view.\n\n## Code ရှင်းလင်းချက်\nအစပိုင်းတွင် Django boundary သို့မဟုတ် input ကို သတ်မှတ်သည်။ အလယ်ပိုင်းတွင် feature ကို အသုံးပြုပြီး ဆုံးဖြတ်ချက်ကို ရှင်းလင်းစွာထားသည်။ နောက်ဆုံးတွင် result ကို ပြန်ပေး သို့မဟုတ် စစ်ဆေးသည်။ Error ဖြစ်ပါက ကိုယ်ရေးထားသော code ကိုညွှန်ပြသော ပထမဆုံး traceback ကို ဖတ်ပါ။\n\n## အများဆုံးမှားတတ်သောအချက်များ\n- Browser မှပို့သော identity၊ role သို့မဟုတ် publication field ကို ယုံခြင်း။\n- CSRF၊ validation၊ authorization သို့မဟုတ် query limit မထည့်ခြင်း။\n- Virtual environment မဖွင့်ဘဲ command run ခြင်း။\n\n## ကောင်းမွန်သောနည်းလမ်းများ\n- Named URL၊ explicit allowlist၊ server-side authorization နှင့် focused test သုံးပါ။\n- Index၊ cache သို့မဟုတ် async complexity မထည့်မီ အမှန်တကယ် တိုင်းတာပါ။\n- Secret များကို source၊ log၊ example နှင့် upload file ထဲ မထားပါနှင့်။\n\n## လက်တွေ့လေ့ကျင့်ခန်း\nCreate a paginated published-course ListView and test its template context.\n\n## အိမ်စာ\nCompare the same endpoint as a function-based view and record the readability trade-off.\n\n## အသိပညာစစ်ဆေးရန်\n1. ဤ lesson မှ feature ၏ အဓိကတာဝန်ကို ဥပမာဖြင့် ရှင်းပြပါ။\n2. Feature ကို အသုံးမပြုမီ ဘယ် trust boundary ကို စစ်ရမလဲ။\n3. UI control ကို ဖျောက်ထားရုံဖြင့် server-side authorization ပြည့်စုံသည်။ (အဖြေ: မမှန်ပါ။)\n\n## ဆက်စပ်ရည်ညွှန်းချက်များ\n- Django documentation: https://docs.djangoproject.com/\n- Django security topics: https://docs.djangoproject.com/en/stable/topics/security/\n- Project ထဲတွင် install လုပ်ထားသော Django version နှင့် release notes ကို စစ်ပါ။\n\n## သင်ခန်းစာအနှစ်ချုပ်\nClass-based view သည် request behavior ကို method နှင့် mixin များဖြင့် ပြန်သုံးနိုင်စေသည်။ Generic view သည် boilerplate လျှော့ပေးသော်လည်း authorization နှင့် control flow မဖျောက်ပါနှင့်။ ကို လက်တွေ့အသုံးပြုပြီး output၊ security နှင့် operational boundary ကို ရှင်းပြနိုင်ပါပြီ။\n\n## နောက် lesson\nနောက် lesson သို့ ဆက်လက်လေ့လာပါ။\n",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "generic views, mixins, method boundaries, and explicit overrides",
+  "duration_minutes": 45,
+  "exercises": [
+    {
+      "description_en": "Create a paginated published-course ListView and test its template context.",
+      "description_mm": "Class-based view သည် request behavior ကို method နှင့် mixin များဖြင့် ပြန်သုံးနိုင်စေသည်။ Generic view သည် boilerplate လျှော့ပေးသော်လည်း authorization နှင့် control flow မဖျောက်ပါနှင့်။ ကို isolated Django project ထဲတွင် လက်တွေ့လေ့ကျင့်ပါ။",
+      "difficulty": "beginner",
+      "id": "bf37cf46-48d6-44ed-b374-7fcc1795b65d",
+      "language": "python",
+      "lesson_id": "c66fa1af-4bd6-47eb-ba94-272e7f875dd6",
+      "slug": "django-07-class-based-views-practice",
+      "starter_code": "# Implement the exercise in an isolated Django project.\n",
+      "tests": [],
+      "title": "Class-Based Views practice"
+    }
+  ],
+  "id": "c66fa1af-4bd6-47eb-ba94-272e7f875dd6",
+  "module_id": "4b55ddc0-b80e-44a3-a297-1535ce5f8485",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the lesson and verify the trust boundary before retrying.",
+    "id": "51e9e82c-4b1b-4268-b6cc-82d1fc9e99f0",
+    "questions": [
+      {
+        "explanation": "Django features still need explicit validation, authorization, and tests.",
+        "id": "5f41b27a-63ec-4027-bd7e-3f1782980e2c",
+        "options": [
+          "Validate input and enforce the server-side boundary",
+          "Trust every browser field",
+          "Skip tests"
+        ],
+        "position": 1,
+        "prompt": "Which practice is most important when applying generic views, mixins, method boundaries, and explicit overrides?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is the evidence for this lesson's local example.",
+        "id": "5b1eef37-3a8d-4ff8-8c3b-578bf9f379a7",
+        "options": [
+          "Only published courses are exposed through the list view.",
+          "A production database deletion",
+          "A secret printed to logs"
+        ],
+        "position": 2,
+        "prompt": "What should a learner verify after running the example?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "10267a77-2bd9-4c7d-9361-5effba0c9dd9",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "A hidden UI control is sufficient server-side authorization.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Class-Based Views knowledge check"
+  },
+  "slug": "07-class-based-views",
+  "syntax_reference_ids": [],
+  "title": "Class-Based Views",
+  "translation": {
+    "english_available": true,
+    "english_length": 3657,
+    "myanmar_available": true,
+    "myanmar_length": 3783
+  }
+}

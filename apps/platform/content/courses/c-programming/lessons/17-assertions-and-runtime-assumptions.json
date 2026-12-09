@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <assert.h>\n#include <stdio.h>\n\nint main(void) {\n    int divisor = 2;\n    assert(divisor != 0);\n    printf(\"%d\\n\", 8 / divisor);\n    return 0;\n}",
+      "description": "Expected output:\n4\n\nLine-by-line explanation:\nThe assertion confirms the divisor is nonzero before division.",
+      "filename": "main.c",
+      "id": "c18192c9-4ed6-482a-9709-daf76baab1a2",
+      "language": "c",
+      "lesson_id": "9089a355-e104-411f-8e3e-f19b6aa7c8c7",
+      "position": 1,
+      "title": "Assertions and Runtime Assumptions — complete example"
+    }
+  ],
+  "content_en": "Introduction\nassert documents an assumption that should hold during development. If its expression is false, the program reports the location and stops. Assertions are not a replacement for validating user input because they may be disabled with NDEBUG and should describe internal invariants.\n\nLearning objectives\n- Explain assertions and runtime assumptions using correct C terminology.\n- Read, modify, compile, and test a complete portable C11 program.\n- Predict output and identify a boundary or failure case.\n\nPrerequisites\nComplete the earlier lessons in Module 17 and use a compiler with -std=c11 -Wall -Wextra -Wpedantic.\n\nDetailed theory and syntax\nassert documents an assumption that should hold during development. If its expression is false, the program reports the location and stops. Assertions are not a replacement for validating user input because they may be disabled with NDEBUG and should describe internal invariants.\n\nThe syntax in this lesson is shown by the complete program below. Prefer explicit names, checked return values, bounded storage, and one responsibility per function.\n\nComplete C example\n```c\n#include <assert.h>\n#include <stdio.h>\n\nint main(void) {\n    int divisor = 2;\n    assert(divisor != 0);\n    printf(\"%d\\n\", 8 / divisor);\n    return 0;\n}\n```\n\nExpected output\n```text\n4\n```\n\nLine-by-line explanation\nThe assertion confirms the divisor is nonzero before division. The include lines declare the standard operations used by the example; main controls execution; each statement has a deliberate role; and return 0 reports success.\n\nCommon beginner mistakes\n- Ignoring compiler warnings or changing many lines before retesting.\n- Using an object outside its lifetime or outside an array's valid bounds.\n- Assuming input, allocation, or file operations cannot fail.\n- Copying an example without explaining its assumptions and expected output.\n\nPractice exercises\n1. Re-type and compile the example, then change one input or constant and predict the new output.\n2. Explain the boundary or failure case implied by assertions and runtime assumptions and write a test for it.\n3. Add one clear comment explaining why the program is safe and rerun the strict compiler command.\n\nMyanmar explanation\nassert သည် development အတွင်း မဖြစ်မနေမှန်ရမည့် internal assumption ကို စစ်သည်။ User input validation ကို assert ဖြင့် အစားမထိုးပါနှင့်။\n\nSummary\nYou practiced assertions and runtime assumptions with a complete C example, expected output, testing guidance, and a safety-focused explanation.\n\nNext lesson\nDebug Build and Reproducible Diagnosis\n",
+  "content_file": "lessons/17-assertions-and-runtime-assumptions.json",
+  "content_mm": "assert သည် development အတွင်း မဖြစ်မနေမှန်ရမည့် internal assumption ကို စစ်သည်။ User input validation ကို assert ဖြင့် အစားမထိုးပါနှင့်။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "assert documents an assumption that should hold during development. If its expression is false, the program reports the location and stops. Assertions are not a replacement for validating user input because they may be disabled with NDEBUG ",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "9089a355-e104-411f-8e3e-f19b6aa7c8c7",
+  "module_id": "7859d641-65d5-47b8-8df7-23ae9dc70432",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the answer explanations and compile the example again before retrying.",
+    "id": "da306836-bc98-4efe-89cf-4261748cd9ad",
+    "questions": [
+      {
+        "explanation": "documenting an internal invariant is the focus of this lesson.",
+        "id": "e3a53657-5c41-47b7-bb49-c34aeb43c518",
+        "options": [
+          "documenting an internal invariant",
+          "Using assert as user-input validation",
+          "Ignoring program output"
+        ],
+        "position": 1,
+        "prompt": "Which idea is central to assertions and runtime assumptions?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is shown before the program runs so it can be checked after compilation.",
+        "id": "9dc23168-c5ed-42d0-8b7f-2cd730063544",
+        "options": [
+          "4",
+          "No output",
+          "A compiler command"
+        ],
+        "position": 2,
+        "prompt": "What does this lesson's example print?",
+        "question_type": "code_output"
+      },
+      {
+        "explanation": "Warnings provide useful feedback while learning and maintaining C code.",
+        "id": "a17194a2-8e7d-43a2-b19e-1ee3d567e201",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: The example should be compiled with warnings enabled.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Module 17 review: Assertions and Runtime Assumptions"
+  },
+  "slug": "17-assertions-and-runtime-assumptions",
+  "syntax_reference_ids": [],
+  "title": "Assertions and Runtime Assumptions",
+  "translation": {
+    "english_available": true,
+    "english_length": 2574,
+    "myanmar_available": true,
+    "myanmar_length": 136
+  }
+}

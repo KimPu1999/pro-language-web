@@ -1,0 +1,100 @@
+{
+  "code_examples": [
+    {
+      "code": "const result = await Promise.resolve({ ok: true });\nconsole.log(result);",
+      "description": "Safe Node.js example for local study; the Academy does not execute arbitrary code.",
+      "filename": "js",
+      "id": "36f982f5-1648-4efb-8f76-75eb04e0d0b4",
+      "language": "js",
+      "lesson_id": "ed172523-7819-4ced-a1e0-cfb207dd2c18",
+      "position": 1,
+      "title": "Async JavaScript and Promises example"
+    },
+    {
+      "code": "Verify contract, status, error path, authorization, logs, metrics, and rollback evidence.",
+      "description": "Safe verification checklist for a Node.js lesson.",
+      "filename": "verification.txt",
+      "id": "e9b1a01f-20ab-48fe-9e5e-6f0a5b746e9c",
+      "language": "text",
+      "lesson_id": "ed172523-7819-4ced-a1e0-cfb207dd2c18",
+      "position": 2,
+      "title": "Async JavaScript and Promises verification"
+    }
+  ],
+  "content_en": "Introduction\nAsync JavaScript and Promises introduces callbacks, promises, async/await, and error propagation in a safe Node.js backend workflow.\n\nLearning objectives\n- Explain callbacks, promises, async/await, and error propagation and its place in an API service.\n- Select explicit runtime, module, async, and HTTP boundaries.\n- Validate input, handle errors, and keep secrets server-side.\n\nPrerequisites\nComplete Module 1 lesson 6 first.\n\nNode.js architecture explanation\nbrowser -> HTTP server -> route/service boundary -> database or external API -> response\n\nDetailed theory\nPromises represent eventual completion. async/await improves readability, but errors still need explicit handling. Use Promise.all for independent operations and avoid unbounded concurrency against databases or APIs.\n\nJavaScript/TypeScript example (js)\nconst result = await Promise.resolve({ ok: true });\nconsole.log(result);\n\nExpected terminal/API output\nThe exact version and port may differ locally. Verify the documented response and inspect errors without exposing secrets.\n\nStep-by-step implementation\n1. Define the request and response contract.\n2. Keep asynchronous work explicit and bounded.\n3. Validate external input before filesystem, database, or network work.\n4. Return safe errors and log server-side diagnostic context.\n5. Add an automated test and verify authorization for protected data.\n\nArchitecture diagram\nclient -> Node.js runtime -> router -> service -> repository -> PostgreSQL/MongoDB\n\nCommon errors\n- Blocking the event loop with long synchronous work.\n- Mixing CommonJS and ES Module assumptions.\n- Forgetting to await a promise or handle rejection.\n- Trusting a client-supplied user ID or path.\n\nTroubleshooting\nCheck the Node version, package type, lockfile, import path, port ownership, response status, server logs, and smallest reproducible example. Never paste credentials into logs or client code.\n\nBest practices\n- Prefer supported LTS releases, lockfiles, structured errors, validation, least privilege, and bounded concurrency.\n- Keep configuration server-only and make health checks deterministic.\n- Use semantic HTTP statuses, accessible documentation, tests, and observable request IDs.\n\nSecurity considerations\nExamples and playground output are predefined or simulated. The Academy does not execute arbitrary Node.js, JavaScript, or shell code, access host files, or provide an unrestricted URL proxy. Never commit tokens or database credentials.\n\nHands-on exercise\nWrite a function that loads two independent records with Promise.all and returns a typed error result.\n\nQuiz\nAsync function error ကို ဘယ်လို handle လုပ်သင့်သနည်း?\nOptions: try/catch or a deliberate rejection boundary | Ignore it | Expose stack traces to users\nCorrect answer: try/catch or a deliberate rejection boundary\nExplanation: Async failures must be handled at a deliberate boundary.\n\nMini project\nCreate a local, disposable health-and-courses API plan with an explicit route table, validation rules, safe error shape, and tests. Run commands only on your own machine.\n\nSummary\nYou can now reason about callbacks, promises, async/await, and error propagation using runtime, async, HTTP, data, and security boundaries.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nPromise သည် နောက်ပိုင်းတွင်ပြီးဆုံးမည့် operation ကိုကိုယ်စားပြုသည်။ async/await သုံးသော်လည်း error handling လိုအပ်ပြီး concurrency ကိုကန့်သတ်ပါ။\n\n\n## Detailed theory\nPromises represent eventual completion. async/await improves readability, but errors still need explicit handling. Use Promise.all for independent operations and avoid unbounded concurrency against databases or APIs.\n\n## Core concepts\nRuntime behavior, explicit contracts, validation, authorization, observability, and recovery are the core concepts for this lesson.\n\n## Syntax and usage\n```javascript\nconst result = await Promise.resolve({ ok: true });\nconsole.log(result);\n```\n\n## Expected output\nInspect the response, order, status, or runtime result and verify it against the contract. Timing can vary by environment.\n\n## Line-by-line explanation\nRead imports and declarations first, trace the input through the Node.js boundary, and compare the result with the expectation. Change one value at a time.\n\n## Common mistakes\n- Forgetting to await promises or trusting client-controlled values.\n- Leaking secrets, stack traces, SQL, or personal data.\n- Blocking the event loop or retrying non-idempotent operations blindly.\n\n## Best practices\n- Use LTS versions, lockfiles, schemas, parameterized queries, least privilege, tests, request IDs, and health checks.\n- Define timeouts, rate limits, redaction, monitoring, and rollback criteria.\n\n## Practical exercises\nWrite a function that loads two independent records with Promise.all and returns a typed error result.\n\n## Homework\nWrite an implementation note with runtime versions, contract, observed behavior, test evidence, security boundary, and recovery plan.\n\n## Related references\n- Node.js documentation: https://nodejs.org/docs/latest/api/\n- Express documentation: https://expressjs.com/\n- OWASP API Security: https://owasp.org/www-project-api-security/\n\n## Key takeaways\nReliable Node.js services make contracts, failures, permissions, tests, and observability visible.\n",
+  "content_file": "lessons/01-async-javascript-and-promises.json",
+  "content_mm": "Async JavaScript and Promises\n\nPromise သည် နောက်ပိုင်းတွင်ပြီးဆုံးမည့် operation ကိုကိုယ်စားပြုသည်။ async/await သုံးသော်လည်း error handling လိုအပ်ပြီး concurrency ကိုကန့်သတ်ပါ။\n\nလေ့ကျင့်ခန်း\nWrite a function that loads two independent records with Promise.all and returns a typed error result.\n\n## အသေးစိတ်သီအိုရီ\nPromise သည် နောက်ပိုင်းတွင်ပြီးဆုံးမည့် operation ကိုကိုယ်စားပြုသည်။ async/await သုံးသော်လည်း error handling လိုအပ်ပြီး concurrency ကိုကန့်သတ်ပါ။\n\n## လက်တွေ့လေ့ကျင့်ခန်း\nWrite a function that loads two independent records with Promise.all and returns a typed error result.\n\n## အိမ်စာ\nRuntime version၊ contract၊ observed behavior၊ test evidence၊ security boundary နှင့် recovery plan ကို မှတ်တမ်းတင်ပါ။\n\n## ဆက်စပ်ရည်ညွှန်းချက်\nNode.js၊ Express နှင့် OWASP API Security documentation ကို project version နှင့် ကိုက်ညီအောင် ဖတ်ပါ။\n",
+  "course_id": "7e411a0f-2209-4d9c-afb0-384a60397f22",
+  "course_slug": "node-js",
+  "description": "callbacks, promises, async/await, and error propagation",
+  "duration_minutes": 45,
+  "exercises": [
+    {
+      "description_en": "Practice Write a function that loads two independent records with Promise.all and returns a typed error result. with a local synthetic fixture. Include validation, a focused test, safe error handling, and one limitation. Do not use private data.",
+      "description_mm": "Promise သည် နောက်ပိုင်းတွင်ပြီးဆုံးမည့် operation ကိုကိုယ်စားပြုသည်။ async/await သုံးသော်လည်း error handling လိုအပ်ပြီး concurrency ကိုကန့်သတ်ပါ။ ကို isolated Node.js project ထဲတွင် လက်တွေ့လေ့ကျင့်ပါ။ ကို local synthetic fixture ဖြင့် လေ့ကျင့်ပါ။ Validation၊ focused test၊ safe error နှင့် limitation ထည့်ပါ။ Private data မသုံးပါနှင့်။",
+      "difficulty": "intermediate",
+      "id": "f1d8cca0-245a-49ae-a9f0-184dfaf332d6",
+      "language": "javascript",
+      "lesson_id": "ed172523-7819-4ced-a1e0-cfb207dd2c18",
+      "slug": "node-js-01-async-javascript-and-promises-practice",
+      "starter_code": "// Work in an isolated local Node.js project.\n",
+      "tests": [],
+      "title": "Async JavaScript and Promises practice"
+    }
+  ],
+  "id": "ed172523-7819-4ced-a1e0-cfb207dd2c18",
+  "module_id": "d02190c5-0a4c-4473-9f3f-80749924084c",
+  "order_index": 7,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the runtime boundary, async behavior, validation, and security notes before retrying.",
+    "id": "2894a349-59c8-4e32-8bbf-ae5ab5911d60",
+    "questions": [
+      {
+        "explanation": "Async failures must be handled at a deliberate boundary.",
+        "id": "ddb95be5-ab3c-45e7-9dbf-4c08c9159ea5",
+        "options": [
+          "try/catch or a deliberate rejection boundary",
+          "Ignore it",
+          "Expose stack traces to users"
+        ],
+        "position": 1,
+        "prompt": "Async function error ကို ဘယ်လို handle လုပ်သင့်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The playground is predefined and simulated.",
+        "id": "7de25a5e-63a7-453d-bdac-438f86c1b0ce",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes arbitrary student Node.js code on the production host.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Credentials and authorization must remain on the server.",
+        "id": "bac70cfd-9e4c-484d-a55e-15c255549207",
+        "options": [
+          "Server-only configuration and server-side authorization",
+          "A hidden client button",
+          "A URL query parameter"
+        ],
+        "position": 3,
+        "prompt": "Which boundary protects a private database credential?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Async JavaScript and Promises knowledge check"
+  },
+  "slug": "01-async-javascript-and-promises",
+  "syntax_reference_ids": [],
+  "title": "Async JavaScript and Promises",
+  "translation": {
+    "english_available": true,
+    "english_length": 5284,
+    "myanmar_available": true,
+    "myanmar_length": 842
+  }
+}

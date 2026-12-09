@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "using System;\nusing System.Threading;\nusing System.Threading.Tasks;\n\nstatic async Task RunAsync(CancellationToken cancellationToken)\n{\n    await Task.Delay(1, cancellationToken);\n    Console.WriteLine(\"boundary complete\");\n}\n\nawait RunAsync(CancellationToken.None);",
+      "description": "Read-only C# example for a supported .NET SDK. Expected result: Typed .NET example",
+      "filename": "Program.cs",
+      "id": "985742cf-e3ad-4b79-99cd-d4a4fed2cc16",
+      "language": "csharp",
+      "lesson_id": "0cbc51ff-9b41-47c9-aa64-5767ac4bd348",
+      "position": 1,
+      "title": "Blazor and Desktop: Project Workshop primary C# example"
+    },
+    {
+      "code": "string? value = null;\nConsole.WriteLine(value ?? \"safe default\");",
+      "description": "Read-only C# example for a supported .NET SDK. Expected result: safe default",
+      "filename": "Program.cs",
+      "id": "d26daff3-0031-40e2-81cf-fd2771a5b98f",
+      "language": "csharp",
+      "lesson_id": "0cbc51ff-9b41-47c9-aa64-5767ac4bd348",
+      "position": 2,
+      "title": "Blazor and Desktop: Project Workshop nullable check"
+    },
+    {
+      "code": "using System.Threading.Tasks;\nawait Task.CompletedTask;\nConsole.WriteLine(\"async boundary ready\");",
+      "description": "Read-only C# example for a supported .NET SDK. Expected result: async boundary ready",
+      "filename": "Program.cs",
+      "id": "7dadc408-2cbd-48a8-b7e6-4536ca77e5fe",
+      "language": "csharp",
+      "lesson_id": "0cbc51ff-9b41-47c9-aa64-5767ac4bd348",
+      "position": 3,
+      "title": "Blazor and Desktop: Project Workshop async boundary"
+    }
+  ],
+  "content_en": "Introduction\nBlazor and Desktop: Project Workshop introduces UI runtime choices; a maintainable application boundary with compatibility and deployment notes using modern C# and a supported .NET SDK.\n\nLearning objectives\n- Explain UI runtime choices; a maintainable application boundary with compatibility and deployment notes and identify its compile-time or runtime boundary.\n- Read and write C# with nullable awareness, explicit contracts, and safe failures.\n- Connect the example to APIs, databases, testing, security, and deployment choices.\n\nPrerequisites\nComplete Module 30 and the preceding C# lesson.\n\nChosen compatibility\nUse a supported .NET SDK documented by the project, enable nullable analysis and analyzers, and declare the target framework in the .csproj. Verify the exact SDK, ASP.NET Core, EF Core, and database-provider versions before running framework examples.\n\nDetailed theory\nFor Blazor and Desktop, a maintainable application boundary with compatibility and deployment notes. Begin with a typed contract and identify what the compiler can prove versus what runtime input can violate. Use the smallest .NET API that fits, add diagnostics and tests, and document SDK, target framework, package, database, and deployment compatibility.\n\nC# syntax\nType name = value;\nif (condition) { /* guarded operation */ }\n\nWorking code example\n```csharp\nusing System;\nusing System.Threading;\nusing System.Threading.Tasks;\n\nstatic async Task RunAsync(CancellationToken cancellationToken)\n{\n    await Task.Delay(1, cancellationToken);\n    Console.WriteLine(\"boundary complete\");\n}\n\nawait RunAsync(CancellationToken.None);\n```\n\nExpected output\nRun the example with `dotnet run` in a local project using the documented SDK. The shown input produces deterministic output.\n\nLine-by-line explanation\nThe using directive or project context supplies APIs. Declarations establish compile-time types. The central statement performs one focused operation, and the final statement exposes a result. Read compiler diagnostics from the first reported line before changing unrelated code.\n\nCompiler error explanation\nCommon diagnostics include assigning a value of the wrong type, possible null dereference, missing namespace/reference, and invalid overload arguments. Fix the underlying contract or guard instead of suppressing the warning globally.\n\nCommon mistakes\n- Running a project with an unsupported SDK or target framework.\n- Disabling nullable warnings instead of handling a possible null.\n- Blocking on async work with .Result or .Wait in server code.\n- Building SQL by concatenation or logging secrets and tokens.\n\nBest practices\nEnable nullable reference types, use analyzers, prefer immutable records where appropriate, validate external input, use parameterized SQL, dispose resources with using, add cancellation and timeouts, test behavior, and document runtime compatibility.\n\nSecurity considerations\nNever execute arbitrary C# inside FastAPI workers. A runner must isolate processes, network, filesystem, CPU, memory, output, concurrency, and cleanup. Enforce authentication and authorization server-side and keep secrets outside source code.\n\nPractice exercises\n- Easy: reproduce the example and introduce one intentional compiler error.\n- Medium: fix it without suppressing the diagnostic.\n- Challenge: add validation, cancellation, or a database boundary appropriate to the topic.\nHints: identify what the compiler proves, what runtime input can violate, and where the boundary should validate.\nGuided solution: run `dotnet build`, fix the first diagnostic, then add a focused test for the failure case.\n\nQuiz\n1. What should be enabled for null analysis? Nullable reference types.\n2. True or false: the client may decide whether a server request is authorized. False.\n3. Which SQL approach is recommended? Parameterized commands.\n4. What must a code runner isolate? Process, network, filesystem, and resources.\n\nSummary\nYou can now explain UI runtime choices; a maintainable application boundary with compatibility and deployment notes, interpret C# diagnostics, and separate compile-time checks from runtime validation.\n\nNext lesson\nArchitecture & Clean Code\n",
+  "content_file": "lessons/31-blazor-and-desktop-project-workshop.json",
+  "content_mm": "Blazor and Desktop: Project Workshop ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nBlazor and Desktop ၏ Project Workshop တွင် UI runtime choices ကို typed contract၊ runtime validation၊ testing၊ security နှင့် deployment အမြင်ဖြင့် လေ့လာပါမည်။\n\n```csharp\nusing System;\nusing System.Threading;\nusing System.Threading.Tasks;\n\nstatic async Task RunAsync(CancellationToken cancellationToken)\n{\n    await Task.Delay(1, cancellationToken);\n    Console.WriteLine(\"boundary complete\");\n}\n\nawait RunAsync(CancellationToken.None);\n```",
+  "course_id": "f325565d-0623-4dc8-8b3a-48950f3fb559",
+  "course_slug": "csharp",
+  "description": "For Blazor and Desktop, a maintainable application boundary with compatibility and deployment notes. Begin with a typed contract and identify what the compiler can prove versus what runtime input can violate. Use the smallest .NET API that fits, add diagnostics and tests, and document SDK, target framework, package, database, and deployment compatibility.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "0cbc51ff-9b41-47c9-aa64-5767ac4bd348",
+  "module_id": "4f1386c8-a4c1-4647-8d30-689e7bdac558",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the type, runtime, security, and compatibility decisions before retrying missed concepts.",
+    "id": "a8505462-a3ae-4b01-959e-3cdfbdfdb31b",
+    "questions": [
+      {
+        "explanation": "Compiler analysis is useful when contracts and runtime validation are both respected.",
+        "id": "f7602734-f738-46c5-9700-acf872cfa9c5",
+        "options": [
+          "Nullable analysis and explicit contracts",
+          "Suppressing all warnings",
+          "Trusting client flags"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports UI runtime choices; a maintainable application boundary with compatibility and deployment notes?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Blocking can cause poor throughput and deadlocks; await asynchronously with cancellation.",
+        "id": "032fd224-e89f-49c3-a443-39acfdc4c37e",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: async server code should block on .Result by default.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Parameters keep values separate from SQL instructions.",
+        "id": "239c8904-a40d-4063-aa63-7710e8a77489",
+        "options": [
+          "Parameterized commands",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Declared compatibility makes builds repeatable.",
+        "id": "8539f01f-e730-4e5e-8bcd-0c5d63a89e48",
+        "options": [
+          "SDK and package compatibility",
+          "Only a logo",
+          "No version information"
+        ],
+        "position": 4,
+        "prompt": "What should be documented for framework lessons?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Blazor and Desktop: Project Workshop knowledge check"
+  },
+  "slug": "31-blazor-and-desktop-project-workshop",
+  "syntax_reference_ids": [],
+  "title": "Blazor and Desktop: Project Workshop",
+  "translation": {
+    "english_available": true,
+    "english_length": 4175,
+    "myanmar_available": true,
+    "myanmar_length": 523
+  }
+}

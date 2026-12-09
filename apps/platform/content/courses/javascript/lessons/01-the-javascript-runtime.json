@@ -1,0 +1,89 @@
+{
+  "code_examples": [
+    {
+      "code": "const result = 2 + 3;\nconsole.log(result);",
+      "description": "Read-only example. Copy it to a local JavaScript runtime to execute it safely.",
+      "filename": "app.js",
+      "id": "d4fea0af-015d-4b47-9f70-c55d224e7c4f",
+      "language": "javascript",
+      "lesson_id": "86fa3206-eef2-4fb0-b8a3-90249325a665",
+      "position": 1,
+      "title": "The JavaScript Runtime example"
+    }
+  ],
+  "content_en": "Introduction\nThe JavaScript Runtime introduces parsing, execution, and the console with a small, deterministic Modern JavaScript example.\n\nLearning objectives\n- Explain parsing, execution, and the console in your own words.\n- Read and write safe, modern JavaScript for a real feature.\n- Identify output, errors, and the boundary between language and browser APIs.\n\nPrerequisites\nBasic HTML and CSS knowledge is helpful; no JavaScript experience is required.\n\nDetailed theory\nA runtime parses source, evaluates expressions, and reports errors. Browser JavaScript also has APIs such as document and fetch, but those APIs are not the language itself. Learn to distinguish language features from host APIs. Prefer const, narrow scopes, explicit error handling, semantic HTML, textContent for untrusted text, and small testable functions. Browser APIs are powerful but must be treated as untrusted-input boundaries.\n\nJavaScript syntax\nsource -> parse -> execute -> output\n\nCode example\n```javascript\nconst result = 2 + 3;\nconsole.log(result);\n```\n\nExpected output\nRun the example in a local JavaScript runtime or browser console. The documented example is deterministic; browser-only APIs require the matching HTML page and are not executed by this learning viewer.\n\nLine-by-line explanation\nThe declarations create the values or behavior used by the example. The expression or API call performs one focused operation, and the final statement exposes a result for inspection. Read the code from the inputs to the output, then change one value and predict the result before running locally.\n\nCommon mistakes\n- Using undeclared globals, confusing == with ===, or mutating data unexpectedly.\n- Trusting JSON, form values, or API responses without validation.\n- Using innerHTML with untrusted content or placing secrets in browser code.\n- Forgetting to handle rejected promises and non-OK HTTP responses.\n\nBest practices\nUse strict equality, const-first bindings, descriptive names, small functions, safe DOM APIs, explicit HTTP status checks, and tests for important behavior. Never put private credentials in frontend JavaScript.\n\nPractice exercises\n- Easy: reproduce the example and change one input.\n- Medium: add validation and handle the error path.\n- Challenge: refactor the behavior into a pure function and write an assertion.\nHints: identify inputs, transformations, and outputs before coding.\nGuided solution: write the smallest valid function, test a normal input, test an invalid input, then connect it to the browser only at the boundary.\n\nSummary\nYou can now explain parsing, execution, and the console, write modern JavaScript, predict deterministic output, and identify unsafe browser boundaries.\n\nNext lesson\nContinue with the next lesson.\n\nMyanmar explanation\nRuntime က source ကို parse လုပ်ပြီး execute လုပ်ကာ output သို့မဟုတ် error ပြသည်။\n",
+  "content_file": "lessons/01-the-javascript-runtime.json",
+  "content_mm": "The JavaScript Runtime ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nRuntime က source ကို parse လုပ်ပြီး execute လုပ်ကာ output သို့မဟုတ် error ပြသည်။",
+  "course_id": "237d095c-ae0f-48ab-b96f-35e435069948",
+  "course_slug": "javascript",
+  "description": "A runtime parses source, evaluates expressions, and reports errors. Browser JavaScript also has APIs such as document and fetch, but those APIs are not the language itself. Learn to distinguish language features from host APIs.",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "86fa3206-eef2-4fb0-b8a3-90249325a665",
+  "module_id": "dab226f5-efc2-471f-a22d-ceb4ba1c5ac6",
+  "order_index": 5,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanations and retry after studying missed concepts.",
+    "id": "f55664ff-6837-4fe3-b48e-b86aaa3cad10",
+    "questions": [
+      {
+        "explanation": "Clear boundaries and validation make JavaScript easier to reason about.",
+        "id": "1d2d0382-594c-43b3-98d2-cdc7f0efb25e",
+        "options": [
+          "Use explicit, validated JavaScript",
+          "Create globals everywhere",
+          "Ignore rejected promises"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports parsing, execution, and the console?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "textContent does not parse the value as markup and is safer for untrusted text.",
+        "id": "61692264-f735-4c2c-98fb-27185cc64ffd",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: untrusted text should normally be written with textContent rather than innerHTML.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Frontend source is delivered to users, so private credentials must remain server-side.",
+        "id": "e0e76b96-8a11-4d34-a570-cb2daa895cd2",
+        "options": [
+          "Never expose private API keys",
+          "Put secrets in source code",
+          "Assume every response is valid"
+        ],
+        "position": 3,
+        "prompt": "Which statement is recommended for a frontend app?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Reliable applications make failure behavior explicit.",
+        "id": "7070bcb4-f1f9-40b4-9458-4e801295a528",
+        "options": [
+          "Rejected promises and non-OK responses",
+          "Only the happy path",
+          "No errors"
+        ],
+        "position": 4,
+        "prompt": "What should asynchronous code handle?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "The JavaScript Runtime knowledge check"
+  },
+  "slug": "01-the-javascript-runtime",
+  "syntax_reference_ids": [],
+  "title": "The JavaScript Runtime",
+  "translation": {
+    "english_available": true,
+    "english_length": 2851,
+    "myanmar_available": true,
+    "myanmar_length": 149
+  }
+}

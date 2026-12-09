@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "public final class Example0603 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"jvm-internals-performance\", \"validation-failure-handling-observability-and-safe-defaults\", true);\n        System.out.println(value);\n    }\n}",
+      "description": "Reviewable Java example. Expected output: Observation[module=jvm-internals-performance, focus=validation-failure-handling-observability-and-safe-defaults, safe=true]",
+      "filename": "Example01.java",
+      "id": "ef85641e-af9a-4b18-9275-de9a09ba4b31",
+      "language": "java",
+      "lesson_id": "3bc8f51c-f103-4898-ac84-bc48d8686fdf",
+      "position": 1,
+      "title": "JVM Profiling Basics: Failure, Security, and Operations complete source"
+    },
+    {
+      "code": "public final class ValidationExample { public static void main(String[] args) { System.out.println(\"validate -> JVM Profiling Basics\"); } }",
+      "description": "Reviewable Java example. Expected output: validate -> JVM Profiling Basics",
+      "filename": "Example02.java",
+      "id": "7aef65d4-a642-4765-a0ab-eb2827d8ce48",
+      "language": "java",
+      "lesson_id": "3bc8f51c-f103-4898-ac84-bc48d8686fdf",
+      "position": 2,
+      "title": "JVM Profiling Basics: Failure, Security, and Operations validation"
+    },
+    {
+      "code": "public final class OperationsExample { public static void main(String[] args) { System.out.println(\"metrics=enabled; timeout=bounded; owner=assigned\"); } }",
+      "description": "Reviewable Java example. Expected output: metrics=enabled; timeout=bounded; owner=assigned",
+      "filename": "Example03.java",
+      "id": "406ebbff-c373-4aac-baa7-b6de6222f4b9",
+      "language": "java",
+      "lesson_id": "3bc8f51c-f103-4898-ac84-bc48d8686fdf",
+      "position": 3,
+      "title": "JVM Profiling Basics: Failure, Security, and Operations operations note"
+    }
+  ],
+  "content_en": "Introduction\nJVM Profiling Basics: Failure, Security, and Operations introduces heap, allocation, and latency measurement; validation, failure handling, observability, and safe defaults for Java 25 LTS enterprise services.\n\nLearning objectives\n- Explain heap, allocation, and latency measurement; validation, failure handling, observability, and safe defaults and identify its boundary in a backend system.\n- Read and write maintainable Java with explicit failure and security boundaries.\n- Connect the example to tests, observability, and deployment decisions.\n\nPrerequisites\nComplete Module 5 and the previous lesson in this module.\n\nDetailed theory\nStudy validation, failure handling, observability, and safe defaults for JVM Profiling Basics. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.\n\nArchitecture explanation\nPlace this responsibility behind a small application boundary. Keep domain decisions independent from HTTP, database drivers, cloud SDKs, and framework annotations where practical. Document the owner, data flow, failure modes, authorization rule, and operational signal before implementation.\n\nJava syntax and example\nrecord Observation(String module, String focus, boolean safe) {}\n\nComplete source code\n```java\npublic final class Example0603 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"jvm-internals-performance\", \"validation-failure-handling-observability-and-safe-defaults\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output\nObservation[module=jvm-internals-performance, focus=validation-failure-handling-observability-and-safe-defaults, safe=true]\n\nLine-by-line explanation\nThe class provides a runnable entry point. Local variables make the important state visible. The central statement demonstrates the lesson topic, and the final output is deterministic so a learner can compare behavior. In a real service, replace console output with a tested application boundary and structured logs.\n\nCommon mistakes\n- Coupling business rules directly to controllers or framework globals.\n- Retrying non-idempotent writes without an idempotency key.\n- Logging tokens, passwords, private payloads, or stack traces to users.\n- Using dependency versions without checking Java and framework compatibility.\n\nSecurity considerations\nValidate untrusted input, authorize every protected operation, use parameterized SQL, keep secrets outside source control, limit resources, and return redacted errors. Do not execute arbitrary student code inside the API process.\n\nBest practices\nUse constructor injection, immutable values, focused tests, explicit transactions, timeouts, metrics, trace correlation, dependency scanning, and documented Java 25 toolchains.\n\nPractical exercises\n- Easy: reproduce the example and document its boundary.\n- Medium: add validation and a failure test.\n- Advanced: design an adapter, integration test, metric, and security control for the same use case.\n\nQuiz\n1. Which boundary should own authorization? The protected application operation, enforced server-side.\n2. True or false: framework compatibility should be recorded and tested. True.\n3. What makes a retry safer? Idempotency or a reliable idempotency key.\n4. What must not appear in user-facing errors? Secrets, SQL, internal topology, and raw stack traces.\n\nSummary\nYou can now explain heap, allocation, and latency measurement; validation, failure handling, observability, and safe defaults and evaluate its reliability, security, and operational consequences.\n\nNext lesson\nJVM Profiling Basics: Architecture Workshop\n",
+  "content_file": "lessons/06-jvm-profiling-basics-failure-security-and-operations.json",
+  "content_mm": "JVM Profiling Basics: Failure, Security, and Operations သည် heap, allocation, and latency measurement; validation, failure handling, observability, and safe defaults ကို Java enterprise backend အတွင်း လေ့လာသည့် reviewable lesson ဖြစ်သည်။\n\nJVM Profiling Basics ၏ Failure, Security, and Operations ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။\n\nJava example ကို compile/run လုပ်ပြီး validation၊ security၊ failure handling၊ testing နှင့် operational evidence ကို မှတ်တမ်းတင်ပါ။\n\n```java\npublic final class Example0603 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"jvm-internals-performance\", \"validation-failure-handling-observability-and-safe-defaults\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output: Observation[module=jvm-internals-performance, focus=validation-failure-handling-observability-and-safe-defaults, safe=true]",
+  "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+  "course_slug": "advanced-java",
+  "description": "Study validation, failure handling, observability, and safe defaults for JVM Profiling Basics. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement heap, allocation, and latency measurement; validation, failure handling, observability, and safe defaults with a failure case, focused test, and operations note.",
+      "description_mm": "JVM Profiling Basics ၏ Failure, Security, and Operations ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။ failure case၊ focused test နှင့် operations note ထည့်ပြီး implement လုပ်ပါ။",
+      "difficulty": "advanced",
+      "id": "95b46bfe-b17a-46af-a120-150bd3a1a429",
+      "language": "java",
+      "lesson_id": "3bc8f51c-f103-4898-ac84-bc48d8686fdf",
+      "slug": "advanced-java-m06-3-jvm-profiling-basics-failure-security-and-operations",
+      "starter_code": "public final class Example0603 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"jvm-internals-performance\", \"validation-failure-handling-observability-and-safe-defaults\", true);\n        System.out.println(value);\n    }\n}",
+      "tests": [],
+      "title": "JVM Profiling Basics: Failure, Security, and Operations lab"
+    }
+  ],
+  "id": "3bc8f51c-f103-4898-ac84-bc48d8686fdf",
+  "module_id": "d400b5c8-7852-4f7d-8ff8-790231c1232c",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the boundary, failure behavior, security control, and evidence before retrying.",
+    "id": "e5fafb06-92f8-47ef-9d27-f1c8e7808121",
+    "questions": [
+      {
+        "explanation": "Explicit boundaries and tests make enterprise behavior reviewable.",
+        "id": "acd3d009-45ea-4fa0-82ad-45ff64dbccf8",
+        "options": [
+          "Documented boundaries and tests",
+          "Global mutable state",
+          "Secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports heap, allocation, and latency measurement; validation, failure handling, observability, and safe defaults?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authentication identifies a caller; authorization checks permission.",
+        "id": "57c0102d-040a-4fee-b49e-e31cc1d8bfd1",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: authentication and authorization are the same check.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Prepared statements keep values separate from SQL instructions.",
+        "id": "e18b6f6d-3de8-4e0e-b95a-60151df13902",
+        "options": [
+          "Prepared statements",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for user input?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A declared compatibility matrix prevents unreliable builds.",
+        "id": "6512aa7f-b0d1-472e-b0a4-bf903ebf0e4b",
+        "options": [
+          "Java and framework compatibility",
+          "Only its logo",
+          "No information"
+        ],
+        "position": 4,
+        "prompt": "What should be verified before using a framework dependency?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "JVM Profiling Basics: Failure, Security, and Operations assessment"
+  },
+  "slug": "06-jvm-profiling-basics-failure-security-and-operations",
+  "syntax_reference_ids": [],
+  "title": "JVM Profiling Basics: Failure, Security, and Operations",
+  "translation": {
+    "english_available": true,
+    "english_length": 3745,
+    "myanmar_available": true,
+    "myanmar_length": 1009
+  }
+}

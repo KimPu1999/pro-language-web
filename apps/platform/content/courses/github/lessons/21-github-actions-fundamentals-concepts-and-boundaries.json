@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "mkdir -p .github/workflows\n# Add a reviewed workflow using least-privilege permissions\n# Inspect checks, logs, artifacts, and approval boundaries",
+      "description": "Read-only GitHub example with placeholders. The Academy does not execute commands or modify repositories.",
+      "filename": "github-workflow.sh",
+      "id": "26cec073-5be4-420e-8734-16d502835aa6",
+      "language": "bash",
+      "lesson_id": "21d6f91f-add0-48a6-bd79-b57da4c4d12d",
+      "position": 1,
+      "title": "GitHub Actions Fundamentals: Concepts and boundaries — bash example"
+    },
+    {
+      "code": "[github]\n\towner = OWNER\n\trepository = REPO\n\tpolicy = review-before-mutate",
+      "description": "Read-only GitHub example with placeholders. The Academy does not execute commands or modify repositories.",
+      "filename": ".github-training.ini",
+      "id": "ed6da763-df2e-4ce0-b62e-3f4b88d27043",
+      "language": "ini",
+      "lesson_id": "21d6f91f-add0-48a6-bd79-b57da4c4d12d",
+      "position": 2,
+      "title": "GitHub Actions Fundamentals: Concepts and boundaries — ini example"
+    }
+  ],
+  "content_en": "Introduction\nGitHub Actions Fundamentals: Concepts and boundaries develops the core concepts, ownership boundaries, and vocabulary for github actions fundamentals through a safe, review-first GitHub workflow.\n\nLearning objectives\n- Explain the core concepts, ownership boundaries, and vocabulary for github actions fundamentals and identify the local, hosted, and organizational boundaries.\n- Read the relevant repository state, diff, check, permission, or audit evidence.\n- Design a workflow that can be reviewed, tested, recovered, and handed to a team.\n\nPrerequisites\nComplete Module 1 and the preceding GitHub lessons. Use a disposable repository and placeholders.\n\nCore model\nlocal Git repository -> GitHub repository -> review/checks -> policy decision -> documented outcome\n\nDetailed theory\nGitHub features are collaboration and governance boundaries around Git. Treat repository settings, branch rules, workflow permissions, identities, secrets, artifacts, and public visibility as part of the system. A successful UI action or green check proves only the configured scope; verify ownership, inputs, output, and rollback evidence.\n\nStep-by-step workflow\n1. Confirm the repository owner, name, visibility, default branch, and authenticated identity.\n2. Read the current state and capture the relevant diff, issue, check, alert, or audit evidence.\n3. Make the smallest focused change with placeholders and least-privilege access.\n4. Validate locally or in an isolated test repository before opening a review.\n5. Review the pull request, checks, permissions, logs, and recovery path before merging or changing shared state.\n\nCommand example\n```bash\nmkdir -p .github/workflows\n# Add a reviewed workflow using least-privilege permissions\n# Inspect checks, logs, artifacts, and approval boundaries\n```\n\nConfiguration example\n```ini\n[github]\n\towner = OWNER\n\trepository = REPO\n\tpolicy = review-before-mutate\n```\n\nExpected result\nYou should be able to explain which state changed, who could approve it, which check or policy supports it, and how to recover. The Academy does not connect to GitHub, execute commands, or modify repositories.\n\nTroubleshooting\nStart with `git remote -v`, `git status`, `gh auth status`, repository visibility, branch names, workflow permissions, and the exact API or UI response. Preserve evidence before changing remotes, deleting branches, rerunning workflows, or dismissing alerts.\n\nSecurity considerations\nNever expose access tokens, SSH private keys, recovery codes, production secrets, or personal data. Do not grant privileged secrets to untrusted pull-request code. Use protected branches, least privilege, reviewed action references, dependency updates, and a documented incident response path.\n\nPractice exercise\nCreate a fictional github actions fundamentals plan with a repository owner, focused issue, feature branch, pull request, required checks, reviewer decision, and recovery note. Record the evidence a teammate would need to reproduce the decision.\n\nCommon mistakes\n- Acting on the wrong repository, organization, branch, or account.\n- Treating a green check, approval, or successful command as proof of overall security.\n- Using broad workflow permissions or copying secrets into logs, issues, or commits.\n- Mutating shared state before recording the current configuration and recovery path.\n\nBest practices\nUse focused pull requests, CODEOWNERS where appropriate, protected default branches, reviewable workflow changes, immutable action references, scoped credentials, audit evidence, and explicit ownership for every automation path.\n\nSummary\nYou can now apply concepts and boundaries to github actions fundamentals with visible evidence, safe permissions, and a documented recovery boundary.\n",
+  "content_file": "lessons/21-github-actions-fundamentals-concepts-and-boundaries.json",
+  "content_mm": "GitHub Actions Fundamentals: Concepts and boundaries ကို လေ့လာရာတွင် the core concepts, ownership boundaries, and vocabulary for github actions fundamentals ကို GitHub repository၊ review၊ permission နှင့် security boundary များဖြင့် နားလည်ပါမည်။\n\nRepository owner၊ branch၊ check၊ credential နှင့် recovery evidence များကို စစ်ဆေးပြီးမှ shared state ကို ပြောင်းလဲပါ။ Platform သည် GitHub command များကို မ run ပါ။",
+  "course_id": "cdbf70b7-7ac6-4622-9e4d-3b0fc0e36a35",
+  "course_slug": "github",
+  "description": "the core concepts, ownership boundaries, and vocabulary for github actions fundamentals",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "21d6f91f-add0-48a6-bd79-b57da4c4d12d",
+  "module_id": "6361fe7d-0b2a-45c8-b37c-cb17e64c6b4f",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review repository scope, evidence, permissions, security, and recovery.",
+    "id": "27301eae-645c-4bc7-8a70-4ffe47ce0f9c",
+    "questions": [
+      {
+        "explanation": "A professional GitHub workflow makes scope and recovery visible.",
+        "id": "4ee9fea9-9bc7-42fa-8926-f69d73566665",
+        "options": [
+          "Repository scope, evidence, permissions, and recovery",
+          "Only the repository icon",
+          "A token pasted into a command"
+        ],
+        "position": 1,
+        "prompt": "What should be verified before applying concepts and boundaries?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A check proves only the configured check scope; review and security controls still matter.",
+        "id": "4594cc5a-8e0b-4a16-a614-7932728c8511",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a green GitHub check proves that every security risk is resolved.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Scoped permissions and review reduce accidental and malicious impact.",
+        "id": "c4ea4bab-07fe-4bdb-8a6c-2e097ba3660f",
+        "options": [
+          "Least privilege and reviewed changes",
+          "Admin permissions for every workflow",
+          "Secrets in public issues"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects collaborative GitHub work?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "GitHub Actions Fundamentals: Concepts and boundaries knowledge check"
+  },
+  "slug": "21-github-actions-fundamentals-concepts-and-boundaries",
+  "syntax_reference_ids": [],
+  "title": "GitHub Actions Fundamentals: Concepts and boundaries",
+  "translation": {
+    "english_available": true,
+    "english_length": 3746,
+    "myanmar_available": true,
+    "myanmar_length": 411
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "code_examples": [
+    {
+      "code": "student_name = \"Mya\"\nstudent_age = 20\nis_adult = student_age >= 18\nprint(f\"{student_name} is {student_age}: adult={is_adult}\")",
+      "description": "Expected output: Mya is 20: adult=True\n\nDjango forms and serializers normalize named input fields in the same way.",
+      "filename": "lesson-01.py",
+      "id": "2ab87e7c-2224-427d-a524-59151e08d16a",
+      "language": "python",
+      "lesson_id": "13447e62-ab4d-4e86-9e78-9651e36f5317",
+      "position": 1,
+      "title": "Student name and age"
+    },
+    {
+      "code": "scores = [82, 74, 91]\naverage = sum(scores) / len(scores)\nif average >= 80:\n    grade = \"A\"\nelif average >= 60:\n    grade = \"B\"\nelse:\n    grade = \"C\"\nprint(round(average, 2), grade)",
+      "description": "Expected output: 82.33 A\n\nA Django service can apply the same rule before saving a result.",
+      "filename": "lesson-01.py",
+      "id": "1ab73383-7dc8-48cb-b459-24f5023794a5",
+      "language": "python",
+      "lesson_id": "13447e62-ab4d-4e86-9e78-9651e36f5317",
+      "position": 2,
+      "title": "Student grade calculation"
+    },
+    {
+      "code": "students = [\"Aye\", \"Bo\", \"Su\"]\npassed = []\nfor name, score in zip(students, [88, 55, 76]):\n    if score >= 60:\n        passed.append({\"name\": name, \"score\": score})\nprint(passed)",
+      "description": "Expected output: [{'name': 'Aye', 'score': 88}, {'name': 'Su', 'score': 76}]\n\nQuery results are often converted into safe response dictionaries before rendering.",
+      "filename": "lesson-01.py",
+      "id": "851dd7da-96b5-4d05-84fb-aac2d84fb605",
+      "language": "python",
+      "lesson_id": "13447e62-ab4d-4e86-9e78-9651e36f5317",
+      "position": 3,
+      "title": "Student list processing"
+    },
+    {
+      "code": "student = {\"id\": 7, \"name\": \"Lin\", \"courses\": [\"Python\", \"Django\"]}\nstudent[\"active\"] = True\nprint(student.get(\"email\", \"not provided\"))",
+      "description": "Expected output: not provided\n\nOptional request fields should have explicit defaults before they reach a template.",
+      "filename": "lesson-01.py",
+      "id": "020f845d-e3ec-461f-a8cd-d88a075510aa",
+      "language": "python",
+      "lesson_id": "13447e62-ab4d-4e86-9e78-9651e36f5317",
+      "position": 4,
+      "title": "Student dictionary records"
+    },
+    {
+      "code": "records = [{\"name\": \"Aye\", \"score\": 88}, {\"name\": \"Bo\", \"score\": 55}]\npassed_names = [row[\"name\"] for row in records if row[\"score\"] >= 60]\nprint(passed_names)",
+      "description": "Expected output: ['Aye']\n\nList comprehensions are useful for small, readable display transformations in services.",
+      "filename": "lesson-01.py",
+      "id": "a24930fe-081d-4c59-b17b-69728b3e24db",
+      "language": "python",
+      "lesson_id": "13447e62-ab4d-4e86-9e78-9651e36f5317",
+      "position": 5,
+      "title": "Filtering passed students"
+    }
+  ],
+  "content_en": "# Python Fundamentals for Django\n\nIntroduction\nReview the Python syntax and data structures that Django views, forms, and services use every day.\n\nLearning objectives\n- Explain variables, data types, control flow, collections, strings, and comprehensions in your own words.\n- Build and inspect five executable Python examples.\n- Identify how the concept becomes a safe Django boundary.\n\nPrerequisites\nBasic Python syntax, a terminal, and the completed previous lesson. Run examples in an isolated temporary project; never execute learner code inside the live Learn-Coding application.\n\nDetailed theory\nPython gives Django developers a small set of composable primitives: values, names, conditions, loops, functions, and collections. A view receives request data, validates it, transforms it with these primitives, and passes safe values to a template or response. Lists preserve order, tuples communicate fixed groups, sets remove duplicates, and dictionaries represent named fields. Truthiness is useful, but explicit comparisons are clearer at validation boundaries.\n\nCore concepts\nvariables, data types, control flow, collections, strings, and comprehensions. Values cross trust boundaries only after validation. Keep domain decisions in Python code and keep framework adapters thin.\n\nSyntax and usage\n```python\nvalue = expression\nif condition:\n    action()\nfor item in items:\n    process(item)\n{key: value for key, value in pairs}\n```\n\nCode examples\n### Example 1: Student name and age\n\n\"\n            f\"Introduction\nStudent name and age demonstrates one focused variables, data types, control flow, collections, strings, and comprehensions idea.\n\n\"\n            f\"Input\nstudent_name and student_age are assigned in the program.\n\n\"\n            f\"Code\n```python\nstudent_name = \"Mya\"\nstudent_age = 20\nis_adult = student_age >= 18\nprint(f\"{student_name} is {student_age}: adult={is_adult}\")\n```\n\n\"\n            f\"Expected output\nMya is 20: adult=True\n\n\"\n            f\"Line-by-line explanation\nNames hold values and the comparison produces a boolean. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nMixing strings and numbers without explicit conversion.; Mutating a list while iterating over it.\n\n\"\n            f\"Real-world relevance\nDjango forms and serializers normalize named input fields in the same way.\n### Example 2: Student grade calculation\n\n\"\n            f\"Introduction\nStudent grade calculation demonstrates one focused variables, data types, control flow, collections, strings, and comprehensions idea.\n\n\"\n            f\"Input\nThe scores list is the input.\n\n\"\n            f\"Code\n```python\nscores = [82, 74, 91]\naverage = sum(scores) / len(scores)\nif average >= 80:\n    grade = \"A\"\nelif average >= 60:\n    grade = \"B\"\nelse:\n    grade = \"C\"\nprint(round(average, 2), grade)\n```\n\n\"\n            f\"Expected output\n82.33 A\n\n\"\n            f\"Line-by-line explanation\nsum() and len() produce the average; the ordered branches choose a grade. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nMixing strings and numbers without explicit conversion.; Mutating a list while iterating over it.\n\n\"\n            f\"Real-world relevance\nA Django service can apply the same rule before saving a result.\n### Example 3: Student list processing\n\n\"\n            f\"Introduction\nStudent list processing demonstrates one focused variables, data types, control flow, collections, strings, and comprehensions idea.\n\n\"\n            f\"Input\nThree names and three scores are paired by zip().\n\n\"\n            f\"Code\n```python\nstudents = [\"Aye\", \"Bo\", \"Su\"]\npassed = []\nfor name, score in zip(students, [88, 55, 76]):\n    if score >= 60:\n        passed.append({\"name\": name, \"score\": score})\nprint(passed)\n```\n\n\"\n            f\"Expected output\n[{'name': 'Aye', 'score': 88}, {'name': 'Su', 'score': 76}]\n\n\"\n            f\"Line-by-line explanation\nThe loop creates a new dictionary only for passing students. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nMixing strings and numbers without explicit conversion.; Mutating a list while iterating over it.\n\n\"\n            f\"Real-world relevance\nQuery results are often converted into safe response dictionaries before rendering.\n### Example 4: Student dictionary records\n\n\"\n            f\"Introduction\nStudent dictionary records demonstrates one focused variables, data types, control flow, collections, strings, and comprehensions idea.\n\n\"\n            f\"Input\nThe student dictionary is the input.\n\n\"\n            f\"Code\n```python\nstudent = {\"id\": 7, \"name\": \"Lin\", \"courses\": [\"Python\", \"Django\"]}\nstudent[\"active\"] = True\nprint(student.get(\"email\", \"not provided\"))\n```\n\n\"\n            f\"Expected output\nnot provided\n\n\"\n            f\"Line-by-line explanation\nget() supplies a safe default when the optional email key is absent. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nMixing strings and numbers without explicit conversion.; Mutating a list while iterating over it.\n\n\"\n            f\"Real-world relevance\nOptional request fields should have explicit defaults before they reach a template.\n### Example 5: Filtering passed students\n\n\"\n            f\"Introduction\nFiltering passed students demonstrates one focused variables, data types, control flow, collections, strings, and comprehensions idea.\n\n\"\n            f\"Input\nrecords contains dictionaries with name and score.\n\n\"\n            f\"Code\n```python\nrecords = [{\"name\": \"Aye\", \"score\": 88}, {\"name\": \"Bo\", \"score\": 55}]\npassed_names = [row[\"name\"] for row in records if row[\"score\"] >= 60]\nprint(passed_names)\n```\n\n\"\n            f\"Expected output\n['Aye']\n\n\"\n            f\"Line-by-line explanation\nThe comprehension reads each record and keeps names meeting the condition. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nMixing strings and numbers without explicit conversion.; Mutating a list while iterating over it.\n\n\"\n            f\"Real-world relevance\nList comprehensions are useful for small, readable display transformations in services.\n\nCommon mistakes\n- Mixing strings and numbers without explicit conversion.\n- Mutating a list while iterating over it.\n- Using a dictionary key that may not exist without get() or validation.\n- Putting business rules in a template instead of Python code.\n\nBest practices\nName values clearly, validate at the boundary, prefer small transformations, and keep templates focused on presentation.\n\nPractical exercises\n1. Store and validate a student record.\n2. Calculate a grade from five scores.\n3. Find the highest score without sorting away the original list.\n4. Filter passed students into dictionaries.\n5. Build a summary containing count, average, highest score, and passed names.\n\nHomework\nStudent Grade Calculator: accept validated student names and scores, print a summary, and add tests for empty input, invalid scores, and a passing boundary of 60.\n\nKnowledge quiz\nAnswer the lesson quiz after running the examples. Explain the reason for each answer instead of memorizing a keyword.\n\nLesson summary\nPython values and collections become predictable Django input transformations when validation and clear boundaries are kept explicit.\n\nFurther learning\nRead the official Python documentation for the relevant language feature and the Django documentation for the integration boundary. Continue with the next lesson only after the exercises and tests pass.",
+  "content_file": "lessons/02-python-fundamentals-for-django.json",
+  "content_mm": "# Python Fundamentals for Django\n\nမိတ်ဆက်\nReview the Python syntax and data structures that Django views, forms, and services use every day. ကို Python နှင့် Django ဆက်စပ်အသုံးပြုနိုင်အောင် လေ့လာမည်။\n\nသင်ယူပြီးနောက် လုပ်နိုင်ရမည့်အရာများ\n- variables, data types, control flow, collections, strings, and comprehensions ကို ကိုယ်ပိုင်စကားဖြင့် ရှင်းပြနိုင်ရန်။\n- Python example ငါးခုကို isolated environment တွင် run/test လုပ်နိုင်ရန်။\n- Concept ကို Django boundary အဖြစ် လုံခြုံစွာ ချိတ်ဆက်နိုင်ရန်။\n\nလိုအပ်ချက်\nPython syntax အခြေခံ၊ terminal အသုံးပြုနိုင်မှုနှင့် ယခင် lesson ပြီးမြောက်မှု လိုအပ်သည်။ Example များကို temporary project ထဲတွင်သာ run ပါ။ Live Learn-Coding application ထဲတွင် learner code မ run ပါနှင့်။\n\nအသေးစိတ်သီအိုရီ\nPython သည် Django developer များနေ့စဉ်အသုံးပြုရသော value၊ name၊ condition၊ loop၊ function နှင့် collection အခြေခံများကို ပေါင်းစပ်အသုံးပြုနိုင်စေသည်။ View သည် request data ကို လက်ခံ၊ validate လုပ်ပြီး template သို့မဟုတ် response သို့ မပို့မီ ဤအခြေခံများဖြင့် ပြောင်းလဲစီမံသည်။ List သည် order ကို ထိန်းသည်၊ tuple သည် မပြောင်းလဲသင့်သော group ကို ဖော်ပြသည်၊ set သည် duplicate ဖယ်သည်၊ dictionary သည် အမည်ပါ field များကို ကိုယ်စားပြုသည်။ Validation boundary တွင် explicit comparison သည် ပိုရှင်းလင်းသည်။\n\nအဓိကအယူအဆများ\nvariables, data types, control flow, collections, strings, and comprehensions ကို နားလည်ပြီး user input သို့မဟုတ် file data များကို trust boundary တွင် validate လုပ်ပါ။ Business rule များကို Python code ထဲတွင်ထားပြီး framework adapter ကို သေးငယ်စွာထားပါ။\n\nSyntax နှင့် အသုံးပြုပုံ\n```python\nvalue = expression\nif condition:\n    action()\nfor item in items:\n    process(item)\n{key: value for key, value in pairs}\n```\n\nCode ဥပမာများ\n### ဥပမာ 1: Student name and age\n\n\"\n            f\"မိတ်ဆက်\nName နှင့် အသက်ကို variable ထဲသိမ်းပြီး အသက် ၁၈ နှစ်ပြည့်/မပြည့် စစ်သည်။\n\n\"\n            f\"Input\nstudent_name and student_age are assigned in the program.\n\n\"\n            f\"Code\n```python\nstudent_name = \"Mya\"\nstudent_age = 20\nis_adult = student_age >= 18\nprint(f\"{student_name} is {student_age}: adult={is_adult}\")\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\nMya is 20: adult=True\n\n\"\n            f\"ရှင်းလင်းချက်\nName နှင့် အသက်ကို variable ထဲသိမ်းပြီး အသက် ၁၈ နှစ်ပြည့်/မပြည့် စစ်သည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nString နှင့် number ကို conversion မလုပ်ဘဲ တိုက်ရိုက်ပေါင်းခြင်း။; Loop လုပ်နေစဉ် list ကို တစ်ပြိုင်နက် ပြင်ဆင်ခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nDjango form နှင့် serializer များသည် named input field များကို ဤပုံစံဖြင့် စီမံသည်.\n### ဥပမာ 2: Student grade calculation\n\n\"\n            f\"မိတ်ဆက်\nscores list ထဲက စုစုပေါင်းနှင့် item အရေအတွက်ဖြင့် average တွက်ပြီး grade ခွဲသည်။\n\n\"\n            f\"Input\nThe scores list is the input.\n\n\"\n            f\"Code\n```python\nscores = [82, 74, 91]\naverage = sum(scores) / len(scores)\nif average >= 80:\n    grade = \"A\"\nelif average >= 60:\n    grade = \"B\"\nelse:\n    grade = \"C\"\nprint(round(average, 2), grade)\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\n82.33 A\n\n\"\n            f\"ရှင်းလင်းချက်\nscores list ထဲက စုစုပေါင်းနှင့် item အရေအတွက်ဖြင့် average တွက်ပြီး grade ခွဲသည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nString နှင့် number ကို conversion မလုပ်ဘဲ တိုက်ရိုက်ပေါင်းခြင်း။; Loop လုပ်နေစဉ် list ကို တစ်ပြိုင်နက် ပြင်ဆင်ခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nDjango service တွင် result မသိမ်းမီ ဤ rule ကို အသုံးပြုနိုင်သည်.\n### ဥပမာ 3: Student list processing\n\n\"\n            f\"မိတ်ဆက်\nStudent နှင့် score ကို zip ဖြင့်တွဲပြီး အောင်မြင်သူများကို dictionary အဖြစ် စုသည်။\n\n\"\n            f\"Input\nThree names and three scores are paired by zip().\n\n\"\n            f\"Code\n```python\nstudents = [\"Aye\", \"Bo\", \"Su\"]\npassed = []\nfor name, score in zip(students, [88, 55, 76]):\n    if score >= 60:\n        passed.append({\"name\": name, \"score\": score})\nprint(passed)\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\n[{'name': 'Aye', 'score': 88}, {'name': 'Su', 'score': 76}]\n\n\"\n            f\"ရှင်းလင်းချက်\nStudent နှင့် score ကို zip ဖြင့်တွဲပြီး အောင်မြင်သူများကို dictionary အဖြစ် စုသည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nString နှင့် number ကို conversion မလုပ်ဘဲ တိုက်ရိုက်ပေါင်းခြင်း။; Loop လုပ်နေစဉ် list ကို တစ်ပြိုင်နက် ပြင်ဆင်ခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nQuery result များကို response dictionary အဖြစ် ပြောင်းရာတွင် ဤ pattern ကို သုံးနိုင်သည်.\n### ဥပမာ 4: Student dictionary records\n\n\"\n            f\"မိတ်ဆက်\nStudent record dictionary ထဲတွင် field ထည့်ပြီး မရှိသေးသော email ကို default ဖြင့် ဖတ်သည်။\n\n\"\n            f\"Input\nThe student dictionary is the input.\n\n\"\n            f\"Code\n```python\nstudent = {\"id\": 7, \"name\": \"Lin\", \"courses\": [\"Python\", \"Django\"]}\nstudent[\"active\"] = True\nprint(student.get(\"email\", \"not provided\"))\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\nnot provided\n\n\"\n            f\"ရှင်းလင်းချက်\nStudent record dictionary ထဲတွင် field ထည့်ပြီး မရှိသေးသော email ကို default ဖြင့် ဖတ်သည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nString နှင့် number ကို conversion မလုပ်ဘဲ တိုက်ရိုက်ပေါင်းခြင်း။; Loop လုပ်နေစဉ် list ကို တစ်ပြိုင်နက် ပြင်ဆင်ခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nOptional request field များကို template မပို့မီ default သတ်မှတ်သင့်သည်.\n### ဥပမာ 5: Filtering passed students\n\n\"\n            f\"မိတ်ဆက်\nComprehension ဖြင့် score သတ်မှတ်ချက်ပြည့်သူများ၏ name ကို ရွေးသည်။\n\n\"\n            f\"Input\nrecords contains dictionaries with name and score.\n\n\"\n            f\"Code\n```python\nrecords = [{\"name\": \"Aye\", \"score\": 88}, {\"name\": \"Bo\", \"score\": 55}]\npassed_names = [row[\"name\"] for row in records if row[\"score\"] >= 60]\nprint(passed_names)\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\n['Aye']\n\n\"\n            f\"ရှင်းလင်းချက်\nComprehension ဖြင့် score သတ်မှတ်ချက်ပြည့်သူများ၏ name ကို ရွေးသည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nString နှင့် number ကို conversion မလုပ်ဘဲ တိုက်ရိုက်ပေါင်းခြင်း။; Loop လုပ်နေစဉ် list ကို တစ်ပြိုင်နက် ပြင်ဆင်ခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nService layer တွင် display အတွက် တိုတောင်းရှင်းလင်းသော transformation အဖြစ် သုံးနိုင်သည်.\n\nတွေ့ရများသောအမှားများ\n- String နှင့် number ကို conversion မလုပ်ဘဲ တိုက်ရိုက်ပေါင်းခြင်း။\n- Loop လုပ်နေစဉ် list ကို တစ်ပြိုင်နက် ပြင်ဆင်ခြင်း။\n- မရှိနိုင်သော dictionary key ကို get() သို့မဟုတ် validation မပါဘဲ သုံးခြင်း။\n- Business rule ကို Python အစား template ထဲတွင် ထည့်ခြင်း။\n\nအကောင်းဆုံးနည်းလမ်းများ\nValue name များကို ရှင်းလင်းစွာပေးပါ၊ boundary တွင် validate လုပ်ပါ၊ transformation များကို သေးငယ်စွာ ခွဲပြီး template ကို presentation အတွက်သာ ထားပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းများ\n၁။ Student record တစ်ခုသိမ်းပြီး validate လုပ်ပါ။\n၂။ Score ငါးခုမှ grade တွက်ပါ။\n၃။ မူရင်း list မပျက်စေဘဲ အမြင့်ဆုံး score ရှာပါ။\n၄။ အောင်မြင်သူများကို dictionary အဖြစ် filter လုပ်ပါ။\n၅။ count၊ average၊ highest score နှင့် passed names ပါသော summary တည်ဆောက်ပါ။\n\nအိမ်စာ\nStudent Grade Calculator တည်ဆောက်ပါ။ Student name နှင့် score များကို validate လုပ်ပြီး summary ပြပါ။ Empty input၊ မမှန်ကန်သော score နှင့် passing boundary 60 အတွက် test ရေးပါ။\n\nအသိပညာစစ်ဆေးမှု\nExample များကို run ပြီး lesson quiz ကို ဖြေပါ။ အဖြေကို မှတ်မိရုံမဟုတ်ဘဲ အကြောင်းရင်းကို ရှင်းပြပါ။\n\nLesson အနှစ်ချုပ်\nValidation နှင့် boundary ကို ရှင်းလင်းစွာထားပါက Python value နှင့် collection များသည် Django input transformation အဖြစ် ယုံကြည်စိတ်ချစွာ အသုံးပြုနိုင်သည်။\n\nဆက်လက်လေ့လာရန်\nသက်ဆိုင်ရာ Python official documentation နှင့် Django integration documentation ကို project version နှင့် ကိုက်ညီအောင် ဖတ်ပါ။ Exercise နှင့် test များ အောင်မြင်ပြီးမှ နောက် lesson သို့ ဆက်ပါ။",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "Review the Python syntax and data structures that Django views, forms, and services use every day.",
+  "duration_minutes": 60,
+  "exercises": [
+    {
+      "description_en": "1. Store and validate a student record.\n2. Calculate a grade from five scores.\n3. Find the highest score without sorting away the original list.\n4. Filter passed students into dictionaries.\n5. Build a summary containing count, average, highest score, and passed names.",
+      "description_mm": "၁။ Student record တစ်ခုသိမ်းပြီး validate လုပ်ပါ။\n၂။ Score ငါးခုမှ grade တွက်ပါ။\n၃။ မူရင်း list မပျက်စေဘဲ အမြင့်ဆုံး score ရှာပါ။\n၄။ အောင်မြင်သူများကို dictionary အဖြစ် filter လုပ်ပါ။\n၅။ count၊ average၊ highest score နှင့် passed names ပါသော summary တည်ဆောက်ပါ။",
+      "difficulty": "beginner",
+      "id": "5001193b-f8e3-40ac-a9e5-0b8e9f5fc9b4",
+      "language": "python",
+      "lesson_id": "13447e62-ab4d-4e86-9e78-9651e36f5317",
+      "slug": "django-python-foundations-1-practice",
+      "starter_code": "# Implement the exercise in an isolated project.\n",
+      "tests": [],
+      "title": "Python Fundamentals for Django practice"
+    }
+  ],
+  "id": "13447e62-ab4d-4e86-9e78-9651e36f5317",
+  "module_id": "1378d755-6f72-492b-aaaa-f857a26e1ea6",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the examples and explain each boundary before retrying.",
+    "id": "e89b0e96-e6c7-4a7f-a4af-d14f24797278",
+    "questions": [
+      {
+        "explanation": "Dictionaries represent named fields.",
+        "id": "efe3f324-e7eb-424f-8209-14eaad3e9b93",
+        "options": [
+          "dict",
+          "tuple",
+          "set",
+          "range"
+        ],
+        "position": 1,
+        "prompt": "Which collection maps keys to values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "len() returns the number of items.",
+        "id": "c2e9e610-599b-4c9c-910a-c1a755b4efa3",
+        "options": [
+          "The number of items",
+          "The largest item",
+          "A sorted list",
+          "A boolean"
+        ],
+        "position": 2,
+        "prompt": "What does len(scores) return?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A single equals sign assigns; double equals compares.",
+        "id": "16ad5e9f-dd8e-466d-83f0-3f58e006bfcc",
+        "options": [
+          "==",
+          "=",
+          "!=",
+          ":="
+        ],
+        "position": 3,
+        "prompt": "Which operator tests equality?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Tuples communicate an ordered group that should not be mutated.",
+        "id": "2632f325-2b23-4f28-8065-19e17b24a526",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 4,
+        "prompt": "True or false: a tuple is normally used for an ordered fixed group.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "The expression creates a list from an iterable and optional condition.",
+        "id": "f830c005-de60-4507-b969-4be3d1b98e67",
+        "options": [
+          "A new list",
+          "A database table",
+          "A function only",
+          "A file"
+        ],
+        "position": 5,
+        "prompt": "What does a list comprehension create?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Browser form values commonly arrive as text.",
+        "id": "37286e7a-b02e-4491-a56c-f97c1f1c8b77",
+        "options": [
+          "To convert validated text to an integer",
+          "To encrypt a value",
+          "To sort a database",
+          "To publish a page"
+        ],
+        "position": 6,
+        "prompt": "Why use int(value) at an input boundary?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "get() can provide a default for a missing key.",
+        "id": "29436d7e-9188-47f1-bcfa-812fe48c957d",
+        "options": [
+          "record.get('email')",
+          "record.email",
+          "record->email",
+          "record[missing]"
+        ],
+        "position": 7,
+        "prompt": "Which approach avoids a KeyError for an optional dictionary key?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Application code owns business rules and persistence.",
+        "id": "cc4efe6f-b823-48c2-a62b-20b2cdfa3d47",
+        "options": [
+          "Present trusted context",
+          "Own database writes",
+          "Validate passwords",
+          "Run migrations"
+        ],
+        "position": 8,
+        "prompt": "What should a Django template primarily do?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Python Fundamentals for Django knowledge check"
+  },
+  "slug": "02-python-fundamentals-for-django",
+  "syntax_reference_ids": [],
+  "title": "Python Fundamentals for Django",
+  "translation": {
+    "english_available": true,
+    "english_length": 7890,
+    "myanmar_available": true,
+    "myanmar_length": 7883
+  }
+}

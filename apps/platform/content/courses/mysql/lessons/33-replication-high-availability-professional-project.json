@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "mysqldump --single-transaction --routines --triggers academy > academy.sql\n# Store encrypted backup metadata and test a restore separately.\nSHOW REPLICA STATUS\\G;",
+      "description": "Safe MySQL example with placeholders and synthetic data; the Academy does not execute it against production or student databases.",
+      "filename": "query.sql",
+      "id": "cde5bb02-527d-449e-a855-74aac092e1a8",
+      "language": "sql",
+      "lesson_id": "a23c1cb9-99d9-469f-b4e1-0edb910911ba",
+      "position": 1,
+      "title": "Replication & High Availability: Professional project — sql example"
+    },
+    {
+      "code": "Expected result: verify scope, columns, counts, order, warnings, and rollback/restore evidence.",
+      "description": "Safe MySQL example with placeholders and synthetic data; the Academy does not execute it against production or student databases.",
+      "filename": "verification.txt",
+      "id": "00d31a53-67fb-4c11-a599-055bf7bb1e81",
+      "language": "text",
+      "lesson_id": "a23c1cb9-99d9-469f-b4e1-0edb910911ba",
+      "position": 2,
+      "title": "Replication & High Availability: Professional project — text example"
+    }
+  ],
+  "content_en": "# Replication & High Availability: Professional project\n\n## Introduction\nThis lesson develops a portfolio-ready MySQL project applying replication & high availability through safe, reproducible MySQL practice.\n\n## Learning objectives\n- Explain the SQL, schema, transaction, security, or operations boundary involved.\n- Design a precise, parameterized operation around a real application access pattern.\n- Verify results with evidence and describe performance, privacy, and recovery limits.\n\n## Prerequisites\nComplete Module 1 and the earlier MySQL lessons. Use the isolated Academy playground or an approved disposable database with synthetic data.\n\n## Core model\napplication/API -> parameterized driver -> MySQL server -> database -> tables -> indexes/constraints -> transaction log -> verified result\n\n## Detailed theory\nA portfolio-ready mysql project applying replication & high availability requires an explicit data contract, correct types, keys, constraints, ownership, access patterns, and transaction boundaries. SQL syntax alone does not prove correctness: a query can return rows while using the wrong scope, expose private data, or perform poorly. Separate schema design, query construction, authorization, observability, backup, and recovery responsibilities.\n\n## MySQL example\n```sql\nmysqldump --single-transaction --routines --triggers academy > academy.sql\n# Store encrypted backup metadata and test a restore separately.\nSHOW REPLICA STATUS\\G;\n```\n\n## Step-by-step workflow\n1. Select the approved database and inspect a small sample with explicit columns.\n2. Confirm table names, types, constraints, permissions, expected row count, and transaction state.\n3. Apply a parameterized and precisely scoped operation with bounded results.\n4. Verify returned rows, affected-row counts, execution plan, logs, or backup evidence.\n5. Roll back disposable changes or record the restore and recovery evidence for a real environment.\n\n## Expected result\nThe example should produce a small, inspectable result related to a portfolio-ready MySQL project applying replication & high availability. Exact rows and formatting vary by MySQL version and dataset; verify columns, counts, order, warnings, and write outcomes instead of assuming success.\n\n## Common mistakes\n- Running UPDATE or DELETE without a precise WHERE clause.\n- Concatenating user input into SQL or returning unneeded columns.\n- Adding indexes without checking selectivity, write cost, and EXPLAIN output.\n- Treating a successful command as proof that authorization, backup, or recovery works.\n\n## Troubleshooting\nCheck the database and table names, SQL mode, data types, NULL behavior, constraint errors, affected-row counts, locks, permissions, connection limits, and the smallest reproducible query. Use EXPLAIN for query shape and server logs for operational failures.\n\n## Security, performance, and recovery\nUse prepared statements, least-privilege accounts, TLS, secret managers, private networking, redacted logs, bounded pagination, tested backups, and restore drills. Keep passwords out of frontend code and source control. Measure before changing indexes, isolation levels, topology, or capacity.\n\n## Practical exercise\nDesign a disposable replication & high availability workflow with a schema/query contract, parameterized SQL, expected result, verification step, security control, performance signal, and rollback plan. Use placeholders only.\n\n## Mini project\nBuild a virtual course catalog with normalized tables, keys, constraints, CRUD, joins, transactions, an indexed search, a server-side API boundary, backup notes, and a documented restore procedure.\n\n## Summary\nYou can now apply professional project to replication & high availability with explicit schema design, verified SQL, and operational safeguards.\n",
+  "content_file": "lessons/33-replication-high-availability-professional-project.json",
+  "content_mm": "Replication & High Availability: Professional project\n\nဤသင်ခန်းစာတွင် a portfolio-ready MySQL project applying replication & high availability ကို MySQL schema၊ SQL query၊ constraint၊ transaction၊ security၊ performance နှင့် recovery evidence များဖြင့် လက်တွေ့လေ့လာမည်။ Parameterized query သုံးပြီး result နှင့် affected-row count ကို အမြဲစစ်ပါ။\n\nလေ့ကျင့်ခန်း\nDisposable data ဖြင့် Replication & High Availability workflow တစ်ခုကို design လုပ်ပါ။ Query scope၊ မျှော်မှန်းရလဒ်၊ security control၊ performance စစ်ဆေးမှုနှင့် rollback အဆင့်ကို ရေးပါ။\n\nPlatform သည် real MySQL server သို့ မချိတ်ဆက်ဘဲ isolated educational simulation ကိုသာ အသုံးပြုသည်။",
+  "course_id": "a70d0ed2-62f9-41a1-946d-26cbdb103a9f",
+  "course_slug": "mysql",
+  "description": "a portfolio-ready MySQL project applying replication & high availability",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "a23c1cb9-99d9-469f-b4e1-0edb910911ba",
+  "module_id": "77154479-911c-4ba2-9588-cf5c908bf6fb",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review schema design, precise SQL, security, performance, and recovery.",
+    "id": "af481c1e-5aab-4359-987e-b758e9731797",
+    "questions": [
+      {
+        "explanation": "Reliable MySQL work makes data and operational boundaries visible.",
+        "id": "0e7f9c0b-49c5-4adf-b016-41b6c9d16141",
+        "options": [
+          "Scope, schema/SQL contract, security, evidence, and recovery",
+          "Only the database color",
+          "A credential in browser code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before applying professional project?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authorization, monitoring, backups, and restore tests need separate evidence.",
+        "id": "29868d02-2db9-416e-a11a-ace572e97baf",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful SQL command proves that security and recovery are fully handled.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Scoped server-side query construction reduces injection and data exposure.",
+        "id": "98107c64-6700-4111-8d6e-ee2c0aae463a",
+        "options": [
+          "Parameterized SQL, allowlisted inputs, least privilege, and bounded results",
+          "Concatenate every browser value",
+          "Use an unrestricted DELETE"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a MySQL API?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Indexes improve selected reads while adding storage and write cost.",
+        "id": "5488d7b2-d4dc-4c6d-8f1b-cc1fd9cccd09",
+        "options": [
+          "After measuring an access pattern and checking EXPLAIN and write cost",
+          "For every column automatically",
+          "Without checking workload"
+        ],
+        "position": 4,
+        "prompt": "When should an index be added?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Replication & High Availability: Professional project knowledge check"
+  },
+  "slug": "33-replication-high-availability-professional-project",
+  "syntax_reference_ids": [],
+  "title": "Replication & High Availability: Professional project",
+  "translation": {
+    "english_available": true,
+    "english_length": 3796,
+    "myanmar_available": true,
+    "myanmar_length": 646
+  }
+}

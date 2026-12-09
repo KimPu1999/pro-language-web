@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Result:\n    value: str\n\nprint(Result('safe Python example'))",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "main.py",
+      "id": "bcbc38bc-de32-4ea4-b94c-52aa8f42a420",
+      "language": "python",
+      "lesson_id": "377d8fa7-aafe-4c29-a5d1-0621f63aae3c",
+      "position": 1,
+      "title": "Dependency Pinning — python example"
+    },
+    {
+      "code": "Verify inputs, return types, normal and error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "verification.txt",
+      "id": "f2509bd0-eca5-4fd3-a3b9-9c9dd00e0bd3",
+      "language": "text",
+      "lesson_id": "377d8fa7-aafe-4c29-a5d1-0621f63aae3c",
+      "position": 2,
+      "title": "Dependency Pinning — text example"
+    },
+    {
+      "code": "Verify inputs, output, error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python verification checklist with synthetic data.",
+      "filename": "verification.txt",
+      "id": "1852c343-be66-43d3-9b03-c94958b6c622",
+      "language": "text",
+      "lesson_id": "377d8fa7-aafe-4c29-a5d1-0621f63aae3c",
+      "position": 2,
+      "title": "Dependency Pinning verification"
+    }
+  ],
+  "content_en": "Introduction\nDependency Pinning introduces repeatable installs through a deterministic Modern Python 3 example.\n\nLearning objectives\n- Explain repeatable installs in your own words.\n- Write readable Python and predict its behavior.\n- Validate inputs and identify the correct failure boundary.\n\nPrerequisites\nComplete the earlier lessons in Module 20.\n\nDetailed theory\nThis lesson explains repeatable installs and shows how it supports a reliable Python program. Python's standard library provides strong building blocks, but production code still needs explicit validation, tests, dependency control, and secure handling of files, network data, and credentials.\n\nPython syntax\nUse the Python feature deliberately: repeatable installs.\n\nCode example\n```python\nrequirements = ['fastapi==0.115.0']\nprint(requirements)\n```\n\nExpected output\nRun the example locally with Python 3. The example is deterministic where it prints output; filesystem, network, and browser examples require the matching local environment and should be reviewed before execution.\n\nLine-by-line explanation\nThe imports provide only the APIs used by the example. The declarations establish input or state, the central expression performs one focused operation, and the final statement exposes a result. Read the traceback from the exception type to the source line when behavior differs.\n\nCommon mistakes\n- Mixing tabs and spaces or using a variable before assigning it.\n- Mutating shared data unexpectedly or assuming input has the correct type.\n- Catching every exception and hiding the real failure.\n- Opening files, building SQL, or calling APIs without safe boundaries.\n\nBest practices\nUse four-space indentation, type hints where helpful, context managers for resources, parameterized SQL, explicit exception handling, environment-based configuration, tests, and small functions. Never put private credentials in source code.\n\nPractice exercises\n- Easy: reproduce the example and change one input.\n- Medium: validate a bad input and return a useful error.\n- Challenge: refactor the behavior into a tested function with a type hint.\nHints: identify inputs, transformations, outputs, and failure cases first.\nGuided solution: implement the smallest valid function, test the normal path, test an invalid path, then connect it to files or services.\n\nSummary\nYou can now explain repeatable installs, write modern Python, predict output, and choose safer boundaries for real programs.\n\nNext lesson\nContinue with the next lesson.\n\nMyanmar explanation\nဒီ lesson တွင် Python feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။\n",
+  "content_file": "lessons/21-dependency-pinning.json",
+  "content_mm": "Dependency Pinning ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nဒီ lesson တွင် Python feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။",
+  "course_id": "53caa9ca-7dbb-41b0-baeb-0741012cd77a",
+  "course_slug": "python",
+  "description": "a readable implementation with validation and tests for virtual environments & dependencies",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "377d8fa7-aafe-4c29-a5d1-0621f63aae3c",
+  "module_id": "35a93174-3a9e-4d4e-a3f4-661a3847ec7e",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanations and retry after studying missed concepts.",
+    "id": "6ff5dbe2-c109-48e2-80a3-fbffada3facc",
+    "questions": [
+      {
+        "explanation": "Clear boundaries and validation make Python programs easier to test and maintain.",
+        "id": "f6391a37-074d-414e-8376-316598684fe4",
+        "options": [
+          "Use explicit validation and readable Python",
+          "Catch every error silently",
+          "Put secrets in source code"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports Virtual Environments & Dependencies?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Indentation defines blocks in Python.",
+        "id": "67cecc55-b6ed-4908-8202-e3c8f6f5112d",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: indentation is part of Python syntax.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Parameterized queries keep values separate from SQL instructions.",
+        "id": "68e67bc8-f9f7-45e4-aefe-ef3ce189e9a6",
+        "options": [
+          "Use parameterized queries",
+          "Build SQL with string concatenation",
+          "Trust every input"
+        ],
+        "position": 3,
+        "prompt": "Which pattern is recommended for database values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Explicit error handling gives users and maintainers useful information.",
+        "id": "8c8cd974-05c3-4198-849a-f050aa7147c5",
+        "options": [
+          "Handle them explicitly",
+          "Hide every exception",
+          "Ignore the traceback"
+        ],
+        "position": 4,
+        "prompt": "What should a reliable program do with expected failures?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Dependency Pinning knowledge check"
+  },
+  "slug": "21-dependency-pinning",
+  "syntax_reference_ids": [],
+  "title": "Dependency Pinning",
+  "translation": {
+    "english_available": true,
+    "english_length": 2596,
+    "myanmar_available": true,
+    "myanmar_length": 142
+  }
+}

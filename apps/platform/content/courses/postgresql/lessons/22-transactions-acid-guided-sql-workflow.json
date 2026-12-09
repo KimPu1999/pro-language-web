@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "SELECT id, title, published FROM courses WHERE published = $1 ORDER BY title, id LIMIT 20;",
+      "description": "Safe PostgreSQL example with placeholders and synthetic data; the Academy does not execute it against production.",
+      "filename": "query.sql",
+      "id": "024d1fcf-0aac-4ac4-897b-8e25c8cab668",
+      "language": "sql",
+      "lesson_id": "b5e461b2-5c09-496b-abcb-c9a645ef9690",
+      "position": 1,
+      "title": "Transactions & ACID: Guided SQL workflow — sql example"
+    },
+    {
+      "code": "Verify database identity, role, scope, columns, counts, query plan, permissions, and rollback/restore evidence.",
+      "description": "Safe PostgreSQL example with placeholders and synthetic data; the Academy does not execute it against production.",
+      "filename": "verification.txt",
+      "id": "bb8a68e6-cf16-4a09-8759-a0a45077eec8",
+      "language": "text",
+      "lesson_id": "b5e461b2-5c09-496b-abcb-c9a645ef9690",
+      "position": 2,
+      "title": "Transactions & ACID: Guided SQL workflow — text example"
+    }
+  ],
+  "content_en": "# Transactions & ACID: Guided SQL workflow\n\n## Introduction\nThis lesson develops a parameterized and verified workflow for practicing transactions & acid through safe, reproducible PostgreSQL practice.\n\n## Learning objectives\n- Explain the schema, SQL, transaction, security, performance, or operations boundary involved.\n- Write a precise, parameterized workflow with explicit expected results.\n- Verify correctness, permissions, performance, backup, and recovery evidence.\n\n## Prerequisites\nComplete Module 1 and earlier PostgreSQL lessons. Use the Academy simulator or an approved disposable database with synthetic data.\n\n## Detailed theory\nA parameterized and verified workflow for practicing requires an explicit data contract, types, constraints, ownership, access pattern, transaction boundary, and recovery plan. SQL syntax alone does not prove correctness: the target database, role, search path, isolation behavior, query plan, and result scope must be verified. Separate schema migrations, application authorization, operational monitoring, and backup responsibilities.\n\n## PostgreSQL example\n```sql\nBEGIN;\nUPDATE enrollments SET progress = LEAST(progress + 10, 100) WHERE id = $1;\nSELECT ROW_COUNT();\nCOMMIT; -- ROLLBACK after failed verification\n```\n\n## Step-by-step workflow\n1. Confirm `current_database()`, role, schema, migration version, and approved scope.\n2. Inspect a small dataset with explicit columns and check constraints and indexes.\n3. Apply a parameterized, bounded query or transaction using synthetic data.\n4. Verify rows, affected-row counts, constraints, locks, EXPLAIN output, logs, or backup evidence.\n5. Commit only after review, or roll back and document cleanup and restore evidence.\n\n## Expected result\nThe example should produce a small, inspectable result related to a parameterized and verified workflow for practicing transactions & acid. Exact rows and plans vary by PostgreSQL version and dataset; verify identity, columns, counts, order, warnings, and transaction state instead of assuming success.\n\n## Common mistakes\n- Running DDL, UPDATE, or DELETE against the wrong database or schema.\n- Omitting a precise WHERE clause or deterministic ORDER BY.\n- Adding indexes without checking selectivity, write cost, and EXPLAIN output.\n- Treating application validation as a replacement for database constraints or RLS.\n- Declaring backup, replication, or recovery success without a tested restore.\n\n## Troubleshooting\nCheck connection identity, `search_path`, SQL mode and types, constraints, role grants, locks, transaction state, pool limits, WAL/replication state, and the smallest reproducible query. Use EXPLAIN for query shape and redacted logs for operational failures.\n\n## Security, performance, and recovery\nUse parameterized statements, least-privilege roles, TLS, secret managers, RLS where appropriate, bounded pagination, measured indexes, redacted logs, encrypted backups, restore drills, and documented recovery objectives. Never place credentials in frontend code or source control.\n\n## Practical exercise\nDesign a disposable transactions & acid workflow with a schema/query contract, expected result, verification evidence, security control, performance signal, and rollback or restore plan.\n\n## Mini project\nBuild a course database with normalized tables, constraints, migrations, safe CRUD, joins, transactions, indexes, an application integration, roles/RLS, backup evidence, monitoring, and a documented restore procedure.\n\n## Summary\nYou can now apply a parameterized and verified workflow for practicing transactions & acid with explicit PostgreSQL schema, SQL, security, performance, and recovery boundaries.\n",
+  "content_file": "lessons/22-transactions-acid-guided-sql-workflow.json",
+  "content_mm": "Transactions & ACID: Guided SQL workflow\n\nဤသင်ခန်းစာတွင် Transactions & ACID အတွက် a parameterized and verified workflow for practicing ကို PostgreSQL schema၊ SQL၊ transaction၊ security၊ performance နှင့် recovery evidence များဖြင့် လေ့လာမည်။ `current_database()` နှင့် role ကိုစစ်ပြီး parameterized query၊ least privilege၊ backup နှင့် restore test ကို အသုံးပြုပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic data ဖြင့် disposable workflow တစ်ခုရေးပြီး expected result၊ verification၊ security control နှင့် rollback/restore plan ထည့်ပါ။\n\nAcademy သည် student SQL ကို platform production PostgreSQL တွင် မ execute လုပ်ပါ။",
+  "course_id": "e52a6353-b5be-44c1-90b7-e085d1d0a1e9",
+  "course_slug": "postgresql",
+  "description": "a parameterized and verified workflow for practicing transactions & acid",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "b5e461b2-5c09-496b-abcb-c9a645ef9690",
+  "module_id": "95a8852c-563b-4ec6-b262-373ddcc9c6ef",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review database identity, schema, parameterization, transactions, security, performance, and recovery.",
+    "id": "fa26d7c2-9048-467c-a276-87906da06015",
+    "questions": [
+      {
+        "explanation": "Reliable PostgreSQL work makes data and operational boundaries visible.",
+        "id": "fbe1f9ca-383a-4013-8571-975a6176b3f5",
+        "options": [
+          "Target, role, schema/query contract, security, evidence, and recovery",
+          "Only the database color",
+          "A credential in frontend code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before applying transactions & acid?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Permissions, backup, monitoring, and restore tests need separate evidence.",
+        "id": "ee9f7d2c-ebd9-4d66-a607-7425c56aabdc",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful SQL command proves backup and authorization are fully handled.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Scoped server-side query construction reduces injection and data exposure.",
+        "id": "c3796aa8-9f22-4c34-ad74-575db8a03ea6",
+        "options": [
+          "Parameterized values, least privilege, bounded results, and verified scope",
+          "String concatenation and SELECT *",
+          "An unrestricted DELETE"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a PostgreSQL application query?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Database performance changes need evidence and trade-off analysis.",
+        "id": "83d6d0a7-ff27-4866-9158-87cb68506e78",
+        "options": [
+          "After measuring workload, EXPLAIN output, correctness, and write cost",
+          "For every column automatically",
+          "Without checking production-like data"
+        ],
+        "position": 4,
+        "prompt": "When should an index or tuning change be made?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Transactions & ACID: Guided SQL workflow knowledge check"
+  },
+  "slug": "22-transactions-acid-guided-sql-workflow",
+  "syntax_reference_ids": [],
+  "title": "Transactions & ACID: Guided SQL workflow",
+  "translation": {
+    "english_available": true,
+    "english_length": 3673,
+    "myanmar_available": true,
+    "myanmar_length": 607
+  }
+}

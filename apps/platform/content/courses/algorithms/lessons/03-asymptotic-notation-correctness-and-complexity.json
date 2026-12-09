@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "def solve(values, target):\n    lo, hi = 0, len(values) - 1\n    while lo <= hi:\n        mid = lo + (hi - lo) // 2\n        if values[mid] == target:\n            return mid\n        if values[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n\nprint(solve([1, 3, 5, 8, 13], 8))",
+      "description": "Runnable read-only example. Expected output: 3",
+      "filename": "example_1.py",
+      "id": "0c4e2bc4-ba96-4ff2-a755-c63a72d7a8ec",
+      "language": "python",
+      "lesson_id": "81c9c9c7-a1b8-4a14-9ac2-6edfedbe5dce",
+      "position": 1,
+      "title": "Asymptotic Notation: Correctness and Complexity — primary implementation"
+    },
+    {
+      "code": "values = []\nprint('empty input ->', values)",
+      "description": "Runnable read-only example. Expected output: empty input -> []",
+      "filename": "example_2.py",
+      "id": "5b527b61-2df9-461d-aca3-18559d6eb946",
+      "language": "python",
+      "lesson_id": "81c9c9c7-a1b8-4a14-9ac2-6edfedbe5dce",
+      "position": 2,
+      "title": "Asymptotic Notation: Correctness and Complexity — edge case"
+    },
+    {
+      "code": "n = 1000\nprint('state transitions are bounded by n =', n)",
+      "description": "Runnable read-only example. Expected output: state transitions are bounded by n = 1000",
+      "filename": "example_3.py",
+      "id": "40942df7-88da-4395-af3c-ce32f0730e21",
+      "language": "python",
+      "lesson_id": "81c9c9c7-a1b8-4a14-9ac2-6edfedbe5dce",
+      "position": 3,
+      "title": "Asymptotic Notation: Correctness and Complexity — complexity check"
+    }
+  ],
+  "content_en": "Introduction\nAsymptotic Notation: Correctness and Complexity introduces growth and bounds; prove the result and measure time and auxiliary space through a deterministic algorithm trace.\n\nLearning objectives\n- State the problem, inputs, outputs, constraints, and correctness condition.\n- Write pseudocode and preserve an invariant while implementing growth and bounds; prove the result and measure time and auxiliary space.\n- Explain correctness, edge cases, and time and space complexity.\n\nPrerequisites\nComplete Module 2 and the preceding lesson in this module.\n\nProblem statement\nGiven a valid input and the stated constraints, apply growth and bounds; prove the result and measure time and auxiliary space and return a result without changing the contract.\n\nInput and output examples\nInput: [5, 1, 4, 2], target=4\nOutput: a valid index or ordered result.\n\nConstraints\nState input size, ordering, duplicate behavior, numeric range, and whether mutation is allowed before implementation.\n\nComplete theory\nFor Asymptotic Notation, prove the result and measure time and auxiliary space. Start with the contract and constraint range, identify the state that changes, and choose a representation that makes the invariant visible. Compare the baseline with the optimized approach before claiming a complexity improvement.\n\nPseudocode\n```text\nread input and constraints\ninitialize state and invariant\nrepeat while the search/work condition holds\n  apply one valid transition\nreturn the postcondition\n```\n\nFlowchart\n`start -> validate assumptions -> process one state -> condition? -> next state / return -> end`\n\nInteractive visualization\nUse `/courses/algorithms/visualizer` to step through deterministic search and sorting traces. The visual state represents the actual values and operation counters; it is not a decorative animation.\n\nWorking implementations\n```python\ndef solve(values, target):\n    lo, hi = 0, len(values) - 1\n    while lo <= hi:\n        mid = lo + (hi - lo) // 2\n        if values[mid] == target:\n            return mid\n        if values[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n\nprint(solve([1, 3, 5, 8, 13], 8))\n```\n\nExpected output\nThe sample produces deterministic output. Run equivalent examples locally with the documented compiler or interpreter; hosted arbitrary execution is disabled.\n\nLine-by-line explanation\nThe input establishes the state, each loop transition reduces or advances the remaining work, and the return value satisfies the postcondition. Check the first, last, empty, duplicate, and already-solved cases.\n\nCorrectness explanation\nThe invariant is true before the first iteration, preserved by every transition, and strong enough at termination to prove the result. If the algorithm uses recursion, prove the base case and that each call moves toward it.\n\nTime complexity\nState best, average, and worst cases separately. Use O notation for growth, identify amortized assumptions, and do not call an average-case bound a guaranteed worst-case bound.\n\nSpace complexity\nReport auxiliary memory separately from input storage, including recursion depth, queues, temporary arrays, and graph metadata.\n\nEdge cases\nEmpty input, one element, duplicate values, already sorted input, reverse order, missing target, maximum constraint, and invalid assumptions must be tested explicitly.\n\nCommon mistakes\n- Applying binary search to unsorted data.\n- Using a loop without a progress or termination argument.\n- Ignoring integer overflow or midpoint calculation in C/C++.\n- Reporting only a typical case and omitting worst-case behavior.\n\nBest practices\nKeep pseudocode and implementation aligned, use bounds checks, test a trusted reference, document stability and mutation, and make complexity assumptions visible.\n\nSecurity considerations\nThe platform displays read-only code. It does not compile or execute arbitrary C/C++/Python/Java in FastAPI workers and does not expose hidden answers in the client bundle.\n\nPractice exercises\n- Easy: trace the algorithm on a three-element input.\n- Medium: add an empty and duplicate case with a written invariant.\n- Challenge: implement the same contract in two supported languages and compare complexity.\nHint: write the postcondition before optimizing.\nGuided solution: formalize -> trace -> implement -> prove -> test -> measure.\n\nQuiz\n1. What should be written before code? Problem contract, constraints, and invariant.\n2. True or false: average-case O(n) is automatically worst-case O(n). False.\n3. What does a correctness proof establish? That the implementation satisfies the stated contract.\n4. What is unsafe without an isolated runner? Executing arbitrary student code.\n\nSummary\nYou can now explain growth and bounds; prove the result and measure time and auxiliary space, trace its real state transitions, and justify correctness and complexity.\n\nNext lesson\nAsymptotic Notation: Edge Cases and Workshop\n",
+  "content_file": "lessons/03-asymptotic-notation-correctness-and-complexity.json",
+  "content_mm": "Asymptotic Notation: Correctness and Complexity သည် growth and bounds; prove the result and measure time and auxiliary space ကို algorithm design အဖြစ် လေ့လာသည့် lesson ဖြစ်သည်။\n\nAsymptotic Notation ၏ Correctness and Complexity တွင် growth and bounds ကို contract၊ invariant၊ correctness၊ complexity နှင့် edge case များဖြင့် လေ့လာပါမည်။\n\n```python\ndef solve(values, target):\n    lo, hi = 0, len(values) - 1\n    while lo <= hi:\n        mid = lo + (hi - lo) // 2\n        if values[mid] == target:\n            return mid\n        if values[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n\nprint(solve([1, 3, 5, 8, 13], 8))\n```\n\nမျှော်မှန်း output: 3",
+  "course_id": "05078316-e071-4821-b8f8-e1a5614c4993",
+  "course_slug": "algorithms",
+  "description": "For Asymptotic Notation, prove the result and measure time and auxiliary space. Start with the contract and constraint range, identify the state that changes, and choose a representation that makes the invariant visible. Compare the baseline with the optimized approach before claiming a complexity improvement.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement growth and bounds; prove the result and measure time and auxiliary space; include a contract, invariant, correctness note, complexity analysis, and boundary tests.",
+      "description_mm": "Asymptotic Notation ၏ Correctness and Complexity တွင် growth and bounds ကို contract၊ invariant၊ correctness၊ complexity နှင့် edge case များဖြင့် လေ့လာပါမည်။ contract၊ invariant၊ correctness၊ complexity နှင့် boundary test များ ထည့်ပါ။",
+      "difficulty": "intermediate",
+      "id": "20868602-9581-4c37-ad5f-b5c02adb6114",
+      "language": "python",
+      "lesson_id": "81c9c9c7-a1b8-4a14-9ac2-6edfedbe5dce",
+      "slug": "algorithms-m03-3-asymptotic-notation-correctness-and-complexity",
+      "starter_code": "def solve(values, target):\n    lo, hi = 0, len(values) - 1\n    while lo <= hi:\n        mid = lo + (hi - lo) // 2\n        if values[mid] == target:\n            return mid\n        if values[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n\nprint(solve([1, 3, 5, 8, 13], 8))",
+      "tests": [],
+      "title": "Asymptotic Notation: Correctness and Complexity lab"
+    }
+  ],
+  "id": "81c9c9c7-a1b8-4a14-9ac2-6edfedbe5dce",
+  "module_id": "e3ce6eea-0a97-47f1-ba49-bf5d9daddeee",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the contract, invariant, correctness proof, complexity, and edge cases before retrying.",
+    "id": "7994fa23-1f09-4214-b7f1-22a5b888e823",
+    "questions": [
+      {
+        "explanation": "The contract defines behavior and the invariant supports correctness.",
+        "id": "1cff6b39-50f2-4292-8d29-ea0452ada26b",
+        "options": [
+          "A contract and invariant",
+          "Only a screenshot",
+          "An unbounded loop"
+        ],
+        "position": 1,
+        "prompt": "Which artifact best clarifies growth and bounds; prove the result and measure time and auxiliary space?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "They describe different input distributions or guarantees.",
+        "id": "b04efa19-3763-496c-9232-ef9f1f49dd3d",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a worst-case claim can be replaced by an average-case claim.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Edge cases reveal incorrect assumptions and bounds.",
+        "id": "f2537599-b0a8-4b82-854d-0c401398e7c5",
+        "options": [
+          "Empty and maximum valid input",
+          "Only one typical input",
+          "No edge cases"
+        ],
+        "position": 3,
+        "prompt": "Which case should be tested?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Process, network, filesystem, and resource isolation are required.",
+        "id": "ae2a0ff8-1403-43e5-bca1-1d804f2c14db",
+        "options": [
+          "A strongly isolated runner",
+          "The API worker",
+          "The browser with secrets"
+        ],
+        "position": 4,
+        "prompt": "Where should untrusted code execute?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Asymptotic Notation: Correctness and Complexity knowledge check"
+  },
+  "slug": "03-asymptotic-notation-correctness-and-complexity",
+  "syntax_reference_ids": [],
+  "title": "Asymptotic Notation: Correctness and Complexity",
+  "translation": {
+    "english_available": true,
+    "english_length": 4936,
+    "myanmar_available": true,
+    "myanmar_length": 691
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <iostream>\n\nclass Counter { int value{0}; public: void increment() { ++value; } int get() const { return value; } };\nint main() { Counter counter; counter.increment(); std::cout << counter.get() << \"\\n\"; }",
+      "description": "",
+      "filename": null,
+      "id": "af971d99-7fc4-4dc0-8a99-cec7b34d1ae9",
+      "language": "cpp",
+      "lesson_id": "61535f7c-7f3b-4dc4-a782-e612ad79a133",
+      "position": 1,
+      "title": "Classes and Encapsulation — complete C++20 example"
+    }
+  ],
+  "content_en": "Introduction\nClasses and Encapsulation introduces classes through a complete, deterministic C++20 example.\n\nLearning objectives\n- Explain the purpose of classes.\n- Read and modify a complete C++20 program.\n- Predict behavior before compiling and test the result safely.\n\nPrerequisites\nComplete the earlier lessons in Module 13.\n\nDetailed theory\nA class bundles state and behavior. private data protects invariants; public member functions form the safe interface. In real software, this idea helps developers make behavior explicit, testable, and easier to maintain.\n\nSyntax and best practices\nclass Name { private: fields; public: methods; }; Prefer standard library types, const correctness, RAII, meaningful names, and compiler warnings.\n\nReal-world example\nThe example models a small, deterministic piece of a learning or application workflow so its output can be checked without relying on a particular machine.\n\nComplete C++20 example\n```cpp\n#include <iostream>\n\nclass Counter { int value{0}; public: void increment() { ++value; } int get() const { return value; } };\nint main() { Counter counter; counter.increment(); std::cout << counter.get() << \"\\n\"; }\n```\n\nExpected output\n```text\n1\n```\n\nLine-by-line explanation\nThe include lines provide the declarations used by the program. main owns the execution flow. Each declaration creates or names data, each expression performs one deliberate operation, and the output statement makes the result observable. Compile it, compare the output, and inspect the line that produced each value.\n\nCommon beginner mistakes\n- Confusing assignment with comparison or forgetting a semicolon.\n- Ignoring compiler warnings or assuming that compilation proves the logic is correct.\n- Using a dangling pointer, unchecked input, or an out-of-range index.\n- Copying a solution without first predicting and testing its behavior.\n\nModern C++ best practices\n- Prefer std::string, std::vector, const, references, algorithms, and RAII.\n- Keep ownership explicit and avoid manual new/delete in beginner application code.\n- Keep functions focused and validate input at a clear boundary.\n\nPractice exercises\n1. Build a small classes example, change one input, predict the output, and compile it with -std=c++20 -Wall -Wextra -Wpedantic. Then explain why the result is correct.\n2. Add one validation or edge-case test and record the expected output.\n3. Explain one design choice to a study partner.\n\nSummary\nYou can now explain classes, read its C++20 syntax, and verify a complete program.\n\nNext lesson\nContinue with the next lesson in the curriculum.\n\nMyanmar explanation\nclass သည် state နှင့် behavior ကို encapsulate လုပ်ပြီး public interface ဖြင့် အသုံးပြုစေသည်။\n",
+  "content_file": "lessons/14-classes-and-encapsulation.json",
+  "content_mm": "Classes and Encapsulation အကြောင်းကို English theory နှင့်အတူ ပြန်လည်လေ့လာနိုင်ပါသည်။\n\nclass သည် state နှင့် behavior ကို encapsulate လုပ်ပြီး public interface ဖြင့် အသုံးပြုစေသည်။",
+  "course_id": "cebae785-285d-4d76-a189-e9a5347e0561",
+  "course_slug": "cpp-programming",
+  "description": "A class bundles state and behavior. private data protects invariants; public member functions form the safe interface.",
+  "duration_minutes": 25,
+  "exercises": [],
+  "id": "61535f7c-7f3b-4dc4-a782-e612ad79a133",
+  "module_id": "6ecd396e-b7c0-4462-baba-8873014f6a78",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Answer all questions, review the explanations, and retry after studying any missed concept.",
+    "id": "30dfcc85-3a71-4871-996a-4364c1952c40",
+    "questions": [
+      {
+        "explanation": "The lesson defines the concept and demonstrates it in a complete program.",
+        "id": "8f0ed4cf-aa0f-4007-8b04-ddf16eb8544f",
+        "options": [
+          "Use classes deliberately",
+          "Ignore all types",
+          "Skip compilation"
+        ],
+        "position": 1,
+        "prompt": "What is the main idea of classes?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The standard and warning flags make the compiler check the intended language and common mistakes.",
+        "id": "08756b26-81ca-4c49-9d65-e7ee38ef106e",
+        "options": [
+          "c++ -std=c++20 -Wall -Wextra -Wpedantic",
+          "run-cpp-now",
+          "c++ --delete"
+        ],
+        "position": 2,
+        "prompt": "Which command enables the course's C++20 warning flags?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Testing an additional case helps reveal assumptions and boundary mistakes.",
+        "id": "30716ee2-9d03-4836-88e0-e8887742ef36",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: Classes and Encapsulation should be tested with more than one input or state.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Classes and Encapsulation knowledge check"
+  },
+  "slug": "14-classes-and-encapsulation",
+  "syntax_reference_ids": [],
+  "title": "Classes and Encapsulation",
+  "translation": {
+    "english_available": true,
+    "english_length": 2695,
+    "myanmar_available": true,
+    "myanmar_length": 180
+  }
+}

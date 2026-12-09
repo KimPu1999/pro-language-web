@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    puts(\"Linux C setup works.\");\n    return 0;\n}",
+      "description": "Expected output:\nLinux C setup works.\n\nLine-by-line explanation:\nThe compiler creates an executable in the current folder. Linux shells use ./hello to run a local executable explicitly.",
+      "filename": "main.c",
+      "id": "9d1b256b-af90-4b73-9356-d51a3e7a4843",
+      "language": "c",
+      "lesson_id": "a0745d23-e1d5-40a6-a9f2-5d03f0602cf9",
+      "position": 1,
+      "title": "Installing C on Linux — complete example"
+    }
+  ],
+  "content_en": "Introduction\nLinux distributions package development tools differently. Ubuntu and Debian commonly provide GCC, make, and related tools through `build-essential`; Fedora commonly uses `dnf group install \"Development Tools\"`; Arch commonly uses `pacman -S base-devel`. Install GDB when you want a command-line debugger. Always check the distribution's package documentation and use its normal package manager rather than assuming apt exists. Verify with `gcc --version` or `clang --version`, then compile and run from a user-owned project folder.\n\nLearning objectives\n- Explain the role of the tools used to develop C programs.\n- Follow the setup and verification steps for the relevant operating system.\n- Compile, run, diagnose, and debug a small portable C program.\n\nPrerequisites\nComplete Module 1 and have access to a supported computer account where you can create a project folder. No administrator access is required for the source-code exercises.\n\nTechnical definitions\nA source file is human-readable C text. A compiler translates it. A linker combines object code and libraries. PATH is the list of directories a shell searches for commands. A debugger is a tool that pauses execution and exposes program state.\n\nStep-by-step setup\nIdentify your distribution, install its compiler package, install GDB if needed, verify the compiler and debugger versions, create c-practice, save hello.c, compile with `gcc -std=c11 -Wall -Wextra -Wpedantic hello.c -o hello`, and run `./hello`. If the file is not executable, check that compilation succeeded and that you are running the produced file, not the source file.\n\nPortable VS Code workspace examples\nThese are valid JSON examples. They use the compiler name available on the current machine and workspace variables instead of a personal absolute path. On Windows, select the matching executable name in the debugger configuration.\n\n```json\n{\n  \"version\": \"2.0.0\",\n  \"tasks\": [\n    {\n      \"label\": \"build current C file\",\n      \"type\": \"shell\",\n      \"command\": \"gcc\",\n      \"args\": [\"-std=c11\", \"-Wall\", \"-Wextra\", \"-Wpedantic\", \"${file}\", \"-o\", \"${fileDirname}/${fileBasenameNoExtension}\"],\n      \"group\": {\"kind\": \"build\", \"isDefault\": true},\n      \"problemMatcher\": [\"$gcc\"]\n    }\n  ]\n}\n```\n\n```json\n{\n  \"version\": \"0.2.0\",\n  \"configurations\": [\n    {\n      \"name\": \"Debug current C program\",\n      \"type\": \"cppdbg\",\n      \"request\": \"launch\",\n      \"program\": \"${fileDirname}/${fileBasenameNoExtension}\",\n      \"cwd\": \"${fileDirname}\",\n      \"stopAtEntry\": false,\n      \"MIMode\": \"gdb\",\n      \"externalConsole\": false\n    }\n  ]\n}\n```\n\nComplete C example\n```c\n#include <stdio.h>\n\nint main(void) {\n    puts(\"Linux C setup works.\");\n    return 0;\n}\n```\n\nExpected output\n```text\nLinux C setup works.\n```\n\nLine-by-line explanation\nThe compiler creates an executable in the current folder. Linux shells use ./hello to run a local executable explicitly. The example stays portable C11 so you can compare toolchains across Windows, macOS, and Linux.\n\nTroubleshooting\n`sudo: apt: command not found` does not mean Linux is broken; it means the distribution uses another package manager. A permission error in a project folder usually means the folder is owned by another user. Prefer a folder under your home directory and inspect permissions with `ls -l` before using chmod.\n\nCommon beginner mistakes\n- Running a compiler command from a different directory than the source file.\n- Copying an operating-system command into another operating system without adapting it.\n- Ignoring the first compiler diagnostic or hiding warnings instead of fixing the cause.\n- Using a hardcoded path from someone else's computer.\n\nExercises\n1. Find your distribution's documented compiler package, install GCC or Clang and GDB, verify both versions, then compile and run the example from a folder under your home directory.\n2. Repeat the verification command and write down the exact version reported by your toolchain.\n3. Change one safe line in the C example, predict the output, then rebuild with -std=c11 -Wall -Wextra -Wpedantic.\n\nMyanmar explanation\nLinux distribution တိုင်းသည် package manager တူညီမည် မဟုတ်ပါ။ Ubuntu/Debian တွင် build-essential၊ Fedora တွင် Development Tools၊ Arch တွင် base-devel ကို သုံးနိုင်သည်။ apt ရှိမည်ဟု မယူဆဘဲ ကိုယ့် distribution ၏ နည်းလမ်းကို အသုံးပြုပါ။\n\nSummary\nYou practiced installing c on linux and can verify the toolchain, interpret its output, and choose a safe next troubleshooting step.\n",
+  "content_file": "lessons/02-installing-c-on-linux.json",
+  "content_mm": "Linux distribution တိုင်းသည် package manager တူညီမည် မဟုတ်ပါ။ Ubuntu/Debian တွင် build-essential၊ Fedora တွင် Development Tools၊ Arch တွင် base-devel ကို သုံးနိုင်သည်။ apt ရှိမည်ဟု မယူဆဘဲ ကိုယ့် distribution ၏ နည်းလမ်းကို အသုံးပြုပါ။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "Linux distributions package development tools differently. Ubuntu and Debian commonly provide GCC, make, and related tools through `build-essential`; Fedora commonly uses `dnf group install \"Development Tools\"`; Arch commonly uses `pacman -",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "a0745d23-e1d5-40a6-a9f2-5d03f0602cf9",
+  "module_id": "d776a345-97fd-426b-a3f2-67edcb3b672e",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the commands and diagnostics, then retry after completing the exercise.",
+    "id": "5c351f29-58ee-4ff3-aab6-ec0bfbb185fc",
+    "questions": [
+      {
+        "explanation": "build-essential provides common compiler and build utilities.",
+        "id": "2f917e80-3056-4056-9602-09f7a05f3d8c",
+        "options": [
+          "build-essential",
+          "photoshop-tools",
+          "browser-essential"
+        ],
+        "position": 1,
+        "prompt": "Which package is common on Ubuntu or Debian for basic build tools?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "GDB can run programs under a debugger and inspect their state.",
+        "id": "aea0b831-57cf-4b68-85d3-5da6f8c1bc4e",
+        "options": [
+          "GDB",
+          "HTML",
+          "PATH"
+        ],
+        "position": 2,
+        "prompt": "Which tool provides command-line debugging on many Linux systems?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Distributions commonly use apt, dnf, pacman, or other package managers.",
+        "id": "ede205d3-c22d-4206-88fc-44031c33eb6a",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: Every Linux distribution uses apt.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Review quiz: Installing C on Linux"
+  },
+  "slug": "02-installing-c-on-linux",
+  "syntax_reference_ids": [],
+  "title": "Installing C on Linux",
+  "translation": {
+    "english_available": true,
+    "english_length": 4465,
+    "myanmar_available": true,
+    "myanmar_length": 233
+  }
+}

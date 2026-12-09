@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "from django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'operating-and-reviewing-tenant-boundaries-isolation-billing-and-operations-in-production', 'status': 'ok'})",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "views.py",
+      "id": "413f16e2-47ee-4f6a-9715-455b51060313",
+      "language": "python",
+      "lesson_id": "1bc5b393-9f09-487b-80ea-b3ba30e09197",
+      "position": 1,
+      "title": "Multi-Tenant & SaaS Fundamentals: Production Practice — python example"
+    },
+    {
+      "code": "<h1>{{ status }}</h1>\n<!-- Render only escaped, validated context. -->",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "health.html",
+      "id": "cd52add0-9db3-4ac5-9699-44f7aadbc987",
+      "language": "html",
+      "lesson_id": "1bc5b393-9f09-487b-80ea-b3ba30e09197",
+      "position": 2,
+      "title": "Multi-Tenant & SaaS Fundamentals: Production Practice — html example"
+    }
+  ],
+  "content_en": "# Multi-Tenant & SaaS Fundamentals: Production Practice\n\n## Introduction\nThis lesson covers operating and reviewing tenant boundaries, isolation, billing, and operations in production in a production-minded Django application.\n\n## Learning objectives\n- Explain the framework boundary and its trade-offs.\n- Build a small, testable example with explicit validation.\n- Identify authorization, privacy, deployment, and recovery concerns.\n\n## Prerequisites\nComplete the earlier Django modules and use an isolated project with pinned dependencies.\n\n## Detailed theory\nOperating and reviewing tenant boundaries, isolation, billing, and operations in production requires a clear contract between the request, application code, database or external service, and response. Keep server-side decisions authoritative, validate untrusted input, and document failure behavior before adding complexity.\n\n## Code example\n```python\nfrom django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'operating-and-reviewing-tenant-boundaries-isolation-billing-and-operations-in-production', 'status': 'ok'})\n```\n\n## Expected output\nAn authorized local request returns a small JSON health response with synthetic lesson metadata. This platform does not execute learner code.\n\n## Line-by-line explanation\nThe view receives a request, performs one bounded deterministic operation, and returns a response. In a real application, add authentication and authorization where the resource is protected, then test success and failure paths.\n\n## Practical exercise\nCreate a local Django app for operating and reviewing tenant boundaries, isolation, billing, and operations in production, write a request test, and document its input, output, validation, permission boundary, and cleanup steps.\n\n## Testing and troubleshooting\nRun `python manage.py check` and focused tests first. Inspect the first traceback line in project code, verify settings and URL names, and reproduce one failure at a time.\n\n## Security considerations\nUse CSRF protection, auto-escaping, secure cookies, least privilege, bounded queries, redacted logs, environment-based secrets, and server-side authorization. Never expose credentials or personal data in examples.\n\n## Best practices\nKeep the feature small, make errors deliberate, pin dependencies, add observability, and document rollback or recovery before deployment.\n\n## Summary\nYou can now apply operating and reviewing tenant boundaries, isolation, billing, and operations in production with an explicit Django contract and a reviewable test plan.\n",
+  "content_file": "lessons/37-multi-tenant-saas-fundamentals-production-practice.json",
+  "content_mm": "Multi-Tenant & SaaS Fundamentals: Production Practice ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\ntenant boundaries, isolation, billing, and operations အတွက် validation၊ authorization၊ testing နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "Review operating and reviewing tenant boundaries, isolation, billing, and operations in production with a safe Django boundary.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "1bc5b393-9f09-487b-80ea-b3ba30e09197",
+  "module_id": "98061e0b-32c7-40e9-9cb3-f1cc5ed9bbae",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review contracts, validation, authorization, testing, and operations.",
+    "id": "8560a0e9-42da-4afd-a446-03e3159cf2c4",
+    "questions": [
+      {
+        "explanation": "A clear contract makes behavior and trust boundaries reviewable.",
+        "id": "adb0e88b-d76d-4837-b9ad-fde7b723eae3",
+        "options": [
+          "Input, output, validation, and authorization",
+          "Only the button color",
+          "A shared root password"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing operating and reviewing tenant boundaries, isolation, billing, and operations in production?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "0a861589-c13b-42a4-bd13-2e41fabed12f",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden UI control is server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "The system check framework catches many configuration problems early.",
+        "id": "06ccc22e-89d1-4711-9ee8-dbfa69d5622a",
+        "options": [
+          "python manage.py check",
+          "python manage.py expose-secrets",
+          "python manage.py skip-tests"
+        ],
+        "position": 3,
+        "prompt": "Which command checks a Django project configuration?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Multi-Tenant & SaaS Fundamentals: Production Practice knowledge check"
+  },
+  "slug": "37-multi-tenant-saas-fundamentals-production-practice",
+  "syntax_reference_ids": [],
+  "title": "Multi-Tenant & SaaS Fundamentals: Production Practice",
+  "translation": {
+    "english_available": true,
+    "english_length": 2578,
+    "myanmar_available": true,
+    "myanmar_length": 277
+  }
+}

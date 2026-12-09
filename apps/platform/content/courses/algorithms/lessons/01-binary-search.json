@@ -1,0 +1,134 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int values[] = {1, 3, 5, 8};\n    int target = 5;\n    for (size_t i = 0; i < 4; ++i) {\n        if (values[i] == target) { printf(\"%zu\\n\", i); return 0; }\n    }\n    puts(\"-1\");\n}",
+      "description": "Read-only example; run locally with the documented toolchain.",
+      "filename": "main.c",
+      "id": "9552165a-d1e3-4d17-96f6-880581fceedd",
+      "language": "c",
+      "lesson_id": "03fdb6fc-24d2-4495-ac06-11ab9a1207d1",
+      "position": 1,
+      "title": "Binary Search — c"
+    },
+    {
+      "code": "#include <algorithm>\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> values{5, 1, 4, 2};\n    std::sort(values.begin(), values.end());\n    for (int value : values) std::cout << value << ' ';\n    std::cout << '\\n';\n}",
+      "description": "Read-only example; run locally with the documented toolchain.",
+      "filename": "main.cpp",
+      "id": "1ed621ab-3c1f-4c0b-8be0-61c7b56e817e",
+      "language": "cpp",
+      "lesson_id": "03fdb6fc-24d2-4495-ac06-11ab9a1207d1",
+      "position": 2,
+      "title": "Binary Search — cpp"
+    },
+    {
+      "code": "values = [5, 1, 4, 2]\nprint(sorted(values))",
+      "description": "Read-only example; run locally with the documented toolchain.",
+      "filename": "main.python",
+      "id": "b322b0e9-1091-4ae9-9575-5a739c7089a1",
+      "language": "python",
+      "lesson_id": "03fdb6fc-24d2-4495-ac06-11ab9a1207d1",
+      "position": 3,
+      "title": "Binary Search — python"
+    },
+    {
+      "code": "import java.util.Arrays;\n\nclass Main {\n    public static void main(String[] args) {\n        int[] values = {5, 1, 4, 2};\n        Arrays.sort(values);\n        System.out.println(Arrays.toString(values));\n    }\n}",
+      "description": "Read-only example; run locally with the documented toolchain.",
+      "filename": "main.java",
+      "id": "74f56652-a32b-4204-9644-40c88bb7df36",
+      "language": "java",
+      "lesson_id": "03fdb6fc-24d2-4495-ac06-11ab9a1207d1",
+      "position": 4,
+      "title": "Binary Search — java"
+    }
+  ],
+  "content_en": "Introduction\nBinary Search introduces halving an ordered search space through a deterministic algorithm trace.\n\nLearning objectives\n- State the problem, inputs, outputs, constraints, and correctness condition.\n- Write pseudocode and preserve an invariant while implementing halving an ordered search space.\n- Explain correctness, edge cases, and time and space complexity.\n\nPrerequisites\nLinear Search\n\nProblem statement\nGiven a valid input and the stated constraints, apply halving an ordered search space and return a result without changing the contract.\n\nInput and output examples\nInput: [5, 1, 4, 2], target=4\nOutput: a valid index or ordered result.\n\nConstraints\nState input size, ordering, duplicate behavior, numeric range, and whether mutation is allowed before implementation.\n\nComplete theory\nBinary search requires a sorted, indexable search space. Each comparison discards half of the remaining candidates, giving O(log n) time and O(1) iterative space. The most common bugs are incorrect bounds, overflow-prone midpoint arithmetic in lower-level languages, and using it on unsorted data.\n\nPseudocode\n```text\nread input and constraints\ninitialize state and invariant\nrepeat while the search/work condition holds\n  apply one valid transition\nreturn the postcondition\n```\n\nFlowchart\n`start -> validate assumptions -> process one state -> condition? -> next state / return -> end`\n\nInteractive visualization\nUse `/courses/algorithms/visualizer` to step through deterministic search and sorting traces. The visual state represents the actual values and operation counters; it is not a decorative animation.\n\nWorking implementations\n```python\ndef binary_search(values, target):\n    lo, hi = 0, len(values) - 1\n    while lo <= hi:\n        mid = lo + (hi - lo) // 2\n        if values[mid] == target:\n            return mid\n        if values[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n\nprint(binary_search([1, 3, 5, 8, 13], 8))\n```\n\nExpected output\nThe sample produces deterministic output. Run equivalent examples locally with the documented compiler or interpreter; hosted arbitrary execution is disabled.\n\nLine-by-line explanation\nThe input establishes the state, each loop transition reduces or advances the remaining work, and the return value satisfies the postcondition. Check the first, last, empty, duplicate, and already-solved cases.\n\nCorrectness explanation\nThe invariant is true before the first iteration, preserved by every transition, and strong enough at termination to prove the result. If the algorithm uses recursion, prove the base case and that each call moves toward it.\n\nTime complexity\nState best, average, and worst cases separately. Use O notation for growth, identify amortized assumptions, and do not call an average-case bound a guaranteed worst-case bound.\n\nSpace complexity\nReport auxiliary memory separately from input storage, including recursion depth, queues, temporary arrays, and graph metadata.\n\nEdge cases\nEmpty input, one element, duplicate values, already sorted input, reverse order, missing target, maximum constraint, and invalid assumptions must be tested explicitly.\n\nCommon mistakes\n- Applying binary search to unsorted data.\n- Using a loop without a progress or termination argument.\n- Ignoring integer overflow or midpoint calculation in C/C++.\n- Reporting only a typical case and omitting worst-case behavior.\n\nBest practices\nKeep pseudocode and implementation aligned, use bounds checks, test a trusted reference, document stability and mutation, and make complexity assumptions visible.\n\nSecurity considerations\nThe platform displays read-only code. It does not compile or execute arbitrary C/C++/Python/Java in FastAPI workers and does not expose hidden answers in the client bundle.\n\nPractice exercises\n- Easy: trace the algorithm on a three-element input.\n- Medium: add an empty and duplicate case with a written invariant.\n- Challenge: implement the same contract in two supported languages and compare complexity.\nHint: write the postcondition before optimizing.\nGuided solution: formalize -> trace -> implement -> prove -> test -> measure.\n\nQuiz\n1. What should be written before code? Problem contract, constraints, and invariant.\n2. True or false: average-case O(n) is automatically worst-case O(n). False.\n3. What does a correctness proof establish? That the implementation satisfies the stated contract.\n4. What is unsafe without an isolated runner? Executing arbitrary student code.\n\nSummary\nYou can now explain halving an ordered search space, trace its real state transitions, and justify correctness and complexity.\n\nNext lesson\nBubble Sort and Stable Swaps\n",
+  "content_file": "lessons/01-binary-search.json",
+  "content_mm": "Binary Search ကို halving an ordered search space နှင့်အတူ လေ့လာပါမည်။\n\nBinary search သည် sorted data ကို တစ်ဝက်စီ ခွဲစစ်ပြီး O(log n) အချိန်ရသည်။",
+  "course_id": "05078316-e071-4821-b8f8-e1a5614c4993",
+  "course_slug": "algorithms",
+  "description": "Binary search requires a sorted, indexable search space. Each comparison discards half of the remaining candidates, giving O(log n) time and O(1) iterative space. The most common bugs are incorrect bounds, overflow-prone midpoint arithmetic in lower-level languages, and using it on unsorted data.",
+  "duration_minutes": 75,
+  "exercises": [
+    {
+      "description_en": "Implement halving an ordered search space; state input/output, add empty, duplicate, missing-target, and maximum-size tests, then explain the invariant and complexity.",
+      "description_mm": "halving an ordered search space ကို implement လုပ်ပြီး empty၊ duplicate၊ missing target နှင့် maximum-size test များ ထည့်ကာ invariant နှင့် complexity ကို ရှင်းပြပါ။",
+      "difficulty": "beginner",
+      "id": "96d18034-1ec9-4903-9e3f-68e01b1da702",
+      "language": "python",
+      "lesson_id": "03fdb6fc-24d2-4495-ac06-11ab9a1207d1",
+      "slug": "algorithms-m01-5-binary-search",
+      "starter_code": "def binary_search(values, target):\n    lo, hi = 0, len(values) - 1\n    while lo <= hi:\n        mid = lo + (hi - lo) // 2\n        if values[mid] == target:\n            return mid\n        if values[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n\nprint(binary_search([1, 3, 5, 8, 13], 8))",
+      "tests": [],
+      "title": "Binary Search lab"
+    }
+  ],
+  "id": "03fdb6fc-24d2-4495-ac06-11ab9a1207d1",
+  "module_id": "52a99e9d-6d6c-4dba-aff1-27e67fbfa366",
+  "order_index": 5,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the contract, invariant, edge cases, and complexity before retrying missed questions.",
+    "id": "fd47b26b-86a5-4d45-b06c-21ce5bf95b66",
+    "questions": [
+      {
+        "explanation": "The contract defines behavior and the invariant supports correctness.",
+        "id": "fb60dc07-82c4-4cf8-9bd8-28bc1736b655",
+        "options": [
+          "A contract and invariant",
+          "Only a screenshot",
+          "An unbounded loop"
+        ],
+        "position": 1,
+        "prompt": "Which artifact best clarifies halving an ordered search space?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "They describe different input distributions or guarantees.",
+        "id": "f396441c-e9d5-4228-a078-168b53c5cbb5",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a worst-case claim can be replaced by an average-case claim.",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Edge cases reveal incorrect assumptions and bounds.",
+        "id": "c5790083-3107-4d40-b264-f1552ebb9122",
+        "options": [
+          "Empty and maximum valid input",
+          "Only one typical input",
+          "No edge cases"
+        ],
+        "position": 3,
+        "prompt": "Which case should be tested?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Process, network, filesystem, and resource isolation are required.",
+        "id": "05e846a8-ae71-4ef4-b822-d387798fb2d7",
+        "options": [
+          "A strongly isolated runner",
+          "The API worker",
+          "The browser with secrets"
+        ],
+        "position": 4,
+        "prompt": "Where should untrusted code execute?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Binary Search knowledge check"
+  },
+  "slug": "01-binary-search",
+  "syntax_reference_ids": [
+    "fe0d9439-7727-4d72-9882-051d95148438"
+  ],
+  "title": "Binary Search",
+  "translation": {
+    "english_available": true,
+    "english_length": 4679,
+    "myanmar_available": true,
+    "myanmar_length": 146
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "name: reviewable-workflow\non: [push, pull_request]\njobs:\n  checks:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: echo 'Example only: fmt, validate, plan, apply approval, and state, contracts, and key design decisions'",
+      "description": "Read-only configuration example. The platform never executes learner workflow or shell content.",
+      "filename": "workflow.yml",
+      "id": "e43c71ec-5402-4952-a78a-324606e30e16",
+      "language": "yaml",
+      "lesson_id": "76c9fb6b-0ce3-49e3-8817-4573d4a27480",
+      "position": 1,
+      "title": "Terraform Pipelines — example 1"
+    },
+    {
+      "code": "# Example 2: review fmt, validate, plan, apply approval, and state, contracts, and key design decisions\n# Read-only configuration sketch; validate in a disposable repository.",
+      "description": "Read-only configuration example. The platform never executes learner workflow or shell content.",
+      "filename": "workflow.yml",
+      "id": "e715d024-3cb9-4abe-8123-2cc79fc80203",
+      "language": "yaml",
+      "lesson_id": "76c9fb6b-0ce3-49e3-8817-4573d4a27480",
+      "position": 2,
+      "title": "Terraform Pipelines — example 2"
+    },
+    {
+      "code": "# Example 3: review fmt, validate, plan, apply approval, and state, contracts, and key design decisions\n# Read-only configuration sketch; validate in a disposable repository.",
+      "description": "Read-only configuration example. The platform never executes learner workflow or shell content.",
+      "filename": "workflow.yml",
+      "id": "c870a446-b0c5-4294-822c-a2811687a666",
+      "language": "yaml",
+      "lesson_id": "76c9fb6b-0ce3-49e3-8817-4573d4a27480",
+      "position": 3,
+      "title": "Terraform Pipelines — example 3"
+    }
+  ],
+  "content_en": "Introduction\nTerraform Pipelines introduces fmt, validate, plan, apply approval, and state, contracts, and key design decisions through a theory-first, read-only workflow. CodeMaster Academy displays configuration examples but never executes learner YAML, Bash, Docker, Kubernetes, Terraform, or cloud commands.\n\nLearning objectives\n- Explain fmt, validate, plan, apply approval, and state, contracts, and key design decisions and its role in a delivery system.\n- Identify inputs, outputs, dependencies, failure behavior, and evidence.\n- Apply least privilege, secret protection, and rollback thinking.\n\nPrerequisites\nComplete the earlier lessons in Module 25.\n\nPipeline diagram\nsource -> lint -> test -> build -> security scan -> package -> publish -> staging -> approval -> production -> verify -> rollback\n\nTheory\nThis lesson applies fmt, validate, plan, apply approval, and state, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.\n\nYAML or script example\n```yaml\nname: reviewable-workflow\non: [push, pull_request]\njobs:\n  checks:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: echo 'Example only: fmt, validate, plan, apply approval, and state, contracts, and key design decisions'\n```\nThis is a read-only example. Pin third-party actions to reviewed immutable references for production, and do not place secrets in source control.\n\nLine-by-line explanation\n- The trigger or input starts a bounded workflow.\n- Each job should have a clear dependency and least-privilege permission.\n- Outputs should be traceable artifacts or reviewable logs.\n- A failure must stop or route to an explicit recovery path.\n\nCLI commands\nUse local documentation and a disposable repository for commands. The platform does not execute untrusted scripts or contact external services.\n\nExpected logs/output\nExample only: a successful check reports its status and an artifact identifier; a failed check reports the stage and exit code. No displayed output is live.\n\nHands-on lab\nModel fmt, validate, plan, apply approval, and state, contracts, and key design decisions using a local README and a simulated pipeline. Record the trigger, stage dependencies, artifact, approval gate, verification signal, and rollback action.\n\nVerification steps\n1. Confirm the workflow is syntactically valid with the relevant official tool locally.\n2. Check permissions and secret references.\n3. Trace one success and one failure path.\n4. Confirm the cleanup and rollback procedure.\n\nTroubleshooting\nRead the first failing stage, preserve logs, verify the working directory and dependency versions, then reproduce locally. Retry only idempotent steps; do not hide a failure with `|| true`.\n\nSecurity considerations\nUse least-privilege runner permissions, OIDC or short-lived credentials, protected environments, pinned dependencies, secret scanning, and redacted logs. Untrusted pull requests must not access privileged secrets.\n\nCost considerations\nHosted runners, artifact storage, registries, cloud services, and observability can incur charges. Review quotas, retention, concurrency, and cloud pricing before enabling a real pipeline.\n\nCleanup instructions\nThis lesson creates no external resource. Remove local containers, temporary artifacts, test credentials, and disposable branches after practice. Never delete shared production resources from a learning exercise.\n\nCommon mistakes\n- Treating a green unit test as proof of production readiness.\n- Giving every job administrator permissions.\n- Running untrusted pull-request code with deployment secrets.\n- Retrying non-idempotent deployment steps without review.\n\nBest practices\nKeep workflows small, observable, reproducible, reviewable, and reversible. Document ownership, artifact provenance, approval policy, and rollback signals.\n\nPractice exercises\n- Easy: label each pipeline stage and its output.\n- Medium: repair a workflow with an excessive permission and missing test dependency.\n- Challenge: design parallel test jobs followed by one protected deployment gate.\n\nQuiz\n1. What should protect production deployment? A policy-based approval and verification gate.\n2. True or false: pipeline simulation is an actual provider run. False.\n3. What should never be committed? Credentials and long-lived secrets.\n\nMini project\nCreate a local pipeline decision record for Terraform Pipelines with a diagram, sample configuration, security controls, cost risks, and rollback procedure.\n\nSummary\nYou can now reason about fmt, validate, plan, apply approval, and state, contracts, and key design decisions as a verifiable delivery system instead of a collection of commands.\n\nNext lesson\nContinue to the next lesson in this module.",
+  "content_file": "lessons/26-terraform-pipelines.json",
+  "content_mm": "Terraform Pipelines ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nfmt, validate, plan, apply approval, and state အတွက် workflow၊ security၊ evidence နှင့် rollback ကို လေ့လာပါမည်။\n\nPlatform သည် YAML သို့မဟုတ် shell command များကို မ run ပါ။",
+  "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+  "course_slug": "ci-cd",
+  "description": "This lesson applies fmt, validate, plan, apply approval, and state, contracts, and key design decisions. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "76c9fb6b-0ce3-49e3-8817-4573d4a27480",
+  "module_id": "ebfccaad-c67e-4f54-9b56-8f61d4d0d321",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review stage contracts, identity, secrets, evidence, cost, and rollback.",
+    "id": "0026f61f-f4eb-4e67-8d65-091a663c1cc5",
+    "questions": [
+      {
+        "explanation": "A stage needs a contract and evidence that can be inspected.",
+        "id": "5ce9d881-e8bc-4b50-b715-821ae1a45215",
+        "options": [
+          "Explicit input, output, and evidence",
+          "Only a green icon",
+          "A shared root credential"
+        ],
+        "position": 1,
+        "prompt": "What makes a fmt, validate, plan, apply approval, and state, contracts, and key design decisions stage reviewable?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The simulator models deterministic state transitions only.",
+        "id": "c4865722-ecc0-41e7-89f1-118cc1db33ed",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a simulated pipeline is an actual provider run.",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Short-lived access reduces exposure and supports auditable trust.",
+        "id": "d5186a6c-2088-412d-ac0e-b22ecdbdf36c",
+        "options": [
+          "Short-lived identity or OIDC",
+          "A key committed to YAML",
+          "A shared root password"
+        ],
+        "position": 3,
+        "prompt": "Which credential pattern is preferred for cloud delivery?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Failure handling must be explicit and proportionate.",
+        "id": "818c6fe4-26dc-4dfa-b1a4-b10404be07b8",
+        "options": [
+          "A tested rollback or recovery path",
+          "An ignored error",
+          "An automatic destructive retry"
+        ],
+        "position": 4,
+        "prompt": "What should a failed deployment have?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Terraform Pipelines knowledge check"
+  },
+  "slug": "26-terraform-pipelines",
+  "syntax_reference_ids": [],
+  "title": "Terraform Pipelines",
+  "translation": {
+    "english_available": true,
+    "english_length": 4821,
+    "myanmar_available": true,
+    "myanmar_length": 239
+  }
+}

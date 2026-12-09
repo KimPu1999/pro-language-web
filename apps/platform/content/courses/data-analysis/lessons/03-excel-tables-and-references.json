@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "import pandas as pd\n\ndf = pd.DataFrame({\n    'segment': ['A', 'B', 'A'],\n    'value': [10, 20, 15],\n})\n# Synthetic practice for repeatable spreadsheet structure, grain, measures, and assumptions\nsummary = df.groupby('segment', as_index=False)['value'].agg(['count', 'sum', 'mean'])\nprint(summary)",
+      "description": "Synthetic educational data example. Hosted arbitrary Python and SQL execution is disabled.",
+      "filename": "analysis.py",
+      "id": "e98306d8-f657-4fec-8799-cbcef2b7547b",
+      "language": "python",
+      "lesson_id": "b9d598a1-2d84-43a1-b7fe-435c81b0b93d",
+      "position": 1,
+      "title": "Excel Tables and References — example 1"
+    },
+    {
+      "code": "# Example 2: synthetic analysis for repeatable spreadsheet structure, grain, measures, and assumptions\nsummary = {'source': 'synthetic', 'validated': True}\nprint(summary)",
+      "description": "Synthetic educational data example. Hosted arbitrary Python and SQL execution is disabled.",
+      "filename": "analysis.py",
+      "id": "1a0300b3-0fdf-4590-a8bc-39e9c12681b1",
+      "language": "python",
+      "lesson_id": "b9d598a1-2d84-43a1-b7fe-435c81b0b93d",
+      "position": 2,
+      "title": "Excel Tables and References — example 2"
+    },
+    {
+      "code": "# Example 3: synthetic analysis for repeatable spreadsheet structure, grain, measures, and assumptions\nsummary = {'source': 'synthetic', 'validated': True}\nprint(summary)",
+      "description": "Synthetic educational data example. Hosted arbitrary Python and SQL execution is disabled.",
+      "filename": "analysis.py",
+      "id": "b22fb3c8-09fd-4d8c-955c-6c1af2ef1e60",
+      "language": "python",
+      "lesson_id": "b9d598a1-2d84-43a1-b7fe-435c81b0b93d",
+      "position": 3,
+      "title": "Excel Tables and References — example 3"
+    }
+  ],
+  "content_en": "Introduction\nExcel Tables and References introduces repeatable spreadsheet structure, grain, measures, and assumptions using synthetic, documented data.\n\nLearning objectives\n- Define the business question, grain, metric, and limitation for repeatable spreadsheet structure, grain, measures, and assumptions.\n- Apply a reproducible analysis step with Python, SQL, or spreadsheet reasoning.\n- Interpret results without confusing correlation with causation.\n\nPrerequisites\nComplete the earlier lessons in Module 2.\n\nBusiness problem\nAn analyst must answer a narrow stakeholder question with evidence while making the dataset, time period, assumptions, and limitations visible.\n\nSample dataset\nThis lesson uses a small synthetic sales dataset with region, order_id, revenue, and order_date fields. It is for education only and is not real customer data.\n\nAnalysis methodology\nDefine the question, inspect row grain and missing values, clean only with documented rules, calculate a verified measure, visualize when useful, and write an interpretation with uncertainty.\n\nDetailed theory\nThis lesson applies repeatable spreadsheet structure, grain, measures, and assumptions. Define the question, row grain, metric, denominator, source note, and limitation before calculating. Use synthetic data, preserve raw inputs, validate row counts and missing values, and separate description from causal claims.\n\nPython / SQL / Excel example\n```python\nimport pandas as pd\n\ndf = pd.DataFrame({\n    'segment': ['A', 'B', 'A'],\n    'value': [10, 20, 15],\n})\n# Synthetic practice for repeatable spreadsheet structure, grain, measures, and assumptions\nsummary = df.groupby('segment', as_index=False)['value'].agg(['count', 'sum', 'mean'])\nprint(summary)\n```\n\nSyntax and formulas\n```text\ndf.groupby('category', as_index=False)['value'].agg(['count', 'sum', 'mean'])\n```\n\nExpected results\nThe example produces deterministic output from synthetic rows. Recalculate after changing the sample and check row counts, totals, and grouping grain.\n\nData visualization\nUse a labelled bar chart for category totals or a line chart for ordered dates. Include units, a meaningful title, and a source note; never use visual decoration to imply a larger effect.\n\nStep-by-step explanation\n1. Load or define the documented sample rows.\n2. Inspect field names, types, missing values, and duplicate keys.\n3. Apply one transparent transformation or aggregate.\n4. Compare the result with the question and state what it cannot prove.\n\nInterpretation of findings\nThe result describes this synthetic sample only. It does not establish causation, generalize to an unseen population, or justify a business decision without additional context.\n\nCommon mistakes\n- Changing the row grain during a join or aggregation without checking counts.\n- Presenting synthetic practice data as a real-world finding.\n- Omitting units, date ranges, denominators, or missing-value treatment.\n- Treating a correlation or chart pattern as proof of cause.\n\nBest practices\nKeep raw data immutable, document transformations, use parameterized read-only SQL, pin Python packages, validate file uploads, and make charts accessible with text summaries.\n\nSecurity considerations\nThe lab uses synthetic in-memory data. It does not connect to production databases or execute arbitrary SQL/Python. Never place credentials in notebooks, uploaded files, formulas, or client-side code.\n\nPractice exercises\n- Easy: reproduce the total and label its unit and time period.\n- Medium: group the sample by region and verify the row count before and after aggregation.\n- Challenge: add a limitation, a validation check, and a chart specification without claiming causation.\nHint: write down the grain and denominator before writing the formula.\nGuided solution: inspect -> clean -> calculate -> validate -> visualize -> interpret.\n\nQuiz\n1. What should be defined before choosing a chart? The business question, grain, metric, and audience.\n2. True or false: correlation alone proves causation. False.\n3. Which SQL clause filters rows? WHERE.\n4. What should a synthetic dataset be labelled as? Educational practice data, not real evidence.\n\nSummary\nYou can now apply repeatable spreadsheet structure, grain, measures, and assumptions, document assumptions, and communicate a bounded finding.\n\nNext lesson\nContinue to the next lesson in this module.\n",
+  "content_file": "lessons/03-excel-tables-and-references.json",
+  "content_mm": "Excel Tables and References ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nrepeatable spreadsheet structure အတွက် data quality၊ analysis method နှင့် limitation ကို လေ့လာပါမည်။",
+  "course_id": "ec645f85-af80-480d-853e-e1f453c94375",
+  "course_slug": "data-analysis",
+  "description": "This lesson applies repeatable spreadsheet structure, grain, measures, and assumptions. Define the question, row grain, metric, denominator, source note, and limitation before calculating. Use synthetic data, preserve raw inputs, validate row counts and missing values, and separate description from causal claims.",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "b9d598a1-2d84-43a1-b7fe-435c81b0b93d",
+  "module_id": "7727fc19-824e-45f6-b122-fb49b2478be9",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the data-quality and interpretation guidance, then retry missed concepts.",
+    "id": "06e343ef-d95f-4ccb-b5f0-e54168c95271",
+    "questions": [
+      {
+        "explanation": "Reproducible analysis makes assumptions and checks visible.",
+        "id": "f379f9de-01bc-4afb-9f17-eb966fa984d7",
+        "options": [
+          "Document grain and validation",
+          "Hide assumptions",
+          "Use production credentials in a notebook"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports repeatable spreadsheet structure, grain, measures, and assumptions?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Charts describe patterns; causal claims require an appropriate design and evidence.",
+        "id": "1329fb72-3d27-4a09-93ad-db83de12f546",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a chart pattern by itself proves causation.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "WHERE limits rows before later grouping or ordering.",
+        "id": "b5d57bf4-73d2-4e62-bb8d-972a8c506659",
+        "options": [
+          "WHERE",
+          "GROUP BY",
+          "ORDER BY"
+        ],
+        "position": 3,
+        "prompt": "Which SQL clause filters rows?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The course sample is created for practice and is not real-world evidence.",
+        "id": "60aa72d3-855b-4ec9-a7cb-7cdd288002c8",
+        "options": [
+          "Synthetic educational data",
+          "Verified customer data",
+          "Production data"
+        ],
+        "position": 4,
+        "prompt": "What is the correct label for the course sample?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Excel Tables and References knowledge check"
+  },
+  "slug": "03-excel-tables-and-references",
+  "syntax_reference_ids": [],
+  "title": "Excel Tables and References",
+  "translation": {
+    "english_available": true,
+    "english_length": 4360,
+    "myanmar_available": true,
+    "myanmar_length": 175
+  }
+}

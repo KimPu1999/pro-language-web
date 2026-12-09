@@ -1,0 +1,134 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int values[] = {1, 3, 5, 8};\n    int target = 5;\n    for (size_t i = 0; i < 4; ++i) {\n        if (values[i] == target) { printf(\"%zu\\n\", i); return 0; }\n    }\n    puts(\"-1\");\n}",
+      "description": "Read-only example; run locally with the documented toolchain.",
+      "filename": "main.c",
+      "id": "19760682-1a28-400d-84fe-12fc586fd6b2",
+      "language": "c",
+      "lesson_id": "4f1225dc-e792-4da7-b38c-f2dae8fb3e72",
+      "position": 1,
+      "title": "Module 1 Review and Assessment — c"
+    },
+    {
+      "code": "#include <algorithm>\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> values{5, 1, 4, 2};\n    std::sort(values.begin(), values.end());\n    for (int value : values) std::cout << value << ' ';\n    std::cout << '\\n';\n}",
+      "description": "Read-only example; run locally with the documented toolchain.",
+      "filename": "main.cpp",
+      "id": "97fb20b6-fb51-4ca0-84f0-df65dc52d5cc",
+      "language": "cpp",
+      "lesson_id": "4f1225dc-e792-4da7-b38c-f2dae8fb3e72",
+      "position": 2,
+      "title": "Module 1 Review and Assessment — cpp"
+    },
+    {
+      "code": "values = [5, 1, 4, 2]\nprint(sorted(values))",
+      "description": "Read-only example; run locally with the documented toolchain.",
+      "filename": "main.python",
+      "id": "1117093a-ff57-4c0e-b7dd-8ff7f8aed24f",
+      "language": "python",
+      "lesson_id": "4f1225dc-e792-4da7-b38c-f2dae8fb3e72",
+      "position": 3,
+      "title": "Module 1 Review and Assessment — python"
+    },
+    {
+      "code": "import java.util.Arrays;\n\nclass Main {\n    public static void main(String[] args) {\n        int[] values = {5, 1, 4, 2};\n        Arrays.sort(values);\n        System.out.println(Arrays.toString(values));\n    }\n}",
+      "description": "Read-only example; run locally with the documented toolchain.",
+      "filename": "main.java",
+      "id": "e36f234f-be1e-4914-aa6c-d2501c0dd061",
+      "language": "java",
+      "lesson_id": "4f1225dc-e792-4da7-b38c-f2dae8fb3e72",
+      "position": 4,
+      "title": "Module 1 Review and Assessment — java"
+    }
+  ],
+  "content_en": "Introduction\nModule 1 Review and Assessment introduces choosing and explaining a search or sort through a deterministic algorithm trace.\n\nLearning objectives\n- State the problem, inputs, outputs, constraints, and correctness condition.\n- Write pseudocode and preserve an invariant while implementing choosing and explaining a search or sort.\n- Explain correctness, edge cases, and time and space complexity.\n\nPrerequisites\nBubble Sort and Stable Swaps\n\nProblem statement\nGiven a valid input and the stated constraints, apply choosing and explaining a search or sort and return a result without changing the contract.\n\nInput and output examples\nInput: [5, 1, 4, 2], target=4\nOutput: a valid index or ordered result.\n\nConstraints\nState input size, ordering, duplicate behavior, numeric range, and whether mutation is allowed before implementation.\n\nComplete theory\nReview the algorithm workflow: formalize the problem, state constraints, write pseudocode, implement an invariant-preserving loop, test edge cases, and justify correctness and complexity. A working output without an explanation is not a complete algorithm analysis.\n\nPseudocode\n```text\nread input and constraints\ninitialize state and invariant\nrepeat while the search/work condition holds\n  apply one valid transition\nreturn the postcondition\n```\n\nFlowchart\n`start -> validate assumptions -> process one state -> condition? -> next state / return -> end`\n\nInteractive visualization\nUse `/courses/algorithms/visualizer` to step through deterministic search and sorting traces. The visual state represents the actual values and operation counters; it is not a decorative animation.\n\nWorking implementations\n```python\nvalues = [1, 3, 5, 8, 13]\ntarget = 8\nprint(target in values)\n```\n\nExpected output\nThe sample produces deterministic output. Run equivalent examples locally with the documented compiler or interpreter; hosted arbitrary execution is disabled.\n\nLine-by-line explanation\nThe input establishes the state, each loop transition reduces or advances the remaining work, and the return value satisfies the postcondition. Check the first, last, empty, duplicate, and already-solved cases.\n\nCorrectness explanation\nThe invariant is true before the first iteration, preserved by every transition, and strong enough at termination to prove the result. If the algorithm uses recursion, prove the base case and that each call moves toward it.\n\nTime complexity\nState best, average, and worst cases separately. Use O notation for growth, identify amortized assumptions, and do not call an average-case bound a guaranteed worst-case bound.\n\nSpace complexity\nReport auxiliary memory separately from input storage, including recursion depth, queues, temporary arrays, and graph metadata.\n\nEdge cases\nEmpty input, one element, duplicate values, already sorted input, reverse order, missing target, maximum constraint, and invalid assumptions must be tested explicitly.\n\nCommon mistakes\n- Applying binary search to unsorted data.\n- Using a loop without a progress or termination argument.\n- Ignoring integer overflow or midpoint calculation in C/C++.\n- Reporting only a typical case and omitting worst-case behavior.\n\nBest practices\nKeep pseudocode and implementation aligned, use bounds checks, test a trusted reference, document stability and mutation, and make complexity assumptions visible.\n\nSecurity considerations\nThe platform displays read-only code. It does not compile or execute arbitrary C/C++/Python/Java in FastAPI workers and does not expose hidden answers in the client bundle.\n\nPractice exercises\n- Easy: trace the algorithm on a three-element input.\n- Medium: add an empty and duplicate case with a written invariant.\n- Challenge: implement the same contract in two supported languages and compare complexity.\nHint: write the postcondition before optimizing.\nGuided solution: formalize -> trace -> implement -> prove -> test -> measure.\n\nQuiz\n1. What should be written before code? Problem contract, constraints, and invariant.\n2. True or false: average-case O(n) is automatically worst-case O(n). False.\n3. What does a correctness proof establish? That the implementation satisfies the stated contract.\n4. What is unsafe without an isolated runner? Executing arbitrary student code.\n\nSummary\nYou can now explain choosing and explaining a search or sort, trace its real state transitions, and justify correctness and complexity.\n\nNext lesson\nModule 02: Pseudocode and Flowcharts\n",
+  "content_file": "lessons/01-module-1-review-and-assessment.json",
+  "content_mm": "Module 1 Review and Assessment ကို choosing and explaining a search or sort နှင့်အတူ လေ့လာပါမည်။\n\nModule 1 တွင် algorithm၊ constraints၊ pseudocode၊ linear search၊ binary search နှင့် sorting ကို ပြန်လည်လေ့လာပါမည်။",
+  "course_id": "05078316-e071-4821-b8f8-e1a5614c4993",
+  "course_slug": "algorithms",
+  "description": "Review the algorithm workflow: formalize the problem, state constraints, write pseudocode, implement an invariant-preserving loop, test edge cases, and justify correctness and complexity. A working output without an explanation is not a complete algorithm analysis.",
+  "duration_minutes": 75,
+  "exercises": [
+    {
+      "description_en": "Implement choosing and explaining a search or sort; state input/output, add empty, duplicate, missing-target, and maximum-size tests, then explain the invariant and complexity.",
+      "description_mm": "choosing and explaining a search or sort ကို implement လုပ်ပြီး empty၊ duplicate၊ missing target နှင့် maximum-size test များ ထည့်ကာ invariant နှင့် complexity ကို ရှင်းပြပါ။",
+      "difficulty": "beginner",
+      "id": "16af6246-e074-4797-98b1-3a9c3de5f4ab",
+      "language": "python",
+      "lesson_id": "4f1225dc-e792-4da7-b38c-f2dae8fb3e72",
+      "slug": "algorithms-m01-7-module-1-review-and-assessment",
+      "starter_code": "values = [1, 3, 5, 8, 13]\ntarget = 8\nprint(target in values)",
+      "tests": [],
+      "title": "Module 1 Review and Assessment lab"
+    }
+  ],
+  "id": "4f1225dc-e792-4da7-b38c-f2dae8fb3e72",
+  "module_id": "52a99e9d-6d6c-4dba-aff1-27e67fbfa366",
+  "order_index": 7,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the contract, invariant, edge cases, and complexity before retrying missed questions.",
+    "id": "cfe7b168-dfcd-41f0-937f-d3a8112c628a",
+    "questions": [
+      {
+        "explanation": "The contract defines behavior and the invariant supports correctness.",
+        "id": "f0414c8e-1e10-436d-ae04-dcacadbf42f0",
+        "options": [
+          "A contract and invariant",
+          "Only a screenshot",
+          "An unbounded loop"
+        ],
+        "position": 1,
+        "prompt": "Which artifact best clarifies choosing and explaining a search or sort?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "They describe different input distributions or guarantees.",
+        "id": "6ea6b855-61bc-40c5-adea-3401899b4be1",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a worst-case claim can be replaced by an average-case claim.",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Edge cases reveal incorrect assumptions and bounds.",
+        "id": "1a751b22-6514-4a90-84c6-dfc2f3e1e31c",
+        "options": [
+          "Empty and maximum valid input",
+          "Only one typical input",
+          "No edge cases"
+        ],
+        "position": 3,
+        "prompt": "Which case should be tested?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Process, network, filesystem, and resource isolation are required.",
+        "id": "c1b71d30-5fa2-48da-89bf-54de8222a357",
+        "options": [
+          "A strongly isolated runner",
+          "The API worker",
+          "The browser with secrets"
+        ],
+        "position": 4,
+        "prompt": "Where should untrusted code execute?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Module 1 Review and Assessment knowledge check"
+  },
+  "slug": "01-module-1-review-and-assessment",
+  "syntax_reference_ids": [
+    "165871bf-0c17-4684-9945-ba7ad90ffe1a"
+  ],
+  "title": "Module 1 Review and Assessment",
+  "translation": {
+    "english_available": true,
+    "english_length": 4452,
+    "myanmar_available": true,
+    "myanmar_length": 213
+  }
+}

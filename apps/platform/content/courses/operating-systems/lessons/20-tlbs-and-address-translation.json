@@ -1,0 +1,112 @@
+{
+  "code_examples": [
+    {
+      "code": "virtual address -> page table -> physical frame\npermission check -> access",
+      "description": "Safe example for TLBs and Address Translation; capture actual output in an isolated environment.",
+      "filename": "tlbs-and-address-translation.txt",
+      "id": "c8d2a5a0-a21b-4f41-ad71-de0dedd95647",
+      "language": "text",
+      "lesson_id": "b1e191cf-3dce-4c62-8700-aee719baf724",
+      "position": 1,
+      "title": "TLBs and Address Translation example"
+    },
+    {
+      "code": "Verify assumptions, platform/version, state transitions, invariants, failure behavior, actual output, and cleanup.",
+      "description": "Safe verification checklist; use a disposable VM or emulator for privileged experiments.",
+      "filename": "verification.txt",
+      "id": "98fc5702-2fc6-444f-a830-c1222bbfffc4",
+      "language": "text",
+      "lesson_id": "b1e191cf-3dce-4c62-8700-aee719baf724",
+      "position": 2,
+      "title": "TLBs and Address Translation verification checklist"
+    }
+  ],
+  "content_en": "Introduction\nTLBs and Address Translation develops practical understanding of tlbs and address translation within Advanced Virtual Memory.\n\nLearning objectives\n- Explain the abstraction, state, and ownership model behind tlbs and address translation.\n- Trace its kernel or systems boundary and identify a failure mode.\n- Verify behavior with a safe, reproducible observation.\n\nPrerequisites\nComplete the preceding lesson in this module, basic C or command-line work, and safe lab practice.\n\nDetailed theory\nTlbs and address translation is a contract between programs, the operating system, and hardware. A professional design names the resource owner, validates inputs at the boundary, preserves invariants, handles partial or failed operations, and emits enough evidence to diagnose a fault. The same concept can be simulated in memory before it is attempted in a disposable VM.\n\nArchitecture explanation\napplication -> API/system call -> kernel subsystem -> resource or device -> observable result\n\nTerminology\n- Boundary: where authority, validation, or trust changes.\n- Invariant: a property that must remain true across transitions.\n- Backpressure: limiting producers when consumers or resources are full.\n\nPractical demonstration (text)\n```text\nvirtual address -> page table -> physical frame\npermission check -> access\n```\n\nExpected output\nThe trace reports translation, permission, and fault behavior. Exact identifiers and timings vary by platform; record actual output and environment instead of inventing results.\n\nStep-by-step explanation\n1. Define the resource, input, and safety boundary.\n2. Run the smallest deterministic or read-only example.\n3. Trace state, ownership, ordering, and permission checks.\n4. Compare observed behavior with the contract.\n5. Test one failure path and document cleanup.\n\nCommon mistakes\n- Assuming one Linux implementation or scheduler policy is universal.\n- Ignoring partial I/O, races, stale state, permissions, or resource limits.\n- Running privileged or destructive commands on a host OS.\n\nDebugging guidance\nCheck platform/version, arguments, permissions, resource state, logs, and the smallest reproducer. Use sanitizers for C, deterministic traces for simulators, and QEMU/xv6 or a disposable Linux VM for kernel and isolation labs.\n\nSecurity considerations\nDo not execute arbitrary student commands in the API process or modify the student's host operating system. Keep credentials out of code and logs. Use least privilege, bounded inputs, snapshots, and explicit teardown.\n\nExercise\nCreate a small, reviewable experiment for tlbs and address translation. Define inputs, state transitions, expected behavior, one failure case, and cleanup. Use a disposable VM/emulator whenever the experiment can affect kernel, storage, device, or namespace state.\n\nHomework\nWrite an evidence report with architecture, assumptions, observed output, one failure case, and a rollback or cleanup plan.\n\nQuiz\nWhich practice makes this lesson trustworthy?\nOptions: validated, observable, isolated experiment; bypassing checks; relying on an unverified guess\nCorrect answer: validated, observable, isolated experiment\nExplanation: Systems results require a defined boundary, evidence, and safe recovery.\n\nKey takeaways\n- Tlbs and address translation has a measurable contract and failure behavior.\n- Invariants, least privilege, and bounded resources reduce risk.\n- Reproducible evidence is more useful than an unsupported claim.\n\nNext lesson\nPage Replacement Algorithms\n\n\nSyntax and command notes\nUse the smallest valid syntax for TLBs and Address Translation; validate arguments, handle errors, and preserve cleanup boundaries.\n\nRelevant algorithms\nTrace TLBs and Address Translation as a state machine. Compare FIFO with a fair or priority policy where applicable, and record queue length, service time, failures, invariants, and cleanup state.\n\nPractical lab\nObjective: verify TLBs and Address Translation in a repeatable lab. Record tool versions, run the smallest example, capture stdout/stderr, vary one input, verify the invariant, then remove temporary state or destroy the VM snapshot. Troubleshoot permissions, limits, logs, and the exact command before changing multiple variables.\n\nBest practices\nPrefer least privilege, deterministic inputs, bounded resources, explicit ownership, reproducible tests, and disposable environments for risky experiments.\n\nAnswer explanation\nThe safe answer defines the boundary, records evidence, preserves invariants, and leaves a recovery path; unsafe alternatives hide failures or create unnecessary risk.",
+  "content_file": "lessons/20-tlbs-and-address-translation.json",
+  "content_mm": "TLBs and Address Translation\n\nရည်ရွယ်ချက်\nTLBs and Address Translation ကို systems engineering အမြင်ဖြင့် လေ့လာပါမည်။\n\nလေ့ကျင့်ခန်း\nCreate a small, reviewable experiment for tlbs and address translation. Define inputs, state transitions, expected behavior, one failure case, and cleanup. Use a disposable VM/emulator whenever the experiment can affect kernel, storage, device, or namespace state.\n\nQuiz\nမှန်ကန်သောနည်းလမ်းမှာ validated၊ observable၊ isolated experiment ဖြစ်သည်။\n\nHost OS ကို မပြုပြင်ဘဲ VM/QEMU/xv6 ထဲတွင်သာ အဆင့်မြင့် lab များ ပြုလုပ်ပါ။\n\nလေ့ကျင့်ခန်းနှင့် Quiz\nInput ကို validate လုပ်ပြီး actual output ကို မှတ်တမ်းတင်ပါ။ အဖြေများကို reviewer စစ်ဆေးပြီးမှ publish လုပ်ပါ။",
+  "course_id": "fb072486-7549-4910-8986-f98211e18baf",
+  "course_slug": "operating-systems",
+  "description": "TLBs and Address Translation — Advanced Virtual Memory",
+  "duration_minutes": 50,
+  "exercises": [
+    {
+      "description_en": "Create a small, reviewable experiment for tlbs and address translation. Define inputs, state transitions, expected behavior, one failure case, and cleanup. Use a disposable VM/emulator whenever the experiment can affect kernel, storage, device, or namespace state.",
+      "description_mm": "TLBs and Address Translation ကို လုံခြုံသော lab ထဲတွင် လေ့ကျင့်ပါ။ TLBs and Address Translation ကို စစ်ဆေးပြီး cleanup လုပ်ပါ။",
+      "difficulty": "intermediate",
+      "id": "99396ef7-3b21-4b6a-9e4e-25ebd4d50a7d",
+      "language": "text",
+      "lesson_id": "b1e191cf-3dce-4c62-8700-aee719baf724",
+      "slug": "os-tlbs-and-address-translation",
+      "starter_code": "",
+      "tests": [],
+      "title": "TLBs and Address Translation lab"
+    }
+  ],
+  "id": "b1e191cf-3dce-4c62-8700-aee719baf724",
+  "module_id": "0342acb4-0b95-44bf-94a9-47a024772f9c",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the contract, boundary, and failure behavior before continuing.",
+    "id": "83702474-5d4e-4f4c-ab46-2c7f91008365",
+    "questions": [
+      {
+        "explanation": "The first option is the safe, evidence-based systems approach.",
+        "id": "e0c2b2b4-c8da-48f9-85c4-0e3d02278bc8",
+        "options": [
+          "A validated, observable treatment of tlbs and address translation",
+          "Skip validation and trust the input",
+          "Change the host system first"
+        ],
+        "position": 1,
+        "prompt": "Which approach best demonstrates TLBs and Address Translation?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "OS behavior varies by implementation, configuration, and version.",
+        "id": "f952f4f8-ea45-444b-baa6-e07b3a39e2f1",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a single platform observation proves every operating system behaves identically.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Snapshots and isolated environments reduce host impact.",
+        "id": "a4a32999-a3e8-429c-a07f-4391052780c0",
+        "options": [
+          "A disposable VM, emulator, or xv6 environment",
+          "The developer's primary host without a snapshot",
+          "An unknown production server"
+        ],
+        "position": 3,
+        "prompt": "Which lab boundary is safest for kernel, driver, or isolation experiments?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Reproducible evidence makes systems results reviewable.",
+        "id": "4dd088f9-6a8b-4c21-a7db-c3ae8f5f0385",
+        "options": [
+          "Inputs, environment, actual output, failure case, and cleanup evidence",
+          "Only an unsupported conclusion",
+          "A secret credential in logs"
+        ],
+        "position": 4,
+        "prompt": "What should a systems experiment record?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "TLBs and Address Translation knowledge check"
+  },
+  "slug": "20-tlbs-and-address-translation",
+  "syntax_reference_ids": [],
+  "title": "TLBs and Address Translation",
+  "translation": {
+    "english_available": true,
+    "english_length": 4584,
+    "myanmar_available": true,
+    "myanmar_length": 687
+  }
+}

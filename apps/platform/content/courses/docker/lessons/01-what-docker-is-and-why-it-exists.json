@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "docker --version\ndocker run --rm hello-world",
+      "description": "Read-only Docker example. Run only in a disposable local context; the Academy does not execute Docker commands.",
+      "filename": "docker --version",
+      "id": "2c0c5c9a-9310-4937-9e07-8e8d6c425505",
+      "language": "bash",
+      "lesson_id": "facf2635-7000-4f37-a52d-c17624374ef6",
+      "position": 1,
+      "title": "What Docker Is and Why It Exists example"
+    }
+  ],
+  "content_en": "Introduction\nWhat Docker Is and Why It Exists introduces container packaging and reproducible application environments through a safe, local-first Docker workflow.\n\nLearning objectives\n- Explain container packaging and reproducible application environments and its operational boundary.\n- Read the commands and predict their effect before running them.\n- Apply least privilege, cleanup, and supply-chain thinking.\n\nPrerequisites\nNo Docker experience is required; terminal familiarity is helpful.\n\nArchitecture diagram\nCLI → Docker API → daemon → image / container / network / volume\nRegistry ↔ image artifact\n\nComplete theory\nDocker packages an application and its user-space dependencies into an image that can run as an isolated container. Containers share the host kernel, so they are not virtual machines. Reproducibility improves when the image is built from a reviewed Dockerfile and dependencies are pinned. Docker does not make unsafe code safe: input validation, least privilege, patching, and access control still matter.\n\nStep-by-step commands\n```bash\ndocker --version\ndocker run --rm hello-world\n```\nThe Academy displays commands as read-only instructional examples. Run them only in your own disposable local Docker context.\n\nExpected output\nThe exact output depends on the installed Docker version and local platform. Verify the stated resource, status, logs, or cleanup result rather than copying an unverified output.\n\nCommand explanation\nRead each command left to right: identify the client action, the selected image or resource, the ports or filesystem effects, and the cleanup boundary. Avoid broad deletion commands until you have inspected ownership.\n\nCommon errors\n- Docker CLI is installed but the daemon is stopped or the wrong context is active.\n- A tag points to a different image than expected because tags can change.\n- The build context includes secrets, .git, virtual environments, or large artifacts.\n- A container exits because its foreground process finished or configuration is invalid.\n\nTroubleshooting\nRun `docker context show`, `docker info`, `docker ps --all`, and `docker logs <name>` in a disposable local context. Read the first useful error, inspect before deleting, and do not expose the Docker socket to untrusted code.\n\nBest practices\n- Use small maintained base images and pin dependencies or digests where reproducibility matters.\n- Add a .dockerignore, run as non-root, log to stdout/stderr, and define health checks for services.\n- Keep one clear process per container and document ports, volumes, environment variables, and cleanup.\n\nSecurity considerations\nNever hardcode secrets, use privileged mode casually, mount the host filesystem, or publish unnecessary ports. Apply least privilege, read-only filesystems and resource limits where appropriate. Image scanning and signing complement, but do not replace, patching and review.\n\nHands-on exercise\nA browser-free local exercise: identify the application, image, container, host kernel, and persistent data boundary in a diagram of a sample web service.\n\nQuiz\nDocker သည် ဘာအတွက် အသုံးပြုသနည်း?\n\nMini project\nCreate a small README and Dockerfile for a deterministic hello service. Include the folder tree, .dockerignore, build/run commands, expected output, cleanup commands, and a security checklist. Do not run it on the CodeMaster Academy host.\n\nSummary\nYou can now reason about container packaging and reproducible application environments and verify its effect without treating a Docker command as harmless by default.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nDocker သည် application နှင့် dependencies များကို image အဖြစ် package လုပ်ပြီး container အဖြစ် run စေသော platform ဖြစ်သည်။ Container သည် VM မဟုတ်ဘဲ host kernel ကို share လုပ်သည်။ Reproducibility ရရန် Dockerfile နှင့် dependency version များကို စနစ်တကျ ထိန်းချုပ်ရမည်။\n\nSafety note\nDocker commands are shown for local learning only; the platform does not execute them.\n",
+  "content_file": "lessons/01-what-docker-is-and-why-it-exists.json",
+  "content_mm": "What Docker Is and Why It Exists\n\nDocker သည် application နှင့် dependencies များကို image အဖြစ် package လုပ်ပြီး container အဖြစ် run စေသော platform ဖြစ်သည်။ Container သည် VM မဟုတ်ဘဲ host kernel ကို share လုပ်သည်။ Reproducibility ရရန် Dockerfile နှင့် dependency version များကို စနစ်တကျ ထိန်းချုပ်ရမည်။\n\nလေ့ကျင့်ခန်း\nA browser-free local exercise: identify the application, image, container, host kernel, and persistent data boundary in a diagram of a sample web service.",
+  "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+  "course_slug": "docker",
+  "description": "container packaging and reproducible application environments",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "facf2635-7000-4f37-a52d-c17624374ef6",
+  "module_id": "2ef5d7e1-7a3c-4d20-9d95-9d25661ff9c9",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanation and retry after identifying the resource and security boundary.",
+    "id": "4012279a-8e5b-4d7e-a49b-3edb6c8a8876",
+    "questions": [
+      {
+        "explanation": "Images give teams a repeatable artifact for a runtime environment.",
+        "id": "afe6059b-f67c-4d28-8f87-73260086c513",
+        "options": [
+          "Reproducible application packaging",
+          "Replacing all databases",
+          "Publishing passwords"
+        ],
+        "position": 1,
+        "prompt": "Docker သည် ဘာအတွက် အသုံးပြုသနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The platform only displays safe instructional examples.",
+        "id": "52310dcd-ab18-43b0-b136-e59d4b9c5792",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: Docker commands in this course are executed on the Academy host.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Least privilege and non-root execution reduce blast radius.",
+        "id": "293006fa-b322-444b-9322-8dc7d449b6c3",
+        "options": [
+          "Run as non-root and minimize privileges",
+          "Mount the host filesystem by default",
+          "Commit credentials into the image"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves container security?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "What Docker Is and Why It Exists knowledge check"
+  },
+  "slug": "01-what-docker-is-and-why-it-exists",
+  "syntax_reference_ids": [],
+  "title": "What Docker Is and Why It Exists",
+  "translation": {
+    "english_available": true,
+    "english_length": 3967,
+    "myanmar_available": true,
+    "myanmar_length": 470
+  }
+}

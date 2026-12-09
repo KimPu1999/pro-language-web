@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "def solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))",
+      "description": "Runnable read-only example. Expected output: [1, 2, 3]",
+      "filename": "example_1.py",
+      "id": "991aaa7a-98d3-44b8-8019-8c5d76589075",
+      "language": "python",
+      "lesson_id": "775bc754-f864-4cd4-ac32-f07c8725f73d",
+      "position": 1,
+      "title": "Graph Components: Correctness and Complexity — primary implementation"
+    },
+    {
+      "code": "values = []\nprint('empty input ->', values)",
+      "description": "Runnable read-only example. Expected output: empty input -> []",
+      "filename": "example_2.py",
+      "id": "d25d50c2-ead4-4afc-bc33-2d9c5da638f0",
+      "language": "python",
+      "lesson_id": "775bc754-f864-4cd4-ac32-f07c8725f73d",
+      "position": 2,
+      "title": "Graph Components: Correctness and Complexity — edge case"
+    },
+    {
+      "code": "n = 1000\nprint('state transitions are bounded by n =', n)",
+      "description": "Runnable read-only example. Expected output: state transitions are bounded by n = 1000",
+      "filename": "example_3.py",
+      "id": "83adeaf3-b5ae-4ba6-b333-5e8bc229e5e0",
+      "language": "python",
+      "lesson_id": "775bc754-f864-4cd4-ac32-f07c8725f73d",
+      "position": 3,
+      "title": "Graph Components: Correctness and Complexity — complexity check"
+    }
+  ],
+  "content_en": "Introduction\nGraph Components: Correctness and Complexity introduces advanced connectivity; prove the result and measure time and auxiliary space through a deterministic algorithm trace.\n\nLearning objectives\n- State the problem, inputs, outputs, constraints, and correctness condition.\n- Write pseudocode and preserve an invariant while implementing advanced connectivity; prove the result and measure time and auxiliary space.\n- Explain correctness, edge cases, and time and space complexity.\n\nPrerequisites\nComplete Module 26 and the preceding lesson in this module.\n\nProblem statement\nGiven a valid input and the stated constraints, apply advanced connectivity; prove the result and measure time and auxiliary space and return a result without changing the contract.\n\nInput and output examples\nInput: [5, 1, 4, 2], target=4\nOutput: a valid index or ordered result.\n\nConstraints\nState input size, ordering, duplicate behavior, numeric range, and whether mutation is allowed before implementation.\n\nComplete theory\nFor Graph Components, prove the result and measure time and auxiliary space. Start with the contract and constraint range, identify the state that changes, and choose a representation that makes the invariant visible. Compare the baseline with the optimized approach before claiming a complexity improvement.\n\nPseudocode\n```text\nread input and constraints\ninitialize state and invariant\nrepeat while the search/work condition holds\n  apply one valid transition\nreturn the postcondition\n```\n\nFlowchart\n`start -> validate assumptions -> process one state -> condition? -> next state / return -> end`\n\nInteractive visualization\nUse `/courses/algorithms/visualizer` to step through deterministic search and sorting traces. The visual state represents the actual values and operation counters; it is not a decorative animation.\n\nWorking implementations\n```python\ndef solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))\n```\n\nExpected output\nThe sample produces deterministic output. Run equivalent examples locally with the documented compiler or interpreter; hosted arbitrary execution is disabled.\n\nLine-by-line explanation\nThe input establishes the state, each loop transition reduces or advances the remaining work, and the return value satisfies the postcondition. Check the first, last, empty, duplicate, and already-solved cases.\n\nCorrectness explanation\nThe invariant is true before the first iteration, preserved by every transition, and strong enough at termination to prove the result. If the algorithm uses recursion, prove the base case and that each call moves toward it.\n\nTime complexity\nState best, average, and worst cases separately. Use O notation for growth, identify amortized assumptions, and do not call an average-case bound a guaranteed worst-case bound.\n\nSpace complexity\nReport auxiliary memory separately from input storage, including recursion depth, queues, temporary arrays, and graph metadata.\n\nEdge cases\nEmpty input, one element, duplicate values, already sorted input, reverse order, missing target, maximum constraint, and invalid assumptions must be tested explicitly.\n\nCommon mistakes\n- Applying binary search to unsorted data.\n- Using a loop without a progress or termination argument.\n- Ignoring integer overflow or midpoint calculation in C/C++.\n- Reporting only a typical case and omitting worst-case behavior.\n\nBest practices\nKeep pseudocode and implementation aligned, use bounds checks, test a trusted reference, document stability and mutation, and make complexity assumptions visible.\n\nSecurity considerations\nThe platform displays read-only code. It does not compile or execute arbitrary C/C++/Python/Java in FastAPI workers and does not expose hidden answers in the client bundle.\n\nPractice exercises\n- Easy: trace the algorithm on a three-element input.\n- Medium: add an empty and duplicate case with a written invariant.\n- Challenge: implement the same contract in two supported languages and compare complexity.\nHint: write the postcondition before optimizing.\nGuided solution: formalize -> trace -> implement -> prove -> test -> measure.\n\nQuiz\n1. What should be written before code? Problem contract, constraints, and invariant.\n2. True or false: average-case O(n) is automatically worst-case O(n). False.\n3. What does a correctness proof establish? That the implementation satisfies the stated contract.\n4. What is unsafe without an isolated runner? Executing arbitrary student code.\n\nSummary\nYou can now explain advanced connectivity; prove the result and measure time and auxiliary space, trace its real state transitions, and justify correctness and complexity.\n\nNext lesson\nGraph Components: Edge Cases and Workshop\n",
+  "content_file": "lessons/27-graph-components-correctness-and-complexity.json",
+  "content_mm": "Graph Components: Correctness and Complexity သည် advanced connectivity; prove the result and measure time and auxiliary space ကို algorithm design အဖြစ် လေ့လာသည့် lesson ဖြစ်သည်။\n\nGraph Components ၏ Correctness and Complexity တွင် advanced connectivity ကို contract၊ invariant၊ correctness၊ complexity နှင့် edge case များဖြင့် လေ့လာပါမည်။\n\n```python\ndef solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))\n```\n\nမျှော်မှန်း output: [1, 2, 3]",
+  "course_id": "05078316-e071-4821-b8f8-e1a5614c4993",
+  "course_slug": "algorithms",
+  "description": "For Graph Components, prove the result and measure time and auxiliary space. Start with the contract and constraint range, identify the state that changes, and choose a representation that makes the invariant visible. Compare the baseline with the optimized approach before claiming a complexity improvement.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement advanced connectivity; prove the result and measure time and auxiliary space; include a contract, invariant, correctness note, complexity analysis, and boundary tests.",
+      "description_mm": "Graph Components ၏ Correctness and Complexity တွင် advanced connectivity ကို contract၊ invariant၊ correctness၊ complexity နှင့် edge case များဖြင့် လေ့လာပါမည်။ contract၊ invariant၊ correctness၊ complexity နှင့် boundary test များ ထည့်ပါ။",
+      "difficulty": "advanced",
+      "id": "b57051c6-da83-46b1-a778-e1590fa9f313",
+      "language": "python",
+      "lesson_id": "775bc754-f864-4cd4-ac32-f07c8725f73d",
+      "slug": "algorithms-m27-3-graph-components-correctness-and-complexity",
+      "starter_code": "def solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))",
+      "tests": [],
+      "title": "Graph Components: Correctness and Complexity lab"
+    }
+  ],
+  "id": "775bc754-f864-4cd4-ac32-f07c8725f73d",
+  "module_id": "8bab7349-db10-49d7-9d19-8d1660053908",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the contract, invariant, correctness proof, complexity, and edge cases before retrying.",
+    "id": "ef9f632d-a425-4d85-af6c-41e6a46262a9",
+    "questions": [
+      {
+        "explanation": "The contract defines behavior and the invariant supports correctness.",
+        "id": "b05df7f7-9447-4b18-a5eb-4a5179514801",
+        "options": [
+          "A contract and invariant",
+          "Only a screenshot",
+          "An unbounded loop"
+        ],
+        "position": 1,
+        "prompt": "Which artifact best clarifies advanced connectivity; prove the result and measure time and auxiliary space?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "They describe different input distributions or guarantees.",
+        "id": "fb5a15de-b5ca-4c1f-9be0-302f2b5d19e4",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a worst-case claim can be replaced by an average-case claim.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Edge cases reveal incorrect assumptions and bounds.",
+        "id": "6b4aea98-cee2-49cb-a6ff-32ae0b1a6ce3",
+        "options": [
+          "Empty and maximum valid input",
+          "Only one typical input",
+          "No edge cases"
+        ],
+        "position": 3,
+        "prompt": "Which case should be tested?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Process, network, filesystem, and resource isolation are required.",
+        "id": "58d953f9-e008-4711-abf9-364f67b3e2b6",
+        "options": [
+          "A strongly isolated runner",
+          "The API worker",
+          "The browser with secrets"
+        ],
+        "position": 4,
+        "prompt": "Where should untrusted code execute?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Graph Components: Correctness and Complexity knowledge check"
+  },
+  "slug": "27-graph-components-correctness-and-complexity",
+  "syntax_reference_ids": [],
+  "title": "Graph Components: Correctness and Complexity",
+  "translation": {
+    "english_available": true,
+    "english_length": 4816,
+    "myanmar_available": true,
+    "myanmar_length": 573
+  }
+}

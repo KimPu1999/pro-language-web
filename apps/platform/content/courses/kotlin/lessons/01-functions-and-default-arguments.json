@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "fun greet(name: String, prefix: String = \"Hello\"): String {\n    return \"$prefix, $name\"\n}\nprintln(greet(name = \"Ada\"))",
+      "description": "Read-only Kotlin example. Run locally in an isolated workspace; the Academy does not execute code on its host.",
+      "filename": "kotlin",
+      "id": "dc2785ee-23b4-4b98-a2e6-d0f316b4a776",
+      "language": "kotlin",
+      "lesson_id": "db6857de-baa0-44fa-b544-ce1f866bebe1",
+      "position": 1,
+      "title": "Functions and Default Arguments example"
+    }
+  ],
+  "content_en": "Introduction\nFunctions and Default Arguments introduces function contracts, named arguments, and reusable behavior through small Kotlin examples.\n\nLearning objectives\n- Explain function contracts, named arguments, and reusable behavior in your own words.\n- Predict the result before running the example.\n- Identify type, dependency, build, and security boundaries.\n\nPrerequisites\nComplete Module 1 lesson 5 first.\n\nKotlin architecture explanation\nsource files -> package/project -> compiler or Gradle -> JVM/Android artifact\n\nDetailed theory\nFunctions make behavior testable and reusable. Named and default arguments can improve call-site clarity. Keep public contracts small, validate external values, and return domain errors instead of hiding failures.\n\nStep-by-step code and commands\nfun greet(name: String, prefix: String = \"Hello\"): String {\n    return \"$prefix, $name\"\n}\nprintln(greet(name = \"Ada\"))\n\nFile paths and folder structure\nproject/\n  settings.gradle.kts\n  build.gradle.kts\n  src/main/kotlin/Main.kt\n  src/test/kotlin/\n\nExpected output\nExact output depends on the Kotlin/JDK/Gradle versions and local project. Verify the state with the relevant command instead of copying unverified output.\n\nCode explanation\nRead each declaration, identify its type and scope, then explain how the value moves through the program. Keep examples in an isolated project.\n\nCommon errors\n- Using an incompatible JDK, Kotlin, or Gradle version.\n- Mixing nullable and non-null values without handling absence.\n- Putting multiple unrelated responsibilities in one function.\n- Assuming a successful build proves runtime or security correctness.\n\nTroubleshooting\nCheck java -version, Kotlin/Gradle versions, the first compiler error, dependency resolution, and the smallest failing test. Preserve error context before changing multiple files.\n\nBest practices\n- Prefer val, explicit public types, small functions, and deterministic tests.\n- Validate external input and handle nullable values deliberately.\n- Keep secrets out of source, logs, build files, and committed configuration.\n\nSecurity considerations\nDo not hardcode credentials, execute untrusted code, or expose private Android data. Use least-privilege configuration and review dependencies.\n\nHands-on exercise\nDesign a function that returns a validated username or a safe error result.\n\nQuiz\nFunction contract က ဘာကို ဖော်ပြသနည်း?\nOptions: Inputs, output, and failure behavior | Only a UI color | A password\nCorrect answer: Inputs, output, and failure behavior\nExplanation: A clear contract tells callers how to use and handle a function.\n\nMini project\nCreate a small isolated Kotlin project with a README, one focused function, a test, and a clean format/test/build workflow. Use placeholder data only.\n\nSummary\nYou can now reason about function contracts, named arguments, and reusable behavior as a typed, testable Kotlin program state transition.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nFunction များသည် behavior ကို reusable နှင့် testable ဖြစ်စေသည်။ Named/default argument သည် call-site ကို ရှင်းလင်းစေသည်။\n\nSafety note\nThe Academy displays Kotlin examples and does not execute untrusted code on its application host.\n",
+  "content_file": "lessons/01-functions-and-default-arguments.json",
+  "content_mm": "Functions and Default Arguments\n\nFunction များသည် behavior ကို reusable နှင့် testable ဖြစ်စေသည်။ Named/default argument သည် call-site ကို ရှင်းလင်းစေသည်။\n\nလေ့ကျင့်ခန်း\nDesign a function that returns a validated username or a safe error result.",
+  "course_id": "31c8073f-2d3a-4a95-9fac-d6f403a8801e",
+  "course_slug": "kotlin",
+  "description": "function contracts, named arguments, and reusable behavior",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "db6857de-baa0-44fa-b544-ce1f866bebe1",
+  "module_id": "722dad5a-fe29-4634-8dd7-960d9ba8794c",
+  "order_index": 6,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the Kotlin state transition and safety boundary before retrying.",
+    "id": "2f9c4b9e-8a5c-46e9-93cc-78e825690a93",
+    "questions": [
+      {
+        "explanation": "A clear contract tells callers how to use and handle a function.",
+        "id": "9c497e52-fe5a-4c98-88a4-aaf306db7020",
+        "options": [
+          "Inputs, output, and failure behavior",
+          "Only a UI color",
+          "A password"
+        ],
+        "position": 1,
+        "prompt": "Function contract က ဘာကို ဖော်ပြသနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Examples are displayed as read-only learning content.",
+        "id": "01726494-7617-47ff-a9a4-8c9215840583",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes arbitrary Kotlin code on its application host.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Type safety, explicit null handling, tests, and secret hygiene reduce risk.",
+        "id": "ceeee9cd-27d2-42fa-8f43-411b6667fd00",
+        "options": [
+          "Prefer val, handle nulls, test, and keep secrets out of source",
+          "Ignore compiler errors and hardcode tokens",
+          "Run untrusted code in production"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves Kotlin reliability?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Functions and Default Arguments knowledge check"
+  },
+  "slug": "01-functions-and-default-arguments",
+  "syntax_reference_ids": [],
+  "title": "Functions and Default Arguments",
+  "translation": {
+    "english_available": true,
+    "english_length": 3208,
+    "myanmar_available": true,
+    "myanmar_length": 244
+  }
+}

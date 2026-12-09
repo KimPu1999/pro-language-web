@@ -1,0 +1,112 @@
+{
+  "code_examples": [
+    {
+      "code": "uname -a\nps -eo pid,stat,comm\nfree -h",
+      "description": "Safe example for Scheduling Goals and Metrics; capture actual output in an isolated environment.",
+      "filename": "scheduling-goals-and-metrics.sh",
+      "id": "6e980287-454f-4eb5-9d0f-dc3df915f577",
+      "language": "bash",
+      "lesson_id": "288c8282-4886-4c5f-8668-5d9cc6ac42f8",
+      "position": 1,
+      "title": "Scheduling Goals and Metrics example"
+    },
+    {
+      "code": "Verify assumptions, platform/version, state transitions, invariants, failure behavior, actual output, and cleanup.",
+      "description": "Safe verification checklist; use a disposable VM or emulator for privileged experiments.",
+      "filename": "verification.txt",
+      "id": "d4346bcd-544b-48bc-a87e-a319f52c96a2",
+      "language": "text",
+      "lesson_id": "288c8282-4886-4c5f-8668-5d9cc6ac42f8",
+      "position": 2,
+      "title": "Scheduling Goals and Metrics verification checklist"
+    }
+  ],
+  "content_en": "Introduction\nScheduling Goals and Metrics develops practical understanding of scheduling goals and metrics within CPU Scheduling.\n\nLearning objectives\n- Explain the abstraction, state, and ownership model behind scheduling goals and metrics.\n- Trace its kernel or systems boundary and identify a failure mode.\n- Verify behavior with a safe, reproducible observation.\n\nPrerequisites\nComplete the preceding lesson in this module, basic C or command-line work, and safe lab practice.\n\nDetailed theory\nScheduling goals and metrics is a contract between programs, the operating system, and hardware. A professional design names the resource owner, validates inputs at the boundary, preserves invariants, handles partial or failed operations, and emits enough evidence to diagnose a fault. The same concept can be simulated in memory before it is attempted in a disposable VM.\n\nArchitecture explanation\napplication -> API/system call -> kernel subsystem -> resource or device -> observable result\n\nTerminology\n- Boundary: where authority, validation, or trust changes.\n- Invariant: a property that must remain true across transitions.\n- Backpressure: limiting producers when consumers or resources are full.\n\nPractical demonstration (bash)\n```bash\nuname -a\nps -eo pid,stat,comm\nfree -h\n```\n\nExpected output\nThe command output is captured with platform-specific details noted. Exact identifiers and timings vary by platform; record actual output and environment instead of inventing results.\n\nStep-by-step explanation\n1. Define the resource, input, and safety boundary.\n2. Run the smallest deterministic or read-only example.\n3. Trace state, ownership, ordering, and permission checks.\n4. Compare observed behavior with the contract.\n5. Test one failure path and document cleanup.\n\nCommon mistakes\n- Assuming one Linux implementation or scheduler policy is universal.\n- Ignoring partial I/O, races, stale state, permissions, or resource limits.\n- Running privileged or destructive commands on a host OS.\n\nDebugging guidance\nCheck platform/version, arguments, permissions, resource state, logs, and the smallest reproducer. Use sanitizers for C, deterministic traces for simulators, and QEMU/xv6 or a disposable Linux VM for kernel and isolation labs.\n\nSecurity considerations\nDo not execute arbitrary student commands in the API process or modify the student's host operating system. Keep credentials out of code and logs. Use least privilege, bounded inputs, snapshots, and explicit teardown.\n\nExercise\nCreate a small, reviewable experiment for scheduling goals and metrics. Define inputs, state transitions, expected behavior, one failure case, and cleanup. Use a disposable VM/emulator whenever the experiment can affect kernel, storage, device, or namespace state.\n\nHomework\nWrite an evidence report with architecture, assumptions, observed output, one failure case, and a rollback or cleanup plan.\n\nQuiz\nWhich practice makes this lesson trustworthy?\nOptions: validated, observable, isolated experiment; bypassing checks; relying on an unverified guess\nCorrect answer: validated, observable, isolated experiment\nExplanation: Systems results require a defined boundary, evidence, and safe recovery.\n\nKey takeaways\n- Scheduling goals and metrics has a measurable contract and failure behavior.\n- Invariants, least privilege, and bounded resources reduce risk.\n- Reproducible evidence is more useful than an unsupported claim.\n\nNext lesson\nFirst-Come First-Served\n\n\nSyntax and command notes\nUse the smallest valid syntax for Scheduling Goals and Metrics; validate arguments, handle errors, and preserve cleanup boundaries.\n\nRelevant algorithms\nTrace Scheduling Goals and Metrics as a state machine. Compare FIFO with a fair or priority policy where applicable, and record queue length, service time, failures, invariants, and cleanup state.\n\nPractical lab\nObjective: verify Scheduling Goals and Metrics in a repeatable lab. Record tool versions, run the smallest example, capture stdout/stderr, vary one input, verify the invariant, then remove temporary state or destroy the VM snapshot. Troubleshoot permissions, limits, logs, and the exact command before changing multiple variables.\n\nBest practices\nPrefer least privilege, deterministic inputs, bounded resources, explicit ownership, reproducible tests, and disposable environments for risky experiments.\n\nAnswer explanation\nThe safe answer defines the boundary, records evidence, preserves invariants, and leaves a recovery path; unsafe alternatives hide failures or create unnecessary risk.",
+  "content_file": "lessons/07-scheduling-goals-and-metrics.json",
+  "content_mm": "Scheduling Goals and Metrics\n\nရည်ရွယ်ချက်\nScheduling Goals and Metrics ကို systems engineering အမြင်ဖြင့် လေ့လာပါမည်။\n\nလေ့ကျင့်ခန်း\nCreate a small, reviewable experiment for scheduling goals and metrics. Define inputs, state transitions, expected behavior, one failure case, and cleanup. Use a disposable VM/emulator whenever the experiment can affect kernel, storage, device, or namespace state.\n\nQuiz\nမှန်ကန်သောနည်းလမ်းမှာ validated၊ observable၊ isolated experiment ဖြစ်သည်။\n\nHost OS ကို မပြုပြင်ဘဲ VM/QEMU/xv6 ထဲတွင်သာ အဆင့်မြင့် lab များ ပြုလုပ်ပါ။\n\nလေ့ကျင့်ခန်းနှင့် Quiz\nInput ကို validate လုပ်ပြီး actual output ကို မှတ်တမ်းတင်ပါ။ အဖြေများကို reviewer စစ်ဆေးပြီးမှ publish လုပ်ပါ။",
+  "course_id": "fb072486-7549-4910-8986-f98211e18baf",
+  "course_slug": "operating-systems",
+  "description": "Scheduling Goals and Metrics — CPU Scheduling",
+  "duration_minutes": 50,
+  "exercises": [
+    {
+      "description_en": "Create a small, reviewable experiment for scheduling goals and metrics. Define inputs, state transitions, expected behavior, one failure case, and cleanup. Use a disposable VM/emulator whenever the experiment can affect kernel, storage, device, or namespace state.",
+      "description_mm": "Scheduling Goals and Metrics ကို လုံခြုံသော lab ထဲတွင် လေ့ကျင့်ပါ။ Scheduling Goals and Metrics ကို စစ်ဆေးပြီး cleanup လုပ်ပါ။",
+      "difficulty": "intermediate",
+      "id": "892aad38-d7d6-4872-8d5c-f22b3194e23f",
+      "language": "bash",
+      "lesson_id": "288c8282-4886-4c5f-8668-5d9cc6ac42f8",
+      "slug": "os-scheduling-goals-and-metrics",
+      "starter_code": "",
+      "tests": [],
+      "title": "Scheduling Goals and Metrics lab"
+    }
+  ],
+  "id": "288c8282-4886-4c5f-8668-5d9cc6ac42f8",
+  "module_id": "ae6ec942-6e8e-4dbe-8490-60583dca0fa3",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the contract, boundary, and failure behavior before continuing.",
+    "id": "f821eb2c-946c-42db-b06e-ece4ead6801e",
+    "questions": [
+      {
+        "explanation": "The first option is the safe, evidence-based systems approach.",
+        "id": "fa886332-bae8-4b43-bfea-69d964947aef",
+        "options": [
+          "A validated, observable treatment of scheduling goals and metrics",
+          "Skip validation and trust the input",
+          "Change the host system first"
+        ],
+        "position": 1,
+        "prompt": "Which approach best demonstrates Scheduling Goals and Metrics?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "OS behavior varies by implementation, configuration, and version.",
+        "id": "726ab13b-36de-45c5-84ba-8739c9440885",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a single platform observation proves every operating system behaves identically.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Snapshots and isolated environments reduce host impact.",
+        "id": "0a50beae-6392-4575-b559-d2dd9e81e3f6",
+        "options": [
+          "A disposable VM, emulator, or xv6 environment",
+          "The developer's primary host without a snapshot",
+          "An unknown production server"
+        ],
+        "position": 3,
+        "prompt": "Which lab boundary is safest for kernel, driver, or isolation experiments?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Reproducible evidence makes systems results reviewable.",
+        "id": "49aec3f9-b05e-4894-a3c2-63e064885888",
+        "options": [
+          "Inputs, environment, actual output, failure case, and cleanup evidence",
+          "Only an unsupported conclusion",
+          "A secret credential in logs"
+        ],
+        "position": 4,
+        "prompt": "What should a systems experiment record?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Scheduling Goals and Metrics knowledge check"
+  },
+  "slug": "07-scheduling-goals-and-metrics",
+  "syntax_reference_ids": [],
+  "title": "Scheduling Goals and Metrics",
+  "translation": {
+    "english_available": true,
+    "english_length": 4540,
+    "myanmar_available": true,
+    "myanmar_length": 687
+  }
+}

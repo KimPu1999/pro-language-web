@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\nclass Health(BaseModel):\n    status: str\n\napp = FastAPI()\n\n@app.get('/health', response_model=Health)\ndef health() -> Health:\n    return Health(status='ok')",
+      "description": "Read-only FastAPI example. Use a disposable local Python project; the platform does not execute it.",
+      "filename": "main.py",
+      "id": "f7a5880e-83e3-47c4-b33f-6d7d980ba611",
+      "language": "python",
+      "lesson_id": "a7c67441-f455-44a4-b09c-8bd7fde64c5f",
+      "position": 1,
+      "title": "Error Handling & Exceptions: Foundations — python example"
+    },
+    {
+      "code": "{\n  \"openapi\": \"3.1.0\",\n  \"info\": {\"title\": \"Learning API\", \"version\": \"1.0.0\"}\n}",
+      "description": "Read-only FastAPI example. Use a disposable local Python project; the platform does not execute it.",
+      "filename": "openapi.json",
+      "id": "ea92cff1-3940-4067-903c-b8c62ae40605",
+      "language": "json",
+      "lesson_id": "a7c67441-f455-44a4-b09c-8bd7fde64c5f",
+      "position": 2,
+      "title": "Error Handling & Exceptions: Foundations — json example"
+    }
+  ],
+  "content_en": "# Error Handling & Exceptions: Foundations\n\n## Introduction\nThis lesson covers error handling & exceptions, contracts, boundaries, and core concepts through a production-minded FastAPI workflow.\n\n## Learning objectives\n- Explain the ASGI, routing, validation, data, or deployment boundary.\n- Build a small typed and testable API example.\n- Identify authentication, authorization, privacy, observability, and recovery risks.\n\n## Prerequisites\nComplete the earlier FastAPI modules and use a disposable local Python environment with pinned dependencies.\n\n## Request architecture\nClient -> ASGI server -> FastAPI route -> dependencies -> Pydantic validation -> service/data boundary -> response model\n\n## Detailed theory\nThis lesson applies error handling & exceptions, contracts, boundaries, and core concepts. Keep route handlers thin, declare typed input and output contracts, validate before data access, enforce authorization at the service boundary, and return deliberate status codes. Treat network, file, JSON, and database input as untrusted.\n\n## Python example\n```python\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel\n\nclass Health(BaseModel):\n    status: str\n\napp = FastAPI()\n\n@app.get('/health', response_model=Health)\ndef health() -> Health:\n    return Health(status='ok')\n```\n\n## OpenAPI contract example\n```json\n{\n  \"openapi\": \"3.1.0\",\n  \"info\": {\"title\": \"Learning API\", \"version\": \"1.0.0\"}\n}\n```\n\n## Expected output\nA local authorized request returns a typed JSON response or a structured validation error. CodeMaster Academy displays examples and never executes learner FastAPI code.\n\n## Line-by-line explanation\nThe application declares a response model, the route returns a value matching that contract, and FastAPI serializes the result. A real feature must add its own database policy, permission checks, tests, timeout behavior, and safe error boundary.\n\n## Troubleshooting\nCheck the Python version, active virtual environment, import path, dependency versions, request method/path/body, and the first useful traceback frame. Redact tokens, cookies, passwords, and personal data from logs.\n\n## Security considerations\nUse parameterized queries, secure password hashing, server-side authorization, bounded pagination, rate limits, safe cookies, CSRF defenses for cookie-authenticated browser flows, generic public errors, and environment-based secrets. Never execute user code or create an unrestricted URL proxy.\n\n## Practice exercise\nCreate a local FastAPI route for error handling & exceptions, contracts, boundaries, and core concepts. Define Pydantic input/output models, validate one invalid input, add a focused TestClient test, document the permission boundary, and define cleanup or rollback behavior.\n\n## Common mistakes\n- Confusing validation with authentication or authorization.\n- Returning ORM objects with private fields through a broad response model.\n- Blocking the event loop with synchronous heavy work inside an async handler.\n- Logging authorization headers or returning tracebacks publicly.\n\n## Best practices\nUse typed settings, dependency overrides in tests, bounded queries, response models, structured redacted logs, health checks, explicit timeouts, and reproducible deployment artifacts.\n\n## Summary\nYou can now apply error handling & exceptions, contracts, boundaries, and core concepts as a typed, testable FastAPI backend boundary.\n",
+  "content_file": "lessons/13-error-handling-exceptions-foundations.json",
+  "content_mm": "Error Handling & Exceptions: Foundations ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nerror handling & exceptions အတွက် routing၊ Pydantic validation၊ security၊ testing နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။",
+  "course_id": "9fa60474-4191-4d2a-8fa7-2bfaf5531682",
+  "course_slug": "fastapi",
+  "description": "This lesson applies error handling & exceptions, contracts, boundaries, and core concepts. Keep route handlers thin, declare typed input and output contracts, validate before data access, enforce authorization at the service boundary, and return deliberate status codes. Treat network, file, JSON, and database input as untrusted.",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "a7c67441-f455-44a4-b09c-8bd7fde64c5f",
+  "module_id": "eb20fcef-1dcf-4eca-bc8b-d4dc0876f1ba",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review typed contracts, validation, authorization, errors, observability, and delivery.",
+    "id": "9013e2c4-0e1c-40ac-a102-752faa48663d",
+    "questions": [
+      {
+        "explanation": "A clear API contract makes behavior and trust boundaries reviewable.",
+        "id": "ee7ad189-d3c6-4b60-b90a-c8b93599ed13",
+        "options": [
+          "Input, output, validation, and authorization",
+          "Only a frontend label",
+          "A shared database password"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing error handling & exceptions, contracts, boundaries, and core concepts?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A valid input may still belong to a user who lacks permission.",
+        "id": "91e79b88-903b-425c-9757-f17f073987da",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: validation automatically grants authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Explicit output and safe errors reduce accidental disclosure.",
+        "id": "82ea9df4-9c5b-49fc-93a9-34360232df0c",
+        "options": [
+          "Use response models and safe error boundaries",
+          "Return tracebacks publicly",
+          "Trust client-supplied owner_id"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a production FastAPI endpoint?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Error Handling & Exceptions: Foundations knowledge check"
+  },
+  "slug": "13-error-handling-exceptions-foundations",
+  "syntax_reference_ids": [],
+  "title": "Error Handling & Exceptions: Foundations",
+  "translation": {
+    "english_available": true,
+    "english_length": 3393,
+    "myanmar_available": true,
+    "myanmar_length": 251
+  }
+}

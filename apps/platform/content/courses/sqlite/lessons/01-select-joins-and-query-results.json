@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "SELECT c.title, COUNT(e.user_id) AS learners\nFROM courses AS c\nLEFT JOIN enrollments AS e ON e.course_id = c.id\nGROUP BY c.id, c.title;",
+      "description": "Safe SQLite example for local study; the Academy does not execute student SQL against production PostgreSQL.",
+      "filename": "sql",
+      "id": "b4c9be2a-7ed7-409b-806d-9fb9f4356de0",
+      "language": "sql",
+      "lesson_id": "eaffc160-4c8b-4ad0-9519-62a38f4ab2a9",
+      "position": 1,
+      "title": "SELECT, Joins, and Query Results query example"
+    },
+    {
+      "code": "Verify SQLite version, pragmas, schema/foreign keys, parameters, results, affected rows, lock behavior, integrity, backup/restore, and permissions.",
+      "description": "Safe SQLite verification checklist.",
+      "filename": "verification.txt",
+      "id": "97c46dd2-89ff-4606-9c91-49ea2a2237a2",
+      "language": "text",
+      "lesson_id": "eaffc160-4c8b-4ad0-9519-62a38f4ab2a9",
+      "position": 2,
+      "title": "SELECT, Joins, and Query Results verification"
+    }
+  ],
+  "content_en": "Introduction\nSELECT, Joins, and Query Results introduces reading data, relationships, aliases, and NULL behavior through safe, dialect-labelled SQLite practice.\n\nLearning objectives\n- Explain reading data, relationships, aliases, and NULL behavior and its embedded database boundary.\n- Write queries and schema changes with parameters, constraints, and verification.\n- Keep experiments isolated from platform PostgreSQL and private database files.\n\nPrerequisites\nComplete Module 1 lesson 6 first.\n\nSQLite architecture diagram\napplication -> sqlite connection -> database file/:memory: -> tables/indexes -> journal/WAL -> result\n\nDetailed theory\nSELECT reads rows, JOIN combines relations, and GROUP BY aggregates them. Use explicit columns, aliases, stable ordering, and bounded output. A LEFT JOIN preserves the left row and may produce NULL right-side fields. Parameterize user values and scope data to the authorized principal.\n\nSQLite example (sql; SQLite syntax)\nSELECT c.title, COUNT(e.user_id) AS learners\nFROM courses AS c\nLEFT JOIN enrollments AS e ON e.course_id = c.id\nGROUP BY c.id, c.title;\n\nExpected query output\nExact rows, affinity conversions, pragma values, and error wording vary by SQLite version and client. Verify schema, values, affected rows, transaction state, and integrity.\n\nStep-by-step implementation\n1. Use an isolated :memory: database or disposable local file.\n2. Inspect schema and enable required connection settings such as foreign_keys.\n3. Use parameters, explicit columns, constraints, bounded result sets, and precise predicates.\n4. Test empty, invalid, rollback, lock, and restore cases.\n5. Reset disposable state and document backup/cleanup before changing files.\n\nInteractive visualizer\nUse the SQLite playground, schema designer, query visualizer, index lab, transaction lab, ERD designer, and guided labs. They are deterministic simulations and never execute student SQL against platform PostgreSQL.\n\nCommon SQLite errors\n- Foreign keys silently not enforced because the connection pragma was not enabled.\n- Type affinity conversion differs from a server database expectation.\n- `database is locked` during concurrent writes.\n- Unsupported ALTER TABLE or dialect-specific syntax.\n- UPDATE/DELETE without a precise predicate.\n\nTroubleshooting\nCheck SQLite version, connection pragmas, file permissions, journal mode, busy timeout, schema, parameters, indexes, transaction state, and `PRAGMA integrity_check`. Reset the simulator when its state is unclear.\n\nBest practices\n- Use parameterized queries, constraints, foreign keys, strict tables where appropriate, least file permissions, WAL with a tested backup plan, migrations, bounded queries, and integrity checks.\n- Keep secrets server-side and do not replace the platform PostgreSQL source of truth with a course practice database.\n\nSecurity considerations\nThe Academy uses isolated sample data and deterministic SQLite simulations. It does not run arbitrary student SQL against platform PostgreSQL, open private files, expose credentials, or provide unrestricted server-side query execution.\n\nHands-on exercise\nWrite a course report that includes courses with zero enrollments and explain the NULL case.\n\nQuiz\nLEFT JOIN ၏ အကျိုးက ဘာလဲ?\nOptions: Preserve every row from the left table | Return only matching rows | Disable constraints\nCorrect answer: Preserve every row from the left table\nExplanation: LEFT JOIN keeps the left relation even when no right match exists.\n\nMini project\nBuild an isolated SQLite course catalog with STRICT or documented affinity choices, keys, foreign keys, a JOIN report, a transaction, integrity check, backup note, and reset plan.\n\nSummary\nYou can now reason about reading data, relationships, aliases, and NULL behavior with file, schema, query, transaction, security, and recovery boundaries in view.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nSELECT ဖတ်ပြီး JOIN က relation များကိုပေါင်းသည်။ LEFT JOIN တွင် match မရှိသောညာဘက် value သည် NULL ဖြစ်နိုင်သည်။\n",
+  "content_file": "lessons/01-select-joins-and-query-results.json",
+  "content_mm": "SELECT, Joins, and Query Results\n\nSELECT ဖတ်ပြီး JOIN က relation များကိုပေါင်းသည်။ LEFT JOIN တွင် match မရှိသောညာဘက် value သည် NULL ဖြစ်နိုင်သည်။\n\nလေ့ကျင့်ခန်း\nWrite a course report that includes courses with zero enrollments and explain the NULL case.",
+  "course_id": "b9dcfc91-d3a8-4614-86cf-1b1bca26b0ea",
+  "course_slug": "sqlite",
+  "description": "reading data, relationships, aliases, and NULL behavior",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "eaffc160-4c8b-4ad0-9519-62a38f4ab2a9",
+  "module_id": "3b69d94d-0733-4bf8-bc90-b6ba40f45fc4",
+  "order_index": 7,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review SQLite file boundaries, affinity, schema, joins, transactions, WAL, security, and cleanup before retrying.",
+    "id": "c5e9b6fe-26d3-4fce-ab1b-d5ea7b0c4a2f",
+    "questions": [
+      {
+        "explanation": "LEFT JOIN keeps the left relation even when no right match exists.",
+        "id": "1e0c50d2-7367-4e17-9f5b-10f0155fa05d",
+        "options": [
+          "Preserve every row from the left table",
+          "Return only matching rows",
+          "Disable constraints"
+        ],
+        "position": 1,
+        "prompt": "LEFT JOIN ၏ အကျိုးက ဘာလဲ?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Practice must use isolated SQLite memory or disposable files.",
+        "id": "4299620f-7571-4df1-a545-31c4c261ce93",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: SQLite practice should use the platform PostgreSQL database.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Safe database work combines query and operational controls.",
+        "id": "3af0b759-829f-4fcc-a826-e0d5a3324472",
+        "options": [
+          "Parameters, constraints, scoped access, and isolated execution",
+          "A filename alone",
+          "A public database URL"
+        ],
+        "position": 3,
+        "prompt": "What protects a SQLite query boundary?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "SQLite systems need reproducible, secure, correct, and recoverable evidence.",
+        "id": "4a7369b0-76b8-4c92-8295-adb6e657bd22",
+        "options": [
+          "Schema/pragma checks, tests, integrity, backup/restore, secure files, and recovery evidence",
+          "Only a copied query",
+          "A database file committed with secrets"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional SQLite workflow?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "SELECT, Joins, and Query Results knowledge check"
+  },
+  "slug": "01-select-joins-and-query-results",
+  "syntax_reference_ids": [],
+  "title": "SELECT, Joins, and Query Results",
+  "translation": {
+    "english_available": true,
+    "english_length": 4016,
+    "myanmar_available": true,
+    "myanmar_length": 252
+  }
+}

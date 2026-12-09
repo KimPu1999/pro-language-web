@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "<?php\ndeclare(strict_types=1);\necho htmlspecialchars('safe PHP example', ENT_QUOTES, 'UTF-8');",
+      "description": "Safe PHP 8.x example with synthetic data and placeholders; arbitrary PHP execution is disabled.",
+      "filename": "index.php",
+      "id": "1c4e458f-0799-48f6-a699-299dad682157",
+      "language": "php",
+      "lesson_id": "09b92c86-f1a8-4984-a040-efb799a899cd",
+      "position": 1,
+      "title": "Arrays & Array Functions: Security, testing, and operations — php example"
+    },
+    {
+      "code": "Verify input validation, output context, response status, authorization, tests, and cleanup.",
+      "description": "Safe PHP 8.x example with synthetic data and placeholders; arbitrary PHP execution is disabled.",
+      "filename": "verification.txt",
+      "id": "4e5313cd-0948-451a-9d57-b2ce10802eb4",
+      "language": "text",
+      "lesson_id": "09b92c86-f1a8-4984-a040-efb799a899cd",
+      "position": 2,
+      "title": "Arrays & Array Functions: Security, testing, and operations — text example"
+    }
+  ],
+  "content_en": "Introduction\nArrays & Array Functions: Security, testing, and operations introduces secure input/output, tests, observability, and deployment concerns for arrays & array functions with Modern PHP 8.x.\n\nLearning objectives\n- Explain secure input/output, tests, observability, and deployment concerns for arrays & array functions and identify the relevant request, application, or persistence boundary.\n- Read and write PHP with strict types, safe output, and explicit failure handling.\n- Connect the example to authentication, database, testing, and deployment concerns.\n\nPrerequisites\nComplete the preceding PHP lesson.\n\nDetailed theory\nsecure input/output, tests, observability, and deployment concerns for arrays & array functions requires explicit contracts, validation, safe output, and a tested failure path. Structured data should stay behind a server-side boundary and use least privilege where data or identity is involved.\n\nPHP syntax\ndeclare(strict_types=1);\nfunction handle(string $value): string { }\n\nWorking code example\n```php\n<?php\ndeclare(strict_types=1);\n\n$value = filter_input(INPUT_GET, 'value', FILTER_DEFAULT);\nif (!is_string($value)) {\n    http_response_code(400);\n    exit('Invalid input');\n}\necho htmlspecialchars($value, ENT_QUOTES, 'UTF-8');\n```\n\nExpected output\nRun the example with a supported PHP 8.x CLI or within the documented local web environment. The output is deterministic for the shown input.\n\nLine-by-line explanation\nThe PHP tag begins executable source. Declarations establish strict contracts and variables hold validated values. The central statement performs one focused operation; output should be escaped for its actual context. Read the first PHP diagnostic before changing other lines.\n\nCommon mistakes\n- Trusting request data, file names, or database values without validation.\n- Printing user data into HTML without context-aware escaping.\n- Building SQL with string concatenation instead of prepared statements.\n- Storing passwords, tokens, or connection strings in source code.\n- Using deprecated framework or WordPress APIs without checking current guidance.\n\nBest practices\nUse strict_types, typed parameters and returns, password_hash/password_verify, prepared statements, CSRF protection, secure session flags, Composer lock files, dependency updates, tests, structured logs, and least-privilege database accounts.\n\nSecurity considerations\nNever execute untrusted PHP in the API process. Isolate runtime execution, disable network by default, restrict filesystem and process access, cap resources, rate-limit requests, and destroy execution environments after each run. Escape output for HTML and authorize every state-changing operation.\n\nPractice exercises\n- Easy: reproduce the example and change one validated input.\n- Medium: add an error path and a focused function with a return type.\n- Challenge: add a test, prepared SQL boundary, or authorization rule appropriate to the topic.\nHints: classify input as trusted or untrusted, identify its output context, and write the failure case first.\nGuided solution: make the smallest valid script, run it locally, then add validation and a test.\n\nQuiz\n1. Which API should protect HTML output? htmlspecialchars with the correct context.\n2. True or false: PHP configuration alone is a sufficient sandbox for arbitrary code. False.\n3. Which SQL technique is recommended? Prepared statements.\n4. What must authorization check? Whether the identified user may perform the operation.\n\nSummary\nYou can now explain secure input/output, tests, observability, and deployment concerns for arrays & array functions, write safer PHP 8.x, and identify the boundary that needs validation or authorization.\n\nNext lesson\nContinue to the next PHP lesson.\n",
+  "content_file": "lessons/09-arrays-array-functions-security-testing-and-operations.json",
+  "content_mm": "Arrays & Array Functions: Security, testing, and operations\n\nArrays & Array Functions အတွက် secure input/output, tests, observability, and deployment concerns for ကို Modern PHP 8.x ဖြင့် လေ့လာပါမည်။ Strict types၊ input validation၊ safe output၊ prepared statement နှင့် authorization ကို သင့်တော်သလို အသုံးပြုပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic data ဖြင့် feature တစ်ခုရေးပြီး success/error path၊ test နှင့် security boundary ကို မှတ်တမ်းတင်ပါ။",
+  "course_id": "faa6961d-6c02-49dd-8312-cd478a300f0f",
+  "course_slug": "php",
+  "description": "secure input/output, tests, observability, and deployment concerns for arrays & array functions",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "09b92c86-f1a8-4984-a040-efb799a899cd",
+  "module_id": "55c6a385-b584-40c1-9623-8d34ca3a9633",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review strict types, validation, safe output, database boundaries, testing, and authorization.",
+    "id": "3e39bd5d-ebff-4efa-a8d8-20493e314e0b",
+    "questions": [
+      {
+        "explanation": "Typed contracts and validation make PHP behavior easier to review.",
+        "id": "63b716d9-1cc7-4ae7-b1fd-3e58f1dd521e",
+        "options": [
+          "Strict contracts and validated boundaries",
+          "Trusting every request",
+          "Secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports structured data?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Output escaping must match the destination context.",
+        "id": "0a4a6f10-62b6-4a07-baf2-22c08dacaf0e",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: htmlspecialchars is useful when placing untrusted text into HTML.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Prepared statements separate SQL instructions from values.",
+        "id": "ee031b2d-1dc0-4ee7-82d1-1bd5b61042ea",
+        "options": [
+          "Prepared statements",
+          "SQL concatenation",
+          "Ignoring input"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "PHP configuration flags alone are not a sufficient security boundary.",
+        "id": "9f0d8f23-bcd9-437c-8aa1-8095b42445e1",
+        "options": [
+          "Use a strongly isolated sandbox",
+          "Run it in FastAPI",
+          "Disable all validation"
+        ],
+        "position": 4,
+        "prompt": "What should be done before running arbitrary PHP?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Arrays & Array Functions: Security, testing, and operations knowledge check"
+  },
+  "slug": "09-arrays-array-functions-security-testing-and-operations",
+  "syntax_reference_ids": [],
+  "title": "Arrays & Array Functions: Security, testing, and operations",
+  "translation": {
+    "english_available": true,
+    "english_length": 3742,
+    "myanmar_available": true,
+    "myanmar_length": 443
+  }
+}

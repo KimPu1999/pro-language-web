@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\nclass CourseOut(BaseModel):\n    id: int\n    title: str\n\napp = FastAPI()\n\n@app.get(\"/courses/{course_id}\", response_model=CourseOut)\ndef read_course(course_id: int):\n    return {\"id\": course_id, \"title\": \"FastAPI Foundations\"}",
+      "description": "Read-only FastAPI example. Run only in a disposable local Python project; the Academy does not execute student code.",
+      "filename": "app/schemas.py + app/routes/courses.py",
+      "id": "b787c3cb-2ba0-47af-8674-b3d2561c3c83",
+      "language": "python",
+      "lesson_id": "95b9c957-e6a7-4df8-a01e-64c1fcc83d42",
+      "position": 1,
+      "title": "Response Models and API Contracts example"
+    }
+  ],
+  "content_en": "Introduction\nResponse Models and API Contracts introduces output validation, status codes, and safe serialization through a production-minded FastAPI workflow.\n\nLearning objectives\n- Explain output validation, status codes, and safe serialization in your own words.\n- Build a small, typed, testable FastAPI example.\n- Identify validation, authorization, persistence, and security boundaries.\n\nPrerequisites\nComplete Module 1 lesson 6 first.\n\nArchitecture explanation\nClient → ASGI server → FastAPI route → dependencies → validation → service/data boundary → response model\n\nDetailed theory\nA response model documents what clients may rely on and filters accidental fields from output. It is especially important when ORM objects contain internal flags, hashes, ownership ids, or audit metadata. Select the status code deliberately and keep the public contract stable while internal models evolve.\n\nStep-by-step Python example\n1. Create or open the file shown below.\n2. Activate the isolated Python environment.\n3. Run the command or request described in Expected API response.\n4. Change one input and inspect the status code and JSON shape.\n\nFile path\n```text\napp/schemas.py + app/routes/courses.py\n```\n\nCode\n```python\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel\n\nclass CourseOut(BaseModel):\n    id: int\n    title: str\n\napp = FastAPI()\n\n@app.get(\"/courses/{course_id}\", response_model=CourseOut)\ndef read_course(course_id: int):\n    return {\"id\": course_id, \"title\": \"FastAPI Foundations\"}\n```\n\nCommands\nUse `uvicorn app.main:app --reload` only for local development. Never put credentials in examples, request bodies, or source control.\n\nExpected API response\nThe example should return a predictable local response or a structured validation error. Verify the response model and status code rather than trusting a client display.\n\nCode explanation\nThe request enters through an ASGI boundary, FastAPI resolves dependencies and validates declared inputs, application code makes an explicit decision, and the response model controls public serialization.\n\nCommon errors\n- Running uvicorn from the wrong working directory or using the wrong import path.\n- Forgetting to install dependencies in the active virtual environment.\n- Confusing validation with authentication or authorization.\n- Returning ORM objects with private fields through an overly broad response model.\n\nTroubleshooting\nRead the first traceback frame in your code, inspect the method/path/body, verify the import path, and reproduce with a local request. Log structured metadata but redact tokens, passwords, cookies, and personal data.\n\nBest practices\n- Keep route handlers thin and move business rules into services.\n- Validate path, query, body, and headers before database access.\n- Use response models, bounded pagination, typed settings, tests, and explicit errors.\n\nSecurity considerations\nUse parameterized queries, secure password hashing, server-side authorization, rate limits, safe cookies, and generic public errors. Do not execute user code or build an unrestricted URL proxy.\n\nHands-on exercise\nAdd a response model that excludes an internal field, return 404 for a missing course, and write a response-shape test.\n\nQuiz\nresponse_model ၏ အကျိုးကျေးဇူးက ဘာလဲ?\nOptions: Control and document serialized output | Run migrations automatically | Grant admin permissions\n\nMini project\nBuild a small `/api/v1/courses` endpoint with Pydantic input/output models, a dependency for settings, one service boundary, safe errors, and a test plan. Document the folder structure and security checklist.\n\nSummary\nYou can now reason about output validation, status codes, and safe serialization as a typed backend boundary rather than a collection of decorators.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nResponse model သည် client ယုံကြည်အသုံးပြုနိုင်သော output contract ဖြစ်သည်။ ORM object ထဲမှ internal field၊ hash၊ ownership id နှင့် audit metadata များ မထွက်စေရန် အသုံးဝင်သည်။\n\nSafety note\nNever serialize password hashes, tokens, or private ownership fields into a public response.\n",
+  "content_file": "lessons/01-response-models-and-api-contracts.json",
+  "content_mm": "Response Models and API Contracts\n\nResponse model သည် client ယုံကြည်အသုံးပြုနိုင်သော output contract ဖြစ်သည်။ ORM object ထဲမှ internal field၊ hash၊ ownership id နှင့် audit metadata များ မထွက်စေရန် အသုံးဝင်သည်။\n\nလေ့ကျင့်ခန်း\nAdd a response model that excludes an internal field, return 404 for a missing course, and write a response-shape test.",
+  "course_id": "9fa60474-4191-4d2a-8fa7-2bfaf5531682",
+  "course_slug": "fastapi",
+  "description": "output validation, status codes, and safe serialization",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "95b9c957-e6a7-4df8-a01e-64c1fcc83d42",
+  "module_id": "c524745f-fd4b-436b-a6a4-8410b96e6031",
+  "order_index": 7,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the request lifecycle and retry after explaining the validation and authorization boundary.",
+    "id": "1b6d507b-2ceb-4700-8409-1cc4280dee03",
+    "questions": [
+      {
+        "explanation": "Response models make serialization explicit and help prevent accidental data exposure.",
+        "id": "48b3cd18-aa72-47a8-ae84-6278b949caff",
+        "options": [
+          "Control and document serialized output",
+          "Run migrations automatically",
+          "Grant admin permissions"
+        ],
+        "position": 1,
+        "prompt": "response_model ၏ အကျိုးကျေးဇူးက ဘာလဲ?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Examples are displayed as read-only learning content.",
+        "id": "4c085e19-96ce-4b2d-8c9f-3f8033952fe4",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes student FastAPI code on its application host.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Backend boundaries must validate and authorize independently of the browser.",
+        "id": "38fd8f60-4cd8-4c6d-9ca3-49cca4d1f811",
+        "options": [
+          "Validate input and authorize records server-side",
+          "Trust a client owner_id",
+          "Return tracebacks publicly"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a FastAPI endpoint?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Response Models and API Contracts knowledge check"
+  },
+  "slug": "01-response-models-and-api-contracts",
+  "syntax_reference_ids": [],
+  "title": "Response Models and API Contracts",
+  "translation": {
+    "english_available": true,
+    "english_length": 4095,
+    "myanmar_available": true,
+    "myanmar_length": 344
+  }
+}

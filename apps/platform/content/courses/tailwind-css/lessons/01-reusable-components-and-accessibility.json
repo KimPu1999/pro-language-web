@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "function Button({ children }: { children: React.ReactNode }) {\n  return <button className=\"rounded-lg px-4 py-2 focus-visible:ring-2 focus-visible:ring-cyan-300\">{children}</button>;\n}",
+      "description": "Safe Tailwind CSS v4 example; the Academy uses controlled previews and does not execute arbitrary scripts.",
+      "filename": "tsx",
+      "id": "99382a36-87b6-47ed-9d9a-9a36fdbc8130",
+      "language": "tsx",
+      "lesson_id": "944ac009-8ba0-4e92-9526-25c09521a135",
+      "position": 1,
+      "title": "Reusable Components and Accessibility example"
+    },
+    {
+      "code": "Verify semantic structure, responsive widths, focus-visible, contrast, text scaling, dark mode, reduced motion, source scanning, and generated CSS size.",
+      "description": "Safe Tailwind verification checklist.",
+      "filename": "verification.txt",
+      "id": "2a0872bd-4eef-4dc8-8d13-76ab948f5849",
+      "language": "text",
+      "lesson_id": "944ac009-8ba0-4e92-9526-25c09521a135",
+      "position": 2,
+      "title": "Reusable Components and Accessibility verification"
+    }
+  ],
+  "content_en": "Introduction\nReusable Components and Accessibility introduces semantic structure, focus, contrast, and extracting patterns using Tailwind CSS v4 and controlled UI composition.\n\nLearning objectives\n- Explain semantic structure, focus, contrast, and extracting patterns and its HTML/CSS rendering boundary.\n- Build a responsive, accessible interface with known utility classes.\n- Preview changes safely without executing untrusted scripts in the platform context.\n\nPrerequisites\nComplete Module 1 lesson 6 first.\n\nUI architecture diagram\nsemantic HTML -> Tailwind utilities/theme tokens -> controlled build -> responsive browser rendering\n\nDetailed theory\nTailwind does not replace component design or accessibility. Use semantic buttons and headings, visible focus, sufficient contrast, labels for form controls, reduced-motion preferences, and keyboard-friendly interactions. Extract repeated patterns into components with constrained variants rather than giant unreviewable class strings.\n\nTailwind example (tsx; v4)\nfunction Button({ children }: { children: React.ReactNode }) {\n  return <button className=\"rounded-lg px-4 py-2 focus-visible:ring-2 focus-visible:ring-cyan-300\">{children}</button>;\n}\n\nExpected visual result\nThe preview should preserve hierarchy, readable contrast, keyboard focus, content order, and mobile/tablet/desktop behavior. Exact fonts and browser rendering vary.\n\nStep-by-step implementation\n1. Start with semantic HTML and a mobile-first base layout.\n2. Add known Tailwind v4 utilities and CSS-first @theme tokens.\n3. Add responsive, state, dark-mode, and reduced-motion behavior deliberately.\n4. Preview at multiple widths and test keyboard, contrast, text scaling, and empty states.\n5. Keep class generation controlled, review build output, and remove disposable examples.\n\nInteractive visualizer\nUse the Tailwind playground, class explorer, responsive lab, Flex/Grid lab, theme builder, component builder, and guided lab. They use predefined or controlled previews and do not execute arbitrary scripts.\n\nCommon errors\n- Using Tailwind v3 config syntax as if it were v4 CSS-first syntax.\n- Constructing unbounded runtime class names that the source scanner cannot detect.\n- Styling only hover and ignoring keyboard focus or reduced motion.\n- Using color alone to communicate state or omitting semantic HTML.\n\nTroubleshooting\nCheck Tailwind version, source scanning paths, @import/@theme syntax, class spelling, responsive breakpoint, generated CSS, browser width, contrast, and the smallest reproducible component. Reset the controlled preview when state is unclear.\n\nBest practices\n- Prefer stable utilities, semantic components, CSS-first v4 tokens, mobile-first layouts, explicit variants, reusable APIs, accessible focus, and measured CSS output.\n- Label legacy v3 configuration during migration and do not mix versions accidentally.\n\nAccessibility considerations\nUse semantic elements, labels, logical reading order, visible focus-visible states, sufficient contrast, text alternatives, keyboard interaction, and prefers-reduced-motion handling. Tailwind classes do not provide automatic compliance.\n\nHands-on exercise\nAudit a reusable button for semantics, keyboard focus, disabled state, contrast, and reduced-motion behavior.\n\nQuiz\nAccessible Tailwind component တွင် ဘာလိုအပ်သနည်း?\nOptions: Semantic HTML, focus, labels, and contrast | Color alone for state | Hover without keyboard support\nCorrect answer: Semantic HTML, focus, labels, and contrast\nExplanation: Utility styling must be paired with accessible interaction semantics.\n\nMini project\nBuild a responsive course card with a semantic heading, accessible action, Tailwind v4 @theme token, light/dark states, focus-visible ring, and mobile/tablet/desktop preview.\n\nSummary\nYou can now reason about semantic structure, focus, contrast, and extracting patterns with responsive layout, design tokens, accessibility, version boundaries, and safe preview behavior.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nTailwind သည် component design နှင့် accessibility ကိုအစားမထိုးပါ။ Semantic element၊ focus၊ contrast၊ label နှင့် reduced motion ကိုသေချာလုပ်ပါ။\n",
+  "content_file": "lessons/01-reusable-components-and-accessibility.json",
+  "content_mm": "Reusable Components and Accessibility\n\nTailwind သည် component design နှင့် accessibility ကိုအစားမထိုးပါ။ Semantic element၊ focus၊ contrast၊ label နှင့် reduced motion ကိုသေချာလုပ်ပါ။\n\nလေ့ကျင့်ခန်း\nAudit a reusable button for semantics, keyboard focus, disabled state, contrast, and reduced-motion behavior.",
+  "course_id": "995d88f8-391b-433b-bbc4-0b3213db7892",
+  "course_slug": "tailwind-css",
+  "description": "semantic structure, focus, contrast, and extracting patterns",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "944ac009-8ba0-4e92-9526-25c09521a135",
+  "module_id": "7a4393a4-6201-4ca8-aa44-fd500dcaa2be",
+  "order_index": 7,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Tailwind v4 syntax, responsive behavior, accessibility, controlled classes, and preview safety before retrying.",
+    "id": "764b119f-b26b-464e-adf3-7a857c08a9fd",
+    "questions": [
+      {
+        "explanation": "Utility styling must be paired with accessible interaction semantics.",
+        "id": "a8d408b7-34e0-4e48-92f6-4fa5602077ef",
+        "options": [
+          "Semantic HTML, focus, labels, and contrast",
+          "Color alone for state",
+          "Hover without keyboard support"
+        ],
+        "position": 1,
+        "prompt": "Accessible Tailwind component တွင် ဘာလိုအပ်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Keyboard users need visible focus and appropriate semantic interaction.",
+        "id": "8fd19b54-6caf-4e85-b4dc-d9d687e6bc9c",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hover style alone is sufficient keyboard accessibility.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Untrusted markup and scripts must not reach the privileged application context.",
+        "id": "76e7847e-a509-4798-815a-087b07c9330a",
+        "options": [
+          "A controlled isolated renderer",
+          "Privileged platform innerHTML with scripts",
+          "The production dashboard context"
+        ],
+        "position": 3,
+        "prompt": "Where should a student HTML/JS preview run?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "UI releases need reproducible, accessible, maintainable, and measured evidence.",
+        "id": "e7db7ce7-449c-4655-b3ca-92a36d358821",
+        "options": [
+          "Responsive/accessibility checks, stable classes, reviewed tokens, tests, and generated CSS evidence",
+          "Only a hover screenshot",
+          "Unbounded runtime classes"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional Tailwind UI release?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Reusable Components and Accessibility knowledge check"
+  },
+  "slug": "01-reusable-components-and-accessibility",
+  "syntax_reference_ids": [],
+  "title": "Reusable Components and Accessibility",
+  "translation": {
+    "english_available": true,
+    "english_length": 4174,
+    "myanmar_available": true,
+    "myanmar_length": 306
+  }
+}

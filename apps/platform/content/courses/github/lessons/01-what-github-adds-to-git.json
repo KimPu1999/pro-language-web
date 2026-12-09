@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "git remote -v\ngit branch -M main\ngit push -u origin main",
+      "description": "Read-only GitHub example. Use placeholders and an isolated repository; the Academy does not execute commands or modify GitHub.",
+      "filename": "terminal",
+      "id": "7f128f2a-49b7-4979-a24f-73adcbcad389",
+      "language": "bash",
+      "lesson_id": "397479f3-3aed-42c0-bc57-4a2ddc41fc72",
+      "position": 1,
+      "title": "What GitHub Adds to Git example"
+    }
+  ],
+  "content_en": "Introduction\nWhat GitHub Adds to Git introduces remote collaboration, visibility, and review through a safe, review-first GitHub workflow.\n\nLearning objectives\n- Explain remote collaboration, visibility, and review in your own words.\n- Distinguish local Git state from GitHub-hosted state.\n- Identify authentication, permission, secret, and review boundaries.\n\nPrerequisites\nNo GitHub experience is required; basic Git is helpful.\n\nGitHub workflow explanation\nlocal repository -> remote repository -> pull request -> checks/review -> protected merge\n\nDetailed theory\nGit is the local version-control engine; GitHub is a hosted collaboration platform around repositories, pull requests, issues, reviews, permissions, and automation. A remote is a collaboration boundary, not a backup guarantee.\n\nStep-by-step instructions\ngit remote -v\ngit branch -M main\ngit push -u origin main\n\nRepository structure\nproject/\n  .git/\n  .github/workflows/\n  README.md\n  src/\n\nExpected results\nThe exact result depends on account permissions and repository settings. Verify each state in the local repository or GitHub UI.\n\nCommand explanation\nIdentify whether each command changes local files, Git history, a remote repository, or only displays information. Use an isolated practice repository.\n\nCommon errors\n- Using the wrong repository owner or remote URL.\n- Storing a token in a URL, shell history, or workflow file.\n- Opening a pull request from the wrong base branch.\n- Assuming checks replace human review.\n\nTroubleshooting\nStart with git remote -v, git status, branch names, repository visibility, and the authenticated account. Preserve evidence before changing remotes or rewriting history.\n\nBest practices\n- Use protected default branches, focused pull requests, and least-privilege permissions.\n- Review diffs, workflow permissions, and third-party actions before merge.\n- Use credential managers or SSH agents; never commit secrets.\n\nSecurity considerations\nNever expose GitHub tokens, SSH private keys, recovery codes, or production secrets. Do not grant privileged secrets to untrusted pull-request code.\n\nHands-on exercise\nDraw the boundary between a local Git repository and a GitHub remote.\n\nQuiz\nGitHub ၏ အဓိကအခန်းကဏ္ဍက ဘာလဲ?\nOptions: Hosted collaboration around Git repositories | A replacement for local commits | A password vault\nCorrect answer: Hosted collaboration around Git repositories\nExplanation: GitHub adds collaboration around Git.\n\nMini project\nDesign a disposable GitHub collaboration workflow with a README, feature branch, pull request, required check, and protected default branch. Use placeholders only.\n\nSummary\nYou can now reason about remote collaboration, visibility, and review as explicit local, remote, review, and permission state transitions.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nGit သည် local version control ဖြစ်ပြီး GitHub သည် repository၊ pull request၊ issue၊ review၊ permission နှင့် automation တို့ကို ပေါင်းစပ်ထားသော collaboration platform ဖြစ်သည်။\n\nSafety note\nUse placeholders only. The Academy does not connect to GitHub, execute commands, or modify repositories.\n",
+  "content_file": "lessons/01-what-github-adds-to-git.json",
+  "content_mm": "What GitHub Adds to Git\n\nGit သည် local version control ဖြစ်ပြီး GitHub သည် repository၊ pull request၊ issue၊ review၊ permission နှင့် automation တို့ကို ပေါင်းစပ်ထားသော collaboration platform ဖြစ်သည်။\n\nလေ့ကျင့်ခန်း\nDraw the boundary between a local Git repository and a GitHub remote.",
+  "course_id": "cdbf70b7-7ac6-4622-9e4d-3b0fc0e36a35",
+  "course_slug": "github",
+  "description": "remote collaboration, visibility, and review",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "397479f3-3aed-42c0-bc57-4a2ddc41fc72",
+  "module_id": "272ab1c0-219a-405a-89b9-47a6de0539ef",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review local/remote and permission boundaries before retrying.",
+    "id": "1bb40aad-008c-4f7f-9394-9010ea1fc4fe",
+    "questions": [
+      {
+        "explanation": "GitHub adds collaboration around Git.",
+        "id": "150c43a6-815f-42c2-b2a5-8b98dac4f2f0",
+        "options": [
+          "Hosted collaboration around Git repositories",
+          "A replacement for local commits",
+          "A password vault"
+        ],
+        "position": 1,
+        "prompt": "GitHub ၏ အဓိကအခန်းကဏ္ဍက ဘာလဲ?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The examples and simulator are read-only and in-memory.",
+        "id": "3e40a385-0c8c-475a-9c19-003a584ea282",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes arbitrary GitHub commands or changes repositories.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Review, protected branches, and scoped credentials reduce risk.",
+        "id": "4987874b-21c6-41a7-8b61-6a638bbafd1d",
+        "options": [
+          "Use least privilege and review changes before merge",
+          "Commit access tokens to YAML",
+          "Give every workflow admin permissions"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a GitHub workflow?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "What GitHub Adds to Git knowledge check"
+  },
+  "slug": "01-what-github-adds-to-git",
+  "syntax_reference_ids": [],
+  "title": "What GitHub Adds to Git",
+  "translation": {
+    "english_available": true,
+    "english_length": 3137,
+    "myanmar_available": true,
+    "myanmar_length": 283
+  }
+}

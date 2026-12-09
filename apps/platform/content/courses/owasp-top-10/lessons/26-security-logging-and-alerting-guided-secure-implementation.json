@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "logger.warning('authorization_denied', extra={'request_id': request_id, 'user_id': safe_id, 'secret': '[redacted]'})",
+      "description": "Defensive, authorized security example using synthetic data and placeholders.",
+      "filename": "security_event.py",
+      "id": "c34f117b-e6e2-413a-8d81-bcfc94f8fea3",
+      "language": "python",
+      "lesson_id": "06c1bb78-65f6-49e8-98e3-793372e6a291",
+      "position": 1,
+      "title": "Security Logging and Alerting: Guided secure implementation — python example"
+    },
+    {
+      "code": "Confirm scope, authorization, synthetic data, redacted evidence, remediation, retest, owner, and recovery.",
+      "description": "Defensive, authorized security example using synthetic data and placeholders.",
+      "filename": "evidence-checklist.txt",
+      "id": "6664e3f0-dcc2-49cd-aaa9-c63b33014525",
+      "language": "text",
+      "lesson_id": "06c1bb78-65f6-49e8-98e3-793372e6a291",
+      "position": 2,
+      "title": "Security Logging and Alerting: Guided secure implementation — text example"
+    }
+  ],
+  "content_en": "# Security Logging and Alerting: Guided secure implementation\n\n## Introduction\nThis lesson covers a safe implementation and regression-test workflow for security logging and alerting within an authorized defensive learning scope.\n\n## Learning objectives\n- Identify assets, actors, entry points, trust boundaries, root cause, impact, and controls.\n- Implement or review a server-side defense with safe errors and regression evidence.\n- Separate confirmed evidence from assumptions and document residual risk and recovery.\n\n## Scope and official reference\nUse OWASP Top 10:2025 as an awareness reference: https://top10.owasp.org/2025/ . Compare historical category names carefully and apply the category to the application's actual context. Test only systems you own or have explicit permission to assess.\n\n## Detailed theory\nSecurity work connects an asset and abuse case to a control, telemetry, owner, and recovery path. Browser controls are user-controlled hints; the server must validate input, derive identity, authorize the action and resource, protect secrets, and return a safe response. A scanner finding is a lead that needs confirmation, impact analysis, remediation, and retesting.\n\n## Threat model\nasset -> actor/abuse case -> entry point -> trust boundary -> control -> evidence -> response/recovery\n\n## Defensive example\n```python\nlogger.warning('authorization_denied', extra={'request_id': request_id, 'user_id': safe_id, 'secret': '[redacted]'})\n```\n\n## Step-by-step secure workflow\n1. Confirm system, data, test window, contact, and authorization scope.\n2. Use synthetic data and reproduce only in an isolated approved environment.\n3. Validate inputs, enforce server-side authorization, and apply least privilege.\n4. Record redacted evidence, status codes, logs, dependency versions, and affected scope.\n5. Fix the root cause, add a regression test, retest, and document residual risk and rollback.\n\n## Root cause, risk, and impact\nDescribe the design or implementation decision that permits the weakness. Assess likelihood, exposure, and impact such as unauthorized access, integrity loss, privacy harm, availability impact, or recovery cost. Avoid claiming severity without evidence and context.\n\n## Detection and remediation\nUse focused security tests, structured redacted events, dependency and configuration checks, code review, alert thresholds, and recovery drills. Keep credentials and exploit payloads out of logs, examples, and reports. Remediation must be verified on the server boundary and related endpoints.\n\n## Common mistakes\n- Treating a hidden UI button, CORS setting, or client validation as authorization.\n- Testing public or third-party systems without written permission.\n- Collecting real credentials or personal data in a lab.\n- Publishing unverified findings or exploit details without responsible disclosure.\n- Assuming a clean scanner result proves the application is secure.\n\n## Practical exercise\nCreate a defensive review for security logging and alerting using an approved synthetic target. Record asset, abuse case, trust boundary, root cause, impact, server-side control, test case, redacted evidence, owner, residual risk, and recovery step.\n\n## Mini project\nReview a local course API and produce a remediation report with authorization tests, input validation tests, secure configuration checks, dependency evidence, logging and alerting rules, and a retest result. Do not connect private production data.\n\n## Security ethics and safety\nThe Academy does not scan live targets, collect credentials, execute arbitrary code, or provide an unrestricted attack proxy. Stop when authorization or scope is unclear and use responsible disclosure for confirmed issues.\n\n## Summary\nYou can now analyze security logging and alerting through root cause, risk, impact, prevention, detection, remediation, and recovery evidence.\n",
+  "content_file": "lessons/26-security-logging-and-alerting-guided-secure-implementation.json",
+  "content_mm": "Security Logging and Alerting: Guided secure implementation\n\nဤသင်ခန်းစာတွင် Security Logging and Alerting အတွက် a safe implementation and regression-test workflow for ကို defensive security scope ဖြင့် လေ့လာမည်။ Asset၊ abuse case၊ trust boundary၊ root cause၊ impact၊ server-side control၊ evidence နှင့် recovery ကို ချိတ်ဆက်စဉ်းစားပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nခွင့်ပြုချက်ရှိသော synthetic target ကိုသာ အသုံးပြုပြီး remediation report တစ်ခုရေးပါ။ Authorization test၊ input validation၊ redacted evidence နှင့် retest result ထည့်ပါ။\n\nAcademy သည် live target များကို scan မလုပ်ပါ၊ credential မစုဆောင်းပါ၊ arbitrary code မ execute လုပ်ပါ။",
+  "course_id": "a31de619-f918-44f5-b50a-70a8a33d0468",
+  "course_slug": "owasp-top-10",
+  "description": "a safe implementation and regression-test workflow for security logging and alerting",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "06c1bb78-65f6-49e8-98e3-793372e6a291",
+  "module_id": "ce2fbf6a-f5a4-4813-9820-d83574547ffa",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review scope, trust boundaries, server-side controls, evidence, remediation, and responsible disclosure.",
+    "id": "03ac7e66-50d7-4d27-8a87-7386434251ba",
+    "questions": [
+      {
+        "explanation": "Defensive security work starts with scope and safety boundaries.",
+        "id": "5e4c0d48-6720-4a0c-b8f3-3b82d6418a57",
+        "options": [
+          "Authorized scope, assets, assumptions, evidence, and recovery",
+          "A production credential",
+          "An unknown public target"
+        ],
+        "position": 1,
+        "prompt": "What should be defined before testing security logging and alerting?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authorization must be enforced server-side for the action and resource.",
+        "id": "cbb19d39-a4cd-45b1-8e62-727238048dec",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden client button is sufficient authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "A finding needs evidence, remediation, verification, and responsible handling.",
+        "id": "ea7e4f30-3ae7-4db3-9ddb-26079432b91a",
+        "options": [
+          "Confirm evidence, fix the root cause, add a regression test, and retest",
+          "Publish an unverified exploit immediately",
+          "Collect real user passwords"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves a security finding?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Logs should support investigation without creating a new data leak.",
+        "id": "b99cef49-0bc0-4c9e-beaa-c90ffa67feb4",
+        "options": [
+          "Passwords, tokens, secrets, and unnecessary personal data",
+          "Redacted request IDs",
+          "Event category and timestamp"
+        ],
+        "position": 4,
+        "prompt": "What data should security logs avoid exposing?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Security Logging and Alerting: Guided secure implementation knowledge check"
+  },
+  "slug": "26-security-logging-and-alerting-guided-secure-implementation",
+  "syntax_reference_ids": [],
+  "title": "Security Logging and Alerting: Guided secure implementation",
+  "translation": {
+    "english_available": true,
+    "english_length": 3867,
+    "myanmar_available": true,
+    "myanmar_length": 629
+  }
+}

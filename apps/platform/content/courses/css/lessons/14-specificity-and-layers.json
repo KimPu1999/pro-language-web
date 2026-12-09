@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "<p class=\"note\">Specificity is measurable.</p>",
+      "description": "The semantic markup rendered by the CSS preview.",
+      "filename": "index.html",
+      "id": "7f4a2ef8-3c02-44dc-885e-ac40eeef2442",
+      "language": "html",
+      "lesson_id": "2ed99079-87b3-477b-910d-4b33c06e1990",
+      "position": 1,
+      "title": "Specificity and Layers — HTML structure"
+    },
+    {
+      "code": "@layer base, components;\n@layer components { .note { color: #264de4; } }",
+      "description": "The stylesheet applied inside the CSS preview.",
+      "filename": "styles.css",
+      "id": "712c15e6-4081-4614-87e8-b01b00ea3b42",
+      "language": "css",
+      "lesson_id": "2ed99079-87b3-477b-910d-4b33c06e1990",
+      "position": 2,
+      "title": "Specificity and Layers — CSS stylesheet"
+    }
+  ],
+  "content_en": "Introduction\nSpecificity and Layers introduces predictable cascade control through a small, inspectable component.\n\nLearning objectives\n- Explain predictable cascade control in your own words.\n- Write readable CSS using modern, maintainable patterns.\n- Preview the result and check keyboard accessibility.\n\nPrerequisites\nComplete the earlier lessons in Module 13.\n\nDetailed theory\nThis lesson explains predictable cascade control and shows how it supports a clear, resilient interface. CSS rules are matched against the HTML document tree. The browser resolves the cascade, computes values, and paints the result. Prefer semantic HTML, external stylesheets, logical properties, and progressive enhancement.\n\nCSS syntax\nUse the relevant CSS feature deliberately: predictable cascade control.\n\nHTML example\n```html\n<p class=\"note\">Specificity is measurable.</p>\n```\n\nCSS example\n```css\n@layer base, components;\n@layer components { .note { color: #264de4; } }\n```\n\nBrowser preview\nThe CSS playground renders the HTML and CSS inside a sandboxed iframe. Scripts are disabled and the preview cannot access the parent application.\n\nLine-by-line explanation\nThe HTML supplies the content and class hooks. The selector identifies the intended element. Each declaration names one property and value; the browser applies the winning declarations after resolving the cascade. Layout and spacing should be tested at more than one viewport width.\n\nVisual explanation\nHTML document → selector matching → cascade and inheritance → computed style → layout → paint. Use developer tools to inspect each stage rather than guessing.\n\nCommon mistakes\n- Writing a selector that does not match the intended element.\n- Using fixed pixels everywhere instead of scalable units and constraints.\n- Removing focus outlines or relying on hover for an essential action.\n- Creating animation without a reduced-motion alternative.\n\nBest practices\nUse semantic HTML, keep selectors focused, prefer class and component-level styles, use custom properties for repeated tokens, use logical properties for international layouts, and test keyboard navigation and contrast.\n\nPractice exercises\n- Easy: reproduce the example and change one property.\n- Medium: add a second component state and explain the cascade.\n- Challenge: make the component responsive and add a visible focus state.\nHints: inspect the matched rules first; change one declaration at a time.\nGuided solution: start with semantic HTML, add the smallest selector, preview at narrow and wide widths, then add the accessibility check.\n\nSummary\nYou can now explain predictable cascade control, write the matching CSS, preview it safely, and evaluate its responsive and accessible behavior.\n\nNext lesson\nContinue with the next lesson.\n\nMyanmar explanation\nဒီ lesson တွင် CSS feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။\n",
+  "content_file": "lessons/14-specificity-and-layers.json",
+  "content_mm": "Specificity and Layers ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nဒီ lesson တွင် CSS feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။",
+  "course_id": "322df06b-1cb9-4fae-b430-639cc1de6b23",
+  "course_slug": "css",
+  "description": "This lesson explains predictable cascade control and shows how it supports a clear, resilient interface.",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "2ed99079-87b3-477b-910d-4b33c06e1990",
+  "module_id": "2e74ed20-708e-48ae-bfee-c561065cbeca",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanations and retry after studying missed concepts.",
+    "id": "cc9dea0a-aa34-46a1-add7-01ffb680f959",
+    "questions": [
+      {
+        "explanation": "CSS is easier to maintain when its rules and layout choices have a clear purpose.",
+        "id": "d6ec3469-4e2a-4295-8158-89064db743dc",
+        "options": [
+          "Use predictable cascade control intentionally",
+          "Put every style inline",
+          "Ignore the cascade"
+        ],
+        "position": 1,
+        "prompt": "What is the main CSS idea in Specificity and Layers?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Visible focus is an important accessibility requirement.",
+        "id": "0c9ea530-7704-41e9-b75b-fac4cb2ba4ff",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a keyboard user should be able to see focus on interactive controls.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Semantic structure and focused rules support maintainability and accessibility.",
+        "id": "1657dde2-56ec-43f7-9663-6ff8c132146e",
+        "options": [
+          "Use semantic HTML and focused CSS selectors",
+          "Remove focus outlines",
+          "Use fixed widths for every device"
+        ],
+        "position": 3,
+        "prompt": "Which pattern is recommended?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Users can request reduced motion, so non-essential motion should have a safe alternative.",
+        "id": "1e5871f1-9017-4697-b4bf-9957ec5e63e0",
+        "options": [
+          "Animations and transitions",
+          "Text content",
+          "HTML headings"
+        ],
+        "position": 4,
+        "prompt": "Which feature should respect reduced motion?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Specificity and Layers knowledge check"
+  },
+  "slug": "14-specificity-and-layers",
+  "syntax_reference_ids": [],
+  "title": "Specificity and Layers",
+  "translation": {
+    "english_available": true,
+    "english_length": 2853,
+    "myanmar_available": true,
+    "myanmar_length": 143
+  }
+}

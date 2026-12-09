@@ -1,0 +1,89 @@
+{
+  "code_examples": [
+    {
+      "code": "echo 'Example only: source -> test -> build -> deploy -> verify'",
+      "description": "Read-only configuration example. The platform never executes learner workflow or shell content.",
+      "filename": "workflow.yml",
+      "id": "016ee941-dcb2-4fdf-9228-0619e473895b",
+      "language": "yaml",
+      "lesson_id": "f2f12747-f125-4dd1-9d8b-dcaae80ff35d",
+      "position": 1,
+      "title": "What Is CI/CD? — workflow example"
+    }
+  ],
+  "content_en": "Introduction\nWhat Is CI/CD? introduces continuous integration, continuous delivery, and repeatable feedback through a theory-first, read-only workflow. CodeMaster Academy displays configuration examples but never executes learner YAML, Bash, Docker, Kubernetes, Terraform, or cloud commands.\n\nLearning objectives\n- Explain continuous integration, continuous delivery, and repeatable feedback and its role in a delivery system.\n- Identify inputs, outputs, dependencies, failure behavior, and evidence.\n- Apply least privilege, secret protection, and rollback thinking.\n\nPrerequisites\nBasic programming and Git concepts.\n\nPipeline diagram\nsource -> lint -> test -> build -> security scan -> package -> publish -> staging -> approval -> production -> verify -> rollback\n\nTheory\nCI integrates small changes frequently and runs automated checks. Continuous delivery keeps a releasable artifact ready; continuous deployment additionally releases automatically under approved policy. DevOps is a collaboration and systems practice, not a tool brand. Measure feedback time, failure recovery, and change risk.\n\nYAML or script example\n```yaml\necho 'Example only: source -> test -> build -> deploy -> verify'\n```\nThis is a read-only example. Pin third-party actions to reviewed immutable references for production, and do not place secrets in source control.\n\nLine-by-line explanation\n- The trigger or input starts a bounded workflow.\n- Each job should have a clear dependency and least-privilege permission.\n- Outputs should be traceable artifacts or reviewable logs.\n- A failure must stop or route to an explicit recovery path.\n\nCLI commands\nUse local documentation and a disposable repository for commands. The platform does not execute untrusted scripts or contact external services.\n\nExpected logs/output\nExample only: a successful check reports its status and an artifact identifier; a failed check reports the stage and exit code. No displayed output is live.\n\nHands-on lab\nModel continuous integration, continuous delivery, and repeatable feedback using a local README and a simulated pipeline. Record the trigger, stage dependencies, artifact, approval gate, verification signal, and rollback action.\n\nVerification steps\n1. Confirm the workflow is syntactically valid with the relevant official tool locally.\n2. Check permissions and secret references.\n3. Trace one success and one failure path.\n4. Confirm the cleanup and rollback procedure.\n\nTroubleshooting\nRead the first failing stage, preserve logs, verify the working directory and dependency versions, then reproduce locally. Retry only idempotent steps; do not hide a failure with `|| true`.\n\nSecurity considerations\nUse least-privilege runner permissions, OIDC or short-lived credentials, protected environments, pinned dependencies, secret scanning, and redacted logs. Untrusted pull requests must not access privileged secrets.\n\nCost considerations\nHosted runners, artifact storage, registries, cloud services, and observability can incur charges. Review quotas, retention, concurrency, and cloud pricing before enabling a real pipeline.\n\nCleanup instructions\nThis lesson creates no external resource. Remove local containers, temporary artifacts, test credentials, and disposable branches after practice. Never delete shared production resources from a learning exercise.\n\nCommon mistakes\n- Treating a green unit test as proof of production readiness.\n- Giving every job administrator permissions.\n- Running untrusted pull-request code with deployment secrets.\n- Retrying non-idempotent deployment steps without review.\n\nBest practices\nKeep workflows small, observable, reproducible, reviewable, and reversible. Document ownership, artifact provenance, approval policy, and rollback signals.\n\nPractice exercises\n- Easy: label each pipeline stage and its output.\n- Medium: repair a workflow with an excessive permission and missing test dependency.\n- Challenge: design parallel test jobs followed by one protected deployment gate.\n\nQuiz\n1. What should protect production deployment? A policy-based approval and verification gate.\n2. True or false: pipeline simulation is an actual provider run. False.\n3. What should never be committed? Credentials and long-lived secrets.\n\nMini project\nCreate a local pipeline decision record for What Is CI/CD? with a diagram, sample configuration, security controls, cost risks, and rollback procedure.\n\nSummary\nYou can now reason about continuous integration, continuous delivery, and repeatable feedback as a verifiable delivery system instead of a collection of commands.\n\nNext lesson\nContinue to the next CI/CD foundation.",
+  "content_file": "lessons/01-what-is-ci-cd.json",
+  "content_mm": "What Is CI/CD? ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nCI/CD သည် code change များကို အမြန်စစ်ဆေးပြီး repeatable artifact အဖြစ် ထုတ်လုပ်သည့် workflow ဖြစ်သည်။\n\nPlatform သည် YAML သို့မဟုတ် shell command များကို မ run ပါ။",
+  "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+  "course_slug": "ci-cd",
+  "description": "CI integrates small changes frequently and runs automated checks. Continuous delivery keeps a releasable artifact ready; continuous deployment additionally releases automatically under approved policy. DevOps is a collaboration and systems practice, not a tool brand. Measure feedback time, failure recovery, and change risk.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "f2f12747-f125-4dd1-9d8b-dcaae80ff35d",
+  "module_id": "33bd9e8e-b82b-4eac-829c-69be53bc873a",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review stage contracts, identity, secrets, evidence, cost, and rollback.",
+    "id": "e43b7660-8997-4221-89e1-f621b9be159a",
+    "questions": [
+      {
+        "explanation": "A stage needs a contract and evidence that can be inspected.",
+        "id": "2470365e-9b3b-4c51-aef2-2f9be5c59dbd",
+        "options": [
+          "Explicit input, output, and evidence",
+          "Only a green icon",
+          "A shared root credential"
+        ],
+        "position": 1,
+        "prompt": "What makes a continuous integration, continuous delivery, and repeatable feedback stage reviewable?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The simulator models deterministic state transitions only.",
+        "id": "5ebe2368-c7fe-405c-b548-8b3a638efacf",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a simulated pipeline is an actual provider run.",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Short-lived access reduces exposure and supports auditable trust.",
+        "id": "d59b67b3-08ac-4a5c-9947-5ac3901e82b6",
+        "options": [
+          "Short-lived identity or OIDC",
+          "A key committed to YAML",
+          "A shared root password"
+        ],
+        "position": 3,
+        "prompt": "Which credential pattern is preferred for cloud delivery?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Failure handling must be explicit and proportionate.",
+        "id": "4ee5912b-5e80-4b8c-a06a-337a46a25187",
+        "options": [
+          "A tested rollback or recovery path",
+          "An ignored error",
+          "An automatic destructive retry"
+        ],
+        "position": 4,
+        "prompt": "What should a failed deployment have?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "What Is CI/CD? knowledge check"
+  },
+  "slug": "01-what-is-ci-cd",
+  "syntax_reference_ids": [],
+  "title": "What Is CI/CD?",
+  "translation": {
+    "english_available": true,
+    "english_length": 4621,
+    "myanmar_available": true,
+    "myanmar_length": 224
+  }
+}

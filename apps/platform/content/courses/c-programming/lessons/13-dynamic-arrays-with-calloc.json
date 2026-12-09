@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    size_t length = 3;\n    int *values = calloc(length, sizeof *values);\n    if (values == NULL) return 1;\n    values[1] = 5;\n    printf(\"%d %d %d\\n\", values[0], values[1], values[2]);\n    free(values);\n    return 0;\n}",
+      "description": "Expected output:\n0 5 0\n\nLine-by-line explanation:\ncalloc initializes all three ints to zero before values[1] is changed.",
+      "filename": "main.c",
+      "id": "202a96f2-058f-4001-8fa1-c2ed93a1998f",
+      "language": "c",
+      "lesson_id": "19fa447f-057b-49f5-9974-2855258d9b99",
+      "position": 1,
+      "title": "Dynamic Arrays with calloc — complete example"
+    }
+  ],
+  "content_en": "Introduction\ncalloc allocates space for multiple elements and initializes the bytes to zero. Compute the element count and size separately, check for overflow in production-sized inputs, and keep the length next to the pointer because the pointer alone does not know the array length.\n\nLearning objectives\n- Explain dynamic arrays with calloc using correct C terminology.\n- Read, modify, compile, and test a complete portable C11 program.\n- Predict output and identify a boundary or failure case.\n\nPrerequisites\nComplete the earlier lessons in Module 13 and use a compiler with -std=c11 -Wall -Wextra -Wpedantic.\n\nDetailed theory and syntax\ncalloc allocates space for multiple elements and initializes the bytes to zero. Compute the element count and size separately, check for overflow in production-sized inputs, and keep the length next to the pointer because the pointer alone does not know the array length.\n\nThe syntax in this lesson is shown by the complete program below. Prefer explicit names, checked return values, bounded storage, and one responsibility per function.\n\nComplete C example\n```c\n#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    size_t length = 3;\n    int *values = calloc(length, sizeof *values);\n    if (values == NULL) return 1;\n    values[1] = 5;\n    printf(\"%d %d %d\\n\", values[0], values[1], values[2]);\n    free(values);\n    return 0;\n}\n```\n\nExpected output\n```text\n0 5 0\n```\n\nLine-by-line explanation\ncalloc initializes all three ints to zero before values[1] is changed. The include lines declare the standard operations used by the example; main controls execution; each statement has a deliberate role; and return 0 reports success.\n\nCommon beginner mistakes\n- Ignoring compiler warnings or changing many lines before retesting.\n- Using an object outside its lifetime or outside an array's valid bounds.\n- Assuming input, allocation, or file operations cannot fail.\n- Copying an example without explaining its assumptions and expected output.\n\nPractice exercises\n1. Re-type and compile the example, then change one input or constant and predict the new output.\n2. Explain the boundary or failure case implied by dynamic arrays with calloc and write a test for it.\n3. Add one clear comment explaining why the program is safe and rerun the strict compiler command.\n\nMyanmar explanation\ncalloc သည် element အများအပြားအတွက် storage ချထားပြီး byte များကို zero initialize လုပ်သည်။ Length ကို pointer နှင့်အတူ သိမ်းထားပါ။\n\nSummary\nYou practiced dynamic arrays with calloc with a complete C example, expected output, testing guidance, and a safety-focused explanation.\n\nNext lesson\nrealloc and Resource Cleanup\n",
+  "content_file": "lessons/13-dynamic-arrays-with-calloc.json",
+  "content_mm": "calloc သည် element အများအပြားအတွက် storage ချထားပြီး byte များကို zero initialize လုပ်သည်။ Length ကို pointer နှင့်အတူ သိမ်းထားပါ။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "calloc allocates space for multiple elements and initializes the bytes to zero. Compute the element count and size separately, check for overflow in production-sized inputs, and keep the length next to the pointer because the pointer alone ",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "19fa447f-057b-49f5-9974-2855258d9b99",
+  "module_id": "633d39b9-197a-4433-bc36-02db4c37645a",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the answer explanations and compile the example again before retrying.",
+    "id": "c1defdb7-3416-4047-bb32-177589401225",
+    "questions": [
+      {
+        "explanation": "allocating a zero-initialized array is the focus of this lesson.",
+        "id": "bfd11d96-4607-4fdf-be85-d8ee0680d61b",
+        "options": [
+          "allocating a zero-initialized array",
+          "Treating a pointer as if it stores length",
+          "Ignoring program output"
+        ],
+        "position": 1,
+        "prompt": "Which idea is central to dynamic arrays with calloc?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is shown before the program runs so it can be checked after compilation.",
+        "id": "c4acd4ab-b109-4c4f-8d48-24527de1aa23",
+        "options": [
+          "0 5 0",
+          "No output",
+          "A compiler command"
+        ],
+        "position": 2,
+        "prompt": "What does this lesson's example print?",
+        "question_type": "code_output"
+      },
+      {
+        "explanation": "Warnings provide useful feedback while learning and maintaining C code.",
+        "id": "477d9050-f55b-4520-8fa6-82b9ca1fe792",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: The example should be compiled with warnings enabled.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Module 13 review: Dynamic Arrays with calloc"
+  },
+  "slug": "13-dynamic-arrays-with-calloc",
+  "syntax_reference_ids": [],
+  "title": "Dynamic Arrays with calloc",
+  "translation": {
+    "english_available": true,
+    "english_length": 2651,
+    "myanmar_available": true,
+    "myanmar_length": 130
+  }
+}

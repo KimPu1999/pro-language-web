@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Result:\n    value: str\n\nprint(Result('safe Python example'))",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "main.py",
+      "id": "9d31e657-de31-44d4-a4b7-754e1645e39e",
+      "language": "python",
+      "lesson_id": "de322dd1-4f5f-49ec-b696-32ed8dc7e308",
+      "position": 1,
+      "title": "Comparisons and Boolean Logic — python example"
+    },
+    {
+      "code": "Verify inputs, return types, normal and error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "verification.txt",
+      "id": "222d4ac4-59c2-4747-b2d3-a69a8128bd3d",
+      "language": "text",
+      "lesson_id": "de322dd1-4f5f-49ec-b696-32ed8dc7e308",
+      "position": 2,
+      "title": "Comparisons and Boolean Logic — text example"
+    },
+    {
+      "code": "Verify inputs, output, error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python verification checklist with synthetic data.",
+      "filename": "verification.txt",
+      "id": "d7de755f-b0eb-4a73-91f6-f2c70edc0f22",
+      "language": "text",
+      "lesson_id": "de322dd1-4f5f-49ec-b696-32ed8dc7e308",
+      "position": 2,
+      "title": "Comparisons and Boolean Logic verification"
+    }
+  ],
+  "content_en": "Introduction\nComparisons and Boolean Logic introduces truth values through a deterministic Modern Python 3 example.\n\nLearning objectives\n- Explain truth values in your own words.\n- Write readable Python and predict its behavior.\n- Validate inputs and identify the correct failure boundary.\n\nPrerequisites\nComplete the earlier lessons in Module 4.\n\nDetailed theory\nThis lesson explains truth values and shows how it supports a reliable Python program. Python's standard library provides strong building blocks, but production code still needs explicit validation, tests, dependency control, and secure handling of files, network data, and credentials.\n\nPython syntax\nUse the Python feature deliberately: truth values.\n\nCode example\n```python\ncan_start = age >= 13 and accepted\nprint(can_start)\n```\n\nExpected output\nRun the example locally with Python 3. The example is deterministic where it prints output; filesystem, network, and browser examples require the matching local environment and should be reviewed before execution.\n\nLine-by-line explanation\nThe imports provide only the APIs used by the example. The declarations establish input or state, the central expression performs one focused operation, and the final statement exposes a result. Read the traceback from the exception type to the source line when behavior differs.\n\nCommon mistakes\n- Mixing tabs and spaces or using a variable before assigning it.\n- Mutating shared data unexpectedly or assuming input has the correct type.\n- Catching every exception and hiding the real failure.\n- Opening files, building SQL, or calling APIs without safe boundaries.\n\nBest practices\nUse four-space indentation, type hints where helpful, context managers for resources, parameterized SQL, explicit exception handling, environment-based configuration, tests, and small functions. Never put private credentials in source code.\n\nPractice exercises\n- Easy: reproduce the example and change one input.\n- Medium: validate a bad input and return a useful error.\n- Challenge: refactor the behavior into a tested function with a type hint.\nHints: identify inputs, transformations, outputs, and failure cases first.\nGuided solution: implement the smallest valid function, test the normal path, test an invalid path, then connect it to files or services.\n\nSummary\nYou can now explain truth values, write modern Python, predict output, and choose safer boundaries for real programs.\n\nNext lesson\nContinue with the next lesson.\n\nMyanmar explanation\nဒီ lesson တွင် Python feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။\n",
+  "content_file": "lessons/05-comparisons-and-boolean-logic.json",
+  "content_mm": "Comparisons and Boolean Logic ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nဒီ lesson တွင် Python feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။",
+  "course_id": "53caa9ca-7dbb-41b0-baeb-0741012cd77a",
+  "course_slug": "python",
+  "description": "a readable implementation with validation and tests for operators & expressions",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "de322dd1-4f5f-49ec-b696-32ed8dc7e308",
+  "module_id": "3ff14bae-f683-45a2-bf63-c373dba8f22c",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanations and retry after studying missed concepts.",
+    "id": "b2296a36-4dbc-463a-ad3d-e826028cce31",
+    "questions": [
+      {
+        "explanation": "Clear boundaries and validation make Python programs easier to test and maintain.",
+        "id": "8495f7b9-2aa0-4327-94f2-7e5f6172dd05",
+        "options": [
+          "Use explicit validation and readable Python",
+          "Catch every error silently",
+          "Put secrets in source code"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports Operators & Expressions?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Indentation defines blocks in Python.",
+        "id": "4e2c3392-aed0-4902-ba04-2987ce711f5b",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: indentation is part of Python syntax.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Parameterized queries keep values separate from SQL instructions.",
+        "id": "98407c9a-7a79-423c-a9db-9e8657acbaf1",
+        "options": [
+          "Use parameterized queries",
+          "Build SQL with string concatenation",
+          "Trust every input"
+        ],
+        "position": 3,
+        "prompt": "Which pattern is recommended for database values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Explicit error handling gives users and maintainers useful information.",
+        "id": "d890e640-e87f-4546-aac6-b3f0f9f21290",
+        "options": [
+          "Handle them explicitly",
+          "Hide every exception",
+          "Ignore the traceback"
+        ],
+        "position": 4,
+        "prompt": "What should a reliable program do with expected failures?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Comparisons and Boolean Logic knowledge check"
+  },
+  "slug": "05-comparisons-and-boolean-logic",
+  "syntax_reference_ids": [],
+  "title": "Comparisons and Boolean Logic",
+  "translation": {
+    "english_available": true,
+    "english_length": 2567,
+    "myanmar_available": true,
+    "myanmar_length": 153
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "numbers := []int{1, 2, 3}\nnumbers = append(numbers, 4)\nfor index, value := range numbers {\n\tfmt.Println(index, value)\n}",
+      "description": "Read-only Go example. Run locally in an isolated workspace; the Academy does not execute code on its host.",
+      "filename": "go",
+      "id": "05834c07-22a4-44cf-a331-f1d9ca4a3232",
+      "language": "go",
+      "lesson_id": "be6db6b6-afd9-409f-8a25-ed6b36b03574",
+      "position": 1,
+      "title": "Arrays, Slices, and Safe Mutation example"
+    }
+  ],
+  "content_en": "Introduction\nArrays, Slices, and Safe Mutation introduces fixed arrays, dynamic slices, length, and capacity through small, runnable Go examples.\n\nLearning objectives\n- Explain fixed arrays, dynamic slices, length, and capacity in your own words.\n- Predict the result before running the example.\n- Identify input, dependency, build, and security boundaries.\n\nPrerequisites\nComplete Module 1 lesson 6 first.\n\nGo architecture explanation\nsource files -> package -> module -> compiler/toolchain -> executable or test\n\nDetailed theory\nArrays have fixed length; slices provide a view over an array with length and capacity. append may allocate a new backing array, so code should not rely on hidden aliasing. Validate indexes and avoid exposing mutable internal slices without a contract.\n\nStep-by-step code and commands\nnumbers := []int{1, 2, 3}\nnumbers = append(numbers, 4)\nfor index, value := range numbers {\n\tfmt.Println(index, value)\n}\n\nFile paths and folder structure\nproject/\n  go.mod\n  main.go\n  internal/\n  tests/\n\nExpected output\nExact output depends on the Go version and local files. Verify the state with the relevant Go command instead of copying unverified output.\n\nCode explanation\nRead each declaration and command, identify its package and scope, then explain how data moves through the program. Keep examples in an isolated workspace.\n\nCommon errors\n- Running commands outside the module root.\n- Mixing package names in one directory.\n- Ignoring returned errors or using an unsafe type conversion.\n- Assuming a successful build proves runtime correctness.\n\nTroubleshooting\nCheck go version, go env, go mod tidy output, package names, compiler errors, and the smallest failing test. Preserve the error context before changing multiple files.\n\nBest practices\n- Format with gofmt, test with go test, inspect dependencies, and keep functions focused.\n- Validate external input and return explicit errors.\n- Keep secrets out of source, examples, logs, and committed configuration.\n\nSecurity considerations\nDo not hardcode credentials, execute untrusted code, or expose filesystem paths in an API response. Use least-privilege configuration and review dependencies.\n\nHands-on exercise\nCompare an array and slice API and explain what append can change.\n\nQuiz\nSlice တွင် ဘာကို သတိထားရမည်နည်း?\nOptions: Length, capacity, and backing-array aliasing | Only CSS styles | Remote Git credentials\nCorrect answer: Length, capacity, and backing-array aliasing\nExplanation: Slice operations can share or reallocate backing storage.\n\nMini project\nCreate a small isolated Go package with a README, one focused function, a test, and a clean gofmt/go test workflow. Use placeholder data only.\n\nSummary\nYou can now reason about fixed arrays, dynamic slices, length, and capacity as a typed, testable Go program state transition.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nArray သည် fixed length ဖြစ်ပြီး slice သည် array ပေါ်ရှိ dynamic view ဖြစ်သည်။ append သည် backing array အသစ်ဖန်တီးနိုင်သောကြောင့် aliasing ကို သတိထားပါ။\n\nSafety note\nThe Academy displays Go examples and does not execute untrusted code on its application host.\n",
+  "content_file": "lessons/01-arrays-slices-and-safe-mutation.json",
+  "content_mm": "Arrays, Slices, and Safe Mutation\n\nArray သည် fixed length ဖြစ်ပြီး slice သည် array ပေါ်ရှိ dynamic view ဖြစ်သည်။ append သည် backing array အသစ်ဖန်တီးနိုင်သောကြောင့် aliasing ကို သတိထားပါ။\n\nလေ့ကျင့်ခန်း\nCompare an array and slice API and explain what append can change.",
+  "course_id": "42e48473-8424-497e-bbaa-92c39ba0af5a",
+  "course_slug": "go",
+  "description": "fixed arrays, dynamic slices, length, and capacity",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "be6db6b6-afd9-409f-8a25-ed6b36b03574",
+  "module_id": "52d23036-a07e-4fcd-ae64-02eaeaf227b8",
+  "order_index": 7,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the Go state transition and safety boundary before retrying.",
+    "id": "a08ed0af-9d66-4c9d-b7e7-95ff8307a746",
+    "questions": [
+      {
+        "explanation": "Slice operations can share or reallocate backing storage.",
+        "id": "eb0b335c-6f1c-4e0f-af83-e22a753ba7ee",
+        "options": [
+          "Length, capacity, and backing-array aliasing",
+          "Only CSS styles",
+          "Remote Git credentials"
+        ],
+        "position": 1,
+        "prompt": "Slice တွင် ဘာကို သတိထားရမည်နည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Examples are displayed as read-only learning content.",
+        "id": "6829e028-0133-4253-b982-2038f3ca3b24",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes arbitrary Go code on its application host.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Tooling, explicit errors, validation, and secret hygiene reduce risk.",
+        "id": "b23074aa-fdea-4365-a11e-87a578595cf2",
+        "options": [
+          "Format, test, validate inputs, and keep secrets out of source",
+          "Ignore errors and hardcode tokens",
+          "Run untrusted code in production"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves Go reliability?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Arrays, Slices, and Safe Mutation knowledge check"
+  },
+  "slug": "01-arrays-slices-and-safe-mutation",
+  "syntax_reference_ids": [],
+  "title": "Arrays, Slices, and Safe Mutation",
+  "translation": {
+    "english_available": true,
+    "english_length": 3151,
+    "myanmar_available": true,
+    "myanmar_length": 267
+  }
+}

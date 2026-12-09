@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "docker info\ndocker context show\ndocker run --rm hello-world",
+      "description": "Read-only Docker example. Run only in a disposable local context; the Academy does not execute Docker commands.",
+      "filename": "docker info",
+      "id": "00aa11c6-72fd-40f9-9b3f-14505491668e",
+      "language": "bash",
+      "lesson_id": "e9add89d-88d4-40ec-b44d-c5be06da1816",
+      "position": 1,
+      "title": "Install Docker and Verify the Engine example"
+    }
+  ],
+  "content_en": "Introduction\nInstall Docker and Verify the Engine introduces safe local installation, contexts, and daemon access through a safe, local-first Docker workflow.\n\nLearning objectives\n- Explain safe local installation, contexts, and daemon access and its operational boundary.\n- Read the commands and predict their effect before running them.\n- Apply least privilege, cleanup, and supply-chain thinking.\n\nPrerequisites\nComplete Module 1 lesson 2 first.\n\nArchitecture diagram\nCLI → Docker API → daemon → image / container / network / volume\nRegistry ↔ image artifact\n\nComplete theory\nInstall Docker Desktop or Docker Engine using the official instructions for your operating system. Verify the client and engine separately. Docker contexts select a daemon endpoint, so inspect the active context before running commands. Never connect a learning environment to a production daemon or expose the Docker socket to an untrusted process.\n\nStep-by-step commands\n```bash\ndocker info\ndocker context show\ndocker run --rm hello-world\n```\nThe Academy displays commands as read-only instructional examples. Run them only in your own disposable local Docker context.\n\nExpected output\nThe exact output depends on the installed Docker version and local platform. Verify the stated resource, status, logs, or cleanup result rather than copying an unverified output.\n\nCommand explanation\nRead each command left to right: identify the client action, the selected image or resource, the ports or filesystem effects, and the cleanup boundary. Avoid broad deletion commands until you have inspected ownership.\n\nCommon errors\n- Docker CLI is installed but the daemon is stopped or the wrong context is active.\n- A tag points to a different image than expected because tags can change.\n- The build context includes secrets, .git, virtual environments, or large artifacts.\n- A container exits because its foreground process finished or configuration is invalid.\n\nTroubleshooting\nRun `docker context show`, `docker info`, `docker ps --all`, and `docker logs <name>` in a disposable local context. Read the first useful error, inspect before deleting, and do not expose the Docker socket to untrusted code.\n\nBest practices\n- Use small maintained base images and pin dependencies or digests where reproducibility matters.\n- Add a .dockerignore, run as non-root, log to stdout/stderr, and define health checks for services.\n- Keep one clear process per container and document ports, volumes, environment variables, and cleanup.\n\nSecurity considerations\nNever hardcode secrets, use privileged mode casually, mount the host filesystem, or publish unnecessary ports. Apply least privilege, read-only filesystems and resource limits where appropriate. Image scanning and signing complement, but do not replace, patching and review.\n\nHands-on exercise\nInstall Docker locally, verify the version and active context, then remove the hello-world container after observing its output.\n\nQuiz\nDocker engine မတွေ့ပါက active context၊ daemon status နှင့် user permission ကို စစ်ပါ။\n\nMini project\nCreate a small README and Dockerfile for a deterministic hello service. Include the folder tree, .dockerignore, build/run commands, expected output, cleanup commands, and a security checklist. Do not run it on the CodeMaster Academy host.\n\nSummary\nYou can now reason about safe local installation, contexts, and daemon access and verify its effect without treating a Docker command as harmless by default.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nOperating system အလိုက် official Docker installation နည်းလမ်းကို သုံးပါ။ docker info နှင့် docker context show ဖြင့် client၊ engine နှင့် active context ကို စစ်ပါ။ Production daemon သို့ မချိတ်ဆက်ပါနှင့်၊ Docker socket ကို untrusted process သို့ မဖော်ပြပါနှင့်။\n\nSafety note\nExamples assume a disposable local context, not the Academy host.\n",
+  "content_file": "lessons/01-install-docker-and-verify-the-engine.json",
+  "content_mm": "Install Docker and Verify the Engine\n\nOperating system အလိုက် official Docker installation နည်းလမ်းကို သုံးပါ။ docker info နှင့် docker context show ဖြင့် client၊ engine နှင့် active context ကို စစ်ပါ။ Production daemon သို့ မချိတ်ဆက်ပါနှင့်၊ Docker socket ကို untrusted process သို့ မဖော်ပြပါနှင့်။\n\nလေ့ကျင့်ခန်း\nInstall Docker locally, verify the version and active context, then remove the hello-world container after observing its output.",
+  "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+  "course_slug": "docker",
+  "description": "safe local installation, contexts, and daemon access",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "e9add89d-88d4-40ec-b44d-c5be06da1816",
+  "module_id": "2ef5d7e1-7a3c-4d20-9d95-9d25661ff9c9",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanation and retry after identifying the resource and security boundary.",
+    "id": "729431cf-5667-4404-9c72-7c78209c12e6",
+    "questions": [
+      {
+        "explanation": "A client can be installed while the engine or selected context is unavailable.",
+        "id": "018aeefd-bea8-4d49-aea1-6baa302be581",
+        "options": [
+          "Check the daemon and active context",
+          "Expose the production socket",
+          "Disable all security"
+        ],
+        "position": 1,
+        "prompt": "Docker engine မတွေ့ပါက active context၊ daemon status နှင့် user permission ကို စစ်ပါ။",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The platform only displays safe instructional examples.",
+        "id": "10159f6c-d245-447e-a796-07934739b5cb",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: Docker commands in this course are executed on the Academy host.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Least privilege and non-root execution reduce blast radius.",
+        "id": "59a37db5-00c7-4acc-b1f2-3f01dd48502b",
+        "options": [
+          "Run as non-root and minimize privileges",
+          "Mount the host filesystem by default",
+          "Commit credentials into the image"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves container security?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Install Docker and Verify the Engine knowledge check"
+  },
+  "slug": "01-install-docker-and-verify-the-engine",
+  "syntax_reference_ids": [],
+  "title": "Install Docker and Verify the Engine",
+  "translation": {
+    "english_available": true,
+    "english_length": 3869,
+    "myanmar_available": true,
+    "myanmar_length": 442
+  }
+}

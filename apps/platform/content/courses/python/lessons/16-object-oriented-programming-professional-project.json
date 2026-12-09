@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Result:\n    value: str\n\nprint(Result('safe Python example'))",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "main.py",
+      "id": "a27df9a7-5af1-4f30-a888-1aba9d211f73",
+      "language": "python",
+      "lesson_id": "05fd1bca-7a96-4d91-8cef-2a2723093a7d",
+      "position": 1,
+      "title": "Object-Oriented Programming: Professional project — python example"
+    },
+    {
+      "code": "Verify inputs, return types, normal and error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "verification.txt",
+      "id": "adc2c4b4-ad5c-44d3-b38e-77597223f5a6",
+      "language": "text",
+      "lesson_id": "05fd1bca-7a96-4d91-8cef-2a2723093a7d",
+      "position": 2,
+      "title": "Object-Oriented Programming: Professional project — text example"
+    }
+  ],
+  "content_en": "Introduction\nObject-Oriented Programming: Professional project introduces a portfolio-ready Python feature applying object-oriented programming through a deterministic Modern Python 3 example.\n\nLearning objectives\n- Explain a portfolio-ready Python feature applying object-oriented programming in your own words.\n- Write readable Python and predict its behavior.\n- Validate inputs and identify the correct failure boundary.\n\nPrerequisites\nComplete the earlier Python lesson in Module 15.\n\nDetailed theory\na portfolio-ready Python feature applying object-oriented programming requires explicit inputs, types, failure handling, tests, and safe resource boundaries. Use the standard library first, isolate dependencies, and keep secrets out of source code. Python's standard library provides strong building blocks, but production code still needs explicit validation, tests, dependency control, and secure handling of files, network data, and credentials.\n\nPython syntax\nfrom typing import TypeVar\nT = TypeVar('T')\n\nCode example\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass Result:\n    value: str\n\nprint(Result('validated Python result'))\n```\n\nExpected output\nRun the example locally with Python 3. The example is deterministic where it prints output; filesystem, network, and browser examples require the matching local environment and should be reviewed before execution.\n\nLine-by-line explanation\nThe imports provide only the APIs used by the example. The declarations establish input or state, the central expression performs one focused operation, and the final statement exposes a result. Read the traceback from the exception type to the source line when behavior differs.\n\nCommon mistakes\n- Mixing tabs and spaces or using a variable before assigning it.\n- Mutating shared data unexpectedly or assuming input has the correct type.\n- Catching every exception and hiding the real failure.\n- Opening files, building SQL, or calling APIs without safe boundaries.\n\nBest practices\nUse four-space indentation, type hints where helpful, context managers for resources, parameterized SQL, explicit exception handling, environment-based configuration, tests, and small functions. Never put private credentials in source code.\n\nPractice exercises\n- Easy: reproduce the example and change one input.\n- Medium: validate a bad input and return a useful error.\n- Challenge: refactor the behavior into a tested function with a type hint.\nHints: identify inputs, transformations, outputs, and failure cases first.\nGuided solution: implement the smallest valid function, test the normal path, test an invalid path, then connect it to files or services.\n\nSummary\nYou can now explain a portfolio-ready Python feature applying object-oriented programming, write modern Python, predict output, and choose safer boundaries for real programs.\n\nNext lesson\nContinue to the next Python lesson.\n\nMyanmar explanation\nPython feature ကို validation၊ testing၊ security နှင့် maintainability အမြင်ဖြင့် လေ့လာပါမည်။\n",
+  "content_file": "lessons/16-object-oriented-programming-professional-project.json",
+  "content_mm": "Object-Oriented Programming: Professional project\n\nObject-Oriented Programming အတွက် a portfolio-ready Python feature applying ကို Python 3 ဖြင့် လေ့လာပါမည်။ Input validation၊ type hints၊ exception handling၊ test နှင့် security boundary များကို ထည့်သွင်းပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic data ဖြင့် function သို့မဟုတ် component တစ်ခုရေးပြီး normal/error path နှစ်မျိုးကို စစ်ဆေးပါ။",
+  "course_id": "53caa9ca-7dbb-41b0-baeb-0741012cd77a",
+  "course_slug": "python",
+  "description": "a portfolio-ready Python feature applying object-oriented programming",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "05fd1bca-7a96-4d91-8cef-2a2723093a7d",
+  "module_id": "dad45210-afe8-4a45-9f7e-3dfc11ee63a8",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Python syntax, validation, testing, security, and operational boundaries.",
+    "id": "9d438303-9cc7-4365-87ed-7082e7c1064e",
+    "questions": [
+      {
+        "explanation": "Clear boundaries and validation make Python programs easier to test and maintain.",
+        "id": "fa0b6fbe-96bd-416b-baa7-e1fcdc6dcb9a",
+        "options": [
+          "Use explicit validation and readable Python",
+          "Catch every error silently",
+          "Put secrets in source code"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports Object-Oriented Programming?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Indentation defines blocks in Python.",
+        "id": "2996999c-940c-4961-ba80-604a6425e66a",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: indentation is part of Python syntax.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Parameterized queries keep values separate from SQL instructions.",
+        "id": "a45bf03b-a8a0-470e-a89f-1d31fa8f7da9",
+        "options": [
+          "Use parameterized queries",
+          "Build SQL with string concatenation",
+          "Trust every input"
+        ],
+        "position": 3,
+        "prompt": "Which pattern is recommended for database values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Explicit error handling gives users and maintainers useful information.",
+        "id": "457aab98-6ee2-412c-98ec-136e62566e4c",
+        "options": [
+          "Handle them explicitly",
+          "Hide every exception",
+          "Ignore the traceback"
+        ],
+        "position": 4,
+        "prompt": "What should a reliable program do with expected failures?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Object-Oriented Programming: Professional project knowledge check"
+  },
+  "slug": "16-object-oriented-programming-professional-project",
+  "syntax_reference_ids": [],
+  "title": "Object-Oriented Programming: Professional project",
+  "translation": {
+    "english_available": true,
+    "english_length": 3006,
+    "myanmar_available": true,
+    "myanmar_length": 382
+  }
+}

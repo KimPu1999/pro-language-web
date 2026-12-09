@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "SELECT id, title, published\nFROM courses\nWHERE published = TRUE\nORDER BY title ASC, id ASC\nLIMIT 20;",
+      "description": "Safe MySQL example with placeholders and synthetic data; the Academy does not execute it against production or student databases.",
+      "filename": "query.sql",
+      "id": "59a75bbc-e339-4740-8880-859fbb1d2470",
+      "language": "sql",
+      "lesson_id": "d6f54fd1-a207-4914-919b-59be3e144e42",
+      "position": 1,
+      "title": "SQL Data Types: Professional project — sql example"
+    },
+    {
+      "code": "Expected result: verify scope, columns, counts, order, warnings, and rollback/restore evidence.",
+      "description": "Safe MySQL example with placeholders and synthetic data; the Academy does not execute it against production or student databases.",
+      "filename": "verification.txt",
+      "id": "09728d51-34fa-4045-a777-2702c2797221",
+      "language": "text",
+      "lesson_id": "d6f54fd1-a207-4914-919b-59be3e144e42",
+      "position": 2,
+      "title": "SQL Data Types: Professional project — text example"
+    }
+  ],
+  "content_en": "# SQL Data Types: Professional project\n\n## Introduction\nThis lesson develops a portfolio-ready MySQL project applying sql data types through safe, reproducible MySQL practice.\n\n## Learning objectives\n- Explain the SQL, schema, transaction, security, or operations boundary involved.\n- Design a precise, parameterized operation around a real application access pattern.\n- Verify results with evidence and describe performance, privacy, and recovery limits.\n\n## Prerequisites\nComplete Module 1 and the earlier MySQL lessons. Use the isolated Academy playground or an approved disposable database with synthetic data.\n\n## Core model\napplication/API -> parameterized driver -> MySQL server -> database -> tables -> indexes/constraints -> transaction log -> verified result\n\n## Detailed theory\nA portfolio-ready mysql project applying sql data types requires an explicit data contract, correct types, keys, constraints, ownership, access patterns, and transaction boundaries. SQL syntax alone does not prove correctness: a query can return rows while using the wrong scope, expose private data, or perform poorly. Separate schema design, query construction, authorization, observability, backup, and recovery responsibilities.\n\n## MySQL example\n```sql\nSELECT id, title, published\nFROM courses\nWHERE published = TRUE\nORDER BY title ASC, id ASC\nLIMIT 20;\n```\n\n## Step-by-step workflow\n1. Select the approved database and inspect a small sample with explicit columns.\n2. Confirm table names, types, constraints, permissions, expected row count, and transaction state.\n3. Apply a parameterized and precisely scoped operation with bounded results.\n4. Verify returned rows, affected-row counts, execution plan, logs, or backup evidence.\n5. Roll back disposable changes or record the restore and recovery evidence for a real environment.\n\n## Expected result\nThe example should produce a small, inspectable result related to a portfolio-ready MySQL project applying sql data types. Exact rows and formatting vary by MySQL version and dataset; verify columns, counts, order, warnings, and write outcomes instead of assuming success.\n\n## Common mistakes\n- Running UPDATE or DELETE without a precise WHERE clause.\n- Concatenating user input into SQL or returning unneeded columns.\n- Adding indexes without checking selectivity, write cost, and EXPLAIN output.\n- Treating a successful command as proof that authorization, backup, or recovery works.\n\n## Troubleshooting\nCheck the database and table names, SQL mode, data types, NULL behavior, constraint errors, affected-row counts, locks, permissions, connection limits, and the smallest reproducible query. Use EXPLAIN for query shape and server logs for operational failures.\n\n## Security, performance, and recovery\nUse prepared statements, least-privilege accounts, TLS, secret managers, private networking, redacted logs, bounded pagination, tested backups, and restore drills. Keep passwords out of frontend code and source control. Measure before changing indexes, isolation levels, topology, or capacity.\n\n## Practical exercise\nDesign a disposable sql data types workflow with a schema/query contract, parameterized SQL, expected result, verification step, security control, performance signal, and rollback plan. Use placeholders only.\n\n## Mini project\nBuild a virtual course catalog with normalized tables, keys, constraints, CRUD, joins, transactions, an indexed search, a server-side API boundary, backup notes, and a documented restore procedure.\n\n## Summary\nYou can now apply professional project to sql data types with explicit schema design, verified SQL, and operational safeguards.\n",
+  "content_file": "lessons/07-sql-data-types-professional-project.json",
+  "content_mm": "SQL Data Types: Professional project\n\nဤသင်ခန်းစာတွင် a portfolio-ready MySQL project applying sql data types ကို MySQL schema၊ SQL query၊ constraint၊ transaction၊ security၊ performance နှင့် recovery evidence များဖြင့် လက်တွေ့လေ့လာမည်။ Parameterized query သုံးပြီး result နှင့် affected-row count ကို အမြဲစစ်ပါ။\n\nလေ့ကျင့်ခန်း\nDisposable data ဖြင့် SQL Data Types workflow တစ်ခုကို design လုပ်ပါ။ Query scope၊ မျှော်မှန်းရလဒ်၊ security control၊ performance စစ်ဆေးမှုနှင့် rollback အဆင့်ကို ရေးပါ။\n\nPlatform သည် real MySQL server သို့ မချိတ်ဆက်ဘဲ isolated educational simulation ကိုသာ အသုံးပြုသည်။",
+  "course_id": "a70d0ed2-62f9-41a1-946d-26cbdb103a9f",
+  "course_slug": "mysql",
+  "description": "a portfolio-ready MySQL project applying sql data types",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "d6f54fd1-a207-4914-919b-59be3e144e42",
+  "module_id": "5ff8ffe5-a0f2-4205-8957-267a7b431bb3",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review schema design, precise SQL, security, performance, and recovery.",
+    "id": "4e9b9c7a-0cd4-4456-b48f-6fd5a7faad2f",
+    "questions": [
+      {
+        "explanation": "Reliable MySQL work makes data and operational boundaries visible.",
+        "id": "22e4a7f9-f7bc-4b08-b972-54bb4ce05300",
+        "options": [
+          "Scope, schema/SQL contract, security, evidence, and recovery",
+          "Only the database color",
+          "A credential in browser code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before applying professional project?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authorization, monitoring, backups, and restore tests need separate evidence.",
+        "id": "d0f28b64-4636-4310-aa35-71253fdc3762",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful SQL command proves that security and recovery are fully handled.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Scoped server-side query construction reduces injection and data exposure.",
+        "id": "02627bc5-b18e-4130-88bf-d460f2093ffc",
+        "options": [
+          "Parameterized SQL, allowlisted inputs, least privilege, and bounded results",
+          "Concatenate every browser value",
+          "Use an unrestricted DELETE"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a MySQL API?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Indexes improve selected reads while adding storage and write cost.",
+        "id": "03cdc5d7-c972-4b2b-a5f8-cc348f44b3c2",
+        "options": [
+          "After measuring an access pattern and checking EXPLAIN and write cost",
+          "For every column automatically",
+          "Without checking workload"
+        ],
+        "position": 4,
+        "prompt": "When should an index be added?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "SQL Data Types: Professional project knowledge check"
+  },
+  "slug": "07-sql-data-types-professional-project",
+  "syntax_reference_ids": [],
+  "title": "SQL Data Types: Professional project",
+  "translation": {
+    "english_available": true,
+    "english_length": 3632,
+    "myanmar_available": true,
+    "myanmar_length": 595
+  }
+}

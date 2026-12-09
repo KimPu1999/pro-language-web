@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "from django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'implementing-queues-retries-idempotency-and-scheduled-work-in-a-small-django-feature', 'status': 'ok'})",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "views.py",
+      "id": "474108e6-0251-464a-aa7c-2d46264704dd",
+      "language": "python",
+      "lesson_id": "d74d849b-e101-4b20-b3a7-ed1a8fb27ac7",
+      "position": 1,
+      "title": "Background Tasks & Scheduling: Implementation — python example"
+    },
+    {
+      "code": "<h1>{{ status }}</h1>\n<!-- Render only escaped, validated context. -->",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "health.html",
+      "id": "675555d8-54b9-4743-a598-398a70f18354",
+      "language": "html",
+      "lesson_id": "d74d849b-e101-4b20-b3a7-ed1a8fb27ac7",
+      "position": 2,
+      "title": "Background Tasks & Scheduling: Implementation — html example"
+    }
+  ],
+  "content_en": "# Background Tasks & Scheduling: Implementation\n\n## Introduction\nThis lesson covers implementing queues, retries, idempotency, and scheduled work in a small Django feature in a production-minded Django application.\n\n## Learning objectives\n- Explain the framework boundary and its trade-offs.\n- Build a small, testable example with explicit validation.\n- Identify authorization, privacy, deployment, and recovery concerns.\n\n## Prerequisites\nComplete the earlier Django modules and use an isolated project with pinned dependencies.\n\n## Detailed theory\nImplementing queues, retries, idempotency, and scheduled work in a small django feature requires a clear contract between the request, application code, database or external service, and response. Keep server-side decisions authoritative, validate untrusted input, and document failure behavior before adding complexity.\n\n## Code example\n```python\nfrom django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'implementing-queues-retries-idempotency-and-scheduled-work-in-a-small-django-feature', 'status': 'ok'})\n```\n\n## Expected output\nAn authorized local request returns a small JSON health response with synthetic lesson metadata. This platform does not execute learner code.\n\n## Line-by-line explanation\nThe view receives a request, performs one bounded deterministic operation, and returns a response. In a real application, add authentication and authorization where the resource is protected, then test success and failure paths.\n\n## Practical exercise\nCreate a local Django app for implementing queues, retries, idempotency, and scheduled work in a small Django feature, write a request test, and document its input, output, validation, permission boundary, and cleanup steps.\n\n## Testing and troubleshooting\nRun `python manage.py check` and focused tests first. Inspect the first traceback line in project code, verify settings and URL names, and reproduce one failure at a time.\n\n## Security considerations\nUse CSRF protection, auto-escaping, secure cookies, least privilege, bounded queries, redacted logs, environment-based secrets, and server-side authorization. Never expose credentials or personal data in examples.\n\n## Best practices\nKeep the feature small, make errors deliberate, pin dependencies, add observability, and document rollback or recovery before deployment.\n\n## Summary\nYou can now apply implementing queues, retries, idempotency, and scheduled work in a small Django feature with an explicit Django contract and a reviewable test plan.\n",
+  "content_file": "lessons/31-background-tasks-scheduling-implementation.json",
+  "content_mm": "Background Tasks & Scheduling: Implementation ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nqueues, retries, idempotency, and scheduled work အတွက် validation၊ authorization၊ testing နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "Review implementing queues, retries, idempotency, and scheduled work in a small Django feature with a safe Django boundary.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "d74d849b-e101-4b20-b3a7-ed1a8fb27ac7",
+  "module_id": "dbd9d715-b9ed-4f37-89a9-5b2c931adea1",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review contracts, validation, authorization, testing, and operations.",
+    "id": "eaf8e311-2ad7-47d4-9d4a-b0b035735ce9",
+    "questions": [
+      {
+        "explanation": "A clear contract makes behavior and trust boundaries reviewable.",
+        "id": "46c0b8cb-0e7c-4b9d-b4fb-1d74f8c9b7b1",
+        "options": [
+          "Input, output, validation, and authorization",
+          "Only the button color",
+          "A shared root password"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing implementing queues, retries, idempotency, and scheduled work in a small Django feature?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "c73dcaa1-a2f6-4c66-bc03-f6e28aa5a3c1",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden UI control is server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "The system check framework catches many configuration problems early.",
+        "id": "16c6a2ab-b32c-4bca-b107-2653515e9ea6",
+        "options": [
+          "python manage.py check",
+          "python manage.py expose-secrets",
+          "python manage.py skip-tests"
+        ],
+        "position": 3,
+        "prompt": "Which command checks a Django project configuration?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Background Tasks & Scheduling: Implementation knowledge check"
+  },
+  "slug": "31-background-tasks-scheduling-implementation",
+  "syntax_reference_ids": [],
+  "title": "Background Tasks & Scheduling: Implementation",
+  "translation": {
+    "english_available": true,
+    "english_length": 2550,
+    "myanmar_available": true,
+    "myanmar_length": 264
+  }
+}

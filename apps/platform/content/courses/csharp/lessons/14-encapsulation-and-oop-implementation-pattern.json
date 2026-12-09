@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "using System;\nusing System.Collections.Generic;\n\nvar values = new List<int> { 3, 1, 2 };\nvalues.Sort();\nConsole.WriteLine(string.Join(\",\", values));",
+      "description": "Read-only C# example for a supported .NET SDK. Expected result: Typed .NET example",
+      "filename": "Program.cs",
+      "id": "8da346ea-5c21-4242-a1ea-92c8c90afd15",
+      "language": "csharp",
+      "lesson_id": "3c68c87e-4234-4087-b915-4027c05f111a",
+      "position": 1,
+      "title": "Encapsulation and OOP: Implementation Pattern primary C# example"
+    },
+    {
+      "code": "string? value = null;\nConsole.WriteLine(value ?? \"safe default\");",
+      "description": "Read-only C# example for a supported .NET SDK. Expected result: safe default",
+      "filename": "Program.cs",
+      "id": "27485435-09ce-4906-8325-50df2757180a",
+      "language": "csharp",
+      "lesson_id": "3c68c87e-4234-4087-b915-4027c05f111a",
+      "position": 2,
+      "title": "Encapsulation and OOP: Implementation Pattern nullable check"
+    },
+    {
+      "code": "using System.Threading.Tasks;\nawait Task.CompletedTask;\nConsole.WriteLine(\"async boundary ready\");",
+      "description": "Read-only C# example for a supported .NET SDK. Expected result: async boundary ready",
+      "filename": "Program.cs",
+      "id": "c16f6127-3e0e-46cf-a3af-30893325d882",
+      "language": "csharp",
+      "lesson_id": "3c68c87e-4234-4087-b915-4027c05f111a",
+      "position": 3,
+      "title": "Encapsulation and OOP: Implementation Pattern async boundary"
+    }
+  ],
+  "content_en": "Introduction\nEncapsulation and OOP: Implementation Pattern introduces invariants and responsibilities; a complete typed C# implementation with explicit failure handling using modern C# and a supported .NET SDK.\n\nLearning objectives\n- Explain invariants and responsibilities; a complete typed C# implementation with explicit failure handling and identify its compile-time or runtime boundary.\n- Read and write C# with nullable awareness, explicit contracts, and safe failures.\n- Connect the example to APIs, databases, testing, security, and deployment choices.\n\nPrerequisites\nComplete Module 13 and the preceding C# lesson.\n\nChosen compatibility\nUse a supported .NET SDK documented by the project, enable nullable analysis and analyzers, and declare the target framework in the .csproj. Verify the exact SDK, ASP.NET Core, EF Core, and database-provider versions before running framework examples.\n\nDetailed theory\nFor Encapsulation and OOP, a complete typed C# implementation with explicit failure handling. Begin with a typed contract and identify what the compiler can prove versus what runtime input can violate. Use the smallest .NET API that fits, add diagnostics and tests, and document SDK, target framework, package, database, and deployment compatibility.\n\nC# syntax\nType name = value;\nif (condition) { /* guarded operation */ }\n\nWorking code example\n```csharp\nusing System;\nusing System.Collections.Generic;\n\nvar values = new List<int> { 3, 1, 2 };\nvalues.Sort();\nConsole.WriteLine(string.Join(\",\", values));\n```\n\nExpected output\nRun the example with `dotnet run` in a local project using the documented SDK. The shown input produces deterministic output.\n\nLine-by-line explanation\nThe using directive or project context supplies APIs. Declarations establish compile-time types. The central statement performs one focused operation, and the final statement exposes a result. Read compiler diagnostics from the first reported line before changing unrelated code.\n\nCompiler error explanation\nCommon diagnostics include assigning a value of the wrong type, possible null dereference, missing namespace/reference, and invalid overload arguments. Fix the underlying contract or guard instead of suppressing the warning globally.\n\nCommon mistakes\n- Running a project with an unsupported SDK or target framework.\n- Disabling nullable warnings instead of handling a possible null.\n- Blocking on async work with .Result or .Wait in server code.\n- Building SQL by concatenation or logging secrets and tokens.\n\nBest practices\nEnable nullable reference types, use analyzers, prefer immutable records where appropriate, validate external input, use parameterized SQL, dispose resources with using, add cancellation and timeouts, test behavior, and document runtime compatibility.\n\nSecurity considerations\nNever execute arbitrary C# inside FastAPI workers. A runner must isolate processes, network, filesystem, CPU, memory, output, concurrency, and cleanup. Enforce authentication and authorization server-side and keep secrets outside source code.\n\nPractice exercises\n- Easy: reproduce the example and introduce one intentional compiler error.\n- Medium: fix it without suppressing the diagnostic.\n- Challenge: add validation, cancellation, or a database boundary appropriate to the topic.\nHints: identify what the compiler proves, what runtime input can violate, and where the boundary should validate.\nGuided solution: run `dotnet build`, fix the first diagnostic, then add a focused test for the failure case.\n\nQuiz\n1. What should be enabled for null analysis? Nullable reference types.\n2. True or false: the client may decide whether a server request is authorized. False.\n3. Which SQL approach is recommended? Parameterized commands.\n4. What must a code runner isolate? Process, network, filesystem, and resources.\n\nSummary\nYou can now explain invariants and responsibilities; a complete typed C# implementation with explicit failure handling, interpret C# diagnostics, and separate compile-time checks from runtime validation.\n\nNext lesson\nEncapsulation and OOP: Testing and Security\n",
+  "content_file": "lessons/14-encapsulation-and-oop-implementation-pattern.json",
+  "content_mm": "Encapsulation and OOP: Implementation Pattern ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nEncapsulation and OOP ၏ Implementation Pattern တွင် invariants and responsibilities ကို typed contract၊ runtime validation၊ testing၊ security နှင့် deployment အမြင်ဖြင့် လေ့လာပါမည်။\n\n```csharp\nusing System;\nusing System.Collections.Generic;\n\nvar values = new List<int> { 3, 1, 2 };\nvalues.Sort();\nConsole.WriteLine(string.Join(\",\", values));\n```",
+  "course_id": "f325565d-0623-4dc8-8b3a-48950f3fb559",
+  "course_slug": "csharp",
+  "description": "For Encapsulation and OOP, a complete typed C# implementation with explicit failure handling. Begin with a typed contract and identify what the compiler can prove versus what runtime input can violate. Use the smallest .NET API that fits, add diagnostics and tests, and document SDK, target framework, package, database, and deployment compatibility.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "3c68c87e-4234-4087-b915-4027c05f111a",
+  "module_id": "4c3cb69e-9511-42b6-a5cc-92141129704c",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the type, runtime, security, and compatibility decisions before retrying missed concepts.",
+    "id": "3f7c4c9c-6bf1-4993-ab47-321178631b38",
+    "questions": [
+      {
+        "explanation": "Compiler analysis is useful when contracts and runtime validation are both respected.",
+        "id": "955ef18c-3059-45bb-b858-fa1b3c2b5d74",
+        "options": [
+          "Nullable analysis and explicit contracts",
+          "Suppressing all warnings",
+          "Trusting client flags"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports invariants and responsibilities; a complete typed C# implementation with explicit failure handling?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Blocking can cause poor throughput and deadlocks; await asynchronously with cancellation.",
+        "id": "a8e6e0cd-f376-4574-92b6-d654fe6688ce",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: async server code should block on .Result by default.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Parameters keep values separate from SQL instructions.",
+        "id": "ddf41a54-01ce-44b0-9397-eaabb279e815",
+        "options": [
+          "Parameterized commands",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Declared compatibility makes builds repeatable.",
+        "id": "d3b9065b-00b4-40f9-84bd-6ce1377edbf3",
+        "options": [
+          "SDK and package compatibility",
+          "Only a logo",
+          "No version information"
+        ],
+        "position": 4,
+        "prompt": "What should be documented for framework lessons?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Encapsulation and OOP: Implementation Pattern knowledge check"
+  },
+  "slug": "14-encapsulation-and-oop-implementation-pattern",
+  "syntax_reference_ids": [],
+  "title": "Encapsulation and OOP: Implementation Pattern",
+  "translation": {
+    "english_available": true,
+    "english_length": 4087,
+    "myanmar_available": true,
+    "myanmar_length": 437
+  }
+}

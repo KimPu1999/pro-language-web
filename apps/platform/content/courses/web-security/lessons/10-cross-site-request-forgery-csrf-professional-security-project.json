@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "scope = {'target': 'local-training-app', 'authorized': True}\nassert scope['authorized']\nprint('defensive review only')",
+      "description": "Defensive static example for an authorized local environment; the Academy does not execute attacks or scan public systems.",
+      "filename": "defensive_check.py",
+      "id": "09890acd-0ad9-4849-b472-3a6b67de5ac8",
+      "language": "python",
+      "lesson_id": "6192a6c5-6f34-4f1e-a812-dcd52f6f9056",
+      "position": 1,
+      "title": "Cross-Site Request Forgery (CSRF): Professional security project — python example"
+    },
+    {
+      "code": "Verify scope/authorization, trust boundary, root cause, server-side fix, positive/negative/regression tests, safe logs, dependencies, monitoring, and residual risk.",
+      "description": "Defensive static example for an authorized local environment; the Academy does not execute attacks or scan public systems.",
+      "filename": "verification.txt",
+      "id": "69a8e2fa-1ad0-4222-9c73-3e2d0f774fc4",
+      "language": "text",
+      "lesson_id": "6192a6c5-6f34-4f1e-a812-dcd52f6f9056",
+      "position": 2,
+      "title": "Cross-Site Request Forgery (CSRF): Professional security project — text example"
+    }
+  ],
+  "content_en": "# Cross-Site Request Forgery (CSRF): Professional security project\n\n## Introduction\nThis lesson develops a portfolio-ready web security project applying cross-site request forgery (csrf) through authorized, defensive web security practice.\n\n## Learning objectives\n- Explain the asset, actor, trust boundary, vulnerability cause, or defensive control involved.\n- Apply a server-side mitigation and a safe local verification workflow.\n- Produce evidence, regression tests, residual risk, monitoring, and reporting notes.\n\n## Prerequisites\nComplete Module 1 and earlier Web Application Security lessons. Use synthetic data, a local training app, or an explicitly authorized environment only.\n\n## Detailed theory\nA portfolio-ready web security project applying is reliable only when scope, consent, assets, identity, object ownership, dangerous sinks, mitigations, and evidence are explicit. Client validation or hidden UI is not authorization. A scanner or one passing test does not prove security. Keep examples defensive and route real findings through an authorized disclosure or incident process.\n\n## Defensive example\n```python\nscope = {'target': 'local-training-app', 'authorized': True}\nassert scope['authorized']\nprint('defensive review only')\n```\n\n## Step-by-step workflow\n1. Write rules of engagement: target, time window, allowed tools, prohibited actions, and reporting owner.\n2. Map assets, actors, entry points, trust boundaries, data flows, and likely impact.\n3. Reproduce only with synthetic data in an authorized local lab and capture minimal non-sensitive evidence.\n4. Fix the root cause using validation, context-aware encoding, authentication, authorization, secure cookies, least privilege, or safe configuration.\n5. Add positive, negative, cross-user, regression, dependency, and monitoring checks.\n6. Document residual risk, affected versions, safe errors, incident escalation, and rollback.\n\n## Expected secure behavior\nMalformed input is rejected, unauthorized access is denied without unnecessary disclosure, data is separated from commands/markup, secrets are protected, and logs contain useful evidence without credentials.\n\n## Common mistakes\n- Testing public targets without permission or expanding scope during a reproduction.\n- Treating client checks, CORS, hidden buttons, or route names as authorization.\n- Logging passwords/tokens, publishing exploit details without remediation, or using context-inappropriate encoding.\n- Claiming a heuristic scan proves complete security or skipping regression verification.\n\n## Testing, remediation, and operations\nUse threat models, secure defaults, least privilege, typed validation, parameterized queries, secure cookies, rate limits, dependency review, authorized SAST/DAST, regression tests, redacted logs, alert ownership, incident playbooks, secret rotation, and rollback triggers.\n\n## Practical exercise\nDesign an authorized local cross-site request forgery (csrf) review with scope, asset/threat map, safe reproduction, root cause, defensive fix, test evidence, residual risk, and incident or rollback plan.\n\n## Mini project\nBuild a local web feature threat model and remediation package with server-side controls, regression tests, safe evidence, monitoring, and a professional report. Do not target public systems.\n\n## Summary\nYou can now apply a portfolio-ready web security project applying cross-site request forgery (csrf) with explicit scope, cause, mitigation, evidence, residual risk, and operational boundaries.\n",
+  "content_file": "lessons/10-cross-site-request-forgery-csrf-professional-security-project.json",
+  "content_mm": "Cross-Site Request Forgery (CSRF): Professional security project\n\nဤသင်ခန်းစာတွင် Cross-Site Request Forgery (CSRF) အတွက် a portfolio-ready web security project applying ကို authorized local defensive lab ဖြင့် လေ့လာမည်။ Scope၊ consent၊ asset၊ actor၊ trust boundary၊ root cause၊ server-side fix၊ regression test၊ monitoring နှင့် residual risk ကို သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nLocal training app အတွင်း safe reproduction ပြုလုပ်ပြီး remediation၊ evidence၊ regression test၊ limitation နှင့် incident/rollback plan ထည့်ပါ။ Public target များကို မစမ်းသပ်ပါနှင့်။",
+  "course_id": "2f675a75-782c-4747-9e7a-d0c8b4cc1494",
+  "course_slug": "web-security",
+  "description": "a portfolio-ready web security project applying cross-site request forgery (csrf)",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "6192a6c5-6f34-4f1e-a812-dcd52f6f9056",
+  "module_id": "454a4aa5-ee03-4b16-8961-a649aba5ca94",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review scope, root cause, remediation, authorization, evidence, and responsible testing boundaries.",
+    "id": "21ede716-8020-4534-aef6-56700f79128b",
+    "questions": [
+      {
+        "explanation": "Responsible web security starts with consent, scope, and reviewable evidence.",
+        "id": "d72eeeac-4799-495f-bfe2-bd82a099833e",
+        "options": [
+          "Authorization, scope, assets, trust boundaries, mitigation, evidence, and owner",
+          "Only a public URL",
+          "A copied credential"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before testing or shipping cross-site request forgery (csrf)?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Protected resources and actions must be authorized on the server.",
+        "id": "b93cc8a1-7004-43de-a1b6-c56c2f93f145",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: client-side validation or a hidden button replaces server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Security needs prevention, verification, operations, and responsible scope.",
+        "id": "31ec5cdf-f03b-4cca-9a22-a48477973634",
+        "options": [
+          "Root-cause fixes, regression tests, least privilege, dependency review, monitoring, and rollback",
+          "Publish exploit strings without scope",
+          "Log passwords for debugging"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves defensive security reliability?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Useful findings communicate evidence, limitations, and a path to a verified fix.",
+        "id": "dbaca774-4d3c-4d37-ac76-0b18817ec899",
+        "options": [
+          "Impact, scope, safe evidence, root cause, remediation, residual risk, and authorized disclosure path",
+          "A claim of complete security",
+          "A scan of an unrelated public target"
+        ],
+        "position": 4,
+        "prompt": "What should a security finding include?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Cross-Site Request Forgery (CSRF): Professional security project knowledge check"
+  },
+  "slug": "10-cross-site-request-forgery-csrf-professional-security-project",
+  "syntax_reference_ids": [],
+  "title": "Cross-Site Request Forgery (CSRF): Professional security project",
+  "translation": {
+    "english_available": true,
+    "english_length": 3500,
+    "myanmar_available": true,
+    "myanmar_length": 561
+  }
+}

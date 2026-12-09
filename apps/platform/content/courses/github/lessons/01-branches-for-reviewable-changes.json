@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "git switch -c feature/readme\ngit status\ngit add README.md\ngit commit -m \"Improve project README\"\ngit push -u origin feature/readme",
+      "description": "Read-only GitHub example. Use placeholders and an isolated repository; the Academy does not execute commands or modify GitHub.",
+      "filename": "terminal",
+      "id": "67faca37-8704-419c-9a98-f36faa40af08",
+      "language": "bash",
+      "lesson_id": "b5d3c207-d5f9-4282-b59f-d995f01501ba",
+      "position": 1,
+      "title": "Branches for Reviewable Changes example"
+    }
+  ],
+  "content_en": "Introduction\nBranches for Reviewable Changes introduces feature branches and pull request boundaries through a safe, review-first GitHub workflow.\n\nLearning objectives\n- Explain feature branches and pull request boundaries in your own words.\n- Distinguish local Git state from GitHub-hosted state.\n- Identify authentication, permission, secret, and review boundaries.\n\nPrerequisites\nComplete Module 1 lesson 4 first.\n\nGitHub workflow explanation\nlocal repository -> remote repository -> pull request -> checks/review -> protected merge\n\nDetailed theory\nA feature branch isolates a focused change from the default branch. A pull request provides review, checks, discussion, and a merge decision. Do not use a shared branch for unreviewed experiments.\n\nStep-by-step instructions\ngit switch -c feature/readme\ngit status\ngit add README.md\ngit commit -m \"Improve project README\"\ngit push -u origin feature/readme\n\nRepository structure\nproject/\n  .git/\n  .github/workflows/\n  README.md\n  src/\n\nExpected results\nThe exact result depends on account permissions and repository settings. Verify each state in the local repository or GitHub UI.\n\nCommand explanation\nIdentify whether each command changes local files, Git history, a remote repository, or only displays information. Use an isolated practice repository.\n\nCommon errors\n- Using the wrong repository owner or remote URL.\n- Storing a token in a URL, shell history, or workflow file.\n- Opening a pull request from the wrong base branch.\n- Assuming checks replace human review.\n\nTroubleshooting\nStart with git remote -v, git status, branch names, repository visibility, and the authenticated account. Preserve evidence before changing remotes or rewriting history.\n\nBest practices\n- Use protected default branches, focused pull requests, and least-privilege permissions.\n- Review diffs, workflow permissions, and third-party actions before merge.\n- Use credential managers or SSH agents; never commit secrets.\n\nSecurity considerations\nNever expose GitHub tokens, SSH private keys, recovery codes, or production secrets. Do not grant privileged secrets to untrusted pull-request code.\n\nHands-on exercise\nCreate a fictional feature branch plan and list evidence reviewers need before merge.\n\nQuiz\nFeature branch သုံးရခြင်း၏ အကြောင်းရင်းက ဘာလဲ?\nOptions: To isolate a reviewable change | To bypass checks | To expose secrets\nCorrect answer: To isolate a reviewable change\nExplanation: Branches separate work before review.\n\nMini project\nDesign a disposable GitHub collaboration workflow with a README, feature branch, pull request, required check, and protected default branch. Use placeholders only.\n\nSummary\nYou can now reason about feature branches and pull request boundaries as explicit local, remote, review, and permission state transitions.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nFeature branch သည် default branch မှ change ကို ခွဲထားပြီး pull request သည် review၊ checks နှင့် merge decision ကို ပေးသည်။\n\nSafety note\nUse placeholders only. The Academy does not connect to GitHub, execute commands, or modify repositories.\n",
+  "content_file": "lessons/01-branches-for-reviewable-changes.json",
+  "content_mm": "Branches for Reviewable Changes\n\nFeature branch သည် default branch မှ change ကို ခွဲထားပြီး pull request သည် review၊ checks နှင့် merge decision ကို ပေးသည်။\n\nလေ့ကျင့်ခန်း\nCreate a fictional feature branch plan and list evidence reviewers need before merge.",
+  "course_id": "cdbf70b7-7ac6-4622-9e4d-3b0fc0e36a35",
+  "course_slug": "github",
+  "description": "feature branches and pull request boundaries",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "b5d3c207-d5f9-4282-b59f-d995f01501ba",
+  "module_id": "272ab1c0-219a-405a-89b9-47a6de0539ef",
+  "order_index": 5,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review local/remote and permission boundaries before retrying.",
+    "id": "01c188c6-94bc-4fd3-a694-3b7a05066872",
+    "questions": [
+      {
+        "explanation": "Branches separate work before review.",
+        "id": "ca045695-92e9-4c4b-abc8-bbe5587124c6",
+        "options": [
+          "To isolate a reviewable change",
+          "To bypass checks",
+          "To expose secrets"
+        ],
+        "position": 1,
+        "prompt": "Feature branch သုံးရခြင်း၏ အကြောင်းရင်းက ဘာလဲ?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The examples and simulator are read-only and in-memory.",
+        "id": "ab99f469-6904-4254-beaa-128b48c884d2",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes arbitrary GitHub commands or changes repositories.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Review, protected branches, and scoped credentials reduce risk.",
+        "id": "baf1dc87-8f3e-43e2-9cde-b17928ab7296",
+        "options": [
+          "Use least privilege and review changes before merge",
+          "Commit access tokens to YAML",
+          "Give every workflow admin permissions"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a GitHub workflow?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Branches for Reviewable Changes knowledge check"
+  },
+  "slug": "01-branches-for-reviewable-changes",
+  "syntax_reference_ids": [],
+  "title": "Branches for Reviewable Changes",
+  "translation": {
+    "english_available": true,
+    "english_length": 3107,
+    "myanmar_available": true,
+    "myanmar_length": 256
+  }
+}

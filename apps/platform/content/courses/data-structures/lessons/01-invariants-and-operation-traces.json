@@ -1,0 +1,119 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int values[] = {10, 20, 30};\n    printf(\"%d\\n\", values[1]);\n    return 0;\n}",
+      "description": "Read-only implementation. Use local compiler instructions; hosted arbitrary execution is disabled.",
+      "filename": "main.c",
+      "id": "9a483566-bafa-4725-b1aa-71a816766fd6",
+      "language": "c",
+      "lesson_id": "0834f5e3-ea76-47c2-b1c6-ba662ef6da6b",
+      "position": 1,
+      "title": "Invariants and Operation Traces — c"
+    },
+    {
+      "code": "#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> values{10, 20, 30};\n    std::cout << values.at(1) << '\\n';\n}",
+      "description": "Read-only implementation. Use local compiler instructions; hosted arbitrary execution is disabled.",
+      "filename": "main.cpp",
+      "id": "bbf4760a-a45e-4ee5-9f9f-9d1bd632562b",
+      "language": "cpp",
+      "lesson_id": "0834f5e3-ea76-47c2-b1c6-ba662ef6da6b",
+      "position": 2,
+      "title": "Invariants and Operation Traces — cpp"
+    },
+    {
+      "code": "values = [10, 20, 30]\nprint(values[1])",
+      "description": "Read-only implementation. Use local compiler instructions; hosted arbitrary execution is disabled.",
+      "filename": "main.python",
+      "id": "e208ab17-2bd5-4c5b-9f45-ecd42de6c206",
+      "language": "python",
+      "lesson_id": "0834f5e3-ea76-47c2-b1c6-ba662ef6da6b",
+      "position": 3,
+      "title": "Invariants and Operation Traces — python"
+    },
+    {
+      "code": "import java.util.List;\n\nclass Main {\n    public static void main(String[] args) {\n        var values = List.of(10, 20, 30);\n        System.out.println(values.get(1));\n    }\n}",
+      "description": "Read-only implementation. Use local compiler instructions; hosted arbitrary execution is disabled.",
+      "filename": "main.java",
+      "id": "67f29c15-62e6-4617-a4be-64d0f40b5eb3",
+      "language": "java",
+      "lesson_id": "0834f5e3-ea76-47c2-b1c6-ba662ef6da6b",
+      "position": 4,
+      "title": "Invariants and Operation Traces — java"
+    }
+  ],
+  "content_en": "Introduction\nInvariants and Operation Traces introduces making state transitions testable through an inspectable, deterministic trace.\n\nLearning objectives\n- Define the structure, operations, and invariant for making state transitions testable.\n- Explain best, average, and worst-case behavior without overclaiming.\n- Compare safe implementations across C, C++, Python, and Java.\n\nPrerequisites\nBasic programming and one supported language.\n\nData structure definition\nA data structure combines a representation, permitted operations, and invariants that must remain true after each operation.\n\nMemory or structure diagram\n`input -> representation -> operation -> new state`; ownership and references must be explicit for every mutable node or buffer.\n\nOperations and invariants\nState transitions are valid only when their preconditions hold. Record size, links, root/parent relationships, capacity, and empty-state behavior.\n\nStep-by-step visualization\nApply one operation at a time, capture the state before and after it, and check the invariant after each step. The course visualizer uses deterministic traces rather than decorative animation.\n\nPseudocode\n```text\ninspect state\nif operation precondition is false: report edge case\napply one mutation\ncheck invariant\nreport complexity\n```\n\nDetailed theory\nAn invariant is a statement that remains true after every valid operation. For a sequence, size equals the number of stored elements; for a stack, removal happens at the top. A deterministic trace lets a learner inspect each state rather than trusting decorative animation.\n\nWorking implementations\n```python\nitems = []\nitems.append('A')\nitems.append('B')\nremoved = items.pop(0)\nprint(removed, items)\n```\n\nExpected output\nThe example prints a deterministic result from a small in-memory input. Run each language locally with the documented compiler or interpreter.\n\nLine-by-line explanation\nThe declaration creates the representation, the operation changes or reads one state, and the final output exposes the result. Check the empty, singleton, duplicate, and boundary cases before generalizing.\n\nTime complexity\nState the operation-specific cost. Complexity depends on the representation and workload; an average-case claim is not a worst-case guarantee. Include auxiliary space separately from input storage.\n\nBest / average / worst cases\nBest case may stop early, average case depends on a stated model, and worst case must include the maximum valid input. Mention amortized analysis when occasional resizing or rebuilding occurs.\n\nCommon mistakes\n- Forgetting empty and singleton cases.\n- Updating one link or index without preserving the invariant.\n- Claiming O(1) for an operation that scans or shifts elements.\n- Confusing a reference/alias with an independent copy.\n\nBest practices\nUse bounds checks, explicit ownership, RAII or managed collections where appropriate, deterministic tests, and operation traces. Document the chosen complexity and its assumptions.\n\nSecurity considerations\nThe web lesson is read-only. Arbitrary C/C++/Python/Java code is not executed in FastAPI workers, and hidden production services are never exposed. Use isolated runners with resource limits before enabling execution.\n\nPractice exercises\n- Easy: trace the structure for three valid operations.\n- Medium: add an empty-state guard and state the resulting complexity.\n- Challenge: implement the same contract in two supported languages and compare memory ownership.\nHints: write the invariant first, then test the smallest and largest valid states.\nGuided solution: define -> trace -> mutate -> validate -> measure -> explain.\n\nQuiz\n1. What must remain true after a valid operation? The data structure invariant.\n2. True or false: average-case O(1) always means worst-case O(1). False.\n3. What should be tested first? Empty, singleton, boundary, and duplicate cases.\n4. Which language concern is especially explicit in C/C++? Allocation, ownership, and bounds safety.\n\nSummary\nYou can now reason about making state transitions testable, trace real state changes, and communicate complexity with its assumptions.\n\nNext lesson\nContinue to the next lesson.\n",
+  "content_file": "lessons/01-invariants-and-operation-traces.json",
+  "content_mm": "Invariants and Operation Traces ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nInvariant သည် operation များပြီးတိုင်း မှန်ကန်နေရမည့် rule ဖြစ်သည်။ Trace ဖြင့် state ပြောင်းလဲမှုကို စစ်ဆေးနိုင်သည်။",
+  "course_id": "65fd3b78-5cd9-4de2-afba-82f8ea20631e",
+  "course_slug": "data-structures",
+  "description": "An invariant is a statement that remains true after every valid operation. For a sequence, size equals the number of stored elements; for a stack, removal happens at the top. A deterministic trace lets a learner inspect each state rather than trusting decorative animation.",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "0834f5e3-ea76-47c2-b1c6-ba662ef6da6b",
+  "module_id": "6307524a-a9e3-4619-afaf-e0588f466563",
+  "order_index": 5,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the invariant and complexity notes, then retry missed concepts.",
+    "id": "991db02a-e5fe-4749-8705-a71e50a0f77a",
+    "questions": [
+      {
+        "explanation": "An invariant describes the state that must remain valid.",
+        "id": "ce394e54-a152-41dc-90dd-cc6c1c7dfcff",
+        "options": [
+          "An invariant",
+          "Only a visual animation",
+          "An unbounded loop"
+        ],
+        "position": 1,
+        "prompt": "What is essential when implementing making state transitions testable?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Average and worst cases are different claims.",
+        "id": "bf5b6c59-1044-463b-98dc-23551f63a217",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: average-case complexity is automatically a worst-case guarantee.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Boundary tests expose missing preconditions and invalid indexing.",
+        "id": "0f220c20-f490-4d5c-9fe3-77d1d39eb2af",
+        "options": [
+          "Empty and boundary states",
+          "Only a typical state",
+          "No states"
+        ],
+        "position": 3,
+        "prompt": "Which edge cases should be tested?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Untrusted code requires a strongly isolated runner.",
+        "id": "bdd0af44-ab2c-45be-869a-4c781e17c0d6",
+        "options": [
+          "Execute arbitrary student code",
+          "Display read-only code",
+          "Explain local commands"
+        ],
+        "position": 4,
+        "prompt": "What is unsafe to do in the API process?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Invariants and Operation Traces knowledge check"
+  },
+  "slug": "01-invariants-and-operation-traces",
+  "syntax_reference_ids": [],
+  "title": "Invariants and Operation Traces",
+  "translation": {
+    "english_available": true,
+    "english_length": 4154,
+    "myanmar_available": true,
+    "myanmar_length": 195
+  }
+}

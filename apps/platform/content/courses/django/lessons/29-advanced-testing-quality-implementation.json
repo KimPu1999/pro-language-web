@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "from django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'implementing-factories-integration-tests-mutation-thinking-and-ci-gates-in-a-small-django-feature', 'status': 'ok'})",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "views.py",
+      "id": "0c334294-843f-4e97-ac73-3cd7fcf2983b",
+      "language": "python",
+      "lesson_id": "91d51466-6661-4a76-b46a-ccfecac40ecc",
+      "position": 1,
+      "title": "Advanced Testing & Quality: Implementation — python example"
+    },
+    {
+      "code": "<h1>{{ status }}</h1>\n<!-- Render only escaped, validated context. -->",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "health.html",
+      "id": "fc8cc4c7-47ae-46c5-a5b5-1a25f433eb32",
+      "language": "html",
+      "lesson_id": "91d51466-6661-4a76-b46a-ccfecac40ecc",
+      "position": 2,
+      "title": "Advanced Testing & Quality: Implementation — html example"
+    }
+  ],
+  "content_en": "# Advanced Testing & Quality: Implementation\n\n## Introduction\nThis lesson covers implementing factories, integration tests, mutation thinking, and CI gates in a small Django feature in a production-minded Django application.\n\n## Learning objectives\n- Explain the framework boundary and its trade-offs.\n- Build a small, testable example with explicit validation.\n- Identify authorization, privacy, deployment, and recovery concerns.\n\n## Prerequisites\nComplete the earlier Django modules and use an isolated project with pinned dependencies.\n\n## Detailed theory\nImplementing factories, integration tests, mutation thinking, and ci gates in a small django feature requires a clear contract between the request, application code, database or external service, and response. Keep server-side decisions authoritative, validate untrusted input, and document failure behavior before adding complexity.\n\n## Code example\n```python\nfrom django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'implementing-factories-integration-tests-mutation-thinking-and-ci-gates-in-a-small-django-feature', 'status': 'ok'})\n```\n\n## Expected output\nAn authorized local request returns a small JSON health response with synthetic lesson metadata. This platform does not execute learner code.\n\n## Line-by-line explanation\nThe view receives a request, performs one bounded deterministic operation, and returns a response. In a real application, add authentication and authorization where the resource is protected, then test success and failure paths.\n\n## Practical exercise\nCreate a local Django app for implementing factories, integration tests, mutation thinking, and CI gates in a small Django feature, write a request test, and document its input, output, validation, permission boundary, and cleanup steps.\n\n## Testing and troubleshooting\nRun `python manage.py check` and focused tests first. Inspect the first traceback line in project code, verify settings and URL names, and reproduce one failure at a time.\n\n## Security considerations\nUse CSRF protection, auto-escaping, secure cookies, least privilege, bounded queries, redacted logs, environment-based secrets, and server-side authorization. Never expose credentials or personal data in examples.\n\n## Best practices\nKeep the feature small, make errors deliberate, pin dependencies, add observability, and document rollback or recovery before deployment.\n\n## Summary\nYou can now apply implementing factories, integration tests, mutation thinking, and CI gates in a small Django feature with an explicit Django contract and a reviewable test plan.\n",
+  "content_file": "lessons/29-advanced-testing-quality-implementation.json",
+  "content_mm": "Advanced Testing & Quality: Implementation ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nfactories, integration tests, mutation thinking, and CI gates အတွက် validation၊ authorization၊ testing နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "Review implementing factories, integration tests, mutation thinking, and CI gates in a small Django feature with a safe Django boundary.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "91d51466-6661-4a76-b46a-ccfecac40ecc",
+  "module_id": "96bbace6-3d85-40f6-9f55-d034081f03a1",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review contracts, validation, authorization, testing, and operations.",
+    "id": "a928d239-d40f-4100-a309-e633ab2537ab",
+    "questions": [
+      {
+        "explanation": "A clear contract makes behavior and trust boundaries reviewable.",
+        "id": "27139614-bcef-4a3d-85dc-e1a095dfbbf1",
+        "options": [
+          "Input, output, validation, and authorization",
+          "Only the button color",
+          "A shared root password"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing implementing factories, integration tests, mutation thinking, and CI gates in a small Django feature?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "194af845-1391-486a-8a79-acbb37f22773",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden UI control is server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "The system check framework catches many configuration problems early.",
+        "id": "afee4ef1-c729-4baf-b7d1-8830644ecc33",
+        "options": [
+          "python manage.py check",
+          "python manage.py expose-secrets",
+          "python manage.py skip-tests"
+        ],
+        "position": 3,
+        "prompt": "Which command checks a Django project configuration?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Advanced Testing & Quality: Implementation knowledge check"
+  },
+  "slug": "29-advanced-testing-quality-implementation",
+  "syntax_reference_ids": [],
+  "title": "Advanced Testing & Quality: Implementation",
+  "translation": {
+    "english_available": true,
+    "english_length": 2612,
+    "myanmar_available": true,
+    "myanmar_length": 274
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "def solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))",
+      "description": "Runnable read-only example. Expected output: [1, 2, 3]",
+      "filename": "example_1.py",
+      "id": "7189b5ae-6110-4889-af25-873e083b00a1",
+      "language": "python",
+      "lesson_id": "0f4771dd-0ced-45a0-a63c-d04699275545",
+      "position": 1,
+      "title": "Mathematical Tools: Edge Cases and Workshop — primary implementation"
+    },
+    {
+      "code": "values = []\nprint('empty input ->', values)",
+      "description": "Runnable read-only example. Expected output: empty input -> []",
+      "filename": "example_2.py",
+      "id": "1cb3a267-fd19-4cc6-a4ed-69e8a5863bd4",
+      "language": "python",
+      "lesson_id": "0f4771dd-0ced-45a0-a63c-d04699275545",
+      "position": 2,
+      "title": "Mathematical Tools: Edge Cases and Workshop — edge case"
+    },
+    {
+      "code": "n = 1000\nprint('state transitions are bounded by n =', n)",
+      "description": "Runnable read-only example. Expected output: state transitions are bounded by n = 1000",
+      "filename": "example_3.py",
+      "id": "5ad41c83-7b26-471f-8fa4-a74afbed9360",
+      "language": "python",
+      "lesson_id": "0f4771dd-0ced-45a0-a63c-d04699275545",
+      "position": 3,
+      "title": "Mathematical Tools: Edge Cases and Workshop — complexity check"
+    }
+  ],
+  "content_en": "Introduction\nMathematical Tools: Edge Cases and Workshop introduces logs, sums, and invariants; stress boundaries, compare tradeoffs, and design a variant through a deterministic algorithm trace.\n\nLearning objectives\n- State the problem, inputs, outputs, constraints, and correctness condition.\n- Write pseudocode and preserve an invariant while implementing logs, sums, and invariants; stress boundaries, compare tradeoffs, and design a variant.\n- Explain correctness, edge cases, and time and space complexity.\n\nPrerequisites\nComplete Module 4 and the preceding lesson in this module.\n\nProblem statement\nGiven a valid input and the stated constraints, apply logs, sums, and invariants; stress boundaries, compare tradeoffs, and design a variant and return a result without changing the contract.\n\nInput and output examples\nInput: [5, 1, 4, 2], target=4\nOutput: a valid index or ordered result.\n\nConstraints\nState input size, ordering, duplicate behavior, numeric range, and whether mutation is allowed before implementation.\n\nComplete theory\nFor Mathematical Tools, stress boundaries, compare tradeoffs, and design a variant. Start with the contract and constraint range, identify the state that changes, and choose a representation that makes the invariant visible. Compare the baseline with the optimized approach before claiming a complexity improvement.\n\nPseudocode\n```text\nread input and constraints\ninitialize state and invariant\nrepeat while the search/work condition holds\n  apply one valid transition\nreturn the postcondition\n```\n\nFlowchart\n`start -> validate assumptions -> process one state -> condition? -> next state / return -> end`\n\nInteractive visualization\nUse `/courses/algorithms/visualizer` to step through deterministic search and sorting traces. The visual state represents the actual values and operation counters; it is not a decorative animation.\n\nWorking implementations\n```python\ndef solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))\n```\n\nExpected output\nThe sample produces deterministic output. Run equivalent examples locally with the documented compiler or interpreter; hosted arbitrary execution is disabled.\n\nLine-by-line explanation\nThe input establishes the state, each loop transition reduces or advances the remaining work, and the return value satisfies the postcondition. Check the first, last, empty, duplicate, and already-solved cases.\n\nCorrectness explanation\nThe invariant is true before the first iteration, preserved by every transition, and strong enough at termination to prove the result. If the algorithm uses recursion, prove the base case and that each call moves toward it.\n\nTime complexity\nState best, average, and worst cases separately. Use O notation for growth, identify amortized assumptions, and do not call an average-case bound a guaranteed worst-case bound.\n\nSpace complexity\nReport auxiliary memory separately from input storage, including recursion depth, queues, temporary arrays, and graph metadata.\n\nEdge cases\nEmpty input, one element, duplicate values, already sorted input, reverse order, missing target, maximum constraint, and invalid assumptions must be tested explicitly.\n\nCommon mistakes\n- Applying binary search to unsorted data.\n- Using a loop without a progress or termination argument.\n- Ignoring integer overflow or midpoint calculation in C/C++.\n- Reporting only a typical case and omitting worst-case behavior.\n\nBest practices\nKeep pseudocode and implementation aligned, use bounds checks, test a trusted reference, document stability and mutation, and make complexity assumptions visible.\n\nSecurity considerations\nThe platform displays read-only code. It does not compile or execute arbitrary C/C++/Python/Java in FastAPI workers and does not expose hidden answers in the client bundle.\n\nPractice exercises\n- Easy: trace the algorithm on a three-element input.\n- Medium: add an empty and duplicate case with a written invariant.\n- Challenge: implement the same contract in two supported languages and compare complexity.\nHint: write the postcondition before optimizing.\nGuided solution: formalize -> trace -> implement -> prove -> test -> measure.\n\nQuiz\n1. What should be written before code? Problem contract, constraints, and invariant.\n2. True or false: average-case O(n) is automatically worst-case O(n). False.\n3. What does a correctness proof establish? That the implementation satisfies the stated contract.\n4. What is unsafe without an isolated runner? Executing arbitrary student code.\n\nSummary\nYou can now explain logs, sums, and invariants; stress boundaries, compare tradeoffs, and design a variant, trace its real state transitions, and justify correctness and complexity.\n\nNext lesson\nLinear Search & Binary Search\n",
+  "content_file": "lessons/05-mathematical-tools-edge-cases-and-workshop.json",
+  "content_mm": "Mathematical Tools: Edge Cases and Workshop သည် logs, sums, and invariants; stress boundaries, compare tradeoffs, and design a variant ကို algorithm design အဖြစ် လေ့လာသည့် lesson ဖြစ်သည်။\n\nMathematical Tools ၏ Edge Cases and Workshop တွင် logs, sums, and invariants ကို contract၊ invariant၊ correctness၊ complexity နှင့် edge case များဖြင့် လေ့လာပါမည်။\n\n```python\ndef solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))\n```\n\nမျှော်မှန်း output: [1, 2, 3]",
+  "course_id": "05078316-e071-4821-b8f8-e1a5614c4993",
+  "course_slug": "algorithms",
+  "description": "For Mathematical Tools, stress boundaries, compare tradeoffs, and design a variant. Start with the contract and constraint range, identify the state that changes, and choose a representation that makes the invariant visible. Compare the baseline with the optimized approach before claiming a complexity improvement.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement logs, sums, and invariants; stress boundaries, compare tradeoffs, and design a variant; include a contract, invariant, correctness note, complexity analysis, and boundary tests.",
+      "description_mm": "Mathematical Tools ၏ Edge Cases and Workshop တွင် logs, sums, and invariants ကို contract၊ invariant၊ correctness၊ complexity နှင့် edge case များဖြင့် လေ့လာပါမည်။ contract၊ invariant၊ correctness၊ complexity နှင့် boundary test များ ထည့်ပါ။",
+      "difficulty": "intermediate",
+      "id": "dfef8cc2-4cf2-4148-93cb-73d0dd04fd8a",
+      "language": "python",
+      "lesson_id": "0f4771dd-0ced-45a0-a63c-d04699275545",
+      "slug": "algorithms-m05-4-mathematical-tools-edge-cases-and-workshop",
+      "starter_code": "def solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))",
+      "tests": [],
+      "title": "Mathematical Tools: Edge Cases and Workshop lab"
+    }
+  ],
+  "id": "0f4771dd-0ced-45a0-a63c-d04699275545",
+  "module_id": "0e5fa92a-243b-4892-8de3-851708e90921",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the contract, invariant, correctness proof, complexity, and edge cases before retrying.",
+    "id": "445a41ed-7039-4a06-a75d-a903cec7e23c",
+    "questions": [
+      {
+        "explanation": "The contract defines behavior and the invariant supports correctness.",
+        "id": "e58a977c-1ffd-4e41-b24e-0f44550aada4",
+        "options": [
+          "A contract and invariant",
+          "Only a screenshot",
+          "An unbounded loop"
+        ],
+        "position": 1,
+        "prompt": "Which artifact best clarifies logs, sums, and invariants; stress boundaries, compare tradeoffs, and design a variant?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "They describe different input distributions or guarantees.",
+        "id": "ca7348cb-478a-4e46-a4b2-15e8ceccfa0f",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a worst-case claim can be replaced by an average-case claim.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Edge cases reveal incorrect assumptions and bounds.",
+        "id": "eb6b1385-92db-4dd1-9729-8f818fd79302",
+        "options": [
+          "Empty and maximum valid input",
+          "Only one typical input",
+          "No edge cases"
+        ],
+        "position": 3,
+        "prompt": "Which case should be tested?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Process, network, filesystem, and resource isolation are required.",
+        "id": "116e9ad1-56c3-4287-bf89-19aaa563e30f",
+        "options": [
+          "A strongly isolated runner",
+          "The API worker",
+          "The browser with secrets"
+        ],
+        "position": 4,
+        "prompt": "Where should untrusted code execute?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Mathematical Tools: Edge Cases and Workshop knowledge check"
+  },
+  "slug": "05-mathematical-tools-edge-cases-and-workshop",
+  "syntax_reference_ids": [],
+  "title": "Mathematical Tools: Edge Cases and Workshop",
+  "translation": {
+    "english_available": true,
+    "english_length": 4849,
+    "myanmar_available": true,
+    "myanmar_length": 586
+  }
+}

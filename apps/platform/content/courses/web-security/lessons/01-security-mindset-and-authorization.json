@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "printf 'scope -> observe -> validate -> remediate\\n' # Use only an authorized local lab",
+      "description": "Defensive example for an authorized local environment; the Academy does not execute it.",
+      "filename": "bash",
+      "id": "028a8079-16d2-4052-9fde-798c26a5dd97",
+      "language": "bash",
+      "lesson_id": "092f31e7-5ed5-4084-84d5-f260c12d4337",
+      "position": 1,
+      "title": "Security Mindset and Authorization example"
+    },
+    {
+      "code": "Verify scope/authorization, trust boundary, root cause, server-side fix, positive/negative/regression tests, safe logs, dependencies, monitoring, and residual risk.",
+      "description": "Defensive web security verification checklist.",
+      "filename": "verification.txt",
+      "id": "037c2b14-50ce-46bd-bd05-73c6450db513",
+      "language": "text",
+      "lesson_id": "092f31e7-5ed5-4084-84d5-f260c12d4337",
+      "position": 2,
+      "title": "Security Mindset and Authorization verification"
+    }
+  ],
+  "content_en": "Introduction\nSecurity Mindset and Authorization introduces scope, consent, defensive thinking, and ethical boundaries through authorized defensive practice.\n\nLearning objectives\n- Explain scope, consent, defensive thinking, and ethical boundaries and its place in a secure web architecture.\n- Identify trust boundaries, root causes, and safe remediation.\n- Keep all testing inside an authorized local training environment.\n\nPrerequisites\nNo security experience is required; basic web concepts help.\n\nSecurity architecture explanation\nbrowser -> TLS/HTTP boundary -> application/API -> authorization -> data store -> audit and monitoring\n\nDetailed theory\nWeb security work starts with authorization, scope, evidence, and harm reduction. A defensive engineer models how a feature can fail, validates findings in a local or explicitly permitted environment, and reports remediation without accessing unrelated data. Curiosity is not authorization.\n\nSafe code and command examples\nprintf 'scope -> observe -> validate -> remediate\\n' # Use only an authorized local lab\n\nExpected results\nUse the local simulator or a disposable training app. Expected output should show the security decision, validation result, or remediation state; do not test public websites.\n\nRoot cause analysis\nDescribe which trust boundary failed, what the attacker-controlled input or identity could influence, why existing controls were insufficient, and which server-side control closes the gap.\n\nSecure implementation\nUse allowlists and context-aware encoding, parameterized database queries, server-side authorization, secure cookies, safe errors, secret managers, dependency updates, and regression tests.\n\nCommon mistakes\n- Treating client-side checks or hidden buttons as authorization.\n- Testing public targets without written permission.\n- Logging passwords, tokens, or sensitive request bodies.\n- Copying exploit payloads without understanding scope and remediation.\n\nTroubleshooting\nConfirm the local app, test account, scope, browser origin, request method, server logs, and expected security policy. Minimize reproduction and remove sensitive evidence before sharing.\n\nBest practices\n- Define scope and rules of engagement before testing.\n- Use least privilege, secure defaults, defense in depth, and threat modeling.\n- Fix root causes and add a regression test after each finding.\n\nPrevention and remediation\nReview the secure code path, validate on the server, authorize the requested object/action, encode output for its context, rotate or revoke secrets, and monitor the outcome.\n\nSecurity and ethics\nThe Academy does not scan external targets, execute arbitrary student code, access host filesystems, or collect credentials. Practice only on local or explicitly authorized environments.\n\nHands-on exercise\nWrite a rules-of-engagement sheet for a local training app: target, time window, allowed tools, prohibited actions, and reporting contact.\n\nQuiz\nWhat must come before a security test?\nOptions: Explicit authorization and a defined scope | A public IP address | A copied credential\nCorrect answer: Explicit authorization and a defined scope\nExplanation: Authorization and scope protect users and systems.\n\nMini project\nCreate a local feature threat model, document one safe reproduction, implement a defensive fix, add a regression test, and write a remediation report. Do not target any public system.\n\nSummary\nYou can now approach web security as authorized risk reduction: scope, evidence, root cause, remediation, and verification.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nWeb security လေ့လာရာတွင် authorization၊ scope၊ evidence နှင့် harm reduction ကို အရင်သတ်မှတ်ရသည်။ Public target များကို ခွင့်ပြုချက်မရှိဘဲ မစမ်းသပ်ပါနှင့်။\n\nSafety note\nExamples are defensive and predefined. Never use them to test systems without explicit authorization.\n",
+  "content_file": "lessons/01-security-mindset-and-authorization.json",
+  "content_mm": "Security Mindset and Authorization\n\nWeb security လေ့လာရာတွင် authorization၊ scope၊ evidence နှင့် harm reduction ကို အရင်သတ်မှတ်ရသည်။ Public target များကို ခွင့်ပြုချက်မရှိဘဲ မစမ်းသပ်ပါနှင့်။\n\nလေ့ကျင့်ခန်း\nWrite a rules-of-engagement sheet for a local training app: target, time window, allowed tools, prohibited actions, and reporting contact.",
+  "course_id": "2f675a75-782c-4747-9e7a-d0c8b4cc1494",
+  "course_slug": "web-security",
+  "description": "scope, consent, defensive thinking, and ethical boundaries",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "092f31e7-5ed5-4084-84d5-f260c12d4337",
+  "module_id": "c9190612-5bb1-465b-8fd4-68dcfbe8aa8c",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review authorization, root cause, remediation, and safe testing boundaries before retrying.",
+    "id": "47749d8b-e08d-4224-a7c6-4fec7f01590f",
+    "questions": [
+      {
+        "explanation": "Authorization and scope protect users and systems.",
+        "id": "f77ed160-39bd-4c9c-97e0-d30173b70022",
+        "options": [
+          "Explicit authorization and a defined scope",
+          "A public IP address",
+          "A copied credential"
+        ],
+        "position": 1,
+        "prompt": "What must come before a security test?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Practice is limited to local or explicitly authorized environments.",
+        "id": "658967b1-8378-4aca-a3be-c13b160c823d",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy authorizes testing public websites by default.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Server-side remediation and verification provide durable protection.",
+        "id": "ac9b492d-c459-4a7d-8d53-0f7e02e2317b",
+        "options": [
+          "Fix the root cause and add a regression test",
+          "Hide the button only",
+          "Publish a credential"
+        ],
+        "position": 3,
+        "prompt": "Which response best closes a web security finding?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Security work needs authorized, scoped, reproducible, and operational evidence.",
+        "id": "086d3cc7-cf8c-4d82-bc22-3ec922331fd6",
+        "options": [
+          "Authorized scope, threat model, root-cause fix, regression tests, monitoring, and rollback evidence",
+          "Only a scanner screenshot",
+          "A public target list"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional web security release?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Security Mindset and Authorization knowledge check"
+  },
+  "slug": "01-security-mindset-and-authorization",
+  "syntax_reference_ids": [],
+  "title": "Security Mindset and Authorization",
+  "translation": {
+    "english_available": true,
+    "english_length": 3871,
+    "myanmar_available": true,
+    "myanmar_length": 344
+  }
+}

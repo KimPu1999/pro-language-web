@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int *value = malloc(sizeof *value);\n    if (value == NULL) return 1;\n    *value = 42;\n    printf(\"%d\\n\", *value);\n    free(value);\n    return 0;\n}",
+      "description": "Expected output:\n42\n\nLine-by-line explanation:\nThe allocation is checked, initialized, read, and released once.",
+      "filename": "main.c",
+      "id": "0b2fe523-639f-47d9-9bb9-a8290803613d",
+      "language": "c",
+      "lesson_id": "9202b649-19d6-4f87-84de-01e53ab7a3bb",
+      "position": 1,
+      "title": "malloc and Dynamic Ownership — complete example"
+    }
+  ],
+  "content_en": "Introduction\nmalloc requests a block of uninitialized storage. Check for NULL before use, establish what the bytes represent, and free the block exactly once when ownership ends. sizeof *pointer keeps the allocation size tied to the pointed-to type.\n\nLearning objectives\n- Explain malloc and dynamic ownership using correct C terminology.\n- Read, modify, compile, and test a complete portable C11 program.\n- Predict output and identify a boundary or failure case.\n\nPrerequisites\nComplete the earlier lessons in Module 13 and use a compiler with -std=c11 -Wall -Wextra -Wpedantic.\n\nDetailed theory and syntax\nmalloc requests a block of uninitialized storage. Check for NULL before use, establish what the bytes represent, and free the block exactly once when ownership ends. sizeof *pointer keeps the allocation size tied to the pointed-to type.\n\nThe syntax in this lesson is shown by the complete program below. Prefer explicit names, checked return values, bounded storage, and one responsibility per function.\n\nComplete C example\n```c\n#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int *value = malloc(sizeof *value);\n    if (value == NULL) return 1;\n    *value = 42;\n    printf(\"%d\\n\", *value);\n    free(value);\n    return 0;\n}\n```\n\nExpected output\n```text\n42\n```\n\nLine-by-line explanation\nThe allocation is checked, initialized, read, and released once. The include lines declare the standard operations used by the example; main controls execution; each statement has a deliberate role; and return 0 reports success.\n\nCommon beginner mistakes\n- Ignoring compiler warnings or changing many lines before retesting.\n- Using an object outside its lifetime or outside an array's valid bounds.\n- Assuming input, allocation, or file operations cannot fail.\n- Copying an example without explaining its assumptions and expected output.\n\nPractice exercises\n1. Re-type and compile the example, then change one input or constant and predict the new output.\n2. Explain the boundary or failure case implied by malloc and dynamic ownership and write a test for it.\n3. Add one clear comment explaining why the program is safe and rerun the strict compiler command.\n\nMyanmar explanation\nmalloc သည် runtime storage တောင်းယူသည်။ NULL စစ်ပြီး အသုံးပြုကာ ownership ပြီးဆုံးသောအခါ free တစ်ကြိမ်သာ လုပ်ပါ။\n\nSummary\nYou practiced malloc and dynamic ownership with a complete C example, expected output, testing guidance, and a safety-focused explanation.\n\nNext lesson\nDynamic Arrays with calloc\n",
+  "content_file": "lessons/13-malloc-and-dynamic-ownership.json",
+  "content_mm": "malloc သည် runtime storage တောင်းယူသည်။ NULL စစ်ပြီး အသုံးပြုကာ ownership ပြီးဆုံးသောအခါ free တစ်ကြိမ်သာ လုပ်ပါ။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "malloc requests a block of uninitialized storage. Check for NULL before use, establish what the bytes represent, and free the block exactly once when ownership ends. sizeof *pointer keeps the allocation size tied to the pointed-to type.",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "9202b649-19d6-4f87-84de-01e53ab7a3bb",
+  "module_id": "633d39b9-197a-4433-bc36-02db4c37645a",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the answer explanations and compile the example again before retrying.",
+    "id": "e3abc45b-37b0-4493-a6d4-405527ec64c4",
+    "questions": [
+      {
+        "explanation": "checking and releasing one allocation is the focus of this lesson.",
+        "id": "083b508e-fe9c-4e54-b631-0b0159afc14f",
+        "options": [
+          "checking and releasing one allocation",
+          "Using malloc without a NULL check",
+          "Ignoring program output"
+        ],
+        "position": 1,
+        "prompt": "Which idea is central to malloc and dynamic ownership?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is shown before the program runs so it can be checked after compilation.",
+        "id": "2ec98639-868c-4505-a7e5-ad5775f8d547",
+        "options": [
+          "42",
+          "No output",
+          "A compiler command"
+        ],
+        "position": 2,
+        "prompt": "What does this lesson's example print?",
+        "question_type": "code_output"
+      },
+      {
+        "explanation": "Warnings provide useful feedback while learning and maintaining C code.",
+        "id": "b89b1e5b-cffa-4b2c-8c5b-d494d82c441e",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: The example should be compiled with warnings enabled.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Module 13 review: malloc and Dynamic Ownership"
+  },
+  "slug": "13-malloc-and-dynamic-ownership",
+  "syntax_reference_ids": [],
+  "title": "malloc and Dynamic Ownership",
+  "translation": {
+    "english_available": true,
+    "english_length": 2490,
+    "myanmar_available": true,
+    "myanmar_length": 112
+  }
+}

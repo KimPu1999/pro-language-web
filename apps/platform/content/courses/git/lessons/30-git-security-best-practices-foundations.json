@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "git status\ngit diff --check\ngit log --oneline --decorate -5\ngit branch --show-current  # review git security best practices, repository state, contracts, and core concepts",
+      "description": "Read-only Git example. Use an isolated local repository; the platform does not execute commands.",
+      "filename": "workflow.sh",
+      "id": "501096e3-8c92-4d98-b970-372d24d920ac",
+      "language": "bash",
+      "lesson_id": "d89afac6-86b2-4e42-be28-facf5efe8498",
+      "position": 1,
+      "title": "Git Security Best Practices: Foundations — bash example"
+    },
+    {
+      "code": "[core]\n    hooksPath = .githooks\n[pull]\n    rebase = false\n",
+      "description": "Read-only Git example. Use an isolated local repository; the platform does not execute commands.",
+      "filename": ".gitconfig",
+      "id": "0e747f0f-9697-4e3c-85a7-7d3fe9eb975d",
+      "language": "ini",
+      "lesson_id": "d89afac6-86b2-4e42-be28-facf5efe8498",
+      "position": 2,
+      "title": "Git Security Best Practices: Foundations — ini example"
+    }
+  ],
+  "content_en": "# Git Security Best Practices: Foundations\n\n## Introduction\nThis lesson covers git security best practices, repository state, contracts, and core concepts through a safe, review-first Git workflow.\n\n## Learning objectives\n- Explain the working tree, index, commit, branch, remote, or collaboration boundary.\n- Predict command effects before running them in an isolated repository.\n- Apply review, credential protection, recovery, and shared-history discipline.\n\n## Prerequisites\nComplete the earlier Git modules and use a disposable local repository.\n\n## Repository workflow\nWorking tree -> staging area/index -> commit history -> reviewed branch -> trusted remote\n\n## Detailed theory\nThis lesson applies git security best practices, repository state, contracts, and core concepts. Inspect the repository and current branch before mutating it, review staged content, make small focused commits, protect shared branches, and preserve a recovery path. Never commit secrets, personal data, generated credentials, or unreviewed artifacts.\n\n## Command example\n```bash\ngit status\ngit diff --check\ngit log --oneline --decorate -5\ngit branch --show-current  # review git security best practices, repository state, contracts, and core concepts\n```\n\n## Configuration example\n```ini\n[core]\n    hooksPath = .githooks\n[pull]\n    rebase = false\n\n```\n\n## Expected output\nA local review should show the current branch, clean or changed status, whitespace-check result, and recent commit evidence. CodeMaster Academy displays examples and never executes learner Git commands.\n\n## Line-by-line explanation\nInspecting status establishes scope. The diff check catches whitespace problems, log shows the commit graph, and branch information identifies the current collaboration boundary. A configuration value should be reviewed before applying it to a shared repository.\n\n## Troubleshooting\nStart with `pwd`, `git rev-parse --show-toplevel`, `git status`, and the relevant diff. Preserve evidence before reset, clean, rebase, or force-push operations. Use an isolated clone when practicing recovery.\n\n## Security considerations\nNever commit tokens, private keys, `.env` files, or personal data. Rotate leaked credentials immediately, verify remotes, use least-privilege access, protect branches, and avoid copying sensitive diffs into public channels. `.gitignore` does not erase secrets already in history.\n\n## Practice exercise\nCreate an isolated repository for git security best practices, repository state, contracts, and core concepts. Make three focused commits, review staged content, record the graph and recovery plan, and explain which operations would rewrite shared history.\n\n## Common mistakes\n- Running commands in the wrong repository or branch.\n- Confusing unstaged and staged changes.\n- Force pushing shared history without an approved recovery plan.\n- Treating a clean status as proof that the code is tested or secure.\n\n## Best practices\nUse small intent-focused commits, protected branches, credential managers, reviewed remotes, signed or attributable changes where appropriate, and automated checks before merging.\n\n## Summary\nYou can now apply git security best practices, repository state, contracts, and core concepts as a sequence of reviewable repository state transitions.\n",
+  "content_file": "lessons/30-git-security-best-practices-foundations.json",
+  "content_mm": "Git Security Best Practices: Foundations ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\ngit security best practices အတွက် repository state၊ review၊ security၊ recovery နှင့် professional workflow ကို လေ့လာပါမည်။\n\nPlatform သည် Git command များကို မ run ပါ။",
+  "course_id": "cbaff31f-0b0b-4e51-a376-d398b80387ea",
+  "course_slug": "git",
+  "description": "This lesson applies git security best practices, repository state, contracts, and core concepts. Inspect the repository and current branch before mutating it, review staged content, make small focused commits, protect shared branches, and preserve a recovery path. Never commit secrets, personal data, generated credentials, or unreviewed artifacts.",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "d89afac6-86b2-4e42-be28-facf5efe8498",
+  "module_id": "d77aa0a0-5daf-41c8-ac71-781fca2311a7",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review repository state, history safety, collaboration, credentials, and recovery.",
+    "id": "66dd66e9-96e5-4c42-b344-b9829bf544ba",
+    "questions": [
+      {
+        "explanation": "A safe Git workflow makes state and recovery boundaries visible.",
+        "id": "b85c2abd-a5b1-49f4-851c-ddfa18380a4b",
+        "options": [
+          "Repository scope, intended change, review, and recovery",
+          "Only a branch color",
+          "A shared access token in config"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when applying git security best practices, repository state, contracts, and core concepts?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Rotate the secret and use a reviewed history-removal procedure when needed.",
+        "id": "02a25d57-6d32-4f0d-a023-1d013f900beb",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: .gitignore erases a secret already committed to history.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Review and protected branch policy reduce accidental or unsafe changes.",
+        "id": "0584d08d-68d8-4991-9a45-6e700fd44af2",
+        "options": [
+          "Review changes and protect branches",
+          "Force push by default",
+          "Commit credentials for convenience"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects shared Git history?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Git Security Best Practices: Foundations knowledge check"
+  },
+  "slug": "30-git-security-best-practices-foundations",
+  "syntax_reference_ids": [],
+  "title": "Git Security Best Practices: Foundations",
+  "translation": {
+    "english_available": true,
+    "english_length": 3281,
+    "myanmar_available": true,
+    "myanmar_length": 253
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "code_examples": [
+    {
+      "code": "uname -a\nps -eo pid,stat,comm\nfree -h",
+      "description": "Safe example for Kernel and User Space; capture actual output in an isolated environment.",
+      "filename": "kernel-and-user-space.sh",
+      "id": "05100625-c408-401c-b7e9-4b98d330b729",
+      "language": "bash",
+      "lesson_id": "35949084-231c-4ddd-a9e8-3fc5673ee9bb",
+      "position": 1,
+      "title": "Kernel and User Space example"
+    },
+    {
+      "code": "Verify assumptions, platform/version, state transitions, invariants, failure behavior, actual output, and cleanup.",
+      "description": "Safe verification checklist; use a disposable VM or emulator for privileged experiments.",
+      "filename": "verification.txt",
+      "id": "459308b3-79cb-4f63-b3d3-74d0fa8f2322",
+      "language": "text",
+      "lesson_id": "35949084-231c-4ddd-a9e8-3fc5673ee9bb",
+      "position": 2,
+      "title": "Kernel and User Space verification checklist"
+    }
+  ],
+  "content_en": "Introduction\nKernel and User Space develops practical understanding of kernel and user space within Introduction to Operating Systems.\n\nLearning objectives\n- Explain the abstraction, state, and ownership model behind kernel and user space.\n- Trace its kernel or systems boundary and identify a failure mode.\n- Verify behavior with a safe, reproducible observation.\n\nPrerequisites\nComplete the preceding lesson in this module, basic C or command-line work, and safe lab practice.\n\nDetailed theory\nKernel and user space is a contract between programs, the operating system, and hardware. A professional design names the resource owner, validates inputs at the boundary, preserves invariants, handles partial or failed operations, and emits enough evidence to diagnose a fault. The same concept can be simulated in memory before it is attempted in a disposable VM.\n\nArchitecture explanation\napplication -> API/system call -> kernel subsystem -> resource or device -> observable result\n\nTerminology\n- Boundary: where authority, validation, or trust changes.\n- Invariant: a property that must remain true across transitions.\n- Backpressure: limiting producers when consumers or resources are full.\n\nPractical demonstration (bash)\n```bash\nuname -a\nps -eo pid,stat,comm\nfree -h\n```\n\nExpected output\nThe command output is captured with platform-specific details noted. Exact identifiers and timings vary by platform; record actual output and environment instead of inventing results.\n\nStep-by-step explanation\n1. Define the resource, input, and safety boundary.\n2. Run the smallest deterministic or read-only example.\n3. Trace state, ownership, ordering, and permission checks.\n4. Compare observed behavior with the contract.\n5. Test one failure path and document cleanup.\n\nCommon mistakes\n- Assuming one Linux implementation or scheduler policy is universal.\n- Ignoring partial I/O, races, stale state, permissions, or resource limits.\n- Running privileged or destructive commands on a host OS.\n\nDebugging guidance\nCheck platform/version, arguments, permissions, resource state, logs, and the smallest reproducer. Use sanitizers for C, deterministic traces for simulators, and QEMU/xv6 or a disposable Linux VM for kernel and isolation labs.\n\nSecurity considerations\nDo not execute arbitrary student commands in the API process or modify the student's host operating system. Keep credentials out of code and logs. Use least privilege, bounded inputs, snapshots, and explicit teardown.\n\nExercise\nCreate a small, reviewable experiment for kernel and user space. Define inputs, state transitions, expected behavior, one failure case, and cleanup. Use a disposable VM/emulator whenever the experiment can affect kernel, storage, device, or namespace state.\n\nHomework\nWrite an evidence report with architecture, assumptions, observed output, one failure case, and a rollback or cleanup plan.\n\nQuiz\nWhich practice makes this lesson trustworthy?\nOptions: validated, observable, isolated experiment; bypassing checks; relying on an unverified guess\nCorrect answer: validated, observable, isolated experiment\nExplanation: Systems results require a defined boundary, evidence, and safe recovery.\n\nKey takeaways\n- Kernel and user space has a measurable contract and failure behavior.\n- Invariants, least privilege, and bounded resources reduce risk.\n- Reproducible evidence is more useful than an unsupported claim.\n\nNext lesson\nThe Boot Process\n\n\nSyntax and command notes\nUse the smallest valid syntax for Kernel and User Space; validate arguments, handle errors, and preserve cleanup boundaries.\n\nRelevant algorithms\nTrace Kernel and User Space as a state machine. Compare FIFO with a fair or priority policy where applicable, and record queue length, service time, failures, invariants, and cleanup state.\n\nPractical lab\nObjective: verify Kernel and User Space in a repeatable lab. Record tool versions, run the smallest example, capture stdout/stderr, vary one input, verify the invariant, then remove temporary state or destroy the VM snapshot. Troubleshoot permissions, limits, logs, and the exact command before changing multiple variables.\n\nBest practices\nPrefer least privilege, deterministic inputs, bounded resources, explicit ownership, reproducible tests, and disposable environments for risky experiments.\n\nAnswer explanation\nThe safe answer defines the boundary, records evidence, preserves invariants, and leaves a recovery path; unsafe alternatives hide failures or create unnecessary risk.",
+  "content_file": "lessons/01-kernel-and-user-space.json",
+  "content_mm": "Kernel and User Space\n\nရည်ရွယ်ချက်\nKernel and User Space ကို systems engineering အမြင်ဖြင့် လေ့လာပါမည်။\n\nလေ့ကျင့်ခန်း\nCreate a small, reviewable experiment for kernel and user space. Define inputs, state transitions, expected behavior, one failure case, and cleanup. Use a disposable VM/emulator whenever the experiment can affect kernel, storage, device, or namespace state.\n\nQuiz\nမှန်ကန်သောနည်းလမ်းမှာ validated၊ observable၊ isolated experiment ဖြစ်သည်။\n\nHost OS ကို မပြုပြင်ဘဲ VM/QEMU/xv6 ထဲတွင်သာ အဆင့်မြင့် lab များ ပြုလုပ်ပါ။\n\nလေ့ကျင့်ခန်းနှင့် Quiz\nInput ကို validate လုပ်ပြီး actual output ကို မှတ်တမ်းတင်ပါ။ အဖြေများကို reviewer စစ်ဆေးပြီးမှ publish လုပ်ပါ။",
+  "course_id": "fb072486-7549-4910-8986-f98211e18baf",
+  "course_slug": "operating-systems",
+  "description": "Kernel and User Space — Introduction to Operating Systems",
+  "duration_minutes": 50,
+  "exercises": [
+    {
+      "description_en": "Create a small, reviewable experiment for kernel and user space. Define inputs, state transitions, expected behavior, one failure case, and cleanup. Use a disposable VM/emulator whenever the experiment can affect kernel, storage, device, or namespace state.",
+      "description_mm": "Kernel and User Space ကို လုံခြုံသော lab ထဲတွင် လေ့ကျင့်ပါ။ Kernel and User Space ကို စစ်ဆေးပြီး cleanup လုပ်ပါ။",
+      "difficulty": "intermediate",
+      "id": "d111b9c0-1462-4fee-9897-a48e4a5a867a",
+      "language": "bash",
+      "lesson_id": "35949084-231c-4ddd-a9e8-3fc5673ee9bb",
+      "slug": "os-kernel-and-user-space",
+      "starter_code": "",
+      "tests": [],
+      "title": "Kernel and User Space lab"
+    }
+  ],
+  "id": "35949084-231c-4ddd-a9e8-3fc5673ee9bb",
+  "module_id": "b029f7a1-2e8d-49b6-aae4-26ef3f13dfe9",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the contract, boundary, and failure behavior before continuing.",
+    "id": "06662d73-6ec6-4cc3-9f57-416eac8f20ee",
+    "questions": [
+      {
+        "explanation": "The first option is the safe, evidence-based systems approach.",
+        "id": "30378c16-5784-4ec0-8fc9-a84363a7050d",
+        "options": [
+          "A validated, observable treatment of kernel and user space",
+          "Skip validation and trust the input",
+          "Change the host system first"
+        ],
+        "position": 1,
+        "prompt": "Which approach best demonstrates Kernel and User Space?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "OS behavior varies by implementation, configuration, and version.",
+        "id": "cf8c5ba6-1c61-421d-b929-50ed673259cf",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a single platform observation proves every operating system behaves identically.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Snapshots and isolated environments reduce host impact.",
+        "id": "c187d2e7-585f-4ce7-bf03-abd6d2b0b283",
+        "options": [
+          "A disposable VM, emulator, or xv6 environment",
+          "The developer's primary host without a snapshot",
+          "An unknown production server"
+        ],
+        "position": 3,
+        "prompt": "Which lab boundary is safest for kernel, driver, or isolation experiments?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Reproducible evidence makes systems results reviewable.",
+        "id": "b0fdf576-23da-4757-bd9c-6f4fefd294cd",
+        "options": [
+          "Inputs, environment, actual output, failure case, and cleanup evidence",
+          "Only an unsupported conclusion",
+          "A secret credential in logs"
+        ],
+        "position": 4,
+        "prompt": "What should a systems experiment record?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Kernel and User Space knowledge check"
+  },
+  "slug": "01-kernel-and-user-space",
+  "syntax_reference_ids": [],
+  "title": "Kernel and User Space",
+  "translation": {
+    "english_available": true,
+    "english_length": 4489,
+    "myanmar_available": true,
+    "myanmar_length": 666
+  }
+}

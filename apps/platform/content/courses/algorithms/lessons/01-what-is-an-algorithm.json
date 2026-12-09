@@ -1,0 +1,134 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int values[] = {1, 3, 5, 8};\n    int target = 5;\n    for (size_t i = 0; i < 4; ++i) {\n        if (values[i] == target) { printf(\"%zu\\n\", i); return 0; }\n    }\n    puts(\"-1\");\n}",
+      "description": "Read-only example; run locally with the documented toolchain.",
+      "filename": "main.c",
+      "id": "04570d7f-d7bb-4281-b834-fa35a0e22b5b",
+      "language": "c",
+      "lesson_id": "9638361f-78b2-4532-ae56-348f6434d80d",
+      "position": 1,
+      "title": "What Is an Algorithm? — c"
+    },
+    {
+      "code": "#include <algorithm>\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> values{5, 1, 4, 2};\n    std::sort(values.begin(), values.end());\n    for (int value : values) std::cout << value << ' ';\n    std::cout << '\\n';\n}",
+      "description": "Read-only example; run locally with the documented toolchain.",
+      "filename": "main.cpp",
+      "id": "8c25afa0-2c22-4fdc-b032-3880d73bb6fe",
+      "language": "cpp",
+      "lesson_id": "9638361f-78b2-4532-ae56-348f6434d80d",
+      "position": 2,
+      "title": "What Is an Algorithm? — cpp"
+    },
+    {
+      "code": "values = [5, 1, 4, 2]\nprint(sorted(values))",
+      "description": "Read-only example; run locally with the documented toolchain.",
+      "filename": "main.python",
+      "id": "302d838c-55c7-488d-942c-3184efec8c5c",
+      "language": "python",
+      "lesson_id": "9638361f-78b2-4532-ae56-348f6434d80d",
+      "position": 3,
+      "title": "What Is an Algorithm? — python"
+    },
+    {
+      "code": "import java.util.Arrays;\n\nclass Main {\n    public static void main(String[] args) {\n        int[] values = {5, 1, 4, 2};\n        Arrays.sort(values);\n        System.out.println(Arrays.toString(values));\n    }\n}",
+      "description": "Read-only example; run locally with the documented toolchain.",
+      "filename": "main.java",
+      "id": "d4750d0d-880f-4768-afee-ba2aeb1d0763",
+      "language": "java",
+      "lesson_id": "9638361f-78b2-4532-ae56-348f6434d80d",
+      "position": 4,
+      "title": "What Is an Algorithm? — java"
+    }
+  ],
+  "content_en": "Introduction\nWhat Is an Algorithm? introduces a finite, unambiguous procedure for transforming input into output through a deterministic algorithm trace.\n\nLearning objectives\n- State the problem, inputs, outputs, constraints, and correctness condition.\n- Write pseudocode and preserve an invariant while implementing a finite, unambiguous procedure for transforming input into output.\n- Explain correctness, edge cases, and time and space complexity.\n\nPrerequisites\nBasic programming and Data Structures fundamentals.\n\nProblem statement\nGiven a valid input and the stated constraints, apply a finite, unambiguous procedure for transforming input into output and return a result without changing the contract.\n\nInput and output examples\nInput: [5, 1, 4, 2], target=4\nOutput: a valid index or ordered result.\n\nConstraints\nState input size, ordering, duplicate behavior, numeric range, and whether mutation is allowed before implementation.\n\nComplete theory\nAn algorithm is a precise procedure with defined inputs, outputs, termination, and correctness conditions. A data structure stores or organizes values; an algorithm performs work over them. Start with the problem and constraints before choosing a technique or implementation language.\n\nPseudocode\n```text\nread input and constraints\ninitialize state and invariant\nrepeat while the search/work condition holds\n  apply one valid transition\nreturn the postcondition\n```\n\nFlowchart\n`start -> validate assumptions -> process one state -> condition? -> next state / return -> end`\n\nInteractive visualization\nUse `/courses/algorithms/visualizer` to step through deterministic search and sorting traces. The visual state represents the actual values and operation counters; it is not a decorative animation.\n\nWorking implementations\n```python\nvalues = [7, 2, 9]\nprint(max(values))\n```\n\nExpected output\nThe sample produces deterministic output. Run equivalent examples locally with the documented compiler or interpreter; hosted arbitrary execution is disabled.\n\nLine-by-line explanation\nThe input establishes the state, each loop transition reduces or advances the remaining work, and the return value satisfies the postcondition. Check the first, last, empty, duplicate, and already-solved cases.\n\nCorrectness explanation\nThe invariant is true before the first iteration, preserved by every transition, and strong enough at termination to prove the result. If the algorithm uses recursion, prove the base case and that each call moves toward it.\n\nTime complexity\nState best, average, and worst cases separately. Use O notation for growth, identify amortized assumptions, and do not call an average-case bound a guaranteed worst-case bound.\n\nSpace complexity\nReport auxiliary memory separately from input storage, including recursion depth, queues, temporary arrays, and graph metadata.\n\nEdge cases\nEmpty input, one element, duplicate values, already sorted input, reverse order, missing target, maximum constraint, and invalid assumptions must be tested explicitly.\n\nCommon mistakes\n- Applying binary search to unsorted data.\n- Using a loop without a progress or termination argument.\n- Ignoring integer overflow or midpoint calculation in C/C++.\n- Reporting only a typical case and omitting worst-case behavior.\n\nBest practices\nKeep pseudocode and implementation aligned, use bounds checks, test a trusted reference, document stability and mutation, and make complexity assumptions visible.\n\nSecurity considerations\nThe platform displays read-only code. It does not compile or execute arbitrary C/C++/Python/Java in FastAPI workers and does not expose hidden answers in the client bundle.\n\nPractice exercises\n- Easy: trace the algorithm on a three-element input.\n- Medium: add an empty and duplicate case with a written invariant.\n- Challenge: implement the same contract in two supported languages and compare complexity.\nHint: write the postcondition before optimizing.\nGuided solution: formalize -> trace -> implement -> prove -> test -> measure.\n\nQuiz\n1. What should be written before code? Problem contract, constraints, and invariant.\n2. True or false: average-case O(n) is automatically worst-case O(n). False.\n3. What does a correctness proof establish? That the implementation satisfies the stated contract.\n4. What is unsafe without an isolated runner? Executing arbitrary student code.\n\nSummary\nYou can now explain a finite, unambiguous procedure for transforming input into output, trace its real state transitions, and justify correctness and complexity.\n\nNext lesson\nProblem Statements and Constraints\n",
+  "content_file": "lessons/01-what-is-an-algorithm.json",
+  "content_mm": "What Is an Algorithm? ကို a finite, unambiguous procedure for transforming input into output နှင့်အတူ လေ့လာပါမည်။\n\nAlgorithm ဆိုသည်မှာ input ကို output သို့ ပြောင်းလဲပေးသော finite နှင့် unambiguous procedure ဖြစ်သည်။",
+  "course_id": "05078316-e071-4821-b8f8-e1a5614c4993",
+  "course_slug": "algorithms",
+  "description": "An algorithm is a precise procedure with defined inputs, outputs, termination, and correctness conditions. A data structure stores or organizes values; an algorithm performs work over them. Start with the problem and constraints before choosing a technique or implementation language.",
+  "duration_minutes": 75,
+  "exercises": [
+    {
+      "description_en": "Implement a finite, unambiguous procedure for transforming input into output; state input/output, add empty, duplicate, missing-target, and maximum-size tests, then explain the invariant and complexity.",
+      "description_mm": "a finite, unambiguous procedure for transforming input into output ကို implement လုပ်ပြီး empty၊ duplicate၊ missing target နှင့် maximum-size test များ ထည့်ကာ invariant နှင့် complexity ကို ရှင်းပြပါ။",
+      "difficulty": "beginner",
+      "id": "9b5730be-488f-47d3-801f-f737a729d385",
+      "language": "python",
+      "lesson_id": "9638361f-78b2-4532-ae56-348f6434d80d",
+      "slug": "algorithms-m01-1-what-is-an-algorithm",
+      "starter_code": "values = [7, 2, 9]\nprint(max(values))",
+      "tests": [],
+      "title": "What Is an Algorithm? lab"
+    }
+  ],
+  "id": "9638361f-78b2-4532-ae56-348f6434d80d",
+  "module_id": "52a99e9d-6d6c-4dba-aff1-27e67fbfa366",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the contract, invariant, edge cases, and complexity before retrying missed questions.",
+    "id": "51b774e2-cdae-4004-8d7c-701f899d0bde",
+    "questions": [
+      {
+        "explanation": "The contract defines behavior and the invariant supports correctness.",
+        "id": "89aacfb8-7e86-4823-bf88-14c9bab73f9b",
+        "options": [
+          "A contract and invariant",
+          "Only a screenshot",
+          "An unbounded loop"
+        ],
+        "position": 1,
+        "prompt": "Which artifact best clarifies a finite, unambiguous procedure for transforming input into output?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "They describe different input distributions or guarantees.",
+        "id": "6347933c-9f78-4427-bed9-9e5d28099282",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a worst-case claim can be replaced by an average-case claim.",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Edge cases reveal incorrect assumptions and bounds.",
+        "id": "90b3c074-e424-440f-b5cb-9c0b4d4eebbb",
+        "options": [
+          "Empty and maximum valid input",
+          "Only one typical input",
+          "No edge cases"
+        ],
+        "position": 3,
+        "prompt": "Which case should be tested?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Process, network, filesystem, and resource isolation are required.",
+        "id": "5a3d0af7-de52-48eb-8580-1d1d4935e024",
+        "options": [
+          "A strongly isolated runner",
+          "The API worker",
+          "The browser with secrets"
+        ],
+        "position": 4,
+        "prompt": "Where should untrusted code execute?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "What Is an Algorithm? knowledge check"
+  },
+  "slug": "01-what-is-an-algorithm",
+  "syntax_reference_ids": [
+    "2bf5a1e5-1a80-4609-8350-28d9ebda62bc"
+  ],
+  "title": "What Is an Algorithm?",
+  "translation": {
+    "english_available": true,
+    "english_length": 4564,
+    "myanmar_available": true,
+    "myanmar_length": 216
+  }
+}

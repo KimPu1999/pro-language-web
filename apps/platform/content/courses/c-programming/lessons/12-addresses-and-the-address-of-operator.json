@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int value = 7;\n    int *pointer = &value;\n    *pointer = 8;\n    printf(\"%d\\n\", value);\n    return 0;\n}",
+      "description": "Expected output:\n8\n\nLine-by-line explanation:\npointer points at value, so assigning through *pointer changes the original int.",
+      "filename": "main.c",
+      "id": "e6c6dd78-528a-4c46-b58e-d9400a74b2c2",
+      "language": "c",
+      "lesson_id": "d9400fd9-6952-4ce9-a555-add506f25b8d",
+      "position": 1,
+      "title": "Addresses and the Address-of Operator — complete example"
+    }
+  ],
+  "content_en": "Introduction\nA pointer is an object that stores an address. The & operator obtains the address of an object and the * operator dereferences a pointer to access the object at that address. A pointer must be initialized to a valid object or NULL before use.\n\nLearning objectives\n- Explain addresses and the address-of operator using correct C terminology.\n- Read, modify, compile, and test a complete portable C11 program.\n- Predict output and identify a boundary or failure case.\n\nPrerequisites\nComplete the earlier lessons in Module 12 and use a compiler with -std=c11 -Wall -Wextra -Wpedantic.\n\nDetailed theory and syntax\nA pointer is an object that stores an address. The & operator obtains the address of an object and the * operator dereferences a pointer to access the object at that address. A pointer must be initialized to a valid object or NULL before use.\n\nThe syntax in this lesson is shown by the complete program below. Prefer explicit names, checked return values, bounded storage, and one responsibility per function.\n\nComplete C example\n```c\n#include <stdio.h>\n\nint main(void) {\n    int value = 7;\n    int *pointer = &value;\n    *pointer = 8;\n    printf(\"%d\\n\", value);\n    return 0;\n}\n```\n\nExpected output\n```text\n8\n```\n\nLine-by-line explanation\npointer points at value, so assigning through *pointer changes the original int. The include lines declare the standard operations used by the example; main controls execution; each statement has a deliberate role; and return 0 reports success.\n\nCommon beginner mistakes\n- Ignoring compiler warnings or changing many lines before retesting.\n- Using an object outside its lifetime or outside an array's valid bounds.\n- Assuming input, allocation, or file operations cannot fail.\n- Copying an example without explaining its assumptions and expected output.\n\nPractice exercises\n1. Re-type and compile the example, then change one input or constant and predict the new output.\n2. Explain the boundary or failure case implied by addresses and the address-of operator and write a test for it.\n3. Add one clear comment explaining why the program is safe and rerun the strict compiler command.\n\nMyanmar explanation\nPointer သည် address သိမ်းသော object ဖြစ်သည်။ `&` သည် address ရယူပြီး `*` သည် ထို address ရှိ object ကို access လုပ်သည်။\n\nSummary\nYou practiced addresses and the address-of operator with a complete C example, expected output, testing guidance, and a safety-focused explanation.\n\nNext lesson\nPointers and Arrays\n",
+  "content_file": "lessons/12-addresses-and-the-address-of-operator.json",
+  "content_mm": "Pointer သည် address သိမ်းသော object ဖြစ်သည်။ `&` သည် address ရယူပြီး `*` သည် ထို address ရှိ object ကို access လုပ်သည်။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "A pointer is an object that stores an address. The & operator obtains the address of an object and the * operator dereferences a pointer to access the object at that address. A pointer must be initialized to a valid object or NULL before us",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "d9400fd9-6952-4ce9-a555-add506f25b8d",
+  "module_id": "b45d192b-281e-453d-9533-daaeaa204d11",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the answer explanations and compile the example again before retrying.",
+    "id": "7fb86fcc-ef5e-480e-ae5e-c81509fc5b44",
+    "questions": [
+      {
+        "explanation": "reading and writing through a pointer is the focus of this lesson.",
+        "id": "30e2f0f0-8e55-413c-8c01-81a60dd23479",
+        "options": [
+          "reading and writing through a pointer",
+          "Dereferencing an uninitialized pointer",
+          "Ignoring program output"
+        ],
+        "position": 1,
+        "prompt": "Which idea is central to addresses and the address-of operator?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is shown before the program runs so it can be checked after compilation.",
+        "id": "ae66c802-159d-43e6-a928-016a5e0c2f63",
+        "options": [
+          "8",
+          "No output",
+          "A compiler command"
+        ],
+        "position": 2,
+        "prompt": "What does this lesson's example print?",
+        "question_type": "code_output"
+      },
+      {
+        "explanation": "Warnings provide useful feedback while learning and maintaining C code.",
+        "id": "e35588c0-b3db-40b3-9433-15444cb1c2d8",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: The example should be compiled with warnings enabled.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Module 12 review: Addresses and the Address-of Operator"
+  },
+  "slug": "12-addresses-and-the-address-of-operator",
+  "syntax_reference_ids": [],
+  "title": "Addresses and the Address-of Operator",
+  "translation": {
+    "english_available": true,
+    "english_length": 2480,
+    "myanmar_available": true,
+    "myanmar_length": 119
+  }
+}

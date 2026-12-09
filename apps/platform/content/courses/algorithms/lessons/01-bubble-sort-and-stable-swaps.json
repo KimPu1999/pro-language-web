@@ -1,0 +1,134 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int values[] = {1, 3, 5, 8};\n    int target = 5;\n    for (size_t i = 0; i < 4; ++i) {\n        if (values[i] == target) { printf(\"%zu\\n\", i); return 0; }\n    }\n    puts(\"-1\");\n}",
+      "description": "Read-only example; run locally with the documented toolchain.",
+      "filename": "main.c",
+      "id": "9756eed6-59c4-4bb0-9ac6-56a1d0c74ca0",
+      "language": "c",
+      "lesson_id": "802e2f4f-42ed-4070-ae23-c69d6f9d3ae0",
+      "position": 1,
+      "title": "Bubble Sort and Stable Swaps — c"
+    },
+    {
+      "code": "#include <algorithm>\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> values{5, 1, 4, 2};\n    std::sort(values.begin(), values.end());\n    for (int value : values) std::cout << value << ' ';\n    std::cout << '\\n';\n}",
+      "description": "Read-only example; run locally with the documented toolchain.",
+      "filename": "main.cpp",
+      "id": "8a397db6-0d4d-4f7d-9312-19ff28208451",
+      "language": "cpp",
+      "lesson_id": "802e2f4f-42ed-4070-ae23-c69d6f9d3ae0",
+      "position": 2,
+      "title": "Bubble Sort and Stable Swaps — cpp"
+    },
+    {
+      "code": "values = [5, 1, 4, 2]\nprint(sorted(values))",
+      "description": "Read-only example; run locally with the documented toolchain.",
+      "filename": "main.python",
+      "id": "18b732d2-bd12-48e6-88a4-850f7a1fc97c",
+      "language": "python",
+      "lesson_id": "802e2f4f-42ed-4070-ae23-c69d6f9d3ae0",
+      "position": 3,
+      "title": "Bubble Sort and Stable Swaps — python"
+    },
+    {
+      "code": "import java.util.Arrays;\n\nclass Main {\n    public static void main(String[] args) {\n        int[] values = {5, 1, 4, 2};\n        Arrays.sort(values);\n        System.out.println(Arrays.toString(values));\n    }\n}",
+      "description": "Read-only example; run locally with the documented toolchain.",
+      "filename": "main.java",
+      "id": "62e0992d-d02c-4e7b-b6d4-bd82d55f7d6f",
+      "language": "java",
+      "lesson_id": "802e2f4f-42ed-4070-ae23-c69d6f9d3ae0",
+      "position": 4,
+      "title": "Bubble Sort and Stable Swaps — java"
+    }
+  ],
+  "content_en": "Introduction\nBubble Sort and Stable Swaps introduces using adjacent comparisons to expose ordering through a deterministic algorithm trace.\n\nLearning objectives\n- State the problem, inputs, outputs, constraints, and correctness condition.\n- Write pseudocode and preserve an invariant while implementing using adjacent comparisons to expose ordering.\n- Explain correctness, edge cases, and time and space complexity.\n\nPrerequisites\nBinary Search\n\nProblem statement\nGiven a valid input and the stated constraints, apply using adjacent comparisons to expose ordering and return a result without changing the contract.\n\nInput and output examples\nInput: [5, 1, 4, 2], target=4\nOutput: a valid index or ordered result.\n\nConstraints\nState input size, ordering, duplicate behavior, numeric range, and whether mutation is allowed before implementation.\n\nComplete theory\nBubble sort repeatedly swaps adjacent out-of-order values. With the early-stop flag it is best-case O(n) on already sorted input, worst-case O(n²), and O(1) auxiliary space. It is useful for teaching invariants, not usually for production-scale sorting.\n\nPseudocode\n```text\nread input and constraints\ninitialize state and invariant\nrepeat while the search/work condition holds\n  apply one valid transition\nreturn the postcondition\n```\n\nFlowchart\n`start -> validate assumptions -> process one state -> condition? -> next state / return -> end`\n\nInteractive visualization\nUse `/courses/algorithms/visualizer` to step through deterministic search and sorting traces. The visual state represents the actual values and operation counters; it is not a decorative animation.\n\nWorking implementations\n```python\ndef bubble_sort(values):\n    values = values[:]\n    for end in range(len(values) - 1, 0, -1):\n        changed = False\n        for index in range(end):\n            if values[index] > values[index + 1]:\n                values[index], values[index + 1] = values[index + 1], values[index]\n                changed = True\n        if not changed:\n            break\n    return values\n\nprint(bubble_sort([5, 1, 4, 2]))\n```\n\nExpected output\nThe sample produces deterministic output. Run equivalent examples locally with the documented compiler or interpreter; hosted arbitrary execution is disabled.\n\nLine-by-line explanation\nThe input establishes the state, each loop transition reduces or advances the remaining work, and the return value satisfies the postcondition. Check the first, last, empty, duplicate, and already-solved cases.\n\nCorrectness explanation\nThe invariant is true before the first iteration, preserved by every transition, and strong enough at termination to prove the result. If the algorithm uses recursion, prove the base case and that each call moves toward it.\n\nTime complexity\nState best, average, and worst cases separately. Use O notation for growth, identify amortized assumptions, and do not call an average-case bound a guaranteed worst-case bound.\n\nSpace complexity\nReport auxiliary memory separately from input storage, including recursion depth, queues, temporary arrays, and graph metadata.\n\nEdge cases\nEmpty input, one element, duplicate values, already sorted input, reverse order, missing target, maximum constraint, and invalid assumptions must be tested explicitly.\n\nCommon mistakes\n- Applying binary search to unsorted data.\n- Using a loop without a progress or termination argument.\n- Ignoring integer overflow or midpoint calculation in C/C++.\n- Reporting only a typical case and omitting worst-case behavior.\n\nBest practices\nKeep pseudocode and implementation aligned, use bounds checks, test a trusted reference, document stability and mutation, and make complexity assumptions visible.\n\nSecurity considerations\nThe platform displays read-only code. It does not compile or execute arbitrary C/C++/Python/Java in FastAPI workers and does not expose hidden answers in the client bundle.\n\nPractice exercises\n- Easy: trace the algorithm on a three-element input.\n- Medium: add an empty and duplicate case with a written invariant.\n- Challenge: implement the same contract in two supported languages and compare complexity.\nHint: write the postcondition before optimizing.\nGuided solution: formalize -> trace -> implement -> prove -> test -> measure.\n\nQuiz\n1. What should be written before code? Problem contract, constraints, and invariant.\n2. True or false: average-case O(n) is automatically worst-case O(n). False.\n3. What does a correctness proof establish? That the implementation satisfies the stated contract.\n4. What is unsafe without an isolated runner? Executing arbitrary student code.\n\nSummary\nYou can now explain using adjacent comparisons to expose ordering, trace its real state transitions, and justify correctness and complexity.\n\nNext lesson\nModule 1 Review and Assessment\n",
+  "content_file": "lessons/01-bubble-sort-and-stable-swaps.json",
+  "content_mm": "Bubble Sort and Stable Swaps ကို using adjacent comparisons to expose ordering နှင့်အတူ လေ့လာပါမည်။\n\nBubble sort သည် adjacent values များကို နှိုင်းယှဉ်ပြီး out-of-order ဖြစ်လျှင် swap လုပ်သည်။",
+  "course_id": "05078316-e071-4821-b8f8-e1a5614c4993",
+  "course_slug": "algorithms",
+  "description": "Bubble sort repeatedly swaps adjacent out-of-order values. With the early-stop flag it is best-case O(n) on already sorted input, worst-case O(n²), and O(1) auxiliary space. It is useful for teaching invariants, not usually for production-scale sorting.",
+  "duration_minutes": 75,
+  "exercises": [
+    {
+      "description_en": "Implement using adjacent comparisons to expose ordering; state input/output, add empty, duplicate, missing-target, and maximum-size tests, then explain the invariant and complexity.",
+      "description_mm": "using adjacent comparisons to expose ordering ကို implement လုပ်ပြီး empty၊ duplicate၊ missing target နှင့် maximum-size test များ ထည့်ကာ invariant နှင့် complexity ကို ရှင်းပြပါ။",
+      "difficulty": "beginner",
+      "id": "56870c40-d447-4139-90b2-348640da1dfe",
+      "language": "python",
+      "lesson_id": "802e2f4f-42ed-4070-ae23-c69d6f9d3ae0",
+      "slug": "algorithms-m01-6-bubble-sort-and-stable-swaps",
+      "starter_code": "def bubble_sort(values):\n    values = values[:]\n    for end in range(len(values) - 1, 0, -1):\n        changed = False\n        for index in range(end):\n            if values[index] > values[index + 1]:\n                values[index], values[index + 1] = values[index + 1], values[index]\n                changed = True\n        if not changed:\n            break\n    return values\n\nprint(bubble_sort([5, 1, 4, 2]))",
+      "tests": [],
+      "title": "Bubble Sort and Stable Swaps lab"
+    }
+  ],
+  "id": "802e2f4f-42ed-4070-ae23-c69d6f9d3ae0",
+  "module_id": "52a99e9d-6d6c-4dba-aff1-27e67fbfa366",
+  "order_index": 6,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the contract, invariant, edge cases, and complexity before retrying missed questions.",
+    "id": "7dfac4b7-2cb3-4e0d-b6ed-81e63cc23aba",
+    "questions": [
+      {
+        "explanation": "The contract defines behavior and the invariant supports correctness.",
+        "id": "0981b38f-40a9-488c-8524-a14ac37b24f1",
+        "options": [
+          "A contract and invariant",
+          "Only a screenshot",
+          "An unbounded loop"
+        ],
+        "position": 1,
+        "prompt": "Which artifact best clarifies using adjacent comparisons to expose ordering?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "They describe different input distributions or guarantees.",
+        "id": "17e680c4-8e31-45f9-a685-5d2c021714d0",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a worst-case claim can be replaced by an average-case claim.",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Edge cases reveal incorrect assumptions and bounds.",
+        "id": "ee06e166-afa5-4890-93f7-00e60a1b2d27",
+        "options": [
+          "Empty and maximum valid input",
+          "Only one typical input",
+          "No edge cases"
+        ],
+        "position": 3,
+        "prompt": "Which case should be tested?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Process, network, filesystem, and resource isolation are required.",
+        "id": "86942626-5145-4700-89b0-247f8bc161d2",
+        "options": [
+          "A strongly isolated runner",
+          "The API worker",
+          "The browser with secrets"
+        ],
+        "position": 4,
+        "prompt": "Where should untrusted code execute?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Bubble Sort and Stable Swaps knowledge check"
+  },
+  "slug": "01-bubble-sort-and-stable-swaps",
+  "syntax_reference_ids": [
+    "a85ed6f7-1386-4f88-8a80-823058bb846c"
+  ],
+  "title": "Bubble Sort and Stable Swaps",
+  "translation": {
+    "english_available": true,
+    "english_length": 4786,
+    "myanmar_available": true,
+    "myanmar_length": 193
+  }
+}

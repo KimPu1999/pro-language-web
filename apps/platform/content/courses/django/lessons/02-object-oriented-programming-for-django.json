@@ -1,0 +1,197 @@
+{
+  "code_examples": [
+    {
+      "code": "class Student:\n    def __init__(self, student_id: int, name: str) -> None:\n        self.student_id = student_id\n        self.name = name\n\nstudent = Student(7, \"Mya\")\nprint(student.name)",
+      "description": "Expected output: Mya\n\nA service can pass a plain Student object between validation and formatting steps.",
+      "filename": "lesson-03.py",
+      "id": "14b07fe5-2770-4f98-ad7c-b5b72eb93af0",
+      "language": "python",
+      "lesson_id": "ca3ab789-219a-47c2-8d84-48b03f09aa7a",
+      "position": 1,
+      "title": "Create a Student class"
+    },
+    {
+      "code": "class Student:\n    def __init__(self, scores: list[int]) -> None:\n        self.scores = scores\n\n    def average(self) -> float:\n        return sum(self.scores) / len(self.scores)\n\nprint(round(Student([70, 90]).average(), 1))",
+      "description": "Expected output: 80.0\n\nEncapsulated calculations can be reused by a Django service and tested without a database.",
+      "filename": "lesson-03.py",
+      "id": "c34861ee-606a-40a2-84e2-36df7c2e6f1b",
+      "language": "python",
+      "lesson_id": "ca3ab789-219a-47c2-8d84-48b03f09aa7a",
+      "position": 2,
+      "title": "Student methods"
+    },
+    {
+      "code": "class Person:\n    def __init__(self, name: str) -> None:\n        self.name = name\n\nclass Teacher(Person):\n    role = \"teacher\"\n\nclass Student(Person):\n    role = \"student\"\n\nprint(Teacher(\"Ko\").role, Student(\"Su\").role)",
+      "description": "Expected output: teacher student\n\nUse inheritance for a genuine is-a relationship with stable shared behavior.",
+      "filename": "lesson-03.py",
+      "id": "5baf34c4-20c1-4251-b3e1-89fd9221de2d",
+      "language": "python",
+      "lesson_id": "ca3ab789-219a-47c2-8d84-48b03f09aa7a",
+      "position": 3,
+      "title": "Teacher and Student classes"
+    },
+    {
+      "code": "class GradePolicy:\n    def passed(self, score: int) -> bool:\n        return score >= 60\n\nclass StudentService:\n    def __init__(self, policy: GradePolicy) -> None:\n        self.policy = policy\n\n    def can_progress(self, score: int) -> bool:\n        return self.policy.passed(score)\n\nprint(StudentService(GradePolicy()).can_progress(72))",
+      "description": "Expected output: True\n\nDjango services can receive repositories, validators, or policies as dependencies for testing.",
+      "filename": "lesson-03.py",
+      "id": "7731af8a-fb3c-4878-8ea1-781c6f767ab9",
+      "language": "python",
+      "lesson_id": "ca3ab789-219a-47c2-8d84-48b03f09aa7a",
+      "position": 4,
+      "title": "Composition and overrides"
+    },
+    {
+      "code": "from django.db import models\n\nclass Course(models.Model):\n    title = models.CharField(max_length=180)\n\n# Course.objects.create(title=\"Python\") persists through the ORM.",
+      "description": "Expected output: The model definition describes a database table; persistence requires migrations and ORM calls.\n\nThis distinction prevents learners from treating an in-memory object as saved data.",
+      "filename": "lesson-03.py",
+      "id": "b8364554-7b91-4fd1-8e88-43e8e1a62187",
+      "language": "python",
+      "lesson_id": "ca3ab789-219a-47c2-8d84-48b03f09aa7a",
+      "position": 5,
+      "title": "Django model class boundary"
+    }
+  ],
+  "content_en": "# Object-Oriented Programming for Django\n\nIntroduction\nUnderstand plain Python objects before connecting object-oriented design to Django models and class-based views.\n\nLearning objectives\n- Explain classes, objects, methods, properties, inheritance, composition, and Django models in your own words.\n- Build and inspect five executable Python examples.\n- Identify how the concept becomes a safe Django boundary.\n\nPrerequisites\nBasic Python syntax, a terminal, and the completed previous lesson. Run examples in an isolated temporary project; never execute learner code inside the live Learn-Coding application.\n\nDetailed theory\nA class defines behavior and data shape; an object is one instance created from that definition. Instance attributes belong to one object, class attributes are shared, and methods express operations. Composition is often safer than deep inheritance because a service can contain a validator or repository without pretending to be one. A plain Python object exists in memory only. A Django model is a framework-managed class whose instances can be persisted through the ORM; defining a class alone never writes a database row.\n\nCore concepts\nclasses, objects, methods, properties, inheritance, composition, and Django models. Values cross trust boundaries only after validation. Keep domain decisions in Python code and keep framework adapters thin.\n\nSyntax and usage\n```python\nclass Student:\n    def __init__(self, name: str) -> None:\n        self.name = name\n\n    def summary(self) -> str:\n        return self.name\n```\n\nCode examples\n### Example 1: Create a Student class\n\n\"\n            f\"Introduction\nCreate a Student class demonstrates one focused classes, objects, methods, properties, inheritance, composition, and Django models idea.\n\n\"\n            f\"Input\nThe constructor receives an id and name.\n\n\"\n            f\"Code\n```python\nclass Student:\n    def __init__(self, student_id: int, name: str) -> None:\n        self.student_id = student_id\n        self.name = name\n\nstudent = Student(7, \"Mya\")\nprint(student.name)\n```\n\n\"\n            f\"Expected output\nMya\n\n\"\n            f\"Line-by-line explanation\n__init__ stores instance attributes on this particular object. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nConfusing a class definition with a saved database row.; Forgetting self on instance methods.\n\n\"\n            f\"Real-world relevance\nA service can pass a plain Student object between validation and formatting steps.\n### Example 2: Student methods\n\n\"\n            f\"Introduction\nStudent methods demonstrates one focused classes, objects, methods, properties, inheritance, composition, and Django models idea.\n\n\"\n            f\"Input\nThe object is initialized with two scores.\n\n\"\n            f\"Code\n```python\nclass Student:\n    def __init__(self, scores: list[int]) -> None:\n        self.scores = scores\n\n    def average(self) -> float:\n        return sum(self.scores) / len(self.scores)\n\nprint(round(Student([70, 90]).average(), 1))\n```\n\n\"\n            f\"Expected output\n80.0\n\n\"\n            f\"Line-by-line explanation\nThe method reads object state through self and returns a calculation. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nConfusing a class definition with a saved database row.; Forgetting self on instance methods.\n\n\"\n            f\"Real-world relevance\nEncapsulated calculations can be reused by a Django service and tested without a database.\n### Example 3: Teacher and Student classes\n\n\"\n            f\"Introduction\nTeacher and Student classes demonstrates one focused classes, objects, methods, properties, inheritance, composition, and Django models idea.\n\n\"\n            f\"Input\nBoth objects receive a name from the base class.\n\n\"\n            f\"Code\n```python\nclass Person:\n    def __init__(self, name: str) -> None:\n        self.name = name\n\nclass Teacher(Person):\n    role = \"teacher\"\n\nclass Student(Person):\n    role = \"student\"\n\nprint(Teacher(\"Ko\").role, Student(\"Su\").role)\n```\n\n\"\n            f\"Expected output\nteacher student\n\n\"\n            f\"Line-by-line explanation\nInheritance reuses the common constructor while each subclass supplies a role. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nConfusing a class definition with a saved database row.; Forgetting self on instance methods.\n\n\"\n            f\"Real-world relevance\nUse inheritance for a genuine is-a relationship with stable shared behavior.\n### Example 4: Composition and overrides\n\n\"\n            f\"Introduction\nComposition and overrides demonstrates one focused classes, objects, methods, properties, inheritance, composition, and Django models idea.\n\n\"\n            f\"Input\nStudentService receives a GradePolicy object.\n\n\"\n            f\"Code\n```python\nclass GradePolicy:\n    def passed(self, score: int) -> bool:\n        return score >= 60\n\nclass StudentService:\n    def __init__(self, policy: GradePolicy) -> None:\n        self.policy = policy\n\n    def can_progress(self, score: int) -> bool:\n        return self.policy.passed(score)\n\nprint(StudentService(GradePolicy()).can_progress(72))\n```\n\n\"\n            f\"Expected output\nTrue\n\n\"\n            f\"Line-by-line explanation\nComposition delegates the rule instead of hardcoding it inside the service. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nConfusing a class definition with a saved database row.; Forgetting self on instance methods.\n\n\"\n            f\"Real-world relevance\nDjango services can receive repositories, validators, or policies as dependencies for testing.\n### Example 5: Django model class boundary\n\n\"\n            f\"Introduction\nDjango model class boundary demonstrates one focused classes, objects, methods, properties, inheritance, composition, and Django models idea.\n\n\"\n            f\"Input\nThe model class is declared in an installed Django app.\n\n\"\n            f\"Code\n```python\nfrom django.db import models\n\nclass Course(models.Model):\n    title = models.CharField(max_length=180)\n\n# Course.objects.create(title=\"Python\") persists through the ORM.\n```\n\n\"\n            f\"Expected output\nThe model definition describes a database table; persistence requires migrations and ORM calls.\n\n\"\n            f\"Line-by-line explanation\nThe class declaration alone does not create a row; migrations and a database operation are required. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nConfusing a class definition with a saved database row.; Forgetting self on instance methods.\n\n\"\n            f\"Real-world relevance\nThis distinction prevents learners from treating an in-memory object as saved data.\n\nCommon mistakes\n- Confusing a class definition with a saved database row.\n- Forgetting self on instance methods.\n- Sharing mutable class state between students.\n- Using inheritance where composition is clearer.\n\nBest practices\nGive objects one cohesive responsibility, keep state private through properties where useful, and test plain objects independently from Django.\n\nPractical exercises\n1. Create a Student class with constructor and summary method.\n2. Add score validation and an average property.\n3. Model Course and Enrollment as plain objects.\n4. Implement a policy using composition.\n5. Explain which part would become a Django model and which part remains a service.\n\nHomework\nObject-Oriented Student Management System: implement Student, Course, and Enrollment objects, add validation, and write tests that prove objects are not persisted until an explicit repository or ORM operation runs.\n\nKnowledge quiz\nAnswer the lesson quiz after running the examples. Explain the reason for each answer instead of memorizing a keyword.\n\nLesson summary\nObject-oriented design clarifies state and behavior, while Django models add persistence as a separate framework responsibility.\n\nFurther learning\nRead the official Python documentation for the relevant language feature and the Django documentation for the integration boundary. Continue with the next lesson only after the exercises and tests pass.",
+  "content_file": "lessons/02-object-oriented-programming-for-django.json",
+  "content_mm": "# Object-Oriented Programming for Django\n\nမိတ်ဆက်\nUnderstand plain Python objects before connecting object-oriented design to Django models and class-based views. ကို Python နှင့် Django ဆက်စပ်အသုံးပြုနိုင်အောင် လေ့လာမည်။\n\nသင်ယူပြီးနောက် လုပ်နိုင်ရမည့်အရာများ\n- classes, objects, methods, properties, inheritance, composition, and Django models ကို ကိုယ်ပိုင်စကားဖြင့် ရှင်းပြနိုင်ရန်။\n- Python example ငါးခုကို isolated environment တွင် run/test လုပ်နိုင်ရန်။\n- Concept ကို Django boundary အဖြစ် လုံခြုံစွာ ချိတ်ဆက်နိုင်ရန်။\n\nလိုအပ်ချက်\nPython syntax အခြေခံ၊ terminal အသုံးပြုနိုင်မှုနှင့် ယခင် lesson ပြီးမြောက်မှု လိုအပ်သည်။ Example များကို temporary project ထဲတွင်သာ run ပါ။ Live Learn-Coding application ထဲတွင် learner code မ run ပါနှင့်။\n\nအသေးစိတ်သီအိုရီ\nClass သည် data shape နှင့် behavior ကို သတ်မှတ်ပြီး object သည် ထို class မှ ဖန်တီးသော instance တစ်ခုဖြစ်သည်။ Instance attribute သည် object တစ်ခုအတွက်သာ ဖြစ်ပြီး class attribute သည် မျှဝေသုံးသည်။ Deep inheritance ထက် composition သည် မကြာခဏ ပိုလုံခြုံသည်။ Plain Python object သည် memory ထဲတွင်သာ ရှိပြီး database မသိမ်းပါ။ Django model သည် ORM က စီမံသော class ဖြစ်သောကြောင့် save() နှင့် migration စနစ်ဖြင့်သာ persistence ရသည်။\n\nအဓိကအယူအဆများ\nclasses, objects, methods, properties, inheritance, composition, and Django models ကို နားလည်ပြီး user input သို့မဟုတ် file data များကို trust boundary တွင် validate လုပ်ပါ။ Business rule များကို Python code ထဲတွင်ထားပြီး framework adapter ကို သေးငယ်စွာထားပါ။\n\nSyntax နှင့် အသုံးပြုပုံ\n```python\nclass Student:\n    def __init__(self, name: str) -> None:\n        self.name = name\n\n    def summary(self) -> str:\n        return self.name\n```\n\nCode ဥပမာများ\n### ဥပမာ 1: Create a Student class\n\n\"\n            f\"မိတ်ဆက်\nStudent class နှင့် object တစ်ခုဖန်တီးပြီး name ကို ဖတ်သည်။\n\n\"\n            f\"Input\nThe constructor receives an id and name.\n\n\"\n            f\"Code\n```python\nclass Student:\n    def __init__(self, student_id: int, name: str) -> None:\n        self.student_id = student_id\n        self.name = name\n\nstudent = Student(7, \"Mya\")\nprint(student.name)\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\nMya\n\n\"\n            f\"ရှင်းလင်းချက်\nStudent class နှင့် object တစ်ခုဖန်တီးပြီး name ကို ဖတ်သည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nClass definition ကို database row အဖြစ် မှားယွင်းယူဆခြင်း။; Instance method တွင် self မထည့်ခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nValidation နှင့် formatting အဆင့်များအကြား plain object ကို ပို့နိုင်သည်.\n### ဥပမာ 2: Student methods\n\n\"\n            f\"မိတ်ဆက်\nObject ၏ score များမှ method ဖြင့် average တွက်သည်။\n\n\"\n            f\"Input\nThe object is initialized with two scores.\n\n\"\n            f\"Code\n```python\nclass Student:\n    def __init__(self, scores: list[int]) -> None:\n        self.scores = scores\n\n    def average(self) -> float:\n        return sum(self.scores) / len(self.scores)\n\nprint(round(Student([70, 90]).average(), 1))\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\n80.0\n\n\"\n            f\"ရှင်းလင်းချက်\nObject ၏ score များမှ method ဖြင့် average တွက်သည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nClass definition ကို database row အဖြစ် မှားယွင်းယူဆခြင်း။; Instance method တွင် self မထည့်ခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nDatabase မလိုဘဲ Django service တွင် ပြန်သုံး၍ test လုပ်နိုင်သည်.\n### ဥပမာ 3: Teacher and Student classes\n\n\"\n            f\"မိတ်ဆက်\nTeacher နှင့် Student သည် Person မှ name constructor ကို အမွေဆက်ခံပြီး role ခွဲသည်။\n\n\"\n            f\"Input\nBoth objects receive a name from the base class.\n\n\"\n            f\"Code\n```python\nclass Person:\n    def __init__(self, name: str) -> None:\n        self.name = name\n\nclass Teacher(Person):\n    role = \"teacher\"\n\nclass Student(Person):\n    role = \"student\"\n\nprint(Teacher(\"Ko\").role, Student(\"Su\").role)\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\nteacher student\n\n\"\n            f\"ရှင်းလင်းချက်\nTeacher နှင့် Student သည် Person မှ name constructor ကို အမွေဆက်ခံပြီး role ခွဲသည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nClass definition ကို database row အဖြစ် မှားယွင်းယူဆခြင်း။; Instance method တွင် self မထည့်ခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nအမှန်တကယ် is-a relationship ရှိသည့်အခါ inheritance သုံးပါ.\n### ဥပမာ 4: Composition and overrides\n\n\"\n            f\"မိတ်ဆက်\nStudentService ထဲသို့ GradePolicy object ထည့်ပြီး rule ကို delegate လုပ်သည်။\n\n\"\n            f\"Input\nStudentService receives a GradePolicy object.\n\n\"\n            f\"Code\n```python\nclass GradePolicy:\n    def passed(self, score: int) -> bool:\n        return score >= 60\n\nclass StudentService:\n    def __init__(self, policy: GradePolicy) -> None:\n        self.policy = policy\n\n    def can_progress(self, score: int) -> bool:\n        return self.policy.passed(score)\n\nprint(StudentService(GradePolicy()).can_progress(72))\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\nTrue\n\n\"\n            f\"ရှင်းလင်းချက်\nStudentService ထဲသို့ GradePolicy object ထည့်ပြီး rule ကို delegate လုပ်သည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nClass definition ကို database row အဖြစ် မှားယွင်းယူဆခြင်း။; Instance method တွင် self မထည့်ခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nDjango service တွင် repository/validator/policy ကို dependency အဖြစ် ထည့်ပြီး test လုပ်နိုင်သည်.\n### ဥပမာ 5: Django model class boundary\n\n\"\n            f\"မိတ်ဆက်\nDjango model class သည် table ပုံစံကို သတ်မှတ်ပေးပြီး class ရေးရုံဖြင့် row မသိမ်းပါ။\n\n\"\n            f\"Input\nThe model class is declared in an installed Django app.\n\n\"\n            f\"Code\n```python\nfrom django.db import models\n\nclass Course(models.Model):\n    title = models.CharField(max_length=180)\n\n# Course.objects.create(title=\"Python\") persists through the ORM.\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\nThe model definition describes a database table; persistence requires migrations and ORM calls.\n\n\"\n            f\"ရှင်းလင်းချက်\nDjango model class သည် table ပုံစံကို သတ်မှတ်ပေးပြီး class ရေးရုံဖြင့် row မသိမ်းပါ။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nClass definition ကို database row အဖြစ် မှားယွင်းယူဆခြင်း။; Instance method တွင် self မထည့်ခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nMigration နှင့် ORM operation လုပ်မှသာ database persistence ဖြစ်သည်.\n\nတွေ့ရများသောအမှားများ\n- Class definition ကို database row အဖြစ် မှားယွင်းယူဆခြင်း။\n- Instance method တွင် self မထည့်ခြင်း။\n- Mutable class state ကို student အားလုံး မျှဝေသုံးခြင်း။\n- Composition ပိုရှင်းသည့်နေရာတွင် inheritance သုံးခြင်း။\n\nအကောင်းဆုံးနည်းလမ်းများ\nObject တစ်ခုစီတွင် တာဝန်တစ်ခုကိုသာ ထားပါ၊ လိုအပ်ပါက property ဖြင့် state ကို ထိန်းပါ၊ plain object ကို Django နှင့် မချိတ်မီ သီးခြား test လုပ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းများ\n၁။ Constructor နှင့် summary method ပါသော Student class တည်ဆောက်ပါ။\n၂။ Score validation နှင့် average property ထည့်ပါ။\n၃။ Course နှင့် Enrollment ကို plain object အဖြစ် model လုပ်ပါ။\n၄။ Composition သုံးသော policy တည်ဆောက်ပါ။\n၅။ Django model ဖြစ်မည့်အပိုင်းနှင့် service ဖြစ်မည့်အပိုင်းကို ခွဲရှင်းပါ။\n\nအိမ်စာ\nObject-Oriented Student Management System တည်ဆောက်ပါ။ Student၊ Course နှင့် Enrollment object များ၊ validation နှင့် test များရေးပါ။ Explicit repository သို့မဟုတ် ORM operation မလုပ်မချင်း object များ database မသိမ်းကြောင်း စစ်ပါ။\n\nအသိပညာစစ်ဆေးမှု\nExample များကို run ပြီး lesson quiz ကို ဖြေပါ။ အဖြေကို မှတ်မိရုံမဟုတ်ဘဲ အကြောင်းရင်းကို ရှင်းပြပါ။\n\nLesson အနှစ်ချုပ်\nObject-oriented design သည် state နှင့် behavior ကို ရှင်းလင်းစေပြီး Django model သည် framework persistence တာဝန်ကို ထပ်ပေးသည်။\n\nဆက်လက်လေ့လာရန်\nသက်ဆိုင်ရာ Python official documentation နှင့် Django integration documentation ကို project version နှင့် ကိုက်ညီအောင် ဖတ်ပါ။ Exercise နှင့် test များ အောင်မြင်ပြီးမှ နောက် lesson သို့ ဆက်ပါ။",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "Understand plain Python objects before connecting object-oriented design to Django models and class-based views.",
+  "duration_minutes": 60,
+  "exercises": [
+    {
+      "description_en": "1. Create a Student class with constructor and summary method.\n2. Add score validation and an average property.\n3. Model Course and Enrollment as plain objects.\n4. Implement a policy using composition.\n5. Explain which part would become a Django model and which part remains a service.",
+      "description_mm": "၁။ Constructor နှင့် summary method ပါသော Student class တည်ဆောက်ပါ။\n၂။ Score validation နှင့် average property ထည့်ပါ။\n၃။ Course နှင့် Enrollment ကို plain object အဖြစ် model လုပ်ပါ။\n၄။ Composition သုံးသော policy တည်ဆောက်ပါ။\n၅။ Django model ဖြစ်မည့်အပိုင်းနှင့် service ဖြစ်မည့်အပိုင်းကို ခွဲရှင်းပါ။",
+      "difficulty": "intermediate",
+      "id": "04b69c4b-7280-48c3-a165-8d2e59b049a8",
+      "language": "python",
+      "lesson_id": "ca3ab789-219a-47c2-8d84-48b03f09aa7a",
+      "slug": "django-python-foundations-3-practice",
+      "starter_code": "# Implement the exercise in an isolated project.\n",
+      "tests": [],
+      "title": "Object-Oriented Programming for Django practice"
+    }
+  ],
+  "id": "ca3ab789-219a-47c2-8d84-48b03f09aa7a",
+  "module_id": "1378d755-6f72-492b-aaaa-f857a26e1ea6",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the examples and explain each boundary before retrying.",
+    "id": "7d4664ca-0960-4f50-8e7a-618689264997",
+    "questions": [
+      {
+        "explanation": "Objects are created from class definitions.",
+        "id": "9d4ae7c3-7d1c-4f94-a267-9cf6508e612e",
+        "options": [
+          "An instance of a class",
+          "Only a database schema",
+          "A URL pattern",
+          "A template filter"
+        ],
+        "position": 1,
+        "prompt": "What is an object?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "self gives an instance method access to its object.",
+        "id": "70e31264-2816-4fa1-8300-edbf1360b043",
+        "options": [
+          "The current instance",
+          "The database server",
+          "The parent module",
+          "The URLconf"
+        ],
+        "position": 2,
+        "prompt": "What does self refer to?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The initializer assigns starting values.",
+        "id": "a613779c-2578-4a7e-aad2-a6d89ac01881",
+        "options": [
+          "Initialize instance state",
+          "Run migrations automatically",
+          "Publish a course",
+          "Render CSS"
+        ],
+        "position": 3,
+        "prompt": "What does __init__ commonly do?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Persistence requires an explicit storage operation.",
+        "id": "86dd8f01-ad4e-4080-86a9-f219df9d848b",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 4,
+        "prompt": "True or false: defining a plain Python class saves a database row.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Composition makes dependencies explicit.",
+        "id": "ea510644-dfb1-4bbe-8d44-4598b5ad0a42",
+        "options": [
+          "When one object uses another collaborator",
+          "Only for CSS",
+          "To avoid all tests",
+          "To replace constructors"
+        ],
+        "position": 5,
+        "prompt": "When is composition useful?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The database schema and write operation are separate steps.",
+        "id": "774c4fbd-cdf7-4a9f-95cc-530d1cb8ad34",
+        "options": [
+          "Migrations and ORM operations",
+          "A class name alone",
+          "A template comment",
+          "A browser refresh"
+        ],
+        "position": 6,
+        "prompt": "What adds ORM persistence to a Django model?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Class attributes can be shared by instances.",
+        "id": "d653fefe-1d39-404a-840c-c4cb9e9dc040",
+        "options": [
+          "A value shared through the class",
+          "Always a database row",
+          "A request body",
+          "A module import"
+        ],
+        "position": 7,
+        "prompt": "What is a class attribute?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Small isolated tests reveal domain errors quickly.",
+        "id": "985054ab-877a-40e4-83de-2358c028c36a",
+        "options": [
+          "To get fast feedback without framework or database setup",
+          "To bypass all validation",
+          "To make secrets public",
+          "To delete migrations"
+        ],
+        "position": 8,
+        "prompt": "Why test plain domain objects separately?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Object-Oriented Programming for Django knowledge check"
+  },
+  "slug": "02-object-oriented-programming-for-django",
+  "syntax_reference_ids": [],
+  "title": "Object-Oriented Programming for Django",
+  "translation": {
+    "english_available": true,
+    "english_length": 8508,
+    "myanmar_available": true,
+    "myanmar_length": 8037
+  }
+}

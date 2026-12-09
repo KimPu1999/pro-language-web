@@ -1,0 +1,89 @@
+{
+  "code_examples": [
+    {
+      "code": "using System;\n\nConsole.WriteLine(\"C# runs on .NET.\");",
+      "description": "Read-only C# example. Use a local supported .NET SDK; hosted arbitrary execution is disabled.",
+      "filename": "Program.cs",
+      "id": "e7d982f0-4bc7-4fea-845a-bf024177ebe2",
+      "language": "csharp",
+      "lesson_id": "83a4c73b-a224-4bed-bdec-aeaddbb1793d",
+      "position": 1,
+      "title": "What Are C# and .NET? example"
+    }
+  ],
+  "content_en": "Introduction\nWhat Are C# and .NET? introduces managed application development and the .NET runtime using modern C# and a supported .NET SDK.\n\nLearning objectives\n- Explain managed application development and the .NET runtime and identify its compile-time or runtime boundary.\n- Read and write C# with nullable awareness, explicit contracts, and safe failures.\n- Connect the example to APIs, databases, testing, security, and deployment choices.\n\nPrerequisites\nBasic programming and a terminal. Use a supported .NET SDK.\n\nChosen compatibility\nUse a supported .NET SDK documented by the project, enable nullable analysis and analyzers, and declare the target framework in the .csproj. Verify the exact SDK, ASP.NET Core, EF Core, and database-provider versions before running framework examples.\n\nDetailed theory\nC# is a strongly typed language used with the .NET runtime and SDK. The compiler produces an intermediate representation that the runtime executes and optimizes. Modern C# supports console tools, web APIs, desktop applications, cloud services, and games. Choose a supported .NET SDK and document the language version in the project file.\n\nC# syntax\nusing System;\nConsole.WriteLine(value);\n\nWorking code example\n```csharp\nusing System;\n\nConsole.WriteLine(\"C# runs on .NET.\");\n```\n\nExpected output\nRun the example with `dotnet run` in a local project using the documented SDK. The shown input produces deterministic output.\n\nLine-by-line explanation\nThe using directive or project context supplies APIs. Declarations establish compile-time types. The central statement performs one focused operation, and the final statement exposes a result. Read compiler diagnostics from the first reported line before changing unrelated code.\n\nCompiler error explanation\nCommon diagnostics include assigning a value of the wrong type, possible null dereference, missing namespace/reference, and invalid overload arguments. Fix the underlying contract or guard instead of suppressing the warning globally.\n\nCommon mistakes\n- Running a project with an unsupported SDK or target framework.\n- Disabling nullable warnings instead of handling a possible null.\n- Blocking on async work with .Result or .Wait in server code.\n- Building SQL by concatenation or logging secrets and tokens.\n\nBest practices\nEnable nullable reference types, use analyzers, prefer immutable records where appropriate, validate external input, use parameterized SQL, dispose resources with using, add cancellation and timeouts, test behavior, and document runtime compatibility.\n\nSecurity considerations\nNever execute arbitrary C# inside FastAPI workers. A runner must isolate processes, network, filesystem, CPU, memory, output, concurrency, and cleanup. Enforce authentication and authorization server-side and keep secrets outside source code.\n\nPractice exercises\n- Easy: reproduce the example and introduce one intentional compiler error.\n- Medium: fix it without suppressing the diagnostic.\n- Challenge: add validation, cancellation, or a database boundary appropriate to the topic.\nHints: identify what the compiler proves, what runtime input can violate, and where the boundary should validate.\nGuided solution: run `dotnet build`, fix the first diagnostic, then add a focused test for the failure case.\n\nQuiz\n1. What should be enabled for null analysis? Nullable reference types.\n2. True or false: the client may decide whether a server request is authorized. False.\n3. Which SQL approach is recommended? Parameterized commands.\n4. What must a code runner isolate? Process, network, filesystem, and resources.\n\nSummary\nYou can now explain managed application development and the .NET runtime, interpret C# diagnostics, and separate compile-time checks from runtime validation.\n\nNext lesson\nContinue to the next lesson.\n",
+  "content_file": "lessons/01-what-are-c-and-net.json",
+  "content_mm": "What Are C# and .NET? ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nC# သည် .NET runtime နှင့်အတူ strongly typed application များ တည်ဆောက်ရန် အသုံးပြုသော language ဖြစ်သည်။",
+  "course_id": "f325565d-0623-4dc8-8b3a-48950f3fb559",
+  "course_slug": "csharp",
+  "description": "C# is a strongly typed language used with the .NET runtime and SDK. The compiler produces an intermediate representation that the runtime executes and optimizes. Modern C# supports console tools, web APIs, desktop applications, cloud services, and games. Choose a supported .NET SDK and document the language version in the project file.",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "83a4c73b-a224-4bed-bdec-aeaddbb1793d",
+  "module_id": "2934835d-e097-482b-9b9c-e5adbfebfd52",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the C# and security explanations, then retry missed concepts.",
+    "id": "df7fe87b-4724-42fa-b061-f8cf0024e2ed",
+    "questions": [
+      {
+        "explanation": "Compiler analysis is useful when contracts and runtime validation are both respected.",
+        "id": "5b74890a-5963-4d98-96dc-e819138f43cd",
+        "options": [
+          "Nullable analysis and explicit contracts",
+          "Suppressing all warnings",
+          "Trusting client flags"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports managed application development and the .NET runtime?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Blocking can cause poor throughput and deadlocks; await asynchronously with cancellation.",
+        "id": "2b694ff5-6d55-46e9-9b5f-ef28526e2f35",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: async server code should block on .Result by default.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Parameters keep values separate from SQL instructions.",
+        "id": "2f99221e-805c-4f5a-8984-92a90da3a72a",
+        "options": [
+          "Parameterized commands",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Declared compatibility makes builds repeatable.",
+        "id": "48e67135-8f41-4467-a21e-1d9b7d9180bc",
+        "options": [
+          "SDK and package compatibility",
+          "Only a logo",
+          "No version information"
+        ],
+        "position": 4,
+        "prompt": "What should be documented for framework lessons?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "What Are C# and .NET? knowledge check"
+  },
+  "slug": "01-what-are-c-and-net",
+  "syntax_reference_ids": [],
+  "title": "What Are C# and .NET?",
+  "translation": {
+    "english_available": true,
+    "english_length": 3792,
+    "myanmar_available": true,
+    "myanmar_length": 170
+  }
+}

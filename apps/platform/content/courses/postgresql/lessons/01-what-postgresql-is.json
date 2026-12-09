@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "CREATE TABLE courses (\n  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  title text NOT NULL\n);",
+      "description": "Safe PostgreSQL example for an isolated learning database; never run it against platform production data.",
+      "filename": "sql",
+      "id": "e4b64db0-c9dc-4d49-84c3-32ca4a830de6",
+      "language": "sql",
+      "lesson_id": "b194e33d-eaa3-48f1-a7f6-4668cf3c0754",
+      "position": 1,
+      "title": "What PostgreSQL Is SQL example"
+    },
+    {
+      "code": "Verify database identity, role, scope, columns, counts, query plan, permissions, and rollback/restore evidence.",
+      "description": "Safe PostgreSQL verification checklist with synthetic data.",
+      "filename": "verification.txt",
+      "id": "d5c0c774-ea9d-4cd5-8afb-1fda835ba372",
+      "language": "text",
+      "lesson_id": "b194e33d-eaa3-48f1-a7f6-4668cf3c0754",
+      "position": 2,
+      "title": "What PostgreSQL Is verification"
+    }
+  ],
+  "content_en": "Introduction\nWhat PostgreSQL Is introduces an open-source relational database, SQL, transactions, and extensibility through a safe, reproducible database workflow.\n\nLearning objectives\n- Explain an open-source relational database, SQL, transactions, and extensibility and its role in PostgreSQL.\n- Design explicit schema, query, transaction, and verification boundaries.\n- Keep credentials, production data, and unsafe execution outside the learning environment.\n\nPrerequisites\nBasic programming and SQL familiarity are helpful.\n\nOfficial database boundary\nThe Academy playground is a deterministic in-memory simulation. It never executes student SQL against platform PostgreSQL or exposes production tables.\n\nDetailed theory\nPostgreSQL is a relational database with strong SQL semantics, transactions, constraints, indexes, extensions, and operational tooling. A production database needs schema ownership, migrations, least-privilege roles, backups, monitoring, and an application boundary.\n\nSchema diagram\ncourses (id PK) 1 ---- * lessons (id PK, course_id FK)\nusers (id PK)   1 ---- * enrollments (student_id FK, course_id FK)\n\nSQL example (sql)\nCREATE TABLE courses (\n  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  title text NOT NULL\n);\n\nExpected query result\nOutput depends on the disposable local dataset. Verify database name, role, affected rows, constraints, and result ordering; never assume an empty or missing result is a server failure.\n\nStep-by-step implementation\n1. Confirm the isolated target database and role.\n2. Define or inspect the schema and constraints.\n3. Use parameterized values and a bounded query.\n4. Verify expected results and transaction behavior.\n5. Commit only after review, then document cleanup and recovery.\n\nCode explanation\nSeparate schema definition, query intent, parameters, result interpretation, and operational evidence. PostgreSQL constraints protect invariants even when multiple application clients write concurrently.\n\nCommon errors\n- Running DDL or DELETE against the wrong database.\n- Omitting a WHERE clause or deterministic ORDER BY.\n- Treating application validation as a database constraint.\n- Exposing connection strings or using platform tables in a playground.\n\nTroubleshooting\nCheck connection identity, schema search path, role privileges, data types, constraints, locks, transaction state, and the exact query plan. Reproduce with synthetic data and reset disposable state before retrying.\n\nBest practices\n- Use migrations, explicit columns, parameterized queries, least-privilege roles, backups, bounded reads, indexes based on evidence, and tested recovery.\n- Prefer transactions for related writes and verify affected rows.\n- Keep database secrets server-side and use TLS for remote connections.\n\nSecurity considerations\nStudent SQL must never run against the Academy production database. Use the in-memory simulator or an isolated disposable database with restrictions, timeouts, and no platform-data access.\n\nHands-on exercise\nDescribe a course database with courses, lessons, and enrollments, then identify the primary key and one foreign key.\n\nQuiz\nPostgreSQL သည် ဘာအမျိုးအစား database ဖြစ်သနည်း?\nOptions: Relational database | Only a text editor | A browser framework\nCorrect answer: Relational database\nExplanation: PostgreSQL stores relational data and provides SQL and transaction semantics.\n\nMini project\nDesign a small course database with an ERD, constraints, migration plan, two verified queries, one transaction, test data, rollback steps, and a least-privilege role plan.\n\nSummary\nYou can now reason about an open-source relational database, SQL, transactions, and extensibility using schema, query, transaction, security, and operations boundaries.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nPostgreSQL သည် SQL၊ transaction၊ constraint၊ index နှင့် extension များပါသော relational database ဖြစ်သည်။ Production တွင် migration၊ least privilege၊ backup နှင့် monitoring လိုအပ်သည်။\n",
+  "content_file": "lessons/01-what-postgresql-is.json",
+  "content_mm": "What PostgreSQL Is\n\nPostgreSQL သည် SQL၊ transaction၊ constraint၊ index နှင့် extension များပါသော relational database ဖြစ်သည်။ Production တွင် migration၊ least privilege၊ backup နှင့် monitoring လိုအပ်သည်။\n\nလေ့ကျင့်ခန်း\nDescribe a course database with courses, lessons, and enrollments, then identify the primary key and one foreign key.",
+  "course_id": "e52a6353-b5be-44c1-90b7-e085d1d0a1e9",
+  "course_slug": "postgresql",
+  "description": "an open-source relational database, SQL, transactions, and extensibility",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "b194e33d-eaa3-48f1-a7f6-4668cf3c0754",
+  "module_id": "687e290d-4e32-42df-9274-71636612d638",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review target database identity, schema constraints, parameterization, transactions, and cleanup before retrying.",
+    "id": "adab2d86-d20a-4678-8118-aa20649d0d2e",
+    "questions": [
+      {
+        "explanation": "PostgreSQL stores relational data and provides SQL and transaction semantics.",
+        "id": "86470489-bd2c-48b1-8fc0-f90c8a5bd951",
+        "options": [
+          "Relational database",
+          "Only a text editor",
+          "A browser framework"
+        ],
+        "position": 1,
+        "prompt": "PostgreSQL သည် ဘာအမျိုးအစား database ဖြစ်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The playground uses deterministic in-memory state.",
+        "id": "ce618065-4571-46ca-af78-21596a0e7cc2",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy playground executes student SQL against production PostgreSQL.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Safe database work is explicit, bounded, and isolated.",
+        "id": "79de7fd1-84b5-45f4-9f51-ee18ee779609",
+        "options": [
+          "Verify target, use parameters, and use a deliberate transaction",
+          "Run DELETE without a WHERE clause",
+          "Embed credentials in frontend code"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a database write workflow?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Database tuning needs workload evidence and trade-off analysis.",
+        "id": "f49de15b-38bd-4f19-95a2-b28e40d971c1",
+        "options": [
+          "After measuring workload, EXPLAIN output, correctness, and write cost",
+          "For every column automatically",
+          "Without checking the workload"
+        ],
+        "position": 4,
+        "prompt": "When should a PostgreSQL performance change be made?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "What PostgreSQL Is knowledge check"
+  },
+  "slug": "01-what-postgresql-is",
+  "syntax_reference_ids": [],
+  "title": "What PostgreSQL Is",
+  "translation": {
+    "english_available": true,
+    "english_length": 3996,
+    "myanmar_available": true,
+    "myanmar_length": 336
+  }
+}

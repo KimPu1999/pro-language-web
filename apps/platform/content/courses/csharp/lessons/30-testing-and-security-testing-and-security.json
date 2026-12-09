@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "using System;\n\nstring? input = null;\nvar safe = input ?? \"validated default\";\nConsole.WriteLine(safe);",
+      "description": "Read-only C# example for a supported .NET SDK. Expected result: Typed .NET example",
+      "filename": "Program.cs",
+      "id": "e28aca82-34d5-47db-a417-00b0326f0cb1",
+      "language": "csharp",
+      "lesson_id": "2367c928-b21a-4017-b8b9-d170569b863a",
+      "position": 1,
+      "title": "Testing and Security: Testing and Security primary C# example"
+    },
+    {
+      "code": "string? value = null;\nConsole.WriteLine(value ?? \"safe default\");",
+      "description": "Read-only C# example for a supported .NET SDK. Expected result: safe default",
+      "filename": "Program.cs",
+      "id": "b158f8bf-4172-456f-b473-3072416637ab",
+      "language": "csharp",
+      "lesson_id": "2367c928-b21a-4017-b8b9-d170569b863a",
+      "position": 2,
+      "title": "Testing and Security: Testing and Security nullable check"
+    },
+    {
+      "code": "using System.Threading.Tasks;\nawait Task.CompletedTask;\nConsole.WriteLine(\"async boundary ready\");",
+      "description": "Read-only C# example for a supported .NET SDK. Expected result: async boundary ready",
+      "filename": "Program.cs",
+      "id": "91ee5526-09f1-4d41-ad27-0315dd831259",
+      "language": "csharp",
+      "lesson_id": "2367c928-b21a-4017-b8b9-d170569b863a",
+      "position": 3,
+      "title": "Testing and Security: Testing and Security async boundary"
+    }
+  ],
+  "content_en": "Introduction\nTesting and Security: Testing and Security introduces confidence and threat boundaries; validation, diagnostics, authorization, and safe resource handling using modern C# and a supported .NET SDK.\n\nLearning objectives\n- Explain confidence and threat boundaries; validation, diagnostics, authorization, and safe resource handling and identify its compile-time or runtime boundary.\n- Read and write C# with nullable awareness, explicit contracts, and safe failures.\n- Connect the example to APIs, databases, testing, security, and deployment choices.\n\nPrerequisites\nComplete Module 29 and the preceding C# lesson.\n\nChosen compatibility\nUse a supported .NET SDK documented by the project, enable nullable analysis and analyzers, and declare the target framework in the .csproj. Verify the exact SDK, ASP.NET Core, EF Core, and database-provider versions before running framework examples.\n\nDetailed theory\nFor Testing and Security, validation, diagnostics, authorization, and safe resource handling. Begin with a typed contract and identify what the compiler can prove versus what runtime input can violate. Use the smallest .NET API that fits, add diagnostics and tests, and document SDK, target framework, package, database, and deployment compatibility.\n\nC# syntax\nType name = value;\nif (condition) { /* guarded operation */ }\n\nWorking code example\n```csharp\nusing System;\n\nstring? input = null;\nvar safe = input ?? \"validated default\";\nConsole.WriteLine(safe);\n```\n\nExpected output\nRun the example with `dotnet run` in a local project using the documented SDK. The shown input produces deterministic output.\n\nLine-by-line explanation\nThe using directive or project context supplies APIs. Declarations establish compile-time types. The central statement performs one focused operation, and the final statement exposes a result. Read compiler diagnostics from the first reported line before changing unrelated code.\n\nCompiler error explanation\nCommon diagnostics include assigning a value of the wrong type, possible null dereference, missing namespace/reference, and invalid overload arguments. Fix the underlying contract or guard instead of suppressing the warning globally.\n\nCommon mistakes\n- Running a project with an unsupported SDK or target framework.\n- Disabling nullable warnings instead of handling a possible null.\n- Blocking on async work with .Result or .Wait in server code.\n- Building SQL by concatenation or logging secrets and tokens.\n\nBest practices\nEnable nullable reference types, use analyzers, prefer immutable records where appropriate, validate external input, use parameterized SQL, dispose resources with using, add cancellation and timeouts, test behavior, and document runtime compatibility.\n\nSecurity considerations\nNever execute arbitrary C# inside FastAPI workers. A runner must isolate processes, network, filesystem, CPU, memory, output, concurrency, and cleanup. Enforce authentication and authorization server-side and keep secrets outside source code.\n\nPractice exercises\n- Easy: reproduce the example and introduce one intentional compiler error.\n- Medium: fix it without suppressing the diagnostic.\n- Challenge: add validation, cancellation, or a database boundary appropriate to the topic.\nHints: identify what the compiler proves, what runtime input can violate, and where the boundary should validate.\nGuided solution: run `dotnet build`, fix the first diagnostic, then add a focused test for the failure case.\n\nQuiz\n1. What should be enabled for null analysis? Nullable reference types.\n2. True or false: the client may decide whether a server request is authorized. False.\n3. Which SQL approach is recommended? Parameterized commands.\n4. What must a code runner isolate? Process, network, filesystem, and resources.\n\nSummary\nYou can now explain confidence and threat boundaries; validation, diagnostics, authorization, and safe resource handling, interpret C# diagnostics, and separate compile-time checks from runtime validation.\n\nNext lesson\nTesting and Security: Project Workshop\n",
+  "content_file": "lessons/30-testing-and-security-testing-and-security.json",
+  "content_mm": "Testing and Security: Testing and Security ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nTesting and Security ၏ Testing and Security တွင် confidence and threat boundaries ကို typed contract၊ runtime validation၊ testing၊ security နှင့် deployment အမြင်ဖြင့် လေ့လာပါမည်။\n\n```csharp\nusing System;\n\nstring? input = null;\nvar safe = input ?? \"validated default\";\nConsole.WriteLine(safe);\n```",
+  "course_id": "f325565d-0623-4dc8-8b3a-48950f3fb559",
+  "course_slug": "csharp",
+  "description": "For Testing and Security, validation, diagnostics, authorization, and safe resource handling. Begin with a typed contract and identify what the compiler can prove versus what runtime input can violate. Use the smallest .NET API that fits, add diagnostics and tests, and document SDK, target framework, package, database, and deployment compatibility.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "2367c928-b21a-4017-b8b9-d170569b863a",
+  "module_id": "cf66b3d6-16a8-4975-99fa-3a05ced29aec",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the type, runtime, security, and compatibility decisions before retrying missed concepts.",
+    "id": "7cb40f5a-adde-49a1-9f1c-528927ab0fb2",
+    "questions": [
+      {
+        "explanation": "Compiler analysis is useful when contracts and runtime validation are both respected.",
+        "id": "c8ae016f-d39d-42de-8b56-c5f7fb5c7f7c",
+        "options": [
+          "Nullable analysis and explicit contracts",
+          "Suppressing all warnings",
+          "Trusting client flags"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports confidence and threat boundaries; validation, diagnostics, authorization, and safe resource handling?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Blocking can cause poor throughput and deadlocks; await asynchronously with cancellation.",
+        "id": "bf7e6976-94ce-4640-8425-60d555c8d2f4",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: async server code should block on .Result by default.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Parameters keep values separate from SQL instructions.",
+        "id": "b9c8bf40-2551-4a2f-98e1-9a0541855e14",
+        "options": [
+          "Parameterized commands",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Declared compatibility makes builds repeatable.",
+        "id": "b7777ce3-40bc-4051-890c-976133f1db1a",
+        "options": [
+          "SDK and package compatibility",
+          "Only a logo",
+          "No version information"
+        ],
+        "position": 4,
+        "prompt": "What should be documented for framework lessons?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Testing and Security: Testing and Security knowledge check"
+  },
+  "slug": "30-testing-and-security-testing-and-security",
+  "syntax_reference_ids": [],
+  "title": "Testing and Security: Testing and Security",
+  "translation": {
+    "english_available": true,
+    "english_length": 4039,
+    "myanmar_available": true,
+    "myanmar_length": 386
+  }
+}

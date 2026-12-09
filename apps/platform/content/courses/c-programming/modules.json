@@ -1,0 +1,866 @@
+{
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "modules": [
+    {
+      "course_id": "997de703-8603-4c14-9330-954593cea048",
+      "description": "",
+      "description_mm": "",
+      "id": "43309366-d350-4b1b-ab80-c6b879bdd5ef",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/01-what-is-programming.json",
+          "description": "Programming is the process of writing precise instructions that a computer can follow. A program receives input, processes it using an algorithm, and produces output. An algorithm is a finite, ordered method for solving a problem; pseudocod",
+          "id": "9d70cb5e-02c2-4c34-8522-dcc0b92d6d8b",
+          "order_index": 1,
+          "slug": "01-what-is-programming",
+          "title": "What Is Programming?"
+        },
+        {
+          "content_file": "lessons/01-what-is-c-programming.json",
+          "description": "C is a compiled, general-purpose programming language designed at Bell Labs by Dennis Ritchie in the early 1970s. It grew from systems programming needs and influenced many later languages, including C++, Java, and C#. C offers direct contr",
+          "id": "d778ee9c-80f9-4e81-ad23-7659dc290283",
+          "order_index": 2,
+          "slug": "01-what-is-c-programming",
+          "title": "What Is C Programming?"
+        },
+        {
+          "content_file": "lessons/01-how-computers-execute-programs.json",
+          "description": "A C source file is human-readable text. Preprocessing expands directives such as #include, compilation translates C into assembly-like instructions, and assembly produces machine-code object files. The linker combines object files and libra",
+          "id": "dcb6179b-d932-4380-b0d8-dfda4f189d61",
+          "order_index": 3,
+          "slug": "01-how-computers-execute-programs",
+          "title": "How Computers Execute Programs"
+        },
+        {
+          "content_file": "lessons/01-compiler-interpreter-ide.json",
+          "description": "A compiler translates a program before it runs and usually produces an executable; an interpreter executes instructions through a runtime as the program is read or loaded. C is normally compiled. GCC and Clang are popular C compilers. A cod",
+          "id": "f7a81c17-4595-478a-a1db-f22fe2bf8f7b",
+          "order_index": 4,
+          "slug": "01-compiler-interpreter-ide",
+          "title": "Compiler, Interpreter & IDE"
+        },
+        {
+          "content_file": "lessons/01-basic-structure-of-a-c-program.json",
+          "description": "A C source file commonly begins with header includes and preprocessor directives. The main function contains a body enclosed by braces. Statements usually end with semicolons. Comments use // for one line or /* */ for a block. printf format",
+          "id": "5849e927-9e26-488f-b4dc-ab2607b49a1b",
+          "order_index": 5,
+          "slug": "01-basic-structure-of-a-c-program",
+          "title": "Basic Structure of a C Program"
+        },
+        {
+          "content_file": "lessons/01-your-first-c-program.json",
+          "description": "Create a file named hello.c and write a small Hello World program. Compile it with GCC or Clang, read any diagnostics, and execute the resulting program. The source includes stdio.h so puts is declared. `int main(void)` is the program entry",
+          "id": "c9e0d068-52f5-4295-924d-6562de129e71",
+          "order_index": 6,
+          "slug": "01-your-first-c-program",
+          "title": "Your First C Program"
+        }
+      ],
+      "order_index": 1,
+      "title": "01 Introduction to Programming & C",
+      "title_mm": ""
+    },
+    {
+      "course_id": "997de703-8603-4c14-9330-954593cea048",
+      "description": "",
+      "description_mm": "",
+      "id": "d776a345-97fd-426b-a3f2-67edcb3b672e",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/02-understanding-the-c-development-environment.json",
+          "description": "A C development environment is the set of tools used to write, compile, run, and debug C programs. The editor holds source text, the compiler translates it, the linker combines object code and libraries, the terminal starts commands, and a ",
+          "id": "36fd4cb4-df15-4f9e-80e8-631a874f722d",
+          "order_index": 1,
+          "slug": "02-understanding-the-c-development-environment",
+          "title": "Understanding the C Development Environment"
+        },
+        {
+          "content_file": "lessons/02-installing-c-on-windows.json",
+          "description": "Windows does not include a C compiler in the base operating system. MSYS2 provides a Unix-like terminal and package manager; its UCRT64 environment provides a modern GCC toolchain. Install MSYS2 from its official source, open the MSYS2 UCRT",
+          "id": "0a579764-ef3f-4650-b541-5482a06278d2",
+          "order_index": 2,
+          "slug": "02-installing-c-on-windows",
+          "title": "Installing C on Windows"
+        },
+        {
+          "content_file": "lessons/02-installing-c-on-macos.json",
+          "description": "macOS commonly uses Clang from Apple Command Line Tools. Open Terminal and run `xcode-select --install`; accept the installer dialog, then verify with `clang --version`. You do not need the full Xcode application for basic command-line C wo",
+          "id": "eb96657a-ebf2-422e-98c1-967c3cd8bd2e",
+          "order_index": 3,
+          "slug": "02-installing-c-on-macos",
+          "title": "Installing C on macOS"
+        },
+        {
+          "content_file": "lessons/02-installing-c-on-linux.json",
+          "description": "Linux distributions package development tools differently. Ubuntu and Debian commonly provide GCC, make, and related tools through `build-essential`; Fedora commonly uses `dnf group install \"Development Tools\"`; Arch commonly uses `pacman -",
+          "id": "a0745d23-e1d5-40a6-a9f2-5d03f0602cf9",
+          "order_index": 4,
+          "slug": "02-installing-c-on-linux",
+          "title": "Installing C on Linux"
+        },
+        {
+          "content_file": "lessons/02-setting-up-visual-studio-code.json",
+          "description": "VS Code is an editor with an extension system and an integrated terminal. Install the Microsoft C/C++ extension for syntax highlighting, IntelliSense, diagnostics, and debugger integration. Open the project folder rather than an individual ",
+          "id": "b2582684-7e5d-4216-9a3a-d6099c0c96b4",
+          "order_index": 5,
+          "slug": "02-setting-up-visual-studio-code",
+          "title": "Setting Up Visual Studio Code"
+        },
+        {
+          "content_file": "lessons/02-compiling-and-running-c-programs.json",
+          "description": "A C build can be understood as preprocessing, compilation, assembly, and linking. The preprocessor expands directives such as `#include`; the compiler translates source into assembly or object code; the assembler creates machine-code object",
+          "id": "01621cbc-77f1-4248-857d-d029b9a6d085",
+          "order_index": 6,
+          "slug": "02-compiling-and-running-c-programs",
+          "title": "Compiling and Running C Programs"
+        },
+        {
+          "content_file": "lessons/02-understanding-compiler-errors.json",
+          "description": "Compiler diagnostics describe problems found before a program runs. A syntax error violates the grammar, such as a missing semicolon. A warning identifies suspicious but potentially valid code, such as an unused variable or a conversion tha",
+          "id": "146bab0b-9daa-4546-a977-696a73017e80",
+          "order_index": 7,
+          "slug": "02-understanding-compiler-errors",
+          "title": "Understanding Compiler Errors"
+        },
+        {
+          "content_file": "lessons/02-debugging-c-programs.json",
+          "description": "Debugging is a disciplined process of finding why observed behavior differs from the intended behavior. Compile with debug symbols using `-g`, set a breakpoint at a useful line, step over a statement without entering called functions, step ",
+          "id": "2e192c77-adb2-4688-a8df-3c1702652ab1",
+          "order_index": 8,
+          "slug": "02-debugging-c-programs",
+          "title": "Debugging C Programs"
+        }
+      ],
+      "order_index": 2,
+      "title": "02 C Programming Environment Setup and Development Tools",
+      "title_mm": ""
+    },
+    {
+      "course_id": "997de703-8603-4c14-9330-954593cea048",
+      "description": "",
+      "description_mm": "",
+      "id": "b8f6bc69-e005-4618-bcce-e97bb4e91c43",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/03-introduction-to-c-program-structure.json",
+          "description": "A C program is not a single magical command. It is a text file written in a precise language, and that file is translated into a form the computer can run. Before you write a large program, you need a mental picture of its parts: the prepro",
+          "id": "fc950a65-5942-4304-a347-c7fa30f52a01",
+          "order_index": 1,
+          "slug": "03-introduction-to-c-program-structure",
+          "title": "Introduction to C Program Structure"
+        },
+        {
+          "content_file": "lessons/03-writing-your-first-c-program.json",
+          "description": "This lesson is a guided build. You will create a source file, write a complete program, compile it with warnings enabled, run it, and then change it deliberately. The goal is not to memorise a command. The goal is to become comfortable with",
+          "id": "eaf352eb-7fd6-46df-9eee-eb2d77b15614",
+          "order_index": 2,
+          "slug": "03-writing-your-first-c-program",
+          "title": "Writing Your First C Program"
+        },
+        {
+          "content_file": "lessons/03-c-syntax-rules.json",
+          "description": "Syntax is the grammar of a programming language. A sentence can be meaningful to a human but still be invalid C, and the compiler will reject it. This lesson gives you the small set of rules that explain most beginner syntax errors: case se",
+          "id": "7175abcd-2234-406c-861b-4c43d50c93bf",
+          "order_index": 3,
+          "slug": "03-c-syntax-rules",
+          "title": "C Syntax Rules"
+        },
+        {
+          "content_file": "lessons/03-comments-in-c.json",
+          "description": "A comment is a note for a human reader. The compiler removes comments before translation, so they do not change what the program does. Good comments explain why a decision was made, what an input means, or what a future maintainer must know",
+          "id": "768b1c3d-e59b-476a-bb62-f9f38a63b671",
+          "order_index": 4,
+          "slug": "03-comments-in-c",
+          "title": "Comments in C"
+        },
+        {
+          "content_file": "lessons/03-understanding-printf.json",
+          "description": "printf is the standard C function for formatted output. It receives a format string that describes what to print and, optionally, additional arguments whose values are inserted into the format string. Learning printf well gives you a reliab",
+          "id": "fdbd7a8f-7743-470f-a25e-4251818b1c89",
+          "order_index": 5,
+          "slug": "03-understanding-printf",
+          "title": "Understanding printf()"
+        },
+        {
+          "content_file": "lessons/03-escape-sequences.json",
+          "description": "An escape sequence is a pair of characters that represents one special character. Escape sequences let you put a newline, a tab, a double quote, a backslash, a carriage return, or a null character inside a string literal even though those c",
+          "id": "f4b31cc2-81f4-40c0-b467-6fe3c187542d",
+          "order_index": 6,
+          "slug": "03-escape-sequences",
+          "title": "Escape Sequences"
+        },
+        {
+          "content_file": "lessons/03-format-specifiers.json",
+          "description": "Format specifiers are the small codes inside a printf format string that tell the function how to display the next argument. Using the right specifier produces readable output; using the wrong one can produce warnings, nonsense, or undefine",
+          "id": "482b1a37-d118-4062-9cc8-cba88c357f12",
+          "order_index": 7,
+          "slug": "03-format-specifiers",
+          "title": "Format Specifiers"
+        },
+        {
+          "content_file": "lessons/03-compilation-and-execution.json",
+          "description": "Compilation turns your readable C source into an executable program. The process has several conceptual stages, and understanding them makes compiler messages much less mysterious. In this lesson you will build with C11 and strict warnings ",
+          "id": "6b35f51a-9b70-46ac-b618-e4707b91be37",
+          "order_index": 8,
+          "slug": "03-compilation-and-execution",
+          "title": "Compilation & Execution"
+        },
+        {
+          "content_file": "lessons/03-common-c-programming-errors.json",
+          "description": "Beginners tend to make the same small set of mistakes repeatedly. The good news is that these mistakes are predictable, and most of them produce clear diagnostics once you know what to look for. This lesson groups errors by stage: syntax, c",
+          "id": "04a05ff1-082a-4019-baaa-d9d8347f69a1",
+          "order_index": 9,
+          "slug": "03-common-c-programming-errors",
+          "title": "Common Programming Errors"
+        },
+        {
+          "content_file": "lessons/03-module-3-practice-and-assessment.json",
+          "description": "This final lesson turns Module 3 into practice. You will repair small programs, predict output, and build the Personal Introduction Program, a complete mini project that uses printf, escape sequences, comments, and correct formatting. Finis",
+          "id": "6435d691-1a66-4f2f-94ce-82c3e4cde2d7",
+          "order_index": 10,
+          "slug": "03-module-3-practice-and-assessment",
+          "title": "Module 3 Practice & Assessment"
+        }
+      ],
+      "order_index": 3,
+      "title": "03 Your First C Program & C Syntax Fundamentals",
+      "title_mm": ""
+    },
+    {
+      "course_id": "997de703-8603-4c14-9330-954593cea048",
+      "description": "",
+      "description_mm": "",
+      "id": "ab8efd18-a6ff-46c6-8c93-ed381bcc59d5",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/04-declaring-and-initializing-variables.json",
+          "description": "A variable is a named object with a type and a lifetime. Declare it before use, initialize it with a value that matches its purpose, and choose a meaningful name. An uninitialized automatic variable does not contain a dependable value. The ",
+          "id": "5ccd258e-140e-43c0-bb6f-a4d6717a8e47",
+          "order_index": 1,
+          "slug": "04-declaring-and-initializing-variables",
+          "title": "Declaring and Initializing Variables"
+        },
+        {
+          "content_file": "lessons/04-integer-floating-point-and-character-types.json",
+          "description": "C's basic types express different kinds of values. int represents whole numbers, double represents fractional values, and char stores a character value. Conversions can lose information, so make them explicit and use the correct printf form",
+          "id": "55419ab2-7716-4d01-a484-f78b3f56ef79",
+          "order_index": 2,
+          "slug": "04-integer-floating-point-and-character-types",
+          "title": "Integer, Floating-Point, and Character Types"
+        },
+        {
+          "content_file": "lessons/04-const-enumerations-and-type-intent.json",
+          "description": "Type choices communicate intent. A const object should not be modified after initialization. An enum gives readable names to a related set of integer constants. These features make code easier to review because a reader can see which values",
+          "id": "a26524da-f91e-431d-8be5-88b3c3add75e",
+          "order_index": 3,
+          "slug": "04-const-enumerations-and-type-intent",
+          "title": "const, Enumerations, and Type Intent"
+        }
+      ],
+      "order_index": 4,
+      "title": "04 Variables & Data Types",
+      "title_mm": ""
+    },
+    {
+      "course_id": "997de703-8603-4c14-9330-954593cea048",
+      "description": "",
+      "description_mm": "",
+      "id": "f87adffc-7220-4276-937b-1228d9bbb5d2",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/05-formatted-output-with-printf.json",
+          "description": "printf combines a format string with arguments. Each conversion specifier must match the argument type: %d for int, %f for a floating-point value, %c for char, and %s for a C string. A mismatch is not a harmless formatting choice; it can pr",
+          "id": "7e691cc9-98aa-4a38-9145-900974064bc7",
+          "order_index": 1,
+          "slug": "05-formatted-output-with-printf",
+          "title": "Formatted Output with printf"
+        },
+        {
+          "content_file": "lessons/05-reading-validated-numeric-input.json",
+          "description": "scanf can read simple numeric input when its return value is checked. The address operator & gives scanf a location where it may store the result. Always handle invalid input instead of assuming the user typed the requested type.",
+          "id": "36f429cb-d8c7-43d6-bb3d-0a68c3be4928",
+          "order_index": 2,
+          "slug": "05-reading-validated-numeric-input",
+          "title": "Reading Validated Numeric Input"
+        },
+        {
+          "content_file": "lessons/05-line-input-and-whitespace.json",
+          "description": "fgets reads a bounded line into a character array and keeps the newline when it fits. A bound prevents writing past the array. When input is longer than the buffer, the remaining characters stay in the input stream and should be handled del",
+          "id": "499437a5-7119-44d1-9737-3c024c21157e",
+          "order_index": 3,
+          "slug": "05-line-input-and-whitespace",
+          "title": "Line Input and Whitespace"
+        }
+      ],
+      "order_index": 5,
+      "title": "05 Input & Output",
+      "title_mm": ""
+    },
+    {
+      "course_id": "997de703-8603-4c14-9330-954593cea048",
+      "description": "",
+      "description_mm": "",
+      "id": "a281abc6-e608-4891-9ebe-8d72ac60421f",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/06-arithmetic-and-integer-division.json",
+          "description": "The arithmetic operators +, -, *, /, and % operate on numeric values. When both operands are integers, division truncates toward zero and % gives the remainder. Parentheses make the intended order clear and avoid relying on readers to remem",
+          "id": "b624902e-86d0-4388-9775-7c34abd0e9a3",
+          "order_index": 1,
+          "slug": "06-arithmetic-and-integer-division",
+          "title": "Arithmetic and Integer Division"
+        },
+        {
+          "content_file": "lessons/06-comparison-and-logical-expressions.json",
+          "description": "Comparisons produce an int value of 1 for true or 0 for false. Combine conditions with &&, ||, and !. The operators short-circuit: && stops when the left side is false, while || stops when the left side is true. Use parentheses when they ma",
+          "id": "c66a0ac5-0e4d-4dff-8848-39f997b56b99",
+          "order_index": 2,
+          "slug": "06-comparison-and-logical-expressions",
+          "title": "Comparison and Logical Expressions"
+        },
+        {
+          "content_file": "lessons/06-assignment-increment-and-conditional-expressions.json",
+          "description": "Assignment stores a value; it is not the same as equality comparison. ++ changes an integer by one, while the conditional operator chooses one of two expressions. Prefer readable statements over compressed expressions when an expression has",
+          "id": "74f7e194-591a-4073-a451-53cdd02eafe0",
+          "order_index": 3,
+          "slug": "06-assignment-increment-and-conditional-expressions",
+          "title": "Assignment, Increment, and Conditional Expressions"
+        }
+      ],
+      "order_index": 6,
+      "title": "06 Operators & Expressions",
+      "title_mm": ""
+    },
+    {
+      "course_id": "997de703-8603-4c14-9330-954593cea048",
+      "description": "",
+      "description_mm": "",
+      "id": "0e327ddf-ad4d-4ffa-8489-196b518ba082",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/07-if-and-else-decision-branches.json",
+          "description": "An if statement evaluates a condition and runs its block only when the condition is nonzero. else supplies the alternative. Braces are recommended even for one statement because they prevent accidental changes when a block grows.",
+          "id": "380b159f-a2cd-4e4b-9cf3-6f37fcb79d73",
+          "order_index": 1,
+          "slug": "07-if-and-else-decision-branches",
+          "title": "if and else Decision Branches"
+        },
+        {
+          "content_file": "lessons/07-multiple-conditions-and-validation.json",
+          "description": "An else-if chain checks conditions in order and stops at the first true branch. Put more specific or higher-priority ranges first, and define boundary values explicitly. Validation should reject impossible input before calculations depend o",
+          "id": "a47a4bb6-cb08-45c3-bd76-34c161456f39",
+          "order_index": 2,
+          "slug": "07-multiple-conditions-and-validation",
+          "title": "Multiple Conditions and Validation"
+        },
+        {
+          "content_file": "lessons/07-switch-and-menu-choices.json",
+          "description": "switch compares one integer-like expression with constant case labels. break prevents execution from falling into the next case. default handles values that were not listed. It is useful for commands or menu choices, not for arbitrary range",
+          "id": "73d38417-d8dd-4bb7-a420-3630db9df379",
+          "order_index": 3,
+          "slug": "07-switch-and-menu-choices",
+          "title": "switch and Menu Choices"
+        }
+      ],
+      "order_index": 7,
+      "title": "07 Conditional Statements",
+      "title_mm": ""
+    },
+    {
+      "course_id": "997de703-8603-4c14-9330-954593cea048",
+      "description": "",
+      "description_mm": "",
+      "id": "ec24739f-c620-4d07-a6dc-48412e569e61",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/08-for-loops-and-counters.json",
+          "description": "A for loop places initialization, continuation, and update in one header. The condition is checked before every iteration. Start with a clear counter and ensure the update moves toward the stopping condition so the loop terminates.",
+          "id": "5f555875-5747-4b40-8f79-680e0fd593a6",
+          "order_index": 1,
+          "slug": "08-for-loops-and-counters",
+          "title": "for Loops and Counters"
+        },
+        {
+          "content_file": "lessons/08-while-loops-and-input-conditions.json",
+          "description": "while is appropriate when the number of iterations depends on a condition. It tests before the body, so the body may execute zero times. Update the state inside the loop and make the stopping condition visible to avoid an infinite loop.",
+          "id": "90634aee-b50d-4bbe-b817-dcbf6f0048af",
+          "order_index": 2,
+          "slug": "08-while-loops-and-input-conditions",
+          "title": "while Loops and Input Conditions"
+        },
+        {
+          "content_file": "lessons/08-break-continue-and-nested-loops.json",
+          "description": "break exits the nearest loop, while continue skips the rest of the current iteration and moves to the next condition check. In nested loops, each control statement affects only its nearest loop. Use these tools to express a clear search or ",
+          "id": "59eb3420-6755-488a-89c0-b830983e0947",
+          "order_index": 3,
+          "slug": "08-break-continue-and-nested-loops",
+          "title": "break, continue, and Nested Loops"
+        }
+      ],
+      "order_index": 8,
+      "title": "08 Loops",
+      "title_mm": ""
+    },
+    {
+      "course_id": "997de703-8603-4c14-9330-954593cea048",
+      "description": "",
+      "description_mm": "",
+      "id": "c30a4d96-798d-4510-8ca7-00a541f0859b",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/09-function-parameters-and-return-values.json",
+          "description": "A function names reusable behavior. Its parameter list declares the inputs and its return type declares the result. Keep functions small, give them one clear responsibility, and place a prototype before a call when the definition appears la",
+          "id": "d15ead91-09b7-400b-96de-42185682b91d",
+          "order_index": 1,
+          "slug": "09-function-parameters-and-return-values",
+          "title": "Function Parameters and Return Values"
+        },
+        {
+          "content_file": "lessons/09-scope-and-local-variables.json",
+          "description": "A local variable exists only inside the block where it is declared. A parameter is local to its function. Keeping variables local reduces accidental coupling and makes a function easier to test. Do not return the address of a local automati",
+          "id": "d5fe93aa-db90-4e04-b8a8-b2abe9b7bb46",
+          "order_index": 2,
+          "slug": "09-scope-and-local-variables",
+          "title": "Scope and Local Variables"
+        },
+        {
+          "content_file": "lessons/09-recursion-with-a-clear-base-case.json",
+          "description": "Recursion is a function calling itself on a smaller problem. Every recursive design needs a base case that stops recursion and a step that moves toward it. An iterative solution may use less stack space, so choose recursion when it makes th",
+          "id": "d09e3a35-398c-441a-af33-6c450da7775b",
+          "order_index": 3,
+          "slug": "09-recursion-with-a-clear-base-case",
+          "title": "Recursion with a Clear Base Case"
+        }
+      ],
+      "order_index": 9,
+      "title": "09 Functions",
+      "title_mm": ""
+    },
+    {
+      "course_id": "997de703-8603-4c14-9330-954593cea048",
+      "description": "",
+      "description_mm": "",
+      "id": "4732c9d6-2b8e-46a9-a6c0-458618bbfcb0",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/10-array-declaration-and-indexing.json",
+          "description": "An array stores several objects of the same type in contiguous elements. Indexing begins at zero, so an array with three elements has valid indexes 0, 1, and 2. Accessing outside that range is undefined behavior and must be prevented by the",
+          "id": "e4abfaba-3dd9-4d63-a9fb-30471c1f7fa9",
+          "order_index": 1,
+          "slug": "10-array-declaration-and-indexing",
+          "title": "Array Declaration and Indexing"
+        },
+        {
+          "content_file": "lessons/10-traversing-and-summing-arrays.json",
+          "description": "A loop can visit each array element exactly once. Keep the length alongside the array because a function parameter that receives an array does not automatically carry its element count. Use size_t for indexes when comparing with a size retu",
+          "id": "65bad317-9e1c-4b14-acdb-7f85319846fa",
+          "order_index": 2,
+          "slug": "10-traversing-and-summing-arrays",
+          "title": "Traversing and Summing Arrays"
+        },
+        {
+          "content_file": "lessons/10-two-dimensional-arrays.json",
+          "description": "A two-dimensional array is an array of arrays and is useful for grids and tables. The first index selects a row and the second selects a column. Nested loops should use the same row and column bounds used to declare the array.",
+          "id": "e3d20d4f-bf2d-448d-b8f4-094f0a4a7d45",
+          "order_index": 3,
+          "slug": "10-two-dimensional-arrays",
+          "title": "Two-Dimensional Arrays"
+        }
+      ],
+      "order_index": 10,
+      "title": "10 Arrays",
+      "title_mm": ""
+    },
+    {
+      "course_id": "997de703-8603-4c14-9330-954593cea048",
+      "description": "",
+      "description_mm": "",
+      "id": "1d69ac3c-003f-45e1-bf7f-de9bcb60fb4c",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/11-c-strings-and-the-null-terminator.json",
+          "description": "A C string is a char array ending with a null character, written as \\0. Library functions such as printf with %s rely on that terminator to know where the text ends. Allocate room for the terminator and never write beyond the array.",
+          "id": "cf4e24f4-b5f8-4be6-a8ec-18c8c061c8ef",
+          "order_index": 1,
+          "slug": "11-c-strings-and-the-null-terminator",
+          "title": "C Strings and the Null Terminator"
+        },
+        {
+          "content_file": "lessons/11-string-length-and-character-processing.json",
+          "description": "The string.h and ctype.h libraries provide common operations. strlen counts characters before the null terminator, while ctype functions classify or transform characters. Pass an unsigned-char value to ctype functions (or EOF) so signed-cha",
+          "id": "f774775d-4cff-4422-9764-cb8e85410365",
+          "order_index": 2,
+          "slug": "11-string-length-and-character-processing",
+          "title": "String Length and Character Processing"
+        },
+        {
+          "content_file": "lessons/11-safe-line-input-and-text-cleanup.json",
+          "description": "fgets is a safer starting point for text input because it receives a buffer size. It may keep the newline, so use strcspn or an explicit search to replace that newline when you need a clean string. Keep input storage writable and large enou",
+          "id": "a873f69c-449c-48d0-aa05-fe413d22d9dd",
+          "order_index": 3,
+          "slug": "11-safe-line-input-and-text-cleanup",
+          "title": "Safe Line Input and Text Cleanup"
+        }
+      ],
+      "order_index": 11,
+      "title": "11 Strings & Characters",
+      "title_mm": ""
+    },
+    {
+      "course_id": "997de703-8603-4c14-9330-954593cea048",
+      "description": "",
+      "description_mm": "",
+      "id": "b45d192b-281e-453d-9533-daaeaa204d11",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/12-addresses-and-the-address-of-operator.json",
+          "description": "A pointer is an object that stores an address. The & operator obtains the address of an object and the * operator dereferences a pointer to access the object at that address. A pointer must be initialized to a valid object or NULL before us",
+          "id": "d9400fd9-6952-4ce9-a555-add506f25b8d",
+          "order_index": 1,
+          "slug": "12-addresses-and-the-address-of-operator",
+          "title": "Addresses and the Address-of Operator"
+        },
+        {
+          "content_file": "lessons/12-pointers-and-arrays.json",
+          "description": "In many expressions an array converts to a pointer to its first element. Pointer arithmetic moves by elements of the pointed-to type, not by arbitrary bytes. Array indexing and pointer notation are related, but both are valid only within th",
+          "id": "a69464c1-7fec-460b-9672-7aa5146b8cf0",
+          "order_index": 2,
+          "slug": "12-pointers-and-arrays",
+          "title": "Pointers and Arrays"
+        },
+        {
+          "content_file": "lessons/12-pointers-as-function-arguments.json",
+          "description": "C passes arguments by value. To let a function modify a caller's object, pass its address and receive a pointer parameter. Document whether a pointer may be NULL and ensure the pointed-to object remains alive during the call.",
+          "id": "18149c6b-46fa-48d5-955c-a9153deb49c6",
+          "order_index": 3,
+          "slug": "12-pointers-as-function-arguments",
+          "title": "Pointers as Function Arguments"
+        }
+      ],
+      "order_index": 12,
+      "title": "12 Pointers",
+      "title_mm": ""
+    },
+    {
+      "course_id": "997de703-8603-4c14-9330-954593cea048",
+      "description": "",
+      "description_mm": "",
+      "id": "633d39b9-197a-4433-bc36-02db4c37645a",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/13-malloc-and-dynamic-ownership.json",
+          "description": "malloc requests a block of uninitialized storage. Check for NULL before use, establish what the bytes represent, and free the block exactly once when ownership ends. sizeof *pointer keeps the allocation size tied to the pointed-to type.",
+          "id": "9202b649-19d6-4f87-84de-01e53ab7a3bb",
+          "order_index": 1,
+          "slug": "13-malloc-and-dynamic-ownership",
+          "title": "malloc and Dynamic Ownership"
+        },
+        {
+          "content_file": "lessons/13-dynamic-arrays-with-calloc.json",
+          "description": "calloc allocates space for multiple elements and initializes the bytes to zero. Compute the element count and size separately, check for overflow in production-sized inputs, and keep the length next to the pointer because the pointer alone ",
+          "id": "19fa447f-057b-49f5-9974-2855258d9b99",
+          "order_index": 2,
+          "slug": "13-dynamic-arrays-with-calloc",
+          "title": "Dynamic Arrays with calloc"
+        },
+        {
+          "content_file": "lessons/13-realloc-and-resource-cleanup.json",
+          "description": "realloc can resize an allocation but may move it. Assign the result to a temporary pointer first so a failed resize does not lose the original allocation. Release the final pointer exactly once and avoid using an old pointer after a success",
+          "id": "7452d831-5a82-4a7b-9547-f78ec9cccfff",
+          "order_index": 3,
+          "slug": "13-realloc-and-resource-cleanup",
+          "title": "realloc and Resource Cleanup"
+        }
+      ],
+      "order_index": 13,
+      "title": "13 Memory Management",
+      "title_mm": ""
+    },
+    {
+      "course_id": "997de703-8603-4c14-9330-954593cea048",
+      "description": "",
+      "description_mm": "",
+      "id": "c754c7c0-463e-4d28-b2b3-4ee31bdc6216",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/14-structures-and-related-fields.json",
+          "description": "A structure groups fields that describe one record. Fields may have different types, and the dot operator selects a field from a structure object. Define the record around the information the program needs, not around arbitrary global varia",
+          "id": "5102d354-6307-4f0a-892b-470ba0abcc13",
+          "order_index": 1,
+          "slug": "14-structures-and-related-fields",
+          "title": "Structures and Related Fields"
+        },
+        {
+          "content_file": "lessons/14-pointers-to-structures.json",
+          "description": "When a function receives a pointer to a structure, use the arrow operator to access a field through that pointer. Check the pointer when NULL is possible. Passing a pointer avoids copying a large record and allows a function to update the o",
+          "id": "54195a55-c012-421b-a7ef-fdc0dbf42996",
+          "order_index": 2,
+          "slug": "14-pointers-to-structures",
+          "title": "Pointers to Structures"
+        },
+        {
+          "content_file": "lessons/14-enums-and-unions.json",
+          "description": "An enum gives readable names to integer constants such as states. A union stores different members in the same memory location, so writing one member changes the representation of the others. Read only the member that was most recently writ",
+          "id": "cea5a39d-7426-4a4d-9ad4-da22869a1e68",
+          "order_index": 3,
+          "slug": "14-enums-and-unions",
+          "title": "Enums and Unions"
+        }
+      ],
+      "order_index": 14,
+      "title": "14 Structures, Unions & Enums",
+      "title_mm": ""
+    },
+    {
+      "course_id": "997de703-8603-4c14-9330-954593cea048",
+      "description": "",
+      "description_mm": "",
+      "id": "4f2da113-6b63-46de-9d7f-2260b6ec5f83",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/15-opening-and-writing-files.json",
+          "description": "stdio FILE streams represent files. fopen can fail, so check its return before writing. Choose a mode deliberately: w creates or truncates, a appends, and r reads. Close every successfully opened stream even when the example is small.",
+          "id": "469e4761-38c2-4e97-9110-f5fcee778e22",
+          "order_index": 1,
+          "slug": "15-opening-and-writing-files",
+          "title": "Opening and Writing Files"
+        },
+        {
+          "content_file": "lessons/15-reading-files-with-bounded-buffers.json",
+          "description": "Read text with fgets into a fixed-size buffer. Its size argument prevents the library from writing past the array. Check the return value and distinguish end-of-file or failure from a successfully read line. Always close the stream when fin",
+          "id": "2c58f300-b7ed-40ea-bef2-5da87cdb37b6",
+          "order_index": 2,
+          "slug": "15-reading-files-with-bounded-buffers",
+          "title": "Reading Files with Bounded Buffers"
+        },
+        {
+          "content_file": "lessons/15-file-errors-and-portable-paths.json",
+          "description": "Files are affected by the current working directory and operating-system permissions. A relative path is resolved from the process's working directory, not necessarily the source file's folder. Check return values from fopen, fputs, fprintf",
+          "id": "230a5d9d-2d25-469a-86e1-765677245f7f",
+          "order_index": 3,
+          "slug": "15-file-errors-and-portable-paths",
+          "title": "File Errors and Portable Paths"
+        }
+      ],
+      "order_index": 15,
+      "title": "15 File Handling",
+      "title_mm": ""
+    },
+    {
+      "course_id": "997de703-8603-4c14-9330-954593cea048",
+      "description": "",
+      "description_mm": "",
+      "id": "889233f0-ad2d-47b2-a3ee-0037c6f9c73a",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/16-preprocessor-constants.json",
+          "description": "The preprocessor runs before the compiler and performs textual operations. A macro such as #define MAX_SCORE 100 has no type and may be substituted wherever its name appears. For ordinary values, a typed const object is often safer and easi",
+          "id": "92be86cf-c9c2-4e11-a633-b9ed95dbecd1",
+          "order_index": 1,
+          "slug": "16-preprocessor-constants",
+          "title": "Preprocessor Constants"
+        },
+        {
+          "content_file": "lessons/16-header-declarations-and-include-guards.json",
+          "description": "A header shares declarations between source files. Include guards prevent a header's contents from being processed more than once in one translation unit. Declarations should describe the interface; implementation belongs in a source file. ",
+          "id": "906e8a90-2ec4-43b3-b8fe-c5be867477ad",
+          "order_index": 2,
+          "slug": "16-header-declarations-and-include-guards",
+          "title": "Header Declarations and Include Guards"
+        },
+        {
+          "content_file": "lessons/16-multiple-source-files-and-linking.json",
+          "description": "A multi-file program compiles each source file into an object file and links the objects together. A declaration must match the definition exactly. The compiler checks each source file, while the linker catches missing or duplicate definiti",
+          "id": "7bd0d5bf-102e-4118-9a70-078c1be29396",
+          "order_index": 3,
+          "slug": "16-multiple-source-files-and-linking",
+          "title": "Multiple Source Files and Linking"
+        }
+      ],
+      "order_index": 16,
+      "title": "16 Preprocessor & Headers",
+      "title_mm": ""
+    },
+    {
+      "course_id": "997de703-8603-4c14-9330-954593cea048",
+      "description": "",
+      "description_mm": "",
+      "id": "7859d641-65d5-47b8-8df7-23ae9dc70432",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/17-reading-warnings-as-evidence.json",
+          "description": "Warnings are compiler feedback about code that may be legal but suspicious. An unused variable, implicit conversion, or mismatched format can reveal a real defect. Compile with -Wall -Wextra -Wpedantic, read the first diagnostic, and fix th",
+          "id": "0a4b43ee-7838-4be1-9b91-2809b9cff51c",
+          "order_index": 1,
+          "slug": "17-reading-warnings-as-evidence",
+          "title": "Reading Warnings as Evidence"
+        },
+        {
+          "content_file": "lessons/17-assertions-and-runtime-assumptions.json",
+          "description": "assert documents an assumption that should hold during development. If its expression is false, the program reports the location and stops. Assertions are not a replacement for validating user input because they may be disabled with NDEBUG ",
+          "id": "9089a355-e104-411f-8e3e-f19b6aa7c8c7",
+          "order_index": 2,
+          "slug": "17-assertions-and-runtime-assumptions",
+          "title": "Assertions and Runtime Assumptions"
+        },
+        {
+          "content_file": "lessons/17-debug-build-and-reproducible-diagnosis.json",
+          "description": "A debug build includes symbols with -g and is intended for inspection. A reproducible diagnosis records the input, expected behavior, observed behavior, compiler command, and relevant call stack. Fix one hypothesis at a time, rebuild, and r",
+          "id": "8996d34f-32a6-4bcc-8bac-13d23fc67f72",
+          "order_index": 3,
+          "slug": "17-debug-build-and-reproducible-diagnosis",
+          "title": "Debug Build and Reproducible Diagnosis"
+        }
+      ],
+      "order_index": 17,
+      "title": "17 Debugging & Common Errors",
+      "title_mm": ""
+    },
+    {
+      "course_id": "997de703-8603-4c14-9330-954593cea048",
+      "description": "",
+      "description_mm": "",
+      "id": "cb8bdaec-512d-4968-bd6b-e14ebbfe3282",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/18-linear-search.json",
+          "description": "An algorithm is a repeatable procedure. Linear search checks each array element from left to right until it finds the target or reaches the length. Its worst-case work grows proportionally with the number of elements, commonly described as ",
+          "id": "aff2a1db-2b01-492c-8ea9-347232228d9d",
+          "order_index": 1,
+          "slug": "18-linear-search",
+          "title": "Linear Search"
+        },
+        {
+          "content_file": "lessons/18-selection-sort-and-invariants.json",
+          "description": "Selection sort repeatedly finds the smallest remaining value and places it at the next output position. An invariant is that the prefix already processed is sorted and contains the smallest values. Write down the invariant before coding; it",
+          "id": "a86c487a-3cde-40ab-b0e9-28a2dff4cc11",
+          "order_index": 2,
+          "slug": "18-selection-sort-and-invariants",
+          "title": "Selection Sort and Invariants"
+        },
+        {
+          "content_file": "lessons/18-decomposition-and-test-cases.json",
+          "description": "Solve a problem by defining inputs, outputs, constraints, and edge cases before writing code. Decompose a large task into functions with one responsibility. Test normal, boundary, empty, and invalid cases; a single successful example is not",
+          "id": "40ec90fa-12d3-4c8b-a278-59b44a77dc12",
+          "order_index": 3,
+          "slug": "18-decomposition-and-test-cases",
+          "title": "Decomposition and Test Cases"
+        }
+      ],
+      "order_index": 18,
+      "title": "18 Algorithms & Problem Solving",
+      "title_mm": ""
+    },
+    {
+      "course_id": "997de703-8603-4c14-9330-954593cea048",
+      "description": "",
+      "description_mm": "",
+      "id": "636e2ec0-3ecc-4ea4-8e6f-6274a6fc19ab",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/19-calculator-design-and-validation.json",
+          "description": "A console calculator combines input, parsing, branching, and arithmetic. Keep the operation choice separate from the calculation and reject division by zero. A first project can use fixed values while you test the design, then add validated",
+          "id": "46e9d12d-f194-4e21-8636-9e315db2fb4b",
+          "order_index": 1,
+          "slug": "19-calculator-design-and-validation",
+          "title": "Calculator Design and Validation"
+        },
+        {
+          "content_file": "lessons/19-number-guessing-and-loop-state.json",
+          "description": "A guessing game is a state machine: it stores a secret, receives a guess, compares them, and decides whether to continue. Keep the loop condition and attempt count explicit. For deterministic testing, begin with a fixed secret before introd",
+          "id": "0e0d2899-a8be-4d0a-af82-9ad395a214c9",
+          "order_index": 2,
+          "slug": "19-number-guessing-and-loop-state",
+          "title": "Number Guessing and Loop State"
+        },
+        {
+          "content_file": "lessons/19-student-grade-calculation.json",
+          "description": "A grade calculator must define boundaries before implementation. Put higher thresholds first, keep the score range validated, and test values exactly at each boundary. The calculation logic should be separate from input and display when the",
+          "id": "542cd1d2-7519-4ebe-8390-de1340441bc3",
+          "order_index": 3,
+          "slug": "19-student-grade-calculation",
+          "title": "Student Grade Calculation"
+        }
+      ],
+      "order_index": 19,
+      "title": "19 Mini Projects",
+      "title_mm": ""
+    },
+    {
+      "course_id": "997de703-8603-4c14-9330-954593cea048",
+      "description": "",
+      "description_mm": "",
+      "id": "8b5316ff-6cf5-459c-82e4-da6c71dcdfc1",
+      "learning_objectives": "",
+      "learning_objectives_mm": "",
+      "lessons": [
+        {
+          "content_file": "lessons/20-designing-a-record-management-project.json",
+          "description": "A record manager needs a data model, operations, validation, persistence, and tests. Start with one struct representing a record, then add functions for create, display, search, and update. Keep the user interface separate from record opera",
+          "id": "ee408166-5212-45b1-a8dd-936375a85e43",
+          "order_index": 1,
+          "slug": "20-designing-a-record-management-project",
+          "title": "Designing a Record Management Project"
+        },
+        {
+          "content_file": "lessons/20-testing-and-documenting-a-c-project.json",
+          "description": "A project is complete only when its requirements, assumptions, build command, normal cases, boundary cases, and known limitations are written down. Test the program after each meaningful change, keep compiler warnings clean, and document ho",
+          "id": "ce6c5b17-2678-4d68-bc41-43c20fea98f1",
+          "order_index": 2,
+          "slug": "20-testing-and-documenting-a-c-project",
+          "title": "Testing and Documenting a C Project"
+        },
+        {
+          "content_file": "lessons/20-final-assessment-checklist.json",
+          "description": "The final assessment revisits syntax, types, input/output, control flow, functions, arrays, pointers, files, and debugging. A verified solution is not just one that prints the expected answer: it also handles invalid input, respects bounds,",
+          "id": "1b4768d0-dd98-41e6-acb0-362c063c584b",
+          "order_index": 3,
+          "slug": "20-final-assessment-checklist",
+          "title": "Final Assessment Checklist"
+        }
+      ],
+      "order_index": 20,
+      "title": "20 Final Project & Assessment",
+      "title_mm": ""
+    }
+  ]
+}

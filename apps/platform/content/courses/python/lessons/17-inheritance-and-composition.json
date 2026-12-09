@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Result:\n    value: str\n\nprint(Result('safe Python example'))",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "main.py",
+      "id": "55791d2e-9b9e-4639-b75c-0d4bd82563a1",
+      "language": "python",
+      "lesson_id": "d61a1184-bd70-467c-aafa-1251322c85d5",
+      "position": 1,
+      "title": "Inheritance and Composition — python example"
+    },
+    {
+      "code": "Verify inputs, return types, normal and error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "verification.txt",
+      "id": "0f238c79-1519-46d3-b532-5042a7eef91f",
+      "language": "text",
+      "lesson_id": "d61a1184-bd70-467c-aafa-1251322c85d5",
+      "position": 2,
+      "title": "Inheritance and Composition — text example"
+    },
+    {
+      "code": "Verify inputs, output, error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python verification checklist with synthetic data.",
+      "filename": "verification.txt",
+      "id": "f8dfb167-f67e-4974-97b1-a08070c98314",
+      "language": "text",
+      "lesson_id": "d61a1184-bd70-467c-aafa-1251322c85d5",
+      "position": 2,
+      "title": "Inheritance and Composition verification"
+    }
+  ],
+  "content_en": "Introduction\nInheritance and Composition introduces reusable object design through a deterministic Modern Python 3 example.\n\nLearning objectives\n- Explain reusable object design in your own words.\n- Write readable Python and predict its behavior.\n- Validate inputs and identify the correct failure boundary.\n\nPrerequisites\nComplete the earlier lessons in Module 16.\n\nDetailed theory\nThis lesson explains reusable object design and shows how it supports a reliable Python program. Python's standard library provides strong building blocks, but production code still needs explicit validation, tests, dependency control, and secure handling of files, network data, and credentials.\n\nPython syntax\nUse the Python feature deliberately: reusable object design.\n\nCode example\n```python\nclass Admin:\n    def can_edit(self):\n        return True\nprint(Admin().can_edit())\n```\n\nExpected output\nRun the example locally with Python 3. The example is deterministic where it prints output; filesystem, network, and browser examples require the matching local environment and should be reviewed before execution.\n\nLine-by-line explanation\nThe imports provide only the APIs used by the example. The declarations establish input or state, the central expression performs one focused operation, and the final statement exposes a result. Read the traceback from the exception type to the source line when behavior differs.\n\nCommon mistakes\n- Mixing tabs and spaces or using a variable before assigning it.\n- Mutating shared data unexpectedly or assuming input has the correct type.\n- Catching every exception and hiding the real failure.\n- Opening files, building SQL, or calling APIs without safe boundaries.\n\nBest practices\nUse four-space indentation, type hints where helpful, context managers for resources, parameterized SQL, explicit exception handling, environment-based configuration, tests, and small functions. Never put private credentials in source code.\n\nPractice exercises\n- Easy: reproduce the example and change one input.\n- Medium: validate a bad input and return a useful error.\n- Challenge: refactor the behavior into a tested function with a type hint.\nHints: identify inputs, transformations, outputs, and failure cases first.\nGuided solution: implement the smallest valid function, test the normal path, test an invalid path, then connect it to files or services.\n\nSummary\nYou can now explain reusable object design, write modern Python, predict output, and choose safer boundaries for real programs.\n\nNext lesson\nContinue with the next lesson.\n\nMyanmar explanation\nဒီ lesson တွင် Python feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။\n",
+  "content_file": "lessons/17-inheritance-and-composition.json",
+  "content_mm": "Inheritance and Composition ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nဒီ lesson တွင် Python feature ကို အဓိပ္ပါယ်ရှိစွာ အသုံးပြုနည်းကို လေ့လာပါမည်။",
+  "course_id": "53caa9ca-7dbb-41b0-baeb-0741012cd77a",
+  "course_slug": "python",
+  "description": "the core concepts, data flow, and failure boundaries behind advanced oop",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "d61a1184-bd70-467c-aafa-1251322c85d5",
+  "module_id": "63cdfd83-e3d5-4031-ba95-e910a0cccdb4",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanations and retry after studying missed concepts.",
+    "id": "04670f23-567f-4dd4-86bc-d1f00fc8e022",
+    "questions": [
+      {
+        "explanation": "Clear boundaries and validation make Python programs easier to test and maintain.",
+        "id": "0e80ab05-dc7c-4e1a-99a3-326ed50fcd83",
+        "options": [
+          "Use explicit validation and readable Python",
+          "Catch every error silently",
+          "Put secrets in source code"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports Advanced OOP?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Indentation defines blocks in Python.",
+        "id": "2f6d15e6-35f7-4555-a1b0-ed1505948231",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: indentation is part of Python syntax.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Parameterized queries keep values separate from SQL instructions.",
+        "id": "46e0a4af-34a4-4b90-a911-0cf04c1e5944",
+        "options": [
+          "Use parameterized queries",
+          "Build SQL with string concatenation",
+          "Trust every input"
+        ],
+        "position": 3,
+        "prompt": "Which pattern is recommended for database values?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Explicit error handling gives users and maintainers useful information.",
+        "id": "db511726-6876-46b3-9330-46053063650b",
+        "options": [
+          "Handle them explicitly",
+          "Hide every exception",
+          "Ignore the traceback"
+        ],
+        "position": 4,
+        "prompt": "What should a reliable program do with expected failures?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Inheritance and Composition knowledge check"
+  },
+  "slug": "17-inheritance-and-composition",
+  "syntax_reference_ids": [],
+  "title": "Inheritance and Composition",
+  "translation": {
+    "english_available": true,
+    "english_length": 2647,
+    "myanmar_available": true,
+    "myanmar_length": 151
+  }
+}

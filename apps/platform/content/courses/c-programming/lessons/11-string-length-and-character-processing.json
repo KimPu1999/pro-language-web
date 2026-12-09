@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <ctype.h>\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    unsigned char letter = 'c';\n    char word[] = \"code\";\n    printf(\"%c length=%zu\\n\", toupper(letter), strlen(word));\n    return 0;\n}",
+      "description": "Expected output:\nC length=4\n\nLine-by-line explanation:\ntoupper changes c to C and strlen counts the four visible characters.",
+      "filename": "main.c",
+      "id": "4d7e037e-8f26-4988-8389-c104aa218225",
+      "language": "c",
+      "lesson_id": "f774775d-4cff-4422-9764-cb8e85410365",
+      "position": 1,
+      "title": "String Length and Character Processing — complete example"
+    }
+  ],
+  "content_en": "Introduction\nThe string.h and ctype.h libraries provide common operations. strlen counts characters before the null terminator, while ctype functions classify or transform characters. Pass an unsigned-char value to ctype functions (or EOF) so signed-char values cannot become invalid arguments.\n\nLearning objectives\n- Explain string length and character processing using correct C terminology.\n- Read, modify, compile, and test a complete portable C11 program.\n- Predict output and identify a boundary or failure case.\n\nPrerequisites\nComplete the earlier lessons in Module 11 and use a compiler with -std=c11 -Wall -Wextra -Wpedantic.\n\nDetailed theory and syntax\nThe string.h and ctype.h libraries provide common operations. strlen counts characters before the null terminator, while ctype functions classify or transform characters. Pass an unsigned-char value to ctype functions (or EOF) so signed-char values cannot become invalid arguments.\n\nThe syntax in this lesson is shown by the complete program below. Prefer explicit names, checked return values, bounded storage, and one responsibility per function.\n\nComplete C example\n```c\n#include <ctype.h>\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    unsigned char letter = 'c';\n    char word[] = \"code\";\n    printf(\"%c length=%zu\\n\", toupper(letter), strlen(word));\n    return 0;\n}\n```\n\nExpected output\n```text\nC length=4\n```\n\nLine-by-line explanation\ntoupper changes c to C and strlen counts the four visible characters. The include lines declare the standard operations used by the example; main controls execution; each statement has a deliberate role; and return 0 reports success.\n\nCommon beginner mistakes\n- Ignoring compiler warnings or changing many lines before retesting.\n- Using an object outside its lifetime or outside an array's valid bounds.\n- Assuming input, allocation, or file operations cannot fail.\n- Copying an example without explaining its assumptions and expected output.\n\nPractice exercises\n1. Re-type and compile the example, then change one input or constant and predict the new output.\n2. Explain the boundary or failure case implied by string length and character processing and write a test for it.\n3. Add one clear comment explaining why the program is safe and rerun the strict compiler command.\n\nMyanmar explanation\n`strlen` သည် null မတိုင်မီ character count ကို ရေတွက်ပြီး ctype function များက character များကို စမ်းသပ်/ပြောင်းလဲသည်။\n\nSummary\nYou practiced string length and character processing with a complete C example, expected output, testing guidance, and a safety-focused explanation.\n\nNext lesson\nSafe Line Input and Text Cleanup\n",
+  "content_file": "lessons/11-string-length-and-character-processing.json",
+  "content_mm": "`strlen` သည် null မတိုင်မီ character count ကို ရေတွက်ပြီး ctype function များက character များကို စမ်းသပ်/ပြောင်းလဲသည်။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "The string.h and ctype.h libraries provide common operations. strlen counts characters before the null terminator, while ctype functions classify or transform characters. Pass an unsigned-char value to ctype functions (or EOF) so signed-cha",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "f774775d-4cff-4422-9764-cb8e85410365",
+  "module_id": "1d69ac3c-003f-45e1-bf7f-de9bcb60fb4c",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the answer explanations and compile the example again before retrying.",
+    "id": "3994fd0b-2ef4-4610-873e-7285a5a40572",
+    "questions": [
+      {
+        "explanation": "using standard string and character libraries is the focus of this lesson.",
+        "id": "57295887-23e9-436d-b885-eb491b5c5b8d",
+        "options": [
+          "using standard string and character libraries",
+          "Counting the null terminator as text",
+          "Ignoring program output"
+        ],
+        "position": 1,
+        "prompt": "Which idea is central to string length and character processing?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is shown before the program runs so it can be checked after compilation.",
+        "id": "2a502479-dadb-4c68-9c61-6616bfa899b1",
+        "options": [
+          "C length=4",
+          "No output",
+          "A compiler command"
+        ],
+        "position": 2,
+        "prompt": "What does this lesson's example print?",
+        "question_type": "code_output"
+      },
+      {
+        "explanation": "Warnings provide useful feedback while learning and maintaining C code.",
+        "id": "7ad8fddd-72a5-4682-b188-6cea5fc9241f",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: The example should be compiled with warnings enabled.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Module 11 review: String Length and Character Processing"
+  },
+  "slug": "11-string-length-and-character-processing",
+  "syntax_reference_ids": [],
+  "title": "String Length and Character Processing",
+  "translation": {
+    "english_available": true,
+    "english_length": 2639,
+    "myanmar_available": true,
+    "myanmar_length": 118
+  }
+}

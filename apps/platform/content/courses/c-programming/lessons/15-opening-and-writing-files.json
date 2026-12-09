@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    FILE *file = fopen(\"notes.txt\", \"w\");\n    if (file == NULL) return 1;\n    fputs(\"C notes\\n\", file);\n    fclose(file);\n    puts(\"saved\");\n    return 0;\n}",
+      "description": "Expected output:\nsaved\n\nLine-by-line explanation:\nThe stream is checked, written, closed, and then the program reports success.",
+      "filename": "main.c",
+      "id": "1cd89e60-2d3e-44e1-9eb5-08e5e935cfbc",
+      "language": "c",
+      "lesson_id": "469e4761-38c2-4e97-9110-f5fcee778e22",
+      "position": 1,
+      "title": "Opening and Writing Files — complete example"
+    }
+  ],
+  "content_en": "Introduction\nstdio FILE streams represent files. fopen can fail, so check its return before writing. Choose a mode deliberately: w creates or truncates, a appends, and r reads. Close every successfully opened stream even when the example is small.\n\nLearning objectives\n- Explain opening and writing files using correct C terminology.\n- Read, modify, compile, and test a complete portable C11 program.\n- Predict output and identify a boundary or failure case.\n\nPrerequisites\nComplete the earlier lessons in Module 15 and use a compiler with -std=c11 -Wall -Wextra -Wpedantic.\n\nDetailed theory and syntax\nstdio FILE streams represent files. fopen can fail, so check its return before writing. Choose a mode deliberately: w creates or truncates, a appends, and r reads. Close every successfully opened stream even when the example is small.\n\nThe syntax in this lesson is shown by the complete program below. Prefer explicit names, checked return values, bounded storage, and one responsibility per function.\n\nComplete C example\n```c\n#include <stdio.h>\n\nint main(void) {\n    FILE *file = fopen(\"notes.txt\", \"w\");\n    if (file == NULL) return 1;\n    fputs(\"C notes\\n\", file);\n    fclose(file);\n    puts(\"saved\");\n    return 0;\n}\n```\n\nExpected output\n```text\nsaved\n```\n\nLine-by-line explanation\nThe stream is checked, written, closed, and then the program reports success. The include lines declare the standard operations used by the example; main controls execution; each statement has a deliberate role; and return 0 reports success.\n\nCommon beginner mistakes\n- Ignoring compiler warnings or changing many lines before retesting.\n- Using an object outside its lifetime or outside an array's valid bounds.\n- Assuming input, allocation, or file operations cannot fail.\n- Copying an example without explaining its assumptions and expected output.\n\nPractice exercises\n1. Re-type and compile the example, then change one input or constant and predict the new output.\n2. Explain the boundary or failure case implied by opening and writing files and write a test for it.\n3. Add one clear comment explaining why the program is safe and rerun the strict compiler command.\n\nMyanmar explanation\nFILE stream ဖြင့် file ဖွင့်ရာတွင် fopen result ကို စစ်ပါ။ `w` သည် create/truncate၊ `a` သည် append၊ `r` သည် read ဖြစ်သည်။\n\nSummary\nYou practiced opening and writing files with a complete C example, expected output, testing guidance, and a safety-focused explanation.\n\nNext lesson\nReading Files with Bounded Buffers\n",
+  "content_file": "lessons/15-opening-and-writing-files.json",
+  "content_mm": "FILE stream ဖြင့် file ဖွင့်ရာတွင် fopen result ကို စစ်ပါ။ `w` သည် create/truncate၊ `a` သည် append၊ `r` သည် read ဖြစ်သည်။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "stdio FILE streams represent files. fopen can fail, so check its return before writing. Choose a mode deliberately: w creates or truncates, a appends, and r reads. Close every successfully opened stream even when the example is small.",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "469e4761-38c2-4e97-9110-f5fcee778e22",
+  "module_id": "4f2da113-6b63-46de-9d7f-2260b6ec5f83",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the answer explanations and compile the example again before retrying.",
+    "id": "eff24e2b-f7fc-4dda-a91e-5bf4d873ee90",
+    "questions": [
+      {
+        "explanation": "writing and closing a file safely is the focus of this lesson.",
+        "id": "8a7cf57f-05dd-4115-8438-e0a29b110002",
+        "options": [
+          "writing and closing a file safely",
+          "Writing through a NULL FILE pointer",
+          "Ignoring program output"
+        ],
+        "position": 1,
+        "prompt": "Which idea is central to opening and writing files?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is shown before the program runs so it can be checked after compilation.",
+        "id": "f329e00d-2262-4cd8-9243-93ff708382db",
+        "options": [
+          "saved",
+          "No output",
+          "A compiler command"
+        ],
+        "position": 2,
+        "prompt": "What does this lesson's example print?",
+        "question_type": "code_output"
+      },
+      {
+        "explanation": "Warnings provide useful feedback while learning and maintaining C code.",
+        "id": "d3b73d31-938b-4671-8928-764987d903ce",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: The example should be compiled with warnings enabled.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Module 15 review: Opening and Writing Files"
+  },
+  "slug": "15-opening-and-writing-files",
+  "syntax_reference_ids": [],
+  "title": "Opening and Writing Files",
+  "translation": {
+    "english_available": true,
+    "english_length": 2496,
+    "myanmar_available": true,
+    "myanmar_length": 121
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nUSER 10001\nCMD [\"python\", \"-m\", \"app\"]",
+      "description": "Read-only Docker configuration. Run only in a disposable local context; the platform does not execute it.",
+      "filename": "Dockerfile",
+      "id": "4e15b1de-bca1-4bc5-b92a-82e3e96a7517",
+      "language": "dockerfile",
+      "lesson_id": "6c7e8642-b986-4f40-8314-ae4f2fae254d",
+      "position": 1,
+      "title": "Bind Mounts & Storage: Security and Operations — Dockerfile"
+    },
+    {
+      "code": "services:\n  app:\n    build: .\n    read_only: true\n    user: \"10001:10001\"\n    environment:\n      APP_ENV: local\n",
+      "description": "Read-only Docker configuration. Run only in a disposable local context; the platform does not execute it.",
+      "filename": "compose.yaml",
+      "id": "fe5b4847-f540-471d-8254-af32fa2a0b63",
+      "language": "yaml",
+      "lesson_id": "6c7e8642-b986-4f40-8314-ae4f2fae254d",
+      "position": 2,
+      "title": "Bind Mounts & Storage: Security and Operations — compose.yaml"
+    }
+  ],
+  "content_en": "# Bind Mounts & Storage: Security and Operations\n\n## Introduction\nThis lesson covers security, troubleshooting, and observability for bind mounts & storage through a safe, local-first Docker workflow.\n\n## Learning objectives\n- Explain the container, image, daemon, network, storage, or delivery boundary.\n- Read configuration before running it and predict its resource effects.\n- Apply least privilege, reproducibility, cleanup, and supply-chain review.\n\n## Prerequisites\nComplete the earlier Docker modules and use a disposable local Docker context.\n\n## Architecture\nCLI -> Docker API -> daemon -> image/container/network/volume\nRegistry <-> reviewed image artifact\n\n## Detailed theory\nThis lesson applies security, troubleshooting, and observability for bind mounts & storage. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.\n\n## Dockerfile example\n```dockerfile\nFROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nUSER 10001\nCMD [\"python\", \"-m\", \"app\"]\n```\n\n## Compose or CLI example\n```yaml\nservices:\n  app:\n    build: .\n    read_only: true\n    user: \"10001:10001\"\n    environment:\n      APP_ENV: local\n\n```\n\n## Expected output\nA local review should identify the image inputs, runtime user, configuration, health or log signal, and cleanup boundary. CodeMaster Academy displays examples and never executes learner Docker commands.\n\n## Line-by-line explanation\nThe base image supplies a reviewed runtime. Dependency installation is separated for cache clarity. The application is copied only after the dependency layer, and the process runs as a numeric non-root user. Compose settings make local resource and environment behavior visible.\n\n## Troubleshooting\nCheck `docker context show`, `docker info`, `docker ps --all`, and `docker logs <name>` in a disposable context. Inspect before deleting. Read the first useful error and confirm the active image tag or digest.\n\n## Security considerations\nDo not commit secrets, mount the host socket or filesystem by default, use privileged mode casually, or publish unnecessary ports. Prefer non-root users, read-only filesystems, resource limits, maintained base images, scanning, signing, and digest pinning where appropriate.\n\n## Practice exercise\nCreate a local README and configuration for security, troubleshooting, and observability for bind mounts & storage. Record inputs, ports, volumes, environment variables, health checks, expected output, failure behavior, cleanup, and rollback. Use synthetic values only.\n\n## Common mistakes\n- Treating a mutable tag as an immutable release.\n- Including `.git`, virtual environments, secrets, or build artifacts in the context.\n- Assuming restart policy replaces health checks and observability.\n- Running broad prune or destructive commands in a shared environment.\n\n## Best practices\nBuild once and promote the same reviewed artifact. Keep containers focused, logs on stdout/stderr, configuration externalized, and operational ownership documented.\n\n## Summary\nYou can now apply security, troubleshooting, and observability for bind mounts & storage while keeping container boundaries, security, and cleanup explicit.\n",
+  "content_file": "lessons/15-bind-mounts-storage-security-and-operations.json",
+  "content_mm": "Bind Mounts & Storage: Security and Operations ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nbind mounts & storage အတွက် image၊ container၊ security၊ troubleshooting နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် Docker command များကို မ run ပါ။",
+  "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+  "course_slug": "docker",
+  "description": "This lesson applies security, troubleshooting, and observability for bind mounts & storage. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "6c7e8642-b986-4f40-8314-ae4f2fae254d",
+  "module_id": "feb1794d-de38-4e74-a51a-2bc98fdb5c8e",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review reproducibility, security, resource boundaries, observability, and cleanup.",
+    "id": "bcafbeda-5c15-4f60-b332-64861c97a075",
+    "questions": [
+      {
+        "explanation": "Container workflows need an observable contract and safe recovery path.",
+        "id": "937bdc43-793e-48a9-a53f-29d8328b3983",
+        "options": [
+          "Inputs, resources, privileges, and cleanup",
+          "Only a mutable tag",
+          "A host root password"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when applying security, troubleshooting, and observability for bind mounts & storage?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Tags can move; digests identify exact content.",
+        "id": "901045b0-ec89-4d0d-948a-7106691cadbe",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a Docker tag alone proves the exact image content.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Least privilege limits the impact of a compromised process.",
+        "id": "26c37c30-7f40-4a91-9c3d-dcc8ac34431e",
+        "options": [
+          "Non-root execution and least privilege",
+          "Privileged mode by default",
+          "Mounting the host filesystem"
+        ],
+        "position": 3,
+        "prompt": "Which practice reduces container blast radius?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Bind Mounts & Storage: Security and Operations knowledge check"
+  },
+  "slug": "15-bind-mounts-storage-security-and-operations",
+  "syntax_reference_ids": [],
+  "title": "Bind Mounts & Storage: Security and Operations",
+  "translation": {
+    "english_available": true,
+    "english_length": 3387,
+    "myanmar_available": true,
+    "myanmar_length": 253
+  }
+}

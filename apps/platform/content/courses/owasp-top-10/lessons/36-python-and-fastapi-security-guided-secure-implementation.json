@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "# Framework boundary checklist\nvalidate_input()\nauthorize_server_side()\nredact_logs()\nreturn safe_error_envelope()",
+      "description": "Defensive, authorized security example using synthetic data and placeholders.",
+      "filename": "framework-checklist.txt",
+      "id": "313e4407-ddd3-43b8-bbc9-7800752f472f",
+      "language": "text",
+      "lesson_id": "21722b18-e7b9-4836-9f3a-7dcf49fca14c",
+      "position": 1,
+      "title": "Python and FastAPI Security: Guided secure implementation — text example"
+    },
+    {
+      "code": "Confirm scope, authorization, synthetic data, redacted evidence, remediation, retest, owner, and recovery.",
+      "description": "Defensive, authorized security example using synthetic data and placeholders.",
+      "filename": "evidence-checklist.txt",
+      "id": "9af82a95-0f18-48b9-a710-d1b1d044291e",
+      "language": "text",
+      "lesson_id": "21722b18-e7b9-4836-9f3a-7dcf49fca14c",
+      "position": 2,
+      "title": "Python and FastAPI Security: Guided secure implementation — text example"
+    }
+  ],
+  "content_en": "# Python and FastAPI Security: Guided secure implementation\n\n## Introduction\nThis lesson covers a safe implementation and regression-test workflow for python and fastapi security within an authorized defensive learning scope.\n\n## Learning objectives\n- Identify assets, actors, entry points, trust boundaries, root cause, impact, and controls.\n- Implement or review a server-side defense with safe errors and regression evidence.\n- Separate confirmed evidence from assumptions and document residual risk and recovery.\n\n## Scope and official reference\nUse OWASP Top 10:2025 as an awareness reference: https://top10.owasp.org/2025/ . Compare historical category names carefully and apply the category to the application's actual context. Test only systems you own or have explicit permission to assess.\n\n## Detailed theory\nSecurity work connects an asset and abuse case to a control, telemetry, owner, and recovery path. Browser controls are user-controlled hints; the server must validate input, derive identity, authorize the action and resource, protect secrets, and return a safe response. A scanner finding is a lead that needs confirmation, impact analysis, remediation, and retesting.\n\n## Threat model\nasset -> actor/abuse case -> entry point -> trust boundary -> control -> evidence -> response/recovery\n\n## Defensive example\n```text\n# Framework boundary checklist\nvalidate_input()\nauthorize_server_side()\nredact_logs()\nreturn safe_error_envelope()\n```\n\n## Step-by-step secure workflow\n1. Confirm system, data, test window, contact, and authorization scope.\n2. Use synthetic data and reproduce only in an isolated approved environment.\n3. Validate inputs, enforce server-side authorization, and apply least privilege.\n4. Record redacted evidence, status codes, logs, dependency versions, and affected scope.\n5. Fix the root cause, add a regression test, retest, and document residual risk and rollback.\n\n## Root cause, risk, and impact\nDescribe the design or implementation decision that permits the weakness. Assess likelihood, exposure, and impact such as unauthorized access, integrity loss, privacy harm, availability impact, or recovery cost. Avoid claiming severity without evidence and context.\n\n## Detection and remediation\nUse focused security tests, structured redacted events, dependency and configuration checks, code review, alert thresholds, and recovery drills. Keep credentials and exploit payloads out of logs, examples, and reports. Remediation must be verified on the server boundary and related endpoints.\n\n## Common mistakes\n- Treating a hidden UI button, CORS setting, or client validation as authorization.\n- Testing public or third-party systems without written permission.\n- Collecting real credentials or personal data in a lab.\n- Publishing unverified findings or exploit details without responsible disclosure.\n- Assuming a clean scanner result proves the application is secure.\n\n## Practical exercise\nCreate a defensive review for python and fastapi security using an approved synthetic target. Record asset, abuse case, trust boundary, root cause, impact, server-side control, test case, redacted evidence, owner, residual risk, and recovery step.\n\n## Mini project\nReview a local course API and produce a remediation report with authorization tests, input validation tests, secure configuration checks, dependency evidence, logging and alerting rules, and a retest result. Do not connect private production data.\n\n## Security ethics and safety\nThe Academy does not scan live targets, collect credentials, execute arbitrary code, or provide an unrestricted attack proxy. Stop when authorization or scope is unclear and use responsible disclosure for confirmed issues.\n\n## Summary\nYou can now analyze python and fastapi security through root cause, risk, impact, prevention, detection, remediation, and recovery evidence.\n",
+  "content_file": "lessons/36-python-and-fastapi-security-guided-secure-implementation.json",
+  "content_mm": "Python and FastAPI Security: Guided secure implementation\n\nဤသင်ခန်းစာတွင် Python and FastAPI Security အတွက် a safe implementation and regression-test workflow for ကို defensive security scope ဖြင့် လေ့လာမည်။ Asset၊ abuse case၊ trust boundary၊ root cause၊ impact၊ server-side control၊ evidence နှင့် recovery ကို ချိတ်ဆက်စဉ်းစားပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nခွင့်ပြုချက်ရှိသော synthetic target ကိုသာ အသုံးပြုပြီး remediation report တစ်ခုရေးပါ။ Authorization test၊ input validation၊ redacted evidence နှင့် retest result ထည့်ပါ။\n\nAcademy သည် live target များကို scan မလုပ်ပါ၊ credential မစုဆောင်းပါ၊ arbitrary code မ execute လုပ်ပါ။",
+  "course_id": "a31de619-f918-44f5-b50a-70a8a33d0468",
+  "course_slug": "owasp-top-10",
+  "description": "a safe implementation and regression-test workflow for python and fastapi security",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "21722b18-e7b9-4836-9f3a-7dcf49fca14c",
+  "module_id": "8606cf5c-2cb2-4eaa-9876-c7c20f3f49a6",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review scope, trust boundaries, server-side controls, evidence, remediation, and responsible disclosure.",
+    "id": "1e007541-bae4-4121-9ec1-525c8b9b555b",
+    "questions": [
+      {
+        "explanation": "Defensive security work starts with scope and safety boundaries.",
+        "id": "c949b58f-0788-4cf2-b337-0307c88abc2d",
+        "options": [
+          "Authorized scope, assets, assumptions, evidence, and recovery",
+          "A production credential",
+          "An unknown public target"
+        ],
+        "position": 1,
+        "prompt": "What should be defined before testing python and fastapi security?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authorization must be enforced server-side for the action and resource.",
+        "id": "3b8cd1c8-b670-4f5a-92c6-73a0d4705611",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden client button is sufficient authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "A finding needs evidence, remediation, verification, and responsible handling.",
+        "id": "9cdcbf41-18df-412b-bd91-e48740db393e",
+        "options": [
+          "Confirm evidence, fix the root cause, add a regression test, and retest",
+          "Publish an unverified exploit immediately",
+          "Collect real user passwords"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves a security finding?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Logs should support investigation without creating a new data leak.",
+        "id": "33e9a7a8-50c5-437e-947f-58acd641198c",
+        "options": [
+          "Passwords, tokens, secrets, and unnecessary personal data",
+          "Redacted request IDs",
+          "Event category and timestamp"
+        ],
+        "position": 4,
+        "prompt": "What data should security logs avoid exposing?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Python and FastAPI Security: Guided secure implementation knowledge check"
+  },
+  "slug": "36-python-and-fastapi-security-guided-secure-implementation",
+  "syntax_reference_ids": [],
+  "title": "Python and FastAPI Security: Guided secure implementation",
+  "translation": {
+    "english_available": true,
+    "english_length": 3855,
+    "myanmar_available": true,
+    "myanmar_length": 625
+  }
+}

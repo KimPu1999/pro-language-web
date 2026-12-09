@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "npm run dev\nnpm run build\nnpm run lint",
+      "description": "Safe React example for local study; the Academy does not evaluate arbitrary JSX/TSX.",
+      "filename": "bash",
+      "id": "30db038b-1682-4ad2-bb26-638235287f96",
+      "language": "bash",
+      "lesson_id": "b931d6af-51aa-47bb-bd38-56b4ce242e43",
+      "position": 1,
+      "title": "Your First React Workflow example"
+    },
+    {
+      "code": "Verify component state, accessibility, API authorization, privacy, performance, and rollback evidence.",
+      "description": "Safe React verification checklist.",
+      "filename": "verification.txt",
+      "id": "7b8e3a34-f78e-4e19-9093-41940c24352a",
+      "language": "text",
+      "lesson_id": "b931d6af-51aa-47bb-bd38-56b4ce242e43",
+      "position": 2,
+      "title": "Your First React Workflow verification"
+    }
+  ],
+  "content_en": "Introduction\nYour First React Workflow introduces component tree, typed props, state, accessible UI, and verification through a safe React UI workflow.\n\nLearning objectives\n- Explain component tree, typed props, state, accessible UI, and verification and its role in a React application.\n- Use typed components, explicit state, accessible UI, and predictable data flow.\n- Separate browser interaction from server-side authorization and private data.\n\nPrerequisites\nComplete Module 1 lesson 7 first.\n\nReact architecture diagram\nroute -> component tree -> props/state -> event -> render -> API boundary -> server authorization\n\nDetailed theory\nA professional React workflow combines a small component tree, typed contracts, explicit state, accessible markup, API boundaries, tests, lint, and a production build. Frontend route guards improve UX but do not replace server-side authorization.\n\nJSX/TSX example (bash)\nnpm run dev\nnpm run build\nnpm run lint\n\nComponent structure\nAppShell -> DashboardPage -> CourseList -> CourseCard -> ResumeButton\n\nExpected UI output\nVerify semantic markup, keyboard interaction, loading/error/empty states, and responsive layout. Exact API data depends on the authenticated response and must be runtime-validated.\n\nStep-by-step implementation\n1. Define the component and prop contract.\n2. Keep state at the smallest owner that needs it.\n3. Render explicit loading, error, empty, and success states.\n4. Validate API data and keep protected decisions server-side.\n5. Run lint, typecheck, tests, and a production build.\n\nInteractive visualizer\nUse the React visualizer to step through component tree, props, state, effects, and rendering. It is a conceptual simulation and does not evaluate arbitrary student code.\n\nCommon errors\n- Mutating props or arrays instead of creating new state.\n- Using array index as a key for reordered data.\n- Missing effect dependencies or creating unnecessary effects.\n- Treating a hidden button or route guard as authorization.\n\nTroubleshooting\nCheck component props, state transitions, browser console, network response shape, effect dependencies, key stability, TypeScript errors, and the smallest reproducible component. Keep secrets out of public environment variables.\n\nBest practices\n- Prefer semantic HTML, typed props, small components, explicit states, stable keys, focused hooks, accessible labels, and measured memoization.\n- Use a server-authorized API, validate untrusted JSON, handle errors deliberately, and test user-visible behavior.\n\nSecurity considerations\nThe Academy playground uses predefined examples and simulated previews. It does not evaluate arbitrary JSX/TSX in the privileged platform context, expose cookies or internal APIs, or provide secrets. Frontend guards never replace server-side authorization.\n\nHands-on exercise\nPlan a small course dashboard with a server-authorized data loader, interactive search control, error boundary, and test cases.\n\nQuiz\nFrontend route guard သည် server authorization အစားထိုးနိုင်သလား?\nOptions: မနိုင်ပါ; protected action ကို server တွင် authorize လုပ်ရမည် | အမြဲအစားထိုးနိုင်သည် | Only CSS\nCorrect answer: မနိုင်ပါ; protected action ကို server တွင် authorize လုပ်ရမည်\nExplanation: The server remains the authorization boundary.\n\nMini project\nBuild an accessible typed course dashboard with a component tree, search control, local state, explicit data states, secure API boundary, and tests. Keep protected actions authorized by the server.\n\nSummary\nYou can now reason about component tree, typed props, state, accessible UI, and verification using component, state, rendering, accessibility, and security boundaries.\n\nNext lesson\nNext: open the component visualizer and hooks lab.\n\nMyanmar explanation\nProfessional React workflow တွင် component tree၊ typed contract၊ state၊ accessibility၊ API boundary၊ test၊ lint နှင့် build ပါဝင်သည်။ Route guard သည် server authorization အစားမထိုးပါ။\n",
+  "content_file": "lessons/01-your-first-react-workflow.json",
+  "content_mm": "Your First React Workflow\n\nProfessional React workflow တွင် component tree၊ typed contract၊ state၊ accessibility၊ API boundary၊ test၊ lint နှင့် build ပါဝင်သည်။ Route guard သည် server authorization အစားမထိုးပါ။\n\nလေ့ကျင့်ခန်း\nPlan a small course dashboard with a server-authorized data loader, interactive search control, error boundary, and test cases.",
+  "course_id": "55eb6c6b-c09b-4179-8fd1-8bdfeebebb63",
+  "course_slug": "react",
+  "description": "component tree, typed props, state, accessible UI, and verification",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "b931d6af-51aa-47bb-bd38-56b4ce242e43",
+  "module_id": "68cbdcfe-0fa4-47b5-8387-298690d2a90b",
+  "order_index": 8,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review component contracts, state ownership, rendering, accessibility, and server boundaries before retrying.",
+    "id": "8d32f3c0-0e6d-4379-8354-7ed81fae354b",
+    "questions": [
+      {
+        "explanation": "The server remains the authorization boundary.",
+        "id": "6d901701-9c96-4e75-8ae4-092032eacbbf",
+        "options": [
+          "မနိုင်ပါ; protected action ကို server တွင် authorize လုပ်ရမည်",
+          "အမြဲအစားထိုးနိုင်သည်",
+          "Only CSS"
+        ],
+        "position": 1,
+        "prompt": "Frontend route guard သည် server authorization အစားထိုးနိုင်သလား?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The playground uses predefined examples and simulated previews.",
+        "id": "463dd276-9940-48cc-9ea2-e90b3a53b7c8",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy evaluates arbitrary student JSX/TSX in the production application context.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Frontend UX controls do not replace server authorization.",
+        "id": "b2ab2456-b049-4c2c-8533-2e46e0ab90b5",
+        "options": [
+          "Server-side authorization and user-scoped API data",
+          "A hidden button",
+          "A public environment variable"
+        ],
+        "position": 3,
+        "prompt": "Which boundary protects a private course action?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "React releases need reproducible, secure, accessible, and observable evidence.",
+        "id": "5dd99eaf-fb53-4dd7-afa0-130b649bad9f",
+        "options": [
+          "Tests, accessibility checks, secure configuration, monitoring, and rollback evidence",
+          "Only a screenshot",
+          "A credential committed to source"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional React release?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Your First React Workflow knowledge check"
+  },
+  "slug": "01-your-first-react-workflow",
+  "syntax_reference_ids": [],
+  "title": "Your First React Workflow",
+  "translation": {
+    "english_available": true,
+    "english_length": 3911,
+    "myanmar_available": true,
+    "myanmar_length": 352
+  }
+}

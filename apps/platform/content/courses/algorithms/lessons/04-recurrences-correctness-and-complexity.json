@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "def solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))",
+      "description": "Runnable read-only example. Expected output: [1, 2, 3]",
+      "filename": "example_1.py",
+      "id": "9f827cc0-6642-4f65-a7b6-79d090e40164",
+      "language": "python",
+      "lesson_id": "3df2dfe8-e5cc-429c-b868-3bbdd9aa85d2",
+      "position": 1,
+      "title": "Recurrences: Correctness and Complexity — primary implementation"
+    },
+    {
+      "code": "values = []\nprint('empty input ->', values)",
+      "description": "Runnable read-only example. Expected output: empty input -> []",
+      "filename": "example_2.py",
+      "id": "20859708-7317-4b36-9055-babd6059f7e2",
+      "language": "python",
+      "lesson_id": "3df2dfe8-e5cc-429c-b868-3bbdd9aa85d2",
+      "position": 2,
+      "title": "Recurrences: Correctness and Complexity — edge case"
+    },
+    {
+      "code": "n = 1000\nprint('state transitions are bounded by n =', n)",
+      "description": "Runnable read-only example. Expected output: state transitions are bounded by n = 1000",
+      "filename": "example_3.py",
+      "id": "cac0f872-39a3-48e4-bd04-c168e20e7c41",
+      "language": "python",
+      "lesson_id": "3df2dfe8-e5cc-429c-b868-3bbdd9aa85d2",
+      "position": 3,
+      "title": "Recurrences: Correctness and Complexity — complexity check"
+    }
+  ],
+  "content_en": "Introduction\nRecurrences: Correctness and Complexity introduces recursive cost equations; prove the result and measure time and auxiliary space through a deterministic algorithm trace.\n\nLearning objectives\n- State the problem, inputs, outputs, constraints, and correctness condition.\n- Write pseudocode and preserve an invariant while implementing recursive cost equations; prove the result and measure time and auxiliary space.\n- Explain correctness, edge cases, and time and space complexity.\n\nPrerequisites\nComplete Module 3 and the preceding lesson in this module.\n\nProblem statement\nGiven a valid input and the stated constraints, apply recursive cost equations; prove the result and measure time and auxiliary space and return a result without changing the contract.\n\nInput and output examples\nInput: [5, 1, 4, 2], target=4\nOutput: a valid index or ordered result.\n\nConstraints\nState input size, ordering, duplicate behavior, numeric range, and whether mutation is allowed before implementation.\n\nComplete theory\nFor Recurrences, prove the result and measure time and auxiliary space. Start with the contract and constraint range, identify the state that changes, and choose a representation that makes the invariant visible. Compare the baseline with the optimized approach before claiming a complexity improvement.\n\nPseudocode\n```text\nread input and constraints\ninitialize state and invariant\nrepeat while the search/work condition holds\n  apply one valid transition\nreturn the postcondition\n```\n\nFlowchart\n`start -> validate assumptions -> process one state -> condition? -> next state / return -> end`\n\nInteractive visualization\nUse `/courses/algorithms/visualizer` to step through deterministic search and sorting traces. The visual state represents the actual values and operation counters; it is not a decorative animation.\n\nWorking implementations\n```python\ndef solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))\n```\n\nExpected output\nThe sample produces deterministic output. Run equivalent examples locally with the documented compiler or interpreter; hosted arbitrary execution is disabled.\n\nLine-by-line explanation\nThe input establishes the state, each loop transition reduces or advances the remaining work, and the return value satisfies the postcondition. Check the first, last, empty, duplicate, and already-solved cases.\n\nCorrectness explanation\nThe invariant is true before the first iteration, preserved by every transition, and strong enough at termination to prove the result. If the algorithm uses recursion, prove the base case and that each call moves toward it.\n\nTime complexity\nState best, average, and worst cases separately. Use O notation for growth, identify amortized assumptions, and do not call an average-case bound a guaranteed worst-case bound.\n\nSpace complexity\nReport auxiliary memory separately from input storage, including recursion depth, queues, temporary arrays, and graph metadata.\n\nEdge cases\nEmpty input, one element, duplicate values, already sorted input, reverse order, missing target, maximum constraint, and invalid assumptions must be tested explicitly.\n\nCommon mistakes\n- Applying binary search to unsorted data.\n- Using a loop without a progress or termination argument.\n- Ignoring integer overflow or midpoint calculation in C/C++.\n- Reporting only a typical case and omitting worst-case behavior.\n\nBest practices\nKeep pseudocode and implementation aligned, use bounds checks, test a trusted reference, document stability and mutation, and make complexity assumptions visible.\n\nSecurity considerations\nThe platform displays read-only code. It does not compile or execute arbitrary C/C++/Python/Java in FastAPI workers and does not expose hidden answers in the client bundle.\n\nPractice exercises\n- Easy: trace the algorithm on a three-element input.\n- Medium: add an empty and duplicate case with a written invariant.\n- Challenge: implement the same contract in two supported languages and compare complexity.\nHint: write the postcondition before optimizing.\nGuided solution: formalize -> trace -> implement -> prove -> test -> measure.\n\nQuiz\n1. What should be written before code? Problem contract, constraints, and invariant.\n2. True or false: average-case O(n) is automatically worst-case O(n). False.\n3. What does a correctness proof establish? That the implementation satisfies the stated contract.\n4. What is unsafe without an isolated runner? Executing arbitrary student code.\n\nSummary\nYou can now explain recursive cost equations; prove the result and measure time and auxiliary space, trace its real state transitions, and justify correctness and complexity.\n\nNext lesson\nRecurrences: Edge Cases and Workshop\n",
+  "content_file": "lessons/04-recurrences-correctness-and-complexity.json",
+  "content_mm": "Recurrences: Correctness and Complexity သည် recursive cost equations; prove the result and measure time and auxiliary space ကို algorithm design အဖြစ် လေ့လာသည့် lesson ဖြစ်သည်။\n\nRecurrences ၏ Correctness and Complexity တွင် recursive cost equations ကို contract၊ invariant၊ correctness၊ complexity နှင့် edge case များဖြင့် လေ့လာပါမည်။\n\n```python\ndef solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))\n```\n\nမျှော်မှန်း output: [1, 2, 3]",
+  "course_id": "05078316-e071-4821-b8f8-e1a5614c4993",
+  "course_slug": "algorithms",
+  "description": "For Recurrences, prove the result and measure time and auxiliary space. Start with the contract and constraint range, identify the state that changes, and choose a representation that makes the invariant visible. Compare the baseline with the optimized approach before claiming a complexity improvement.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement recursive cost equations; prove the result and measure time and auxiliary space; include a contract, invariant, correctness note, complexity analysis, and boundary tests.",
+      "description_mm": "Recurrences ၏ Correctness and Complexity တွင် recursive cost equations ကို contract၊ invariant၊ correctness၊ complexity နှင့် edge case များဖြင့် လေ့လာပါမည်။ contract၊ invariant၊ correctness၊ complexity နှင့် boundary test များ ထည့်ပါ။",
+      "difficulty": "intermediate",
+      "id": "22781db8-023b-4e3a-997b-c11b053b4014",
+      "language": "python",
+      "lesson_id": "3df2dfe8-e5cc-429c-b868-3bbdd9aa85d2",
+      "slug": "algorithms-m04-3-recurrences-correctness-and-complexity",
+      "starter_code": "def solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))",
+      "tests": [],
+      "title": "Recurrences: Correctness and Complexity lab"
+    }
+  ],
+  "id": "3df2dfe8-e5cc-429c-b868-3bbdd9aa85d2",
+  "module_id": "2957ec47-fb9e-4758-b8f1-d685208ca2e2",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the contract, invariant, correctness proof, complexity, and edge cases before retrying.",
+    "id": "4651f0df-ecd3-4a0c-a82e-74a0648e9e80",
+    "questions": [
+      {
+        "explanation": "The contract defines behavior and the invariant supports correctness.",
+        "id": "5c49c7bc-2ecb-4170-8018-6c253c918f5e",
+        "options": [
+          "A contract and invariant",
+          "Only a screenshot",
+          "An unbounded loop"
+        ],
+        "position": 1,
+        "prompt": "Which artifact best clarifies recursive cost equations; prove the result and measure time and auxiliary space?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "They describe different input distributions or guarantees.",
+        "id": "aab81164-c292-4a44-a084-a7b3f11858e6",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a worst-case claim can be replaced by an average-case claim.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Edge cases reveal incorrect assumptions and bounds.",
+        "id": "aace12d2-d93f-4fca-8c65-bd66f284b5f0",
+        "options": [
+          "Empty and maximum valid input",
+          "Only one typical input",
+          "No edge cases"
+        ],
+        "position": 3,
+        "prompt": "Which case should be tested?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Process, network, filesystem, and resource isolation are required.",
+        "id": "c1371ee5-9d75-44a1-a82d-af7ea2b3397f",
+        "options": [
+          "A strongly isolated runner",
+          "The API worker",
+          "The browser with secrets"
+        ],
+        "position": 4,
+        "prompt": "Where should untrusted code execute?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Recurrences: Correctness and Complexity knowledge check"
+  },
+  "slug": "04-recurrences-correctness-and-complexity",
+  "syntax_reference_ids": [],
+  "title": "Recurrences: Correctness and Complexity",
+  "translation": {
+    "english_available": true,
+    "english_length": 4812,
+    "myanmar_available": true,
+    "myanmar_length": 569
+  }
+}

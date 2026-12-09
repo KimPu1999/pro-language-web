@@ -1,0 +1,197 @@
+{
+  "code_examples": [
+    {
+      "code": "def greeting(name: str, punctuation: str = \"!\") -> str:\n    return f\"Hello, {name}{punctuation}\"\n\nprint(greeting(\"Mya\"))",
+      "description": "Expected output: Hello, Mya!\n\nA view can call a greeting helper without knowing how the string is assembled.",
+      "filename": "lesson-02.py",
+      "id": "a7d08469-8a9a-4892-af1d-4bb53ea3f84c",
+      "language": "python",
+      "lesson_id": "644231fe-5e2e-4529-bd13-f46b50ff6d84",
+      "position": 1,
+      "title": "Greeting function"
+    },
+    {
+      "code": "def average(scores: list[float]) -> float:\n    if not scores:\n        raise ValueError(\"scores cannot be empty\")\n    return sum(scores) / len(scores)\n\nprint(round(average([70, 80, 90]), 2))",
+      "description": "Expected output: 80.0\n\nA service can reject invalid enrollment results before persistence.",
+      "filename": "lesson-02.py",
+      "id": "a717d287-367a-44c3-8990-fe475395e919",
+      "language": "python",
+      "lesson_id": "644231fe-5e2e-4529-bd13-f46b50ff6d84",
+      "position": 2,
+      "title": "Calculate student average"
+    },
+    {
+      "code": "def classify(score: int) -> str:\n    if not 0 <= score <= 100:\n        raise ValueError(\"score must be between 0 and 100\")\n    return \"pass\" if score >= 60 else \"retry\"\n\nprint(classify(76))",
+      "description": "Expected output: pass\n\nA form may validate shape while the service enforces the domain range.",
+      "filename": "lesson-02.py",
+      "id": "fe73f68b-a608-41b4-941c-55770259f46a",
+      "language": "python",
+      "lesson_id": "644231fe-5e2e-4529-bd13-f46b50ff6d84",
+      "position": 3,
+      "title": "Student grade classification"
+    },
+    {
+      "code": "# student_utils.py\ndef passed_names(records: list[dict[str, int | str]]) -> list[str]:\n    return [row[\"name\"] for row in records if int(row[\"score\"]) >= 60]\n\n# main.py\nfrom student_utils import passed_names\nprint(passed_names([{\"name\": \"Aye\", \"score\": 80}]))",
+      "description": "Expected output: ['Aye']\n\nSmall utility modules can be unit-tested without starting Django.",
+      "filename": "lesson-02.py",
+      "id": "9ddfdae2-eae9-486b-a956-3b36bb52f875",
+      "language": "python",
+      "lesson_id": "644231fe-5e2e-4529-bd13-f46b50ff6d84",
+      "position": 4,
+      "title": "Reusable student utility module"
+    },
+    {
+      "code": "from django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({\"status\": \"ok\"})",
+      "description": "Expected output: GET /health returns {\"status\": \"ok\"} with HTTP 200.\n\nThin views are easier to authorize, test, and replace with a class-based view later.",
+      "filename": "lesson-02.py",
+      "id": "92621c4d-5f63-4a98-b919-6de9c42b4cda",
+      "language": "python",
+      "lesson_id": "644231fe-5e2e-4529-bd13-f46b50ff6d84",
+      "position": 5,
+      "title": "Simple Django view function"
+    }
+  ],
+  "content_en": "# Functions, Parameters, Returns and Modules\n\nIntroduction\nLearn to turn repeated logic into tested functions and small importable modules before using it in Django views.\n\nLearning objectives\n- Explain reusable functions, scope, annotations, docstrings, imports, and Django views in your own words.\n- Build and inspect five executable Python examples.\n- Identify how the concept becomes a safe Django boundary.\n\nPrerequisites\nBasic Python syntax, a terminal, and the completed previous lesson. Run examples in an isolated temporary project; never execute learner code inside the live Learn-Coding application.\n\nDetailed theory\nA function is a named contract: it receives inputs, performs one responsibility, and returns a result or deliberately raises an error. Parameters should be named for intent, defaults should be safe, and docstrings should state behavior. Local variables are safer than accidental globals. Modules provide import boundaries; a Django view should remain a thin request adapter that calls reusable service functions.\n\nCore concepts\nreusable functions, scope, annotations, docstrings, imports, and Django views. Values cross trust boundaries only after validation. Keep domain decisions in Python code and keep framework adapters thin.\n\nSyntax and usage\n```python\ndef name(value: Type = default) -> ReturnType:\n    \"\"\"Document the contract.\"\"\"\n    return result\n\nfrom package.module import helper\n```\n\nCode examples\n### Example 1: Greeting function\n\n\"\n            f\"Introduction\nGreeting function demonstrates one focused reusable functions, scope, annotations, docstrings, imports, and Django views idea.\n\n\"\n            f\"Input\nThe caller supplies the name and uses the safe punctuation default.\n\n\"\n            f\"Code\n```python\ndef greeting(name: str, punctuation: str = \"!\") -> str:\n    return f\"Hello, {name}{punctuation}\"\n\nprint(greeting(\"Mya\"))\n```\n\n\"\n            f\"Expected output\nHello, Mya!\n\n\"\n            f\"Line-by-line explanation\nThe annotation describes the contract; the default keeps the common call short. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nForgetting to return a computed value.; Using mutable default arguments.\n\n\"\n            f\"Real-world relevance\nA view can call a greeting helper without knowing how the string is assembled.\n### Example 2: Calculate student average\n\n\"\n            f\"Introduction\nCalculate student average demonstrates one focused reusable functions, scope, annotations, docstrings, imports, and Django views idea.\n\n\"\n            f\"Input\nThe function receives a non-empty list of numbers.\n\n\"\n            f\"Code\n```python\ndef average(scores: list[float]) -> float:\n    if not scores:\n        raise ValueError(\"scores cannot be empty\")\n    return sum(scores) / len(scores)\n\nprint(round(average([70, 80, 90]), 2))\n```\n\n\"\n            f\"Expected output\n80.0\n\n\"\n            f\"Line-by-line explanation\nThe guard prevents division by zero and makes the error contract explicit. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nForgetting to return a computed value.; Using mutable default arguments.\n\n\"\n            f\"Real-world relevance\nA service can reject invalid enrollment results before persistence.\n### Example 3: Student grade classification\n\n\"\n            f\"Introduction\nStudent grade classification demonstrates one focused reusable functions, scope, annotations, docstrings, imports, and Django views idea.\n\n\"\n            f\"Input\nscore is the function input.\n\n\"\n            f\"Code\n```python\ndef classify(score: int) -> str:\n    if not 0 <= score <= 100:\n        raise ValueError(\"score must be between 0 and 100\")\n    return \"pass\" if score >= 60 else \"retry\"\n\nprint(classify(76))\n```\n\n\"\n            f\"Expected output\npass\n\n\"\n            f\"Line-by-line explanation\nValidation runs before the conditional expression chooses the result. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nForgetting to return a computed value.; Using mutable default arguments.\n\n\"\n            f\"Real-world relevance\nA form may validate shape while the service enforces the domain range.\n### Example 4: Reusable student utility module\n\n\"\n            f\"Introduction\nReusable student utility module demonstrates one focused reusable functions, scope, annotations, docstrings, imports, and Django views idea.\n\n\"\n            f\"Input\nmain.py imports passed_names from student_utils.py.\n\n\"\n            f\"Code\n```python\n# student_utils.py\ndef passed_names(records: list[dict[str, int | str]]) -> list[str]:\n    return [row[\"name\"] for row in records if int(row[\"score\"]) >= 60]\n\n# main.py\nfrom student_utils import passed_names\nprint(passed_names([{\"name\": \"Aye\", \"score\": 80}]))\n```\n\n\"\n            f\"Expected output\n['Aye']\n\n\"\n            f\"Line-by-line explanation\nThe utility owns the transformation and the caller supplies data. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nForgetting to return a computed value.; Using mutable default arguments.\n\n\"\n            f\"Real-world relevance\nSmall utility modules can be unit-tested without starting Django.\n### Example 5: Simple Django view function\n\n\"\n            f\"Introduction\nSimple Django view function demonstrates one focused reusable functions, scope, annotations, docstrings, imports, and Django views idea.\n\n\"\n            f\"Input\nDjango supplies request when the URL invokes the view.\n\n\"\n            f\"Code\n```python\nfrom django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({\"status\": \"ok\"})\n```\n\n\"\n            f\"Expected output\nGET /health returns {\"status\": \"ok\"} with HTTP 200.\n\n\"\n            f\"Line-by-line explanation\nThe view has one job: adapt the framework request to a response. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nForgetting to return a computed value.; Using mutable default arguments.\n\n\"\n            f\"Real-world relevance\nThin views are easier to authorize, test, and replace with a class-based view later.\n\nCommon mistakes\n- Forgetting to return a computed value.\n- Using mutable default arguments.\n- Importing a module only for side effects.\n- Putting all validation and database work directly in a view.\n\nBest practices\nKeep functions small, type-annotate public boundaries, test return values, and let views coordinate rather than contain every rule.\n\nPractical exercises\n1. Write calculator functions with validation.\n2. Create a grade helper with type annotations.\n3. Build a reusable student_utils.py module.\n4. Import a custom module from main.py.\n5. Refactor repeated view logic into a service function and test it without Django.\n\nHomework\nStudent Utility Library: create average, classify, validate, and summarize functions in a module, document their contracts, and write unit tests for normal and invalid inputs.\n\nKnowledge quiz\nAnswer the lesson quiz after running the examples. Explain the reason for each answer instead of memorizing a keyword.\n\nLesson summary\nFunctions and modules give Django code reusable boundaries; views should connect framework input to those boundaries.\n\nFurther learning\nRead the official Python documentation for the relevant language feature and the Django documentation for the integration boundary. Continue with the next lesson only after the exercises and tests pass.",
+  "content_file": "lessons/02-functions-parameters-returns-and-modules.json",
+  "content_mm": "# Functions, Parameters, Returns and Modules\n\nမိတ်ဆက်\nLearn to turn repeated logic into tested functions and small importable modules before using it in Django views. ကို Python နှင့် Django ဆက်စပ်အသုံးပြုနိုင်အောင် လေ့လာမည်။\n\nသင်ယူပြီးနောက် လုပ်နိုင်ရမည့်အရာများ\n- reusable functions, scope, annotations, docstrings, imports, and Django views ကို ကိုယ်ပိုင်စကားဖြင့် ရှင်းပြနိုင်ရန်။\n- Python example ငါးခုကို isolated environment တွင် run/test လုပ်နိုင်ရန်။\n- Concept ကို Django boundary အဖြစ် လုံခြုံစွာ ချိတ်ဆက်နိုင်ရန်။\n\nလိုအပ်ချက်\nPython syntax အခြေခံ၊ terminal အသုံးပြုနိုင်မှုနှင့် ယခင် lesson ပြီးမြောက်မှု လိုအပ်သည်။ Example များကို temporary project ထဲတွင်သာ run ပါ။ Live Learn-Coding application ထဲတွင် learner code မ run ပါနှင့်။\n\nအသေးစိတ်သီအိုရီ\nFunction သည် input လက်ခံပြီး တာဝန်တစ်ခုကို ဆောင်ရွက်ကာ result ပြန်ပေးသော အမည်တပ်ထားသည့် contract ဖြစ်သည်။ Parameter များကို အဓိပ္ပာယ်ရှိစွာ အမည်ပေးပြီး default ကို လုံခြုံစွာ သတ်မှတ်ပါ။ Docstring တွင် လုပ်ဆောင်ပုံကို ရှင်းပြပါ။ Module သည် import boundary ဖြစ်ပြီး Django view သည် request adapter အဖြစ် service function ကို ခေါ်သင့်သည်။\n\nအဓိကအယူအဆများ\nreusable functions, scope, annotations, docstrings, imports, and Django views ကို နားလည်ပြီး user input သို့မဟုတ် file data များကို trust boundary တွင် validate လုပ်ပါ။ Business rule များကို Python code ထဲတွင်ထားပြီး framework adapter ကို သေးငယ်စွာထားပါ။\n\nSyntax နှင့် အသုံးပြုပုံ\n```python\ndef name(value: Type = default) -> ReturnType:\n    \"\"\"Document the contract.\"\"\"\n    return result\n\nfrom package.module import helper\n```\n\nCode ဥပမာများ\n### ဥပမာ 1: Greeting function\n\n\"\n            f\"မိတ်ဆက်\nname နှင့် punctuation parameter များပါသော function သည် string ပြန်ပေးသည်။\n\n\"\n            f\"Input\nThe caller supplies the name and uses the safe punctuation default.\n\n\"\n            f\"Code\n```python\ndef greeting(name: str, punctuation: str = \"!\") -> str:\n    return f\"Hello, {name}{punctuation}\"\n\nprint(greeting(\"Mya\"))\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\nHello, Mya!\n\n\"\n            f\"ရှင်းလင်းချက်\nname နှင့် punctuation parameter များပါသော function သည် string ပြန်ပေးသည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nတွက်ထားသော value ကို return မလုပ်ခြင်း။; Mutable default argument အသုံးပြုခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nView သည် string တည်ဆောက်ပုံမသိဘဲ helper ကို ခေါ်နိုင်သည်.\n### ဥပမာ 2: Calculate student average\n\n\"\n            f\"မိတ်ဆက်\nEmpty list ဖြစ်ပါက ValueError ပြန်ပြီး score များမှ average တွက်သည်။\n\n\"\n            f\"Input\nThe function receives a non-empty list of numbers.\n\n\"\n            f\"Code\n```python\ndef average(scores: list[float]) -> float:\n    if not scores:\n        raise ValueError(\"scores cannot be empty\")\n    return sum(scores) / len(scores)\n\nprint(round(average([70, 80, 90]), 2))\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\n80.0\n\n\"\n            f\"ရှင်းလင်းချက်\nEmpty list ဖြစ်ပါက ValueError ပြန်ပြီး score များမှ average တွက်သည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nတွက်ထားသော value ကို return မလုပ်ခြင်း။; Mutable default argument အသုံးပြုခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nPersistence မလုပ်မီ invalid enrollment result ကို service က ပယ်ချနိုင်သည်.\n### ဥပမာ 3: Student grade classification\n\n\"\n            f\"မိတ်ဆက်\nScore 0 မှ 100 အတွင်းရှိ/မရှိ စစ်ပြီး pass သို့မဟုတ် retry ပြန်ပေးသည်။\n\n\"\n            f\"Input\nscore is the function input.\n\n\"\n            f\"Code\n```python\ndef classify(score: int) -> str:\n    if not 0 <= score <= 100:\n        raise ValueError(\"score must be between 0 and 100\")\n    return \"pass\" if score >= 60 else \"retry\"\n\nprint(classify(76))\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\npass\n\n\"\n            f\"ရှင်းလင်းချက်\nScore 0 မှ 100 အတွင်းရှိ/မရှိ စစ်ပြီး pass သို့မဟုတ် retry ပြန်ပေးသည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nတွက်ထားသော value ကို return မလုပ်ခြင်း။; Mutable default argument အသုံးပြုခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nForm validation ရှိသော်လည်း domain range ကို service တွင် ထပ်စစ်သင့်သည်.\n### ဥပမာ 4: Reusable student utility module\n\n\"\n            f\"မိတ်ဆက်\nstudent_utils.py ထဲမှ function ကို main.py က import လုပ်ပြီး student data ပြောင်းသည်။\n\n\"\n            f\"Input\nmain.py imports passed_names from student_utils.py.\n\n\"\n            f\"Code\n```python\n# student_utils.py\ndef passed_names(records: list[dict[str, int | str]]) -> list[str]:\n    return [row[\"name\"] for row in records if int(row[\"score\"]) >= 60]\n\n# main.py\nfrom student_utils import passed_names\nprint(passed_names([{\"name\": \"Aye\", \"score\": 80}]))\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\n['Aye']\n\n\"\n            f\"ရှင်းလင်းချက်\nstudent_utils.py ထဲမှ function ကို main.py က import လုပ်ပြီး student data ပြောင်းသည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nတွက်ထားသော value ကို return မလုပ်ခြင်း။; Mutable default argument အသုံးပြုခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nDjango server မစဘဲ utility module ကို သီးခြား test လုပ်နိုင်သည်.\n### ဥပမာ 5: Simple Django view function\n\n\"\n            f\"မိတ်ဆက်\nDjango က request ကို ပေးသောအခါ JSON response ပြန်သည့် health view ဖြစ်သည်။\n\n\"\n            f\"Input\nDjango supplies request when the URL invokes the view.\n\n\"\n            f\"Code\n```python\nfrom django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({\"status\": \"ok\"})\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\nGET /health returns {\"status\": \"ok\"} with HTTP 200.\n\n\"\n            f\"ရှင်းလင်းချက်\nDjango က request ကို ပေးသောအခါ JSON response ပြန်သည့် health view ဖြစ်သည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nတွက်ထားသော value ကို return မလုပ်ခြင်း။; Mutable default argument အသုံးပြုခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nView ကို သေးငယ်စွာထားလျှင် authorization နှင့် test လုပ်ရန် ပိုလွယ်သည်.\n\nတွေ့ရများသောအမှားများ\n- တွက်ထားသော value ကို return မလုပ်ခြင်း။\n- Mutable default argument အသုံးပြုခြင်း။\n- Side effect အတွက်သာ module import လုပ်ခြင်း။\n- Validation နှင့် database work အားလုံးကို view ထဲ တိုက်ရိုက်ထည့်ခြင်း။\n\nအကောင်းဆုံးနည်းလမ်းများ\nFunction ကို သေးငယ်စွာထားပါ၊ public boundary များတွင် type hint ထည့်ပါ၊ return value ကို test လုပ်ပြီး view ကို coordination အတွက်သာ သုံးပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းများ\n၁။ Validation ပါသော calculator function များရေးပါ။\n၂။ Type annotation ပါသော grade helper တည်ဆောက်ပါ။\n၃။ student_utils.py reusable module တည်ဆောက်ပါ။\n၄။ main.py မှ custom module import လုပ်ပါ။\n၅။ View ထဲက ထပ်နေသော logic ကို service function သို့ရွှေ့ပြီး Django မစဘဲ test လုပ်ပါ။\n\nအိမ်စာ\nStudent Utility Library တည်ဆောက်ပါ။ average၊ classify၊ validate နှင့် summarize function များကို module ထဲရေး၊ contract ကို docstring ဖြင့် ရှင်းပြပြီး valid/invalid input test များရေးပါ။\n\nအသိပညာစစ်ဆေးမှု\nExample များကို run ပြီး lesson quiz ကို ဖြေပါ။ အဖြေကို မှတ်မိရုံမဟုတ်ဘဲ အကြောင်းရင်းကို ရှင်းပြပါ။\n\nLesson အနှစ်ချုပ်\nFunction နှင့် module များသည် Django code အတွက် ပြန်လည်အသုံးပြုနိုင်သော boundary ပေးပြီး view သည် framework input ကို ထို boundary နှင့် ချိတ်ပေးရသည်။\n\nဆက်လက်လေ့လာရန်\nသက်ဆိုင်ရာ Python official documentation နှင့် Django integration documentation ကို project version နှင့် ကိုက်ညီအောင် ဖတ်ပါ။ Exercise နှင့် test များ အောင်မြင်ပြီးမှ နောက် lesson သို့ ဆက်ပါ။",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "Learn to turn repeated logic into tested functions and small importable modules before using it in Django views.",
+  "duration_minutes": 60,
+  "exercises": [
+    {
+      "description_en": "1. Write calculator functions with validation.\n2. Create a grade helper with type annotations.\n3. Build a reusable student_utils.py module.\n4. Import a custom module from main.py.\n5. Refactor repeated view logic into a service function and test it without Django.",
+      "description_mm": "၁။ Validation ပါသော calculator function များရေးပါ။\n၂။ Type annotation ပါသော grade helper တည်ဆောက်ပါ။\n၃။ student_utils.py reusable module တည်ဆောက်ပါ။\n၄။ main.py မှ custom module import လုပ်ပါ။\n၅။ View ထဲက ထပ်နေသော logic ကို service function သို့ရွှေ့ပြီး Django မစဘဲ test လုပ်ပါ။",
+      "difficulty": "beginner",
+      "id": "be2bc4bd-9490-4fb3-a23c-e18bb5c94067",
+      "language": "python",
+      "lesson_id": "644231fe-5e2e-4529-bd13-f46b50ff6d84",
+      "slug": "django-python-foundations-2-practice",
+      "starter_code": "# Implement the exercise in an isolated project.\n",
+      "tests": [],
+      "title": "Functions, Parameters, Returns and Modules practice"
+    }
+  ],
+  "id": "644231fe-5e2e-4529-bd13-f46b50ff6d84",
+  "module_id": "1378d755-6f72-492b-aaaa-f857a26e1ea6",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the examples and explain each boundary before retrying.",
+    "id": "da9443c6-7b42-4d20-bba4-cda45a723636",
+    "questions": [
+      {
+        "explanation": "return ends the call and provides its result.",
+        "id": "b4cc538e-48ac-4b25-8ebf-d592bd477e24",
+        "options": [
+          "Sends a value back to the caller",
+          "Installs Django",
+          "Creates a class automatically",
+          "Deletes a variable"
+        ],
+        "position": 1,
+        "prompt": "What does return do?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Annotations improve readability and tool support; they are not automatic runtime validation.",
+        "id": "6796ef8f-9ef2-4739-9cdb-a8a4c8722599",
+        "options": [
+          "To communicate its expected contract",
+          "To encrypt arguments",
+          "To run it twice",
+          "To replace tests"
+        ],
+        "position": 2,
+        "prompt": "Why annotate a function?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A module provides a named import boundary.",
+        "id": "a5ce56de-ccd9-443a-9479-e796074b339b",
+        "options": [
+          "An importable Python file",
+          "Only a database row",
+          "A browser tab",
+          "A CSS selector"
+        ],
+        "position": 3,
+        "prompt": "What is a module?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Django dispatch expects a response-producing view.",
+        "id": "8990e912-edf3-4a3e-bbdd-421ca118f325",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 4,
+        "prompt": "True or false: a Django view must return an HTTP response.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Mutable defaults can leak state between calls.",
+        "id": "a09ec828-2174-4d3a-a294-198af3e4c686",
+        "options": [
+          "One that does not share mutable state unexpectedly",
+          "A password in source code",
+          "A random global",
+          "An unvalidated request"
+        ],
+        "position": 5,
+        "prompt": "What is a safe default argument?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Explicit imports make dependencies visible.",
+        "id": "dfa0e83a-ce0e-486b-be0a-71e55bbf1409",
+        "options": [
+          "from student_utils import passed_names",
+          "import *",
+          "run everything",
+          "load all files"
+        ],
+        "position": 6,
+        "prompt": "Which import is explicit?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server-side domain boundary must be testable and authoritative.",
+        "id": "3b303c50-3e7c-4784-a9a3-747ca51d3061",
+        "options": [
+          "A service or domain function",
+          "Only in CSS",
+          "A hidden button",
+          "A log message"
+        ],
+        "position": 7,
+        "prompt": "Where should reusable domain validation normally live?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Docstrings communicate intended use and behavior.",
+        "id": "eee3cfb9-4dc0-47b6-b6e9-e97a9339aa15",
+        "options": [
+          "A function or module contract",
+          "A database password",
+          "A compiled binary",
+          "A network route only"
+        ],
+        "position": 8,
+        "prompt": "What does a docstring describe?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Functions, Parameters, Returns and Modules knowledge check"
+  },
+  "slug": "02-functions-parameters-returns-and-modules",
+  "syntax_reference_ids": [],
+  "title": "Functions, Parameters, Returns and Modules",
+  "translation": {
+    "english_available": true,
+    "english_length": 7787,
+    "myanmar_available": true,
+    "myanmar_length": 7518
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "db.students.insertOne({name: 'Mya', level: 'beginner', skills: ['python']})\\ndb.students.findOne({name: 'Mya'})",
+      "description": "Safe MongoDB example using isolated practice data; the Academy does not execute it against production.",
+      "filename": "javascript",
+      "id": "c49ff320-e6df-469a-9f39-50790d028c16",
+      "language": "javascript",
+      "lesson_id": "6fc9c2e2-ca2e-4f67-9451-d48b1f58e364",
+      "position": 1,
+      "title": "Documents, Collections, and BSON example"
+    }
+  ],
+  "content_en": "Introduction\nDocuments, Collections, and BSON introduces JSON-like documents, BSON types, identifiers, and nested values through safe, reproducible MongoDB practice.\n\nLearning objectives\n- Explain JSON-like documents, BSON types, identifiers, and nested values and its place in a document database.\n- Choose fields, filters, indexes, and operations deliberately.\n- Keep all exercises inside isolated practice data.\n\nPrerequisites\nComplete Module 1 lesson 2 first.\n\nMongoDB architecture explanation\napplication/API -> driver -> database -> collection -> BSON document -> index/query plan\n\nDetailed theory\nDocuments contain fields and values, including nested objects and arrays. BSON adds types such as ObjectId, Date, Decimal128, and binary data. Keep identifiers, dates, numeric precision, and null semantics explicit.\n\nmongosh and JSON/BSON examples\ndb.students.insertOne({name: 'Mya', level: 'beginner', skills: ['python']})\\ndb.students.findOne({name: 'Mya'})\n\nExpected output\nVerify returned documents, counts, fields, order, and write results. Exact formatting varies by mongosh version; never assume a mutation succeeded without checking it.\n\nStep-by-step implementation\n1. Select the isolated database and sample collection.\n2. Inspect a small document set.\n3. Apply a precise, allowlisted operation.\n4. Verify the result and reset disposable data.\n\nData modeling explanation\nStart with access patterns, document size, cardinality, consistency, validation, and indexes. Choose embedding or references intentionally instead of copying relational tables blindly.\n\nCommon errors\n- Running an empty update or delete filter.\n- Treating flexible schema as unplanned schema.\n- Exposing unrestricted query operators through a public API.\n- Returning secrets or unnecessary fields in projections.\n\nTroubleshooting\nCheck database/collection names, BSON types, filter shape, field paths, indexes, permissions, result counts, and the smallest reproducible sample. Reset the virtual database when a practice state is unclear.\n\nBest practices\n- Validate input, allowlist fields/operators, use precise filters, and paginate.\n- Add indexes from measured access patterns and inspect explain plans.\n- Keep credentials server-side and use TLS, RBAC, backups, and audit logs in real deployments.\n\nSecurity considerations\nThe Academy playground is isolated and in-memory. It never executes untrusted queries against platform PostgreSQL, a production database, or a student's MongoDB account. Do not place credentials in frontend code.\n\nHands-on exercise\nDesign a course document with an ObjectId, Date field, nested instructor, and tags array.\n\nQuiz\nBSON သည် JSON ထက် ဘာကိုထပ်ပေးသနည်း?\nOptions: Additional typed values such as ObjectId and Date | Automatic authorization | A frontend framework\nCorrect answer: Additional typed values such as ObjectId and Date\nExplanation: BSON preserves database-oriented types.\n\nMini project\nBuild a small virtual course catalog with sample documents, CRUD operations, an allowlisted search filter, projection, deterministic sorting, pagination, and a reset/cleanup note.\n\nSummary\nYou can now reason about JSON-like documents, BSON types, identifiers, and nested values with document modeling, precise queries, verification, and security boundaries.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nDocument တွင် nested object နှင့် array များပါဝင်နိုင်သည်။ BSON တွင် ObjectId၊ Date နှင့် Decimal128 ကဲ့သို့ type များရှိသည်။\n\nSafety note\nExamples are predefined educational content. No production database or untrusted query execution is available.\n",
+  "content_file": "lessons/01-documents-collections-and-bson.json",
+  "content_mm": "Documents, Collections, and BSON\n\nDocument တွင် nested object နှင့် array များပါဝင်နိုင်သည်။ BSON တွင် ObjectId၊ Date နှင့် Decimal128 ကဲ့သို့ type များရှိသည်။\n\nလေ့ကျင့်ခန်း\nDesign a course document with an ObjectId, Date field, nested instructor, and tags array.",
+  "course_id": "b32920f2-bf00-4a7e-8582-9a470922ef7c",
+  "course_slug": "mongodb",
+  "description": "JSON-like documents, BSON types, identifiers, and nested values",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "6fc9c2e2-ca2e-4f67-9451-d48b1f58e364",
+  "module_id": "34772498-f8db-43f0-bc87-c5872930b0e2",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review document modeling, precise filters, verification, and secure server-side boundaries before retrying.",
+    "id": "84e429f8-2521-4769-84a5-07fc59441420",
+    "questions": [
+      {
+        "explanation": "BSON preserves database-oriented types.",
+        "id": "ec94111d-aba1-4a8e-85f8-ba816bf32c64",
+        "options": [
+          "Additional typed values such as ObjectId and Date",
+          "Automatic authorization",
+          "A frontend framework"
+        ],
+        "position": 1,
+        "prompt": "BSON သည် JSON ထက် ဘာကိုထပ်ပေးသနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The playground uses isolated in-memory simulation.",
+        "id": "a3e44946-c63d-42b3-aa20-c67ea47b855c",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy playground executes student queries against platform PostgreSQL.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Safe database work combines scoped operations and server-side controls.",
+        "id": "dae2b9e4-b12a-4aad-a9d8-283c520fd1ad",
+        "options": [
+          "Precise filters, validation, least privilege, and verified writes",
+          "Empty update filters",
+          "Direct browser database credentials"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects MongoDB data integrity?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Documents, Collections, and BSON knowledge check"
+  },
+  "slug": "01-documents-collections-and-bson",
+  "syntax_reference_ids": [],
+  "title": "Documents, Collections, and BSON",
+  "translation": {
+    "english_available": true,
+    "english_length": 3594,
+    "myanmar_available": true,
+    "myanmar_length": 263
+  }
+}

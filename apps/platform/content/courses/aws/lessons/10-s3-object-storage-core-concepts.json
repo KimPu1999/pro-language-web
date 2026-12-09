@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "# Amazon S3 Fundamentals — Core Concepts\naws s3api list-buckets --query 'Buckets[].Name' --output text\n# Inspect output only; do not paste credentials or account data here.",
+      "description": "Read-only educational example. The platform does not execute AWS commands or access learner accounts.",
+      "filename": "aws-model.sh",
+      "id": "3da2fa31-2f87-46b8-aca7-f42719d6fe7c",
+      "language": "bash",
+      "lesson_id": "7fbfacab-e506-4024-868e-dc6d6fa0b072",
+      "position": 1,
+      "title": "S3 Object Storage: Core Concepts — read-only model"
+    },
+    {
+      "code": "response = {\"service\": 'S3 Object Storage: Core Concepts', \"observed\": \"record locally and redact identifiers\"}\nprint(response)",
+      "description": "Read-only educational example. The platform does not execute AWS commands or access learner accounts.",
+      "filename": "aws_model.py",
+      "id": "a7a744fd-22d0-4034-be20-7a440ae42286",
+      "language": "python",
+      "lesson_id": "7fbfacab-e506-4024-868e-dc6d6fa0b072",
+      "position": 2,
+      "title": "S3 Object Storage: Core Concepts — Python response model"
+    },
+    {
+      "code": "identity: approved temporary access\nregion: confirmed\nbudget: reviewed\ncleanup_owner: assigned",
+      "description": "Read-only educational example. The platform does not execute AWS commands or access learner accounts.",
+      "filename": "verification.txt",
+      "id": "9699606d-89cf-494e-ae50-08e268f96da1",
+      "language": "text",
+      "lesson_id": "7fbfacab-e506-4024-868e-dc6d6fa0b072",
+      "position": 3,
+      "title": "S3 Object Storage: Core Concepts — verification checklist"
+    }
+  ],
+  "content_en": "Introduction\nS3 Object Storage: Core Concepts introduces buckets, object policies, encryption, and lifecycle rules; the service boundary, vocabulary, and primary design decisions using a provider-neutral mental model and AWS terminology. This is an educational, read-only lesson; no AWS resource is created by the platform.\n\nLearning objectives\n- Explain buckets, object policies, encryption, and lifecycle rules; the service boundary, vocabulary, and primary design decisions in your own words.\n- Identify the security, reliability, and cost decisions involved.\n- Verify assumptions with documentation rather than fabricated account data.\n\nPrerequisites\nComplete the earlier lessons in Module 9.\n\nAWS service overview\nAWS services are building blocks with different management boundaries, failure modes, permissions, and pricing. Confirm the current service documentation and Region availability before applying an example.\n\nArchitecture diagram\nrequirements -> identity and network boundary -> AWS service -> logs, alerts, backup, and cleanup owner\n\nConsole walkthrough\nOpen the relevant AWS console only in your own account, confirm the account alias and Region, inspect the read-only overview, and record the setting you intend to verify. Do not share screenshots containing account identifiers or secrets.\n\nAWS CLI example\n```bash\n# Amazon S3 Fundamentals — Core Concepts\naws s3api list-buckets --query 'Buckets[].Name' --output text\n# Inspect output only; do not paste credentials or account data here.\n```\nThe command/output is an example. CodeMaster Academy does not execute it, access your AWS account, or display live account data.\n\nIAM permissions required\nUse the narrowest read-only permission needed for local inspection. Prefer a temporary role or approved identity provider. Never paste access keys, session tokens, or root credentials into the website.\n\nHands-on lab\nCreate a paper design or local checklist for buckets, object policies, encryption, and lifecycle rules; the service boundary, vocabulary, and primary design decisions. Mark the identity, public/private boundary, logging, budget, verification, and cleanup owner. This lab is simulation/read-only and does not provision AWS infrastructure.\n\nExpected results and verification\nYou can explain the design, name the assumptions, identify the evidence needed, and state what would prove the result. Any displayed output is illustrative, not a live result.\n\nSecurity considerations\nUse MFA for privileged access, least privilege, encryption where appropriate, private networking by default, HTTPS, and redacted logs. Do not treat a client-side UI restriction as authorization.\n\nCost considerations\nAWS infrastructure may incur charges. Check current regional pricing, quotas, budgets, and free-tier terms before creating anything; free learning content does not make AWS usage universally free.\n\nCleanup instructions\nNo resource is created by this lesson. If you run an example locally in your account, list what was created, remove it deliberately, verify dependent resources, and review billing after cleanup.\n\nTroubleshooting\nIf a command fails, confirm the selected profile, Region, permission boundary, resource identifiers, service availability, and current AWS documentation. Never solve an AccessDenied error by attaching AdministratorAccess blindly.\n\nExercises\n- Easy: summarize the service boundary and identify one read-only check.\n- Medium: draw the data flow and mark public/private components.\n- Challenge: compare two designs and document security, availability, and cost trade-offs.\n\nQuiz\n1. Should example output be treated as live account data? No; it is illustrative.\n2. What is the safest default for credentials? Temporary, least-privilege access outside this platform.\n3. What must every lab include? Verification, cost warning, and cleanup.\n\nMini project\nWrite a one-page architecture decision record for S3 Object Storage: Core Concepts, including assumptions, controls, estimated cost risks, and a rollback/cleanup plan.\n\nSummary\nYou can now reason about buckets, object policies, encryption, and lifecycle rules; the service boundary, vocabulary, and primary design decisions without confusing an architecture model with a deployed AWS resource.\n\nNext lesson\nContinue to the next AWS foundation.",
+  "content_file": "lessons/10-s3-object-storage-core-concepts.json",
+  "content_mm": "S3 Object Storage: Core Concepts ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nS3 Object Storage ၏ Core Concepts ကို လေ့လာပြီး identity၊ security၊ reliability၊ cost နှင့် cleanup ဆုံးဖြတ်ချက်များကို မှတ်တမ်းတင်ပါ။\n\nAWS resource များကို platform က မဖန်တီးပါ။ Cost နှင့် cleanup ကို အမြဲစစ်ဆေးပါ။",
+  "course_id": "2358692f-930e-4674-893b-e98c83630153",
+  "course_slug": "aws",
+  "description": "Study the service boundary, vocabulary, and primary design decisions for S3 Object Storage. Map the service or architecture boundary, the identity that would be used, the expected evidence, the failure modes, and the cost or cleanup decision before considering a real AWS change.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "7fbfacab-e506-4024-868e-dc6d6fa0b072",
+  "module_id": "8620a811-735a-4fe4-a57c-04073f8c14dc",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the security, cost, verification, and cleanup notes.",
+    "id": "22cc5c96-532e-4e14-acd1-e8a744e36490",
+    "questions": [
+      {
+        "explanation": "Reviewable evidence should come from an authorized environment and be redacted.",
+        "id": "eda7b863-9278-4be6-bc80-6fdd9fcf43ef",
+        "options": [
+          "Documented read-only inspection",
+          "A fabricated account screenshot",
+          "A shared root key"
+        ],
+        "position": 1,
+        "prompt": "Which evidence is appropriate when reviewing buckets, object policies, encryption, and lifecycle rules; the service boundary, vocabulary, and primary design decisions?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "AWS usage can incur charges; pricing and cleanup must be checked.",
+        "id": "c93b727a-1ec2-4b35-a1e1-54824aa7a601",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: free course content makes every AWS resource free.",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Cost and identity guardrails belong before provisioning.",
+        "id": "2c9a9ccc-3ea0-49de-8e85-3e5fff354e34",
+        "options": [
+          "Set a budget and understand cleanup",
+          "Paste credentials into the browser",
+          "Skip permissions review"
+        ],
+        "position": 3,
+        "prompt": "What should happen before a chargeable lab?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The platform never executes commands against learner accounts.",
+        "id": "24d2dd43-b737-4020-9fc0-a9f152fb348b",
+        "options": [
+          "Only in an explicitly authorized local workflow",
+          "Inside the API worker",
+          "With root credentials"
+        ],
+        "position": 4,
+        "prompt": "Where should untrusted cloud commands run?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "S3 Object Storage knowledge check"
+  },
+  "slug": "10-s3-object-storage-core-concepts",
+  "syntax_reference_ids": [],
+  "title": "S3 Object Storage: Core Concepts",
+  "translation": {
+    "english_available": true,
+    "english_length": 4297,
+    "myanmar_available": true,
+    "myanmar_length": 294
+  }
+}

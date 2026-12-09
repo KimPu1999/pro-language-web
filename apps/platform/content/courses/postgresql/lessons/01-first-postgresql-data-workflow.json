@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "BEGIN;\nINSERT INTO courses (title, published) VALUES ('Lab Course', false);\nSELECT title, published FROM courses WHERE title = 'Lab Course';\nROLLBACK;",
+      "description": "Safe PostgreSQL example for an isolated learning database; never run it against platform production data.",
+      "filename": "sql",
+      "id": "102e728d-42a6-4be7-982c-c8b2e4458701",
+      "language": "sql",
+      "lesson_id": "ffe8c661-5b50-44e6-a184-9b8ab60cb9af",
+      "position": 1,
+      "title": "First PostgreSQL Data Workflow SQL example"
+    },
+    {
+      "code": "Verify database identity, role, scope, columns, counts, query plan, permissions, and rollback/restore evidence.",
+      "description": "Safe PostgreSQL verification checklist with synthetic data.",
+      "filename": "verification.txt",
+      "id": "c11a1b90-5851-4796-9f58-65c366d0256c",
+      "language": "text",
+      "lesson_id": "ffe8c661-5b50-44e6-a184-9b8ab60cb9af",
+      "position": 2,
+      "title": "First PostgreSQL Data Workflow verification"
+    }
+  ],
+  "content_en": "Introduction\nFirst PostgreSQL Data Workflow introduces DDL, CRUD, transactions, verification, and safe cleanup through a safe, reproducible database workflow.\n\nLearning objectives\n- Explain DDL, CRUD, transactions, verification, and safe cleanup and its role in PostgreSQL.\n- Design explicit schema, query, transaction, and verification boundaries.\n- Keep credentials, production data, and unsafe execution outside the learning environment.\n\nPrerequisites\nComplete Module 1 lesson 7 first.\n\nOfficial database boundary\nThe Academy playground is a deterministic in-memory simulation. It never executes student SQL against platform PostgreSQL or exposes production tables.\n\nDetailed theory\nA reliable workflow uses a disposable target, explicit schema, a small change, verification, a transaction boundary, and cleanup. Read the result before committing. Never use course exercises to access platform tables or production data.\n\nSchema diagram\ncourses (id PK) 1 ---- * lessons (id PK, course_id FK)\nusers (id PK)   1 ---- * enrollments (student_id FK, course_id FK)\n\nSQL example (sql)\nBEGIN;\nINSERT INTO courses (title, published) VALUES ('Lab Course', false);\nSELECT title, published FROM courses WHERE title = 'Lab Course';\nROLLBACK;\n\nExpected query result\nOutput depends on the disposable local dataset. Verify database name, role, affected rows, constraints, and result ordering; never assume an empty or missing result is a server failure.\n\nStep-by-step implementation\n1. Confirm the isolated target database and role.\n2. Define or inspect the schema and constraints.\n3. Use parameterized values and a bounded query.\n4. Verify expected results and transaction behavior.\n5. Commit only after review, then document cleanup and recovery.\n\nCode explanation\nSeparate schema definition, query intent, parameters, result interpretation, and operational evidence. PostgreSQL constraints protect invariants even when multiple application clients write concurrently.\n\nCommon errors\n- Running DDL or DELETE against the wrong database.\n- Omitting a WHERE clause or deterministic ORDER BY.\n- Treating application validation as a database constraint.\n- Exposing connection strings or using platform tables in a playground.\n\nTroubleshooting\nCheck connection identity, schema search path, role privileges, data types, constraints, locks, transaction state, and the exact query plan. Reproduce with synthetic data and reset disposable state before retrying.\n\nBest practices\n- Use migrations, explicit columns, parameterized queries, least-privilege roles, backups, bounded reads, indexes based on evidence, and tested recovery.\n- Prefer transactions for related writes and verify affected rows.\n- Keep database secrets server-side and use TLS for remote connections.\n\nSecurity considerations\nStudent SQL must never run against the Academy production database. Use the in-memory simulator or an isolated disposable database with restrictions, timeouts, and no platform-data access.\n\nHands-on exercise\nRun a synthetic transaction that inserts a row, verifies it, and rolls back. Record expected and observed results.\n\nQuiz\nPractice SQL ကို ဘယ် database တွင် run သင့်သနည်း?\nOptions: Isolated disposable database | Academy production database | Unknown public database\nCorrect answer: Isolated disposable database\nExplanation: Isolation prevents student experiments from affecting platform data.\n\nMini project\nDesign a small course database with an ERD, constraints, migration plan, two verified queries, one transaction, test data, rollback steps, and a least-privilege role plan.\n\nSummary\nYou can now reason about DDL, CRUD, transactions, verification, and safe cleanup using schema, query, transaction, security, and operations boundaries.\n\nNext lesson\nNext: open the query visualizer and complete the first database lab.\n\nMyanmar explanation\nReliable database workflow တွင် disposable target၊ explicit schema၊ small change၊ verification နှင့် transaction boundary ပါသည်။ Platform production data ကို မထိပါနှင့်။\n",
+  "content_file": "lessons/01-first-postgresql-data-workflow.json",
+  "content_mm": "First PostgreSQL Data Workflow\n\nReliable database workflow တွင် disposable target၊ explicit schema၊ small change၊ verification နှင့် transaction boundary ပါသည်။ Platform production data ကို မထိပါနှင့်။\n\nလေ့ကျင့်ခန်း\nRun a synthetic transaction that inserts a row, verifies it, and rolls back. Record expected and observed results.",
+  "course_id": "e52a6353-b5be-44c1-90b7-e085d1d0a1e9",
+  "course_slug": "postgresql",
+  "description": "DDL, CRUD, transactions, verification, and safe cleanup",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "ffe8c661-5b50-44e6-a184-9b8ab60cb9af",
+  "module_id": "687e290d-4e32-42df-9274-71636612d638",
+  "order_index": 8,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review target database identity, schema constraints, parameterization, transactions, and cleanup before retrying.",
+    "id": "3dd002ac-c553-4d5b-bc53-56f9c0e6a15d",
+    "questions": [
+      {
+        "explanation": "Isolation prevents student experiments from affecting platform data.",
+        "id": "1ceff1c3-9766-4790-99fa-50bf0e6f5e92",
+        "options": [
+          "Isolated disposable database",
+          "Academy production database",
+          "Unknown public database"
+        ],
+        "position": 1,
+        "prompt": "Practice SQL ကို ဘယ် database တွင် run သင့်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The playground uses deterministic in-memory state.",
+        "id": "33479251-dc51-4514-b10c-244e4e82e238",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy playground executes student SQL against production PostgreSQL.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Safe database work is explicit, bounded, and isolated.",
+        "id": "1fac7d54-3bc7-475f-8899-8a445c5d1956",
+        "options": [
+          "Verify target, use parameters, and use a deliberate transaction",
+          "Run DELETE without a WHERE clause",
+          "Embed credentials in frontend code"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a database write workflow?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Database tuning needs workload evidence and trade-off analysis.",
+        "id": "b9c9b976-ddcb-4d48-a2ba-24a9ae93ed09",
+        "options": [
+          "After measuring workload, EXPLAIN output, correctness, and write cost",
+          "For every column automatically",
+          "Without checking the workload"
+        ],
+        "position": 4,
+        "prompt": "When should a PostgreSQL performance change be made?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "First PostgreSQL Data Workflow knowledge check"
+  },
+  "slug": "01-first-postgresql-data-workflow",
+  "syntax_reference_ids": [],
+  "title": "First PostgreSQL Data Workflow",
+  "translation": {
+    "english_available": true,
+    "english_length": 3997,
+    "myanmar_available": true,
+    "myanmar_length": 330
+  }
+}

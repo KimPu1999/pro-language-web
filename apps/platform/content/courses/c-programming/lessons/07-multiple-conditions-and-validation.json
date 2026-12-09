@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int temperature = 30;\n    if (temperature < 0) puts(\"freezing\");\n    else if (temperature < 25) puts(\"cool\");\n    else puts(\"warm\");\n    return 0;\n}",
+      "description": "Expected output:\nwarm\n\nLine-by-line explanation:\n30 is not below zero or 25, so the final branch runs.",
+      "filename": "main.c",
+      "id": "af2de1dd-5a83-4f4a-916c-1be2337681ea",
+      "language": "c",
+      "lesson_id": "a47a4bb6-cb08-45c3-bd76-34c161456f39",
+      "position": 1,
+      "title": "Multiple Conditions and Validation — complete example"
+    }
+  ],
+  "content_en": "Introduction\nAn else-if chain checks conditions in order and stops at the first true branch. Put more specific or higher-priority ranges first, and define boundary values explicitly. Validation should reject impossible input before calculations depend on it.\n\nLearning objectives\n- Explain multiple conditions and validation using correct C terminology.\n- Read, modify, compile, and test a complete portable C11 program.\n- Predict output and identify a boundary or failure case.\n\nPrerequisites\nComplete the earlier lessons in Module 7 and use a compiler with -std=c11 -Wall -Wextra -Wpedantic.\n\nDetailed theory and syntax\nAn else-if chain checks conditions in order and stops at the first true branch. Put more specific or higher-priority ranges first, and define boundary values explicitly. Validation should reject impossible input before calculations depend on it.\n\nThe syntax in this lesson is shown by the complete program below. Prefer explicit names, checked return values, bounded storage, and one responsibility per function.\n\nComplete C example\n```c\n#include <stdio.h>\n\nint main(void) {\n    int temperature = 30;\n    if (temperature < 0) puts(\"freezing\");\n    else if (temperature < 25) puts(\"cool\");\n    else puts(\"warm\");\n    return 0;\n}\n```\n\nExpected output\n```text\nwarm\n```\n\nLine-by-line explanation\n30 is not below zero or 25, so the final branch runs. The include lines declare the standard operations used by the example; main controls execution; each statement has a deliberate role; and return 0 reports success.\n\nCommon beginner mistakes\n- Ignoring compiler warnings or changing many lines before retesting.\n- Using an object outside its lifetime or outside an array's valid bounds.\n- Assuming input, allocation, or file operations cannot fail.\n- Copying an example without explaining its assumptions and expected output.\n\nPractice exercises\n1. Re-type and compile the example, then change one input or constant and predict the new output.\n2. Explain the boundary or failure case implied by multiple conditions and validation and write a test for it.\n3. Add one clear comment explaining why the program is safe and rerun the strict compiler command.\n\nMyanmar explanation\nelse-if chain သည် condition များကို အစဉ်လိုက်စစ်ပြီး ပထမဆုံး true branch ကိုသာ run သည်။ Boundary value များကို ကြိုတင်သတ်မှတ်ပါ။\n\nSummary\nYou practiced multiple conditions and validation with a complete C example, expected output, testing guidance, and a safety-focused explanation.\n\nNext lesson\nswitch and Menu Choices\n",
+  "content_file": "lessons/07-multiple-conditions-and-validation.json",
+  "content_mm": "else-if chain သည် condition များကို အစဉ်လိုက်စစ်ပြီး ပထမဆုံး true branch ကိုသာ run သည်။ Boundary value များကို ကြိုတင်သတ်မှတ်ပါ။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "An else-if chain checks conditions in order and stops at the first true branch. Put more specific or higher-priority ranges first, and define boundary values explicitly. Validation should reject impossible input before calculations depend o",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "a47a4bb6-cb08-45c3-bd76-34c161456f39",
+  "module_id": "0e327ddf-ad4d-4ffa-8489-196b518ba082",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the answer explanations and compile the example again before retrying.",
+    "id": "0ff2c19c-d60b-487f-8bea-935062d7a8df",
+    "questions": [
+      {
+        "explanation": "ordering validation branches is the focus of this lesson.",
+        "id": "01fcf846-27bd-46e9-b053-a291632db999",
+        "options": [
+          "ordering validation branches",
+          "Testing only the middle of a range",
+          "Ignoring program output"
+        ],
+        "position": 1,
+        "prompt": "Which idea is central to multiple conditions and validation?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is shown before the program runs so it can be checked after compilation.",
+        "id": "a0fc841a-e1cf-4285-bb8e-074404eac8da",
+        "options": [
+          "warm",
+          "No output",
+          "A compiler command"
+        ],
+        "position": 2,
+        "prompt": "What does this lesson's example print?",
+        "question_type": "code_output"
+      },
+      {
+        "explanation": "Warnings provide useful feedback while learning and maintaining C code.",
+        "id": "49a1e425-8cc9-4347-bcb3-3f8862ddf1d0",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: The example should be compiled with warnings enabled.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Module 7 review: Multiple Conditions and Validation"
+  },
+  "slug": "07-multiple-conditions-and-validation",
+  "syntax_reference_ids": [],
+  "title": "Multiple Conditions and Validation",
+  "translation": {
+    "english_available": true,
+    "english_length": 2511,
+    "myanmar_available": true,
+    "myanmar_length": 128
+  }
+}

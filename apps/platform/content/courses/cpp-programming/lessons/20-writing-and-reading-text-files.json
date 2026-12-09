@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <fstream>\n#include <iostream>\n\nint main() { std::ofstream file{\"note.txt\"}; file << \"C++20\\n\"; file.close(); std::cout << \"saved\\n\"; }",
+      "description": "",
+      "filename": null,
+      "id": "e47b02d3-1de3-4cb4-a36a-01c5208be75e",
+      "language": "cpp",
+      "lesson_id": "af4a308c-2c6b-4008-ac72-96b49241d199",
+      "position": 1,
+      "title": "Writing and Reading Text Files — complete C++20 example"
+    }
+  ],
+  "content_en": "Introduction\nWriting and Reading Text Files introduces fstream through a complete, deterministic C++20 example.\n\nLearning objectives\n- Explain the purpose of fstream.\n- Read and modify a complete C++20 program.\n- Predict behavior before compiling and test the result safely.\n\nPrerequisites\nComplete the earlier lessons in Module 19.\n\nDetailed theory\nFile streams report failure through their state. Check the stream, write a clear format, and close through RAII when possible. In real software, this idea helps developers make behavior explicit, testable, and easier to maintain.\n\nSyntax and best practices\nstd::ofstream out{path}; std::ifstream in{path}; Prefer standard library types, const correctness, RAII, meaningful names, and compiler warnings.\n\nReal-world example\nThe example models a small, deterministic piece of a learning or application workflow so its output can be checked without relying on a particular machine.\n\nComplete C++20 example\n```cpp\n#include <fstream>\n#include <iostream>\n\nint main() { std::ofstream file{\"note.txt\"}; file << \"C++20\\n\"; file.close(); std::cout << \"saved\\n\"; }\n```\n\nExpected output\n```text\nsaved\n```\n\nLine-by-line explanation\nThe include lines provide the declarations used by the program. main owns the execution flow. Each declaration creates or names data, each expression performs one deliberate operation, and the output statement makes the result observable. Compile it, compare the output, and inspect the line that produced each value.\n\nCommon beginner mistakes\n- Confusing assignment with comparison or forgetting a semicolon.\n- Ignoring compiler warnings or assuming that compilation proves the logic is correct.\n- Using a dangling pointer, unchecked input, or an out-of-range index.\n- Copying a solution without first predicting and testing its behavior.\n\nModern C++ best practices\n- Prefer std::string, std::vector, const, references, algorithms, and RAII.\n- Keep ownership explicit and avoid manual new/delete in beginner application code.\n- Keep functions focused and validate input at a clear boundary.\n\nPractice exercises\n1. Build a small fstream example, change one input, predict the output, and compile it with -std=c++20 -Wall -Wextra -Wpedantic. Then explain why the result is correct.\n2. Add one validation or edge-case test and record the expected output.\n3. Explain one design choice to a study partner.\n\nSummary\nYou can now explain fstream, read its C++20 syntax, and verify a complete program.\n\nNext lesson\nContinue with the next lesson in the curriculum.\n\nMyanmar explanation\nFile stream ဖွင့်ပြီး success state ကို စစ်ဆေးပါ။\n",
+  "content_file": "lessons/20-writing-and-reading-text-files.json",
+  "content_mm": "Writing and Reading Text Files အကြောင်းကို English theory နှင့်အတူ ပြန်လည်လေ့လာနိုင်ပါသည်။\n\nFile stream ဖွင့်ပြီး success state ကို စစ်ဆေးပါ။",
+  "course_id": "cebae785-285d-4d76-a189-e9a5347e0561",
+  "course_slug": "cpp-programming",
+  "description": "File streams report failure through their state. Check the stream, write a clear format, and close through RAII when possible.",
+  "duration_minutes": 25,
+  "exercises": [],
+  "id": "af4a308c-2c6b-4008-ac72-96b49241d199",
+  "module_id": "847aad55-63ee-4f0b-a738-8305fc4e5d90",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Answer all questions, review the explanations, and retry after studying any missed concept.",
+    "id": "38163621-83f9-401e-9931-2e6b58aeb82d",
+    "questions": [
+      {
+        "explanation": "The lesson defines the concept and demonstrates it in a complete program.",
+        "id": "6ecd691c-861f-4de5-9f3f-a27157a800dd",
+        "options": [
+          "Use fstream deliberately",
+          "Ignore all types",
+          "Skip compilation"
+        ],
+        "position": 1,
+        "prompt": "What is the main idea of fstream?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The standard and warning flags make the compiler check the intended language and common mistakes.",
+        "id": "f4ff452d-d133-437b-969f-4ffaec35ce0e",
+        "options": [
+          "c++ -std=c++20 -Wall -Wextra -Wpedantic",
+          "run-cpp-now",
+          "c++ --delete"
+        ],
+        "position": 2,
+        "prompt": "Which command enables the course's C++20 warning flags?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Testing an additional case helps reveal assumptions and boundary mistakes.",
+        "id": "7c23413d-313c-4bd4-84ef-928962195c60",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: Writing and Reading Text Files should be tested with more than one input or state.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Writing and Reading Text Files knowledge check"
+  },
+  "slug": "20-writing-and-reading-text-files",
+  "syntax_reference_ids": [],
+  "title": "Writing and Reading Text Files",
+  "translation": {
+    "english_available": true,
+    "english_length": 2596,
+    "myanmar_available": true,
+    "myanmar_length": 141
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    // This comment is ignored by the compiler.\n    printf(\"Comments are for people.\\n\");\n\n    /* A block comment can span\n       more than one line. */\n    printf(\"The output is unchanged.\\n\");\n\n    printf(\"The text // inside a string is printed.\\n\");\n    return 0; // report success\n}\n",
+      "description": "Expected output:\nComments are for people.\nThe output is unchanged.\nThe text // inside a string is printed.\n\nLine-by-line explanation:\nThe first comment has no effect. The first printf prints its sentence and a newline. The block comment is ignored even though it spans two lines. The second printf prints its sentence. The third printf contains // inside a string literal, so those characters are data and are printed. The final comment after return 0; is ignored, and the statement still returns success. None of the comments appear in the program output.",
+      "filename": "main.c",
+      "id": "c70f6d10-7cf2-46e2-8221-42565d787abf",
+      "language": "c",
+      "lesson_id": "768b1c3d-e59b-476a-bb62-f9f38a63b671",
+      "position": 1,
+      "title": "Comments in C — complete example"
+    }
+  ],
+  "content_en": "Introduction\nA comment is a note for a human reader. The compiler removes comments before translation, so they do not change what the program does. Good comments explain why a decision was made, what an input means, or what a future maintainer must know. Bad comments repeat the code or, worse, contradict it.\n\nLearning objectives\n- Write single-line and block comments in C.\n- Explain the difference between a comment and a string literal.\n- Use comments to document intent without hiding important code.\n- Recognise common comment syntax errors.\n\nPrerequisites\nLesson 03, especially the rules for source text and tokens.\n\nDetailed theory\nC has two comment forms. A single-line comment begins with // and continues to the end of that line. A block comment begins with /* and ends with */. Everything between the delimiters is ignored. A block comment may span several lines, which makes it useful for a short explanation or a temporary note.\n\nComments do not nest. If you write /* outer /* inner */ outer */, the first */ closes the comment. The text after it is compiled, often producing confusing errors. Use // inside a block of code that is already inside a block comment, or avoid nested block comments altogether.\n\nA comment inside a string is not a comment. The text \"// not a comment\" is a string literal and is printed or processed as data. This distinction matters when you write messages that contain URLs or C-like syntax.\n\nThe best beginner habit is to comment the purpose of a program or a non-obvious decision, not every line. For example, // Convert minutes to hours using floating-point division explains why 60.0 is used. A comment such as // add one above total = total + 1 adds little because the code already says it. When code changes, update the comment in the same edit; a stale comment is worse than no comment.\n\nComments can also temporarily disable code during debugging, but do not leave large blocks commented out in a finished program. Prefer deleting unused code and relying on version control to recover it.\n\nVisual explanation\n// single-line comment: ignored to end of line\n/* block comment\n   can span lines */\n\nprintf(\"// this is text, not a comment\\n\");\n        ^ string delimiters win inside a literal\n\n/* outer /* inner */  <-- the first */ closes the comment\n   this text is now compiled and probably causes an error\n\nKey definitions\n- Comment: source text ignored by the compiler and intended for human readers.\n- Single-line comment: text from // to the end of the line.\n- Block comment: text from /* to the matching */.\n- Self-documenting code: code whose names and structure already make its purpose clear.\n\nSyntax example\n```c\n// Explain the purpose of the next statement.\nint total = 0;\n\n/*\n * A block comment can describe a small section.\n */\ntotal = total + 1;\n```\n\nComplete C program — comments do not change the output\n```c\n#include <stdio.h>\n\nint main(void) {\n    // This comment is ignored by the compiler.\n    printf(\"Comments are for people.\\n\");\n\n    /* A block comment can span\n       more than one line. */\n    printf(\"The output is unchanged.\\n\");\n\n    printf(\"The text // inside a string is printed.\\n\");\n    return 0; // report success\n}\n```\n\nExpected output\n```text\nComments are for people.\nThe output is unchanged.\nThe text // inside a string is printed.\n```\n\nLine-by-line explanation\nThe first comment has no effect. The first printf prints its sentence and a newline. The block comment is ignored even though it spans two lines. The second printf prints its sentence. The third printf contains // inside a string literal, so those characters are data and are printed. The final comment after return 0; is ignored, and the statement still returns success. None of the comments appear in the program output.\n\nCommon mistakes\n- Nesting block comments and expecting both /* markers to have separate endings.\n- Forgetting the closing */, which comments out the rest of the file.\n- Writing a comment that contradicts the code after a later change.\n- Commenting every obvious line while leaving non-obvious decisions unexplained.\n- Thinking a comment inside a string removes the text from output.\n\nPractice exercises\n1. Add a single-line comment above the first printf that explains what the program is demonstrating.\n   Solution:\n```c\n// Show that comments do not affect program output.\nprintf(\"Comments are for people.\\n\");\n```\n   Why it works: The comment documents intent for a reader and is removed before compilation.\n\n2. Fix this block comment: /* first line * second line */\n   Solution:\n```c\n/* first line\n * second line */\n```\n   Why it works: The closing delimiter must be exactly */, and each line can be formatted for readability.\n\n3. Add a useful comment that explains why floating-point division is used.\n   Solution:\n```c\ndouble hours = minutes / 60.0; // 60.0 forces floating-point division.\n```\n   Why it works: The comment explains a non-obvious choice rather than repeating the variable name.\n\nSummary\nComments are removed before compilation and exist only for readers. Use // for short notes and /* ... */ for blocks, never nest them, and explain intent rather than restating syntax.\n\nNext lesson\nLesson 05 examines printf, the function that turns values into visible output.\n",
+  "content_file": "lessons/03-comments-in-c.json",
+  "content_mm": "Comment သည် လူဖတ်ရန် ရေးသားသော မှတ်ချက်ဖြစ်ပြီး compiler က လုံးဝ မဖတ်ပါ။ `//` သည် ထိုလိုင်း၏ အဆုံးအထိ comment ဖြစ်ပြီး `/* ... */` သည် လိုင်းများစွာကို ဖုံးလွှမ်းနိုင်သည်။ Block comment များကို ထပ်မံ nest လုပ်၍ မရပါ။ String အတွင်းရှိ `//` သည် comment မဟုတ်ဘဲ စာသားအဖြစ် output ထွက်သည်။ ကောင်းသော comment သည် code ကို ပြန်မဖော်ပြဘဲ ဘာကြောင့် ထိုနည်းလမ်းကို ရွေးချယ်သည်ကို ရှင်းပြသည်။ Code ပြောင်းလဲသောအခါ comment ကိုပါ တွဲဖက်ပြောင်းရပါသည်။ C keyword များနှင့် code ကို မပြောင်းလဲပါ။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "A comment is a note for a human reader. The compiler removes comments before translation, so they do not change what the program does. Good comments explain why a decision was made, what an input means, or what a future maintainer must know",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "768b1c3d-e59b-476a-bb62-f9f38a63b671",
+  "module_id": "b8f6bc69-e005-4618-bcce-e97bb4e91c43",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Read each answer explanation, revisit the relevant section, and compile the example again before retrying.",
+    "id": "51d54aca-152f-4e40-9533-107aabef0ef0",
+    "questions": [
+      {
+        "explanation": "Two forward slashes begin a comment that continues to the end of the line.",
+        "id": "2808d117-71ce-4922-b35a-df2252f5e097",
+        "options": [
+          "//",
+          "/*",
+          "#",
+          "<!--"
+        ],
+        "position": 1,
+        "prompt": "Which syntax starts a single-line comment?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "C block comments begin with /* and end with */.",
+        "id": "9bac454b-38ca-499b-9d31-1b367a6dc7c2",
+        "options": [
+          "/* and */",
+          "// and //",
+          "<!-- and -->",
+          "{ and }"
+        ],
+        "position": 2,
+        "prompt": "Which pair correctly delimits a block comment?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Inside a string literal, // is ordinary text, not a comment.",
+        "id": "5652c10f-dd08-41c0-8af3-af4fb27c5cfd",
+        "options": [
+          "// hello",
+          "Nothing, because it is a comment",
+          "hello only",
+          "The program does not compile"
+        ],
+        "position": 3,
+        "prompt": "What is printed by printf(\"// hello\\n\"); ?",
+        "question_type": "code_output"
+      },
+      {
+        "explanation": "The first */ closes the block; block comments do not nest.",
+        "id": "cb404a2e-9c8a-4944-82a7-8ef7e92f7c23",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 4,
+        "prompt": "True or false: C block comments can be nested safely.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Module 3 review: Comments in C"
+  },
+  "slug": "03-comments-in-c",
+  "syntax_reference_ids": [],
+  "title": "Comments in C",
+  "translation": {
+    "english_available": true,
+    "english_length": 5254,
+    "myanmar_available": true,
+    "myanmar_length": 481
+  }
+}

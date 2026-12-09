@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "export function CourseCard({ title }: { title: string }) {\n  return <article className=\"rounded-lg p-4\" aria-label={title}>\n    <h2 className=\"text-lg font-semibold\">{title}</h2>\n  </article>;\n}",
+      "description": "Safe Next.js example with placeholders and synthetic data; the Academy does not execute arbitrary code.",
+      "filename": "CourseCard.tsx",
+      "id": "e2574b84-ddbe-4b7f-b33a-2ddc6b146ae3",
+      "language": "tsx",
+      "lesson_id": "0ab7720b-8cc9-442a-a027-f74f1787b5f4",
+      "position": 1,
+      "title": "Responsive UI/UX & Accessibility: Guided implementation — tsx example"
+    },
+    {
+      "code": "Verify route output, status, accessibility, authorization, cache behavior, and error states.",
+      "description": "Safe Next.js example with placeholders and synthetic data; the Academy does not execute arbitrary code.",
+      "filename": "verification.txt",
+      "id": "61a20f65-28e7-4757-a3bd-b5f842cb834f",
+      "language": "text",
+      "lesson_id": "0ab7720b-8cc9-442a-a027-f74f1787b5f4",
+      "position": 2,
+      "title": "Responsive UI/UX & Accessibility: Guided implementation — text example"
+    }
+  ],
+  "content_en": "# Responsive UI/UX & Accessibility: Guided implementation\n\n## Introduction\nThis lesson develops a typed and testable workflow for practicing responsive ui/ux & accessibility through a safe, reproducible Next.js App Router workflow.\n\n## Learning objectives\n- Explain the route, component, data, rendering, or production boundary involved.\n- Implement a typed workflow with explicit loading, error, empty, and authorization states.\n- Verify behavior with accessibility, performance, security, and test evidence.\n\n## Prerequisites\nComplete Module 1 and the earlier Next.js lessons. Use a local disposable project or the Academy's predefined simulation; never place real credentials in examples.\n\n## Core architecture\nbrowser -> App Router -> server/client component boundary -> server action or route handler -> FastAPI/database -> rendered accessible UI\n\n## Detailed theory\nA typed and testable workflow for practicing responsive ui/ux & accessibility requires deliberate separation between browser capabilities and server responsibilities. TypeScript communicates compile-time contracts but cannot validate untrusted JSON. A rendered page is not proof of authorization, cache freshness, accessibility, or production readiness. Decide data ownership, invalidation, error behavior, and security at each boundary.\n\n## TypeScript/TSX example\n```tsx\nexport function CourseCard({ title }: { title: string }) {\n  return <article className=\"rounded-lg p-4\" aria-label={title}>\n    <h2 className=\"text-lg font-semibold\">{title}</h2>\n  </article>;\n}\n```\n\n## Step-by-step implementation\n1. Identify the URL, layout, component, and server boundary involved.\n2. Define a narrow TypeScript contract and validate external data at runtime.\n3. Keep credentials and privileged database/API calls on the server.\n4. Add interactive client code only for state, events, or browser APIs.\n5. Verify loading, error, not-found, empty, keyboard, responsive, and authorization behavior.\n\n## Expected result\nThe example should produce a small, inspectable UI or server response related to a typed and testable workflow for practicing responsive ui/ux & accessibility. Exact behavior varies by Next.js version and API data; verify route output, status codes, cache behavior, and accessible names rather than assuming success.\n\n## Common mistakes\n- Adding `use client` to a whole route when only one control needs interactivity.\n- Exposing secrets through public environment variables or serialized props.\n- Trusting a client-supplied user ID, role, locale, or redirect target.\n- Omitting loading, error, not-found, empty, keyboard, or mobile states.\n- Treating a successful build as proof of runtime authorization and observability.\n\n## Troubleshooting\nCheck route segment names, server/client imports, serializable props, environment loading, network status, cache and revalidation settings, runtime validation errors, browser console output, and server logs. Reproduce with synthetic data and the smallest route or component.\n\n## Security, performance, and accessibility\nUse server-side authorization on every protected request, signed sessions, CSRF protections where applicable, input validation, safe redirects, secret managers, CSP, rate limits, cache discipline, optimized images/fonts, semantic HTML, keyboard support, focus states, and automated checks. Measure before changing rendering or caching strategy.\n\n## Practical exercise\nDesign a disposable responsive ui/ux & accessibility workflow with a typed contract, route/component boundary, expected UI or HTTP result, loading/error state, security control, accessibility check, performance signal, and test case.\n\n## Mini project\nBuild a professional course dashboard with App Router layouts, dynamic routes, server-side API integration, client search, authentication and RBAC, responsive accessible UI, tests, SEO, monitoring, and deployment configuration.\n\n## Summary\nYou can now apply guided implementation to responsive ui/ux & accessibility with explicit full-stack boundaries, verified UI behavior, and production safeguards.\n",
+  "content_file": "lessons/29-responsive-ui-ux-accessibility-guided-implementation.json",
+  "content_mm": "Responsive UI/UX & Accessibility: Guided implementation\n\nဤသင်ခန်းစာတွင် a typed and testable workflow for practicing responsive ui/ux & accessibility ကို Next.js App Router၊ React၊ TypeScript၊ server/client boundary၊ API၊ security၊ performance နှင့် accessibility များဖြင့် လက်တွေ့လေ့လာမည်။ External data ကို runtime validate လုပ်ပြီး protected request တိုင်းတွင် server-side authorization ပြုလုပ်ပါ။\n\nလေ့ကျင့်ခန်း\nResponsive UI/UX & Accessibility အတွက် typed contract၊ route/component boundary၊ loading/error state၊ security control၊ accessibility check နှင့် test case ပါသော project workflow တစ်ခုရေးပါ။\n\nPlatform သည် arbitrary TypeScript/TSX ကို production host ပေါ်တွင် execute မလုပ်ပါ။",
+  "course_id": "2aae0ba2-a7ba-492c-8d46-c3c6437e431a",
+  "course_slug": "next-js",
+  "description": "a typed and testable workflow for practicing responsive ui/ux & accessibility",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "0ab7720b-8cc9-442a-a027-f74f1787b5f4",
+  "module_id": "822d8712-da22-4a12-94f4-1407be65383e",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review route boundaries, rendering, validation, authorization, accessibility, and deployment.",
+    "id": "1d74afe4-cc8d-4283-9faa-c370fa865ecf",
+    "questions": [
+      {
+        "explanation": "Reliable Next.js work makes full-stack boundaries visible.",
+        "id": "d1285312-dbfa-41c5-a29e-dece2ec3692c",
+        "options": [
+          "Route/data boundary, validation, authorization, UI states, and verification",
+          "Only the page color",
+          "A credential in client props"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before implementing guided implementation?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "External data needs runtime validation.",
+        "id": "c86b634e-a374-4366-aab1-5168db33a8af",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a TypeScript type validates untrusted JSON at runtime.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "The server remains the security boundary.",
+        "id": "5c433c0c-1fed-4d3e-8805-59b112d44f26",
+        "options": [
+          "Server-side authorization and keeping secrets out of client bundles",
+          "Trusting a client role",
+          "Putting tokens in public environment variables"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a Next.js full-stack route?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Rendering and caching are product and operational decisions.",
+        "id": "80a600e1-ff51-4b13-a648-17e280cf9105",
+        "options": [
+          "After measuring freshness, latency, correctness, and workload needs",
+          "Automatically for every route",
+          "Without testing production behavior"
+        ],
+        "position": 4,
+        "prompt": "When should rendering or caching strategy change?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Responsive UI/UX & Accessibility: Guided implementation knowledge check"
+  },
+  "slug": "29-responsive-ui-ux-accessibility-guided-implementation",
+  "syntax_reference_ids": [],
+  "title": "Responsive UI/UX & Accessibility: Guided implementation",
+  "translation": {
+    "english_available": true,
+    "english_length": 4063,
+    "myanmar_available": true,
+    "myanmar_length": 690
+  }
+}

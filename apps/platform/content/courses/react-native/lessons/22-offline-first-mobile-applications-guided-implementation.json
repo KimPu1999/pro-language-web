@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "type Props = { label: string };\n\nexport function Action({ label }: Props) {\n  return <Text accessibilityRole=\"button\">{label}</Text>;\n}",
+      "description": "Safe React Native example with local placeholders; the Academy does not execute arbitrary mobile code.",
+      "filename": "App.tsx",
+      "id": "6dfb7af3-882e-4ab8-b162-03b1fed28a45",
+      "language": "tsx",
+      "lesson_id": "863d5e67-2bae-476b-8804-522599fb4b5e",
+      "position": 1,
+      "title": "Offline-First Mobile Applications: Guided implementation — tsx example"
+    },
+    {
+      "code": "Verify component state, accessibility, platform behavior, API authorization, privacy, performance, and rollback evidence.",
+      "description": "Safe React Native example with local placeholders; the Academy does not execute arbitrary mobile code.",
+      "filename": "verification.txt",
+      "id": "e38b020e-b0f4-4c4f-8c1e-f69fa7a10833",
+      "language": "text",
+      "lesson_id": "863d5e67-2bae-476b-8804-522599fb4b5e",
+      "position": 2,
+      "title": "Offline-First Mobile Applications: Guided implementation — text example"
+    }
+  ],
+  "content_en": "# Offline-First Mobile Applications: Guided implementation\n\n## Introduction\nThis lesson develops a typed and accessible implementation for offline-first mobile applications in a production-minded React Native and Expo workflow.\n\n## Learning objectives\n- Explain the mobile, component, navigation, state, or platform boundary involved.\n- Build a typed, accessible, responsive Android and iOS example with explicit assumptions.\n- Verify behavior, privacy, performance, permissions, and release evidence.\n\n## Prerequisites\nComplete Module 1 and earlier React Native lessons. Use a disposable Expo project, pinned dependencies, and approved local emulators or devices.\n\n## Detailed theory\nA typed and accessible implementation for is reliable only when screen contracts, state transitions, API authorization, platform differences, accessibility, offline behavior, and release ownership are explicit. A web preview or client route guard does not prove native runtime behavior or server authorization. Keep secrets, signing keys, and private data outside source control.\n\n## React Native example\n```tsx\ntype ScreenState = { status: 'idle' | 'loading' | 'success' | 'error' };\n\nconst state: ScreenState = { status: 'idle' };\nconsole.log(state);\n```\n\n## Step-by-step workflow\n1. Define typed props, screen state, navigation parameters, and the backend contract.\n2. Build accessible UI with stable keys, safe areas, responsive StyleSheet rules, and explicit loading/error/empty states.\n3. Validate API responses and enforce authentication and object authorization on the server.\n4. Test Android and iOS differences, narrow and large screens, light/dark mode, dynamic text, offline mode, and permissions.\n5. Measure startup, render, list, network, memory, and battery behavior before optimizing.\n6. Check build configuration, secrets, signing, monitoring, staged rollout, and rollback before release.\n\n## Expected result\nThe example should produce an inspectable mobile state, navigation, API, or platform result. Verify labels, types, route boundaries, response handling, permissions, and assumptions on an approved local environment.\n\n## Common mistakes\n- Treating browser preview, local state, or route parameters as proof of native behavior or authorization.\n- Hard-coding dimensions, ignoring safe areas, dynamic text, keyboard behavior, or platform lifecycle.\n- Storing tokens, API keys, or signing credentials in source code or unprotected storage.\n- Requesting broad permissions, logging private data, or shipping without offline and error states.\n\n## Testing, security, and release\nUse linting, unit/component tests, typed API contracts, redacted logs, HTTPS, secure storage, least-privilege permissions, dependency audits, crash monitoring, performance budgets, staged rollout, and documented rollback triggers. Keep native configuration and signing credentials in controlled build systems.\n\n## Practical exercise\nDesign an isolated offline-first mobile applications feature with a screen contract, accessibility checklist, API authorization boundary, platform verification matrix, privacy control, performance budget, and rollback plan.\n\n## Mini project\nBuild a small Expo feature with typed components, navigation, authenticated API loading, offline retry, accessible labels, Android/iOS notes, tests, monitoring, and a release checklist.\n\n## Summary\nYou can now apply a typed and accessible implementation for offline-first mobile applications with explicit component, device, backend, security, and release boundaries.\n",
+  "content_file": "lessons/22-offline-first-mobile-applications-guided-implementation.json",
+  "content_mm": "Offline-First Mobile Applications: Guided implementation\n\nဤသင်ခန်းစာတွင် Offline-First Mobile Applications အတွက် a typed and accessible implementation for ကို React Native နှင့် Expo ဖြင့် လေ့လာမည်။ Typed UI၊ accessibility၊ API authorization၊ platform difference၊ offline/error state၊ privacy၊ performance နှင့် release verification ကို သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nခွင့်ပြုထားသော local emulator/device ဖြင့် feature တစ်ခုတည်ဆောက်ပြီး expected result၊ test၊ security control၊ performance budget နှင့် rollback plan ထည့်ပါ။",
+  "course_id": "9dcbbde4-e2ba-4d25-8aaf-85782171b15e",
+  "course_slug": "react-native",
+  "description": "a typed and accessible implementation for offline-first mobile applications",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "863d5e67-2bae-476b-8804-522599fb4b5e",
+  "module_id": "deb60d90-896e-46f2-a649-953323d493d7",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review mobile boundaries, accessibility, authorization, platform verification, performance, and release safety.",
+    "id": "a34a2e2f-b67d-4d58-abbd-7fafdda304b0",
+    "questions": [
+      {
+        "explanation": "Professional mobile work makes UX, backend, platform, and release boundaries visible.",
+        "id": "89a3a914-bfe3-4a9d-b65d-70e9814ec500",
+        "options": [
+          "Screen contract, API authorization, platform behavior, safety, owner, and rollback",
+          "Only a browser screenshot",
+          "A signing key in source code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping offline-first mobile applications?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Permissions, lifecycle, device APIs, performance, and layout still need platform verification.",
+        "id": "88a5cbaf-2e5f-4163-9ee2-8fad1f7c585c",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a web preview proves identical Android and iOS runtime behavior.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Reproducible builds need explicit dependencies, configuration, and evidence.",
+        "id": "5060aed3-1d2c-4984-b522-7b94de78ad53",
+        "options": [
+          "Pinned dependencies, checked configuration, tests, and versioned builds",
+          "Manual unrecorded edits on a production device",
+          "Committing signing credentials"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves mobile release reproducibility?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Client controls improve UX but cannot authorize protected data.",
+        "id": "c4ce9bd0-8c39-4927-8862-65cf74ba25d4",
+        "options": [
+          "Server-side authentication and object authorization",
+          "A hidden tab or client route guard",
+          "A user ID supplied by the client"
+        ],
+        "position": 4,
+        "prompt": "What is the correct authorization boundary for a mobile resource?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Offline-First Mobile Applications: Guided implementation knowledge check"
+  },
+  "slug": "22-offline-first-mobile-applications-guided-implementation",
+  "syntax_reference_ids": [],
+  "title": "Offline-First Mobile Applications: Guided implementation",
+  "translation": {
+    "english_available": true,
+    "english_length": 3523,
+    "myanmar_available": true,
+    "myanmar_length": 525
+  }
+}

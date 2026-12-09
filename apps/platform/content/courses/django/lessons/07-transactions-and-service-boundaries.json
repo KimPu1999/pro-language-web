@@ -1,0 +1,90 @@
+{
+  "code_examples": [
+    {
+      "code": "from django.db import transaction\n\n\ndef publish_course(editor, course):\n    if not editor.has_perm(\"courses.publish_course\"):\n        raise PermissionError\n    course.published = True\n    course.save(update_fields=[\"published\"])\n    transaction.on_commit(lambda: audit_publish(course.id))\n    return course",
+      "description": "Expected output: The publication flag commits before the audit callback runs.\n\nRun only in an isolated local Django project.",
+      "filename": "courses/services.py",
+      "id": "515ddc9b-3824-474c-aeae-cb7a86621faf",
+      "language": "python",
+      "lesson_id": "1fcbc607-ccf0-4a9f-8dfd-a0911f1d7383",
+      "position": 1,
+      "title": "Transactions and Service Boundaries example"
+    }
+  ],
+  "content_en": "# Transactions and Service Boundaries\n\n## Introduction\nTransactions and Service Boundaries covers application services, atomicity, and side-effect coordination in a maintainable Django application.\n\n## Learning objectives\n- Explain the boundary and trade-offs of application services, atomicity, and side-effect coordination.\n- Build the smallest useful example and verify its expected behavior.\n- Identify validation, authorization, and operational risks before shipping.\n\n## Prerequisites\nComplete the earlier lessons in Module 7, then verify the previous exercise.\n\n## Detailed theory\nA service function can make a domain operation visible and testable. Keep validation, authorization, transactional writes, and external side effects at separate boundaries. Use on_commit for work that should happen only after the database commits, and make retries idempotent.\n\n## Core concepts\nThe framework feature is a boundary, not a substitute for domain rules. Keep inputs explicit, make server-side decisions authoritative, and record the assumptions that make the example reproducible.\n\n## Syntax and usage\n```text\nwith transaction.atomic():\n    course = publish_course(editor, course_id)\n    transaction.on_commit(lambda: notify.delay(course.id))\n```\n\n## Practical code example\nFile: `courses/services.py`\n```python\nfrom django.db import transaction\n\n\ndef publish_course(editor, course):\n    if not editor.has_perm(\"courses.publish_course\"):\n        raise PermissionError\n    course.published = True\n    course.save(update_fields=[\"published\"])\n    transaction.on_commit(lambda: audit_publish(course.id))\n    return course\n```\n\n## Setup and run\nUse an isolated virtual environment, install the project's pinned dependencies, and run `python manage.py check` before exercising the example. Use a disposable test database; never paste production credentials into a lesson or terminal.\n\n## Expected output\nThe publication flag commits before the audit callback runs.\n\n## Line-by-line explanation\n1. The first step establishes the Django boundary or input used by the example.\n2. The middle statements apply the feature and keep the decision explicit.\n3. The final statement returns, stores, or verifies the result described above.\nRead the first traceback line that points to your code when the result differs.\n\n## Common mistakes\n- Trusting browser-supplied identity, role, or publication fields.\n- Skipping CSRF, validation, authorization, or bounded query results.\n- Running outside the virtual environment or mixing local and production settings.\n\n## Best practices\n- Prefer named URLs, explicit allowlists, server-side authorization, and focused tests.\n- Measure database behavior before adding indexes, caches, or async complexity.\n- Keep secrets out of source, logs, examples, images, and uploaded files.\n\n## Practical exercises\nImplement a publish service with a permission check, atomic update, and on_commit audit callback.\n\n## Homework\nTest rollback and prove that the on_commit callback is not called when the transaction fails.\n\n## Knowledge quiz\n1. What is the main responsibility of the feature in this lesson? Explain it using the example above.\n2. Which trust boundary must be validated before the feature is used?\n3. True or false: a hidden UI control is sufficient server-side authorization. (Answer: False.)\n\n## Related references\n- Django documentation: https://docs.djangoproject.com/\n- Django security topics: https://docs.djangoproject.com/en/stable/topics/security/\n- Use the project's installed Django version and review release notes before copying an API.\n\n## Lesson summary\nYou can now apply application services, atomicity, and side-effect coordination, verify the output, and describe the security and operational boundary.\n\n## Next lesson\nContinue to the next lesson in this module.\n",
+  "content_file": "lessons/07-transactions-and-service-boundaries.json",
+  "content_mm": "# Transactions and Service Boundaries\n\n## မိတ်ဆက်\nဤသင်ခန်းစာတွင် Service function သည် domain operation ကို မြင်သာပြီး testable ဖြစ်စေသည်။ Authorization၊ transactional write နှင့် external side effect ကို boundary ခွဲပါ။ Database commit ပြီးမှသာလုပ်ရမည့် အလုပ်ကို on_commit သုံးပါ။ ကို Django application အတွင်း လက်တွေ့လေ့လာပါမည်။\n\n## လေ့လာရမည့် ရည်မှန်းချက်များ\n- Service function သည် domain operation ကို မြင်သာပြီး testable ဖြစ်စေသည်။ Authorization၊ transactional write နှင့် external side effect ကို boundary ခွဲပါ။ Database commit ပြီးမှသာလုပ်ရမည့် အလုပ်ကို on_commit သုံးပါ။ ၏ အဓိပ္ပါယ်နှင့် boundary ကို ရှင်းပြနိုင်ရန်။\n- ဥပမာကို isolated environment တွင် run ပြီး result စစ်နိုင်ရန်။\n- Validation၊ authorization နှင့် production risk များကို ခွဲခြားနိုင်ရန်။\n\n## လိုအပ်သော ကြိုတင်သိထားရမည့်အရာ\nယခင် Django lesson များနှင့် Python၊ terminal အခြေခံများကို ပြန်လည်လေ့လာထားပါ။\n\n## အသေးစိတ်သီအိုရီ\nService function သည် domain operation ကို မြင်သာပြီး testable ဖြစ်စေသည်။ Authorization၊ transactional write နှင့် external side effect ကို boundary ခွဲပါ။ Database commit ပြီးမှသာလုပ်ရမည့် အလုပ်ကို on_commit သုံးပါ။\n\n## အဓိကအယူအဆများ\nFramework feature သည် domain rule ကို အစားမထိုးပါ။ Input ကို စစ်ဆေးပြီး server-side ဆုံးဖြတ်ချက်ကို authoritative ထားကာ assumptions များကို မှတ်တမ်းတင်ပါ။\n\n## Syntax နှင့် အသုံးပြုပုံ\nExecutable keywords၊ Django API နှင့် CLI command များကို မူရင်းအတိုင်း ထားပါသည်။\n```text\nwith transaction.atomic():\n    course = publish_course(editor, course_id)\n    transaction.on_commit(lambda: notify.delay(course.id))\n```\n\n## လက်တွေ့ code ဥပမာ\nFile: `courses/services.py`\n```python\nfrom django.db import transaction\n\n\ndef publish_course(editor, course):\n    if not editor.has_perm(\"courses.publish_course\"):\n        raise PermissionError\n    course.published = True\n    course.save(update_fields=[\"published\"])\n    transaction.on_commit(lambda: audit_publish(course.id))\n    return course\n```\n\n## Setup နှင့် run\nVirtual environment သီးခြားဖန်တီးပြီး project ၏ pinned dependencies ကို install လုပ်ပါ။ `python manage.py check` ကို အရင် run လုပ်ပါ။ Production credential များကို lesson သို့ မထည့်ပါနှင့်။\n\n## မျှော်မှန်းရလဒ်\nThe publication flag commits before the audit callback runs.\n\n## Code ရှင်းလင်းချက်\nအစပိုင်းတွင် Django boundary သို့မဟုတ် input ကို သတ်မှတ်သည်။ အလယ်ပိုင်းတွင် feature ကို အသုံးပြုပြီး ဆုံးဖြတ်ချက်ကို ရှင်းလင်းစွာထားသည်။ နောက်ဆုံးတွင် result ကို ပြန်ပေး သို့မဟုတ် စစ်ဆေးသည်။ Error ဖြစ်ပါက ကိုယ်ရေးထားသော code ကိုညွှန်ပြသော ပထမဆုံး traceback ကို ဖတ်ပါ။\n\n## အများဆုံးမှားတတ်သောအချက်များ\n- Browser မှပို့သော identity၊ role သို့မဟုတ် publication field ကို ယုံခြင်း။\n- CSRF၊ validation၊ authorization သို့မဟုတ် query limit မထည့်ခြင်း။\n- Virtual environment မဖွင့်ဘဲ command run ခြင်း။\n\n## ကောင်းမွန်သောနည်းလမ်းများ\n- Named URL၊ explicit allowlist၊ server-side authorization နှင့် focused test သုံးပါ။\n- Index၊ cache သို့မဟုတ် async complexity မထည့်မီ အမှန်တကယ် တိုင်းတာပါ။\n- Secret များကို source၊ log၊ example နှင့် upload file ထဲ မထားပါနှင့်။\n\n## လက်တွေ့လေ့ကျင့်ခန်း\nImplement a publish service with a permission check, atomic update, and on_commit audit callback.\n\n## အိမ်စာ\nTest rollback and prove that the on_commit callback is not called when the transaction fails.\n\n## အသိပညာစစ်ဆေးရန်\n1. ဤ lesson မှ feature ၏ အဓိကတာဝန်ကို ဥပမာဖြင့် ရှင်းပြပါ။\n2. Feature ကို အသုံးမပြုမီ ဘယ် trust boundary ကို စစ်ရမလဲ။\n3. UI control ကို ဖျောက်ထားရုံဖြင့် server-side authorization ပြည့်စုံသည်။ (အဖြေ: မမှန်ပါ။)\n\n## ဆက်စပ်ရည်ညွှန်းချက်များ\n- Django documentation: https://docs.djangoproject.com/\n- Django security topics: https://docs.djangoproject.com/en/stable/topics/security/\n- Project ထဲတွင် install လုပ်ထားသော Django version နှင့် release notes ကို စစ်ပါ။\n\n## သင်ခန်းစာအနှစ်ချုပ်\nService function သည် domain operation ကို မြင်သာပြီး testable ဖြစ်စေသည်။ Authorization၊ transactional write နှင့် external side effect ကို boundary ခွဲပါ။ Database commit ပြီးမှသာလုပ်ရမည့် အလုပ်ကို on_commit သုံးပါ။ ကို လက်တွေ့အသုံးပြုပြီး output၊ security နှင့် operational boundary ကို ရှင်းပြနိုင်ပါပြီ။\n\n## နောက် lesson\nနောက် lesson သို့ ဆက်လက်လေ့လာပါ။\n",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "application services, atomicity, and side-effect coordination",
+  "duration_minutes": 45,
+  "exercises": [
+    {
+      "description_en": "Implement a publish service with a permission check, atomic update, and on_commit audit callback.",
+      "description_mm": "Service function သည် domain operation ကို မြင်သာပြီး testable ဖြစ်စေသည်။ Authorization၊ transactional write နှင့် external side effect ကို boundary ခွဲပါ။ Database commit ပြီးမှသာလုပ်ရမည့် အလုပ်ကို on_commit သုံးပါ။ ကို isolated Django project ထဲတွင် လက်တွေ့လေ့ကျင့်ပါ။",
+      "difficulty": "intermediate",
+      "id": "9339492e-0504-4898-8712-173da78acd52",
+      "language": "python",
+      "lesson_id": "1fcbc607-ccf0-4a9f-8dfd-a0911f1d7383",
+      "slug": "django-07-transactions-and-service-boundaries-practice",
+      "starter_code": "# Implement the exercise in an isolated Django project.\n",
+      "tests": [],
+      "title": "Transactions and Service Boundaries practice"
+    }
+  ],
+  "id": "1fcbc607-ccf0-4a9f-8dfd-a0911f1d7383",
+  "module_id": "4b55ddc0-b80e-44a3-a297-1535ce5f8485",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the lesson and verify the trust boundary before retrying.",
+    "id": "094531ab-f9cd-4e97-8695-30272742d278",
+    "questions": [
+      {
+        "explanation": "Django features still need explicit validation, authorization, and tests.",
+        "id": "3d2b3f58-e14c-4afd-82ed-44c6139c3d86",
+        "options": [
+          "Validate input and enforce the server-side boundary",
+          "Trust every browser field",
+          "Skip tests"
+        ],
+        "position": 1,
+        "prompt": "Which practice is most important when applying application services, atomicity, and side-effect coordination?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The expected output is the evidence for this lesson's local example.",
+        "id": "a14c4c1c-44c6-41f7-b868-d0f242c10df0",
+        "options": [
+          "The publication flag commits before the audit callback runs.",
+          "A production database deletion",
+          "A secret printed to logs"
+        ],
+        "position": 2,
+        "prompt": "What should a learner verify after running the example?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "c23f7e98-eee6-4593-881a-eda34aa9635d",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "A hidden UI control is sufficient server-side authorization.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Transactions and Service Boundaries knowledge check"
+  },
+  "slug": "07-transactions-and-service-boundaries",
+  "syntax_reference_ids": [],
+  "title": "Transactions and Service Boundaries",
+  "translation": {
+    "english_available": true,
+    "english_length": 3809,
+    "myanmar_available": true,
+    "myanmar_length": 4075
+  }
+}

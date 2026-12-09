@@ -1,0 +1,90 @@
+{
+  "code_examples": [
+    {
+      "code": "python manage.py startapp learning\n\n# config/settings.py\nINSTALLED_APPS = [\n    # ...\n    \"learning\",\n]",
+      "description": "Expected output: The learning app is importable and ready for models, views, tests, and migrations.\n\nRead-only example. Run it in your local, isolated Django project.",
+      "filename": "terminal + config/settings.py",
+      "id": "1c85e817-d97d-480f-b12a-38da254a1898",
+      "language": "python",
+      "lesson_id": "a7ee129c-84b2-4d16-8e9b-f6b416f35492",
+      "position": 1,
+      "title": "Create Your First Django App example"
+    }
+  ],
+  "content_en": "Introduction\nCreate Your First Django App introduces application boundaries and reusable Django components and places it in a production-minded Django workflow.\n\nLearning objectives\n- Explain application boundaries and reusable Django components in your own words.\n- Build and inspect the smallest useful Django example.\n- Identify the security and operational boundary involved.\n\nPrerequisites\nComplete Module 1 lesson 4 first.\n\nDjango architecture explanation\nA project can contain multiple Django apps, each focused on a domain such as learning, accounts, or billing. An app is reusable code; the project settings decide how it is installed and configured. Keep app responsibilities cohesive and avoid putting every feature into one oversized module.\n\nStep-by-step example\n1. Activate the project virtual environment.\n2. Create or open the file shown below.\n3. Run the command or request described in Expected output.\n4. Change one small value and observe the result.\n\nFile path and code\n```text\nterminal + config/settings.py\n```\n```python\npython manage.py startapp learning\n\n# config/settings.py\nINSTALLED_APPS = [\n    # ...\n    \"learning\",\n]\n```\n\nCommands\nUse the project environment and run `python manage.py check` before starting the development server. Never paste real credentials into examples.\n\nExpected output\nThe learning app is importable and ready for models, views, tests, and migrations.\n\nCode explanation\nThe example keeps one responsibility per step: inputs enter through a framework boundary, application code makes an explicit decision, and Django returns a response. Read errors from the first traceback line that points to your code.\n\nCommon errors\n- Running a command outside the activated virtual environment.\n- Using the wrong project folder or forgetting to add an app to settings.\n- Hardcoding secrets, disabling validation, or trusting browser-supplied values.\n\nTroubleshooting\nRun `python manage.py check`, read the complete traceback, verify the current working directory, and compare the URL, view, template, and settings names character by character. Fix one cause at a time.\n\nBest practices\n- Keep configuration environment-specific and use named URLs.\n- Add focused tests for status codes, permissions, and important output.\n- Prefer small cohesive apps and explicit service boundaries.\n\nSecurity considerations\nUse CSRF protection for state-changing browser forms, Django's auto-escaping for template output, secure session/cookie settings in production, and server-side authorization for every protected record.\n\nHands-on exercise\nCreate a learning app, add it to INSTALLED_APPS, and inspect the generated files. Write one sentence describing the responsibility of each file.\n\nMini project\nExtend the example into a tiny Course Welcome page with a named URL, a view, a template, one deterministic test, and a short README explaining the request flow. Do not add login or external integrations until the basics are verified.\n\nSummary\nYou can now explain application boundaries and reusable Django components and verify it with a small repeatable example.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\n\n## Detailed theory\nA project can contain multiple Django apps, each focused on a domain such as learning, accounts, or billing. An app is reusable code; the project settings decide how it is installed and configured. Keep app responsibilities cohesive and avoid putting every feature into one oversized module.\n\n## Core concepts\nThe request boundary, explicit validation, and server-side authorization are the core concepts for this lesson.\n\n## Syntax and usage\n```python\npython manage.py startapp learning\n\n# config/settings.py\nINSTALLED_APPS = [\n    # ...\n    \"learning\",\n]\n```\n\n## Expected output\nThe learning app is importable and ready for models, views, tests, and migrations.\n\n## Line-by-line explanation\nRead the imports and declarations first, then trace the request or command into the application call, and finally compare the returned response with the expected output. Change one value at a time and rerun the focused check.\n\n## Common mistakes\n- Skipping the virtual environment or using the wrong project directory.\n- Trusting client input or putting secrets in a tutorial example.\n\n## Best practices\n- Use named routes, focused tests, explicit validation, and secure defaults.\n- Keep the example small and record the expected behavior before changing it.\n\n## Practical exercises\nCreate a learning app, add it to INSTALLED_APPS, and inspect the generated files. Write one sentence describing the responsibility of each file.\n\n## Homework\nExtend the example with one focused test and document the input, output, and security boundary.\n\n## Related references\n- Django documentation: https://docs.djangoproject.com/\n- Django security topics: https://docs.djangoproject.com/en/stable/topics/security/\n\n## Key takeaways\nThe example is a starting point for a production-minded Django workflow; verify behavior with tests before adding complexity.\n",
+  "content_file": "lessons/01-create-your-first-django-app.json",
+  "content_mm": "Create Your First Django App\n\nProject တစ်ခုတွင် learning၊ accounts၊ billing စသည့် domain အလိုက် Django app များစွာ ပါနိုင်သည်။ App တစ်ခုသည် reusable code boundary ဖြစ်ပြီး settings ထဲတွင် install လုပ်မှ project က အသုံးပြုနိုင်မည်။\n\nလေ့ကျင့်ခန်း\nCreate a learning app, add it to INSTALLED_APPS, and inspect the generated files. Write one sentence describing the responsibility of each file.\n\n## အသေးစိတ်သီအိုရီ\nProject တစ်ခုတွင် learning၊ accounts၊ billing စသည့် domain အလိုက် Django app များစွာ ပါနိုင်သည်။ App တစ်ခုသည် reusable code boundary ဖြစ်ပြီး settings ထဲတွင် install လုပ်မှ project က အသုံးပြုနိုင်မည်။\n\n## လက်တွေ့လေ့ကျင့်ခန်း\nCreate a learning app, add it to INSTALLED_APPS, and inspect the generated files. Write one sentence describing the responsibility of each file.\n\n## အိမ်စာ\nဥပမာကို focused test တစ်ခုဖြင့် စစ်ပြီး input၊ output နှင့် security boundary ကို မှတ်တမ်းတင်ပါ။\n\n## ဆက်စပ်ရည်ညွှန်းချက်\nDjango documentation နှင့် Django security topics ကို project version နှင့် ကိုက်ညီအောင် ပြန်လည်ဖတ်ပါ။\n",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "application boundaries and reusable Django components",
+  "duration_minutes": 35,
+  "exercises": [
+    {
+      "description_en": "Create a learning app, add it to INSTALLED_APPS, and inspect the generated files. Write one sentence describing the responsibility of each file.",
+      "description_mm": "Project တစ်ခုတွင် learning၊ accounts၊ billing စသည့် domain အလိုက် Django app များစွာ ပါနိုင်သည်။ App တစ်ခုသည် reusable code boundary ဖြစ်ပြီး settings ထဲတွင် install လုပ်မှ project က အသုံးပြုနိုင်မည်။ ကို isolated Django project ထဲတွင် လက်တွေ့လေ့ကျင့်ပါ။",
+      "difficulty": "intermediate",
+      "id": "11899a62-5ec1-4281-b3ca-e55d00af452b",
+      "language": "python",
+      "lesson_id": "a7ee129c-84b2-4d16-8e9b-f6b416f35492",
+      "slug": "django-01-create-your-first-django-app-practice",
+      "starter_code": "# Implement the exercise in an isolated Django project.\n",
+      "tests": [],
+      "title": "Create Your First Django App practice"
+    }
+  ],
+  "id": "a7ee129c-84b2-4d16-8e9b-f6b416f35492",
+  "module_id": "c591cc1e-68cc-4a45-851a-351538d3a4ac",
+  "order_index": 5,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the lesson, then retry to reinforce the request flow and security boundaries.",
+    "id": "ac43db43-d0cf-4fe6-979a-9c9ddaff8015",
+    "questions": [
+      {
+        "explanation": "Focused apps are easier to test and reuse.",
+        "id": "0d230274-ef3b-4ad4-ac3f-711b7d8c9aff",
+        "options": [
+          "Keep domain responsibilities cohesive",
+          "Duplicate every database row",
+          "Disable migrations"
+        ],
+        "position": 1,
+        "prompt": "What is a useful reason to split a project into apps?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Django loads installed apps from settings.",
+        "id": "43047e1a-04b9-4e76-879a-60f6fabc5ca7",
+        "options": [
+          "INSTALLED_APPS",
+          "ALLOWED_PASSWORDS",
+          "STATIC_OUTPUT_ONLY"
+        ],
+        "position": 2,
+        "prompt": "Where is an app registered for a project?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A feature can use models, views, URLs, forms, tests, and templates in a focused app.",
+        "id": "eededfca-fbb5-4ebd-8d1d-0460352adfab",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: every feature must live in one app file.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Create Your First Django App knowledge check"
+  },
+  "slug": "01-create-your-first-django-app",
+  "syntax_reference_ids": [],
+  "title": "Create Your First Django App",
+  "translation": {
+    "english_available": true,
+    "english_length": 5001,
+    "myanmar_available": true,
+    "myanmar_length": 1015
+  }
+}

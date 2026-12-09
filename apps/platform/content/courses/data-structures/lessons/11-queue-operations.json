@@ -1,0 +1,119 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int values[] = {10, 20, 30};\n    printf(\"%d\\n\", values[1]);\n    return 0;\n}",
+      "description": "Read-only implementation. Use local compiler instructions; hosted arbitrary execution is disabled.",
+      "filename": "main.c",
+      "id": "21a58df1-542d-419e-86e2-365b96644fc4",
+      "language": "c",
+      "lesson_id": "735b83bc-d57c-43f8-b6ff-f0252afeec5f",
+      "position": 1,
+      "title": "Queue Operations — c"
+    },
+    {
+      "code": "#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> values{10, 20, 30};\n    std::cout << values.at(1) << '\\n';\n}",
+      "description": "Read-only implementation. Use local compiler instructions; hosted arbitrary execution is disabled.",
+      "filename": "main.cpp",
+      "id": "934b4883-70e7-456e-9709-7565739e94f1",
+      "language": "cpp",
+      "lesson_id": "735b83bc-d57c-43f8-b6ff-f0252afeec5f",
+      "position": 2,
+      "title": "Queue Operations — cpp"
+    },
+    {
+      "code": "values = [10, 20, 30]\nprint(values[1])",
+      "description": "Read-only implementation. Use local compiler instructions; hosted arbitrary execution is disabled.",
+      "filename": "main.python",
+      "id": "d56f1f1a-ee43-49f8-aa29-d57ddbcc6d40",
+      "language": "python",
+      "lesson_id": "735b83bc-d57c-43f8-b6ff-f0252afeec5f",
+      "position": 3,
+      "title": "Queue Operations — python"
+    },
+    {
+      "code": "import java.util.List;\n\nclass Main {\n    public static void main(String[] args) {\n        var values = List.of(10, 20, 30);\n        System.out.println(values.get(1));\n    }\n}",
+      "description": "Read-only implementation. Use local compiler instructions; hosted arbitrary execution is disabled.",
+      "filename": "main.java",
+      "id": "56f5774b-35e9-40a2-adbe-430e738418f1",
+      "language": "java",
+      "lesson_id": "735b83bc-d57c-43f8-b6ff-f0252afeec5f",
+      "position": 4,
+      "title": "Queue Operations — java"
+    }
+  ],
+  "content_en": "Introduction\nQueue Operations introduces FIFO behavior, representation, operations, and invariants through an inspectable, deterministic trace.\n\nLearning objectives\n- Define the structure, operations, and invariant for FIFO behavior, representation, operations, and invariants.\n- Explain best, average, and worst-case behavior without overclaiming.\n- Compare safe implementations across C, C++, Python, and Java.\n\nPrerequisites\nComplete the earlier lessons in Module 10.\n\nData structure definition\nA data structure combines a representation, permitted operations, and invariants that must remain true after each operation.\n\nMemory or structure diagram\n`input -> representation -> operation -> new state`; ownership and references must be explicit for every mutable node or buffer.\n\nOperations and invariants\nState transitions are valid only when their preconditions hold. Record size, links, root/parent relationships, capacity, and empty-state behavior.\n\nStep-by-step visualization\nApply one operation at a time, capture the state before and after it, and check the invariant after each step. The course visualizer uses deterministic traces rather than decorative animation.\n\nPseudocode\n```text\ninspect state\nif operation precondition is false: report edge case\napply one mutation\ncheck invariant\nreport complexity\n```\n\nDetailed theory\nThis lesson applies FIFO behavior, representation, operations, and invariants. Begin with the required operations, choose a representation, state the invariant, trace empty and boundary cases, then report time and auxiliary-space complexity. Compare language ownership and bounds behavior instead of comparing syntax alone.\n\nWorking implementations\n```python\nvalues = [3, 1, 2]\nvalues.sort()\nprint('FIFO behavior, representation, operations, and invariants')\nprint(values)\n```\n\nExpected output\nThe example prints a deterministic result from a small in-memory input. Run each language locally with the documented compiler or interpreter.\n\nLine-by-line explanation\nThe declaration creates the representation, the operation changes or reads one state, and the final output exposes the result. Check the empty, singleton, duplicate, and boundary cases before generalizing.\n\nTime complexity\nState the operation-specific cost. Complexity depends on the representation and workload; an average-case claim is not a worst-case guarantee. Include auxiliary space separately from input storage.\n\nBest / average / worst cases\nBest case may stop early, average case depends on a stated model, and worst case must include the maximum valid input. Mention amortized analysis when occasional resizing or rebuilding occurs.\n\nCommon mistakes\n- Forgetting empty and singleton cases.\n- Updating one link or index without preserving the invariant.\n- Claiming O(1) for an operation that scans or shifts elements.\n- Confusing a reference/alias with an independent copy.\n\nBest practices\nUse bounds checks, explicit ownership, RAII or managed collections where appropriate, deterministic tests, and operation traces. Document the chosen complexity and its assumptions.\n\nSecurity considerations\nThe web lesson is read-only. Arbitrary C/C++/Python/Java code is not executed in FastAPI workers, and hidden production services are never exposed. Use isolated runners with resource limits before enabling execution.\n\nPractice exercises\n- Easy: trace the structure for three valid operations.\n- Medium: add an empty-state guard and state the resulting complexity.\n- Challenge: implement the same contract in two supported languages and compare memory ownership.\nHints: write the invariant first, then test the smallest and largest valid states.\nGuided solution: define -> trace -> mutate -> validate -> measure -> explain.\n\nQuiz\n1. What must remain true after a valid operation? The data structure invariant.\n2. True or false: average-case O(1) always means worst-case O(1). False.\n3. What should be tested first? Empty, singleton, boundary, and duplicate cases.\n4. Which language concern is especially explicit in C/C++? Allocation, ownership, and bounds safety.\n\nSummary\nYou can now reason about FIFO behavior, representation, operations, and invariants, trace real state changes, and communicate complexity with its assumptions.\n\nNext lesson\nContinue to the next lesson in this module.\n",
+  "content_file": "lessons/11-queue-operations.json",
+  "content_mm": "Queue Operations ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nFIFO behavior အတွက် state၊ invariant၊ edge case နှင့် complexity ကို လေ့လာပါမည်။",
+  "course_id": "65fd3b78-5cd9-4de2-afba-82f8ea20631e",
+  "course_slug": "data-structures",
+  "description": "This lesson applies FIFO behavior, representation, operations, and invariants. Begin with the required operations, choose a representation, state the invariant, trace empty and boundary cases, then report time and auxiliary-space complexity. Compare language ownership and bounds behavior instead of comparing syntax alone.",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "735b83bc-d57c-43f8-b6ff-f0252afeec5f",
+  "module_id": "82194891-b72d-4043-aaad-f464009f8077",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the invariant and complexity notes, then retry missed concepts.",
+    "id": "a3909325-3a08-4e60-bd54-0136ea435034",
+    "questions": [
+      {
+        "explanation": "An invariant describes the state that must remain valid.",
+        "id": "c061735a-5d81-4af7-839e-ab2b5312a999",
+        "options": [
+          "An invariant",
+          "Only a visual animation",
+          "An unbounded loop"
+        ],
+        "position": 1,
+        "prompt": "What is essential when implementing FIFO behavior, representation, operations, and invariants?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Average and worst cases are different claims.",
+        "id": "3659d42d-7849-445d-8f4d-8677f6c347eb",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: average-case complexity is automatically a worst-case guarantee.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Boundary tests expose missing preconditions and invalid indexing.",
+        "id": "71cf2e6e-00db-4195-a88d-2d6f18d855ca",
+        "options": [
+          "Empty and boundary states",
+          "Only a typical state",
+          "No states"
+        ],
+        "position": 3,
+        "prompt": "Which edge cases should be tested?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Untrusted code requires a strongly isolated runner.",
+        "id": "cf053225-09f4-48a2-8687-9f465fa9ad5e",
+        "options": [
+          "Execute arbitrary student code",
+          "Display read-only code",
+          "Explain local commands"
+        ],
+        "position": 4,
+        "prompt": "What is unsafe to do in the API process?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Queue Operations knowledge check"
+  },
+  "slug": "11-queue-operations",
+  "syntax_reference_ids": [],
+  "title": "Queue Operations",
+  "translation": {
+    "english_available": true,
+    "english_length": 4295,
+    "myanmar_available": true,
+    "myanmar_length": 143
+  }
+}

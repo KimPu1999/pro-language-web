@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "package main\n\nimport \"fmt\"\n\nfunc divide(a, b float64) (float64, error) {\n\tif b == 0 { return 0, fmt.Errorf(\"division by zero\") }\n\treturn a / b, nil\n}",
+      "description": "Read-only Go example. Run locally in an isolated workspace; the Academy does not execute code on its host.",
+      "filename": "go",
+      "id": "7b5aae2b-23db-44d3-aaff-d13dd58db00e",
+      "language": "go",
+      "lesson_id": "5ec4d10e-9c89-40e7-bd77-5bba02358fba",
+      "position": 1,
+      "title": "Functions and Multiple Return Values example"
+    }
+  ],
+  "content_en": "Introduction\nFunctions and Multiple Return Values introduces parameters, results, and error-aware APIs through small, runnable Go examples.\n\nLearning objectives\n- Explain parameters, results, and error-aware APIs in your own words.\n- Predict the result before running the example.\n- Identify input, dependency, build, and security boundaries.\n\nPrerequisites\nComplete Module 1 lesson 5 first.\n\nGo architecture explanation\nsource files -> package -> module -> compiler/toolchain -> executable or test\n\nDetailed theory\nFunctions are first-class building blocks in Go. Multiple return values make it natural to return a result and an error together. Keep functions focused, validate inputs at boundaries, and avoid swallowing errors.\n\nStep-by-step code and commands\npackage main\n\nimport \"fmt\"\n\nfunc divide(a, b float64) (float64, error) {\n\tif b == 0 { return 0, fmt.Errorf(\"division by zero\") }\n\treturn a / b, nil\n}\n\nFile paths and folder structure\nproject/\n  go.mod\n  main.go\n  internal/\n  tests/\n\nExpected output\nExact output depends on the Go version and local files. Verify the state with the relevant Go command instead of copying unverified output.\n\nCode explanation\nRead each declaration and command, identify its package and scope, then explain how data moves through the program. Keep examples in an isolated workspace.\n\nCommon errors\n- Running commands outside the module root.\n- Mixing package names in one directory.\n- Ignoring returned errors or using an unsafe type conversion.\n- Assuming a successful build proves runtime correctness.\n\nTroubleshooting\nCheck go version, go env, go mod tidy output, package names, compiler errors, and the smallest failing test. Preserve the error context before changing multiple files.\n\nBest practices\n- Format with gofmt, test with go test, inspect dependencies, and keep functions focused.\n- Validate external input and return explicit errors.\n- Keep secrets out of source, examples, logs, and committed configuration.\n\nSecurity considerations\nDo not hardcode credentials, execute untrusted code, or expose filesystem paths in an API response. Use least-privilege configuration and review dependencies.\n\nHands-on exercise\nDesign a function signature that returns a parsed value and an error without panicking on user input.\n\nQuiz\nGo API တွင် error ကို ဘယ်လိုပြန်လေ့ရှိသနည်း?\nOptions: As an explicit return value | By hiding it globally | By logging credentials\nCorrect answer: As an explicit return value\nExplanation: Explicit errors keep failure handling visible to callers.\n\nMini project\nCreate a small isolated Go package with a README, one focused function, a test, and a clean gofmt/go test workflow. Use placeholder data only.\n\nSummary\nYou can now reason about parameters, results, and error-aware APIs as a typed, testable Go program state transition.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nFunction များသည် Go ၏ အဓိက building block ဖြစ်သည်။ Multiple return value ကြောင့် result နှင့် error ကို အတူပြန်နိုင်သည်။\n\nSafety note\nThe Academy displays Go examples and does not execute untrusted code on its application host.\n",
+  "content_file": "lessons/01-functions-and-multiple-return-values.json",
+  "content_mm": "Functions and Multiple Return Values\n\nFunction များသည် Go ၏ အဓိက building block ဖြစ်သည်။ Multiple return value ကြောင့် result နှင့် error ကို အတူပြန်နိုင်သည်။\n\nလေ့ကျင့်ခန်း\nDesign a function signature that returns a parsed value and an error without panicking on user input.",
+  "course_id": "42e48473-8424-497e-bbaa-92c39ba0af5a",
+  "course_slug": "go",
+  "description": "parameters, results, and error-aware APIs",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "5ec4d10e-9c89-40e7-bd77-5bba02358fba",
+  "module_id": "52d23036-a07e-4fcd-ae64-02eaeaf227b8",
+  "order_index": 6,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the Go state transition and safety boundary before retrying.",
+    "id": "a76456c2-a0e1-46de-8631-b30004aa1a51",
+    "questions": [
+      {
+        "explanation": "Explicit errors keep failure handling visible to callers.",
+        "id": "0f5cd31c-dbf8-4eb7-99d8-00ea18e8f704",
+        "options": [
+          "As an explicit return value",
+          "By hiding it globally",
+          "By logging credentials"
+        ],
+        "position": 1,
+        "prompt": "Go API တွင် error ကို ဘယ်လိုပြန်လေ့ရှိသနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Examples are displayed as read-only learning content.",
+        "id": "6e271099-a1af-47e4-a48a-5b6801c40de4",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes arbitrary Go code on its application host.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Tooling, explicit errors, validation, and secret hygiene reduce risk.",
+        "id": "db3a34c0-021b-4075-a354-7ad6638973ec",
+        "options": [
+          "Format, test, validate inputs, and keep secrets out of source",
+          "Ignore errors and hardcode tokens",
+          "Run untrusted code in production"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves Go reliability?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Functions and Multiple Return Values knowledge check"
+  },
+  "slug": "01-functions-and-multiple-return-values",
+  "syntax_reference_ids": [],
+  "title": "Functions and Multiple Return Values",
+  "translation": {
+    "english_available": true,
+    "english_length": 3106,
+    "myanmar_available": true,
+    "myanmar_length": 274
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "asset = 'synthetic-course-progress'\ntrust_boundary = 'browser -> API'\ncontrol = 'server-side validation and authorization'\nprint(asset, trust_boundary, control)",
+      "description": "Defensive, authorized security example using synthetic data and placeholders.",
+      "filename": "security-review.txt",
+      "id": "d53906be-6546-4216-b421-10eba0005528",
+      "language": "text",
+      "lesson_id": "7dddf90a-76c4-4511-b806-ed2e44a6bfc9",
+      "position": 1,
+      "title": "Secure Error and Exception Handling: Concepts and boundaries — text example"
+    },
+    {
+      "code": "Confirm scope, authorization, synthetic data, redacted evidence, remediation, retest, owner, and recovery.",
+      "description": "Defensive, authorized security example using synthetic data and placeholders.",
+      "filename": "evidence-checklist.txt",
+      "id": "81ba4701-cb86-439c-bff6-db3c967488de",
+      "language": "text",
+      "lesson_id": "7dddf90a-76c4-4511-b806-ed2e44a6bfc9",
+      "position": 2,
+      "title": "Secure Error and Exception Handling: Concepts and boundaries — text example"
+    }
+  ],
+  "content_en": "# Secure Error and Exception Handling: Concepts and boundaries\n\n## Introduction\nThis lesson covers the threat, trust, and defensive concepts behind secure error and exception handling within an authorized defensive learning scope.\n\n## Learning objectives\n- Identify assets, actors, entry points, trust boundaries, root cause, impact, and controls.\n- Implement or review a server-side defense with safe errors and regression evidence.\n- Separate confirmed evidence from assumptions and document residual risk and recovery.\n\n## Scope and official reference\nUse OWASP Top 10:2025 as an awareness reference: https://top10.owasp.org/2025/ . Compare historical category names carefully and apply the category to the application's actual context. Test only systems you own or have explicit permission to assess.\n\n## Detailed theory\nSecurity work connects an asset and abuse case to a control, telemetry, owner, and recovery path. Browser controls are user-controlled hints; the server must validate input, derive identity, authorize the action and resource, protect secrets, and return a safe response. A scanner finding is a lead that needs confirmation, impact analysis, remediation, and retesting.\n\n## Threat model\nasset -> actor/abuse case -> entry point -> trust boundary -> control -> evidence -> response/recovery\n\n## Defensive example\n```text\nasset = 'synthetic-course-progress'\ntrust_boundary = 'browser -> API'\ncontrol = 'server-side validation and authorization'\nprint(asset, trust_boundary, control)\n```\n\n## Step-by-step secure workflow\n1. Confirm system, data, test window, contact, and authorization scope.\n2. Use synthetic data and reproduce only in an isolated approved environment.\n3. Validate inputs, enforce server-side authorization, and apply least privilege.\n4. Record redacted evidence, status codes, logs, dependency versions, and affected scope.\n5. Fix the root cause, add a regression test, retest, and document residual risk and rollback.\n\n## Root cause, risk, and impact\nDescribe the design or implementation decision that permits the weakness. Assess likelihood, exposure, and impact such as unauthorized access, integrity loss, privacy harm, availability impact, or recovery cost. Avoid claiming severity without evidence and context.\n\n## Detection and remediation\nUse focused security tests, structured redacted events, dependency and configuration checks, code review, alert thresholds, and recovery drills. Keep credentials and exploit payloads out of logs, examples, and reports. Remediation must be verified on the server boundary and related endpoints.\n\n## Common mistakes\n- Treating a hidden UI button, CORS setting, or client validation as authorization.\n- Testing public or third-party systems without written permission.\n- Collecting real credentials or personal data in a lab.\n- Publishing unverified findings or exploit details without responsible disclosure.\n- Assuming a clean scanner result proves the application is secure.\n\n## Practical exercise\nCreate a defensive review for secure error and exception handling using an approved synthetic target. Record asset, abuse case, trust boundary, root cause, impact, server-side control, test case, redacted evidence, owner, residual risk, and recovery step.\n\n## Mini project\nReview a local course API and produce a remediation report with authorization tests, input validation tests, secure configuration checks, dependency evidence, logging and alerting rules, and a retest result. Do not connect private production data.\n\n## Security ethics and safety\nThe Academy does not scan live targets, collect credentials, execute arbitrary code, or provide an unrestricted attack proxy. Stop when authorization or scope is unclear and use responsible disclosure for confirmed issues.\n\n## Summary\nYou can now analyze secure error and exception handling through root cause, risk, impact, prevention, detection, remediation, and recovery evidence.\n",
+  "content_file": "lessons/25-secure-error-and-exception-handling-concepts-and-boundaries.json",
+  "content_mm": "Secure Error and Exception Handling: Concepts and boundaries\n\nဤသင်ခန်းစာတွင် Secure Error and Exception Handling အတွက် the threat, trust, and defensive concepts behind ကို defensive security scope ဖြင့် လေ့လာမည်။ Asset၊ abuse case၊ trust boundary၊ root cause၊ impact၊ server-side control၊ evidence နှင့် recovery ကို ချိတ်ဆက်စဉ်းစားပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nခွင့်ပြုချက်ရှိသော synthetic target ကိုသာ အသုံးပြုပြီး remediation report တစ်ခုရေးပါ။ Authorization test၊ input validation၊ redacted evidence နှင့် retest result ထည့်ပါ။\n\nAcademy သည် live target များကို scan မလုပ်ပါ၊ credential မစုဆောင်းပါ၊ arbitrary code မ execute လုပ်ပါ။",
+  "course_id": "a31de619-f918-44f5-b50a-70a8a33d0468",
+  "course_slug": "owasp-top-10",
+  "description": "the threat, trust, and defensive concepts behind secure error and exception handling",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "7dddf90a-76c4-4511-b806-ed2e44a6bfc9",
+  "module_id": "14554f30-46c3-4502-ab96-04385a03bebb",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review scope, trust boundaries, server-side controls, evidence, remediation, and responsible disclosure.",
+    "id": "226afea9-6866-4239-b4ab-fa1c99332864",
+    "questions": [
+      {
+        "explanation": "Defensive security work starts with scope and safety boundaries.",
+        "id": "2d41a97d-d4ec-40c6-9c92-3c16304558ab",
+        "options": [
+          "Authorized scope, assets, assumptions, evidence, and recovery",
+          "A production credential",
+          "An unknown public target"
+        ],
+        "position": 1,
+        "prompt": "What should be defined before testing secure error and exception handling?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authorization must be enforced server-side for the action and resource.",
+        "id": "f432c76a-ca52-4f49-8d5e-7a5bb9fbdbe1",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden client button is sufficient authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "A finding needs evidence, remediation, verification, and responsible handling.",
+        "id": "bff2dd72-0e10-4b43-8418-1e89274c4d46",
+        "options": [
+          "Confirm evidence, fix the root cause, add a regression test, and retest",
+          "Publish an unverified exploit immediately",
+          "Collect real user passwords"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves a security finding?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Logs should support investigation without creating a new data leak.",
+        "id": "a7a0f1e7-58c7-435d-a011-27092585f792",
+        "options": [
+          "Passwords, tokens, secrets, and unnecessary personal data",
+          "Redacted request IDs",
+          "Event category and timestamp"
+        ],
+        "position": 4,
+        "prompt": "What data should security logs avoid exposing?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Secure Error and Exception Handling: Concepts and boundaries knowledge check"
+  },
+  "slug": "25-secure-error-and-exception-handling-concepts-and-boundaries",
+  "syntax_reference_ids": [],
+  "title": "Secure Error and Exception Handling: Concepts and boundaries",
+  "translation": {
+    "english_available": true,
+    "english_length": 3922,
+    "myanmar_available": true,
+    "myanmar_length": 630
+  }
+}

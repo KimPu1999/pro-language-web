@@ -1,0 +1,89 @@
+{
+  "code_examples": [
+    {
+      "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(Runtime.version().feature());\n    }\n}",
+      "description": "Read-only example. Copy it to a local Java 25 LTS environment to compile safely.",
+      "filename": "Main.java",
+      "id": "cb4770c8-478a-49f4-9923-7c3b94bf9790",
+      "language": "java",
+      "lesson_id": "5e79ff4d-9e59-4e73-9e75-d3fb74eb719b",
+      "position": 1,
+      "title": "Java Environment Setup example"
+    }
+  ],
+  "content_en": "Introduction\nJava Environment Setup introduces JDK, JRE concepts, and Java 25 LTS using Modern Java targeting Java 25 LTS.\n\nLearning objectives\n- Explain JDK, JRE concepts, and Java 25 LTS in your own words.\n- Read and write type-safe Java with predictable behavior.\n- Identify compatibility, error handling, and resource boundaries.\n\nPrerequisites\nNo Java experience is required. Examples target Java 25 LTS.\n\nDetailed theory\nUse a JDK rather than only a runtime when compiling. This course targets Java 25 LTS; examples use standard language and library features compatible with Java 25. Record the output of java --version and javac --version when diagnosing compatibility. The examples target Java 25 LTS and use standard language or library features. Check both javac and java versions before compiling; build tools should declare a compatible toolchain rather than relying on an undocumented local JDK.\n\nJava syntax\njavac Main.java\njava Main\njava --version\n\nCode example\n```java\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(Runtime.version().feature());\n    }\n}\n```\n\nExpected output\nCompile examples locally with Java 25 LTS using `javac Main.java` and run with `java Main`. Examples involving packages, build tools, databases, or Spring require the matching project structure and dependencies.\n\nLine-by-line explanation\nImports provide the APIs used by the example. Declarations establish typed state, the central statement performs one focused operation, and the final statement exposes a result. Read compiler diagnostics from the first reported source line and fix the smallest cause first.\n\nCommon mistakes\n- Using the wrong JDK, filename, package path, or language level.\n- Forgetting null handling, resource cleanup, or thread shutdown.\n- Catching broad exceptions and hiding the root cause.\n- Building SQL with string concatenation or placing credentials in source code.\n\nBest practices\nPrefer immutable values, records for simple data, try-with-resources, parameterized SQL, explicit exception handling, tests, clear package boundaries, and a declared Java 25 toolchain. Keep secrets in environment or secret-management systems.\n\nPractice exercises\n- Easy: reproduce the example and change one input.\n- Medium: add validation and a useful error path.\n- Challenge: refactor the behavior into a tested method with clear types.\nHints: identify types, inputs, state changes, outputs, and failure cases first.\nGuided solution: compile the smallest program, read the first diagnostic, test the normal path, then test an invalid path.\n\nSummary\nYou can now explain JDK, JRE concepts, and Java 25 LTS, write modern Java, predict output, and choose safer boundaries for real applications.\n\nNext lesson\nContinue with the next lesson.\n\nMyanmar explanation\nJDK 25 LTS ကို target ထားပြီး compile/run version များကို စစ်ဆေးပါ။\n",
+  "content_file": "lessons/01-java-environment-setup.json",
+  "content_mm": "Java Environment Setup ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nJDK 25 LTS ကို target ထားပြီး compile/run version များကို စစ်ဆေးပါ။",
+  "course_id": "e8ad4314-496a-426d-acb0-fa6b56b06996",
+  "course_slug": "java",
+  "description": "Use a JDK rather than only a runtime when compiling. This course targets Java 25 LTS; examples use standard language and library features compatible with Java 25. Record the output of java --version and javac --version when diagnosing compatibility.",
+  "duration_minutes": 30,
+  "exercises": [],
+  "id": "5e79ff4d-9e59-4e73-9e75-d3fb74eb719b",
+  "module_id": "603bfc37-18ff-410d-9d50-a498ca3cfe59",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanations and retry after studying missed concepts.",
+    "id": "fb7eff69-c216-41dc-aa36-e1e8bed41d4b",
+    "questions": [
+      {
+        "explanation": "Java's type system and explicit resource boundaries make behavior easier to verify.",
+        "id": "89d646c3-604f-4a9d-baac-3c3d7892504d",
+        "options": [
+          "Use explicit types and resource-safe code",
+          "Ignore compiler diagnostics",
+          "Put secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports JDK, JRE concepts, and Java 25 LTS?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A public class name and source filename must match for the normal javac workflow.",
+        "id": "430c3ccf-e9d2-4f06-b4bd-36edeaa72086",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: Java source with a public class must use the matching filename.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Prepared statements separate SQL instructions from values.",
+        "id": "69206c12-c244-4827-a51f-c017c2e20913",
+        "options": [
+          "Prepared statements",
+          "SQL string concatenation",
+          "Trust all input"
+        ],
+        "position": 3,
+        "prompt": "Which database pattern is recommended?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Explicit handling preserves useful context for users and maintainers.",
+        "id": "7b7164b6-3c09-404e-ad76-0d81d91d3348",
+        "options": [
+          "Handle them explicitly",
+          "Catch everything silently",
+          "Ignore compiler and runtime diagnostics"
+        ],
+        "position": 4,
+        "prompt": "What should reliable Java code do with expected failures?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Java Environment Setup knowledge check"
+  },
+  "slug": "01-java-environment-setup",
+  "syntax_reference_ids": [],
+  "title": "Java Environment Setup",
+  "translation": {
+    "english_available": true,
+    "english_length": 2874,
+    "myanmar_available": true,
+    "myanmar_length": 136
+  }
+}

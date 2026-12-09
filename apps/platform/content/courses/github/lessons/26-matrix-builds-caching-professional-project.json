@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "git status\ngit branch --show-current\ngh repo view OWNER/REPO\n# Review repository settings and checks before changing shared state",
+      "description": "Read-only GitHub example with placeholders. The Academy does not execute commands or modify repositories.",
+      "filename": "github-workflow.sh",
+      "id": "0fb8be57-cbbb-4da8-a701-86b78087833f",
+      "language": "bash",
+      "lesson_id": "28e45fd5-be08-4c16-8112-b1a34b978401",
+      "position": 1,
+      "title": "Matrix Builds & Caching: Professional project — bash example"
+    },
+    {
+      "code": "[github]\n\towner = OWNER\n\trepository = REPO\n\tpolicy = review-before-mutate",
+      "description": "Read-only GitHub example with placeholders. The Academy does not execute commands or modify repositories.",
+      "filename": ".github-training.ini",
+      "id": "b74643d3-5f70-4c7b-b41d-e9e29dd68f8f",
+      "language": "ini",
+      "lesson_id": "28e45fd5-be08-4c16-8112-b1a34b978401",
+      "position": 2,
+      "title": "Matrix Builds & Caching: Professional project — ini example"
+    }
+  ],
+  "content_en": "Introduction\nMatrix Builds & Caching: Professional project develops a portfolio-ready project that applies matrix builds & caching through a safe, review-first GitHub workflow.\n\nLearning objectives\n- Explain a portfolio-ready project that applies matrix builds & caching and identify the local, hosted, and organizational boundaries.\n- Read the relevant repository state, diff, check, permission, or audit evidence.\n- Design a workflow that can be reviewed, tested, recovered, and handed to a team.\n\nPrerequisites\nComplete Module 1 and the preceding GitHub lessons. Use a disposable repository and placeholders.\n\nCore model\nlocal Git repository -> GitHub repository -> review/checks -> policy decision -> documented outcome\n\nDetailed theory\nGitHub features are collaboration and governance boundaries around Git. Treat repository settings, branch rules, workflow permissions, identities, secrets, artifacts, and public visibility as part of the system. A successful UI action or green check proves only the configured scope; verify ownership, inputs, output, and rollback evidence.\n\nStep-by-step workflow\n1. Confirm the repository owner, name, visibility, default branch, and authenticated identity.\n2. Read the current state and capture the relevant diff, issue, check, alert, or audit evidence.\n3. Make the smallest focused change with placeholders and least-privilege access.\n4. Validate locally or in an isolated test repository before opening a review.\n5. Review the pull request, checks, permissions, logs, and recovery path before merging or changing shared state.\n\nCommand example\n```bash\ngit status\ngit branch --show-current\ngh repo view OWNER/REPO\n# Review repository settings and checks before changing shared state\n```\n\nConfiguration example\n```ini\n[github]\n\towner = OWNER\n\trepository = REPO\n\tpolicy = review-before-mutate\n```\n\nExpected result\nYou should be able to explain which state changed, who could approve it, which check or policy supports it, and how to recover. The Academy does not connect to GitHub, execute commands, or modify repositories.\n\nTroubleshooting\nStart with `git remote -v`, `git status`, `gh auth status`, repository visibility, branch names, workflow permissions, and the exact API or UI response. Preserve evidence before changing remotes, deleting branches, rerunning workflows, or dismissing alerts.\n\nSecurity considerations\nNever expose access tokens, SSH private keys, recovery codes, production secrets, or personal data. Do not grant privileged secrets to untrusted pull-request code. Use protected branches, least privilege, reviewed action references, dependency updates, and a documented incident response path.\n\nPractice exercise\nCreate a fictional matrix builds & caching plan with a repository owner, focused issue, feature branch, pull request, required checks, reviewer decision, and recovery note. Record the evidence a teammate would need to reproduce the decision.\n\nCommon mistakes\n- Acting on the wrong repository, organization, branch, or account.\n- Treating a green check, approval, or successful command as proof of overall security.\n- Using broad workflow permissions or copying secrets into logs, issues, or commits.\n- Mutating shared state before recording the current configuration and recovery path.\n\nBest practices\nUse focused pull requests, CODEOWNERS where appropriate, protected default branches, reviewable workflow changes, immutable action references, scoped credentials, audit evidence, and explicit ownership for every automation path.\n\nSummary\nYou can now apply professional project to matrix builds & caching with visible evidence, safe permissions, and a documented recovery boundary.\n",
+  "content_file": "lessons/26-matrix-builds-caching-professional-project.json",
+  "content_mm": "Matrix Builds & Caching: Professional project ကို လေ့လာရာတွင် a portfolio-ready project that applies matrix builds & caching ကို GitHub repository၊ review၊ permission နှင့် security boundary များဖြင့် နားလည်ပါမည်။\n\nRepository owner၊ branch၊ check၊ credential နှင့် recovery evidence များကို စစ်ဆေးပြီးမှ shared state ကို ပြောင်းလဲပါ။ Platform သည် GitHub command များကို မ run ပါ။",
+  "course_id": "cdbf70b7-7ac6-4622-9e4d-3b0fc0e36a35",
+  "course_slug": "github",
+  "description": "a portfolio-ready project that applies matrix builds & caching",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "28e45fd5-be08-4c16-8112-b1a34b978401",
+  "module_id": "8ce1d8af-4048-47e1-918c-2cb79ed565dd",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review repository scope, evidence, permissions, security, and recovery.",
+    "id": "58b9f84b-4344-4500-a0b1-7b8f37b66bf0",
+    "questions": [
+      {
+        "explanation": "A professional GitHub workflow makes scope and recovery visible.",
+        "id": "01c8ea0e-4714-4e1d-ac5b-014241bf1773",
+        "options": [
+          "Repository scope, evidence, permissions, and recovery",
+          "Only the repository icon",
+          "A token pasted into a command"
+        ],
+        "position": 1,
+        "prompt": "What should be verified before applying professional project?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A check proves only the configured check scope; review and security controls still matter.",
+        "id": "e33ed55d-a020-444a-8441-6150534fe67c",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a green GitHub check proves that every security risk is resolved.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Scoped permissions and review reduce accidental and malicious impact.",
+        "id": "bea8806e-6b9a-4908-bd98-127c8ca294b2",
+        "options": [
+          "Least privilege and reviewed changes",
+          "Admin permissions for every workflow",
+          "Secrets in public issues"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects collaborative GitHub work?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Matrix Builds & Caching: Professional project knowledge check"
+  },
+  "slug": "26-matrix-builds-caching-professional-project",
+  "syntax_reference_ids": [],
+  "title": "Matrix Builds & Caching: Professional project",
+  "translation": {
+    "english_available": true,
+    "english_length": 3662,
+    "myanmar_available": true,
+    "myanmar_length": 379
+  }
+}

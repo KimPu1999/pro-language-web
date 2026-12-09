@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "@import \"tailwindcss\";\n\n.card {\n  @apply rounded-2xl border border-slate-700 bg-slate-900 p-6;\n}",
+      "description": "Safe Tailwind CSS v4 example; the Academy uses controlled previews and does not execute arbitrary scripts.",
+      "filename": "css",
+      "id": "f046ba25-d2e5-4f59-a37d-0960d04be449",
+      "language": "css",
+      "lesson_id": "79b00896-1652-4553-8611-7e89ff58516a",
+      "position": 1,
+      "title": "First Tailwind UI Workflow example"
+    },
+    {
+      "code": "Verify semantic structure, responsive widths, focus-visible, contrast, text scaling, dark mode, reduced motion, source scanning, and generated CSS size.",
+      "description": "Safe Tailwind verification checklist.",
+      "filename": "verification.txt",
+      "id": "7ce2e68d-0133-4adc-8c59-79edcf46797b",
+      "language": "text",
+      "lesson_id": "79b00896-1652-4553-8611-7e89ff58516a",
+      "position": 2,
+      "title": "First Tailwind UI Workflow verification"
+    }
+  ],
+  "content_en": "Introduction\nFirst Tailwind UI Workflow introduces preview, controlled rendering, build checks, and safe delivery using Tailwind CSS v4 and controlled UI composition.\n\nLearning objectives\n- Explain preview, controlled rendering, build checks, and safe delivery and its HTML/CSS rendering boundary.\n- Build a responsive, accessible interface with known utility classes.\n- Preview changes safely without executing untrusted scripts in the platform context.\n\nPrerequisites\nComplete Module 1 lesson 7 first.\n\nUI architecture diagram\nsemantic HTML -> Tailwind utilities/theme tokens -> controlled build -> responsive browser rendering\n\nDetailed theory\nA professional workflow uses a controlled Tailwind v4 build, stable source scanning, semantic markup, responsive preview, accessibility checks, and production CSS inspection. The Academy playground renders predefined templates and does not inject untrusted HTML or JavaScript into the privileged platform context.\n\nTailwind example (css; v4)\n@import \"tailwindcss\";\n\n.card {\n  @apply rounded-2xl border border-slate-700 bg-slate-900 p-6;\n}\n\nExpected visual result\nThe preview should preserve hierarchy, readable contrast, keyboard focus, content order, and mobile/tablet/desktop behavior. Exact fonts and browser rendering vary.\n\nStep-by-step implementation\n1. Start with semantic HTML and a mobile-first base layout.\n2. Add known Tailwind v4 utilities and CSS-first @theme tokens.\n3. Add responsive, state, dark-mode, and reduced-motion behavior deliberately.\n4. Preview at multiple widths and test keyboard, contrast, text scaling, and empty states.\n5. Keep class generation controlled, review build output, and remove disposable examples.\n\nInteractive visualizer\nUse the Tailwind playground, class explorer, responsive lab, Flex/Grid lab, theme builder, component builder, and guided lab. They use predefined or controlled previews and do not execute arbitrary scripts.\n\nCommon errors\n- Using Tailwind v3 config syntax as if it were v4 CSS-first syntax.\n- Constructing unbounded runtime class names that the source scanner cannot detect.\n- Styling only hover and ignoring keyboard focus or reduced motion.\n- Using color alone to communicate state or omitting semantic HTML.\n\nTroubleshooting\nCheck Tailwind version, source scanning paths, @import/@theme syntax, class spelling, responsive breakpoint, generated CSS, browser width, contrast, and the smallest reproducible component. Reset the controlled preview when state is unclear.\n\nBest practices\n- Prefer stable utilities, semantic components, CSS-first v4 tokens, mobile-first layouts, explicit variants, reusable APIs, accessible focus, and measured CSS output.\n- Label legacy v3 configuration during migration and do not mix versions accidentally.\n\nAccessibility considerations\nUse semantic elements, labels, logical reading order, visible focus-visible states, sufficient contrast, text alternatives, keyboard interaction, and prefers-reduced-motion handling. Tailwind classes do not provide automatic compliance.\n\nHands-on exercise\nBuild a small course card, preview mobile/tablet/desktop states, inspect generated class choices, and write a cleanup note.\n\nQuiz\nPlayground safety အတွက် ဘာကိုသုံးသင့်သနည်း?\nOptions: Controlled templates and isolated previews | Direct privileged innerHTML with scripts | Unbounded runtime class generation\nCorrect answer: Controlled templates and isolated previews\nExplanation: Controlled rendering prevents untrusted markup from reaching the platform context.\n\nMini project\nBuild a responsive course card with a semantic heading, accessible action, Tailwind v4 @theme token, light/dark states, focus-visible ring, and mobile/tablet/desktop preview.\n\nSummary\nYou can now reason about preview, controlled rendering, build checks, and safe delivery with responsive layout, design tokens, accessibility, version boundaries, and safe preview behavior.\n\nNext lesson\nNext: open the playground, class explorer, and responsive lab.\n\nMyanmar explanation\nProfessional Tailwind workflow တွင် controlled build၊ source scanning၊ semantic markup၊ responsive preview နှင့် accessibility check ပါဝင်သည်။\n",
+  "content_file": "lessons/01-first-tailwind-ui-workflow.json",
+  "content_mm": "First Tailwind UI Workflow\n\nProfessional Tailwind workflow တွင် controlled build၊ source scanning၊ semantic markup၊ responsive preview နှင့် accessibility check ပါဝင်သည်။\n\nလေ့ကျင့်ခန်း\nBuild a small course card, preview mobile/tablet/desktop states, inspect generated class choices, and write a cleanup note.",
+  "course_id": "995d88f8-391b-433b-bbc4-0b3213db7892",
+  "course_slug": "tailwind-css",
+  "description": "preview, controlled rendering, build checks, and safe delivery",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "79b00896-1652-4553-8611-7e89ff58516a",
+  "module_id": "7a4393a4-6201-4ca8-aa44-fd500dcaa2be",
+  "order_index": 8,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Tailwind v4 syntax, responsive behavior, accessibility, controlled classes, and preview safety before retrying.",
+    "id": "ab463ddd-7bbc-4f39-8207-12429fc96c4e",
+    "questions": [
+      {
+        "explanation": "Controlled rendering prevents untrusted markup from reaching the platform context.",
+        "id": "77b8b8cd-9a99-4b70-b4de-677465dfd8b5",
+        "options": [
+          "Controlled templates and isolated previews",
+          "Direct privileged innerHTML with scripts",
+          "Unbounded runtime class generation"
+        ],
+        "position": 1,
+        "prompt": "Playground safety အတွက် ဘာကိုသုံးသင့်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Keyboard users need visible focus and appropriate semantic interaction.",
+        "id": "2e35a20d-7fba-4c2c-bc5a-0099225795a7",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hover style alone is sufficient keyboard accessibility.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Untrusted markup and scripts must not reach the privileged application context.",
+        "id": "b0ed2a55-2a17-49d6-ab19-e8757d3a70d0",
+        "options": [
+          "A controlled isolated renderer",
+          "Privileged platform innerHTML with scripts",
+          "The production dashboard context"
+        ],
+        "position": 3,
+        "prompt": "Where should a student HTML/JS preview run?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "UI releases need reproducible, accessible, maintainable, and measured evidence.",
+        "id": "38e633db-3172-4f6b-a4a9-c8d694a340b0",
+        "options": [
+          "Responsive/accessibility checks, stable classes, reviewed tokens, tests, and generated CSS evidence",
+          "Only a hover screenshot",
+          "Unbounded runtime classes"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional Tailwind UI release?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "First Tailwind UI Workflow knowledge check"
+  },
+  "slug": "01-first-tailwind-ui-workflow",
+  "syntax_reference_ids": [],
+  "title": "First Tailwind UI Workflow",
+  "translation": {
+    "english_available": true,
+    "english_length": 4127,
+    "myanmar_available": true,
+    "myanmar_length": 308
+  }
+}

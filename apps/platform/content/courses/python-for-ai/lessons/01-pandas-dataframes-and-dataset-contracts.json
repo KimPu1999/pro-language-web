@@ -1,0 +1,112 @@
+{
+  "code_examples": [
+    {
+      "code": "import pandas as pd\ndf = pd.DataFrame({'hours': [2, 4, None], 'passed': [False, True, True]})\nprint(df.shape)\nprint(df.isna().sum())",
+      "description": "Safe synthetic-data AI example; the Academy does not execute arbitrary code or load untrusted artifacts.",
+      "filename": "python",
+      "id": "b2f368a8-22d3-4f05-b72f-5914882c0e9d",
+      "language": "python",
+      "lesson_id": "1fda25a8-4df8-4be8-a765-2ab87687eafc",
+      "position": 1,
+      "title": "Pandas DataFrames and Dataset Contracts example"
+    },
+    {
+      "code": "Verify provenance, input/output schema, evaluation context, privacy, safety, resource use, monitoring, and rollback.",
+      "description": "Safe AI verification checklist with synthetic data.",
+      "filename": "verification.txt",
+      "id": "4fa36b2a-68b9-46f8-8875-ffd67c2ccc98",
+      "language": "text",
+      "lesson_id": "1fda25a8-4df8-4be8-a765-2ab87687eafc",
+      "position": 2,
+      "title": "Pandas DataFrames and Dataset Contracts verification"
+    }
+  ],
+  "content_en": "Introduction\nPandas DataFrames and Dataset Contracts introduces columns, missing values, duplicates, provenance, and inspection in a reproducible, responsible AI workflow.\n\nLearning objectives\n- Explain columns, missing values, duplicates, provenance, and inspection and its role in an AI pipeline.\n- Use explicit data, code, evaluation, and deployment boundaries.\n- Identify leakage, privacy, safety, and reproducibility risks.\n\nPrerequisites\nComplete Module 1 lesson 4 first.\n\nAI architecture diagram\nproblem -> dataset contract -> features/labels -> train -> evaluate -> deploy -> monitor -> review\n\nDetailed theory\nA DataFrame is useful for labeled tabular data, but the important work is defining a dataset contract: row meaning, feature types, target, collection time, missingness, license, and intended use. Inspect before modeling.\n\nPython AI example (python)\nimport pandas as pd\ndf = pd.DataFrame({'hours': [2, 4, None], 'passed': [False, True, True]})\nprint(df.shape)\nprint(df.isna().sum())\n\nMathematical intuition\nAI systems optimize an objective using evidence. A metric is a summary of chosen outcomes, not a guarantee of truth. State the target, assumptions, scale, split, and uncertainty before comparing results.\n\nExpected output\nExact output depends on Python and library versions. Verify shapes, dtypes, metrics, random seeds, and dataset assumptions rather than copying an unexplained number.\n\nStep-by-step implementation\n1. Define a measurable problem and intended use.\n2. Document data source, license, feature/label contract, and missingness.\n3. Build a small deterministic transformation or baseline.\n4. Split data before fitting choices that could leak information.\n5. Evaluate with task-appropriate metrics and document limitations.\n6. Plan monitoring, human review, privacy, and rollback before deployment.\n\nArchitecture explanation\nPython code -> NumPy/Pandas transformation -> model -> evaluation -> FastAPI inference boundary -> monitored service\n\nCommon errors\n- Training on future information or tuning on the final test set.\n- Reporting accuracy without class balance or error cost.\n- Loading private data or model artifacts without authorization.\n- Treating a high score as proof of fairness, safety, or generalization.\n\nTroubleshooting\nCheck Python/package versions, array shapes, dtypes, missing values, split sizes, random seeds, warnings, and the smallest reproducible example. Preserve the dataset and metric context before changing code.\n\nBest practices\n- Use synthetic or approved data, pinned dependencies, deterministic seeds, dataset cards, baseline comparisons, subgroup analysis, and reproducible tests.\n- Keep credentials server-side; use bounded inference, rate limits, content safeguards, and rollback.\n- Report uncertainty, limitations, and intended use next to model results.\n\nAI safety considerations\nThe Academy playground displays safe examples and deterministic simulations. It does not execute arbitrary Python, load untrusted model artifacts, expose private data, or require paid API credentials. Protect prompts, outputs, embeddings, and user data.\n\nHands-on exercise\nProfile a synthetic DataFrame and decide whether missing values should be removed, imputed, or reported.\n\nQuiz\nModeling မလုပ်မီ DataFrame တွင် ဘာ inspect လုပ်သင့်သနည်း?\nOptions: Shape, dtypes, missingness, and duplicates | Only the first row | A secret\nCorrect answer: Shape, dtypes, missingness, and duplicates\nExplanation: Inspection reveals data quality and contract problems.\n\nMini project\nBuild a reproducible synthetic-data baseline with a dataset contract, train/test split, metric table, model card, error analysis, safety review, and rollback plan.\n\nSummary\nYou can now reason about columns, missing values, duplicates, provenance, and inspection using data, model, evaluation, safety, and operations boundaries.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nPandas DataFrame မသုံးမီ row meaning၊ feature type၊ target၊ missingness၊ license နှင့် intended use ကို dataset contract အဖြစ်သတ်မှတ်ပါ။\n\n\n## Detailed theory\nA DataFrame is useful for labeled tabular data, but the important work is defining a dataset contract: row meaning, feature types, target, collection time, missingness, license, and intended use. Inspect before modeling.\n\n## Core concepts\nThe input contract, reproducible transformation, evaluation evidence, and responsible-use boundary are the core concepts for this lesson.\n\n## Syntax and usage\n```python\nimport pandas as pd\ndf = pd.DataFrame({'hours': [2, 4, None], 'passed': [False, True, True]})\nprint(df.shape)\nprint(df.isna().sum())\n```\n\n## Expected output\nInspect the command output and verify the stated shape, type, workflow step, or environment result. Exact values can vary by Python and package version.\n\n## Line-by-line explanation\nRead imports and declarations first, trace the input through the transformation or workflow boundary, and compare the returned result with the expectation. Change one value at a time and rerun the focused check.\n\n## Common mistakes\n- Fitting transformations on evaluation data or treating a score as proof of safety.\n- Ignoring types, shapes, missingness, package versions, or access control.\n- Loading untrusted artifacts or placing private records and credentials in notebooks or logs.\n\n## Best practices\n- Use typed functions, explicit data contracts, deterministic seeds, baselines, tests, and model cards.\n- Report limitations, uncertainty, subgroup behavior, privacy, fairness, and rollback criteria.\n\n## Practical exercises\nProfile a synthetic DataFrame and decide whether missing values should be removed, imputed, or reported.\n\n## Homework\nCreate an experiment note with data source, setup versions, expected and observed behavior, evidence, safety boundary, and one limitation.\n\n## Related references\n- Python documentation: https://docs.python.org/3/\n- scikit-learn User Guide: https://scikit-learn.org/stable/user_guide.html\n- PyTorch documentation: https://pytorch.org/docs/stable/\n\n## Key takeaways\nAI results are evidence for a bounded question; reliable work keeps data, evaluation, privacy, and deployment boundaries explicit.\n",
+  "content_file": "lessons/01-pandas-dataframes-and-dataset-contracts.json",
+  "content_mm": "Pandas DataFrames and Dataset Contracts\n\nPandas DataFrame မသုံးမီ row meaning၊ feature type၊ target၊ missingness၊ license နှင့် intended use ကို dataset contract အဖြစ်သတ်မှတ်ပါ။\n\nလေ့ကျင့်ခန်း\nProfile a synthetic DataFrame and decide whether missing values should be removed, imputed, or reported.\n\n## အသေးစိတ်သီအိုရီ\nPandas DataFrame မသုံးမီ row meaning၊ feature type၊ target၊ missingness၊ license နှင့် intended use ကို dataset contract အဖြစ်သတ်မှတ်ပါ။\n\n## လက်တွေ့လေ့ကျင့်ခန်း\nProfile a synthetic DataFrame and decide whether missing values should be removed, imputed, or reported.\n\n## အိမ်စာ\nData source၊ setup version၊ expected/observed result၊ evidence၊ safety boundary နှင့် limitation ပါသော experiment note တစ်စောင်ရေးပါ။\n\n## ဆက်စပ်ရည်ညွှန်းချက်\nPython၊ scikit-learn နှင့် PyTorch documentation ကို project version နှင့် ကိုက်ညီအောင် ဖတ်ပါ။\n",
+  "course_id": "49719af9-d8d6-4dbc-afbf-eafcc6b3a762",
+  "course_slug": "python-for-ai",
+  "description": "columns, missing values, duplicates, provenance, and inspection",
+  "duration_minutes": 55,
+  "exercises": [
+    {
+      "description_en": "Use synthetic or approved data to practice Profile a synthetic DataFrame and decide whether missing values should be removed, imputed, or reported.. Record setup, expected behavior, observed result, evaluation evidence, and one limitation. Do not upload private data.",
+      "description_mm": "Synthetic သို့မဟုတ် approved data ဖြင့် Pandas DataFrame မသုံးမီ row meaning၊ feature type၊ target၊ missingness၊ license နှင့် intended use ကို dataset contract အဖြစ်သတ်မှတ်ပါ။ ကို isolated Python AI project ထဲတွင် လက်တွေ့လေ့ကျင့်ပါ။ ကို လေ့ကျင့်ပါ။ Setup၊ expected/observed result၊ evidence နှင့် limitation ကို မှတ်တမ်းတင်ပါ။ Private data မတင်ပါနှင့်။",
+      "difficulty": "intermediate",
+      "id": "687f6284-1dea-4e2b-a184-8bb84b7350e7",
+      "language": "python",
+      "lesson_id": "1fda25a8-4df8-4be8-a765-2ab87687eafc",
+      "slug": "python-ai-01-pandas-dataframes-and-dataset-contracts-practice",
+      "starter_code": "# Work in an isolated local environment.\n",
+      "tests": [],
+      "title": "Pandas DataFrames and Dataset Contracts practice"
+    }
+  ],
+  "id": "1fda25a8-4df8-4be8-a765-2ab87687eafc",
+  "module_id": "f30bd97c-8cfe-4de0-a608-ba24eb603cfc",
+  "order_index": 5,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review data contracts, evaluation evidence, reproducibility, privacy, and safety before retrying.",
+    "id": "dfb168e9-6c3b-40d5-8e8b-c823be02ed1c",
+    "questions": [
+      {
+        "explanation": "Inspection reveals data quality and contract problems.",
+        "id": "281a0027-be9e-49b5-8b57-1ec7c1477feb",
+        "options": [
+          "Shape, dtypes, missingness, and duplicates",
+          "Only the first row",
+          "A secret"
+        ],
+        "position": 1,
+        "prompt": "Modeling မလုပ်မီ DataFrame တွင် ဘာ inspect လုပ်သင့်သနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Examples are displayed as safe content and simulations.",
+        "id": "4ca05ad7-d199-462d-912b-dc6e833c3a0a",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes arbitrary student Python or loads untrusted model artifacts.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Reliable evaluation needs separation, provenance, and context.",
+        "id": "c58ee526-aba1-4319-a110-2df32f2664b4",
+        "options": [
+          "Hold out evaluation data and document provenance and limitations",
+          "Tune on the final test repeatedly",
+          "Use private records without authorization"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves ML evidence quality?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A useful AI result needs reproducible context, safety boundaries, and operational evidence.",
+        "id": "8c065730-ce1c-44ff-9111-2604d4be468d",
+        "options": [
+          "Metric context, provenance, limitations, privacy, and rollback evidence",
+          "Only a copied score",
+          "An exposed secret"
+        ],
+        "position": 4,
+        "prompt": "Which evidence should accompany a responsible Python AI result?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Pandas DataFrames and Dataset Contracts knowledge check"
+  },
+  "slug": "01-pandas-dataframes-and-dataset-contracts",
+  "syntax_reference_ids": [],
+  "title": "Pandas DataFrames and Dataset Contracts",
+  "translation": {
+    "english_available": true,
+    "english_length": 6168,
+    "myanmar_available": true,
+    "myanmar_length": 847
+  }
+}

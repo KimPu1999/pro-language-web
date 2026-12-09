@@ -1,0 +1,109 @@
+{
+  "code_examples": [
+    {
+      "code": "<script src=\"/vendor/jquery-4.x.min.js\"></script>\n<script src=\"app.js\"></script>",
+      "description": "Beginner explanation: start with one selector and one visible result. The ready handler runs after the document can be queried; text() inserts a value as text instead of interpreting it as HTML. Expected result: the selected element changes safely. Practice: alter the selector and test an empty collection.",
+      "filename": "app.js",
+      "id": "63dc899d-16e6-4465-bf6c-f19ce7057ae3",
+      "language": "jquery",
+      "lesson_id": "97b8f3cf-4ac5-4d93-8b73-0b38b0ab6d44",
+      "position": 1,
+      "title": "Environment Setup and Version Compatibility — Beginner"
+    },
+    {
+      "code": "$(function () {\n  const $root = $(\"[data-course-root]\");\n  $root.on(\"click.jqueryCourse\", \"[data-action='toggle']\", function () {\n    $(this).closest(\"[data-course-root]\").toggleClass(\"is-open\");\n  });\n});",
+      "description": "Intermediate explanation: use a stable data boundary, a small traversal, and a namespaced handler. This keeps dynamic UI behavior testable and makes cleanup explicit. Expected result: repeated initialization does not duplicate events. Practice: add keyboard support and an empty state.",
+      "filename": "practice.js",
+      "id": "e26f160e-eae7-4d56-a803-1989c36e4ed1",
+      "language": "jquery",
+      "lesson_id": "97b8f3cf-4ac5-4d93-8b73-0b38b0ab6d44",
+      "position": 2,
+      "title": "Environment Setup and Version Compatibility — Intermediate"
+    },
+    {
+      "code": "$(function () {\n  const $root = $(\"[data-course-root]\");\n  $root.off(\"click.jqueryCourse\").on(\"click.jqueryCourse\", \"[data-action='load']\", function () {\n    const $status = $root.find(\"[data-status]\").text(\"Loading…\");\n    $.ajax({ url: \"/api/courses\", method: \"GET\" })\n      .done(function (data) { $status.text(\"Loaded \" + (data.items || []).length + \" courses\"); })\n      .fail(function () { $status.text(\"Unable to load courses\"); });\n  });\n});",
+      "description": "Advanced explanation: compose the jQuery behavior with loading, success, failure, accessibility, security, and cleanup states. Validate response data, render untrusted values with text(), and protect state-changing requests server-side. Expected result: predictable behavior under slow, empty, and failed requests. Practice: add a reduced-motion branch and an automated browser test.",
+      "filename": "advanced.js",
+      "id": "11e0a081-7ede-4cd7-a683-05aee43764e7",
+      "language": "jquery",
+      "lesson_id": "97b8f3cf-4ac5-4d93-8b73-0b38b0ab6d44",
+      "position": 3,
+      "title": "Environment Setup and Version Compatibility — Advanced"
+    }
+  ],
+  "content_en": "Introduction\nEnvironment Setup and Version Compatibility introduces local files, browser tools, and pinned library versions with modern jQuery 4.x syntax and a compatibility note for maintained jQuery 3.x applications.\n\nLearning objectives\n- Explain local files, browser tools, and pinned library versions and identify the browser boundary involved.\n- Read and write jQuery with safe text handling, accessible state, and predictable cleanup.\n- Compare the jQuery approach with the underlying browser API when choosing an implementation.\n\nPrerequisites\nBasic HTML, CSS, and JavaScript; JavaScript Programming is recommended.\n\nDetailed theory\nA learning project should pin a reviewed jQuery build rather than depending on an unknown CDN response. Keep the library version in project documentation, verify the checksum or package lock, and test the browser support matrix. jQuery 3.x syntax is often familiar, but migration warnings and deprecated APIs must be reviewed.\n\njQuery syntax\n<script src=\"jquery.min.js\"></script>\n\nHTML/CSS/JavaScript example\n```javascript\n<script src=\"/vendor/jquery-4.x.min.js\"></script>\n<script src=\"app.js\"></script>\n```\n\nExpected result\nThe example updates only the intended element or reports the documented local state. Use a real browser page with the pinned, reviewed jQuery version to observe the interaction.\n\nLive preview\nHosted arbitrary JavaScript execution is disabled until an isolated preview is configured and verified. Copy the example into a local test page using a pinned jQuery build; never load unknown scripts or put secrets in browser code.\n\nLine-by-line explanation\nThe selector identifies a small DOM boundary. The jQuery method performs one focused operation, and the event or callback controls when it runs. Read the DOM state after each line and verify the result with browser developer tools.\n\nVanilla JavaScript comparison\nThe equivalent browser API may use querySelector, addEventListener, classList, textContent, fetch, or closest. jQuery is useful in existing applications and WordPress themes; choose native APIs for new code when they provide the same clarity without adding a dependency.\n\nCommon mistakes\n- Running initialization before the document exists.\n- Using html() with untrusted input instead of text().\n- Binding the same handler repeatedly after partial page updates.\n- Relying on fragile selectors or ignoring empty collections.\n- Treating jQuery 3.x compatibility as automatic without migration testing.\n\nSecurity considerations\nValidate server responses, use text() for untrusted strings, protect state-changing requests with server-side CSRF controls, avoid secrets in browser code, and keep preview execution out of the parent application.\n\nBest practices\nPin and audit the jQuery version, use namespaced handlers, support keyboard interaction, honor prefers-reduced-motion, handle AJAX failures, clean up handlers, and document browser compatibility.\n\nPractice exercises\n- Easy: reproduce the example and change one selector.\n- Medium: add an empty-state message and keyboard support.\n- Challenge: implement the same behavior with a native browser API and compare trade-offs.\nHints: identify the DOM boundary, input trust level, event lifecycle, and failure state before coding.\nGuided solution: start with one element, test missing elements, then add repeated and keyboard interactions.\n\nQuiz\n1. Which method is safer for untrusted text? text().\n2. True or false: jQuery should be loaded from an unknown unpinned URL. False.\n3. What should AJAX code handle? Success, failure, timeout, and loading states.\n4. Why compare vanilla APIs? To choose the smallest clear dependency for the project.\n\nSummary\nYou can now explain local files, browser tools, and pinned library versions, apply safe jQuery patterns, and compare them with native browser APIs.\n\nNext lesson\nContinue to the next lesson.\n",
+  "content_file": "lessons/01-environment-setup-and-version-compatibility.json",
+  "content_mm": "Environment Setup and Version Compatibility ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nProject တွင် jQuery version ကို pin လုပ်ပြီး browser compatibility နှင့် migration notes များကို မှတ်တမ်းတင်ပါ။",
+  "course_id": "7c55cbc9-0b91-4804-b6df-3ecb545baca6",
+  "course_slug": "jquery",
+  "description": "A learning project should pin a reviewed jQuery build rather than depending on an unknown CDN response. Keep the library version in project documentation, verify the checksum or package lock, and test the browser support matrix. jQuery 3.x syntax is often familiar, but migration warnings and deprecated APIs must be reviewed.",
+  "duration_minutes": 35,
+  "exercises": [],
+  "id": "97b8f3cf-4ac5-4d93-8b73-0b38b0ab6d44",
+  "module_id": "8d9557a4-e807-457e-94a1-776f983554b2",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanation and retry after studying missed concepts.",
+    "id": "03094fa3-b5be-4f3e-b30d-7ffc109f4507",
+    "questions": [
+      {
+        "explanation": "Small boundaries are easier to test, clean up, and make accessible.",
+        "id": "829fe40c-60c8-43af-bad2-d033ed91125f",
+        "options": [
+          "Small selectors and explicit states",
+          "Global handlers everywhere",
+          "Unknown library versions"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports Environment Setup and Version Compatibility?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "text() does not interpret the value as HTML markup.",
+        "id": "31a532ae-7a70-4d6d-b88c-061726d6dbdb",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: text() is preferred for untrusted user text.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Network and server failures are normal application states.",
+        "id": "74940ff9-9eb4-41d5-ab08-e840b3811d19",
+        "options": [
+          "Success and failure states",
+          "Only success",
+          "Passwords in browser source"
+        ],
+        "position": 3,
+        "prompt": "What must AJAX code handle?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Pinning makes behavior and security reviewable.",
+        "id": "81c77d6d-3d4b-4491-bbb0-38a295a23cc4",
+        "options": [
+          "The jQuery version and dependencies",
+          "Any URL without a checksum",
+          "Nothing"
+        ],
+        "position": 4,
+        "prompt": "What should be pinned and reviewed?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Environment Setup and Version Compatibility knowledge check"
+  },
+  "slug": "01-environment-setup-and-version-compatibility",
+  "syntax_reference_ids": [],
+  "title": "Environment Setup and Version Compatibility",
+  "translation": {
+    "english_available": true,
+    "english_length": 3870,
+    "myanmar_available": true,
+    "myanmar_length": 201
+  }
+}

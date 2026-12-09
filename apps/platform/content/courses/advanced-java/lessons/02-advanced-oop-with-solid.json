@@ -1,0 +1,104 @@
+{
+  "code_examples": [
+    {
+      "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"advanced-oop-with-solid boundary ready\");\n    }\n}",
+      "description": "Read-only source viewer. Hosted execution is disabled until an isolated, verified enterprise Java runner is configured.",
+      "filename": "Main.java",
+      "id": "2be5bf1c-3979-4ad1-a3d0-838ee05dc3e0",
+      "language": "java",
+      "lesson_id": "2a8f3aed-9f2c-45c7-9890-7dc14003a898",
+      "position": 1,
+      "title": "Advanced OOP with SOLID example"
+    }
+  ],
+  "content_en": "Introduction\nAdvanced OOP Fundamentals is a professional OOP lesson about encapsulation, immutability, value equality, and domain invariants. The running education-management domain is intentionally plain Java: framework annotations are not a substitute for object boundaries, invariants, or tests.\n\nPrerequisites\nModule 01 enterprise boundaries, Java classes, interfaces, exceptions, collections, HTTP, and Git.\n\nLearning objectives\n- A Student and Course model must reject invalid identity, protect enrollment state, and make equality safe for collections.\n- Protect state with explicit contracts and constructor validation.\n- Choose inheritance, composition, interfaces, or a pattern from the problem rather than fashion.\n- Explain the tradeoff with a test and a small architecture note.\n\nDetailed theory\nEncapsulation, immutability, value equality, and domain invariants begins with an object that owns a meaningful decision. Encapsulation hides representation and exposes valid operations. Immutability narrows the number of states a program can occupy. Equality must represent domain identity or value semantics deliberately; a mutable object must not change its hash while stored in a set or map. Cohesion keeps related behavior together, while low coupling keeps change local.\n\nJava concepts and syntax\nUse `private` state, `final` fields, validating constructors, records for small immutable values, interfaces for contracts, `extends` only for a genuine substitutable relationship, and composition when behavior varies independently. `equals()` and `hashCode()` must agree. A sealed hierarchy documents permitted variants; it does not make an unsafe model safe automatically.\n\nArchitecture and design tradeoffs\nThe module project separates domain model, policy ports, application services, and infrastructure adapters. Inheritance can share a stable invariant and enable substitution, but it also couples lifecycle and protected state. Composition adds collaborators and wiring, but makes variation and tests explicit. Patterns are useful only when they reduce a demonstrated change cost; unnecessary abstractions are a maintenance liability.\n\nFive substantial examples\nExample 1: Encapsulated Student\n```java\npublic final class Example01 {\n  static final class Student {\n    private final String id; private final java.util.Set<String> courses = new java.util.HashSet<>();\n    Student(String id) { if (id == null || id.isBlank()) throw new IllegalArgumentException(\"id\"); this.id = id; }\n    void enroll(String course) { if (course == null || course.isBlank()) throw new IllegalArgumentException(\"course\"); courses.add(course); }\n    java.util.Set<String> courses() { return java.util.Set.copyOf(courses); }\n  }\n  public static void main(String[] args) { var s = new Student(\"s-1\"); s.enroll(\"oop\"); System.out.println(s.courses()); }\n}\n```\nExpected output: `[oop]`\nWhy it matters: The example demonstrates encapsulation, immutability, value equality, and domain invariants through a visible, testable decision.\n\nExample 2: Immutable Course Value\n```java\npublic final class Example02 {\n  record CourseCode(String value) { CourseCode { if (value == null || value.isBlank()) throw new IllegalArgumentException(\"code\"); } }\n  public static void main(String[] args) { System.out.println(new CourseCode(\"JAVA-OOP\").value()); }\n}\n```\nExpected output: `JAVA-OOP`\nWhy it matters: The example demonstrates encapsulation, immutability, value equality, and domain invariants through a visible, testable decision.\n\nExample 3: Enrollment Invariants\n```java\npublic final class Example03 {\n  static final class Enrollment { boolean active; void confirm() { if (active) throw new IllegalStateException(\"already active\"); active = true; } }\n  public static void main(String[] args) { var e = new Enrollment(); e.confirm(); System.out.println(e.active); }\n}\n```\nExpected output: `true`\nWhy it matters: The example demonstrates encapsulation, immutability, value equality, and domain invariants through a visible, testable decision.\n\nExample 4: Object Equality\n```java\npublic final class Example04 {\n  record StudentId(String value) {}\n  public static void main(String[] args) { System.out.println(new StudentId(\"s-1\").equals(new StudentId(\"s-1\"))); }\n}\n```\nExpected output: `true`\nWhy it matters: The example demonstrates encapsulation, immutability, value equality, and domain invariants through a visible, testable decision.\n\nExample 5: Refactor Mutable Domain Code\n```java\npublic final class Example05 {\n  record StudentSummary(String id, String name) {}\n  public static void main(String[] args) { System.out.println(new StudentSummary(\"s-1\", \"Aye\")); }\n}\n```\nExpected output: `StudentSummary[id=s-1, name=Aye]`\nWhy it matters: The example demonstrates encapsulation, immutability, value equality, and domain invariants through a visible, testable decision.\n\nComplete source files\nEach example above is a complete Java source file. Compile a file whose filename matches its public class, or copy the selected class into `src/main/java` in the capstone. The examples intentionally use Java 17-compatible syntax, which is also valid for the course Java 25 toolchain.\n\nLine-by-line walkthrough\nRead the type declaration first, then its invariant-bearing fields, constructor or factory, public operation, and caller. Identify the state that cannot be changed from outside. For polymorphism, follow the declared interface to the runtime implementation. For a pattern, identify the variation point and the test that proves it. Finally, trace the expected output back to the exact state transition.\n\nCommon mistakes\n- Public mutable fields that let callers bypass validation.\n- `equals()` based on mutable fields or `hashCode()` omitted from a value type.\n- Inheritance used only to reuse code, even when the subtype is not substitutable.\n- A god class that validates, persists, prices, emails, and logs in one method.\n- A pattern introduced before a real variation or test seam exists.\n- Domain objects importing HTTP, SQL, or framework types.\n\nDesign tradeoffs\nPrefer a record for a small immutable value, a class for controlled lifecycle and invariants, an interface for a stable capability, composition for independently changing behavior, and inheritance for a carefully documented is-a contract. Keep error types meaningful: invalid input is different from a repository outage. Keep object identity separate from display labels.\n\nBest practices\nUse constructor injection, defensive copies, `Set.copyOf`/`List.copyOf`, focused interfaces, deterministic clocks/IDs in tests, package-private implementation details, explicit failure types, and tests that assert behavior rather than private method calls.\n\nExercises\n1. Implement the five examples and add invalid-input tests.\n2. Change the domain model so callers cannot mutate enrollment state directly.\n3. Add a second policy or implementation without editing the stable application service.\n4. Write a short decision record explaining inheritance versus composition for this lesson.\n\nHomework\nExtend the Enterprise Student Enrollment project with the lesson’s design principle. Include a class diagram, invariants, one rejected operation, one successful operation, an observed output, and a test explaining the chosen abstraction.\n\nKnowledge quiz\nThe private lesson assessment contains code-output analysis, architecture choices, failure cases, and refactoring decisions. Answer from the behavior shown in the examples; do not rely on memorized pattern names.\n\nProject connection\nThis lesson contributes the corresponding domain/application slice to Enterprise Student Enrollment and Tuition Pricing Engine. The project remains plain Java with Maven, no Spring Boot dependency, and a draft-only publication state.\n\nFurther learning\nCompare the Java Language Specification sections for classes, interfaces, records, sealed types, and `Object.equals`; then review the project tests and change one invariant without changing the public API.\n\nSummary\nProfessional OOP is the disciplined placement of state, behavior, contracts, and change boundaries. The measure of a design is whether a new rule can be tested and added without breaking existing invariants.\n\nNext lesson\nInheritance and Polymorphism\n",
+  "content_file": "lessons/02-advanced-oop-with-solid.json",
+  "content_mm": "မိတ်ဆက်\nAdvanced OOP Fundamentals တွင် encapsulation, immutability, value equality, and domain invariants ကို education-management domain နှင့် ဆက်စပ်၍ professional OOP အဖြစ် လေ့လာမည်။ ဒီ module သည် plain Java ဖြင့် domain boundary၊ invariant၊ test နှင့် design tradeoff ကို အဓိကထားပြီး framework annotation ကို အားမကိုးပါ။\n\nလိုအပ်သောအခြေခံ\nModule 01 enterprise boundaries, Java classes, interfaces, exceptions, collections, HTTP, and Git.\n\nလေ့လာပြီးနောက်\n- A Student and Course model must reject invalid identity, protect enrollment state, and make equality safe for collections.\n- State ကို explicit contract နှင့် constructor validation ဖြင့် ကာကွယ်နိုင်မည်။\n- Problem အပေါ်မူတည်၍ inheritance၊ composition၊ interface သို့မဟုတ် pattern ကို ရွေးနိုင်မည်။\n- Tradeoff ကို test နှင့် architecture note ဖြင့် ရှင်းပြနိုင်မည်။\n\nအသေးစိတ်သီအိုရီ\nEncapsulation၊ immutability၊ equality နှင့် domain invariant များကို အသုံးချပြီး Student နှင့် Course object များကို လုံခြုံစွာ ဒီဇိုင်းလုပ်နည်း။ Encapsulation သည် representation ကို ဖုံးကွယ်ပြီး valid operation ကိုသာ ဖော်ပြသည်။ Immutability သည် program state အရေအတွက်ကို လျှော့ချပေးသည်။ Equality သည် domain identity သို့မဟုတ် value semantics ကို ရည်ရွယ်ချက်ရှိရှိ ဖော်ပြရမည်။ Mutable object ကို Set/Map ထဲထည့်ပြီးနောက် hash ပြောင်းလဲခြင်းကို ရှောင်ပါ။ Cohesion က ဆက်စပ်သော behavior ကို အတူထားပြီး coupling လျှော့ချခြင်းက ပြောင်းလဲမှုကို နယ်ပယ်တစ်ခုအတွင်း ထိန်းထားသည်။\n\nJava concept နှင့် syntax\n`private` state၊ `final` field၊ validating constructor၊ immutable value အတွက် record၊ contract အတွက် interface ကို သုံးပါ။ Genuine substitutable relationship မရှိလျှင် `extends` မသုံးဘဲ composition ကို စဉ်းစားပါ။ `equals()` နှင့် `hashCode()` သည် အမြဲတူညီသော equality rule ကို လိုက်နာရမည်။ Sealed hierarchy သည် variant များကို မှတ်တမ်းတင်ပေးသော်လည်း unsafe model ကို အလိုအလျောက် မပြင်ပေးပါ။\n\nArchitecture နှင့် tradeoff\nModule project တွင် domain model၊ policy port၊ application service နှင့် infrastructure adapter ကို ခွဲထားသည်။ Inheritance သည် stable invariant နှင့် substitution အတွက် သင့်တော်နိုင်သော်လည်း lifecycle နှင့် protected state ကို ချိတ်ဆက်စေသည်။ Composition သည် wiring ပိုလိုနိုင်သော်လည်း variation နှင့် test ကို ရှင်းလင်းစေသည်။ Pattern ကို real change cost မရှိဘဲ မထည့်ပါနှင့်။\n\nလက်တွေ့ examples\nExample 1: Encapsulated Student\nSource code ကို Java file အဖြစ် run လုပ်ပြီး expected output `[oop]` နှင့် နှိုင်းယှဉ်ပါ။ Encapsulation၊ immutability၊ equality နှင့် domain invariant များကို အသုံးချပြီး Student နှင့် Course object များကို လုံခြုံစွာ ဒီဇိုင်းလုပ်နည်း။\n\nExample 2: Immutable Course Value\nSource code ကို Java file အဖြစ် run လုပ်ပြီး expected output `JAVA-OOP` နှင့် နှိုင်းယှဉ်ပါ။ Encapsulation၊ immutability၊ equality နှင့် domain invariant များကို အသုံးချပြီး Student နှင့် Course object များကို လုံခြုံစွာ ဒီဇိုင်းလုပ်နည်း။\n\nExample 3: Enrollment Invariants\nSource code ကို Java file အဖြစ် run လုပ်ပြီး expected output `true` နှင့် နှိုင်းယှဉ်ပါ။ Encapsulation၊ immutability၊ equality နှင့် domain invariant များကို အသုံးချပြီး Student နှင့် Course object များကို လုံခြုံစွာ ဒီဇိုင်းလုပ်နည်း။\n\nExample 4: Object Equality\nSource code ကို Java file အဖြစ် run လုပ်ပြီး expected output `true` နှင့် နှိုင်းယှဉ်ပါ။ Encapsulation၊ immutability၊ equality နှင့် domain invariant များကို အသုံးချပြီး Student နှင့် Course object များကို လုံခြုံစွာ ဒီဇိုင်းလုပ်နည်း။\n\nExample 5: Refactor Mutable Domain Code\nSource code ကို Java file အဖြစ် run လုပ်ပြီး expected output `StudentSummary[id=s-1, name=Aye]` နှင့် နှိုင်းယှဉ်ပါ။ Encapsulation၊ immutability၊ equality နှင့် domain invariant များကို အသုံးချပြီး Student နှင့် Course object များကို လုံခြုံစွာ ဒီဇိုင်းလုပ်နည်း။\n\nCode walkthrough\nType declaration၊ invariant field၊ constructor/factory၊ public operation နှင့် caller ကို အစဉ်လိုက် ဖတ်ပါ။ ဘယ် state ကို အပြင်က တိုက်ရိုက်မပြောင်းနိုင်သည်ကို စစ်ပါ။ Polymorphism တွင် declared interface မှ runtime implementation သို့ လိုက်ပါ။ Pattern တွင် variation point နှင့် သက်သေပြမည့် test ကို ရှာပါ။ Output သည် ဘယ် state transition ကြောင့် ဖြစ်သည်ကို ပြန်စစ်ပါ။\n\nအဖြစ်များသောအမှားများ\nPublic mutable field ဖြင့် validation ကို ကျော်ခြင်း၊ mutable field ဖြင့် `equals()` ရေးခြင်း၊ code reuse အတွက်သာ inheritance သုံးခြင်း၊ validate/persist/price/email/log အားလုံးကို god class တစ်ခုထဲ ထည့်ခြင်း၊ test seam မရှိဘဲ pattern ထည့်ခြင်းနှင့် domain object ထဲ HTTP/SQL/framework type ထည့်ခြင်းတို့ကို ရှောင်ပါ။\n\nDesign tradeoff နှင့် best practices\nSmall immutable value အတွက် record၊ lifecycle/invariant အတွက် class၊ stable capability အတွက် interface၊ independently changing behavior အတွက် composition၊ သေချာမှတ်တမ်းတင်ထားသော is-a contract အတွက် inheritance ကို ရွေးပါ။ Constructor injection၊ defensive copy၊ `Set.copyOf`/`List.copyOf`၊ focused interface၊ deterministic test input၊ explicit failure type နှင့် behavior-based test များကို အသုံးပြုပါ။\n\nExercises နှင့် homework\nExamples ငါးခုကို implement လုပ်ပြီး invalid-input test ထည့်ပါ။ Enrollment state ကို အပြင်က မပြောင်းနိုင်အောင် ပြင်ပါ။ Stable application service မပြင်ဘဲ policy implementation အသစ်ထည့်ပါ။ Inheritance နှင့် composition ရွေးချယ်မှုကို decision record ရေးပါ။ Project ထဲတွင် class diagram၊ invariant၊ rejected operation၊ successful operation၊ observed output နှင့် test explanation ထည့်ပါ။\n\nQuiz၊ project connection နှင့် further learning\nPrivate lesson assessment တွင် code output၊ architecture choice၊ failure case နှင့် refactoring decision များ ပါသည်။ ဒီ lesson သည် Enterprise Student Enrollment and Tuition Pricing Engine ၏ သက်ဆိုင်ရာ domain/application slice ဖြစ်ပြီး Spring Boot မလိုပါ။ Java Language Specification မှ class၊ interface၊ record၊ sealed type နှင့် `Object.equals` ကို ဖတ်ပြီး project test တစ်ခုကို public API မပြောင်းဘဲ ပြင်ဆင်ပါ။\n\nအနှစ်ချုပ်\nProfessional OOP ဆိုသည်မှာ state၊ behavior၊ contract နှင့် change boundary များကို သင့်တော်ရာနေရာတွင် ထားရှိခြင်းဖြစ်သည်။ Rule အသစ်ကို test လုပ်ပြီး existing invariant မပျက်ဘဲ ထည့်နိုင်ခြင်းက design quality ကို တိုင်းတာပေးသည်။\n\nနောက် lesson\nInheritance and Polymorphism\n",
+  "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+  "course_slug": "advanced-java",
+  "description": "A Student and Course model must reject invalid identity, protect enrollment state, and make equality safe for collections.",
+  "duration_minutes": 100,
+  "exercises": [
+    {
+      "description_en": "Implement encapsulation, immutability, value equality, and domain invariants in the enrollment engine, add a failure case, and record command plus output.",
+      "description_mm": "Encapsulation၊ immutability၊ equality နှင့် domain invariant များကို အသုံးချပြီး Student နှင့် Course object များကို လုံခြုံစွာ ဒီဇိုင်းလုပ်နည်း။ ကို enrollment engine တွင် implement လုပ်ပြီး failure case နှင့် command/output ကို မှတ်တမ်းတင်ပါ။",
+      "difficulty": "advanced",
+      "id": "975c2899-a2fc-4ea5-9e02-6d029957fca0",
+      "language": "java",
+      "lesson_id": "2a8f3aed-9f2c-45c7-9890-7dc14003a898",
+      "slug": "advanced-java-m02-1-advanced-oop-fundamentals",
+      "starter_code": "public final class Example01 {\n  static final class Student {\n    private final String id; private final java.util.Set<String> courses = new java.util.HashSet<>();\n    Student(String id) { if (id == null || id.isBlank()) throw new IllegalArgumentException(\"id\"); this.id = id; }\n    void enroll(String course) { if (course == null || course.isBlank()) throw new IllegalArgumentException(\"course\"); courses.add(course); }\n    java.util.Set<String> courses() { return java.util.Set.copyOf(courses); }\n  }\n  public static void main(String[] args) { var s = new Student(\"s-1\"); s.enroll(\"oop\"); System.out.println(s.courses()); }\n}",
+      "tests": [],
+      "title": "Advanced OOP Fundamentals lab"
+    }
+  ],
+  "id": "2a8f3aed-9f2c-45c7-9890-7dc14003a898",
+  "module_id": "abfd9337-ad57-48b0-bd13-73bf374af24d",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the architecture and security explanations, then retry missed concepts.",
+    "id": "40f4bba4-4b7d-4a5c-a128-11b4e2ff9de2",
+    "questions": [
+      {
+        "explanation": "Explicit boundaries and tests make enterprise behavior reviewable.",
+        "id": "3cf22447-2c27-4063-b37a-fc27cda08c40",
+        "options": [
+          "Documented boundaries and tests",
+          "Global mutable state",
+          "Secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports SOLID design and polymorphism?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authentication identifies a caller; authorization checks permission.",
+        "id": "b6165110-f344-4e14-a023-a716eddfa7f3",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: authentication and authorization are the same check.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Prepared statements keep values separate from SQL instructions.",
+        "id": "229541e5-77c3-42fd-8fcc-5f84df14c4b2",
+        "options": [
+          "Prepared statements",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for user input?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A declared compatibility matrix prevents unreliable builds.",
+        "id": "1fc534a6-d7a2-469e-b025-60af48f847d9",
+        "options": [
+          "Java and framework compatibility",
+          "Only its logo",
+          "No information"
+        ],
+        "position": 4,
+        "prompt": "What should be verified before using a framework dependency?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Advanced OOP with SOLID knowledge check"
+  },
+  "slug": "02-advanced-oop-with-solid",
+  "syntax_reference_ids": [
+    "46b4e07f-a7ef-44c3-b86b-511a59e4f90a"
+  ],
+  "title": "Advanced OOP with SOLID",
+  "translation": {
+    "english_available": true,
+    "english_length": 8242,
+    "myanmar_available": true,
+    "myanmar_length": 5950
+  }
+}

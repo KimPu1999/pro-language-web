@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "public final class Example2902 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"kubernetes-cloud-fundamentals\", \"a-complete-java-implementation-with-a-testable-seam\", true);\n        System.out.println(value);\n    }\n}",
+      "description": "Reviewable Java example. Expected output: Observation[module=kubernetes-cloud-fundamentals, focus=a-complete-java-implementation-with-a-testable-seam, safe=true]",
+      "filename": "Example01.java",
+      "id": "0cb3832c-7a47-46cc-90c1-6f79edd4bd29",
+      "language": "java",
+      "lesson_id": "005239bb-221f-468e-92af-367ce596e0ac",
+      "position": 1,
+      "title": "Kubernetes Deployment Basics: Implementation Patterns complete source"
+    },
+    {
+      "code": "public final class ValidationExample { public static void main(String[] args) { System.out.println(\"validate -> Kubernetes Deployment Basics\"); } }",
+      "description": "Reviewable Java example. Expected output: validate -> Kubernetes Deployment Basics",
+      "filename": "Example02.java",
+      "id": "10c01d41-df33-4241-9234-c19ab444c52e",
+      "language": "java",
+      "lesson_id": "005239bb-221f-468e-92af-367ce596e0ac",
+      "position": 2,
+      "title": "Kubernetes Deployment Basics: Implementation Patterns validation"
+    },
+    {
+      "code": "public final class OperationsExample { public static void main(String[] args) { System.out.println(\"metrics=enabled; timeout=bounded; owner=assigned\"); } }",
+      "description": "Reviewable Java example. Expected output: metrics=enabled; timeout=bounded; owner=assigned",
+      "filename": "Example03.java",
+      "id": "6e9ee9af-c743-4537-8e12-d4517507edfe",
+      "language": "java",
+      "lesson_id": "005239bb-221f-468e-92af-367ce596e0ac",
+      "position": 3,
+      "title": "Kubernetes Deployment Basics: Implementation Patterns operations note"
+    }
+  ],
+  "content_en": "Introduction\nKubernetes Deployment Basics: Implementation Patterns introduces health probes and resource limits; a complete Java implementation with a testable seam for Java 25 LTS enterprise services.\n\nLearning objectives\n- Explain health probes and resource limits; a complete Java implementation with a testable seam and identify its boundary in a backend system.\n- Read and write maintainable Java with explicit failure and security boundaries.\n- Connect the example to tests, observability, and deployment decisions.\n\nPrerequisites\nComplete Module 28 and the previous lesson in this module.\n\nDetailed theory\nStudy a complete Java implementation with a testable seam for Kubernetes Deployment Basics. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.\n\nArchitecture explanation\nPlace this responsibility behind a small application boundary. Keep domain decisions independent from HTTP, database drivers, cloud SDKs, and framework annotations where practical. Document the owner, data flow, failure modes, authorization rule, and operational signal before implementation.\n\nJava syntax and example\nrecord Observation(String module, String focus, boolean safe) {}\n\nComplete source code\n```java\npublic final class Example2902 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"kubernetes-cloud-fundamentals\", \"a-complete-java-implementation-with-a-testable-seam\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output\nObservation[module=kubernetes-cloud-fundamentals, focus=a-complete-java-implementation-with-a-testable-seam, safe=true]\n\nLine-by-line explanation\nThe class provides a runnable entry point. Local variables make the important state visible. The central statement demonstrates the lesson topic, and the final output is deterministic so a learner can compare behavior. In a real service, replace console output with a tested application boundary and structured logs.\n\nCommon mistakes\n- Coupling business rules directly to controllers or framework globals.\n- Retrying non-idempotent writes without an idempotency key.\n- Logging tokens, passwords, private payloads, or stack traces to users.\n- Using dependency versions without checking Java and framework compatibility.\n\nSecurity considerations\nValidate untrusted input, authorize every protected operation, use parameterized SQL, keep secrets outside source control, limit resources, and return redacted errors. Do not execute arbitrary student code inside the API process.\n\nBest practices\nUse constructor injection, immutable values, focused tests, explicit transactions, timeouts, metrics, trace correlation, dependency scanning, and documented Java 25 toolchains.\n\nPractical exercises\n- Easy: reproduce the example and document its boundary.\n- Medium: add validation and a failure test.\n- Advanced: design an adapter, integration test, metric, and security control for the same use case.\n\nQuiz\n1. Which boundary should own authorization? The protected application operation, enforced server-side.\n2. True or false: framework compatibility should be recorded and tested. True.\n3. What makes a retry safer? Idempotency or a reliable idempotency key.\n4. What must not appear in user-facing errors? Secrets, SQL, internal topology, and raw stack traces.\n\nSummary\nYou can now explain health probes and resource limits; a complete Java implementation with a testable seam and evaluate its reliability, security, and operational consequences.\n\nNext lesson\nKubernetes Deployment Basics: Failure, Security, and Operations\n",
+  "content_file": "lessons/29-kubernetes-deployment-basics-implementation-patterns.json",
+  "content_mm": "Kubernetes Deployment Basics: Implementation Patterns သည် health probes and resource limits; a complete Java implementation with a testable seam ကို Java enterprise backend အတွင်း လေ့လာသည့် reviewable lesson ဖြစ်သည်။\n\nKubernetes Deployment Basics ၏ Implementation Patterns ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။\n\nJava example ကို compile/run လုပ်ပြီး validation၊ security၊ failure handling၊ testing နှင့် operational evidence ကို မှတ်တမ်းတင်ပါ။\n\n```java\npublic final class Example2902 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"kubernetes-cloud-fundamentals\", \"a-complete-java-implementation-with-a-testable-seam\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output: Observation[module=kubernetes-cloud-fundamentals, focus=a-complete-java-implementation-with-a-testable-seam, safe=true]",
+  "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+  "course_slug": "advanced-java",
+  "description": "Study a complete Java implementation with a testable seam for Kubernetes Deployment Basics. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement health probes and resource limits; a complete Java implementation with a testable seam with a failure case, focused test, and operations note.",
+      "description_mm": "Kubernetes Deployment Basics ၏ Implementation Patterns ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။ failure case၊ focused test နှင့် operations note ထည့်ပြီး implement လုပ်ပါ။",
+      "difficulty": "advanced",
+      "id": "42112e05-a6e9-4a38-9c53-75a6c0b3760f",
+      "language": "java",
+      "lesson_id": "005239bb-221f-468e-92af-367ce596e0ac",
+      "slug": "advanced-java-m29-2-kubernetes-deployment-basics-implementation-patterns",
+      "starter_code": "public final class Example2902 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"kubernetes-cloud-fundamentals\", \"a-complete-java-implementation-with-a-testable-seam\", true);\n        System.out.println(value);\n    }\n}",
+      "tests": [],
+      "title": "Kubernetes Deployment Basics: Implementation Patterns lab"
+    }
+  ],
+  "id": "005239bb-221f-468e-92af-367ce596e0ac",
+  "module_id": "ddc09a7e-ed6a-49ec-be0c-b9c06d69bfd2",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the boundary, failure behavior, security control, and evidence before retrying.",
+    "id": "7296850c-b7fd-4358-b2c4-c93b504b97d5",
+    "questions": [
+      {
+        "explanation": "Explicit boundaries and tests make enterprise behavior reviewable.",
+        "id": "80531b24-3871-43c4-b5b9-69782d50e71c",
+        "options": [
+          "Documented boundaries and tests",
+          "Global mutable state",
+          "Secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports health probes and resource limits; a complete Java implementation with a testable seam?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authentication identifies a caller; authorization checks permission.",
+        "id": "eef1e62f-da41-4f3e-bb21-deb2e8d4d637",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: authentication and authorization are the same check.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Prepared statements keep values separate from SQL instructions.",
+        "id": "64b56370-1568-48a2-9c33-ae67f8a04023",
+        "options": [
+          "Prepared statements",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for user input?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A declared compatibility matrix prevents unreliable builds.",
+        "id": "c227a6cb-9194-45e6-8e80-129df961a20d",
+        "options": [
+          "Java and framework compatibility",
+          "Only its logo",
+          "No information"
+        ],
+        "position": 4,
+        "prompt": "What should be verified before using a framework dependency?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Kubernetes Deployment Basics: Implementation Patterns assessment"
+  },
+  "slug": "29-kubernetes-deployment-basics-implementation-patterns",
+  "syntax_reference_ids": [],
+  "title": "Kubernetes Deployment Basics: Implementation Patterns",
+  "translation": {
+    "english_available": true,
+    "english_length": 3696,
+    "myanmar_available": true,
+    "myanmar_length": 978
+  }
+}

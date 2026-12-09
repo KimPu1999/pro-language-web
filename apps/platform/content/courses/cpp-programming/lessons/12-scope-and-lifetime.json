@@ -1,0 +1,77 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <iostream>\n\nint main() {\n    int outside{1};\n    { int inside{2}; std::cout << outside + inside << \"\\n\"; }\n    std::cout << outside << \"\\n\";\n}",
+      "description": "",
+      "filename": null,
+      "id": "07088c8e-b4d6-4ae3-89fc-10ab620a7a94",
+      "language": "cpp",
+      "lesson_id": "bdea5a4a-f00d-47e3-ac6a-ab381791f5e6",
+      "position": 1,
+      "title": "Scope and Lifetime — complete C++20 example"
+    }
+  ],
+  "content_en": "Introduction\nScope and Lifetime introduces scope through a complete, deterministic C++20 example.\n\nLearning objectives\n- Explain the purpose of scope.\n- Read and modify a complete C++20 program.\n- Predict behavior before compiling and test the result safely.\n\nPrerequisites\nComplete the earlier lessons in Module 11.\n\nDetailed theory\nScope describes where a name is visible; lifetime describes how long an object exists. Local objects normally end at the closing brace. In real software, this idea helps developers make behavior explicit, testable, and easier to maintain.\n\nSyntax and best practices\n{ local scope } and automatic lifetime Prefer standard library types, const correctness, RAII, meaningful names, and compiler warnings.\n\nReal-world example\nThe example models a small, deterministic piece of a learning or application workflow so its output can be checked without relying on a particular machine.\n\nComplete C++20 example\n```cpp\n#include <iostream>\n\nint main() {\n    int outside{1};\n    { int inside{2}; std::cout << outside + inside << \"\\n\"; }\n    std::cout << outside << \"\\n\";\n}\n```\n\nExpected output\n```text\n3\n1\n```\n\nLine-by-line explanation\nThe include lines provide the declarations used by the program. main owns the execution flow. Each declaration creates or names data, each expression performs one deliberate operation, and the output statement makes the result observable. Compile it, compare the output, and inspect the line that produced each value.\n\nCommon beginner mistakes\n- Confusing assignment with comparison or forgetting a semicolon.\n- Ignoring compiler warnings or assuming that compilation proves the logic is correct.\n- Using a dangling pointer, unchecked input, or an out-of-range index.\n- Copying a solution without first predicting and testing its behavior.\n\nModern C++ best practices\n- Prefer std::string, std::vector, const, references, algorithms, and RAII.\n- Keep ownership explicit and avoid manual new/delete in beginner application code.\n- Keep functions focused and validate input at a clear boundary.\n\nPractice exercises\n1. Build a small scope example, change one input, predict the output, and compile it with -std=c++20 -Wall -Wextra -Wpedantic. Then explain why the result is correct.\n2. Add one validation or edge-case test and record the expected output.\n3. Explain one design choice to a study partner.\n\nSummary\nYou can now explain scope, read its C++20 syntax, and verify a complete program.\n\nNext lesson\nContinue with the next lesson in the curriculum.\n\nMyanmar explanation\nScope သည် name မြင်နိုင်ရာနေရာ၊ lifetime သည် object ရှိနေချိန် ဖြစ်သည်။\n",
+  "content_file": "lessons/12-scope-and-lifetime.json",
+  "content_mm": "Scope and Lifetime အကြောင်းကို English theory နှင့်အတူ ပြန်လည်လေ့လာနိုင်ပါသည်။\n\nScope သည် name မြင်နိုင်ရာနေရာ၊ lifetime သည် object ရှိနေချိန် ဖြစ်သည်။",
+  "course_id": "cebae785-285d-4d76-a189-e9a5347e0561",
+  "course_slug": "cpp-programming",
+  "description": "Scope describes where a name is visible; lifetime describes how long an object exists. Local objects normally end at the closing brace.",
+  "duration_minutes": 25,
+  "exercises": [],
+  "id": "bdea5a4a-f00d-47e3-ac6a-ab381791f5e6",
+  "module_id": "f1f33486-f0fd-4442-b9c4-1f7c39110f7e",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Answer all questions, review the explanations, and retry after studying any missed concept.",
+    "id": "d840dbf0-18d9-4f03-9d66-79573b04d013",
+    "questions": [
+      {
+        "explanation": "The lesson defines the concept and demonstrates it in a complete program.",
+        "id": "c980c8d4-b9b8-41e7-a118-ccbd687569e4",
+        "options": [
+          "Use scope deliberately",
+          "Ignore all types",
+          "Skip compilation"
+        ],
+        "position": 1,
+        "prompt": "What is the main idea of scope?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The standard and warning flags make the compiler check the intended language and common mistakes.",
+        "id": "d06b84d4-dcef-464a-84c5-85ac155fa1c4",
+        "options": [
+          "c++ -std=c++20 -Wall -Wextra -Wpedantic",
+          "run-cpp-now",
+          "c++ --delete"
+        ],
+        "position": 2,
+        "prompt": "Which command enables the course's C++20 warning flags?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Testing an additional case helps reveal assumptions and boundary mistakes.",
+        "id": "1b0f02b6-dfa7-4469-9512-200c540e9cfb",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: Scope and Lifetime should be tested with more than one input or state.",
+        "question_type": "true_false"
+      }
+    ],
+    "title": "Scope and Lifetime knowledge check"
+  },
+  "slug": "12-scope-and-lifetime",
+  "syntax_reference_ids": [],
+  "title": "Scope and Lifetime",
+  "translation": {
+    "english_available": true,
+    "english_length": 2603,
+    "myanmar_available": true,
+    "myanmar_length": 151
+  }
+}

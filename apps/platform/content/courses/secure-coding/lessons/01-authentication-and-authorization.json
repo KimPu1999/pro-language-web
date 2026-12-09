@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "principal = require_authenticated_user(request)\nrecord = get_record(record_id)\nif record.owner_id != principal.id:\n    raise NotFound()",
+      "description": "Static security example for authorized study; the Academy does not execute vulnerable code.",
+      "filename": "python",
+      "id": "15e76326-68eb-4f9e-a688-d33b74a8602f",
+      "language": "python",
+      "lesson_id": "258df1b3-b932-42ae-8738-2797cd5d838c",
+      "position": 1,
+      "title": "Authentication and Authorization secure example"
+    },
+    {
+      "code": "Verify input boundary, exact output context, authentication, object authorization, secrets, dependencies, regression evidence, logging, and residual risk.",
+      "description": "Static secure coding verification checklist.",
+      "filename": "verification.txt",
+      "id": "98981fcd-2e2d-42d1-8139-59b8d6f78f88",
+      "language": "text",
+      "lesson_id": "258df1b3-b932-42ae-8738-2797cd5d838c",
+      "position": 2,
+      "title": "Authentication and Authorization verification"
+    }
+  ],
+  "content_en": "Introduction\nAuthentication and Authorization introduces identity proof, object-level access, roles, and failure behavior through authorized, synthetic security practice.\n\nLearning objectives\n- Explain identity proof, object-level access, roles, and failure behavior, the trust boundary, and the likely failure mode.\n- Compare insecure and secure patterns without executing an attack.\n- Produce a mitigation, verification step, and security checklist item.\n\nPrerequisites\nComplete Module 1 lesson 6 first.\n\nSecure architecture diagram\nbrowser/client -> authenticated API -> validation/authorization -> safe service/database -> audit evidence\n\nDetailed theory\nAuthentication answers who is calling; authorization answers what that principal may do to this object and action. Apply checks on the server for every sensitive operation, use deny-by-default policies, avoid leaking record existence, and test horizontal and vertical privilege boundaries.\n\nInsecure pattern (static educational example)\nprincipal = require_authenticated_user(request)\nrecord = get_record(record_id)\nif record.owner_id != principal.id:\n    raise NotFound()\n\nRoot cause analysis\nThe risk appears when untrusted data, identity, or control flow crosses a boundary without a context-appropriate control. Review the source, sink, assumptions, impact, and missing evidence.\n\nSecure implementation guidance\nUse typed contracts, allowlists, context-specific encoding, parameterized queries, server-side authorization, safe errors, least privilege, secure secrets, and regression tests. Keep all vulnerable examples isolated and non-executable.\n\nExpected secure behavior\nMalformed input is rejected, unauthorized access is denied without unnecessary disclosure, data remains separate from commands or markup, and logs contain useful evidence without secrets.\n\nStep-by-step implementation\n1. Identify assets, actors, entry points, trust boundaries, and dangerous sinks.\n2. Reproduce the issue only with synthetic data in an authorized local diagram or static simulator.\n3. Apply the smallest appropriate mitigation at the server boundary.\n4. Add positive, negative, authorization, and regression tests.\n5. Review dependencies, secrets, logging, deployment, and recovery assumptions.\n\nInteractive visualizer\nUse the secure code playground, vulnerability lab, threat modeling, code review, checklist, and labs. They are educational simulations, not comprehensive security verification or public attack tools.\n\nCommon mistakes\n- Treating client validation or hidden UI as authorization.\n- Using one encoder for every output context.\n- Concatenating SQL, shell, HTML, or JavaScript with untrusted values.\n- Logging passwords, tokens, or sensitive personal data.\n- Claiming a heuristic check proves an application is secure.\n\nTroubleshooting\nCheck the exact context, identity and object scope, validation order, error behavior, dependency version, test fixture, and evidence. Keep findings reproducible and scoped to the authorized synthetic lab.\n\nBest practices\n- Deny by default, minimize privileges, use secure framework defaults, rotate secrets, patch dependencies, log security events safely, and test both allow and deny paths.\n- Document residual risk and route real findings through an authorized disclosure or incident process.\n\nSecurity checklist\nInput boundary ✓  Output context ✓  Authentication ✓  Authorization ✓  Secrets ✓  Dependencies ✓  Regression evidence ✓\n\nHands-on exercise\nCreate an access matrix for student, instructor, and admin actions and add an object ownership test.\n\nQuiz\nAuthentication နဲ့ authorization ကွာခြားချက်က ဘာလဲ?\nOptions: Identity proof vs permission decision | Two names for encryption | Browser theme vs API route\nCorrect answer: Identity proof vs permission decision\nExplanation: Both are needed and neither is replaced by a hidden client route.\n\nMini project\nBuild a synthetic secure endpoint review: map the trust boundary, show an insecure static snippet, write the secure version, define an authorization and validation test, and document limitations.\n\nSummary\nYou can now reason about identity proof, object-level access, roles, and failure behavior with vulnerability cause, mitigation, evidence, and scope in view.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nAuthentication သည် caller identity ကိုစစ်ပြီး authorization သည် object/action access ကိုစစ်သည်။ Sensitive operation တိုင်းတွင် server-side check လုပ်ပါ။\n",
+  "content_file": "lessons/01-authentication-and-authorization.json",
+  "content_mm": "Authentication and Authorization\n\nAuthentication သည် caller identity ကိုစစ်ပြီး authorization သည် object/action access ကိုစစ်သည်။ Sensitive operation တိုင်းတွင် server-side check လုပ်ပါ။\n\nလေ့ကျင့်ခန်း\nCreate an access matrix for student, instructor, and admin actions and add an object ownership test.",
+  "course_id": "ae4f7cb9-456d-42d1-94ec-2a4284381ff4",
+  "course_slug": "secure-coding",
+  "description": "identity proof, object-level access, roles, and failure behavior",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "258df1b3-b932-42ae-8738-2797cd5d838c",
+  "module_id": "f3433f55-58c3-4b04-8829-8b9b0444c019",
+  "order_index": 7,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the trust boundary, secure fix, verification evidence, and remaining scope before retrying.",
+    "id": "1496da40-9b34-4521-916e-0dfbb6fe435c",
+    "questions": [
+      {
+        "explanation": "Both are needed and neither is replaced by a hidden client route.",
+        "id": "5a339d52-7d18-4992-a0fa-b1bccdbd2f2b",
+        "options": [
+          "Identity proof vs permission decision",
+          "Two names for encryption",
+          "Browser theme vs API route"
+        ],
+        "position": 1,
+        "prompt": "Authentication နဲ့ authorization ကွာခြားချက်က ဘာလဲ?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Clients are untrusted; authorization must be enforced server-side for each object and action.",
+        "id": "3088b3fe-491d-4446-9cd2-a4a9a2ac31e2",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: client-side validation replaces server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Training must not target public or production systems.",
+        "id": "cd513667-e83a-4c2b-8fd7-8e678358c53a",
+        "options": [
+          "An authorized isolated synthetic lab",
+          "A public target",
+          "Production infrastructure"
+        ],
+        "position": 3,
+        "prompt": "Where should vulnerability exercises run?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Secure releases need reproducible, scoped, tested, and observable evidence.",
+        "id": "e399debd-69ad-40ba-a682-e1e1c1a27c25",
+        "options": [
+          "Threat model, context-specific controls, tests, dependency review, monitoring, and rollback evidence",
+          "Only a scanner screenshot",
+          "A credential committed to source"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional secure coding release?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Authentication and Authorization knowledge check"
+  },
+  "slug": "01-authentication-and-authorization",
+  "syntax_reference_ids": [],
+  "title": "Authentication and Authorization",
+  "translation": {
+    "english_available": true,
+    "english_length": 4452,
+    "myanmar_available": true,
+    "myanmar_length": 301
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "SELECT id, title, published FROM courses WHERE published = $1 ORDER BY title, id LIMIT 20;",
+      "description": "Safe PostgreSQL example with placeholders and synthetic data; the Academy does not execute it against production.",
+      "filename": "query.sql",
+      "id": "561e8c6a-4e7d-4235-a5dd-40741e4b4a55",
+      "language": "sql",
+      "lesson_id": "f1662fc9-e40b-4ef5-bab7-c7971091d35e",
+      "position": 1,
+      "title": "psql & pgAdmin: Guided SQL workflow — sql example"
+    },
+    {
+      "code": "Verify database identity, role, scope, columns, counts, query plan, permissions, and rollback/restore evidence.",
+      "description": "Safe PostgreSQL example with placeholders and synthetic data; the Academy does not execute it against production.",
+      "filename": "verification.txt",
+      "id": "53a54f4a-d561-4d76-8c21-e846510003fe",
+      "language": "text",
+      "lesson_id": "f1662fc9-e40b-4ef5-bab7-c7971091d35e",
+      "position": 2,
+      "title": "psql & pgAdmin: Guided SQL workflow — text example"
+    }
+  ],
+  "content_en": "# psql & pgAdmin: Guided SQL workflow\n\n## Introduction\nThis lesson develops a parameterized and verified workflow for practicing psql & pgadmin through safe, reproducible PostgreSQL practice.\n\n## Learning objectives\n- Explain the schema, SQL, transaction, security, performance, or operations boundary involved.\n- Write a precise, parameterized workflow with explicit expected results.\n- Verify correctness, permissions, performance, backup, and recovery evidence.\n\n## Prerequisites\nComplete Module 1 and earlier PostgreSQL lessons. Use the Academy simulator or an approved disposable database with synthetic data.\n\n## Detailed theory\nA parameterized and verified workflow for practicing requires an explicit data contract, types, constraints, ownership, access pattern, transaction boundary, and recovery plan. SQL syntax alone does not prove correctness: the target database, role, search path, isolation behavior, query plan, and result scope must be verified. Separate schema migrations, application authorization, operational monitoring, and backup responsibilities.\n\n## PostgreSQL example\n```sql\nSELECT id, title, published\nFROM courses\nWHERE published = $1\nORDER BY title ASC, id ASC\nLIMIT 20;\n```\n\n## Step-by-step workflow\n1. Confirm `current_database()`, role, schema, migration version, and approved scope.\n2. Inspect a small dataset with explicit columns and check constraints and indexes.\n3. Apply a parameterized, bounded query or transaction using synthetic data.\n4. Verify rows, affected-row counts, constraints, locks, EXPLAIN output, logs, or backup evidence.\n5. Commit only after review, or roll back and document cleanup and restore evidence.\n\n## Expected result\nThe example should produce a small, inspectable result related to a parameterized and verified workflow for practicing psql & pgadmin. Exact rows and plans vary by PostgreSQL version and dataset; verify identity, columns, counts, order, warnings, and transaction state instead of assuming success.\n\n## Common mistakes\n- Running DDL, UPDATE, or DELETE against the wrong database or schema.\n- Omitting a precise WHERE clause or deterministic ORDER BY.\n- Adding indexes without checking selectivity, write cost, and EXPLAIN output.\n- Treating application validation as a replacement for database constraints or RLS.\n- Declaring backup, replication, or recovery success without a tested restore.\n\n## Troubleshooting\nCheck connection identity, `search_path`, SQL mode and types, constraints, role grants, locks, transaction state, pool limits, WAL/replication state, and the smallest reproducible query. Use EXPLAIN for query shape and redacted logs for operational failures.\n\n## Security, performance, and recovery\nUse parameterized statements, least-privilege roles, TLS, secret managers, RLS where appropriate, bounded pagination, measured indexes, redacted logs, encrypted backups, restore drills, and documented recovery objectives. Never place credentials in frontend code or source control.\n\n## Practical exercise\nDesign a disposable psql & pgadmin workflow with a schema/query contract, expected result, verification evidence, security control, performance signal, and rollback or restore plan.\n\n## Mini project\nBuild a course database with normalized tables, constraints, migrations, safe CRUD, joins, transactions, indexes, an application integration, roles/RLS, backup evidence, monitoring, and a documented restore procedure.\n\n## Summary\nYou can now apply a parameterized and verified workflow for practicing psql & pgadmin with explicit PostgreSQL schema, SQL, security, performance, and recovery boundaries.\n",
+  "content_file": "lessons/04-psql-pgadmin-guided-sql-workflow.json",
+  "content_mm": "psql & pgAdmin: Guided SQL workflow\n\nဤသင်ခန်းစာတွင် psql & pgAdmin အတွက် a parameterized and verified workflow for practicing ကို PostgreSQL schema၊ SQL၊ transaction၊ security၊ performance နှင့် recovery evidence များဖြင့် လေ့လာမည်။ `current_database()` နှင့် role ကိုစစ်ပြီး parameterized query၊ least privilege၊ backup နှင့် restore test ကို အသုံးပြုပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic data ဖြင့် disposable workflow တစ်ခုရေးပြီး expected result၊ verification၊ security control နှင့် rollback/restore plan ထည့်ပါ။\n\nAcademy သည် student SQL ကို platform production PostgreSQL တွင် မ execute လုပ်ပါ။",
+  "course_id": "e52a6353-b5be-44c1-90b7-e085d1d0a1e9",
+  "course_slug": "postgresql",
+  "description": "a parameterized and verified workflow for practicing psql & pgadmin",
+  "duration_minutes": 50,
+  "exercises": [],
+  "id": "f1662fc9-e40b-4ef5-bab7-c7971091d35e",
+  "module_id": "11c6bdca-3705-43d3-9374-2ce252534f16",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review database identity, schema, parameterization, transactions, security, performance, and recovery.",
+    "id": "2fff4548-f8a3-4bd1-a699-183b090ef5fc",
+    "questions": [
+      {
+        "explanation": "Reliable PostgreSQL work makes data and operational boundaries visible.",
+        "id": "5fac98d4-d525-4ce0-941a-f2a0cc2b9e77",
+        "options": [
+          "Target, role, schema/query contract, security, evidence, and recovery",
+          "Only the database color",
+          "A credential in frontend code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before applying psql & pgadmin?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Permissions, backup, monitoring, and restore tests need separate evidence.",
+        "id": "16d83327-02fb-4ef1-9d29-f8e50309597e",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful SQL command proves backup and authorization are fully handled.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Scoped server-side query construction reduces injection and data exposure.",
+        "id": "8a7a3dbb-0880-4dae-9c9b-e87f38f5730f",
+        "options": [
+          "Parameterized values, least privilege, bounded results, and verified scope",
+          "String concatenation and SELECT *",
+          "An unrestricted DELETE"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a PostgreSQL application query?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Database performance changes need evidence and trade-off analysis.",
+        "id": "0479dc6a-4f07-4441-9982-796e9e2cc277",
+        "options": [
+          "After measuring workload, EXPLAIN output, correctness, and write cost",
+          "For every column automatically",
+          "Without checking production-like data"
+        ],
+        "position": 4,
+        "prompt": "When should an index or tuning change be made?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "psql & pgAdmin: Guided SQL workflow knowledge check"
+  },
+  "slug": "04-psql-pgadmin-guided-sql-workflow",
+  "syntax_reference_ids": [],
+  "title": "psql & pgAdmin: Guided SQL workflow",
+  "translation": {
+    "english_available": true,
+    "english_length": 3599,
+    "myanmar_available": true,
+    "myanmar_length": 597
+  }
+}

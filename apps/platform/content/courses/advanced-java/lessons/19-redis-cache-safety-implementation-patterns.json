@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "public final class Example1902 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"redis-caching-strategies\", \"a-complete-java-implementation-with-a-testable-seam\", true);\n        System.out.println(value);\n    }\n}",
+      "description": "Reviewable Java example. Expected output: Observation[module=redis-caching-strategies, focus=a-complete-java-implementation-with-a-testable-seam, safe=true]",
+      "filename": "Example01.java",
+      "id": "4a88da46-b34f-4524-9872-e77e677b7fb8",
+      "language": "java",
+      "lesson_id": "a50284e6-85b7-422c-ab4f-3e1c7013d783",
+      "position": 1,
+      "title": "Redis Cache Safety: Implementation Patterns complete source"
+    },
+    {
+      "code": "public final class ValidationExample { public static void main(String[] args) { System.out.println(\"validate -> Redis Cache Safety\"); } }",
+      "description": "Reviewable Java example. Expected output: validate -> Redis Cache Safety",
+      "filename": "Example02.java",
+      "id": "73935085-d826-4230-93db-9791ed601885",
+      "language": "java",
+      "lesson_id": "a50284e6-85b7-422c-ab4f-3e1c7013d783",
+      "position": 2,
+      "title": "Redis Cache Safety: Implementation Patterns validation"
+    },
+    {
+      "code": "public final class OperationsExample { public static void main(String[] args) { System.out.println(\"metrics=enabled; timeout=bounded; owner=assigned\"); } }",
+      "description": "Reviewable Java example. Expected output: metrics=enabled; timeout=bounded; owner=assigned",
+      "filename": "Example03.java",
+      "id": "e161af63-648d-4e93-9003-4d7c4c9f34cd",
+      "language": "java",
+      "lesson_id": "a50284e6-85b7-422c-ab4f-3e1c7013d783",
+      "position": 3,
+      "title": "Redis Cache Safety: Implementation Patterns operations note"
+    }
+  ],
+  "content_en": "Introduction\nRedis Cache Safety: Implementation Patterns introduces TTL, invalidation, and stale data; a complete Java implementation with a testable seam for Java 25 LTS enterprise services.\n\nLearning objectives\n- Explain TTL, invalidation, and stale data; a complete Java implementation with a testable seam and identify its boundary in a backend system.\n- Read and write maintainable Java with explicit failure and security boundaries.\n- Connect the example to tests, observability, and deployment decisions.\n\nPrerequisites\nComplete Module 18 and the previous lesson in this module.\n\nDetailed theory\nStudy a complete Java implementation with a testable seam for Redis Cache Safety. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.\n\nArchitecture explanation\nPlace this responsibility behind a small application boundary. Keep domain decisions independent from HTTP, database drivers, cloud SDKs, and framework annotations where practical. Document the owner, data flow, failure modes, authorization rule, and operational signal before implementation.\n\nJava syntax and example\nrecord Observation(String module, String focus, boolean safe) {}\n\nComplete source code\n```java\npublic final class Example1902 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"redis-caching-strategies\", \"a-complete-java-implementation-with-a-testable-seam\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output\nObservation[module=redis-caching-strategies, focus=a-complete-java-implementation-with-a-testable-seam, safe=true]\n\nLine-by-line explanation\nThe class provides a runnable entry point. Local variables make the important state visible. The central statement demonstrates the lesson topic, and the final output is deterministic so a learner can compare behavior. In a real service, replace console output with a tested application boundary and structured logs.\n\nCommon mistakes\n- Coupling business rules directly to controllers or framework globals.\n- Retrying non-idempotent writes without an idempotency key.\n- Logging tokens, passwords, private payloads, or stack traces to users.\n- Using dependency versions without checking Java and framework compatibility.\n\nSecurity considerations\nValidate untrusted input, authorize every protected operation, use parameterized SQL, keep secrets outside source control, limit resources, and return redacted errors. Do not execute arbitrary student code inside the API process.\n\nBest practices\nUse constructor injection, immutable values, focused tests, explicit transactions, timeouts, metrics, trace correlation, dependency scanning, and documented Java 25 toolchains.\n\nPractical exercises\n- Easy: reproduce the example and document its boundary.\n- Medium: add validation and a failure test.\n- Advanced: design an adapter, integration test, metric, and security control for the same use case.\n\nQuiz\n1. Which boundary should own authorization? The protected application operation, enforced server-side.\n2. True or false: framework compatibility should be recorded and tested. True.\n3. What makes a retry safer? Idempotency or a reliable idempotency key.\n4. What must not appear in user-facing errors? Secrets, SQL, internal topology, and raw stack traces.\n\nSummary\nYou can now explain TTL, invalidation, and stale data; a complete Java implementation with a testable seam and evaluate its reliability, security, and operational consequences.\n\nNext lesson\nRedis Cache Safety: Failure, Security, and Operations\n",
+  "content_file": "lessons/19-redis-cache-safety-implementation-patterns.json",
+  "content_mm": "Redis Cache Safety: Implementation Patterns သည် TTL, invalidation, and stale data; a complete Java implementation with a testable seam ကို Java enterprise backend အတွင်း လေ့လာသည့် reviewable lesson ဖြစ်သည်။\n\nRedis Cache Safety ၏ Implementation Patterns ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။\n\nJava example ကို compile/run လုပ်ပြီး validation၊ security၊ failure handling၊ testing နှင့် operational evidence ကို မှတ်တမ်းတင်ပါ။\n\n```java\npublic final class Example1902 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"redis-caching-strategies\", \"a-complete-java-implementation-with-a-testable-seam\", true);\n        System.out.println(value);\n    }\n}\n```\n\nExpected output: Observation[module=redis-caching-strategies, focus=a-complete-java-implementation-with-a-testable-seam, safe=true]",
+  "course_id": "72774d53-c485-4158-8343-05a0cb142f02",
+  "course_slug": "advanced-java",
+  "description": "Study a complete Java implementation with a testable seam for Redis Cache Safety. Define the Java boundary, data contract, failure mode, security control, and operational evidence before adding a framework or external dependency.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement TTL, invalidation, and stale data; a complete Java implementation with a testable seam with a failure case, focused test, and operations note.",
+      "description_mm": "Redis Cache Safety ၏ Implementation Patterns ကို လေ့လာပြီး Java boundary၊ failure handling၊ security၊ testing နှင့် operations ကို မှတ်တမ်းတင်ပါ။ failure case၊ focused test နှင့် operations note ထည့်ပြီး implement လုပ်ပါ။",
+      "difficulty": "advanced",
+      "id": "d43d8da0-3cf4-4f29-894a-c171a50d8510",
+      "language": "java",
+      "lesson_id": "a50284e6-85b7-422c-ab4f-3e1c7013d783",
+      "slug": "advanced-java-m19-2-redis-cache-safety-implementation-patterns",
+      "starter_code": "public final class Example1902 {\n    record Observation(String module, String focus, boolean safe) {}\n    public static void main(String[] args) {\n        var value = new Observation(\"redis-caching-strategies\", \"a-complete-java-implementation-with-a-testable-seam\", true);\n        System.out.println(value);\n    }\n}",
+      "tests": [],
+      "title": "Redis Cache Safety: Implementation Patterns lab"
+    }
+  ],
+  "id": "a50284e6-85b7-422c-ab4f-3e1c7013d783",
+  "module_id": "10263981-ea58-4528-a125-0160515c09c3",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the boundary, failure behavior, security control, and evidence before retrying.",
+    "id": "8138f964-f1bb-4d3c-8285-07da46ff0bd8",
+    "questions": [
+      {
+        "explanation": "Explicit boundaries and tests make enterprise behavior reviewable.",
+        "id": "8bb08e74-4825-447c-b8de-2d282e576928",
+        "options": [
+          "Documented boundaries and tests",
+          "Global mutable state",
+          "Secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports TTL, invalidation, and stale data; a complete Java implementation with a testable seam?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authentication identifies a caller; authorization checks permission.",
+        "id": "9e945624-48ce-43e7-b41f-12940cf76d32",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: authentication and authorization are the same check.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Prepared statements keep values separate from SQL instructions.",
+        "id": "d28cda5d-6377-4b32-aa21-1f2d2c9e9354",
+        "options": [
+          "Prepared statements",
+          "String concatenation",
+          "Ignoring validation"
+        ],
+        "position": 3,
+        "prompt": "Which database approach is safest for user input?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "A declared compatibility matrix prevents unreliable builds.",
+        "id": "b87c9033-e994-4c08-b3cd-a32774575e81",
+        "options": [
+          "Java and framework compatibility",
+          "Only its logo",
+          "No information"
+        ],
+        "position": 4,
+        "prompt": "What should be verified before using a framework dependency?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Redis Cache Safety: Implementation Patterns assessment"
+  },
+  "slug": "19-redis-cache-safety-implementation-patterns",
+  "syntax_reference_ids": [],
+  "title": "Redis Cache Safety: Implementation Patterns",
+  "translation": {
+    "english_available": true,
+    "english_length": 3656,
+    "myanmar_available": true,
+    "myanmar_length": 948
+  }
+}

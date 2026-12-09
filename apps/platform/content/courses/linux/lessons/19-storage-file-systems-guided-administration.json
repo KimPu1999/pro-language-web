@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "df -h\nlsblk\nsha256sum backup.tar\n# Verify device, mount point, checksum, and recovery procedure",
+      "description": "Read-only Linux example with placeholders. Use an isolated lab; the Academy does not execute commands.",
+      "filename": "admin-workflow.sh",
+      "id": "445de782-6bd8-49db-9098-a11ebbbc6df4",
+      "language": "bash",
+      "lesson_id": "5550f3ab-27eb-450d-869e-7a1a266c677d",
+      "position": 1,
+      "title": "Storage & File Systems: Guided administration — bash example"
+    },
+    {
+      "code": "[linux-training]\n\tenvironment = isolated-lab\n\tpolicy = inspect-review-recover\n\tprivilege = least",
+      "description": "Read-only Linux example with placeholders. Use an isolated lab; the Academy does not execute commands.",
+      "filename": "linux-lab.ini",
+      "id": "97f22b14-80d5-4054-bc2c-aa60e452b8b4",
+      "language": "ini",
+      "lesson_id": "5550f3ab-27eb-450d-869e-7a1a266c677d",
+      "position": 2,
+      "title": "Storage & File Systems: Guided administration — ini example"
+    }
+  ],
+  "content_en": "Introduction\nStorage & File Systems: Guided administration develops a safe, observable workflow for practicing storage & file systems through safe, observable Linux administration practice.\n\nLearning objectives\n- Explain the system, process, filesystem, network, privilege, or delivery boundary involved.\n- Predict command effects and capture evidence before changing shared state.\n- Design a workflow with least privilege, failure handling, monitoring, and recovery.\n\nPrerequisites\nComplete Module 1 and the earlier Linux lessons. Use a disposable VM or approved container with a documented snapshot and network boundary.\n\nCore model\noperator -> shell/tool -> process/service -> kernel/resource -> logs/metrics -> recovery evidence\n\nDetailed theory\nLinux administration is state management. Commands can change files, permissions, processes, services, network exposure, storage, packages, or deployment artifacts. Distribution defaults differ, and a successful command or service status proves only a narrow condition. Always identify the target, privilege, side effect, evidence, and rollback path.\n\nStep-by-step workflow\n1. Confirm hostname, user, current path, distribution, environment, and approved scope.\n2. Inspect configuration, ownership, process state, logs, network listeners, or storage before mutation.\n3. Apply one narrow, reversible change with the least privilege required.\n4. Verify state and behavior using independent evidence such as logs, status, checksums, or a test request.\n5. Record the change, security impact, monitoring signal, and recovery procedure.\n\nCommand example\n```bash\ndf -h\nlsblk\nsha256sum backup.tar\n# Verify device, mount point, checksum, and recovery procedure\n```\n\nConfiguration example\n```ini\n[linux-training]\n\tenvironment = isolated-lab\n\tpolicy = inspect-review-recover\n\tprivilege = least\n```\n\nExpected result\nYou should be able to explain which resource changed, which identity performed the action, which evidence supports success, and how to recover. The Academy displays Linux commands and does not execute arbitrary shell commands on its application host.\n\nTroubleshooting\nStart with `pwd`, `whoami`, `id`, `uname -a`, `cat /etc/os-release`, `command -v`, `systemctl status`, relevant logs, and the smallest reproducible check. Preserve evidence before changing permissions, services, storage, firewall rules, or packages.\n\nSecurity considerations\nNever run destructive commands on production or student data. Protect SSH keys and secrets, use least-privilege sudo, restrict file permissions, verify package sources, avoid broad globs, redact logs, and isolate practice environments.\n\nPractice exercise\nDesign a disposable storage & file systems workflow with a scope statement, pre-change evidence, one reversible action, verification command, alert or log signal, and rollback plan. Use placeholder hosts and credentials only.\n\nCommon mistakes\n- Operating on the wrong host, directory, device, service, or environment.\n- Using sudo, root shells, wildcards, or force flags without reviewing the target.\n- Treating a green command exit status as proof of service health or security.\n- Committing secrets, copying private logs, or changing production without a recovery plan.\n\nBest practices\nUse idempotent automation, explicit paths, least privilege, immutable or versioned configuration, health checks, checksums, centralized logs, backups, and documented ownership.\n\nSummary\nYou can now apply guided administration to storage & file systems as a reviewable Linux state transition with evidence and recovery.\n",
+  "content_file": "lessons/19-storage-file-systems-guided-administration.json",
+  "content_mm": "Storage & File Systems: Guided administration ကို Linux administration နှင့် DevOps workflow အဖြစ် လေ့လာနိုင်ပါသည်။ a safe, observable workflow for practicing storage & file systems ကို scope၊ privilege၊ evidence၊ security နှင့် recovery boundary များဖြင့် နားလည်ပါမည်။ Platform သည် arbitrary shell command များကို မ run ပါ။",
+  "course_id": "b6a8629a-665d-4493-8e6b-74d9c340d24c",
+  "course_slug": "linux",
+  "description": "a safe, observable workflow for practicing storage & file systems",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "5550f3ab-27eb-450d-869e-7a1a266c677d",
+  "module_id": "896d3ed9-e4dc-49a5-a13b-72f235079826",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review scope, privilege, evidence, security, and recovery before retrying.",
+    "id": "0d7790cb-5cca-4286-a4e5-ebe66bb0539d",
+    "questions": [
+      {
+        "explanation": "Safe administration makes scope and recovery visible.",
+        "id": "e2a00699-0092-4161-9c0f-d419ba6f4c69",
+        "options": [
+          "Target, identity, side effect, evidence, and recovery",
+          "Only the command color",
+          "A shared root password"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before applying guided administration?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Exit status is one signal; inspect behavior, logs, metrics, and security separately.",
+        "id": "3f50b19b-df1e-4c98-b1b7-47c672fcb8da",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful command exit status proves that a production service is healthy.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Narrow privileges and evidence reduce accidental impact.",
+        "id": "5efb0770-4b4c-4323-aaa7-44cd6520e940",
+        "options": [
+          "Least privilege, inspection, verification, and documented rollback",
+          "Run every command as root",
+          "Publish SSH private keys"
+        ],
+        "position": 3,
+        "prompt": "Which Linux practice reduces operational risk?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Isolation limits the impact of mistakes.",
+        "id": "f144dedf-0076-41ce-9239-a046dc02abd5",
+        "options": [
+          "An isolated, approved lab",
+          "An unknown production host",
+          "A shared secrets directory"
+        ],
+        "position": 4,
+        "prompt": "Where should destructive administration practice happen?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Storage & File Systems: Guided administration knowledge check"
+  },
+  "slug": "19-storage-file-systems-guided-administration",
+  "syntax_reference_ids": [],
+  "title": "Storage & File Systems: Guided administration",
+  "translation": {
+    "english_available": true,
+    "english_length": 3559,
+    "myanmar_available": true,
+    "myanmar_length": 324
+  }
+}

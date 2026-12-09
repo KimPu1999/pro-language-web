@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nUSER 10001\nCMD [\"python\", \"-m\", \"app\"]",
+      "description": "Read-only Docker configuration. Run only in a disposable local context; the platform does not execute it.",
+      "filename": "Dockerfile",
+      "id": "08d8df10-eaba-4386-80b8-78415fa69c3e",
+      "language": "dockerfile",
+      "lesson_id": "d9992f3c-956a-4b5a-8374-74e20e090c29",
+      "position": 1,
+      "title": "Image Versioning & Publishing: Security and Operations — Dockerfile"
+    },
+    {
+      "code": "services:\n  app:\n    build: .\n    read_only: true\n    user: \"10001:10001\"\n    environment:\n      APP_ENV: local\n",
+      "description": "Read-only Docker configuration. Run only in a disposable local context; the platform does not execute it.",
+      "filename": "compose.yaml",
+      "id": "77d4dd44-c75d-498f-8d7e-0f55d114d163",
+      "language": "yaml",
+      "lesson_id": "d9992f3c-956a-4b5a-8374-74e20e090c29",
+      "position": 2,
+      "title": "Image Versioning & Publishing: Security and Operations — compose.yaml"
+    }
+  ],
+  "content_en": "# Image Versioning & Publishing: Security and Operations\n\n## Introduction\nThis lesson covers security, troubleshooting, and observability for image versioning & publishing through a safe, local-first Docker workflow.\n\n## Learning objectives\n- Explain the container, image, daemon, network, storage, or delivery boundary.\n- Read configuration before running it and predict its resource effects.\n- Apply least privilege, reproducibility, cleanup, and supply-chain review.\n\n## Prerequisites\nComplete the earlier Docker modules and use a disposable local Docker context.\n\n## Architecture\nCLI -> Docker API -> daemon -> image/container/network/volume\nRegistry <-> reviewed image artifact\n\n## Detailed theory\nThis lesson applies security, troubleshooting, and observability for image versioning & publishing. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.\n\n## Dockerfile example\n```dockerfile\nFROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nUSER 10001\nCMD [\"python\", \"-m\", \"app\"]\n```\n\n## Compose or CLI example\n```yaml\nservices:\n  app:\n    build: .\n    read_only: true\n    user: \"10001:10001\"\n    environment:\n      APP_ENV: local\n\n```\n\n## Expected output\nA local review should identify the image inputs, runtime user, configuration, health or log signal, and cleanup boundary. CodeMaster Academy displays examples and never executes learner Docker commands.\n\n## Line-by-line explanation\nThe base image supplies a reviewed runtime. Dependency installation is separated for cache clarity. The application is copied only after the dependency layer, and the process runs as a numeric non-root user. Compose settings make local resource and environment behavior visible.\n\n## Troubleshooting\nCheck `docker context show`, `docker info`, `docker ps --all`, and `docker logs <name>` in a disposable context. Inspect before deleting. Read the first useful error and confirm the active image tag or digest.\n\n## Security considerations\nDo not commit secrets, mount the host socket or filesystem by default, use privileged mode casually, or publish unnecessary ports. Prefer non-root users, read-only filesystems, resource limits, maintained base images, scanning, signing, and digest pinning where appropriate.\n\n## Practice exercise\nCreate a local README and configuration for security, troubleshooting, and observability for image versioning & publishing. Record inputs, ports, volumes, environment variables, health checks, expected output, failure behavior, cleanup, and rollback. Use synthetic values only.\n\n## Common mistakes\n- Treating a mutable tag as an immutable release.\n- Including `.git`, virtual environments, secrets, or build artifacts in the context.\n- Assuming restart policy replaces health checks and observability.\n- Running broad prune or destructive commands in a shared environment.\n\n## Best practices\nBuild once and promote the same reviewed artifact. Keep containers focused, logs on stdout/stderr, configuration externalized, and operational ownership documented.\n\n## Summary\nYou can now apply security, troubleshooting, and observability for image versioning & publishing while keeping container boundaries, security, and cleanup explicit.\n",
+  "content_file": "lessons/24-image-versioning-publishing-security-and-operations.json",
+  "content_mm": "Image Versioning & Publishing: Security and Operations ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nimage versioning & publishing အတွက် image၊ container၊ security၊ troubleshooting နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် Docker command များကို မ run ပါ။",
+  "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+  "course_slug": "docker",
+  "description": "This lesson applies security, troubleshooting, and observability for image versioning & publishing. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "d9992f3c-956a-4b5a-8374-74e20e090c29",
+  "module_id": "c8793dc0-abad-4581-861f-099d3bd4a4d6",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review reproducibility, security, resource boundaries, observability, and cleanup.",
+    "id": "3ada607b-a9df-45bc-a43a-ee0c332fc480",
+    "questions": [
+      {
+        "explanation": "Container workflows need an observable contract and safe recovery path.",
+        "id": "ca8110a0-6e93-4dd5-b675-b7cbede81cdc",
+        "options": [
+          "Inputs, resources, privileges, and cleanup",
+          "Only a mutable tag",
+          "A host root password"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when applying security, troubleshooting, and observability for image versioning & publishing?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Tags can move; digests identify exact content.",
+        "id": "ceb3826b-cacf-420b-bfdf-ca72ab627a61",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a Docker tag alone proves the exact image content.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Least privilege limits the impact of a compromised process.",
+        "id": "f6954e80-8add-4b8b-89ed-7bbebb6e973d",
+        "options": [
+          "Non-root execution and least privilege",
+          "Privileged mode by default",
+          "Mounting the host filesystem"
+        ],
+        "position": 3,
+        "prompt": "Which practice reduces container blast radius?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Image Versioning & Publishing: Security and Operations knowledge check"
+  },
+  "slug": "24-image-versioning-publishing-security-and-operations",
+  "syntax_reference_ids": [],
+  "title": "Image Versioning & Publishing: Security and Operations",
+  "translation": {
+    "english_available": true,
+    "english_length": 3427,
+    "myanmar_available": true,
+    "myanmar_length": 269
+  }
+}

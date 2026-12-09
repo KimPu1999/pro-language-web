@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "from django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'operating-and-reviewing-token-boundaries-scopes-ownership-and-abuse-limits-in-production', 'status': 'ok'})",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "views.py",
+      "id": "a8fdb397-eda6-40f6-aec5-658fd4668881",
+      "language": "python",
+      "lesson_id": "62bb9ed2-ade0-4164-acbd-e074c97095b5",
+      "position": 1,
+      "title": "API Authentication & Authorization: Production Practice — python example"
+    },
+    {
+      "code": "<h1>{{ status }}</h1>\n<!-- Render only escaped, validated context. -->",
+      "description": "Read-only Django example. Use an isolated local project and never include credentials.",
+      "filename": "health.html",
+      "id": "663a057c-4312-474d-8e90-5fb2e33d9ecb",
+      "language": "html",
+      "lesson_id": "62bb9ed2-ade0-4164-acbd-e074c97095b5",
+      "position": 2,
+      "title": "API Authentication & Authorization: Production Practice — html example"
+    }
+  ],
+  "content_en": "# API Authentication & Authorization: Production Practice\n\n## Introduction\nThis lesson covers operating and reviewing token boundaries, scopes, ownership, and abuse limits in production in a production-minded Django application.\n\n## Learning objectives\n- Explain the framework boundary and its trade-offs.\n- Build a small, testable example with explicit validation.\n- Identify authorization, privacy, deployment, and recovery concerns.\n\n## Prerequisites\nComplete the earlier Django modules and use an isolated project with pinned dependencies.\n\n## Detailed theory\nOperating and reviewing token boundaries, scopes, ownership, and abuse limits in production requires a clear contract between the request, application code, database or external service, and response. Keep server-side decisions authoritative, validate untrusted input, and document failure behavior before adding complexity.\n\n## Code example\n```python\nfrom django.http import JsonResponse\n\ndef health(request):\n    return JsonResponse({'topic': 'operating-and-reviewing-token-boundaries-scopes-ownership-and-abuse-limits-in-production', 'status': 'ok'})\n```\n\n## Expected output\nAn authorized local request returns a small JSON health response with synthetic lesson metadata. This platform does not execute learner code.\n\n## Line-by-line explanation\nThe view receives a request, performs one bounded deterministic operation, and returns a response. In a real application, add authentication and authorization where the resource is protected, then test success and failure paths.\n\n## Practical exercise\nCreate a local Django app for operating and reviewing token boundaries, scopes, ownership, and abuse limits in production, write a request test, and document its input, output, validation, permission boundary, and cleanup steps.\n\n## Testing and troubleshooting\nRun `python manage.py check` and focused tests first. Inspect the first traceback line in project code, verify settings and URL names, and reproduce one failure at a time.\n\n## Security considerations\nUse CSRF protection, auto-escaping, secure cookies, least privilege, bounded queries, redacted logs, environment-based secrets, and server-side authorization. Never expose credentials or personal data in examples.\n\n## Best practices\nKeep the feature small, make errors deliberate, pin dependencies, add observability, and document rollback or recovery before deployment.\n\n## Summary\nYou can now apply operating and reviewing token boundaries, scopes, ownership, and abuse limits in production with an explicit Django contract and a reviewable test plan.\n",
+  "content_file": "lessons/24-api-authentication-authorization-production-practice.json",
+  "content_mm": "API Authentication & Authorization: Production Practice ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\ntoken boundaries, scopes, ownership, and abuse limits အတွက် validation၊ authorization၊ testing နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။",
+  "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
+  "course_slug": "django",
+  "description": "Review operating and reviewing token boundaries, scopes, ownership, and abuse limits in production with a safe Django boundary.",
+  "duration_minutes": 45,
+  "exercises": [],
+  "id": "62bb9ed2-ade0-4164-acbd-e074c97095b5",
+  "module_id": "cd353bd1-1b95-4332-959a-fb31db79400a",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review contracts, validation, authorization, testing, and operations.",
+    "id": "5469fcd0-1f27-4028-ac7c-72755188cb68",
+    "questions": [
+      {
+        "explanation": "A clear contract makes behavior and trust boundaries reviewable.",
+        "id": "74caa27f-8040-47fd-8f75-4a8d32245218",
+        "options": [
+          "Input, output, validation, and authorization",
+          "Only the button color",
+          "A shared root password"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing operating and reviewing token boundaries, scopes, ownership, and abuse limits in production?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "The server must enforce authorization for every protected operation.",
+        "id": "b87f478e-d7f8-48a0-9e42-e201ec91fbfb",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden UI control is server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "The system check framework catches many configuration problems early.",
+        "id": "79942934-3d4c-4b4b-a0d3-35d877716d2f",
+        "options": [
+          "python manage.py check",
+          "python manage.py expose-secrets",
+          "python manage.py skip-tests"
+        ],
+        "position": 3,
+        "prompt": "Which command checks a Django project configuration?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "API Authentication & Authorization: Production Practice knowledge check"
+  },
+  "slug": "24-api-authentication-authorization-production-practice",
+  "syntax_reference_ids": [],
+  "title": "API Authentication & Authorization: Production Practice",
+  "translation": {
+    "english_available": true,
+    "english_length": 2580,
+    "myanmar_available": true,
+    "myanmar_length": 279
+  }
+}

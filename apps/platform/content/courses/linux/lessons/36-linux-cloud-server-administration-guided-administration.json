@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "id\npwd\nfind . -maxdepth 2 -type f -print\n# Inspect scope, ownership, and side effects before changing state",
+      "description": "Read-only Linux example with placeholders. Use an isolated lab; the Academy does not execute commands.",
+      "filename": "admin-workflow.sh",
+      "id": "94c227d0-5712-4541-9a19-5220c4ab876b",
+      "language": "bash",
+      "lesson_id": "fccd0a9d-ae8e-4a48-8847-b6d7bd7fdc02",
+      "position": 1,
+      "title": "Linux Cloud Server Administration: Guided administration — bash example"
+    },
+    {
+      "code": "[linux-training]\n\tenvironment = isolated-lab\n\tpolicy = inspect-review-recover\n\tprivilege = least",
+      "description": "Read-only Linux example with placeholders. Use an isolated lab; the Academy does not execute commands.",
+      "filename": "linux-lab.ini",
+      "id": "487f7695-200f-4fd9-8a4b-e3ed7932f870",
+      "language": "ini",
+      "lesson_id": "fccd0a9d-ae8e-4a48-8847-b6d7bd7fdc02",
+      "position": 2,
+      "title": "Linux Cloud Server Administration: Guided administration — ini example"
+    }
+  ],
+  "content_en": "Introduction\nLinux Cloud Server Administration: Guided administration develops a safe, observable workflow for practicing linux cloud server administration through safe, observable Linux administration practice.\n\nLearning objectives\n- Explain the system, process, filesystem, network, privilege, or delivery boundary involved.\n- Predict command effects and capture evidence before changing shared state.\n- Design a workflow with least privilege, failure handling, monitoring, and recovery.\n\nPrerequisites\nComplete Module 1 and the earlier Linux lessons. Use a disposable VM or approved container with a documented snapshot and network boundary.\n\nCore model\noperator -> shell/tool -> process/service -> kernel/resource -> logs/metrics -> recovery evidence\n\nDetailed theory\nLinux administration is state management. Commands can change files, permissions, processes, services, network exposure, storage, packages, or deployment artifacts. Distribution defaults differ, and a successful command or service status proves only a narrow condition. Always identify the target, privilege, side effect, evidence, and rollback path.\n\nStep-by-step workflow\n1. Confirm hostname, user, current path, distribution, environment, and approved scope.\n2. Inspect configuration, ownership, process state, logs, network listeners, or storage before mutation.\n3. Apply one narrow, reversible change with the least privilege required.\n4. Verify state and behavior using independent evidence such as logs, status, checksums, or a test request.\n5. Record the change, security impact, monitoring signal, and recovery procedure.\n\nCommand example\n```bash\nid\npwd\nfind . -maxdepth 2 -type f -print\n# Inspect scope, ownership, and side effects before changing state\n```\n\nConfiguration example\n```ini\n[linux-training]\n\tenvironment = isolated-lab\n\tpolicy = inspect-review-recover\n\tprivilege = least\n```\n\nExpected result\nYou should be able to explain which resource changed, which identity performed the action, which evidence supports success, and how to recover. The Academy displays Linux commands and does not execute arbitrary shell commands on its application host.\n\nTroubleshooting\nStart with `pwd`, `whoami`, `id`, `uname -a`, `cat /etc/os-release`, `command -v`, `systemctl status`, relevant logs, and the smallest reproducible check. Preserve evidence before changing permissions, services, storage, firewall rules, or packages.\n\nSecurity considerations\nNever run destructive commands on production or student data. Protect SSH keys and secrets, use least-privilege sudo, restrict file permissions, verify package sources, avoid broad globs, redact logs, and isolate practice environments.\n\nPractice exercise\nDesign a disposable linux cloud server administration workflow with a scope statement, pre-change evidence, one reversible action, verification command, alert or log signal, and rollback plan. Use placeholder hosts and credentials only.\n\nCommon mistakes\n- Operating on the wrong host, directory, device, service, or environment.\n- Using sudo, root shells, wildcards, or force flags without reviewing the target.\n- Treating a green command exit status as proof of service health or security.\n- Committing secrets, copying private logs, or changing production without a recovery plan.\n\nBest practices\nUse idempotent automation, explicit paths, least privilege, immutable or versioned configuration, health checks, checksums, centralized logs, backups, and documented ownership.\n\nSummary\nYou can now apply guided administration to linux cloud server administration as a reviewable Linux state transition with evidence and recovery.\n",
+  "content_file": "lessons/36-linux-cloud-server-administration-guided-administration.json",
+  "content_mm": "Linux Cloud Server Administration: Guided administration ကို Linux administration နှင့် DevOps workflow အဖြစ် လေ့လာနိုင်ပါသည်။ a safe, observable workflow for practicing linux cloud server administration ကို scope၊ privilege၊ evidence၊ security နှင့် recovery boundary များဖြင့် နားလည်ပါမည်။ Platform သည် arbitrary shell command များကို မ run ပါ။",
+  "course_id": "b6a8629a-665d-4493-8e6b-74d9c340d24c",
+  "course_slug": "linux",
+  "description": "a safe, observable workflow for practicing linux cloud server administration",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "fccd0a9d-ae8e-4a48-8847-b6d7bd7fdc02",
+  "module_id": "5d7e921c-2d32-40df-add4-2eb97d66e867",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review scope, privilege, evidence, security, and recovery before retrying.",
+    "id": "548a3f6f-6b2e-4f0b-8bb9-2629a5cc7102",
+    "questions": [
+      {
+        "explanation": "Safe administration makes scope and recovery visible.",
+        "id": "b33d8b7d-e674-4864-a18e-efbc14ce0a7f",
+        "options": [
+          "Target, identity, side effect, evidence, and recovery",
+          "Only the command color",
+          "A shared root password"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before applying guided administration?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Exit status is one signal; inspect behavior, logs, metrics, and security separately.",
+        "id": "ab5b2017-1633-4f38-af98-954c1e2209ac",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful command exit status proves that a production service is healthy.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Narrow privileges and evidence reduce accidental impact.",
+        "id": "088a7e30-6674-4a82-8a5f-b163d250b51b",
+        "options": [
+          "Least privilege, inspection, verification, and documented rollback",
+          "Run every command as root",
+          "Publish SSH private keys"
+        ],
+        "position": 3,
+        "prompt": "Which Linux practice reduces operational risk?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Isolation limits the impact of mistakes.",
+        "id": "8ac64d39-0083-42e1-bfa7-d97b79653a7b",
+        "options": [
+          "An isolated, approved lab",
+          "An unknown production host",
+          "A shared secrets directory"
+        ],
+        "position": 4,
+        "prompt": "Where should destructive administration practice happen?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Linux Cloud Server Administration: Guided administration knowledge check"
+  },
+  "slug": "36-linux-cloud-server-administration-guided-administration",
+  "syntax_reference_ids": [],
+  "title": "Linux Cloud Server Administration: Guided administration",
+  "translation": {
+    "english_available": true,
+    "english_length": 3615,
+    "myanmar_available": true,
+    "myanmar_length": 346
+  }
+}

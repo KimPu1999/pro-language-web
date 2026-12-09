@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "public record CourseDto(String title) {}\n\nSystem.out.println(new CourseDto(\"safe example\"));",
+      "description": "Safe Spring Boot example with local placeholders; the Academy does not execute arbitrary Java.",
+      "filename": "Example.java",
+      "id": "f9191e68-e65e-4509-8d8f-5a3f91540e6d",
+      "language": "java",
+      "lesson_id": "36f4a61a-8f2e-4859-a53b-c02fe0db0d5e",
+      "position": 1,
+      "title": "Spring Data JPA Fundamentals: Guided implementation — java example"
+    },
+    {
+      "code": "Verify DTO/input contract, authorization, transaction, tests, dependency versions, secrets, health, metrics, and rollback evidence.",
+      "description": "Safe Spring Boot example with local placeholders; the Academy does not execute arbitrary Java.",
+      "filename": "verification.txt",
+      "id": "075a316c-2395-4a1a-9fe2-5c7f23661754",
+      "language": "text",
+      "lesson_id": "36f4a61a-8f2e-4859-a53b-c02fe0db0d5e",
+      "position": 2,
+      "title": "Spring Data JPA Fundamentals: Guided implementation — text example"
+    }
+  ],
+  "content_en": "# Spring Data JPA Fundamentals: Guided implementation\n\n## Introduction\nThis lesson develops a typed, validated Spring Boot implementation for spring data jpa fundamentals in a secure, testable Spring Boot service.\n\n## Learning objectives\n- Explain the Spring, Java, API, persistence, security, or operations boundary involved.\n- Build a typed implementation with DTOs, validation, explicit errors, and bounded work.\n- Verify authorization, tests, observability, dependency safety, and deployment evidence.\n\n## Prerequisites\nComplete Module 1 and earlier Spring Boot lessons. Use a disposable local project, supported JDK, pinned dependencies, and synthetic data.\n\n## Detailed theory\nA typed, validated spring boot implementation for is reliable only when request contracts, bean ownership, transaction boundaries, persistence identity, authorization, dependency versions, and operational ownership are explicit. Spring auto-configuration accelerates setup but does not replace validation, object authorization, secure secrets, tests, or rollback planning. Keep the platform FastAPI backend separate from student Spring applications.\n\n## Spring Boot example\n```java\n@Query(\"select c from Course c where c.published = :published order by c.title\")\nPage<Course> findPublished(@Param(\"published\") boolean published, Pageable page);\n```\n\n## Step-by-step workflow\n1. Define the API or service contract, DTOs, validation, ownership, and failure cases.\n2. Use constructor injection and keep Controller-Service-Repository responsibilities explicit.\n3. Enforce authentication, object authorization, parameterized data access, transactions, and safe errors server-side.\n4. Add unit, MVC, integration, contract, security, and migration tests using disposable dependencies.\n5. Measure query, memory, latency, retry, and resource behavior before optimization.\n6. Review dependency changes, secrets, health checks, monitoring, staged rollout, and rollback before release.\n\n## Expected result\nThe example should produce an inspectable typed response, test result, query plan, event, health signal, or build result. Verify status, response shape, authorization, transaction behavior, and assumptions locally.\n\n## Common mistakes\n- Returning persistence entities directly, trusting frontend guards, or skipping DTO validation.\n- Missing transaction boundaries, N+1 queries, unbounded pagination, or non-idempotent retries.\n- Hardcoding secrets, exposing stack traces, accepting invalid tokens, or logging private data.\n- Changing schemas destructively or deploying without health, metrics, dependency, and rollback evidence.\n\n## Security, testing, and operations\nUse constructor injection, Bean Validation, least privilege, secure password hashing, server-side RBAC/object authorization, parameterized queries, additive migrations, dependency review, deterministic tests, structured logs, safe health checks, metrics/traces, secret managers, and rollback triggers.\n\n## Practical exercise\nDesign an isolated spring data jpa fundamentals feature with a typed contract, validation, authorization matrix, test plan, migration or dependency note, observability signal, and recovery plan.\n\n## Mini project\nBuild a small Spring Boot backend feature with DTOs, Controller-Service-Repository layers, secure API behavior, persistence or messaging boundaries, tests, health checks, and a production handoff runbook.\n\n## Summary\nYou can now apply a typed, validated Spring Boot implementation for spring data jpa fundamentals with explicit Java, Spring, data, security, testing, and operational boundaries.\n",
+  "content_file": "lessons/14-spring-data-jpa-fundamentals-guided-implementation.json",
+  "content_mm": "Spring Data JPA Fundamentals: Guided implementation\n\nဤသင်ခန်းစာတွင် Spring Data JPA Fundamentals အတွက် a typed, validated Spring Boot implementation for ကို Spring Boot ဖြင့် လေ့လာမည်။ DTO၊ validation၊ constructor injection၊ authorization၊ transaction၊ test၊ dependency၊ secret၊ observability နှင့် rollback ကို ရှင်းလင်းစွာ သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nDisposable Spring Boot project နှင့် synthetic data ဖြင့် feature တစ်ခုတည်ဆောက်ပြီး expected result၊ authorization matrix၊ test plan၊ migration/dependency note၊ monitoring signal နှင့် recovery plan ထည့်ပါ။",
+  "course_id": "e60520bf-4ea9-4108-b15f-1d140f43b8b3",
+  "course_slug": "spring-boot",
+  "description": "a typed, validated Spring Boot implementation for spring data jpa fundamentals",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "36f4a61a-8f2e-4859-a53b-c02fe0db0d5e",
+  "module_id": "84b78df9-561e-4127-b38a-8e62a052d7bd",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Spring contracts, validation, authorization, persistence, testing, observability, and deployment boundaries.",
+    "id": "fc349a68-f8aa-4d79-affa-abdf9483564c",
+    "questions": [
+      {
+        "explanation": "Professional Spring services make data and operational boundaries visible.",
+        "id": "a1189df1-6729-44c8-9f7f-d80908bc2b0e",
+        "options": [
+          "Contract, validation, authorization, tests, owner, and rollback",
+          "Only a successful local start",
+          "A secret in application.properties"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping spring data jpa fundamentals?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Authorization must be enforced server-side for every protected object and action.",
+        "id": "9411c8ac-364b-4ab5-947d-e5f7d748a0a6",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a frontend route guard replaces Spring Security authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Backend reliability needs explicit contracts, security, testing, and observability.",
+        "id": "0c6a6e62-f688-4b60-9765-da05144ac2f5",
+        "options": [
+          "DTOs, bounded queries, transactions, tests, dependency review, health checks, and metrics",
+          "Return entities and trust all client IDs",
+          "Log tokens for debugging"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves Spring Boot reliability?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Secrets belong in controlled configuration and must not be exposed to clients.",
+        "id": "1b1178b4-dda9-48ff-b537-866ca5244e7c",
+        "options": [
+          "Externalized server-side secret configuration",
+          "Source code or public application properties",
+          "A DTO returned to the browser"
+        ],
+        "position": 4,
+        "prompt": "Where should Spring credentials be stored?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Spring Data JPA Fundamentals: Guided implementation knowledge check"
+  },
+  "slug": "14-spring-data-jpa-fundamentals-guided-implementation",
+  "syntax_reference_ids": [],
+  "title": "Spring Data JPA Fundamentals: Guided implementation",
+  "translation": {
+    "english_available": true,
+    "english_length": 3577,
+    "myanmar_available": true,
+    "myanmar_length": 563
+  }
+}

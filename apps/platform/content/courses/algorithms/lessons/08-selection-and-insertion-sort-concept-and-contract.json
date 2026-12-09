@@ -1,0 +1,122 @@
+{
+  "code_examples": [
+    {
+      "code": "def solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))",
+      "description": "Runnable read-only example. Expected output: [1, 2, 3]",
+      "filename": "example_1.py",
+      "id": "f755c592-fa19-4a94-a494-08ed63bd5e09",
+      "language": "python",
+      "lesson_id": "c642167b-cb3c-4e1a-a2e5-7f17656f401f",
+      "position": 1,
+      "title": "Selection and Insertion Sort: Concept and Contract — primary implementation"
+    },
+    {
+      "code": "values = []\nprint('empty input ->', values)",
+      "description": "Runnable read-only example. Expected output: empty input -> []",
+      "filename": "example_2.py",
+      "id": "74902166-23c1-422c-9cbc-71924ad845d3",
+      "language": "python",
+      "lesson_id": "c642167b-cb3c-4e1a-a2e5-7f17656f401f",
+      "position": 2,
+      "title": "Selection and Insertion Sort: Concept and Contract — edge case"
+    },
+    {
+      "code": "n = 1000\nprint('state transitions are bounded by n =', n)",
+      "description": "Runnable read-only example. Expected output: state transitions are bounded by n = 1000",
+      "filename": "example_3.py",
+      "id": "e120d417-8c75-4e06-95f7-1a3916b308aa",
+      "language": "python",
+      "lesson_id": "c642167b-cb3c-4e1a-a2e5-7f17656f401f",
+      "position": 3,
+      "title": "Selection and Insertion Sort: Concept and Contract — complexity check"
+    }
+  ],
+  "content_en": "Introduction\nSelection and Insertion Sort: Concept and Contract introduces simple sorting invariants; define the input, output, constraints, and invariant through a deterministic algorithm trace.\n\nLearning objectives\n- State the problem, inputs, outputs, constraints, and correctness condition.\n- Write pseudocode and preserve an invariant while implementing simple sorting invariants; define the input, output, constraints, and invariant.\n- Explain correctness, edge cases, and time and space complexity.\n\nPrerequisites\nComplete Module 7 and the preceding lesson in this module.\n\nProblem statement\nGiven a valid input and the stated constraints, apply simple sorting invariants; define the input, output, constraints, and invariant and return a result without changing the contract.\n\nInput and output examples\nInput: [5, 1, 4, 2], target=4\nOutput: a valid index or ordered result.\n\nConstraints\nState input size, ordering, duplicate behavior, numeric range, and whether mutation is allowed before implementation.\n\nComplete theory\nFor Selection and Insertion Sort, define the input, output, constraints, and invariant. Start with the contract and constraint range, identify the state that changes, and choose a representation that makes the invariant visible. Compare the baseline with the optimized approach before claiming a complexity improvement.\n\nPseudocode\n```text\nread input and constraints\ninitialize state and invariant\nrepeat while the search/work condition holds\n  apply one valid transition\nreturn the postcondition\n```\n\nFlowchart\n`start -> validate assumptions -> process one state -> condition? -> next state / return -> end`\n\nInteractive visualization\nUse `/courses/algorithms/visualizer` to step through deterministic search and sorting traces. The visual state represents the actual values and operation counters; it is not a decorative animation.\n\nWorking implementations\n```python\ndef solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))\n```\n\nExpected output\nThe sample produces deterministic output. Run equivalent examples locally with the documented compiler or interpreter; hosted arbitrary execution is disabled.\n\nLine-by-line explanation\nThe input establishes the state, each loop transition reduces or advances the remaining work, and the return value satisfies the postcondition. Check the first, last, empty, duplicate, and already-solved cases.\n\nCorrectness explanation\nThe invariant is true before the first iteration, preserved by every transition, and strong enough at termination to prove the result. If the algorithm uses recursion, prove the base case and that each call moves toward it.\n\nTime complexity\nState best, average, and worst cases separately. Use O notation for growth, identify amortized assumptions, and do not call an average-case bound a guaranteed worst-case bound.\n\nSpace complexity\nReport auxiliary memory separately from input storage, including recursion depth, queues, temporary arrays, and graph metadata.\n\nEdge cases\nEmpty input, one element, duplicate values, already sorted input, reverse order, missing target, maximum constraint, and invalid assumptions must be tested explicitly.\n\nCommon mistakes\n- Applying binary search to unsorted data.\n- Using a loop without a progress or termination argument.\n- Ignoring integer overflow or midpoint calculation in C/C++.\n- Reporting only a typical case and omitting worst-case behavior.\n\nBest practices\nKeep pseudocode and implementation aligned, use bounds checks, test a trusted reference, document stability and mutation, and make complexity assumptions visible.\n\nSecurity considerations\nThe platform displays read-only code. It does not compile or execute arbitrary C/C++/Python/Java in FastAPI workers and does not expose hidden answers in the client bundle.\n\nPractice exercises\n- Easy: trace the algorithm on a three-element input.\n- Medium: add an empty and duplicate case with a written invariant.\n- Challenge: implement the same contract in two supported languages and compare complexity.\nHint: write the postcondition before optimizing.\nGuided solution: formalize -> trace -> implement -> prove -> test -> measure.\n\nQuiz\n1. What should be written before code? Problem contract, constraints, and invariant.\n2. True or false: average-case O(n) is automatically worst-case O(n). False.\n3. What does a correctness proof establish? That the implementation satisfies the stated contract.\n4. What is unsafe without an isolated runner? Executing arbitrary student code.\n\nSummary\nYou can now explain simple sorting invariants; define the input, output, constraints, and invariant, trace its real state transitions, and justify correctness and complexity.\n\nNext lesson\nSelection and Insertion Sort: Worked Implementation\n",
+  "content_file": "lessons/08-selection-and-insertion-sort-concept-and-contract.json",
+  "content_mm": "Selection and Insertion Sort: Concept and Contract သည် simple sorting invariants; define the input, output, constraints, and invariant ကို algorithm design အဖြစ် လေ့လာသည့် lesson ဖြစ်သည်။\n\nSelection and Insertion Sort ၏ Concept and Contract တွင် simple sorting invariants ကို contract၊ invariant၊ correctness၊ complexity နှင့် edge case များဖြင့် လေ့လာပါမည်။\n\n```python\ndef solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))\n```\n\nမျှော်မှန်း output: [1, 2, 3]",
+  "course_id": "05078316-e071-4821-b8f8-e1a5614c4993",
+  "course_slug": "algorithms",
+  "description": "For Selection and Insertion Sort, define the input, output, constraints, and invariant. Start with the contract and constraint range, identify the state that changes, and choose a representation that makes the invariant visible. Compare the baseline with the optimized approach before claiming a complexity improvement.",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "description_en": "Implement simple sorting invariants; define the input, output, constraints, and invariant; include a contract, invariant, correctness note, complexity analysis, and boundary tests.",
+      "description_mm": "Selection and Insertion Sort ၏ Concept and Contract တွင် simple sorting invariants ကို contract၊ invariant၊ correctness၊ complexity နှင့် edge case များဖြင့် လေ့လာပါမည်။ contract၊ invariant၊ correctness၊ complexity နှင့် boundary test များ ထည့်ပါ။",
+      "difficulty": "intermediate",
+      "id": "e98489f5-a3d9-4065-81ff-36a6074e3bb9",
+      "language": "python",
+      "lesson_id": "c642167b-cb3c-4e1a-a2e5-7f17656f401f",
+      "slug": "algorithms-m08-1-selection-and-insertion-sort-concept-and-contract",
+      "starter_code": "def solve(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\nprint(solve([1, 1, 2, 3, 3]))",
+      "tests": [],
+      "title": "Selection and Insertion Sort: Concept and Contract lab"
+    }
+  ],
+  "id": "c642167b-cb3c-4e1a-a2e5-7f17656f401f",
+  "module_id": "8c1d8a4f-7921-4468-8d16-558afd57fe02",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the contract, invariant, correctness proof, complexity, and edge cases before retrying.",
+    "id": "01150038-2bb8-479b-9153-9349f5f7c9a7",
+    "questions": [
+      {
+        "explanation": "The contract defines behavior and the invariant supports correctness.",
+        "id": "88771d50-6837-4d9a-843b-3b656cfa25b0",
+        "options": [
+          "A contract and invariant",
+          "Only a screenshot",
+          "An unbounded loop"
+        ],
+        "position": 1,
+        "prompt": "Which artifact best clarifies simple sorting invariants; define the input, output, constraints, and invariant?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "They describe different input distributions or guarantees.",
+        "id": "0241e387-ed0e-419b-924b-7d53549d893b",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a worst-case claim can be replaced by an average-case claim.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Edge cases reveal incorrect assumptions and bounds.",
+        "id": "97d27c52-d0e5-4ecc-b738-19f9e00101f4",
+        "options": [
+          "Empty and maximum valid input",
+          "Only one typical input",
+          "No edge cases"
+        ],
+        "position": 3,
+        "prompt": "Which case should be tested?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Process, network, filesystem, and resource isolation are required.",
+        "id": "ec2760d5-ba98-44e5-8bf6-17f8cb37ebf8",
+        "options": [
+          "A strongly isolated runner",
+          "The API worker",
+          "The browser with secrets"
+        ],
+        "position": 4,
+        "prompt": "Where should untrusted code execute?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Selection and Insertion Sort: Concept and Contract knowledge check"
+  },
+  "slug": "08-selection-and-insertion-sort-concept-and-contract",
+  "syntax_reference_ids": [],
+  "title": "Selection and Insertion Sort: Concept and Contract",
+  "translation": {
+    "english_available": true,
+    "english_length": 4854,
+    "myanmar_available": true,
+    "myanmar_length": 592
+  }
+}

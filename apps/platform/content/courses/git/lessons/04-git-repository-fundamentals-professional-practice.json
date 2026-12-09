@@ -1,0 +1,87 @@
+{
+  "code_examples": [
+    {
+      "code": "git status\ngit diff --check\ngit log --oneline --decorate -5\ngit branch --show-current  # review testing, maintenance, automation, and delivery for git repository fundamentals",
+      "description": "Read-only Git example. Use an isolated local repository; the platform does not execute commands.",
+      "filename": "workflow.sh",
+      "id": "32b58510-6d78-4a39-b71f-3662f19d4870",
+      "language": "bash",
+      "lesson_id": "575765bb-025e-4ecd-9e95-4d5310b73d26",
+      "position": 1,
+      "title": "Git Repository Fundamentals: Professional Practice — bash example"
+    },
+    {
+      "code": "[core]\n    hooksPath = .githooks\n[pull]\n    rebase = false\n",
+      "description": "Read-only Git example. Use an isolated local repository; the platform does not execute commands.",
+      "filename": ".gitconfig",
+      "id": "76588622-7d8b-41c9-82b8-2193c5c4cf37",
+      "language": "ini",
+      "lesson_id": "575765bb-025e-4ecd-9e95-4d5310b73d26",
+      "position": 2,
+      "title": "Git Repository Fundamentals: Professional Practice — ini example"
+    }
+  ],
+  "content_en": "# Git Repository Fundamentals: Professional Practice\n\n## Introduction\nThis lesson covers testing, maintenance, automation, and delivery for git repository fundamentals through a safe, review-first Git workflow.\n\n## Learning objectives\n- Explain the working tree, index, commit, branch, remote, or collaboration boundary.\n- Predict command effects before running them in an isolated repository.\n- Apply review, credential protection, recovery, and shared-history discipline.\n\n## Prerequisites\nComplete the earlier Git modules and use a disposable local repository.\n\n## Repository workflow\nWorking tree -> staging area/index -> commit history -> reviewed branch -> trusted remote\n\n## Detailed theory\nThis lesson applies testing, maintenance, automation, and delivery for git repository fundamentals. Inspect the repository and current branch before mutating it, review staged content, make small focused commits, protect shared branches, and preserve a recovery path. Never commit secrets, personal data, generated credentials, or unreviewed artifacts.\n\n## Command example\n```bash\ngit status\ngit diff --check\ngit log --oneline --decorate -5\ngit branch --show-current  # review testing, maintenance, automation, and delivery for git repository fundamentals\n```\n\n## Configuration example\n```ini\n[core]\n    hooksPath = .githooks\n[pull]\n    rebase = false\n\n```\n\n## Expected output\nA local review should show the current branch, clean or changed status, whitespace-check result, and recent commit evidence. CodeMaster Academy displays examples and never executes learner Git commands.\n\n## Line-by-line explanation\nInspecting status establishes scope. The diff check catches whitespace problems, log shows the commit graph, and branch information identifies the current collaboration boundary. A configuration value should be reviewed before applying it to a shared repository.\n\n## Troubleshooting\nStart with `pwd`, `git rev-parse --show-toplevel`, `git status`, and the relevant diff. Preserve evidence before reset, clean, rebase, or force-push operations. Use an isolated clone when practicing recovery.\n\n## Security considerations\nNever commit tokens, private keys, `.env` files, or personal data. Rotate leaked credentials immediately, verify remotes, use least-privilege access, protect branches, and avoid copying sensitive diffs into public channels. `.gitignore` does not erase secrets already in history.\n\n## Practice exercise\nCreate an isolated repository for testing, maintenance, automation, and delivery for git repository fundamentals. Make three focused commits, review staged content, record the graph and recovery plan, and explain which operations would rewrite shared history.\n\n## Common mistakes\n- Running commands in the wrong repository or branch.\n- Confusing unstaged and staged changes.\n- Force pushing shared history without an approved recovery plan.\n- Treating a clean status as proof that the code is tested or secure.\n\n## Best practices\nUse small intent-focused commits, protected branches, credential managers, reviewed remotes, signed or attributable changes where appropriate, and automated checks before merging.\n\n## Summary\nYou can now apply testing, maintenance, automation, and delivery for git repository fundamentals as a sequence of reviewable repository state transitions.\n",
+  "content_file": "lessons/04-git-repository-fundamentals-professional-practice.json",
+  "content_mm": "Git Repository Fundamentals: Professional Practice ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\ngit repository fundamentals အတွက် repository state၊ review၊ security၊ recovery နှင့် professional workflow ကို လေ့လာပါမည်။\n\nPlatform သည် Git command များကို မ run ပါ။",
+  "course_id": "cbaff31f-0b0b-4e51-a376-d398b80387ea",
+  "course_slug": "git",
+  "description": "This lesson applies testing, maintenance, automation, and delivery for git repository fundamentals. Inspect the repository and current branch before mutating it, review staged content, make small focused commits, protect shared branches, and preserve a recovery path. Never commit secrets, personal data, generated credentials, or unreviewed artifacts.",
+  "duration_minutes": 40,
+  "exercises": [],
+  "id": "575765bb-025e-4ecd-9e95-4d5310b73d26",
+  "module_id": "aff2ce5f-ef82-46d8-af3a-efdac23185a4",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review repository state, history safety, collaboration, credentials, and recovery.",
+    "id": "e255c2dc-3ffa-4ead-85ee-0ac6440ac1f9",
+    "questions": [
+      {
+        "explanation": "A safe Git workflow makes state and recovery boundaries visible.",
+        "id": "e3f59595-e531-481f-86b0-552927b35ea5",
+        "options": [
+          "Repository scope, intended change, review, and recovery",
+          "Only a branch color",
+          "A shared access token in config"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when applying testing, maintenance, automation, and delivery for git repository fundamentals?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Rotate the secret and use a reviewed history-removal procedure when needed.",
+        "id": "a4a7d79f-7f34-47d2-8792-6b22109788af",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: .gitignore erases a secret already committed to history.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Review and protected branch policy reduce accidental or unsafe changes.",
+        "id": "630ed922-d9cc-4868-95b0-030957807375",
+        "options": [
+          "Review changes and protect branches",
+          "Force push by default",
+          "Commit credentials for convenience"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects shared Git history?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Git Repository Fundamentals: Professional Practice knowledge check"
+  },
+  "slug": "04-git-repository-fundamentals-professional-practice",
+  "syntax_reference_ids": [],
+  "title": "Git Repository Fundamentals: Professional Practice",
+  "translation": {
+    "english_available": true,
+    "english_length": 3306,
+    "myanmar_available": true,
+    "myanmar_length": 263
+  }
+}

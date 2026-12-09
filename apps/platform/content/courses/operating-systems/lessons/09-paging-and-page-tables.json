@@ -1,0 +1,112 @@
+{
+  "code_examples": [
+    {
+      "code": "virtual address -> page table -> physical frame\npermission check -> access",
+      "description": "Safe example for Paging and Page Tables; capture actual output in an isolated environment.",
+      "filename": "paging-and-page-tables.txt",
+      "id": "0f7f9a48-0316-42d3-86a8-d7da90a42c66",
+      "language": "text",
+      "lesson_id": "0cbf920a-9b84-48f9-a48a-ea0c5c44b73e",
+      "position": 1,
+      "title": "Paging and Page Tables example"
+    },
+    {
+      "code": "Verify assumptions, platform/version, state transitions, invariants, failure behavior, actual output, and cleanup.",
+      "description": "Safe verification checklist; use a disposable VM or emulator for privileged experiments.",
+      "filename": "verification.txt",
+      "id": "0041b65a-2a90-4386-8a69-469f91b0f734",
+      "language": "text",
+      "lesson_id": "0cbf920a-9b84-48f9-a48a-ea0c5c44b73e",
+      "position": 2,
+      "title": "Paging and Page Tables verification checklist"
+    }
+  ],
+  "content_en": "Introduction\nPaging and Page Tables develops practical understanding of paging and page tables within Memory Management.\n\nLearning objectives\n- Explain the abstraction, state, and ownership model behind paging and page tables.\n- Trace its kernel or systems boundary and identify a failure mode.\n- Verify behavior with a safe, reproducible observation.\n\nPrerequisites\nComplete the preceding lesson in this module, basic C or command-line work, and safe lab practice.\n\nDetailed theory\nPaging and page tables is a contract between programs, the operating system, and hardware. A professional design names the resource owner, validates inputs at the boundary, preserves invariants, handles partial or failed operations, and emits enough evidence to diagnose a fault. The same concept can be simulated in memory before it is attempted in a disposable VM.\n\nArchitecture explanation\napplication -> API/system call -> kernel subsystem -> resource or device -> observable result\n\nTerminology\n- Boundary: where authority, validation, or trust changes.\n- Invariant: a property that must remain true across transitions.\n- Backpressure: limiting producers when consumers or resources are full.\n\nPractical demonstration (text)\n```text\nvirtual address -> page table -> physical frame\npermission check -> access\n```\n\nExpected output\nThe trace reports translation, permission, and fault behavior. Exact identifiers and timings vary by platform; record actual output and environment instead of inventing results.\n\nStep-by-step explanation\n1. Define the resource, input, and safety boundary.\n2. Run the smallest deterministic or read-only example.\n3. Trace state, ownership, ordering, and permission checks.\n4. Compare observed behavior with the contract.\n5. Test one failure path and document cleanup.\n\nCommon mistakes\n- Assuming one Linux implementation or scheduler policy is universal.\n- Ignoring partial I/O, races, stale state, permissions, or resource limits.\n- Running privileged or destructive commands on a host OS.\n\nDebugging guidance\nCheck platform/version, arguments, permissions, resource state, logs, and the smallest reproducer. Use sanitizers for C, deterministic traces for simulators, and QEMU/xv6 or a disposable Linux VM for kernel and isolation labs.\n\nSecurity considerations\nDo not execute arbitrary student commands in the API process or modify the student's host operating system. Keep credentials out of code and logs. Use least privilege, bounded inputs, snapshots, and explicit teardown.\n\nExercise\nCreate a small, reviewable experiment for paging and page tables. Define inputs, state transitions, expected behavior, one failure case, and cleanup. Use a disposable VM/emulator whenever the experiment can affect kernel, storage, device, or namespace state.\n\nHomework\nWrite an evidence report with architecture, assumptions, observed output, one failure case, and a rollback or cleanup plan.\n\nQuiz\nWhich practice makes this lesson trustworthy?\nOptions: validated, observable, isolated experiment; bypassing checks; relying on an unverified guess\nCorrect answer: validated, observable, isolated experiment\nExplanation: Systems results require a defined boundary, evidence, and safe recovery.\n\nKey takeaways\n- Paging and page tables has a measurable contract and failure behavior.\n- Invariants, least privilege, and bounded resources reduce risk.\n- Reproducible evidence is more useful than an unsupported claim.\n\nNext lesson\nPage Faults and Demand Paging\n\n\nSyntax and command notes\nUse the smallest valid syntax for Paging and Page Tables; validate arguments, handle errors, and preserve cleanup boundaries.\n\nRelevant algorithms\nTrace Paging and Page Tables as a state machine. Compare FIFO with a fair or priority policy where applicable, and record queue length, service time, failures, invariants, and cleanup state.\n\nPractical lab\nObjective: verify Paging and Page Tables in a repeatable lab. Record tool versions, run the smallest example, capture stdout/stderr, vary one input, verify the invariant, then remove temporary state or destroy the VM snapshot. Troubleshoot permissions, limits, logs, and the exact command before changing multiple variables.\n\nBest practices\nPrefer least privilege, deterministic inputs, bounded resources, explicit ownership, reproducible tests, and disposable environments for risky experiments.\n\nAnswer explanation\nThe safe answer defines the boundary, records evidence, preserves invariants, and leaves a recovery path; unsafe alternatives hide failures or create unnecessary risk.",
+  "content_file": "lessons/09-paging-and-page-tables.json",
+  "content_mm": "Paging and Page Tables\n\nရည်ရွယ်ချက်\nPaging and Page Tables ကို systems engineering အမြင်ဖြင့် လေ့လာပါမည်။\n\nလေ့ကျင့်ခန်း\nCreate a small, reviewable experiment for paging and page tables. Define inputs, state transitions, expected behavior, one failure case, and cleanup. Use a disposable VM/emulator whenever the experiment can affect kernel, storage, device, or namespace state.\n\nQuiz\nမှန်ကန်သောနည်းလမ်းမှာ validated၊ observable၊ isolated experiment ဖြစ်သည်။\n\nHost OS ကို မပြုပြင်ဘဲ VM/QEMU/xv6 ထဲတွင်သာ အဆင့်မြင့် lab များ ပြုလုပ်ပါ။\n\nလေ့ကျင့်ခန်းနှင့် Quiz\nInput ကို validate လုပ်ပြီး actual output ကို မှတ်တမ်းတင်ပါ။ အဖြေများကို reviewer စစ်ဆေးပြီးမှ publish လုပ်ပါ။",
+  "course_id": "fb072486-7549-4910-8986-f98211e18baf",
+  "course_slug": "operating-systems",
+  "description": "Paging and Page Tables — Memory Management",
+  "duration_minutes": 50,
+  "exercises": [
+    {
+      "description_en": "Create a small, reviewable experiment for paging and page tables. Define inputs, state transitions, expected behavior, one failure case, and cleanup. Use a disposable VM/emulator whenever the experiment can affect kernel, storage, device, or namespace state.",
+      "description_mm": "Paging and Page Tables ကို လုံခြုံသော lab ထဲတွင် လေ့ကျင့်ပါ။ Paging and Page Tables ကို စစ်ဆေးပြီး cleanup လုပ်ပါ။",
+      "difficulty": "intermediate",
+      "id": "29369067-bbe6-4e80-a45c-60f6b3437ef3",
+      "language": "text",
+      "lesson_id": "0cbf920a-9b84-48f9-a48a-ea0c5c44b73e",
+      "slug": "os-paging-and-page-tables",
+      "starter_code": "",
+      "tests": [],
+      "title": "Paging and Page Tables lab"
+    }
+  ],
+  "id": "0cbf920a-9b84-48f9-a48a-ea0c5c44b73e",
+  "module_id": "f11c7fb7-5451-4bcd-a861-83f4d18bd5e4",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the contract, boundary, and failure behavior before continuing.",
+    "id": "bd2ce1c6-4e9d-4683-a093-23e0b4f4513e",
+    "questions": [
+      {
+        "explanation": "The first option is the safe, evidence-based systems approach.",
+        "id": "e8c51dbc-9423-4b61-8342-0b2c2f80da9b",
+        "options": [
+          "A validated, observable treatment of paging and page tables",
+          "Skip validation and trust the input",
+          "Change the host system first"
+        ],
+        "position": 1,
+        "prompt": "Which approach best demonstrates Paging and Page Tables?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "OS behavior varies by implementation, configuration, and version.",
+        "id": "024ed466-14de-4d9e-a933-6196449a97b9",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a single platform observation proves every operating system behaves identically.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Snapshots and isolated environments reduce host impact.",
+        "id": "67628dfc-5476-43d0-9dc2-c825b3143108",
+        "options": [
+          "A disposable VM, emulator, or xv6 environment",
+          "The developer's primary host without a snapshot",
+          "An unknown production server"
+        ],
+        "position": 3,
+        "prompt": "Which lab boundary is safest for kernel, driver, or isolation experiments?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Reproducible evidence makes systems results reviewable.",
+        "id": "60aee7f7-bca7-4864-bd76-7d27b1e2c14e",
+        "options": [
+          "Inputs, environment, actual output, failure case, and cleanup evidence",
+          "Only an unsupported conclusion",
+          "A secret credential in logs"
+        ],
+        "position": 4,
+        "prompt": "What should a systems experiment record?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Paging and Page Tables knowledge check"
+  },
+  "slug": "09-paging-and-page-tables",
+  "syntax_reference_ids": [],
+  "title": "Paging and Page Tables",
+  "translation": {
+    "english_available": true,
+    "english_length": 4526,
+    "myanmar_available": true,
+    "myanmar_length": 669
+  }
+}
