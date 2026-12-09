@@ -1,3 +1,2 @@
-"use client";
-import Link from "next/link";import{useEffect,useState}from"react";import{projectApi}from"@/lib/project-api";import{Card,Skeleton}from"@/components/ui";
-export default function Portfolio(){const[data,setData]=useState<any>(null);useEffect(()=>{projectApi.portfolio().then(setData).catch(()=>setData({visibility:"private",projects:[]}))},[]);if(!data)return <section className="mx-auto max-w-5xl px-5 py-14"><Skeleton className="h-48"/></section>;return <section className="mx-auto max-w-5xl px-5 py-14"><p className="text-sm text-indigo-300">Your portfolio</p><h1 className="mt-2 text-4xl font-bold">Showcase verified work</h1><Card className="mt-8 p-7"><p className="text-slate-400">Visibility: <span className="text-white">{data.visibility}</span></p><Link className="mt-5 inline-block text-indigo-300" href="/portfolio/edit">Edit portfolio →</Link></Card></section>}
+import Phase11Studio from "@/components/phase11-studio";
+export default function Portfolio() { return <Phase11Studio initialView="portfolio" />; }
