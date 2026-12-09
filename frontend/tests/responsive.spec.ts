@@ -69,7 +69,11 @@ test("public routes stay within the viewport across the responsive matrix", asyn
   const results: LayoutResult[] = [];
   await page.goto("/courses/c-programming", { waitUntil: "domcontentloaded" });
   const moduleRoute = await page.locator('a[href^="/courses/c-programming/modules/"]').first().getAttribute("href");
-  const lessonRoute = await page.locator('a[href^="/courses/c-programming/learn/"]').first().getAttribute("href");
+  let lessonRoute: string | null = null;
+  if (moduleRoute) {
+    await page.goto(moduleRoute, { waitUntil: "domcontentloaded" });
+    lessonRoute = await page.locator('a[href^="/courses/c-programming/learn/"]').first().getAttribute("href");
+  }
   const routes = [...baseRoutes, "/courses/c-programming", moduleRoute, lessonRoute].filter((route): route is string => Boolean(route));
 
   for (const route of routes) {
@@ -118,12 +122,19 @@ test("public routes stay within the viewport across the responsive matrix", asyn
 });
 
 test("course catalog keeps internal table scrolling without page overflow", async ({ page }) => {
-  await page.addInitScript(() => window.localStorage.setItem("cm_theme", "light"));
+  await page.addInitScript(() => {
+    window.localStorage.setItem("cm_theme", "light");
+    window.localStorage.removeItem("codemaster-course-catalog-preferences-v1");
+  });
   let hasInternalScroller = false;
   for (const width of [390, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/courses", { waitUntil: "domcontentloaded" });
-    await page.getByRole("button", { name: "Table view" }).click();
+    await page.waitForTimeout(500);
+    const tableView = page.getByRole("button", { name: "Table view" });
+    await expect(tableView).toBeVisible();
+    await tableView.click();
+    await expect(tableView).toHaveAttribute("aria-pressed", "true");
     await expect(page.getByRole("table")).toBeVisible();
     const result = await page.evaluate(() => ({ clientWidth: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth, tableScrollers: Array.from(document.querySelectorAll<HTMLElement>("div")).filter((element) => element.scrollWidth > element.clientWidth + 1 && getComputedStyle(element).overflowX === "auto").length }));
     expect(result.scrollWidth).toBeLessThanOrEqual(result.clientWidth + 1);
