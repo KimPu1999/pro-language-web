@@ -11,7 +11,7 @@ CodeMaster Academy is a frontend-only programming learning platform. Published c
 - PWA/offline packages generated from the published static content.
 - No required FastAPI, PostgreSQL, Redis, Docker service, API proxy, or online authentication.
 
-The `backend/`, `frontend/`, and `apps/admin/` trees are retained as historical/migration material while Phase 09 content reconciliation and archival review continues. They are not started by the public platform and are not required for its build.
+The obsolete `backend/` source has been removed. The older `frontend/` and `apps/admin/` trees remain as historical migration material only; they are not started by the public platform and are not part of the Vercel deployment. The active application has no API, database, Redis, Docker, or online-authentication dependency.
 
 ## Requirements and quick start
 
@@ -71,4 +71,4 @@ Do not place secrets in `NEXT_PUBLIC_*` variables. Verify the production build, 
 - SEO validation currently reports six known duplicate jQuery content routes that are omitted from the sitemap.
 - The build reports a Next.js workspace-root warning because the repository contains multiple lockfiles.
 
-See [docs/phase-09/FINAL_GO_NO_GO_REPORT.md](docs/phase-09/FINAL_GO_NO_GO_REPORT.md) for current release evidence and blockers.
+See [docs/backend-removal/FINAL_BACKEND_REMOVAL_REPORT.md](docs/backend-removal/FINAL_BACKEND_REMOVAL_REPORT.md) for the final removal evidence and [docs/backend-removal/FINAL_GO_NO_GO.md](docs/backend-removal/FINAL_GO_NO_GO.md) for the release decision.

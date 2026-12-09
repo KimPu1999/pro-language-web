@@ -15,6 +15,7 @@ let lessons = 0;
 let exercises = 0;
 let quizzes = 0;
 let projects = 0;
+const publishedProjects = fs.existsSync(path.join(root, "projects/index.json")) ? read("projects/index.json").projects ?? [] : [];
 
 function addUrl(url) { if (urls.has(url)) warnings.push(`Duplicate content route omitted from sitemap: ${url}`); urls.add(url); }
 for (const course of courses) {
@@ -59,6 +60,7 @@ for (const course of courses) {
   }
 }
 for (const algorithm of ["bubble-sort", "insertion-sort", "binary-search"]) addUrl(`/visualizers/${algorithm === "binary-search" ? "searching" : "sorting"}/${algorithm}`);
+for (const project of publishedProjects) { projects += 1; addUrl(`/projects/${project.slug}`); }
 
 const expected = urls.size;
 const report = { status: errors.length ? "failed" : "pass", errors, warnings, counts: { courses: courses.length, modules, lessons, exercises, quizzes, projects, algorithms: 3, indexableUrls: urls.size, expectedIndexableUrls: expected }, coverage: { courseDescriptions: courses.filter((c) => Boolean((c.seo_description || c.short_description || c.description)?.trim())).length, lessonDescriptions: "see warnings", canonicalPolicy: "centralized absolute URL generator", sitemapPaths: urls.size }, notes: ["Sitemap entries are generated from published static content.", "English and Myanmar are client-selected on the same stable URLs; untranslated content is not labelled as Myanmar.", "No fake last-modified dates are emitted."] };

@@ -67,6 +67,7 @@ const publicRouteFiles = routeFiles.filter((file) => !file.includes("/admin/") &
 const testableSource = [...appFiles, ...componentFiles, ...libFiles].map((file) => fs.readFileSync(file, "utf8")).join("\n");
 const secretMatches = [...testableSource.matchAll(/(?:sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{20,}|(?:DATABASE_URL|POSTGRES_PASSWORD|VERCEL_TOKEN)\s*=\s*[^\s"']+)/g)].map((match) => match[0].slice(0, 24));
 const algorithms = ["bubble-sort", "insertion-sort", "binary-search"];
+const publishedProjects = fs.existsSync(path.join(contentRoot, "projects/index.json")) ? readJson(path.join(contentRoot, "projects/index.json")).projects ?? [] : [];
 const totalModules = modules.length;
 const totalLessons = records.filter((item) => item.lesson).length;
 const totalCodeExamples = records.reduce((sum, item) => sum + (item.lesson?.code_examples?.length ?? 0), 0);
@@ -74,7 +75,7 @@ const totalExercises = records.reduce((sum, item) => sum + (item.lesson?.exercis
 const totalQuizzes = records.filter((item) => item.lesson?.quiz).length;
 const totalQuizQuestions = records.reduce((sum, item) => sum + (item.lesson?.quiz?.questions?.length ?? 0), 0);
 const totalSyntaxReferenceIds = [...new Set(records.flatMap((item) => item.lesson?.syntax_reference_ids ?? []))].length;
-const totalProjects = records.filter((item) => /project|capstone|assessment/i.test(`${item.lesson?.title ?? ""} ${item.lesson?.slug ?? ""}`)).length;
+const totalProjects = publishedProjects.length + records.filter((item) => /project|capstone|assessment/i.test(`${item.lesson?.title ?? ""} ${item.lesson?.slug ?? ""}`)).length;
 const totalMediaAssets = records.reduce((sum, item) => sum + (item.lesson?.public_media?.length ?? 0), 0);
 const counts = { publishedCourses: courses.length, totalCourses: index.courses.length, totalModules, totalLessons, totalSyntaxReferences: totalSyntaxReferenceIds, totalCodeExamples, totalExercises, totalQuizzes, totalQuizQuestions, totalProjects, totalProjectMilestones: 0, totalLearningPaths: 0, totalAlgorithms: algorithms.length, totalChallenges: 0, totalPublishedPages: publicRouteFiles.length, totalMediaAssets, totalTestableRoutes: publicRouteFiles.length + totalLessons + courses.length };
 const completenessSummary = Object.fromEntries(Object.entries(completeness).map(([key, values]) => [key, { count: values.length, sample: values.slice(0, 12) }]));
