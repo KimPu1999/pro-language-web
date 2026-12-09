@@ -1,44 +1,19 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { api, courseLearningApi, syntaxApi } from "@/lib/api";
-import type { CourseLearning, Lesson } from "@/lib/types";
+import { getStaticLesson } from "@/lib/static-course-content";
 import { LessonReader } from "@/components/lesson-reader";
 import { LearningSidebar } from "@/components/learning-sidebar";
 import { PublicFooter } from "@/components/public-footer";
 
 export default async function LessonPage({ params }: { params: Promise<{ courseSlug: string; lessonSlug: string }> }) {
   const { courseSlug, lessonSlug } = await params;
-  let course: CourseLearning;
-  let lesson: Lesson;
-  try {
-    try {
-      [course, lesson] = await Promise.all([
-        courseLearningApi.course(courseSlug),
-        courseLearningApi.lesson(courseSlug, lessonSlug),
-      ]);
-    } catch {
-      // Compatibility with an already-running API process that has not been
-      // restarted with the lightweight endpoints yet. The fallback is slower,
-      // but keeps published lessons reachable until the service is restarted.
-      const fullCourse = await api.course(courseSlug);
-      const fullLesson = fullCourse.modules.flatMap(module => module.lessons).find(item => item.slug === lessonSlug);
-      if (!fullLesson) notFound();
-      course = {
-        ...fullCourse,
-        modules: fullCourse.modules.map(module => ({
-          ...module,
-          lessons: module.lessons.map(item => ({ id: item.id, title: item.title, slug: item.slug, order_index: item.order_index, duration_minutes: item.duration_minutes ?? 30 })),
-        })),
-      };
-      lesson = fullLesson;
-    }
-  } catch {
-    notFound();
-  }
+  const record = getStaticLesson(courseSlug, lessonSlug);
+  if (!record) notFound();
+  const { course, lesson } = record;
   const lessons = course.modules.flatMap(module => module.lessons);
   const index = lessons.findIndex(item => item.id === lesson.id);
   const currentModule = course.modules.find(module => module.lessons.some(item => item.id === lesson.id));
-  const relatedSyntax = await syntaxApi.lesson(courseSlug, lessonSlug).catch(() => []);
+  const relatedSyntax: { id: string; title: string; category: string; slug: string }[] = [];
 
   return (
     <section className="mx-auto grid min-h-[calc(100dvh-4rem)] w-full max-w-[1600px] gap-8 px-5 py-8 lg:grid-cols-[280px_minmax(0,1fr)] lg:px-8">

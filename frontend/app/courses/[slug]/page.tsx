@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BookOpen, Clock, ListChecks } from "lucide-react";
-import { api } from "@/lib/api";
+import { getStaticCourseDetail } from "@/lib/static-course-content";
+import { getStaticCourses } from "@/lib/static-course-catalog";
 import { Badge, Card } from "@/components/ui";
 import { EnrollButton } from "@/components/enroll-button";
 import { StartLearningButton } from "@/components/start-learning-button";
@@ -9,16 +10,12 @@ import { SyntaxReferenceSection } from "@/components/syntax-reference-section";
 
 export default async function CoursePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  let course;
-  try { course = await api.course(slug); } catch { notFound(); }
+  const course = getStaticCourseDetail(slug);
+  if (!course) notFound();
   const lessons = course.modules.flatMap(module => module.lessons);
   const exampleCount = lessons.reduce((count, lesson) => count + lesson.code_examples.length, 0);
   const requirements = course.requirements ?? [];
-  let related = [] as typeof course[];
-  try {
-    const page = await api.courses(`?page_size=12&category=${encodeURIComponent(course.category.slug)}`);
-    related = page.items.filter(item => item.slug !== course.slug).slice(0, 3) as typeof related;
-  } catch { /* Optional section. */ }
+  const related = getStaticCourses().filter(item => item.slug !== course.slug && item.category.slug === course.category.slug).slice(0, 3);
   return <section className="mx-auto max-w-6xl px-5 py-14 lg:px-8">
     <Link className="text-sm text-indigo-300" href="/courses">← All courses</Link>
     <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_320px]"><div>
