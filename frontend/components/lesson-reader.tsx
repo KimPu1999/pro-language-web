@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { BookOpen, Bookmark, CheckCircle2, ClipboardCheck, Code2, FileCode, ListChecks } from "lucide-react";
-import { api, lessonQuizApi, syntaxApi } from "@/lib/api";
+import { api, lessonQuizApi } from "@/lib/api";
 import type { CourseProgress, Lesson, LessonQuiz, ProgrammingExample, SyntaxReference } from "@/lib/types";
 import { csrf } from "@/components/auth-form";
 import { LessonContent, CodeSample, parseLessonContent } from "@/components/lesson-content";
@@ -104,7 +104,7 @@ function ProgressBar({ value }: { value: number }) {
   );
 }
 
-export function LessonReader({ lesson, courseId, courseSlug, courseTitle, moduleTitle, modulePosition }: { lesson: Lesson; courseId: string; courseSlug: string; courseTitle: string; moduleTitle?: string; modulePosition?: number }) {
+export function LessonReader({ lesson, syntaxReferences: initialSyntaxReferences, courseId, courseSlug, courseTitle, moduleTitle, modulePosition }: { lesson: Lesson; syntaxReferences?: SyntaxReference[]; courseId: string; courseSlug: string; courseTitle: string; moduleTitle?: string; modulePosition?: number }) {
   const { locale, t, localized } = useI18n();
   const [activeTab, setActiveTab] = useState<LessonTab>("learn");
   const [exampleIndex, setExampleIndex] = useState(0);
@@ -117,8 +117,7 @@ export function LessonReader({ lesson, courseId, courseSlug, courseTitle, module
   const [quizLoading, setQuizLoading] = useState(true);
   const [quizSubmitting, setQuizSubmitting] = useState(false);
   const [progress, setProgress] = useState<CourseProgress | null>(null);
-  const [syntaxReferences, setSyntaxReferences] = useState<SyntaxReference[] | null>(null);
-  const [syntaxLoading, setSyntaxLoading] = useState(false);
+  const [syntaxReferences] = useState<SyntaxReference[] | null>(initialSyntaxReferences ?? []);
   const [showEnglishFallback, setShowEnglishFallback] = useState(false);
   const lessonExamples = lesson.programming_examples?.length ? lesson.programming_examples : fallbackLessonExamples(lesson);
   const example = lessonExamples[exampleIndex];
@@ -136,32 +135,24 @@ export function LessonReader({ lesson, courseId, courseSlug, courseTitle, module
   const hasInteractivePractice = ["html", "css", "javascript", "python", "java", "advanced-java", "jquery", "bootstrap", "typescript", "php", "csharp", "dart", "data-analysis", "data-structures", "algorithms", "aws", "ci-cd", "cybersecurity-fundamentals"].includes(courseSlug);
   const tabs = useMemo<TabDefinition[]>(() => {
     const next: TabDefinition[] = [{ id: "learn", label: "Learn", icon: BookOpen }];
-    if (hasSyntaxContent) next.push({ id: "syntax", label: "Syntax", icon: Code2 });
+    if (hasSyntaxContent || Boolean(initialSyntaxReferences?.length)) next.push({ id: "syntax", label: "Syntax", icon: Code2 });
     if (lessonExamples.length > 0) next.push({ id: "examples", label: "Examples", icon: FileCode });
     if (hasPracticeContent || hasInteractivePractice) next.push({ id: "practice", label: "Practice", icon: ClipboardCheck });
     if (quiz) next.push({ id: "quiz", label: "Quiz", icon: ListChecks });
     return next;
-  }, [hasInteractivePractice, hasPracticeContent, hasSyntaxContent, lessonExamples.length, quiz]);
+  }, [hasInteractivePractice, hasPracticeContent, hasSyntaxContent, initialSyntaxReferences?.length, lessonExamples.length, quiz]);
 
   const lessonProgress = progress?.lessons.find(item => item.lesson_id === lesson.id);
   const percentage = progress && progress.total_lessons ? (progress.completed_lessons / progress.total_lessons) * 100 : 0;
 
   useEffect(() => { setShowEnglishFallback(false); }, [locale, lesson.id]);
-  useEffect(() => { setActiveTab("learn"); setExampleIndex(0); setSyntaxReferences(null); }, [lesson.id]);
+  useEffect(() => { setActiveTab("learn"); setExampleIndex(0); }, [lesson.id]);
 
   useEffect(() => {
     let active = true;
     lessonQuizApi.get(lesson.id).then(value => { if (active) setQuiz(value); }).catch(() => { if (active) setQuiz(null); }).finally(() => { if (active) setQuizLoading(false); });
     return () => { active = false; };
   }, [lesson.id]);
-
-  useEffect(() => {
-    if (activeTab !== "syntax" || syntaxReferences !== null) return;
-    let active = true;
-    setSyntaxLoading(true);
-    syntaxApi.lesson(courseSlug, lesson.slug).then(value => { if (active) setSyntaxReferences(value); }).catch(() => { if (active) setSyntaxReferences([]); }).finally(() => { if (active) setSyntaxLoading(false); });
-    return () => { active = false; };
-  }, [activeTab, courseSlug, lesson.slug, syntaxReferences]);
 
   useEffect(() => {
     let active = true;
@@ -245,7 +236,7 @@ export function LessonReader({ lesson, courseId, courseSlug, courseTitle, module
       <article className="lesson-reader-content" aria-label={t("lessonContent")}>
         {locale === "my" && incompleteBurmese && <div className="mb-5 rounded-lg border border-warning/30 bg-warning-surface px-4 py-3 text-sm leading-6 text-warning" role="status"><p>{t("myanmarIncomplete")}</p><button type="button" className="mt-2 font-semibold text-warning underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus" onClick={() => setShowEnglishFallback(true)}>{t("readEnglish")}</button></div>}
         {activeTab === "learn" && <section id="lesson-panel-learn" role="tabpanel" aria-labelledby="lesson-tab-learn"><OnThisPage content={lessonContent} /><LessonContent content={lessonContent} excludeSections={[...(locale === "en" ? ["Myanmar explanation"] : []), ...practiceSectionNames, "Next lesson"]} /></section>}
-        {activeTab === "syntax" && <section id="lesson-panel-syntax" role="tabpanel" aria-labelledby="lesson-tab-syntax"><LessonContent content={lessonContent} includeSections={syntaxSectionNames} /><div className="mt-10"><SyntaxPanel items={syntaxReferences} loading={syntaxLoading} /></div></section>}
+        {activeTab === "syntax" && <section id="lesson-panel-syntax" role="tabpanel" aria-labelledby="lesson-tab-syntax"><LessonContent content={lessonContent} includeSections={syntaxSectionNames} /><div className="mt-10"><SyntaxPanel items={syntaxReferences} loading={false} /></div></section>}
         {activeTab === "examples" && <section id="lesson-panel-examples" role="tabpanel" aria-labelledby="lesson-tab-examples">
           <div className="flex flex-wrap items-end justify-between gap-3"><div><h2 className="text-2xl font-bold text-text">{t("explainedExamples")}</h2><p className="mt-2 text-sm leading-7 text-muted">{t("readCode")}</p></div><label className="text-xs font-medium text-muted">Choose an example<select value={exampleIndex} onChange={event => setExampleIndex(Number(event.target.value))} className="mt-1 h-10 rounded-lg border border-line px-3 text-sm text-text">{lessonExamples.map((item, index) => <option key={item.id} value={index}>{t("example")} {index + 1}: {exampleText(item.title)}</option>)}</select></label></div>
           {example && <div className="mt-6 rounded-xl border border-line bg-surface p-4 sm:p-5"><div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-xs font-semibold uppercase tracking-[.16em] text-accent">{t("example")} {exampleIndex + 1}</p><h3 className="mt-2 text-xl font-semibold text-text">{exampleText(example.title)}</h3><p className="mt-2 text-sm leading-7 text-paragraph">{exampleText(example.objective)}</p></div>{example.filename && <span className="rounded-full bg-surface-secondary px-2.5 py-1 font-mono text-xs text-accent">{example.filename}</span>}</div>

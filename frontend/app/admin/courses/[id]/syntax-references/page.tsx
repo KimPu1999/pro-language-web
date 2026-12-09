@@ -45,7 +45,7 @@ export default function SyntaxReferencesAdmin({ params }: { params: Promise<{ id
 
   useEffect(() => { params.then(p => { setCourseId(p.id); void load(p.id); }); }, [params]);
 
-  const sortedItems = useMemo(() => items.slice().sort((a, b) => a.display_order - b.display_order || a.title.localeCompare(b.title)), [items]);
+  const sortedItems = useMemo(() => items.slice().sort((a, b) => (a.display_order ?? 0) - (b.display_order ?? 0) || a.title.localeCompare(b.title)), [items]);
   const updateDraft = (patch: Partial<DraftReference>) => setDraft(current => current ? { ...current, ...patch } : current);
   const updateExample = (index: number, patch: Partial<DraftExample>) => setDraft(current => current ? { ...current, examples: current.examples.map((example, itemIndex) => itemIndex === index ? { ...example, ...patch } : example) } : current);
 

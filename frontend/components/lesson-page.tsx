@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ChevronRight } from "lucide-react";
-import { getStaticLesson } from "@/lib/static-course-content";
+import { getStaticLesson, getStaticLessonSyntaxReferences } from "@/lib/static-course-content";
 import { LessonReader } from "@/components/lesson-reader";
 import { LearningNavigation } from "@/components/learning/learning-navigation";
 import { LessonNavigationButtons } from "@/components/learning/lesson-navigation-buttons";
@@ -23,7 +23,7 @@ export async function LessonPageContent({ courseSlug, lessonSlug }: { courseSlug
     <nav className="mt-7 flex min-w-0 flex-wrap items-center justify-between gap-3 border-b border-line/70 pb-4 text-sm" aria-label="Lesson breadcrumbs"><div className="flex min-w-0 items-center gap-2"><Link href={`/courses/${courseSlug}`} className="max-w-[45vw] truncate text-accent transition-colors hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">{course.language.name}</Link><ChevronRight className="shrink-0 text-muted" size={14} aria-hidden="true" /><Link href={`/courses/${courseSlug}/modules/${currentModule?.slug}`} className="max-w-[45vw] truncate text-paragraph transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">{currentModule?.title}</Link></div><div className="flex flex-wrap items-center gap-3"><Link href={`/courses/${courseSlug}`} className="inline-flex items-center gap-1 text-paragraph transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"><ArrowLeft size={14} aria-hidden="true" /> Course contents</Link><Link href={reportHref} className="text-accent underline underline-offset-4 transition-colors hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">Report an issue</Link></div></nav>
     {currentModule && <LearningNavigation courseSlug={courseSlug} course={course} currentModuleId={currentModule.id} currentLessonId={lesson.id} />}
     <header className="mt-9 max-w-3xl"><p className="text-xs font-semibold uppercase tracking-[.18em] text-accent">{currentModule ? `Module ${currentModule.order_index}` : "Lesson"} · {lesson.duration_minutes ?? 30} min</p><h1 className="mt-3 text-3xl font-bold tracking-tight text-text sm:text-[2rem]">{lesson.title}</h1><p className="mt-3 text-sm text-muted">Read the explanation, inspect the examples, then verify the result yourself.</p></header>
-    <div className="lesson-reader-shell mt-8 w-full max-w-[var(--lesson-reading-width)]"><LessonReader key={lesson.id} lesson={lesson} courseId={course.id} courseSlug={courseSlug} courseTitle={course.title} moduleTitle={currentModule?.title} modulePosition={currentModule?.order_index} /></div>
+    <div className="lesson-reader-shell mt-8 w-full max-w-[var(--lesson-reading-width)]"><LessonReader key={lesson.id} lesson={lesson} syntaxReferences={getStaticLessonSyntaxReferences(courseSlug, lesson)} courseId={course.id} courseSlug={courseSlug} courseTitle={course.title} moduleTitle={currentModule?.title} modulePosition={currentModule?.order_index} /></div>
     <LessonNavigationButtons courseSlug={courseSlug} previous={previous} next={next} />
   </main>;
 }

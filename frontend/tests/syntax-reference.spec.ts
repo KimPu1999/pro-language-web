@@ -1,0 +1,23 @@
+import { test, expect } from "@playwright/test";
+
+test.describe("static syntax reference system", () => {
+  test("searches the course catalog and opens five progressive examples", async ({ page }) => {
+    await page.goto("/courses/c-programming/syntax");
+    await expect(page.getByRole("heading", { name: "Syntax reference", exact: true })).toBeVisible();
+    await expect(page.getByText("5 references", { exact: true })).toBeVisible();
+    await page.getByRole("textbox", { name: "Search syntax references" }).fill("pointers");
+    await expect(page.getByRole("heading", { name: "Variables and pointers", exact: true })).toBeVisible();
+    await page.getByRole("link", { name: "Open reference" }).click();
+    await expect(page.getByRole("heading", { name: "Variables and pointers" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Five progressive examples" })).toBeVisible();
+    await expect(page.locator('[data-testid="syntax-example"]')).toHaveCount(5);
+  });
+
+  test("uses static lesson links in the Syntax tab", async ({ page }) => {
+    await page.goto("/courses/advanced-java/learn/01-what-makes-java-enterprise");
+    await expect(page.getByRole("tab", { name: "Syntax" })).toBeVisible();
+    await page.getByRole("tab", { name: "Syntax" }).click();
+    await expect(page.getByRole("heading", { name: "Classes and objects", exact: true })).toBeVisible();
+    await expect(page.getByText("Example 5", { exact: false })).toBeVisible();
+  });
+});

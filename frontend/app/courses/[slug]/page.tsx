@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, BookOpen, Clock } from "lucide-react";
-import { getStaticCourseDetail, getStaticCourseExamples } from "@/lib/static-course-content";
+import { getStaticCourseDetail, getStaticCourseExamples, getStaticSyntaxCatalog } from "@/lib/static-course-content";
 import { StartLearningButton } from "@/components/start-learning-button";
 import { CourseCurriculum, CourseProgressSummary, type CurriculumModule } from "@/components/curriculum-viewer";
 import { ModuleIcon } from "@/components/curriculum-icons";
-import { SyntaxReferenceSection } from "@/components/syntax-reference-section";
+import { SyntaxReferenceLibrary } from "@/components/syntax-reference-library";
 import { TechnologyNavigation } from "@/components/technology-navigation";
 import { CourseExamples } from "@/components/course-examples";
 
@@ -35,6 +35,6 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
     </header>
     <section id="learn" className="mt-8 scroll-mt-24"><div className="mb-5"><h2 className="text-2xl font-semibold text-text">Course curriculum</h2><p className="mt-2 text-sm text-muted">Filter modules, choose a view, and open any module on its dedicated page.</p></div>{course.status === "curriculum_pending" && <p className="mb-5 border-l-2 border-warning px-4 py-2 text-sm text-warning">The reviewed curriculum is still being authored.</p>}<CourseCurriculum courseSlug={course.slug} modules={curriculumModules} /></section>
     <CourseExamples courseSlug={course.slug} examples={examples} />
-    <div className="max-w-5xl"><SyntaxReferenceSection courseSlug={course.slug} /></div>
+    <SyntaxReferenceLibrary courseSlug={course.slug} items={getStaticSyntaxCatalog(course.slug)} compact />
   </main>;
 }

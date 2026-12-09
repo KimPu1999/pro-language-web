@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import catalog from "../../apps/platform/content/courses/index.json";
-import type { CourseDetail, CourseLearning, Lesson, Module, ProgrammingExample } from "./types";
+import type { CourseDetail, CourseLearning, Lesson, Module, ProgrammingExample, SyntaxReference } from "./types";
 
 const contentRoot = path.resolve(process.cwd(), "../apps/platform/content/courses");
 type CatalogCourse = (typeof catalog.courses)[number];
@@ -90,6 +90,7 @@ function toLesson(record: Record<string, any>, examples?: ProgrammingExample[]):
     duration_minutes: record.duration_minutes ?? 30,
     translation_status: record.translation?.myanmar_available ? "available" : "missing",
     translation_available: Boolean(record.translation?.myanmar_available),
+    syntax_reference_ids: record.syntax_reference_ids ?? [],
     code_examples: (record.code_examples ?? []).map((example: Record<string, any>) => ({
       id: example.id,
       title: example.title,
@@ -100,6 +101,38 @@ function toLesson(record: Record<string, any>, examples?: ProgrammingExample[]):
     })),
     programming_examples: [...authoredProgrammingExamples(record), ...(examples ?? [])],
   };
+}
+
+function toSyntaxReference(record: Record<string, any>): SyntaxReference {
+  return {
+    ...record,
+    examples: (record.examples ?? []).map((example: Record<string, any>) => ({ ...example })),
+  } as SyntaxReference;
+}
+
+export function getStaticSyntaxCatalog(slug: string): SyntaxReference[] {
+  const course = courseRecord(slug);
+  if (!course) return [];
+  const file = path.join(contentRoot, slug, "syntax", "index.json");
+  if (!fs.existsSync(file)) return [];
+  const index = readJson<{ items: Array<{ content_file: string }> }>(file);
+  return index.items.map(item => {
+    const record = readJson<Record<string, any>>(path.join(contentRoot, slug, item.content_file));
+    return toSyntaxReference(record);
+  });
+}
+
+export function getStaticSyntaxReference(courseSlug: string, referenceSlug: string): SyntaxReference | null {
+  return getStaticSyntaxCatalog(courseSlug).find(item => item.slug === referenceSlug || item.id === referenceSlug) ?? null;
+}
+
+export function getStaticLessonSyntaxReferences(courseSlug: string, lesson: Lesson): SyntaxReference[] {
+  const ids = new Set(lesson.syntax_reference_ids ?? []);
+  return getStaticSyntaxCatalog(courseSlug).filter(item => ids.has(item.id));
+}
+
+export function getAllStaticSyntaxRoutes(): Array<{ slug: string; syntaxSlug: string }> {
+  return (catalog.courses as CatalogCourse[]).filter(course => course.published).flatMap(course => getStaticSyntaxCatalog(course.slug).map(item => ({ slug: course.slug, syntaxSlug: item.slug })));
 }
 
 function baseCourse(course: CatalogCourse) {
