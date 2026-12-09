@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import catalog from "../../apps/platform/content/courses/index.json";
-import type { CourseDetail, CourseLearning, Lesson, Module } from "./types";
+import type { CourseDetail, CourseLearning, Lesson, Module, ProgrammingExample } from "./types";
 
 const contentRoot = path.resolve(process.cwd(), "../apps/platform/content/courses");
 type CatalogCourse = (typeof catalog.courses)[number];
@@ -15,7 +15,71 @@ function readJson<T>(file: string): T {
   return JSON.parse(fs.readFileSync(file, "utf8")) as T;
 }
 
-function toLesson(record: Record<string, any>): Lesson {
+function toProgrammingExample(record: Record<string, any>): ProgrammingExample {
+  return {
+    id: record.id,
+    slug: record.slug,
+    course_id: record.course_id,
+    course_slug: record.course_slug,
+    module_id: record.module_id,
+    lesson_id: record.lesson_id,
+    lesson_slug: record.lesson_slug,
+    scope: record.scope,
+    order: record.order,
+    level: record.level,
+    title: record.title,
+    objective: record.objective,
+    description: record.description,
+    language: record.language,
+    filename: record.filename ?? null,
+    source_code: record.source_code ?? null,
+    syntax: record.syntax,
+    expected_output: record.expected_output ?? null,
+    expected_behavior: record.expected_behavior ?? null,
+    explanation: record.explanation ?? [],
+    key_concepts: record.key_concepts ?? [],
+    common_mistakes: record.common_mistakes ?? [],
+    best_practices: record.best_practices ?? [],
+    practice_task: record.practice_task,
+    solution: record.solution ?? null,
+    execution_mode: record.execution_mode,
+    verification_status: record.verification_status,
+    source_provenance: record.source_provenance,
+  };
+}
+
+function authoredProgrammingExamples(record: Record<string, any>): ProgrammingExample[] {
+  return (record.code_examples ?? []).map((example: Record<string, any>, index: number) => toProgrammingExample({
+    id: example.id,
+    slug: `${record.slug}-authored-${index + 1}`,
+    course_id: record.course_id,
+    course_slug: record.course_slug,
+    module_id: record.module_id,
+    lesson_id: record.id,
+    lesson_slug: record.slug,
+    scope: "lesson",
+    order: index + 1,
+    level: "beginner",
+    title: { en: example.title },
+    objective: { en: `Read and reason about ${example.title}.` },
+    description: { en: example.description ?? "" },
+    language: example.language,
+    filename: example.filename ?? null,
+    source_code: example.code,
+    expected_behavior: example.description ? { en: example.description } : null,
+    explanation: example.description ? [{ en: example.description }] : [{ en: `This authored example demonstrates ${record.title}.` }],
+    key_concepts: [{ en: record.title }],
+    common_mistakes: [],
+    best_practices: [],
+    practice_task: { en: `Change one input in ${example.title} and compare the result.` },
+    solution: null,
+    execution_mode: ["html", "css", "javascript"].includes(String(example.language).toLowerCase()) ? "browser" : "manual",
+    verification_status: "unverified",
+    source_provenance: "authored",
+  }));
+}
+
+function toLesson(record: Record<string, any>, examples?: ProgrammingExample[]): Lesson {
   return {
     id: record.id,
     title: record.title,
@@ -34,6 +98,7 @@ function toLesson(record: Record<string, any>): Lesson {
       filename: example.filename ?? null,
       description: example.description ?? "",
     })),
+    programming_examples: [...authoredProgrammingExamples(record), ...(examples ?? [])],
   };
 }
 
@@ -70,6 +135,10 @@ export function getStaticCourseDetail(slug: string): CourseDetail | null {
   if (!course) return null;
   const courseDir = path.join(contentRoot, slug);
   const source = readJson<{ modules: Array<Record<string, any>> }>(path.join(courseDir, "modules.json"));
+  const lessonExamplesFile = path.join(courseDir, "examples", "lesson-examples.json");
+  const lessonExamples = fs.existsSync(lessonExamplesFile)
+    ? readJson<{ lessons: Record<string, Record<string, any>[]> }>(lessonExamplesFile).lessons
+    : {};
   const modules: Module[] = source.modules.map(module => ({
     id: module.id,
     slug: module.slug ?? slugify(module.title),
@@ -77,9 +146,21 @@ export function getStaticCourseDetail(slug: string): CourseDetail | null {
     order_index: module.order_index,
     description: module.description ?? "",
     learning_objectives: module.learning_objectives ?? "",
-    lessons: (module.lessons ?? []).map((meta: Record<string, any>) => toLesson(readJson<Record<string, any>>(path.join(courseDir, meta.content_file)))),
+    lessons: (module.lessons ?? []).map((meta: Record<string, any>) => {
+      const record = readJson<Record<string, any>>(path.join(courseDir, meta.content_file));
+      const examples = (lessonExamples[record.id] ?? lessonExamples[record.slug])?.map(toProgrammingExample);
+      return toLesson(record, examples);
+    }),
   }));
   return { ...baseCourse(course), modules };
+}
+
+export function getStaticCourseExamples(slug: string): ProgrammingExample[] {
+  const course = courseRecord(slug);
+  if (!course) return [];
+  const file = path.join(contentRoot, slug, "examples", "course-examples.json");
+  if (!fs.existsSync(file)) return [];
+  return readJson<Record<string, any>[]>(file).map(toProgrammingExample);
 }
 
 export function getStaticCourseLearning(slug: string): CourseLearning | null {

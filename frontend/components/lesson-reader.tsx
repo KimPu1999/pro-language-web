@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { BookOpen, Bookmark, CheckCircle2, ClipboardCheck, Code2, FileCode, ListChecks } from "lucide-react";
 import { api, lessonQuizApi, syntaxApi } from "@/lib/api";
-import type { CourseProgress, Lesson, LessonQuiz, SyntaxReference } from "@/lib/types";
+import type { CourseProgress, Lesson, LessonQuiz, ProgrammingExample, SyntaxReference } from "@/lib/types";
 import { csrf } from "@/components/auth-form";
 import { LessonContent, CodeSample, parseLessonContent } from "@/components/lesson-content";
 import { LessonAppearance } from "@/components/lesson-appearance";
@@ -34,6 +34,37 @@ const CybersecurityVisualizer = dynamic(() => import("@/components/cybersecurity
 
 type LessonTab = "learn" | "syntax" | "examples" | "practice" | "quiz";
 type TabDefinition = { id: LessonTab; label: string; icon: typeof BookOpen };
+const exampleText = (value?: { en: string; my?: string } | null) => value?.en ?? "";
+
+function fallbackLessonExamples(lesson: Lesson): ProgrammingExample[] {
+  return lesson.code_examples.map((example, index) => ({
+    id: example.id,
+    slug: `${lesson.slug}-${index + 1}`,
+    course_id: "",
+    course_slug: "",
+    lesson_id: lesson.id,
+    lesson_slug: lesson.slug,
+    scope: "lesson",
+    order: index + 1,
+    level: "beginner",
+    title: { en: example.title },
+    objective: { en: `Read and reason about ${example.title}.` },
+    description: { en: example.description ?? "" },
+    language: example.language,
+    filename: example.filename ?? null,
+    source_code: example.code,
+    expected_behavior: example.description ? { en: example.description } : null,
+    explanation: example.description ? [{ en: example.description }] : [],
+    key_concepts: [{ en: lesson.title }],
+    common_mistakes: [],
+    best_practices: [],
+    practice_task: { en: `Change one input in ${example.title} and compare the result.` },
+    solution: null,
+    execution_mode: ["html", "css", "javascript"].includes(example.language.toLowerCase()) ? "browser" : "manual",
+    verification_status: "unverified",
+    source_provenance: "authored",
+  }));
+}
 
 const practiceSectionNames = ["Practice exercises", "Exercises"];
 const syntaxSectionNames = ["Detailed theory and syntax", "Syntax example", "Syntax and theory", "HTML syntax", "CSS syntax"];
@@ -89,7 +120,8 @@ export function LessonReader({ lesson, courseId, courseSlug, courseTitle, module
   const [syntaxReferences, setSyntaxReferences] = useState<SyntaxReference[] | null>(null);
   const [syntaxLoading, setSyntaxLoading] = useState(false);
   const [showEnglishFallback, setShowEnglishFallback] = useState(false);
-  const example = lesson.code_examples[exampleIndex];
+  const lessonExamples = lesson.programming_examples?.length ? lesson.programming_examples : fallbackLessonExamples(lesson);
+  const example = lessonExamples[exampleIndex];
   const hasBurmese = Boolean(lesson.content_mm?.trim());
   const translationStatus = lesson.translation_status ?? (hasBurmese && lesson.content_mm!.length < lesson.content_en.length * 0.8 ? "partial" : hasBurmese ? "available" : "missing");
   const incompleteBurmese = locale === "my" && translationStatus !== "available";
@@ -105,11 +137,11 @@ export function LessonReader({ lesson, courseId, courseSlug, courseTitle, module
   const tabs = useMemo<TabDefinition[]>(() => {
     const next: TabDefinition[] = [{ id: "learn", label: "Learn", icon: BookOpen }];
     if (hasSyntaxContent) next.push({ id: "syntax", label: "Syntax", icon: Code2 });
-    if (lesson.code_examples.length > 0) next.push({ id: "examples", label: "Examples", icon: FileCode });
+    if (lessonExamples.length > 0) next.push({ id: "examples", label: "Examples", icon: FileCode });
     if (hasPracticeContent || hasInteractivePractice) next.push({ id: "practice", label: "Practice", icon: ClipboardCheck });
     if (quiz) next.push({ id: "quiz", label: "Quiz", icon: ListChecks });
     return next;
-  }, [hasInteractivePractice, hasPracticeContent, hasSyntaxContent, lesson.code_examples.length, quiz]);
+  }, [hasInteractivePractice, hasPracticeContent, hasSyntaxContent, lessonExamples.length, quiz]);
 
   const lessonProgress = progress?.lessons.find(item => item.lesson_id === lesson.id);
   const percentage = progress && progress.total_lessons ? (progress.completed_lessons / progress.total_lessons) * 100 : 0;
@@ -214,7 +246,17 @@ export function LessonReader({ lesson, courseId, courseSlug, courseTitle, module
         {locale === "my" && incompleteBurmese && <div className="mb-5 rounded-lg border border-warning/30 bg-warning-surface px-4 py-3 text-sm leading-6 text-warning" role="status"><p>{t("myanmarIncomplete")}</p><button type="button" className="mt-2 font-semibold text-warning underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus" onClick={() => setShowEnglishFallback(true)}>{t("readEnglish")}</button></div>}
         {activeTab === "learn" && <section id="lesson-panel-learn" role="tabpanel" aria-labelledby="lesson-tab-learn"><OnThisPage content={lessonContent} /><LessonContent content={lessonContent} excludeSections={[...(locale === "en" ? ["Myanmar explanation"] : []), ...practiceSectionNames, "Next lesson"]} /></section>}
         {activeTab === "syntax" && <section id="lesson-panel-syntax" role="tabpanel" aria-labelledby="lesson-tab-syntax"><LessonContent content={lessonContent} includeSections={syntaxSectionNames} /><div className="mt-10"><SyntaxPanel items={syntaxReferences} loading={syntaxLoading} /></div></section>}
-        {activeTab === "examples" && <section id="lesson-panel-examples" role="tabpanel" aria-labelledby="lesson-tab-examples"><div className="flex flex-wrap items-end justify-between gap-3"><div><h2 className="text-2xl font-bold text-text">{t("explainedExamples")}</h2><p className="mt-2 text-sm leading-7 text-muted">{t("readCode")}</p></div><label className="text-xs font-medium text-muted">Choose an example<select value={exampleIndex} onChange={event => setExampleIndex(Number(event.target.value))} className="mt-1 h-10 rounded-lg border border-line px-3 text-sm text-text">{lesson.code_examples.map((item, index) => <option key={item.id} value={index}>{t("example")} {index + 1}: {item.title}</option>)}</select></label></div>{example && <div className="mt-6 rounded-xl border border-line bg-surface p-4 sm:p-5"><div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-xs font-semibold uppercase tracking-[.16em] text-accent">{t("example")} {exampleIndex + 1}</p><h3 className="mt-2 text-xl font-semibold text-text">{example.title}</h3></div>{example.filename && <span className="rounded-full bg-surface-secondary px-2.5 py-1 font-mono text-xs text-accent">{example.filename}</span>}</div><p className="mt-4 text-sm text-muted">Source code</p><CodeSample code={example.code} language={example.language} label={example.language.toUpperCase()} filename={example.filename} /><p className="mt-4 text-sm font-semibold text-text">Explanation</p>{example.description ? <p className="mt-2 whitespace-pre-line leading-7 text-paragraph">{example.description}</p> : <p className="mt-2 text-sm text-muted">No separate authored explanation is attached to this example.</p>}</div>}</section>}
+        {activeTab === "examples" && <section id="lesson-panel-examples" role="tabpanel" aria-labelledby="lesson-tab-examples">
+          <div className="flex flex-wrap items-end justify-between gap-3"><div><h2 className="text-2xl font-bold text-text">{t("explainedExamples")}</h2><p className="mt-2 text-sm leading-7 text-muted">{t("readCode")}</p></div><label className="text-xs font-medium text-muted">Choose an example<select value={exampleIndex} onChange={event => setExampleIndex(Number(event.target.value))} className="mt-1 h-10 rounded-lg border border-line px-3 text-sm text-text">{lessonExamples.map((item, index) => <option key={item.id} value={index}>{t("example")} {index + 1}: {exampleText(item.title)}</option>)}</select></label></div>
+          {example && <div className="mt-6 rounded-xl border border-line bg-surface p-4 sm:p-5"><div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-xs font-semibold uppercase tracking-[.16em] text-accent">{t("example")} {exampleIndex + 1}</p><h3 className="mt-2 text-xl font-semibold text-text">{exampleText(example.title)}</h3><p className="mt-2 text-sm leading-7 text-paragraph">{exampleText(example.objective)}</p></div>{example.filename && <span className="rounded-full bg-surface-secondary px-2.5 py-1 font-mono text-xs text-accent">{example.filename}</span>}</div>
+            {example.source_code ? <><p className="mt-4 text-sm text-muted">Source code</p><CodeSample code={example.source_code} language={example.language} label={example.language.toUpperCase()} filename={example.filename} /></> : <div className="mt-5 rounded-xl border border-info/30 bg-info-surface p-4 text-sm leading-7 text-paragraph"><p className="font-semibold text-info">Conceptual example</p><p className="mt-1">This example is grounded in the authored lesson explanation and should be reasoned through manually.</p></div>}
+            {example.expected_output && <><p className="mt-5 text-sm font-semibold text-text">Expected output</p><CodeSample code={exampleText(example.expected_output)} language="text" output label="Expected output" showLineNumbers={false} /></>}
+            {example.expected_behavior && <><p className="mt-5 text-sm font-semibold text-text">Expected behavior</p><p className="mt-2 whitespace-pre-line leading-7 text-paragraph">{exampleText(example.expected_behavior)}</p></>}
+            <p className="mt-5 text-sm font-semibold text-text">Explanation</p><div className="mt-2 space-y-2">{example.explanation.map((item, index) => <p key={index} className="whitespace-pre-line leading-7 text-paragraph">{exampleText(item)}</p>)}</div>
+            {example.key_concepts.length > 0 && <div className="mt-5"><p className="text-sm font-semibold text-text">Key concepts</p><ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-paragraph">{example.key_concepts.map((item, index) => <li key={index}>{exampleText(item)}</li>)}</ul></div>}
+            {example.practice_task && <div className="mt-5 rounded-xl border border-warning/30 bg-warning-surface p-4"><p className="text-sm font-semibold text-warning">Practice task</p><p className="mt-1 text-sm leading-7 text-paragraph">{exampleText(example.practice_task)}</p></div>}
+          </div>}
+        </section>}
         {activeTab === "practice" && <section id="lesson-panel-practice" role="tabpanel" aria-labelledby="lesson-tab-practice"><div className="mb-6"><h2 className="text-2xl font-bold text-text">Practice</h2><p className="mt-2 text-sm leading-7 text-muted">Attempt the authored exercises first. Browser tools are loaded only when this tab is opened.</p></div>{hasPracticeContent ? <LessonContent content={lessonContent} includeSections={practiceSectionNames} hideSolutions /> : <EmptyTabState title="No authored exercise is attached to this lesson." description="Use the source examples below as manual practice, or continue to the next lesson when you are ready." />}{courseSlug === "html" && lesson.code_examples.some(item => item.language.toLowerCase() === "html") && <HtmlPlayground title={`${lesson.title} practice`} examples={lesson.code_examples.filter(item => item.language.toLowerCase() === "html").map(item => ({ title: item.title, code: item.code }))} />}{courseSlug === "css" && lesson.code_examples.some(item => item.language.toLowerCase() === "css") && <CssPlayground title={`${lesson.title} practice`} examples={[{ title: lesson.title, html: lesson.code_examples.find(item => item.language.toLowerCase() === "html")?.code ?? "<main><h1>CSS practice</h1><p>Edit the CSS.</p></main>", css: lesson.code_examples.find(item => item.language.toLowerCase() === "css")?.code ?? "" }]} />}{courseSlug === "javascript" && lesson.code_examples.some(item => item.language.toLowerCase() === "javascript") && <JavascriptPlayground title={`${lesson.title} practice`} code={lesson.code_examples.find(item => item.language.toLowerCase() === "javascript")?.code ?? ""} />}{courseSlug === "python" && lesson.code_examples.some(item => item.language.toLowerCase() === "python") && <PythonPlayground title={`${lesson.title} practice`} code={lesson.code_examples.find(item => item.language.toLowerCase() === "python")?.code ?? ""} />}{courseSlug === "java" && lesson.code_examples.some(item => item.language.toLowerCase() === "java") && <JavaPlayground title={`${lesson.title} practice`} code={lesson.code_examples.find(item => item.language.toLowerCase() === "java")?.code ?? ""} />}{courseSlug === "advanced-java" && lesson.code_examples.some(item => item.language.toLowerCase() === "java") && <AdvancedJavaLab files={lesson.code_examples.filter(item => item.language.toLowerCase() === "java").map(item => ({ filename: item.filename ?? "Main.java", code: item.code, language: item.language }))} />}{courseSlug === "jquery" && lesson.code_examples.some(item => item.language.toLowerCase() === "jquery") && <JqueryPlayground title={`${lesson.title} practice`} code={lesson.code_examples.find(item => item.language.toLowerCase() === "jquery")?.code ?? ""} />}{courseSlug === "bootstrap" && lesson.code_examples.some(item => item.language.toLowerCase() === "html") && <BootstrapPlayground title={`${lesson.title} practice`} code={lesson.code_examples.find(item => item.language.toLowerCase() === "html")?.code ?? ""} />}{courseSlug === "typescript" && lesson.code_examples.some(item => item.language.toLowerCase() === "typescript") && <TypescriptPlayground title={`${lesson.title} practice`} code={lesson.code_examples.find(item => item.language.toLowerCase() === "typescript")?.code ?? ""} />}{courseSlug === "php" && lesson.code_examples.some(item => item.language.toLowerCase() === "php") && <PhpPlayground title={`${lesson.title} practice`} code={lesson.code_examples.find(item => item.language.toLowerCase() === "php")?.code ?? ""} />}{courseSlug === "csharp" && lesson.code_examples.some(item => item.language.toLowerCase() === "csharp") && <CsharpPlayground title={`${lesson.title} practice`} code={lesson.code_examples.find(item => item.language.toLowerCase() === "csharp")?.code ?? ""} />}{courseSlug === "dart" && lesson.code_examples.some(item => item.language.toLowerCase() === "dart") && <DartPlayground title={`${lesson.title} practice`} code={lesson.code_examples.find(item => item.language.toLowerCase() === "dart")?.code ?? ""} />}{courseSlug === "data-analysis" && <DataAnalysisLab title={`${lesson.title} dataset lab`} />}{courseSlug === "data-structures" && <div className="mt-8 overflow-hidden rounded-2xl border border-line"><DataStructuresVisualizer /></div>}{courseSlug === "algorithms" && <div className="mt-8 overflow-hidden rounded-2xl border border-line"><AlgorithmsVisualizer /></div>}{courseSlug === "aws" && <div className="mt-8 overflow-hidden rounded-2xl border border-line"><AWSArchitectureExplorer compact /></div>}{courseSlug === "ci-cd" && <div className="mt-8 overflow-hidden rounded-2xl border border-line"><CICDPipelineVisualizer compact /></div>}{courseSlug === "cybersecurity-fundamentals" && <div className="mt-8 overflow-hidden rounded-2xl border border-line"><CybersecurityVisualizer compact /></div>}{!hasInteractivePractice && lesson.code_examples.length > 0 && <div className="mt-6 rounded-xl border border-info/30 bg-info-surface p-4 text-sm leading-7 text-paragraph"><p className="font-semibold text-info">Manual practice</p><p className="mt-1">This lesson does not claim a browser compiler for {example?.language ?? "this language"}. Copy the source, run it in the recommended toolchain, and compare your result with the authored explanation or expected output.</p></div>}</section>}
         {activeTab === "quiz" && !quizLoading && quiz && (
         <section id="lesson-panel-quiz" role="tabpanel" aria-labelledby="lesson-tab-quiz" className="mt-10 rounded-2xl bg-surface p-5 sm:p-6">
