@@ -1,1 +1,5 @@
-import { LabCatalog } from "@/components/lab-pages";export default function Page(){return <LabCatalog/>}
+import { VirtualLabsHome } from "@/components/virtual-labs-home";
+
+export default function Page() {
+  return <VirtualLabsHome />;
+}
