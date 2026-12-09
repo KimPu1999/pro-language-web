@@ -1,0 +1,10 @@
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+const script = fileURLToPath(new URL("./phase-12-audit.mjs", import.meta.url));
+execFileSync(process.execPath, [script], { encoding: "utf8", stdio: "ignore" });
+const reportPath = path.resolve(path.dirname(script), "../../docs/phase-12/phase12-audit.json");
+const report = JSON.parse(fs.readFileSync(reportPath, "utf8"));
+console.log(JSON.stringify({ status: report.errors.length ? "failed" : "pass", errors: report.errors.length, warnings: report.warnings.length, output: reportPath }, null, 2));
+if (report.errors.length) process.exitCode = 1;

@@ -1,2 +1,3 @@
 import { AdminResourcePage } from "@/components/admin-studio";
-export default function Page() { return <AdminResourcePage title="Syntax references" description="No standalone syntax-reference records are present in the current export." count={0} type="syntax-reference" />; }
+import { getAdminInventory } from "@/lib/admin/inventory";
+export default function Page() { const inventory = getAdminInventory(); return <AdminResourcePage title="Syntax references" description="Counts lesson-declared reference IDs. Standalone editable reference records are still a Phase 12 gap." count={inventory.syntaxReferences} type="syntax-reference" />; }
