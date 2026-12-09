@@ -1,0 +1,4 @@
+"use client";
+import { Wifi, WifiOff } from "lucide-react";
+import { useOnlineStatus } from "@/hooks/use-online-status";
+export function ConnectionStatus() { const { state, retry } = useOnlineStatus(); if (state === "online") return null; const label = state === "reconnecting" ? "Reconnecting…" : state === "network-unavailable" ? "Network unavailable" : "Offline mode"; return <div role="status" className="fixed right-3 top-[4.5rem] z-[80] inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-2 text-xs shadow-sm"><span className={state === "offline" ? "text-amber-600" : "text-primary"}>{state === "offline" ? <WifiOff size={14} /> : <Wifi size={14} />}</span><span>{label}</span>{state !== "reconnecting" && <button type="button" onClick={retry} className="text-primary underline underline-offset-2">Retry</button>}</div>; }
