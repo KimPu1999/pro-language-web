@@ -5,7 +5,6 @@ export const routes = {
   privacy: "/privacy",
   terms: "/terms",
   courses: "/courses",
-  projects: "/projects",
   challenges: "/challenges",
   careers: "/careers",
   careerPaths: "/careers/paths",
@@ -23,7 +22,6 @@ export const routes = {
 export const routeBuilders = {
   course: (slug: string) => `/courses/${encodeURIComponent(slug)}`,
   lesson: (courseSlug: string, lessonSlug: string) => `/courses/${encodeURIComponent(courseSlug)}/learn/${encodeURIComponent(lessonSlug)}`,
-  project: (slug: string) => `/projects/${encodeURIComponent(slug)}`,
   challenge: (slug: string) => `/challenges/${encodeURIComponent(slug)}`,
   careerPath: (slug: string) => `/careers/paths/${encodeURIComponent(slug)}`,
   tool: (slug: string) => `/tools/${encodeURIComponent(slug)}`,

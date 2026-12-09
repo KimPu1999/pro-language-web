@@ -18,8 +18,8 @@ export default function NotFound() {
           <Link className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line px-5 py-3 text-sm font-semibold text-slate-300 transition hover:border-indigo-400/60 hover:bg-surface-hover hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400" href="/courses">
             <BookOpen size={16} aria-hidden="true" /> Explore courses
           </Link>
-          <Link className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line px-5 py-3 text-sm font-semibold text-slate-300 transition hover:border-indigo-400/60 hover:bg-surface-hover hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400" href="/projects">
-            <FolderKanban size={16} aria-hidden="true" /> Explore projects
+          <Link className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line px-5 py-3 text-sm font-semibold text-slate-300 transition hover:border-indigo-400/60 hover:bg-surface-hover hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400" href="/courses">
+            <FolderKanban size={16} aria-hidden="true" /> Explore courses
           </Link>
         </div>
       </div>

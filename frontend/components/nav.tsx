@@ -10,7 +10,7 @@ import { LogoutButton } from "./auth-form";
 import { LanguageSwitcher } from "./language-switcher";
 import { useI18n } from "@/lib/i18n";
 
-const links = [["home", routes.home], ["courses", routes.courses], ["projects", routes.projects], ["challenges", routes.challenges], ["careers", routes.careers], ["tools", routes.tools], ["about", routes.about], ["contact", routes.contact]] as const;
+const links = [["home", routes.home], ["courses", routes.courses], ["challenges", routes.challenges], ["careers", routes.careers], ["tools", routes.tools], ["about", routes.about], ["contact", routes.contact]] as const;
 
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);

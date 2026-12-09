@@ -36,7 +36,6 @@ export function PublicFooter() {
         <div>
           <p className="font-semibold text-white">{t("projects")}</p>
           <div className="mt-3 space-y-2">
-            <Link className="block hover:text-white" href={routes.projects}>{t("projects")}</Link>
             <Link className="block hover:text-white" href="/community">{t("community")}</Link>
             <Link className="block hover:text-white" href={routes.careers}>{t("careers")}</Link>
             <Link className="block hover:text-white" href={routes.tools}>{t("tools")}</Link>
