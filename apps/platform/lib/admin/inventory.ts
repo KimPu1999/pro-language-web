@@ -1,0 +1,7 @@
+import { getAllCourseSlugs, getAllCourses } from "@/lib/static-content/courses";
+import { getAllExercises } from "@/lib/static-content/exercises";
+import { getCourseModules } from "@/lib/static-content/modules";
+import { getAllQuizzes } from "@/lib/static-content/quizzes";
+import { algorithmDefinitions } from "@/lib/learning/algorithms";
+export type AdminInventory = { courses: number; publishedCourses: number; draftCourses: number; modules: number; lessons: number; syntaxReferences: number; exercises: number; quizzes: number; quizQuestions: number; projects: number; visualizers: number; learningPaths: number; mediaAssets: number; missingTranslations: number };
+export function getAdminInventory(): AdminInventory { const courses = getAllCourses(); const modules = getAllCourseSlugs().flatMap((slug) => getCourseModules(slug)); const quizzes = getAllQuizzes(); return { courses: courses.length, publishedCourses: courses.filter((course) => course.published).length, draftCourses: courses.filter((course) => !course.published).length, modules: modules.length, lessons: modules.reduce((sum, module) => sum + module.lessons.length, 0), syntaxReferences: 0, exercises: getAllExercises().length, quizzes: quizzes.length, quizQuestions: quizzes.reduce((sum, quiz) => sum + quiz.questions.length, 0), projects: 0, visualizers: algorithmDefinitions.length, learningPaths: 0, mediaAssets: 1, missingTranslations: 0 }; }
