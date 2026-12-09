@@ -2,9 +2,15 @@ import { readStaticJson } from "./manifest";
 import type { StaticModule } from "./types";
 import { getAllCourseSlugs } from "./courses";
 
+const modulesCache = new Map<string, StaticModule[]>();
+
 export function getCourseModules(slug: string): StaticModule[] {
+  const cached = modulesCache.get(slug);
+  if (cached) return cached;
   const modules = readStaticJson<{ modules: StaticModule[] }>(`courses/${slug}/modules.json`).modules;
-  return modules.map((module) => ({ ...module, lessons: [...module.lessons].sort((a, b) => a.order_index - b.order_index) })).sort((a, b) => a.order_index - b.order_index);
+  const normalized = modules.map((module) => ({ ...module, lessons: [...module.lessons].sort((a, b) => a.order_index - b.order_index) })).sort((a, b) => a.order_index - b.order_index);
+  modulesCache.set(slug, normalized);
+  return normalized;
 }
 export function getLessonsForCourse(slug: string) {
   return getCourseModules(slug).flatMap((module) => module.lessons).sort((a, b) => a.order_index - b.order_index);

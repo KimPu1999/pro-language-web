@@ -1,5 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen, FolderCode, House } from "lucide-react";
+import { pageMetadata } from "@/lib/seo/metadata";
+
+export const metadata = pageMetadata({ title: "Page not found", description: "The requested CodeMaster Academy page could not be found.", path: "/404", index: false });
 
 export default function NotFound() {
   return (

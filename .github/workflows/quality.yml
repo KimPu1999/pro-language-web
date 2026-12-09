@@ -9,6 +9,28 @@ permissions:
   contents: read
 
 jobs:
+  platform:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/platform
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-node@v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/platform/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run content:validate
+      - run: npm run content:audit
+      - run: npm run content:generate-offline
+      - run: npm run offline:validate
+      - run: npm run seo:validate
+      - run: npm run seo:audit
+      - run: npm run build
+
   frontend:
     runs-on: ubuntu-latest
     defaults:

@@ -1,8 +1,11 @@
 import { readStaticJson } from "./manifest";
 import type { StaticCourse, StaticCourseIndex } from "./types";
 
+let coursesCache: StaticCourse[] | undefined;
+
 export function getAllCourses(): StaticCourse[] {
-  return readStaticJson<StaticCourseIndex>("courses/index.json").courses.filter((course) => course.published);
+  coursesCache ??= readStaticJson<StaticCourseIndex>("courses/index.json").courses.filter((course) => course.published);
+  return coursesCache;
 }
 export function getCourseBySlug(slug: string): StaticCourse | undefined {
   return getAllCourses().find((course) => course.slug === slug);
