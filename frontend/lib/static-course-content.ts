@@ -5,6 +5,7 @@ import type { CourseDetail, CourseLearning, Lesson, Module } from "./types";
 
 const contentRoot = path.resolve(process.cwd(), "../apps/platform/content/courses");
 type CatalogCourse = (typeof catalog.courses)[number];
+const slugify = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 function courseRecord(slug: string): CatalogCourse | null {
   return (catalog.courses as CatalogCourse[]).find(course => course.published && course.slug === slug) ?? null;
@@ -70,8 +71,11 @@ export function getStaticCourseDetail(slug: string): CourseDetail | null {
   const source = readJson<{ modules: Array<Record<string, any>> }>(path.join(courseDir, "modules.json"));
   const modules: Module[] = source.modules.map(module => ({
     id: module.id,
+    slug: module.slug ?? slugify(module.title),
     title: module.title,
     order_index: module.order_index,
+    description: module.description ?? "",
+    learning_objectives: module.learning_objectives ?? "",
     lessons: (module.lessons ?? []).map((meta: Record<string, any>) => toLesson(readJson<Record<string, any>>(path.join(courseDir, meta.content_file)))),
   }));
   return { ...baseCourse(course), modules };
@@ -84,8 +88,11 @@ export function getStaticCourseLearning(slug: string): CourseLearning | null {
     ...detail,
     modules: detail.modules.map(module => ({
       id: module.id,
+      slug: module.slug,
       title: module.title,
       order_index: module.order_index,
+      description: module.description,
+      learning_objectives: module.learning_objectives,
       lessons: module.lessons.map(lesson => ({ id: lesson.id, title: lesson.title, slug: lesson.slug, order_index: lesson.order_index, duration_minutes: lesson.duration_minutes ?? 30 })),
     })),
   };
