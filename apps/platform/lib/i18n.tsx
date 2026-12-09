@@ -10,13 +10,17 @@ const messages: Record<Locale, Messages> = {
 };
 type ContextValue = { locale: Locale; setLocale: (locale: Locale) => void; t: (key: string) => string; localized: (english?: string | null, burmese?: string | null) => string };
 const Context = createContext<ContextValue | null>(null);
-function cookie(name: string) { return typeof document === "undefined" ? "" : document.cookie.split("; ").find(value => value.startsWith(`${name}=`))?.split("=")[1] ?? ""; }
-function csrf() { return cookie("cm_csrf"); }
+function readCookie(name: string) { return typeof document === "undefined" ? "" : document.cookie.split("; ").find(value => value.trim().startsWith(`${name}=`))?.split("=")[1] ?? ""; }
+function readStoredLocale(): Locale {
+  const stored = typeof window === "undefined" ? "" : window.localStorage.getItem("learn-coding-locale") ?? "";
+  const cookie = readCookie("cm_locale");
+  return stored === "my" || stored === "mm" || cookie === "my" || cookie === "mm" ? "my" : "en";
+}
 export function I18nProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocale] = useState<Locale>("en");
   const [ready, setReady] = useState(false);
-  useEffect(() => { const stored = cookie("cm_locale"); if (stored === "my" || stored === "mm") setLocale("my"); if (stored === "en") setLocale("en"); fetch("/api/v1/auth/me", { credentials: "include" }).then(response => response.ok ? response.json() : null).then(user => { const preferred = user?.profile?.preferred_language; if (preferred === "my" || preferred === "mm") setLocale("my"); if (preferred === "en") setLocale("en"); }).catch(() => undefined).finally(() => setReady(true)); }, []);
-  useEffect(() => { if (!ready) return; document.cookie = `cm_locale=${locale}; Max-Age=31536000; Path=/; SameSite=Lax`; document.documentElement.lang = locale; if (csrf()) fetch("/api/v1/me/locale", { method: "PATCH", credentials: "include", headers: { "Content-Type": "application/json", "X-CSRF-Token": csrf() }, body: JSON.stringify({ language: locale }) }).catch(() => undefined); }, [locale, ready]);
+  useEffect(() => { const initial = readStoredLocale(); setLocale(initial); document.documentElement.lang = initial; setReady(true); }, []);
+  useEffect(() => { if (!ready) return; window.localStorage.setItem("learn-coding-locale", locale); document.cookie = `cm_locale=${locale}; Max-Age=31536000; Path=/; SameSite=Lax`; document.documentElement.lang = locale; }, [locale, ready]);
   const value = useMemo(() => ({ locale, setLocale, t: (key: string) => messages[locale][key] ?? messages.en[key] ?? key, localized: (english?: string | null, burmese?: string | null) => locale === "my" && burmese?.trim() ? burmese : english ?? "" }), [locale]);
   return <Context.Provider value={value}>{children}</Context.Provider>;
 }

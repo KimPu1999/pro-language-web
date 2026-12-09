@@ -17,3 +17,4 @@ export function getAllPublishedLessonRoutes() {
 }
 export function getPreviousLesson(courseSlug: string, lessonSlug: string) { const lessons = getLessonsForCourse(courseSlug); const index = lessons.findIndex((lesson) => lesson.slug === lessonSlug); return index > 0 ? lessons[index - 1] : undefined; }
 export function getNextLesson(courseSlug: string, lessonSlug: string) { const lessons = getLessonsForCourse(courseSlug); const index = lessons.findIndex((lesson) => lesson.slug === lessonSlug); return index >= 0 ? lessons[index + 1] : undefined; }
+export function getCourseLearningStructure(slug: string) { return { modules: getCourseModules(slug) }; }
