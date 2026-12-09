@@ -1,3 +1,3 @@
-import { ToolsHub } from "@/components/careers-tools-hub";
+import { DeveloperToolsHub } from "@/components/developer-tools-hub";
 
-export default ToolsHub;
+export default DeveloperToolsHub;

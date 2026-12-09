@@ -1,5 +1,5 @@
-import { ToolPage } from "@/components/careers-tools-hub";
+import { DeveloperToolPage } from "@/components/developer-tools-hub";
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
-  return <ToolPage slug={(await params).slug} />;
+  return <DeveloperToolPage slug={(await params).slug} />;
 }
