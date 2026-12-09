@@ -143,9 +143,12 @@ export function getStaticCourseDetail(slug: string): CourseDetail | null {
     id: module.id,
     slug: module.slug ?? slugify(module.title),
     title: module.title,
+    title_mm: module.title_mm ?? module.title_my ?? "",
     order_index: module.order_index,
     description: module.description ?? "",
+    description_mm: module.description_mm ?? "",
     learning_objectives: module.learning_objectives ?? "",
+    learning_objectives_mm: module.learning_objectives_mm ?? "",
     lessons: (module.lessons ?? []).map((meta: Record<string, any>) => {
       const record = readJson<Record<string, any>>(path.join(courseDir, meta.content_file));
       const examples = (lessonExamples[record.id] ?? lessonExamples[record.slug])?.map(toProgrammingExample);
@@ -172,9 +175,12 @@ export function getStaticCourseLearning(slug: string): CourseLearning | null {
       id: module.id,
       slug: module.slug,
       title: module.title,
+      title_mm: module.title_mm,
       order_index: module.order_index,
       description: module.description,
+      description_mm: module.description_mm,
       learning_objectives: module.learning_objectives,
+      learning_objectives_mm: module.learning_objectives_mm,
       lessons: module.lessons.map(lesson => ({ id: lesson.id, title: lesson.title, slug: lesson.slug, order_index: lesson.order_index, duration_minutes: lesson.duration_minutes ?? 30 })),
     })),
   };

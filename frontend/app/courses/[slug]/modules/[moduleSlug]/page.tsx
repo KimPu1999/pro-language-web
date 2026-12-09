@@ -1,15 +1,18 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, BookOpen } from "lucide-react";
-import { getStaticCourseDetail } from "@/lib/static-course-content";
+import { getStaticCourseDetail, getStaticCourseLearning } from "@/lib/static-course-content";
 import { TechnologyNavigation } from "@/components/technology-navigation";
 import { ModuleCurriculum, type CurriculumModule } from "@/components/curriculum-viewer";
 import { ModuleIcon } from "@/components/curriculum-icons";
+import { LearningNavigation } from "@/components/learning/learning-navigation";
 
 export default async function ModulePage({ params }: { params: Promise<{ slug: string; moduleSlug: string }> }) {
   const { slug, moduleSlug } = await params;
   const course = getStaticCourseDetail(slug);
   if (!course) notFound();
+  const learningCourse = getStaticCourseLearning(slug);
+  if (!learningCourse) notFound();
   const moduleIndex = course.modules.findIndex((item) => item.slug === moduleSlug);
   const selectedModule = course.modules[moduleIndex];
   if (!selectedModule) notFound();
@@ -20,6 +23,7 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
   return <main className="mx-auto w-full max-w-5xl px-5 py-8 lg:px-8">
     <TechnologyNavigation currentSlug={course.slug} />
     <nav className="mt-7 flex min-w-0 flex-wrap items-center gap-2 text-sm text-muted" aria-label="Module breadcrumbs"><Link href={`/courses/${course.slug}`} className="max-w-full truncate text-accent transition-colors hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">{course.title}</Link><span aria-hidden="true">/</span><span aria-current="page">Module {selectedModule.order_index}</span></nav>
+    <LearningNavigation courseSlug={course.slug} course={learningCourse} currentModuleId={selectedModule.id} currentLessonId={selectedModule.lessons[0]?.id} mode="module" />
     <header className="mt-8 rounded-2xl border border-line bg-surface p-5 sm:p-6"><div className="flex items-start gap-4"><ModuleIcon title={selectedModule.title} /><div className="min-w-0"><p className="text-xs font-semibold uppercase tracking-[.18em] text-accent">Module {selectedModule.order_index}</p><h1 className="mt-2 break-words text-3xl font-bold tracking-tight text-text sm:text-4xl">{selectedModule.title}</h1>{selectedModule.description && <p className="mt-3 text-sm leading-6 text-paragraph">{selectedModule.description}</p>}<p className="mt-4 inline-flex items-center gap-1.5 text-xs text-muted"><BookOpen size={14} className="text-accent" />{selectedModule.lessons.length} lessons</p></div></div>{selectedModule.learning_objectives && <div className="mt-5 border-l-2 border-line-active pl-4 text-sm leading-7 text-paragraph"><span className="font-medium text-text">Learning objectives</span><p className="mt-1 whitespace-pre-line">{selectedModule.learning_objectives}</p></div>}</header>
     <section className="mt-8" aria-labelledby="module-lessons-title"><h2 id="module-lessons-title" className="mb-3 text-lg font-semibold text-text">Lessons in this module</h2><ModuleCurriculum courseSlug={course.slug} module={curriculumModule} /></section>
     <nav className="mt-8 flex max-w-3xl flex-wrap items-center justify-between gap-3 border-t border-line pt-5 text-sm" aria-label="Module navigation"><Link href={`/courses/${course.slug}`} className="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-2 text-paragraph transition-colors hover:border-line-hover hover:bg-surface-hover hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"><ArrowLeft size={15} aria-hidden="true" /> Course overview</Link><span className="flex flex-wrap gap-2">{previous && <Link href={`/courses/${course.slug}/modules/${previous.slug}`} className="rounded-lg border border-line px-3 py-2 text-paragraph transition-colors hover:border-line-hover hover:bg-surface-hover hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">Previous module</Link>}{next && <Link href={`/courses/${course.slug}/modules/${next.slug}`} className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 font-semibold text-primary-foreground transition-colors hover:bg-primary-hover active:bg-primary-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">Next module <ArrowRight size={15} aria-hidden="true" /></Link>}</span></nav>
