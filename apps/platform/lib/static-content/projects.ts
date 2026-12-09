@@ -1,0 +1,5 @@
+import { getAllCourseSlugs, getCourseBySlug } from "./courses";
+import { getCourseModules } from "./modules";
+export type StaticProject = { id: string; slug: string; title: string; description: string; courseSlug: string; courseTitle: string; lessonSlug: string; lessonTitle: string; difficulty: string; href: string };
+export function getAllProjects(): StaticProject[] { return getAllCourseSlugs().flatMap((courseSlug) => { const course = getCourseBySlug(courseSlug); return getCourseModules(courseSlug).flatMap((module) => module.lessons.filter((lesson) => /project|capstone|assessment/i.test(`${lesson.title} ${lesson.slug}`)).map((lesson) => ({ id: `${courseSlug}:${lesson.slug}`, slug: `${courseSlug}-${lesson.slug}`, title: lesson.title, description: lesson.description, courseSlug, courseTitle: course?.title ?? courseSlug, lessonSlug: lesson.slug, lessonTitle: lesson.title, difficulty: course?.level ?? "mixed", href: `/courses/${courseSlug}/learn/${lesson.slug}` }))); }); }
+export function getProject(slug: string) { return getAllProjects().find((project) => project.slug === slug); }

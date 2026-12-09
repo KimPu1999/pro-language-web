@@ -1,0 +1,20 @@
+export type ProgressStatus = "not-started" | "in-progress" | "completed";
+export type ContentType = "course" | "module" | "lesson" | "exercise" | "quiz" | "project" | "algorithm" | "syntax" | "code-example";
+export type LessonProgress = { lessonId: string; courseSlug: string; completed: boolean; updatedAt: string; completedAt?: string };
+export type ExerciseProgress = { exerciseId: string; status: ProgressStatus; attempts: number; updatedAt: string };
+export type QuizAttempt = { id: string; quizId: string; score: number | null; totalQuestions: number; correctAnswers: number | null; completedAt: string; answers: Record<string, string | string[]> };
+export type ProjectProgress = { projectId: string; completedMilestones: string[]; completed: boolean; updatedAt: string };
+export type Bookmark = { id: string; contentId: string; contentType: ContentType; title: string; href: string; courseSlug?: string; collectionId?: string; createdAt: string };
+export type Note = { id: string; title: string; content: string; related?: { contentId: string; contentType: ContentType; href?: string; title?: string }; tags: string[]; pinned: boolean; createdAt: string; updatedAt: string };
+export type LearningState = {
+  schemaVersion: 1;
+  lessons: Record<string, LessonProgress>;
+  exercises: Record<string, ExerciseProgress>;
+  quizAttempts: QuizAttempt[];
+  projects: Record<string, ProjectProgress>;
+  bookmarks: Bookmark[];
+  notes: Note[];
+  recentLessons: string[];
+  recentExercises: string[];
+  activity: Array<{ date: string; minutes: number }>;
+};
