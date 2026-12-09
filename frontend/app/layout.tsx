@@ -4,6 +4,7 @@ import { PwaRegister } from "@/components/pwa-register";
 import { SiteFrame } from "@/components/site-frame";
 import { I18nProvider } from "@/lib/i18n";
 import { TypographyProvider } from "@/components/typography-provider";
+import { ThemeProvider } from "@/components/theme-provider";
 
 const fallbackMetadata: Metadata = {
   title: { default: "Learn-Coding | Master Coding. Build Your Future.", template: "%s | Learn-Coding" },
@@ -17,6 +18,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function Layout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="en" suppressHydrationWarning>
-    <body><I18nProvider><TypographyProvider /><PwaRegister /><SiteFrame>{children}</SiteFrame></I18nProvider></body>
+    <body><ThemeProvider><I18nProvider><TypographyProvider /><PwaRegister /><SiteFrame>{children}</SiteFrame></I18nProvider></ThemeProvider></body>
   </html>;
 }
