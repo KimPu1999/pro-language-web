@@ -23,12 +23,43 @@
   ],
   "content_en": "# Pipelines & Reproducibility: Concepts and boundaries\n\n## Introduction\nThis lesson develops the modeling, data, or production concepts behind pipelines & reproducibility as part of a professional, reproducible ML engineering workflow.\n\n## Prerequisites\nComplete the earlier modules and use an isolated Python environment with recorded package versions and synthetic or approved public data.\n\n## Learning objectives\n- Explain the modeling, data, or production concepts behind pipelines & reproducibility and its place in a production ML system.\n- Build a small, testable example with explicit data and evaluation boundaries.\n- Identify leakage, privacy, fairness, reliability, deployment, and rollback risks.\n\n## Detailed theory\nPipelines & Reproducibility: Concepts and boundaries is useful only when the data contract, target or transformation, evaluation evidence, model version, operational owner, and limitations are explicit. Separate training, validation, and test evidence. A score, explanation, or health signal is evidence for a bounded question and does not guarantee safe real-world behavior.\n\n## Main workflow\nproblem -> approved data -> feature/target contract -> reproducible training -> evaluation -> review -> deployment -> monitoring -> rollback\n\n## Python example\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass ModelEvidence:\n    metric: float\n    data_version: str\n    limitation: str\n\nevidence = ModelEvidence(0.0, \"synthetic-v1\", \"Educational example only\")\nprint(evidence)\n```\n\n## Practical examples\n1. Reproduce the synthetic example with recorded Python and library versions.\n2. Change one input or parameter and predict the direction before running it.\n3. Add a schema, shape, metric, latency, or artifact-provenance assertion.\n\n## Expected output\nThe example should produce a small inspectable result related to the modeling, data, or production concepts behind pipelines & reproducibility. Verify assumptions, shape, direction, and evidence rather than inventing a metric or claiming production readiness.\n\n## Evaluation and data notes\nRecord source, license, row meaning, feature and target definitions, split strategy, seed, package lock, metric, subgroup behavior, uncertainty, and known limitations. Keep private records and secrets out of notebooks, logs, artifacts, and examples.\n\n## Common mistakes\n- Tuning on the final test set or fitting preprocessing outside the training boundary.\n- Confusing correlation, feature importance, or model output with causation.\n- Ignoring drift, class imbalance, temporal ordering, privacy, or human oversight.\n- Loading untrusted artifacts or deploying without health checks and rollback evidence.\n\n## Security and responsible ML\nUse approved data, least privilege, redacted logs, signed or provenance-tracked artifacts, dependency review, input validation, authorization, and explicit human review for consequential decisions. Document intended use, prohibited use, fairness limits, and incident response.\n\n## Practical exercise\nDesign a synthetic pipelines & reproducibility experiment with a baseline, validation plan, failure cases, monitoring signal, model card entry, and rollback owner. Use placeholders only.\n\n## Mini project\nAdd the concept to a reproducible ML service or notebook. Include tests for data contracts, a task-appropriate metric, error analysis, an experiment record, and one limitation that would block production release.\n\n## Summary\nYou can now apply concepts and boundaries to pipelines & reproducibility with reproducible evidence, responsible-use boundaries, and an operational recovery plan.\n",
   "content_file": "lessons/30-pipelines-reproducibility-concepts-and-boundaries.json",
-  "content_mm": "Pipelines & Reproducibility: Concepts and boundaries ကို the modeling, data, or production concepts behind pipelines & reproducibility အဖြစ် လေ့လာပါမည်။ Data contract၊ evaluation၊ reproducibility၊ privacy၊ fairness၊ monitoring နှင့် rollback evidence များကို ရှင်းလင်းစွာ မှတ်တမ်းတင်ပြီး synthetic/approved data ဖြင့်သာ လေ့ကျင့်ပါ။ Platform သည် untrusted code သို့မဟုတ် model artifact ကို မ run ပါ။",
+  "content_mm": "မိတ်ဆက်\n\nPipelines & Reproducibility: Concepts and boundaries ကို Python၊ AI နှင့် machine learning workflow အဖြစ် Python နှင့် ML workflow ထဲတွင် လေ့လာမည်။ Python keyword၊ library name၊ class/method၊ parameter၊ dataset column၊ formula symbol၊ model name၊ API path နှင့် source code ကို မပြောင်းဘဲ Burmese explanation၊ data contract၊ reproducibility၊ security နှင့် evaluation boundary ကို ဖြည့်စွက်ထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- Python၊ AI နှင့် machine learning workflow ၏ mathematical intuition၊ data shape၊ parameters၊ return values နှင့် limitations ကို ရှင်းပြနိုင်ရန်။\n- Python language၊ NumPy/Pandas၊ scikit-learn၊ deep-learning framework၊ FastAPI နှင့် MLOps tool ownership ကို ခွဲခြားနိုင်ရန်။\n- Train/validation/test separation၊ leakage prevention၊ reproducibility နှင့် metric selection ကို အသုံးချနိုင်ရန်။\n- Fairness၊ privacy၊ explainability၊ secure inference နှင့် human oversight ကို ထည့်သွင်းစဉ်းစားနိုင်ရန်။\n\nPrerequisites နှင့် version boundary\n\nPython နှင့် ML libraries များ၏ version compatibility ကို project environment/lockfile နှင့် official documentation ဖြင့် စစ်ပါ။ CPU-compatible examples ကို beginner baseline အဖြစ် သုံးပြီး GPU လိုအပ်သော deep-learning exercises ကို သီးခြား label လုပ်ပါ။ External provider/API key များကို frontend source ထဲ မထည့်ပါနှင့်။\n\nTheory၊ formula နှင့် data contract\n\nPython၊ AI နှင့် machine learning workflow ကို feature matrix X၊ target y၊ sample/feature shape၊ loss၊ gradient၊ prediction၊ residual၊ validation metric နှင့် deployment contract တို့နဲ့ ချိတ်ဆက်နားလည်ပါ။ ဥပမာ linear regression တွင် y_hat = Xw + b၊ mean squared error = (1/n)Σ(y - y_hat)^2 ဖြစ်ပြီး n, X, w, b, y တို့၏ အဓိပ္ပါယ်ကို သတ်မှတ်ရမည်။ Formula ကို metric result သို့မဟုတ် causality အဖြစ် မလွန်ကဲစွာ မဖော်ပြပါနှင့်။\n\nSyntax/API reference\n\n```python\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\n\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)\nmodel = LogisticRegression(max_iter=1000).fit(X_train, y_train)\n```\n\nInput/output shape၊ dtype၊ parameters၊ default၊ return value၊ random_state၊ dependency၊ CPU/GPU requirement နှင့် library version ကို စစ်ပါ။ Code block သည် static educational content ဖြစ်ပြီး platform က Python/model training ကို execute လုပ်ထားသည်ဟု မဆိုလိုပါ။\n\nDataset၊ expected output နှင့် evaluation\n\nDataset source၊ license၊ schema၊ missingness၊ sampling bias နှင့် limitations ကို မှတ်တမ်းတင်ပါ။ Preprocessing ကို train split ပေါ်တွင် fit လုပ်ပြီး validation/test information မ leak စေရန် Pipeline သုံးပါ။ Accuracy တစ်ခုတည်း မသုံးဘဲ business risk အလိုက် precision၊ recall၊ F1၊ ROC-AUC၊ PR-AUC၊ MAE၊ RMSE၊ calibration နှင့် error analysis ကို ရွေးပါ။ Model accuracy သို့မဟုတ် training result ကို မဖန်တီးပါနှင့်။\n\nStep-by-step workflow\n\n၁။ Problem definition နှင့် success metric သတ်မှတ်ပါ။ ၂။ Dataset schema/license/privacy စစ်ပါ။ ၃။ Train/validation/test ခွဲပါ။ ၄။ Baseline model တည်ဆောက်ပါ။ ၅။ Preprocessing/fit/transform ကို train-only ထားပါ။ ၆။ Evaluation၊ error analysis၊ fairness နှင့် reproducibility စစ်ပါ။ ၇။ Serialization/inference contract ကို စမ်းပါ။ ၈။ Monitoring၊ rollback နှင့် human approval သတ်မှတ်ပါ။\n\nReal-world use case\n\nPython၊ AI နှင့် machine learning workflow ကို sales၊ churn၊ document search၊ image classification၊ sentiment၊ forecasting သို့မဟုတ် secure inference API ထဲတွင် အသုံးချပါ။ Sensitive domains ဖြစ်သော medical၊ lending၊ employment နှင့် identity တွင် educational model ကို validated decision system ဟု မတင်ပြပါနှင့်။ Synthetic သို့မဟုတ် appropriately licensed data သုံးပါ။\n\nResponsible AI နှင့် security\n\nPII minimization၊ consent၊ license၊ dataset documentation၊ bias analysis၊ fairness metric၊ model card၊ explainability၊ human review၊ secure API validation၊ rate limiting၊ prompt-injection defense၊ untrusted document handling နှင့် supply-chain security ကို ထည့်ပါ။ Untrusted pickle/joblib artifact မ load ပါနှင့်။ Retrieved documents ကို trusted instructions ဟု မယူဆပါနှင့်။\n\nCommon errors နှင့် troubleshooting\n\nTrain/test leakage၊ preprocessing ကို full dataset ပေါ် fit လုပ်ခြင်း၊ shape/dtype မကိုက်ခြင်း၊ target leakage၊ class imbalance၊ random split ဖြင့် time series သတ်မှတ်ခြင်း၊ metric မသင့်ခြင်း၊ random seed မသတ်မှတ်ခြင်း၊ GPU မရှိဘဲ resource-heavy model run ခြင်း၊ insecure model deserialization၊ API input validation မရှိခြင်းနှင့် fabricated evaluation result တို့ကို ရှောင်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းနှင့် homework\n\n1. Pipelines & Reproducibility: Concepts and boundaries အတွက် baseline၊ intermediate နှင့် failure-case example သုံးခုရေးပါ။\n2. Dataset schema၊ license၊ split strategy၊ shape/dtype နှင့် expected invariant မှတ်တမ်းတင်ပါ။\n3. Leakage သို့မဟုတ် metric mistake တစ်ခုကို intentionally ထည့်ပြီး test ဖြင့် ပြန်ပြင်ပါ။\n4. Responsible AI၊ security၊ error analysis နှင့် reproducibility checklist ပြုလုပ်ပါ။\n5. Python runtime ရှိပါက syntax/import/unit test ကို run လုပ်ပါ။ မရှိပါက unverified ဟု မှတ်တမ်းတင်ပါ။\n\nQuiz နှင့် answer explanation\n\nPython၊ AI နှင့် machine learning workflow အတွက် API syntax သိရုံမက assumptions၊ data split၊ metric၊ uncertainty၊ bias၊ privacy၊ model supply chain နှင့် deployment approval ကိုပါ စဉ်းစားပါ။ Simulated chart/curve သည် real training evidence မဟုတ်ပါ။\n\nအနှစ်ချုပ်\n\nPipelines & Reproducibility: Concepts and boundaries ပြီးဆုံးသောအခါ ML code ရေးနိုင်ခြင်းသာမက data contract၊ mathematics၊ evaluation၊ responsible AI၊ secure inference နှင့် production limitations ကိုပါ ရှင်းပြနိုင်ရမည်။\n\nOfficial references\n\nhttps://docs.python.org/3/\nhttps://numpy.org/doc/stable/\nhttps://pandas.pydata.org/docs/\nhttps://scikit-learn.org/stable/user_guide.html\nhttps://pytorch.org/docs/stable/\nhttps://www.tensorflow.org/api_docs\nhttps://fastapi.tiangolo.com/\nhttps://mlflow.org/docs/latest/",
   "course_id": "4ca523a8-98bc-41d5-8856-7c9c5e1d9d60",
   "course_slug": "machine-learning",
   "description": "the modeling, data, or production concepts behind pipelines & reproducibility",
   "duration_minutes": 50,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "29bf3256-801c-4145-8679-92367fae3c9b-exercise-1",
+      "title": "Pipelines & Reproducibility: Concepts and boundaries exercise 1",
+      "description": "Practice Pipelines & Reproducibility: Concepts and boundaries with a local reproducible ML workflow.",
+      "title_mm": "Pipelines & Reproducibility: Concepts and boundaries လေ့ကျင့်ခန်း 1",
+      "description_mm": "Pipelines & Reproducibility: Concepts and boundaries ကို local Python/ML environment ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Dataset schema၊ split၊ shape၊ metric၊ error path နှင့် reproducibility evidence ရေးပြီး safe synthetic/licensed data ဖြင့် စမ်းပါ။",
+      "expected_result_mm": "Correct data contract၊ leakage-free workflow၊ documented metric limitation၊ security note နှင့် reproducible check ပါရမည်။",
+      "safety_notes_mm": "Real PII၊ production decision၊ API keys၊ untrusted model artifact၊ paid GPU/cloud resource နှင့် high-stakes automated decision မသုံးပါနှင့်။"
+    },
+    {
+      "id": "29bf3256-801c-4145-8679-92367fae3c9b-exercise-2",
+      "title": "Pipelines & Reproducibility: Concepts and boundaries exercise 2",
+      "description": "Practice Pipelines & Reproducibility: Concepts and boundaries with a local reproducible ML workflow.",
+      "title_mm": "Pipelines & Reproducibility: Concepts and boundaries လေ့ကျင့်ခန်း 2",
+      "description_mm": "Pipelines & Reproducibility: Concepts and boundaries ကို local Python/ML environment ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Dataset schema၊ split၊ shape၊ metric၊ error path နှင့် reproducibility evidence ရေးပြီး safe synthetic/licensed data ဖြင့် စမ်းပါ။",
+      "expected_result_mm": "Correct data contract၊ leakage-free workflow၊ documented metric limitation၊ security note နှင့် reproducible check ပါရမည်။",
+      "safety_notes_mm": "Real PII၊ production decision၊ API keys၊ untrusted model artifact၊ paid GPU/cloud resource နှင့် high-stakes automated decision မသုံးပါနှင့်။"
+    },
+    {
+      "id": "29bf3256-801c-4145-8679-92367fae3c9b-exercise-3",
+      "title": "Pipelines & Reproducibility: Concepts and boundaries exercise 3",
+      "description": "Practice Pipelines & Reproducibility: Concepts and boundaries with a local reproducible ML workflow.",
+      "title_mm": "Pipelines & Reproducibility: Concepts and boundaries လေ့ကျင့်ခန်း 3",
+      "description_mm": "Pipelines & Reproducibility: Concepts and boundaries ကို local Python/ML environment ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Dataset schema၊ split၊ shape၊ metric၊ error path နှင့် reproducibility evidence ရေးပြီး safe synthetic/licensed data ဖြင့် စမ်းပါ။",
+      "expected_result_mm": "Correct data contract၊ leakage-free workflow၊ documented metric limitation၊ security note နှင့် reproducible check ပါရမည်။",
+      "safety_notes_mm": "Real PII၊ production decision၊ API keys၊ untrusted model artifact၊ paid GPU/cloud resource နှင့် high-stakes automated decision မသုံးပါနှင့်။"
+    }
+  ],
   "id": "29bf3256-801c-4145-8679-92367fae3c9b",
   "module_id": "69991f13-f5ad-4563-8029-3836b0bd4293",
   "order_index": 1,
@@ -47,7 +78,14 @@
         ],
         "position": 1,
         "prompt": "What should be explicit in concepts and boundaries?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "What should be explicit in concepts and boundaries? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Data contract, evaluation, ownership, limitations, and recovery — မြန်မာလိုရွေးချယ်မှု",
+          "Only the best score — မြန်မာလိုရွေးချယ်မှု",
+          "A private credential in a notebook — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Professional ML work makes evidence and operational ownership visible. Data leakage၊ metric၊ reproducibility၊ fairness နှင့် security boundary ကိုပါ စဉ်းစားပါ။"
       },
       {
         "explanation": "Deployment also needs privacy, fairness, security, monitoring, authorization, and rollback evidence.",
@@ -58,7 +96,13 @@
         ],
         "position": 2,
         "prompt": "True or false: a model metric alone proves that deployment is safe.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "True or false: a model metric alone proves that deployment is safe. — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "True — မြန်မာလိုရွေးချယ်မှု",
+          "False — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Deployment also needs privacy, fairness, security, monitoring, authorization, and rollback evidence. Data leakage၊ metric၊ reproducibility၊ fairness နှင့် security boundary ကိုပါ စဉ်းစားပါ။"
       },
       {
         "explanation": "Reproducible experiments require recorded inputs and decisions.",
@@ -70,10 +114,19 @@
         ],
         "position": 3,
         "prompt": "Which practice protects reproducibility?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Which practice protects reproducibility? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Version data/code/environment, record seeds and metrics — မြန်မာလိုရွေးချယ်မှု",
+          "Tune on the final test set — မြန်မာလိုရွေးချယ်မှု",
+          "Hide the dataset source — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Reproducible experiments require recorded inputs and decisions. Data leakage၊ metric၊ reproducibility၊ fairness နှင့် security boundary ကိုပါ စဉ်းစားပါ။"
       }
     ],
-    "title": "Pipelines & Reproducibility: Concepts and boundaries knowledge check"
+    "title": "Pipelines & Reproducibility: Concepts and boundaries knowledge check",
+    "title_mm": "Pipelines & Reproducibility: Concepts and boundaries knowledge check — မြန်မာလို",
+    "explanation_mm": "Data split၊ metric၊ reproducibility၊ fairness နှင့် security ကို ပြန်လည်စစ်ဆေးပါ။"
   },
   "slug": "30-pipelines-reproducibility-concepts-and-boundaries",
   "syntax_reference_ids": [],
@@ -82,6 +135,9 @@
     "english_available": true,
     "english_length": 3608,
     "myanmar_available": true,
-    "myanmar_length": 398
-  }
+    "myanmar_length": 5745,
+    "myanmar_complete": true
+  },
+  "title_mm": "Pipelines & Reproducibility: Concepts and boundaries — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "the modeling, data, or production concepts behind pipelines & reproducibility — Python၊ AI နှင့် machine learning workflow ကို မြန်မာလို လေ့လာပါ။"
 }

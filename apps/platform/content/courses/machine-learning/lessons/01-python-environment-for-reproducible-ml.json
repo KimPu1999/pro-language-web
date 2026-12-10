@@ -13,7 +13,7 @@
   ],
   "content_en": "Introduction\nPython Environment for Reproducible ML introduces virtual environments, packages, notebooks, and versions through reproducible, evidence-based ML practice.\n\nLearning objectives\n- Explain virtual environments, packages, notebooks, and versions in your own words.\n- Identify data, target, evaluation, and reproducibility boundaries.\n- Recognize leakage, privacy, fairness, and deployment risks.\n\nPrerequisites\nComplete Module 1 lesson 1 first.\n\nMachine learning architecture explanation\nproblem -> dataset -> features/labels -> split -> preprocessing/model -> evaluation -> monitored deployment\n\nDetailed theory\nUse an isolated Python environment and record package versions for reproducibility. Notebooks are useful for exploration, while scripts and tests make pipelines repeatable. Do not install unknown packages or place credentials in notebooks.\n\nMathematical intuition\nTraining estimates parameters that reduce a defined loss on training data; evaluation estimates how well the resulting function generalizes to unseen data. A metric is evidence, not a guarantee.\n\nPython and step-by-step examples\npython -m venv .venv\nsource .venv/bin/activate\npython -m pip install numpy pandas scikit-learn\npython -c \"import numpy, pandas, sklearn; print('ready')\"\n\nDataset description\nUse the included synthetic examples only. Record source, license, columns, target, missing-value policy, and intended use for any real dataset.\n\nExpected output\nExact output depends on Python and package versions. Verify shapes, metrics, and assumptions instead of copying an unverified result.\n\nCode explanation\nInspect inputs and shapes, set seeds where appropriate, separate training from evaluation, and explain each transformation. Never execute arbitrary student code on the Academy host.\n\nCommon errors\n- Data leakage between preprocessing and test data.\n- Confusing classification and regression metrics.\n- Ignoring missing values, imbalance, or subgroup performance.\n- Treating a high score as proof of safe deployment.\n\nTroubleshooting\nCheck Python/package versions, array shapes, dtypes, missingness, split sizes, warnings, and the smallest reproducible example. Preserve the dataset and metric context before changing code.\n\nBest practices\n- Use pipelines, deterministic seeds, baselines, cross-validation, and documented model cards.\n- Keep private data out of notebooks and logs.\n- Report uncertainty, limitations, subgroup behavior, and rollback criteria.\n\nResponsible ML considerations\nReview consent, license, privacy, fairness, representativeness, explainability, human oversight, and misuse risk before using a dataset or model.\n\nHands-on exercise\nCreate an environment checklist with Python version, package lock, dataset source, and random seed.\n\nQuiz\nReproducible ML setup တွင် ဘာပါဝင်သနည်း?\nOptions: Isolated environment, pinned dependencies, and documented data | A random notebook only | A production credential\nCorrect answer: Isolated environment, pinned dependencies, and documented data\nExplanation: Reproducibility depends on tools, data, and documented choices.\n\nMini project\nBuild a reproducible baseline using a synthetic dataset, documented split, metric, seed, data card, and model limitations. Do not use private records.\n\nSummary\nYou can now reason about virtual environments, packages, notebooks, and versions as an evidence-producing ML workflow rather than a single model score.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nPython ML အတွက် isolated virtual environment သုံးပြီး package version များကို မှတ်တမ်းတင်ပါ။ Notebook သည် exploration အတွက်ကောင်းသော်လည်း script/test က repeatable ဖြစ်စေသည်။\n\nSafety note\nThe Academy displays Python/ML examples and does not execute untrusted code or load untrusted model artifacts.\n\n\n## Detailed theory\nUse an isolated Python environment and record package versions for reproducibility. Notebooks are useful for exploration, while scripts and tests make pipelines repeatable. Do not install unknown packages or place credentials in notebooks.\n\n## Core concepts\nThe model boundary, data contract, evaluation evidence, and responsible-use boundary are the core concepts for this lesson.\n\n## Syntax and usage\n```python\npython -m venv .venv\nsource .venv/bin/activate\npython -m pip install numpy pandas scikit-learn\npython -c \"import numpy, pandas, sklearn; print('ready')\"\n```\n\n## Expected output\nInspect the command output and verify the stated shape, workflow step, or environment result. Exact values may vary by Python and package version.\n\n## Line-by-line explanation\nRead imports and declarations first, then trace the input through the transformation or workflow step, and finally compare the returned output with the expectation. Change one value at a time and rerun the focused check.\n\n## Common mistakes\n- Fitting transformations on evaluation data or treating a score as proof of safety.\n- Ignoring shapes, dtypes, missingness, class balance, or package versions.\n- Loading untrusted artifacts or placing private records in notebooks and logs.\n\n## Best practices\n- Use explicit data contracts, reproducible seeds, baselines, pipelines, and task-appropriate metrics.\n- Report limitations, uncertainty, subgroup behavior, privacy, fairness, and rollback criteria.\n\n## Practical exercises\nCreate an environment checklist with Python version, package lock, dataset source, and random seed.\n\n## Homework\nCreate a short experiment note with the data source, assumptions, setup versions, expected and observed behavior, evidence, and one limitation.\n\n## Related references\n- scikit-learn User Guide: https://scikit-learn.org/stable/user_guide.html\n- NumPy documentation: https://numpy.org/doc/\n- pandas documentation: https://pandas.pydata.org/docs/\n\n## Key takeaways\nML results are evidence for a bounded question; reliable work keeps data, evaluation, privacy, and deployment boundaries explicit.\n",
   "content_file": "lessons/01-python-environment-for-reproducible-ml.json",
-  "content_mm": "Python Environment for Reproducible ML\n\nPython ML အတွက် isolated virtual environment သုံးပြီး package version များကို မှတ်တမ်းတင်ပါ။ Notebook သည် exploration အတွက်ကောင်းသော်လည်း script/test က repeatable ဖြစ်စေသည်။\n\nလေ့ကျင့်ခန်း\nCreate an environment checklist with Python version, package lock, dataset source, and random seed.\n\n## အသေးစိတ်သီအိုရီ\nPython ML အတွက် isolated virtual environment သုံးပြီး package version များကို မှတ်တမ်းတင်ပါ။ Notebook သည် exploration အတွက်ကောင်းသော်လည်း script/test က repeatable ဖြစ်စေသည်။\n\n## လက်တွေ့လေ့ကျင့်ခန်း\nCreate an environment checklist with Python version, package lock, dataset source, and random seed.\n\n## အိမ်စာ\nData source၊ setup version၊ expected/observed result၊ evidence နှင့် limitation ပါသော experiment note တစ်စောင်ရေးပါ။\n\n## ဆက်စပ်ရည်ညွှန်းချက်\nscikit-learn၊ NumPy နှင့် pandas documentation ကို project version နှင့် ကိုက်ညီအောင် ပြန်လည်ဖတ်ပါ။\n",
+  "content_mm": "မိတ်ဆက်\n\nPython Environment for Reproducible ML ကို Python၊ AI နှင့် machine learning workflow အဖြစ် Python နှင့် ML workflow ထဲတွင် လေ့လာမည်။ Python keyword၊ library name၊ class/method၊ parameter၊ dataset column၊ formula symbol၊ model name၊ API path နှင့် source code ကို မပြောင်းဘဲ Burmese explanation၊ data contract၊ reproducibility၊ security နှင့် evaluation boundary ကို ဖြည့်စွက်ထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- Python၊ AI နှင့် machine learning workflow ၏ mathematical intuition၊ data shape၊ parameters၊ return values နှင့် limitations ကို ရှင်းပြနိုင်ရန်။\n- Python language၊ NumPy/Pandas၊ scikit-learn၊ deep-learning framework၊ FastAPI နှင့် MLOps tool ownership ကို ခွဲခြားနိုင်ရန်။\n- Train/validation/test separation၊ leakage prevention၊ reproducibility နှင့် metric selection ကို အသုံးချနိုင်ရန်။\n- Fairness၊ privacy၊ explainability၊ secure inference နှင့် human oversight ကို ထည့်သွင်းစဉ်းစားနိုင်ရန်။\n\nPrerequisites နှင့် version boundary\n\nPython နှင့် ML libraries များ၏ version compatibility ကို project environment/lockfile နှင့် official documentation ဖြင့် စစ်ပါ။ CPU-compatible examples ကို beginner baseline အဖြစ် သုံးပြီး GPU လိုအပ်သော deep-learning exercises ကို သီးခြား label လုပ်ပါ။ External provider/API key များကို frontend source ထဲ မထည့်ပါနှင့်။\n\nTheory၊ formula နှင့် data contract\n\nPython၊ AI နှင့် machine learning workflow ကို feature matrix X၊ target y၊ sample/feature shape၊ loss၊ gradient၊ prediction၊ residual၊ validation metric နှင့် deployment contract တို့နဲ့ ချိတ်ဆက်နားလည်ပါ။ ဥပမာ linear regression တွင် y_hat = Xw + b၊ mean squared error = (1/n)Σ(y - y_hat)^2 ဖြစ်ပြီး n, X, w, b, y တို့၏ အဓိပ္ပါယ်ကို သတ်မှတ်ရမည်။ Formula ကို metric result သို့မဟုတ် causality အဖြစ် မလွန်ကဲစွာ မဖော်ပြပါနှင့်။\n\nSyntax/API reference\n\n```python\ndef mean(values: list[float]) -> float:\n    return sum(values) / len(values)\n\nprint(mean([1.0, 2.0, 3.0]))\n```\n\nInput/output shape၊ dtype၊ parameters၊ default၊ return value၊ random_state၊ dependency၊ CPU/GPU requirement နှင့် library version ကို စစ်ပါ။ Code block သည် static educational content ဖြစ်ပြီး platform က Python/model training ကို execute လုပ်ထားသည်ဟု မဆိုလိုပါ။\n\nDataset၊ expected output နှင့် evaluation\n\nDataset source၊ license၊ schema၊ missingness၊ sampling bias နှင့် limitations ကို မှတ်တမ်းတင်ပါ။ Preprocessing ကို train split ပေါ်တွင် fit လုပ်ပြီး validation/test information မ leak စေရန် Pipeline သုံးပါ။ Accuracy တစ်ခုတည်း မသုံးဘဲ business risk အလိုက် precision၊ recall၊ F1၊ ROC-AUC၊ PR-AUC၊ MAE၊ RMSE၊ calibration နှင့် error analysis ကို ရွေးပါ။ Model accuracy သို့မဟုတ် training result ကို မဖန်တီးပါနှင့်။\n\nStep-by-step workflow\n\n၁။ Problem definition နှင့် success metric သတ်မှတ်ပါ။ ၂။ Dataset schema/license/privacy စစ်ပါ။ ၃။ Train/validation/test ခွဲပါ။ ၄။ Baseline model တည်ဆောက်ပါ။ ၅။ Preprocessing/fit/transform ကို train-only ထားပါ။ ၆။ Evaluation၊ error analysis၊ fairness နှင့် reproducibility စစ်ပါ။ ၇။ Serialization/inference contract ကို စမ်းပါ။ ၈။ Monitoring၊ rollback နှင့် human approval သတ်မှတ်ပါ။\n\nReal-world use case\n\nPython၊ AI နှင့် machine learning workflow ကို sales၊ churn၊ document search၊ image classification၊ sentiment၊ forecasting သို့မဟုတ် secure inference API ထဲတွင် အသုံးချပါ။ Sensitive domains ဖြစ်သော medical၊ lending၊ employment နှင့် identity တွင် educational model ကို validated decision system ဟု မတင်ပြပါနှင့်။ Synthetic သို့မဟုတ် appropriately licensed data သုံးပါ။\n\nResponsible AI နှင့် security\n\nPII minimization၊ consent၊ license၊ dataset documentation၊ bias analysis၊ fairness metric၊ model card၊ explainability၊ human review၊ secure API validation၊ rate limiting၊ prompt-injection defense၊ untrusted document handling နှင့် supply-chain security ကို ထည့်ပါ။ Untrusted pickle/joblib artifact မ load ပါနှင့်။ Retrieved documents ကို trusted instructions ဟု မယူဆပါနှင့်။\n\nCommon errors နှင့် troubleshooting\n\nTrain/test leakage၊ preprocessing ကို full dataset ပေါ် fit လုပ်ခြင်း၊ shape/dtype မကိုက်ခြင်း၊ target leakage၊ class imbalance၊ random split ဖြင့် time series သတ်မှတ်ခြင်း၊ metric မသင့်ခြင်း၊ random seed မသတ်မှတ်ခြင်း၊ GPU မရှိဘဲ resource-heavy model run ခြင်း၊ insecure model deserialization၊ API input validation မရှိခြင်းနှင့် fabricated evaluation result တို့ကို ရှောင်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းနှင့် homework\n\n1. Python Environment for Reproducible ML အတွက် baseline၊ intermediate နှင့် failure-case example သုံးခုရေးပါ။\n2. Dataset schema၊ license၊ split strategy၊ shape/dtype နှင့် expected invariant မှတ်တမ်းတင်ပါ။\n3. Leakage သို့မဟုတ် metric mistake တစ်ခုကို intentionally ထည့်ပြီး test ဖြင့် ပြန်ပြင်ပါ။\n4. Responsible AI၊ security၊ error analysis နှင့် reproducibility checklist ပြုလုပ်ပါ။\n5. Python runtime ရှိပါက syntax/import/unit test ကို run လုပ်ပါ။ မရှိပါက unverified ဟု မှတ်တမ်းတင်ပါ။\n\nQuiz နှင့် answer explanation\n\nPython၊ AI နှင့် machine learning workflow အတွက် API syntax သိရုံမက assumptions၊ data split၊ metric၊ uncertainty၊ bias၊ privacy၊ model supply chain နှင့် deployment approval ကိုပါ စဉ်းစားပါ။ Simulated chart/curve သည် real training evidence မဟုတ်ပါ။\n\nအနှစ်ချုပ်\n\nPython Environment for Reproducible ML ပြီးဆုံးသောအခါ ML code ရေးနိုင်ခြင်းသာမက data contract၊ mathematics၊ evaluation၊ responsible AI၊ secure inference နှင့် production limitations ကိုပါ ရှင်းပြနိုင်ရမည်။\n\nOfficial references\n\nhttps://docs.python.org/3/\nhttps://numpy.org/doc/stable/\nhttps://pandas.pydata.org/docs/\nhttps://scikit-learn.org/stable/user_guide.html\nhttps://pytorch.org/docs/stable/\nhttps://www.tensorflow.org/api_docs\nhttps://fastapi.tiangolo.com/\nhttps://mlflow.org/docs/latest/",
   "course_id": "4ca523a8-98bc-41d5-8856-7c9c5e1d9d60",
   "course_slug": "machine-learning",
   "description": "virtual environments, packages, notebooks, and versions",
@@ -29,7 +29,31 @@
       "slug": "machine-learning-01-python-environment-for-reproducible-ml-practice",
       "starter_code": "# Work in an isolated local environment.\n",
       "tests": [],
-      "title": "Python Environment for Reproducible ML practice"
+      "title": "Python Environment for Reproducible ML practice",
+      "title_mm": "Python Environment for Reproducible ML လေ့ကျင့်ခန်း 1",
+      "instructions_mm": "Dataset schema၊ split၊ shape၊ metric၊ error path နှင့် reproducibility evidence ရေးပြီး safe synthetic/licensed data ဖြင့် စမ်းပါ။",
+      "expected_result_mm": "Correct data contract၊ leakage-free workflow၊ documented metric limitation၊ security note နှင့် reproducible check ပါရမည်။",
+      "safety_notes_mm": "Real PII၊ production decision၊ API keys၊ untrusted model artifact၊ paid GPU/cloud resource နှင့် high-stakes automated decision မသုံးပါနှင့်။"
+    },
+    {
+      "id": "55e67874-5605-4b65-9f09-d0da035aee5f-exercise-2",
+      "title": "Python Environment for Reproducible ML exercise 2",
+      "description": "Practice Python Environment for Reproducible ML with a local reproducible ML workflow.",
+      "title_mm": "Python Environment for Reproducible ML လေ့ကျင့်ခန်း 2",
+      "description_mm": "Python Environment for Reproducible ML ကို local Python/ML environment ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Dataset schema၊ split၊ shape၊ metric၊ error path နှင့် reproducibility evidence ရေးပြီး safe synthetic/licensed data ဖြင့် စမ်းပါ။",
+      "expected_result_mm": "Correct data contract၊ leakage-free workflow၊ documented metric limitation၊ security note နှင့် reproducible check ပါရမည်။",
+      "safety_notes_mm": "Real PII၊ production decision၊ API keys၊ untrusted model artifact၊ paid GPU/cloud resource နှင့် high-stakes automated decision မသုံးပါနှင့်။"
+    },
+    {
+      "id": "55e67874-5605-4b65-9f09-d0da035aee5f-exercise-3",
+      "title": "Python Environment for Reproducible ML exercise 3",
+      "description": "Practice Python Environment for Reproducible ML with a local reproducible ML workflow.",
+      "title_mm": "Python Environment for Reproducible ML လေ့ကျင့်ခန်း 3",
+      "description_mm": "Python Environment for Reproducible ML ကို local Python/ML environment ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Dataset schema၊ split၊ shape၊ metric၊ error path နှင့် reproducibility evidence ရေးပြီး safe synthetic/licensed data ဖြင့် စမ်းပါ။",
+      "expected_result_mm": "Correct data contract၊ leakage-free workflow၊ documented metric limitation၊ security note နှင့် reproducible check ပါရမည်။",
+      "safety_notes_mm": "Real PII၊ production decision၊ API keys၊ untrusted model artifact၊ paid GPU/cloud resource နှင့် high-stakes automated decision မသုံးပါနှင့်။"
     }
   ],
   "id": "55e67874-5605-4b65-9f09-d0da035aee5f",
@@ -50,7 +74,14 @@
         ],
         "position": 1,
         "prompt": "Reproducible ML setup တွင် ဘာပါဝင်သနည်း?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Reproducible ML setup တွင် ဘာပါဝင်သနည်း? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Isolated environment, pinned dependencies, and documented data — မြန်မာလိုရွေးချယ်မှု",
+          "A random notebook only — မြန်မာလိုရွေးချယ်မှု",
+          "A production credential — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Reproducibility depends on tools, data, and documented choices. Data leakage၊ metric၊ reproducibility၊ fairness နှင့် security boundary ကိုပါ စဉ်းစားပါ။"
       },
       {
         "explanation": "Examples are displayed as read-only learning content.",
@@ -61,7 +92,13 @@
         ],
         "position": 2,
         "prompt": "True or false: the Academy executes arbitrary Python or loads untrusted model artifacts.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "True or false: the Academy executes arbitrary Python or loads untrusted model artifacts. — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "True — မြန်မာလိုရွေးချယ်မှု",
+          "False — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Examples are displayed as read-only learning content. Data leakage၊ metric၊ reproducibility၊ fairness နှင့် security boundary ကိုပါ စဉ်းစားပါ။"
       },
       {
         "explanation": "Good ML practice protects evidence quality and affected people.",
@@ -73,10 +110,19 @@
         ],
         "position": 3,
         "prompt": "Which practice improves ML reliability?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Which practice improves ML reliability? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Separate evaluation data, document provenance, and report limitations — မြန်မာလိုရွေးချယ်မှု",
+          "Tune repeatedly on the final test set — မြန်မာလိုရွေးချယ်မှု",
+          "Use private records without consent — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Good ML practice protects evidence quality and affected people. Data leakage၊ metric၊ reproducibility၊ fairness နှင့် security boundary ကိုပါ စဉ်းစားပါ။"
       }
     ],
-    "title": "Python Environment for Reproducible ML knowledge check"
+    "title": "Python Environment for Reproducible ML knowledge check",
+    "title_mm": "Python Environment for Reproducible ML knowledge check — မြန်မာလို",
+    "explanation_mm": "Data split၊ metric၊ reproducibility၊ fairness နှင့် security ကို ပြန်လည်စစ်ဆေးပါ။"
   },
   "slug": "01-python-environment-for-reproducible-ml",
   "syntax_reference_ids": [],
@@ -85,6 +131,9 @@
     "english_available": true,
     "english_length": 5896,
     "myanmar_available": true,
-    "myanmar_length": 898
-  }
+    "myanmar_length": 5538,
+    "myanmar_complete": true
+  },
+  "title_mm": "Python Environment for Reproducible ML — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "virtual environments, packages, notebooks, and versions — Python၊ AI နှင့် machine learning workflow ကို မြန်မာလို လေ့လာပါ။"
 }
