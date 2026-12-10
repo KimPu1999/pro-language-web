@@ -23,18 +23,46 @@
   ],
   "content_en": "Introduction\nFile Handling & Paths: Professional project introduces a portfolio-ready Python feature applying file handling & paths through a deterministic Modern Python 3 example.\n\nLearning objectives\n- Explain a portfolio-ready Python feature applying file handling & paths in your own words.\n- Write readable Python and predict its behavior.\n- Validate inputs and identify the correct failure boundary.\n\nPrerequisites\nComplete the earlier Python lesson in Module 13.\n\nDetailed theory\na portfolio-ready Python feature applying file handling & paths requires explicit inputs, types, failure handling, tests, and safe resource boundaries. Use the standard library first, isolate dependencies, and keep secrets out of source code. Python's standard library provides strong building blocks, but production code still needs explicit validation, tests, dependency control, and secure handling of files, network data, and credentials.\n\nPython syntax\nfrom typing import TypeVar\nT = TypeVar('T')\n\nCode example\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass Result:\n    value: str\n\nprint(Result('validated Python result'))\n```\n\nExpected output\nRun the example locally with Python 3. The example is deterministic where it prints output; filesystem, network, and browser examples require the matching local environment and should be reviewed before execution.\n\nLine-by-line explanation\nThe imports provide only the APIs used by the example. The declarations establish input or state, the central expression performs one focused operation, and the final statement exposes a result. Read the traceback from the exception type to the source line when behavior differs.\n\nCommon mistakes\n- Mixing tabs and spaces or using a variable before assigning it.\n- Mutating shared data unexpectedly or assuming input has the correct type.\n- Catching every exception and hiding the real failure.\n- Opening files, building SQL, or calling APIs without safe boundaries.\n\nBest practices\nUse four-space indentation, type hints where helpful, context managers for resources, parameterized SQL, explicit exception handling, environment-based configuration, tests, and small functions. Never put private credentials in source code.\n\nPractice exercises\n- Easy: reproduce the example and change one input.\n- Medium: validate a bad input and return a useful error.\n- Challenge: refactor the behavior into a tested function with a type hint.\nHints: identify inputs, transformations, outputs, and failure cases first.\nGuided solution: implement the smallest valid function, test the normal path, test an invalid path, then connect it to files or services.\n\nSummary\nYou can now explain a portfolio-ready Python feature applying file handling & paths, write modern Python, predict output, and choose safer boundaries for real programs.\n\nNext lesson\nContinue to the next Python lesson.\n\nMyanmar explanation\nPython feature ကို validation၊ testing၊ security နှင့် maintainability အမြင်ဖြင့် လေ့လာပါမည်။\n",
   "content_file": "lessons/14-file-handling-paths-professional-project.json",
-  "content_mm": "File Handling & Paths: Professional project\n\nFile Handling & Paths အတွက် a portfolio-ready Python feature applying ကို Python 3 ဖြင့် လေ့လာပါမည်။ Input validation၊ type hints၊ exception handling၊ test နှင့် security boundary များကို ထည့်သွင်းပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic data ဖြင့် function သို့မဟုတ် component တစ်ခုရေးပြီး normal/error path နှစ်မျိုးကို စစ်ဆေးပါ။",
+  "content_mm": "File Handling & Paths: Professional project ကို Python standard library၊ data processing နှင့် filesystem အဖြစ် လေ့လာပါမည်။\n\nVersion နှင့် ရည်ရွယ်ချက်\nPython 3.14 primary baseline ဖြစ်ပြီး supported Python 3.x versions ကို compatibility context အဖြစ် စစ်ပါ။ Python keyword၊ built-in name၊ package name၊ file path နှင့် source code ကို မဘာသာပြန်ပါနှင့်။ ဒီ lesson ပြီးလျှင် type၊ exception၊ test၊ security နှင့် performance ကို ရှင်းပြနိုင်ရမည်။\n\nသီအိုရီ\nSource code → interpreter/bytecode → runtime object model → standard library/external dependency → output ဟု ခွဲခြားပါ။ Virtual environment၊ dependency lock၊ input validation၊ resource cleanup နှင့် deterministic tests ကို သုံးပါ။\n\nSyntax/code example\nfrom pathlib import Path\n\npath = Path(\"notes.txt\")\ntext = path.read_text(encoding=\"utf-8\")\nParameters၊ return value၊ exceptions၊ required package/import နှင့် Python version ကို official docs ဖြင့် စစ်ပါ။ Runnable example၊ illustrative snippet နှင့် external-service example ကို သီးခြား label လုပ်ပါ။\n\nExpected output နှင့် verification\nStandalone example ကို isolated local environment ရှိမှသာ execute လုပ်ပြီး output ကို မှတ်တမ်းတင်ပါ။ Network၊ database၊ file write သို့မဟုတ် subprocess example ကို safe fixture နှင့် temp directory သုံးပါ။ Academy page သည် Python runtime သို့မဟုတ် code execution service မလိုဘဲ load ရမည်။\n\nSecurity\nSecrets ကို environment variables သို့မဟုတ် secret manager မှသာ ဖတ်ပါ။ User input ကို validate လုပ်ပြီး pickle၊ eval၊ exec၊ unsafe YAML၊ shell concatenation နှင့် path traversal ကို ရှောင်ပါ။ Password ကို plain text မသိမ်းပါနှင့်။ FastAPI တွင် authz၊ request limits၊ CORS၊ TLS၊ rate limiting နှင့် safe error response သုံးပါ။\n\nPerformance\nAlgorithm complexity၊ memory၊ iterator/generator၊ async I/O၊ thread/process trade-off၊ connection pool နှင့် measured benchmark ကို ခွဲခြားပြောပါ။ Async သည် CPU-heavy work ကို အလိုအလျောက် non-blocking မလုပ်ပါ။ Fabricated benchmark မရေးပါနှင့်။\n\nလေ့ကျင့်ခန်းနှင့် homework\n1. Valid၊ invalid၊ empty နှင့် exception input အတွက် tests ရေးပါ။\n2. Type annotation၊ error handling၊ logging နှင့် cleanup ထည့်ပါ။\n3. External dependency လိုအပ်မှု၊ expected output၊ security limitation နှင့် deployment note ရေးပါ။\nHomework အနေဖြင့် project structure၊ virtual environment၊ dependency command၊ test case နှင့် Burmese summary တင်ပြပါ။\nCommon errors များမှာ mutable default၊ missing await၊ swallowed exception၊ path encoding၊ leaked file/socket၊ unsafe deserialization၊ hard-coded secret နှင့် unbounded concurrency ဖြစ်သည်။\n\nအနှစ်ချုပ်\nFile Handling & Paths: Professional project ကို Python 3.14 application အဖြစ် typed၊ testable၊ secure၊ maintainable နှင့် production-aware နည်းလမ်းဖြင့် တည်ဆောက်နိုင်ပါပြီ။",
   "course_id": "53caa9ca-7dbb-41b0-baeb-0741012cd77a",
   "course_slug": "python",
   "description": "a portfolio-ready Python feature applying file handling & paths",
   "duration_minutes": 30,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "a49420f4-d68f-465a-8540-408227948fd8-exercise-1",
+      "title": "File Handling & Paths: Professional project Python exercise 1",
+      "title_mm": "File Handling & Paths: Professional project Python လေ့ကျင့်ခန်း 1",
+      "instructions": "Implement and test exercise 1 for File Handling & Paths: Professional project in an isolated virtual environment.",
+      "instructions_mm": "Isolated virtual environment ထဲတွင် File Handling & Paths: Professional project လေ့ကျင့်ခန်း 1 ကို implement လုပ်ပြီး type၊ error handling၊ security နှင့် tests ရေးပါ။",
+      "expected_result": "Typed, testable behavior with no real credential or unsafe external side effect.",
+      "expected_result_mm": "Typed၊ testable behavior ဖြစ်ပြီး real credential သို့မဟုတ် unsafe external side effect မပါရပါ။"
+    },
+    {
+      "id": "a49420f4-d68f-465a-8540-408227948fd8-exercise-2",
+      "title": "File Handling & Paths: Professional project Python exercise 2",
+      "title_mm": "File Handling & Paths: Professional project Python လေ့ကျင့်ခန်း 2",
+      "instructions": "Implement and test exercise 2 for File Handling & Paths: Professional project in an isolated virtual environment.",
+      "instructions_mm": "Isolated virtual environment ထဲတွင် File Handling & Paths: Professional project လေ့ကျင့်ခန်း 2 ကို implement လုပ်ပြီး type၊ error handling၊ security နှင့် tests ရေးပါ။",
+      "expected_result": "Typed, testable behavior with no real credential or unsafe external side effect.",
+      "expected_result_mm": "Typed၊ testable behavior ဖြစ်ပြီး real credential သို့မဟုတ် unsafe external side effect မပါရပါ။"
+    },
+    {
+      "id": "a49420f4-d68f-465a-8540-408227948fd8-exercise-3",
+      "title": "File Handling & Paths: Professional project Python exercise 3",
+      "title_mm": "File Handling & Paths: Professional project Python လေ့ကျင့်ခန်း 3",
+      "instructions": "Implement and test exercise 3 for File Handling & Paths: Professional project in an isolated virtual environment.",
+      "instructions_mm": "Isolated virtual environment ထဲတွင် File Handling & Paths: Professional project လေ့ကျင့်ခန်း 3 ကို implement လုပ်ပြီး type၊ error handling၊ security နှင့် tests ရေးပါ။",
+      "expected_result": "Typed, testable behavior with no real credential or unsafe external side effect.",
+      "expected_result_mm": "Typed၊ testable behavior ဖြစ်ပြီး real credential သို့မဟုတ် unsafe external side effect မပါရပါ။"
+    }
+  ],
   "id": "a49420f4-d68f-465a-8540-408227948fd8",
   "module_id": "a85430ba-4833-4aa6-988b-2ff45e84f188",
   "order_index": 4,
   "project_links": [],
   "quiz": {
-    "explanation": "Review Python syntax, validation, testing, security, and operational boundaries.",
+    "explanation": "Connect Python behavior to types, exceptions, resource lifecycle, security and tests.",
     "id": "b760a4d5-fca0-4a56-a6fa-79139d8b90d4",
     "questions": [
       {
@@ -47,7 +75,14 @@
         ],
         "position": 1,
         "prompt": "Which practice best supports File Handling & Paths?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "File Handling & Paths: Professional project အတွက် မှန်ကန်ပြီး safe ဖြစ်သော Python practice က ဘာလဲ?",
+        "options_mm": [
+          "Type hints၊ validation၊ context manager နှင့် tests သုံးခြင်း",
+          "Secret ကို source code ထဲ hard-code လုပ်ခြင်း",
+          "User input ကို validate မလုပ်ဘဲ eval လုပ်ခြင်း"
+        ],
+        "explanation_mm": "Python code တွင် type၊ input၊ exception နှင့် resource cleanup ကို စစ်ရမည်။"
       },
       {
         "explanation": "Indentation defines blocks in Python.",
@@ -58,7 +93,14 @@
         ],
         "position": 2,
         "prompt": "True or false: indentation is part of Python syntax.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "File Handling & Paths: Professional project အတွက် မှန်ကန်ပြီး safe ဖြစ်သော Python practice က ဘာလဲ?",
+        "options_mm": [
+          "Type hints၊ validation၊ context manager နှင့် tests သုံးခြင်း",
+          "Secret ကို source code ထဲ hard-code လုပ်ခြင်း",
+          "User input ကို validate မလုပ်ဘဲ eval လုပ်ခြင်း"
+        ],
+        "explanation_mm": "Untrusted input နှင့် secret ကို safe boundary ဖြင့် handle လုပ်ရမည်။"
       },
       {
         "explanation": "Parameterized queries keep values separate from SQL instructions.",
@@ -70,30 +112,49 @@
         ],
         "position": 3,
         "prompt": "Which pattern is recommended for database values?",
-        "question_type": "multiple_choice"
-      },
-      {
-        "explanation": "Explicit error handling gives users and maintainers useful information.",
-        "id": "3778897a-5e51-4655-912b-bf34e1864472",
-        "options": [
-          "Handle them explicitly",
-          "Hide every exception",
-          "Ignore the traceback"
+        "question_type": "multiple_choice",
+        "prompt_mm": "File Handling & Paths: Professional project အတွက် မှန်ကန်ပြီး safe ဖြစ်သော Python practice က ဘာလဲ?",
+        "options_mm": [
+          "Type hints၊ validation၊ context manager နှင့် tests သုံးခြင်း",
+          "Secret ကို source code ထဲ hard-code လုပ်ခြင်း",
+          "User input ကို validate မလုပ်ဘဲ eval လုပ်ခြင်း"
         ],
-        "position": 4,
-        "prompt": "What should a reliable program do with expected failures?",
-        "question_type": "multiple_choice"
+        "explanation_mm": "Untrusted input နှင့် secret ကို safe boundary ဖြင့် handle လုပ်ရမည်။"
       }
     ],
-    "title": "File Handling & Paths: Professional project knowledge check"
+    "title": "File Handling & Paths: Professional project knowledge check",
+    "explanation_mm": "Python behavior ကို types၊ exceptions၊ resource lifecycle၊ security နှင့် tests နှင့် ချိတ်ဆက်ပါ။"
   },
   "slug": "14-file-handling-paths-professional-project",
-  "syntax_reference_ids": [],
+  "syntax_reference_ids": [
+    "syntax-python-1",
+    "syntax-python-2",
+    "syntax-python-3",
+    "syntax-python-4",
+    "syntax-python-5"
+  ],
   "title": "File Handling & Paths: Professional project",
   "translation": {
     "english_available": true,
     "english_length": 2976,
     "myanmar_available": true,
-    "myanmar_length": 370
-  }
+    "myanmar_length": 2677,
+    "myanmar_complete": true,
+    "translation_method": "authored-burmese-python-technical-explanation"
+  },
+  "title_mm": "File Handling & Paths: Professional project — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "Python standard library၊ data processing နှင့် filesystem နှင့် ဆက်စပ်သော File Handling & Paths: Professional project ကို Python 3.14 အဖြစ် လက်တွေ့ရှင်းပြထားသည်။",
+  "python_version": "Python 3.14 primary; supported Python 3.x compatibility declared per example",
+  "prerequisites_mm": "Python၊ programming၊ command line နှင့် အရင် module ၏ အခြေခံများကို လေ့လာထားပါ။",
+  "official_references": [
+    "https://docs.python.org/3/",
+    "https://docs.python.org/3/tutorial/",
+    "https://docs.python.org/3/library/",
+    "https://docs.python.org/3/library/typing.html",
+    "https://docs.python.org/3/library/asyncio.html",
+    "https://docs.python.org/3/library/secrets.html",
+    "https://fastapi.tiangolo.com/",
+    "https://docs.pytest.org/",
+    "https://docs.docker.com/"
+  ]
 }
