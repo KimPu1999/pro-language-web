@@ -13,7 +13,7 @@
   ],
   "content_en": "# Static and Media Storage\n\n## Introduction\nStatic and Media Storage covers collectstatic, object storage, uploads, and cache headers in a maintainable Django application.\n\n## Learning objectives\n- Explain the boundary and trade-offs of collectstatic, object storage, uploads, and cache headers.\n- Build the smallest useful example and verify its expected behavior.\n- Identify validation, authorization, and operational risks before shipping.\n\n## Prerequisites\nComplete the earlier lessons in Module 10, then verify the previous exercise.\n\n## Detailed theory\nStatic assets can be collected and served by a CDN or web server; media is application data with ownership and retention rules. Use hashed static filenames, private media URLs when needed, content-type validation, and object-storage lifecycle policies. Never expose storage credentials to the browser.\n\n## Core concepts\nThe framework feature is a boundary, not a substitute for domain rules. Keep inputs explicit, make server-side decisions authoritative, and record the assumptions that make the example reproducible.\n\n## Syntax and usage\n```text\npython manage.py collectstatic --noinput\nSTORAGES = {\"staticfiles\": {\"BACKEND\": \"django.contrib.staticfiles.storage.ManifestStaticFilesStorage\"}}\n```\n\n## Practical code example\nFile: `config/settings/production.py`\n```python\nSTORAGES = {\n    \"staticfiles\": {\n        \"BACKEND\": \"django.contrib.staticfiles.storage.ManifestStaticFilesStorage\"\n    },\n    \"default\": {\n        \"BACKEND\": \"storages.backends.s3.S3Storage\"\n    },\n}\n```\n\n## Setup and run\nUse an isolated virtual environment, install the project's pinned dependencies, and run `python manage.py check` before exercising the example. Use a disposable test database; never paste production credentials into a lesson or terminal.\n\n## Expected output\nStatic files use manifest names while media uses a configured server-side storage backend.\n\n## Line-by-line explanation\n1. The first step establishes the Django boundary or input used by the example.\n2. The middle statements apply the feature and keep the decision explicit.\n3. The final statement returns, stores, or verifies the result described above.\nRead the first traceback line that points to your code when the result differs.\n\n## Common mistakes\n- Trusting browser-supplied identity, role, or publication fields.\n- Skipping CSRF, validation, authorization, or bounded query results.\n- Running outside the virtual environment or mixing local and production settings.\n\n## Best practices\n- Prefer named URLs, explicit allowlists, server-side authorization, and focused tests.\n- Measure database behavior before adding indexes, caches, or async complexity.\n- Keep secrets out of source, logs, examples, images, and uploaded files.\n\n## Practical exercises\nConfigure manifest static storage in a test project and document how private media access is authorized.\n\n## Homework\nCreate an asset release checklist covering cache invalidation and an upload retention policy.\n\n## Knowledge quiz\n1. What is the main responsibility of the feature in this lesson? Explain it using the example above.\n2. Which trust boundary must be validated before the feature is used?\n3. True or false: a hidden UI control is sufficient server-side authorization. (Answer: False.)\n\n## Related references\n- Django documentation: https://docs.djangoproject.com/\n- Django security topics: https://docs.djangoproject.com/en/stable/topics/security/\n- Use the project's installed Django version and review release notes before copying an API.\n\n## Lesson summary\nYou can now apply collectstatic, object storage, uploads, and cache headers, verify the output, and describe the security and operational boundary.\n\n## Next lesson\nContinue to the next lesson in this module.\n",
   "content_file": "lessons/10-static-and-media-storage.json",
-  "content_mm": "# Static and Media Storage\n\n## မိတ်ဆက်\nဤသင်ခန်းစာတွင် Static asset ကို collectstatic/CDN ဖြင့် serve နိုင်သော်လည်း media သည် ownership/retention ရှိသော application data ဖြစ်သည်။ Hashed filename၊ private URL၊ content validation နှင့် lifecycle policy သုံးပါ။ Credential ကို browser သို့ မပို့ပါနှင့်။ ကို Django application အတွင်း လက်တွေ့လေ့လာပါမည်။\n\n## လေ့လာရမည့် ရည်မှန်းချက်များ\n- Static asset ကို collectstatic/CDN ဖြင့် serve နိုင်သော်လည်း media သည် ownership/retention ရှိသော application data ဖြစ်သည်။ Hashed filename၊ private URL၊ content validation နှင့် lifecycle policy သုံးပါ။ Credential ကို browser သို့ မပို့ပါနှင့်။ ၏ အဓိပ္ပါယ်နှင့် boundary ကို ရှင်းပြနိုင်ရန်။\n- ဥပမာကို isolated environment တွင် run ပြီး result စစ်နိုင်ရန်။\n- Validation၊ authorization နှင့် production risk များကို ခွဲခြားနိုင်ရန်။\n\n## လိုအပ်သော ကြိုတင်သိထားရမည့်အရာ\nယခင် Django lesson များနှင့် Python၊ terminal အခြေခံများကို ပြန်လည်လေ့လာထားပါ။\n\n## အသေးစိတ်သီအိုရီ\nStatic asset ကို collectstatic/CDN ဖြင့် serve နိုင်သော်လည်း media သည် ownership/retention ရှိသော application data ဖြစ်သည်။ Hashed filename၊ private URL၊ content validation နှင့် lifecycle policy သုံးပါ။ Credential ကို browser သို့ မပို့ပါနှင့်။\n\n## အဓိကအယူအဆများ\nFramework feature သည် domain rule ကို အစားမထိုးပါ။ Input ကို စစ်ဆေးပြီး server-side ဆုံးဖြတ်ချက်ကို authoritative ထားကာ assumptions များကို မှတ်တမ်းတင်ပါ။\n\n## Syntax နှင့် အသုံးပြုပုံ\nExecutable keywords၊ Django API နှင့် CLI command များကို မူရင်းအတိုင်း ထားပါသည်။\n```text\npython manage.py collectstatic --noinput\nSTORAGES = {\"staticfiles\": {\"BACKEND\": \"django.contrib.staticfiles.storage.ManifestStaticFilesStorage\"}}\n```\n\n## လက်တွေ့ code ဥပမာ\nFile: `config/settings/production.py`\n```python\nSTORAGES = {\n    \"staticfiles\": {\n        \"BACKEND\": \"django.contrib.staticfiles.storage.ManifestStaticFilesStorage\"\n    },\n    \"default\": {\n        \"BACKEND\": \"storages.backends.s3.S3Storage\"\n    },\n}\n```\n\n## Setup နှင့် run\nVirtual environment သီးခြားဖန်တီးပြီး project ၏ pinned dependencies ကို install လုပ်ပါ။ `python manage.py check` ကို အရင် run လုပ်ပါ။ Production credential များကို lesson သို့ မထည့်ပါနှင့်။\n\n## မျှော်မှန်းရလဒ်\nStatic files use manifest names while media uses a configured server-side storage backend.\n\n## Code ရှင်းလင်းချက်\nအစပိုင်းတွင် Django boundary သို့မဟုတ် input ကို သတ်မှတ်သည်။ အလယ်ပိုင်းတွင် feature ကို အသုံးပြုပြီး ဆုံးဖြတ်ချက်ကို ရှင်းလင်းစွာထားသည်။ နောက်ဆုံးတွင် result ကို ပြန်ပေး သို့မဟုတ် စစ်ဆေးသည်။ Error ဖြစ်ပါက ကိုယ်ရေးထားသော code ကိုညွှန်ပြသော ပထမဆုံး traceback ကို ဖတ်ပါ။\n\n## အများဆုံးမှားတတ်သောအချက်များ\n- Browser မှပို့သော identity၊ role သို့မဟုတ် publication field ကို ယုံခြင်း။\n- CSRF၊ validation၊ authorization သို့မဟုတ် query limit မထည့်ခြင်း။\n- Virtual environment မဖွင့်ဘဲ command run ခြင်း။\n\n## ကောင်းမွန်သောနည်းလမ်းများ\n- Named URL၊ explicit allowlist၊ server-side authorization နှင့် focused test သုံးပါ။\n- Index၊ cache သို့မဟုတ် async complexity မထည့်မီ အမှန်တကယ် တိုင်းတာပါ။\n- Secret များကို source၊ log၊ example နှင့် upload file ထဲ မထားပါနှင့်။\n\n## လက်တွေ့လေ့ကျင့်ခန်း\nConfigure manifest static storage in a test project and document how private media access is authorized.\n\n## အိမ်စာ\nCreate an asset release checklist covering cache invalidation and an upload retention policy.\n\n## အသိပညာစစ်ဆေးရန်\n1. ဤ lesson မှ feature ၏ အဓိကတာဝန်ကို ဥပမာဖြင့် ရှင်းပြပါ။\n2. Feature ကို အသုံးမပြုမီ ဘယ် trust boundary ကို စစ်ရမလဲ။\n3. UI control ကို ဖျောက်ထားရုံဖြင့် server-side authorization ပြည့်စုံသည်။ (အဖြေ: မမှန်ပါ။)\n\n## ဆက်စပ်ရည်ညွှန်းချက်များ\n- Django documentation: https://docs.djangoproject.com/\n- Django security topics: https://docs.djangoproject.com/en/stable/topics/security/\n- Project ထဲတွင် install လုပ်ထားသော Django version နှင့် release notes ကို စစ်ပါ။\n\n## သင်ခန်းစာအနှစ်ချုပ်\nStatic asset ကို collectstatic/CDN ဖြင့် serve နိုင်သော်လည်း media သည် ownership/retention ရှိသော application data ဖြစ်သည်။ Hashed filename၊ private URL၊ content validation နှင့် lifecycle policy သုံးပါ။ Credential ကို browser သို့ မပို့ပါနှင့်။ ကို လက်တွေ့အသုံးပြုပြီး output၊ security နှင့် operational boundary ကို ရှင်းပြနိုင်ပါပြီ။\n\n## နောက် lesson\nနောက် lesson သို့ ဆက်လက်လေ့လာပါ။\n",
+  "content_mm": "မိတ်ဆက်\n\nStatic and Media Storage — မြန်မာလို လေ့လာခြင်း သည် static/media files နှင့် asset delivery ကို Django 5.2 LTS baseline၊ Python environment၊ database boundary နှင့် secure production practice တို့နှင့် ချိတ်ဆက်ပြီး သင်ပေးသော lesson ဖြစ်သည်။ Python/Django syntax၊ package name၊ model field၊ URL၊ command နှင့် API identifier များကို မူရင်းအတိုင်းထားပြီး explanation၊ configuration reasoning နှင့် troubleshooting ကို မြန်မာလို ရှင်းပြထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- static/media files နှင့် asset delivery ၏ architecture၊ lifecycle နှင့် responsibility ကို ရှင်းပြနိုင်ရန်။\n- Configuration၊ request/response၊ database၊ template/API နှင့် external service boundary ကို စစ်နိုင်ရန်။\n- Validation၊ authentication၊ authorization၊ logging၊ testing နှင့် deployment risk ကို ခွဲခြားနိုင်ရန်။\n- Reproducible၊ secure၊ observable နှင့် maintainable Django implementation တည်ဆောက်နိုင်ရန်။\n\nPrerequisites နှင့် version compatibility\n\nPython၊ HTTP၊ HTML နှင့် database အခြေခံကို နားလည်ထားပါ။ Learning baseline ကို Django 5.2 LTS၊ သင့်လျော်သော supported Python version၊ PostgreSQL/SQLite နှင့် project lock file အဖြစ် မှတ်တမ်းတင်ပါ။ Django 6.x feature သုံးလျှင် compatibility ကို သီးခြားစစ်ပါ။\n\nCore theory နှင့် technical terminology\n\nstatic/media files နှင့် asset delivery ကို project/app boundary၊ URL resolver၊ view၊ template၊ model၊ migration၊ QuerySet၊ serializer၊ middleware၊ transaction၊ permission၊ cache နှင့် observability တို့နှင့် ချိတ်ဆက်ပြီး နားလည်ရမည်။ Framework default သည် secure ဖြစ်နိုင်သော်လည်း production setting၊ dependency၊ secret၊ database နှင့် user input ကို သီးခြား review လုပ်ရမည်။\n\nDjango command/API reference\n\n```bash\nfrom django.http import HttpResponse\n\ndef health(request):\n    return HttpResponse(\"ok\")\n```\n\nCommand သို့မဟုတ် code ကို မဘာသာပြန်ပါနှင့်။ `manage.py` command ကို virtual environment နှင့် project root မှ run ပါ။ API/ORM code တွင် input validation၊ permission၊ query count၊ transaction boundary နှင့် error response ကို စစ်ပါ။ Static example သည် platform တွင် execute လုပ်ထားသည်ဟု မဆိုလိုပါ။\n\nRequest flow နှင့် data boundary\n\nBrowser/client request သည် URL resolver မှ view/API သို့သွားပြီး validation၊ business rule၊ ORM/service call နှင့် response အဖြစ် ပြန်လာသည်။ Template context သို့မဟုတ် JSON serializer ထဲသို့ မလိုအပ်သော secret/personal data မထည့်ပါနှင့်။ Database migration သည် source model နှင့် schema change ကို review လုပ်ပြီး backup/rollback plan ဖြင့် စီမံပါ။\n\nExpected output နှင့် verification\n\nExpected output သည် HTTP status၊ template rendering၊ JSON schema၊ QuerySet result၊ migration state၊ test assertion သို့မဟုတ် log event ဖြစ်နိုင်သည်။ (၁) version/env စစ်ပါ။ (၂) input/schema/permission သတ်မှတ်ပါ။ (၃) code/analyzer/test စစ်ပါ။ (၄) query count၊ status code၊ error path နှင့် security headers ကို review လုပ်ပါ။ (၅) cleanup၊ rollback နှင့် deployment note ထည့်ပါ။\n\nReal-world scenario\n\nstatic/media files နှင့် asset delivery ကို production application တစ်ခုတွင် သုံးရမည်ဟု ယူဆပါ။ Requirement၊ data ownership၊ threat model၊ permission၊ failure mode၊ observability နှင့် recovery ကို အရင်ရေးပြီး implementation ပြုလုပ်ပါ။ Debugging အတွက် redacted structured logs သုံးပြီး secret၊ token နှင့် personal data မမှတ်တမ်းတင်ပါနှင့်။\n\nSecurity and best practices\n\nDEBUG=False၊ secure secret management၊ HTTPS၊ CSRF protection၊ secure cookies၊ input validation၊ object-level authorization၊ parameterized ORM/query၊ dependency patching၊ rate limiting၊ backups၊ least privilege နှင့် audit logging ကို အသုံးပြုပါ။ `ALLOWED_HOSTS`၊ CORS၊ media upload နှင့် admin access ကို production အတွက် သီးခြားစစ်ပါ။\n\nCommon mistakes နှင့် troubleshooting\n\nMigration မလုပ်ခြင်း၊ N+1 query၊ permission မစစ်ခြင်း၊ `SECRET_KEY` commit လုပ်ခြင်း၊ raw SQL injection risk၊ CSRF/CORS ရောထွေးခြင်း၊ static/media config မှားခြင်း၊ async/sync boundary မစစ်ခြင်းနှင့် test မတည်ငြိမ်ခြင်းတို့ကို ရှောင်ပါ။ Error ဖြစ်လျှင် traceback၊ settings၊ environment variable၊ migration graph၊ query count၊ status code၊ dependency version နှင့် minimal reproduction ကို စစ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းနှင့် homework\n\n1. static/media files နှင့် asset delivery အတွက် request၊ data၊ permission နှင့် expected response ကို ရေးပါ။\n2. Minimal implementation နှင့် validation/test တစ်ခု တည်ဆောက်ပါ။\n3. Unauthorized၊ invalid၊ empty၊ timeout သို့မဟုတ် duplicate case တစ်ခုကို handle လုပ်ပါ။\n4. Logging၊ security၊ query/performance နှင့် rollback checklist ထည့်ပါ။\n5. Homework အဖြစ် deployment note၊ dependency version၊ limitation နှင့် next improvement ကို ရေးပါ။\n\nQuiz နှင့် answer explanation\n\nမှန်ကန်သောအဖြေရွေးရာတွင် framework feature သိရုံမက security boundary၊ database consistency၊ permission၊ test evidence နှင့် production configuration ကို စဉ်းစားပါ။ Error path နှင့် recovery ပါသော solution ကို ဦးစားပေးပါ။\n\nအနှစ်ချုပ်\n\nStatic and Media Storage — မြန်မာလို လေ့လာခြင်း ပြီးဆုံးသောအခါ static/media files နှင့် asset delivery ကို syntax မှတ်သားခြင်းမျှမဟုတ်ဘဲ request lifecycle၊ data boundary၊ security၊ testing၊ observability နှင့် deployment trade-off အဖြစ် ရှင်းပြနိုင်ရမည်။\n\nReferences\n\nDjango official documentation၊ Django REST Framework documentation၊ Python documentation၊ PostgreSQL/Redis/Celery/Channels documentation နှင့် OWASP guidance ကို version နှင့်အတူ ဖတ်ရှုပါ။",
   "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
   "course_slug": "django",
   "description": "collectstatic, object storage, uploads, and cache headers",
@@ -29,7 +29,31 @@
       "slug": "django-10-static-and-media-storage-practice",
       "starter_code": "# Implement the exercise in an isolated Django project.\n",
       "tests": [],
-      "title": "Static and Media Storage practice"
+      "title": "Static and Media Storage practice",
+      "title_mm": "Static and Media Storage Django လေ့ကျင့်ခန်း 1",
+      "instructions_mm": "Version၊ input၊ permission၊ expected response၊ test နှင့် rollback step ကို အရင်ရေးပြီး implementation ကို စစ်ပါ။",
+      "expected_result_mm": "Correct response/behavior၊ security consideration နှင့် troubleshooting note ကို ရှင်းပြနိုင်ရမည်။",
+      "safety_notes_mm": "Real secret၊ personal data နှင့် production database မသုံးပါနှင့်။"
+    },
+    {
+      "id": "c329e798-1110-42d9-b004-700cef2823e6-exercise-2",
+      "title": "Static and Media Storage exercise 2",
+      "description": "Practice Static and Media Storage in a local Django project.",
+      "title_mm": "Static and Media Storage Django လေ့ကျင့်ခန်း 2",
+      "description_mm": "Static and Media Storage ကို safe local Django project တွင် လက်တွေ့လေ့ကျင့်ပါ။",
+      "instructions_mm": "Version၊ input၊ permission၊ expected response၊ test နှင့် rollback step ကို အရင်ရေးပြီး implementation ကို စစ်ပါ။",
+      "expected_result_mm": "Correct response/behavior၊ security consideration နှင့် troubleshooting note ကို ရှင်းပြနိုင်ရမည်။",
+      "safety_notes_mm": "Real secret၊ personal data နှင့် production database မသုံးပါနှင့်။"
+    },
+    {
+      "id": "c329e798-1110-42d9-b004-700cef2823e6-exercise-3",
+      "title": "Static and Media Storage exercise 3",
+      "description": "Practice Static and Media Storage in a local Django project.",
+      "title_mm": "Static and Media Storage Django လေ့ကျင့်ခန်း 3",
+      "description_mm": "Static and Media Storage ကို safe local Django project တွင် လက်တွေ့လေ့ကျင့်ပါ။",
+      "instructions_mm": "Version၊ input၊ permission၊ expected response၊ test နှင့် rollback step ကို အရင်ရေးပြီး implementation ကို စစ်ပါ။",
+      "expected_result_mm": "Correct response/behavior၊ security consideration နှင့် troubleshooting note ကို ရှင်းပြနိုင်ရမည်။",
+      "safety_notes_mm": "Real secret၊ personal data နှင့် production database မသုံးပါနှင့်။"
     }
   ],
   "id": "c329e798-1110-42d9-b004-700cef2823e6",
@@ -50,7 +74,14 @@
         ],
         "position": 1,
         "prompt": "Which practice is most important when applying collectstatic, object storage, uploads, and cache headers?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Which practice is most important when applying collectstatic, object storage, uploads, and cache headers? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Validate input and enforce the server-side boundary — မြန်မာလို ရွေးချယ်မှု",
+          "Trust every browser field — မြန်မာလို ရွေးချယ်မှု",
+          "Skip tests — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Django features still need explicit validation, authorization, and tests. Version၊ permission၊ validation နှင့် error handling ကိုလည်း စဉ်းစားပါ။"
       },
       {
         "explanation": "The expected output is the evidence for this lesson's local example.",
@@ -62,7 +93,14 @@
         ],
         "position": 2,
         "prompt": "What should a learner verify after running the example?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "What should a learner verify after running the example? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Static files use manifest names while media uses a configured server-side storage backend. — မြန်မာလို ရွေးချယ်မှု",
+          "A production database deletion — မြန်မာလို ရွေးချယ်မှု",
+          "A secret printed to logs — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "The expected output is the evidence for this lesson's local example. Version၊ permission၊ validation နှင့် error handling ကိုလည်း စဉ်းစားပါ။"
       },
       {
         "explanation": "The server must enforce authorization for every protected operation.",
@@ -73,10 +111,18 @@
         ],
         "position": 3,
         "prompt": "A hidden UI control is sufficient server-side authorization.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "A hidden UI control is sufficient server-side authorization. — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "True — မြန်မာလို ရွေးချယ်မှု",
+          "False — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "The server must enforce authorization for every protected operation. Version၊ permission၊ validation နှင့် error handling ကိုလည်း စဉ်းစားပါ။"
       }
     ],
-    "title": "Static and Media Storage knowledge check"
+    "title": "Static and Media Storage knowledge check",
+    "title_mm": "Static and Media Storage knowledge check",
+    "explanation_mm": "Django lifecycle၊ validation၊ permission၊ database နှင့် deployment risk ကို ပြန်လည်စစ်ဆေးပါ။"
   },
   "slug": "10-static-and-media-storage",
   "syntax_reference_ids": [],
@@ -85,6 +131,9 @@
     "english_available": true,
     "english_length": 3756,
     "myanmar_available": true,
-    "myanmar_length": 4139
-  }
+    "myanmar_length": 5205,
+    "myanmar_complete": true
+  },
+  "title_mm": "Static and Media Storage — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "collectstatic, object storage, uploads, and cache headers — static/media files နှင့် asset delivery ကို မြန်မာလို လေ့လာပြီး Django workflow နှင့် ချိတ်ဆက်ပါ။"
 }

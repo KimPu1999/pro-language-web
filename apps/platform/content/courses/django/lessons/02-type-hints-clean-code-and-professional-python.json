@@ -53,7 +53,7 @@
   ],
   "content_en": "# Type Hints, Clean Code and Professional Python\n\nIntroduction\nUse type hints and clean-code practices to make Python services easier to understand, test, and safely evolve into Django applications.\n\nLearning objectives\n- Explain annotations, dataclasses, typed structures, testing, formatting, and separation of concerns in your own words.\n- Build and inspect five executable Python examples.\n- Identify how the concept becomes a safe Django boundary.\n\nPrerequisites\nBasic Python syntax, a terminal, and the completed previous lesson. Run examples in an isolated temporary project; never execute learner code inside the live Learn-Coding application.\n\nDetailed theory\nType hints document intended shapes and help editors, linters, and type checkers find mistakes; Python does not automatically enforce them at runtime. Use built-in generics supported by the project's Python version, TypedDict for dictionary-shaped data, dataclasses for value objects, and Callable or Protocol when describing behavior. Clean functions have one reason to change, explicit inputs, and deterministic outputs. Unit tests verify behavior; formatting and static analysis improve consistency but do not replace tests.\n\nCore concepts\nannotations, dataclasses, typed structures, testing, formatting, and separation of concerns. Values cross trust boundaries only after validation. Keep domain decisions in Python code and keep framework adapters thin.\n\nSyntax and usage\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass Student:\n    name: str\n    score: int\n\ndef passed(student: Student) -> bool:\n    return student.score >= 60\n```\n\nCode examples\n### Example 1: Typed variables\n\n\"\n            f\"Introduction\nTyped variables demonstrates one focused annotations, dataclasses, typed structures, testing, formatting, and separation of concerns idea.\n\n\"\n            f\"Input\nThe annotations describe the intended value types.\n\n\"\n            f\"Code\n```python\nstudent_name: str = \"Mya\"\nenrolled: bool = True\nscore: int = 88\nprint(student_name, enrolled, score)\n```\n\n\"\n            f\"Expected output\nMya True 88\n\n\"\n            f\"Line-by-line explanation\nAnnotations are documentation and tool input; runtime validation still needs code. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nBelieving annotations validate runtime input automatically.; Creating long functions with hidden side effects.\n\n\"\n            f\"Real-world relevance\nTyped boundaries make service data easier to review before it reaches a Django model.\n### Example 2: Typed functions\n\n\"\n            f\"Introduction\nTyped functions demonstrates one focused annotations, dataclasses, typed structures, testing, formatting, and separation of concerns idea.\n\n\"\n            f\"Input\nThe function accepts integer score and minimum values.\n\n\"\n            f\"Code\n```python\ndef passed(score: int, minimum: int = 60) -> bool:\n    return score >= minimum\n\nprint(passed(72))\n```\n\n\"\n            f\"Expected output\nTrue\n\n\"\n            f\"Line-by-line explanation\nThe return annotation communicates a boolean result while the body enforces the comparison. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nBelieving annotations validate runtime input automatically.; Creating long functions with hidden side effects.\n\n\"\n            f\"Real-world relevance\nTyped service signatures help a Django view call domain logic consistently.\n### Example 3: Typed student records\n\n\"\n            f\"Introduction\nTyped student records demonstrates one focused annotations, dataclasses, typed structures, testing, formatting, and separation of concerns idea.\n\n\"\n            f\"Input\nrecord follows the StudentRecord dictionary shape.\n\n\"\n            f\"Code\n```python\nfrom typing import TypedDict\n\nclass StudentRecord(TypedDict):\n    name: str\n    score: int\n\nrecord: StudentRecord = {\"name\": \"Aye\", \"score\": 88}\nprint(record[\"name\"])\n```\n\n\"\n            f\"Expected output\nAye\n\n\"\n            f\"Line-by-line explanation\nTypedDict documents required keys but does not validate a raw JSON object at runtime. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nBelieving annotations validate runtime input automatically.; Creating long functions with hidden side effects.\n\n\"\n            f\"Real-world relevance\nIt makes request-to-service data contracts visible to maintainers.\n### Example 4: Dataclass student model\n\n\"\n            f\"Introduction\nDataclass student model demonstrates one focused annotations, dataclasses, typed structures, testing, formatting, and separation of concerns idea.\n\n\"\n            f\"Input\nThe dataclass constructor receives name and score.\n\n\"\n            f\"Code\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass Student:\n    name: str\n    score: int\n\nprint(Student(\"Su\", 91))\n```\n\n\"\n            f\"Expected output\nStudent(name='Su', score=91)\n\n\"\n            f\"Line-by-line explanation\ndataclass supplies a useful initializer and representation for a value object. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nBelieving annotations validate runtime input automatically.; Creating long functions with hidden side effects.\n\n\"\n            f\"Real-world relevance\nA dataclass can represent validated service data; it is not automatically a Django database model.\n### Example 5: Validated student service\n\n\"\n            f\"Introduction\nValidated student service demonstrates one focused annotations, dataclasses, typed structures, testing, formatting, and separation of concerns idea.\n\n\"\n            f\"Input\nThe service validates before constructing the dataclass.\n\n\"\n            f\"Code\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass Student:\n    name: str\n    score: int\n\ndef build_student(name: str, score: int) -> Student:\n    if not name.strip() or not 0 <= score <= 100:\n        raise ValueError(\"invalid student\")\n    return Student(name.strip(), score)\n\nprint(build_student(\" Aye \", 88).name)\n```\n\n\"\n            f\"Expected output\nAye\n\n\"\n            f\"Line-by-line explanation\nExternal values are checked at runtime, then a clean value object is returned. The imports or declarations establish the inputs, the body applies one rule, and the final print or response makes the result observable.\n\n\"\n            f\"Common mistakes\nBelieving annotations validate runtime input automatically.; Creating long functions with hidden side effects.\n\n\"\n            f\"Real-world relevance\nA Django form can validate presentation while this service keeps the domain invariant testable.\n\nCommon mistakes\n- Believing annotations validate runtime input automatically.\n- Creating long functions with hidden side effects.\n- Testing implementation details instead of behavior.\n- Using a syntax newer than the project's Python version.\n\nBest practices\nChoose a supported syntax version, keep functions cohesive, validate external data at runtime, format consistently, and test user-visible behavior.\n\nPractical exercises\n1. Add annotations to existing helpers.\n2. Refactor a long function into cohesive functions.\n3. Create a Student dataclass and validate it.\n4. Describe a JSON record with TypedDict.\n5. Write unit tests for valid, invalid, and boundary scores.\n6. Run a formatter and static checker using the project's supported Python version.\n\nHomework\nRefactor Student Toolkit using clean Python patterns: typed service functions, a dataclass value object, runtime validators, focused tests, and a short note distinguishing type checking from runtime validation.\n\nKnowledge quiz\nAnswer the lesson quiz after running the examples. Explain the reason for each answer instead of memorizing a keyword.\n\nLesson summary\nProfessional Python combines explicit runtime validation with readable types, small functions, and tests that protect behavior.\n\nFurther learning\nRead the official Python documentation for the relevant language feature and the Django documentation for the integration boundary. Continue with the next lesson only after the exercises and tests pass.",
   "content_file": "lessons/02-type-hints-clean-code-and-professional-python.json",
-  "content_mm": "# Type Hints, Clean Code and Professional Python\n\nမိတ်ဆက်\nUse type hints and clean-code practices to make Python services easier to understand, test, and safely evolve into Django applications. ကို Python နှင့် Django ဆက်စပ်အသုံးပြုနိုင်အောင် လေ့လာမည်။\n\nသင်ယူပြီးနောက် လုပ်နိုင်ရမည့်အရာများ\n- annotations, dataclasses, typed structures, testing, formatting, and separation of concerns ကို ကိုယ်ပိုင်စကားဖြင့် ရှင်းပြနိုင်ရန်။\n- Python example ငါးခုကို isolated environment တွင် run/test လုပ်နိုင်ရန်။\n- Concept ကို Django boundary အဖြစ် လုံခြုံစွာ ချိတ်ဆက်နိုင်ရန်။\n\nလိုအပ်ချက်\nPython syntax အခြေခံ၊ terminal အသုံးပြုနိုင်မှုနှင့် ယခင် lesson ပြီးမြောက်မှု လိုအပ်သည်။ Example များကို temporary project ထဲတွင်သာ run ပါ။ Live Learn-Coding application ထဲတွင် learner code မ run ပါနှင့်။\n\nအသေးစိတ်သီအိုရီ\nType hint သည် data shape နှင့် function contract ကို မှတ်တမ်းတင်ပြီး editor၊ linter နှင့် type checker များက error ရှာရန် ကူညီသည်။ Python သည် type hint ကို runtime တွင် အလိုအလျောက် မစစ်ပါ။ Project Python version နှင့် ကိုက်ညီသော generic syntax သုံးပါ။ Dictionary shape အတွက် TypedDict၊ value object အတွက် dataclass နှင့် behavior အတွက် Callable/Protocol ကို သုံးနိုင်သည်။ Clean function သည် တာဝန်တစ်ခု၊ input ရှင်းလင်းမှုနှင့် deterministic output ရှိရမည်။\n\nအဓိကအယူအဆများ\nannotations, dataclasses, typed structures, testing, formatting, and separation of concerns ကို နားလည်ပြီး user input သို့မဟုတ် file data များကို trust boundary တွင် validate လုပ်ပါ။ Business rule များကို Python code ထဲတွင်ထားပြီး framework adapter ကို သေးငယ်စွာထားပါ။\n\nSyntax နှင့် အသုံးပြုပုံ\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass Student:\n    name: str\n    score: int\n\ndef passed(student: Student) -> bool:\n    return student.score >= 60\n```\n\nCode ဥပမာများ\n### ဥပမာ 1: Typed variables\n\n\"\n            f\"မိတ်ဆက်\nVariable တစ်ခုစီ၏ ရည်ရွယ်ထားသော type ကို annotation ဖြင့် ဖော်ပြသည်။\n\n\"\n            f\"Input\nThe annotations describe the intended value types.\n\n\"\n            f\"Code\n```python\nstudent_name: str = \"Mya\"\nenrolled: bool = True\nscore: int = 88\nprint(student_name, enrolled, score)\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\nMya True 88\n\n\"\n            f\"ရှင်းလင်းချက်\nVariable တစ်ခုစီ၏ ရည်ရွယ်ထားသော type ကို annotation ဖြင့် ဖော်ပြသည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nType hint ရှိရုံဖြင့် runtime input validate ဖြစ်သည်ဟု ယူဆခြင်း။; Side effect များဖုံးကွယ်ထားသော function ရှည်များရေးခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nAnnotation သည် documentation/tool အတွက်ဖြစ်ပြီး runtime validation ကို သီးခြားရေးရသည်.\n### ဥပမာ 2: Typed functions\n\n\"\n            f\"မိတ်ဆက်\nFunction parameter နှင့် return type ကို annotation ဖြင့် ဖော်ပြပြီး pass စစ်သည်။\n\n\"\n            f\"Input\nThe function accepts integer score and minimum values.\n\n\"\n            f\"Code\n```python\ndef passed(score: int, minimum: int = 60) -> bool:\n    return score >= minimum\n\nprint(passed(72))\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\nTrue\n\n\"\n            f\"ရှင်းလင်းချက်\nFunction parameter နှင့် return type ကို annotation ဖြင့် ဖော်ပြပြီး pass စစ်သည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nType hint ရှိရုံဖြင့် runtime input validate ဖြစ်သည်ဟု ယူဆခြင်း။; Side effect များဖုံးကွယ်ထားသော function ရှည်များရေးခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nDjango view မှ service logic ကို consistency ရှိစွာ ခေါ်နိုင်ရန် ကူညီသည်.\n### ဥပမာ 3: Typed student records\n\n\"\n            f\"မိတ်ဆက်\nTypedDict ဖြင့် student dictionary အတွက် လိုအပ်သော key/type များ ဖော်ပြသည်။\n\n\"\n            f\"Input\nrecord follows the StudentRecord dictionary shape.\n\n\"\n            f\"Code\n```python\nfrom typing import TypedDict\n\nclass StudentRecord(TypedDict):\n    name: str\n    score: int\n\nrecord: StudentRecord = {\"name\": \"Aye\", \"score\": 88}\nprint(record[\"name\"])\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\nAye\n\n\"\n            f\"ရှင်းလင်းချက်\nTypedDict ဖြင့် student dictionary အတွက် လိုအပ်သော key/type များ ဖော်ပြသည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nType hint ရှိရုံဖြင့် runtime input validate ဖြစ်သည်ဟု ယူဆခြင်း။; Side effect များဖုံးကွယ်ထားသော function ရှည်များရေးခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nRaw JSON ကို runtime တွင် ထပ်မံ validate လုပ်ရပြီး contract ကို maintainers မြင်နိုင်သည်.\n### ဥပမာ 4: Dataclass student model\n\n\"\n            f\"မိတ်ဆက်\ndataclass သည် initializer နှင့် readable representation ကို အလိုအလျောက် ပေးသည်။\n\n\"\n            f\"Input\nThe dataclass constructor receives name and score.\n\n\"\n            f\"Code\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass Student:\n    name: str\n    score: int\n\nprint(Student(\"Su\", 91))\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\nStudent(name='Su', score=91)\n\n\"\n            f\"ရှင်းလင်းချက်\ndataclass သည် initializer နှင့် readable representation ကို အလိုအလျောက် ပေးသည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nType hint ရှိရုံဖြင့် runtime input validate ဖြစ်သည်ဟု ယူဆခြင်း။; Side effect များဖုံးကွယ်ထားသော function ရှည်များရေးခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nService data ကို ကိုယ်စားပြုနိုင်သော်လည်း Django database model အလိုအလျောက် မဖြစ်ပါ.\n### ဥပမာ 5: Validated student service\n\n\"\n            f\"မိတ်ဆက်\nStudent object မတည်ဆောက်မီ name နှင့် score ကို runtime validate လုပ်သည်။\n\n\"\n            f\"Input\nThe service validates before constructing the dataclass.\n\n\"\n            f\"Code\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass Student:\n    name: str\n    score: int\n\ndef build_student(name: str, score: int) -> Student:\n    if not name.strip() or not 0 <= score <= 100:\n        raise ValueError(\"invalid student\")\n    return Student(name.strip(), score)\n\nprint(build_student(\" Aye \", 88).name)\n```\n\n\"\n            f\"မျှော်မှန်းရလဒ်\nAye\n\n\"\n            f\"ရှင်းလင်းချက်\nStudent object မတည်ဆောက်မီ name နှင့် score ကို runtime validate လုပ်သည်။ Code ထဲရှိ declaration များက input ကို သတ်မှတ်ပြီး body က rule တစ်ခုကို လုပ်ဆောင်ကာ နောက်ဆုံး print/response က ရလဒ်ကို ပြသည်။\n\n\"\n            f\"အမှားများ\nType hint ရှိရုံဖြင့် runtime input validate ဖြစ်သည်ဟု ယူဆခြင်း။; Side effect များဖုံးကွယ်ထားသော function ရှည်များရေးခြင်း။\n\n\"\n            f\"လက်တွေ့အသုံးဝင်မှု\nDjango form အပြင် domain invariant ကို service တွင် ထိန်းထားနိုင်သည်.\n\nတွေ့ရများသောအမှားများ\n- Type hint ရှိရုံဖြင့် runtime input validate ဖြစ်သည်ဟု ယူဆခြင်း။\n- Side effect များဖုံးကွယ်ထားသော function ရှည်များရေးခြင်း။\n- Behavior အစား implementation detail ကို test လုပ်ခြင်း။\n- Project Python version ထက် အသစ်သော syntax သုံးခြင်း။\n\nအကောင်းဆုံးနည်းလမ်းများ\nအသုံးပြုမည့် Python version ကို အရင်သတ်မှတ်ပါ၊ function ကို cohesive ထားပါ၊ external data ကို runtime တွင် validate လုပ်ပြီး format နှင့် behavior test ကို ထိန်းပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းများ\n၁။ ရှိပြီးသား helper များတွင် annotation ထည့်ပါ။\n၂။ Function ရှည်တစ်ခုကို တာဝန်ခွဲ၍ refactor လုပ်ပါ။\n၃။ Student dataclass နှင့် validation တည်ဆောက်ပါ။\n၄။ JSON record ကို TypedDict ဖြင့် ဖော်ပြပါ။\n၅။ Valid၊ invalid နှင့် boundary score အတွက် unit test ရေးပါ။\n၆။ Project Python version နှင့် ကိုက်ညီသော formatter နှင့် static checker run ပါ။\n\nအိမ်စာ\nStudent Toolkit ကို clean Python pattern ဖြင့် refactor လုပ်ပါ။ Typed service function၊ dataclass value object၊ runtime validator နှင့် focused test များပါစေ။ Type checking နှင့် runtime validation ကွာခြားချက်ကို မှတ်စုရေးပါ။\n\nအသိပညာစစ်ဆေးမှု\nExample များကို run ပြီး lesson quiz ကို ဖြေပါ။ အဖြေကို မှတ်မိရုံမဟုတ်ဘဲ အကြောင်းရင်းကို ရှင်းပြပါ။\n\nLesson အနှစ်ချုပ်\nProfessional Python တွင် readable type၊ သေးငယ်သော function နှင့် behavior ကို ကာကွယ်သော test များနှင့် explicit runtime validation ကို ပေါင်းစပ်ရသည်။\n\nဆက်လက်လေ့လာရန်\nသက်ဆိုင်ရာ Python official documentation နှင့် Django integration documentation ကို project version နှင့် ကိုက်ညီအောင် ဖတ်ပါ။ Exercise နှင့် test များ အောင်မြင်ပြီးမှ နောက် lesson သို့ ဆက်ပါ။",
+  "content_mm": "မိတ်ဆက်\n\nType Hints, Clean Code and Professional Python — မြန်မာလို လေ့လာခြင်း သည် Django web architecture နှင့် maintainable backend practice ကို Django 5.2 LTS baseline၊ Python environment၊ database boundary နှင့် secure production practice တို့နှင့် ချိတ်ဆက်ပြီး သင်ပေးသော lesson ဖြစ်သည်။ Python/Django syntax၊ package name၊ model field၊ URL၊ command နှင့် API identifier များကို မူရင်းအတိုင်းထားပြီး explanation၊ configuration reasoning နှင့် troubleshooting ကို မြန်မာလို ရှင်းပြထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- Django web architecture နှင့် maintainable backend practice ၏ architecture၊ lifecycle နှင့် responsibility ကို ရှင်းပြနိုင်ရန်။\n- Configuration၊ request/response၊ database၊ template/API နှင့် external service boundary ကို စစ်နိုင်ရန်။\n- Validation၊ authentication၊ authorization၊ logging၊ testing နှင့် deployment risk ကို ခွဲခြားနိုင်ရန်။\n- Reproducible၊ secure၊ observable နှင့် maintainable Django implementation တည်ဆောက်နိုင်ရန်။\n\nPrerequisites နှင့် version compatibility\n\nPython၊ HTTP၊ HTML နှင့် database အခြေခံကို နားလည်ထားပါ။ Learning baseline ကို Django 5.2 LTS၊ သင့်လျော်သော supported Python version၊ PostgreSQL/SQLite နှင့် project lock file အဖြစ် မှတ်တမ်းတင်ပါ။ Django 6.x feature သုံးလျှင် compatibility ကို သီးခြားစစ်ပါ။\n\nCore theory နှင့် technical terminology\n\nDjango web architecture နှင့် maintainable backend practice ကို project/app boundary၊ URL resolver၊ view၊ template၊ model၊ migration၊ QuerySet၊ serializer၊ middleware၊ transaction၊ permission၊ cache နှင့် observability တို့နှင့် ချိတ်ဆက်ပြီး နားလည်ရမည်။ Framework default သည် secure ဖြစ်နိုင်သော်လည်း production setting၊ dependency၊ secret၊ database နှင့် user input ကို သီးခြား review လုပ်ရမည်။\n\nDjango command/API reference\n\n```bash\nfrom django.http import HttpResponse\n\ndef health(request):\n    return HttpResponse(\"ok\")\n```\n\nCommand သို့မဟုတ် code ကို မဘာသာပြန်ပါနှင့်။ `manage.py` command ကို virtual environment နှင့် project root မှ run ပါ။ API/ORM code တွင် input validation၊ permission၊ query count၊ transaction boundary နှင့် error response ကို စစ်ပါ။ Static example သည် platform တွင် execute လုပ်ထားသည်ဟု မဆိုလိုပါ။\n\nRequest flow နှင့် data boundary\n\nBrowser/client request သည် URL resolver မှ view/API သို့သွားပြီး validation၊ business rule၊ ORM/service call နှင့် response အဖြစ် ပြန်လာသည်။ Template context သို့မဟုတ် JSON serializer ထဲသို့ မလိုအပ်သော secret/personal data မထည့်ပါနှင့်။ Database migration သည် source model နှင့် schema change ကို review လုပ်ပြီး backup/rollback plan ဖြင့် စီမံပါ။\n\nExpected output နှင့် verification\n\nExpected output သည် HTTP status၊ template rendering၊ JSON schema၊ QuerySet result၊ migration state၊ test assertion သို့မဟုတ် log event ဖြစ်နိုင်သည်။ (၁) version/env စစ်ပါ။ (၂) input/schema/permission သတ်မှတ်ပါ။ (၃) code/analyzer/test စစ်ပါ။ (၄) query count၊ status code၊ error path နှင့် security headers ကို review လုပ်ပါ။ (၅) cleanup၊ rollback နှင့် deployment note ထည့်ပါ။\n\nReal-world scenario\n\nDjango web architecture နှင့် maintainable backend practice ကို production application တစ်ခုတွင် သုံးရမည်ဟု ယူဆပါ။ Requirement၊ data ownership၊ threat model၊ permission၊ failure mode၊ observability နှင့် recovery ကို အရင်ရေးပြီး implementation ပြုလုပ်ပါ။ Debugging အတွက် redacted structured logs သုံးပြီး secret၊ token နှင့် personal data မမှတ်တမ်းတင်ပါနှင့်။\n\nSecurity and best practices\n\nDEBUG=False၊ secure secret management၊ HTTPS၊ CSRF protection၊ secure cookies၊ input validation၊ object-level authorization၊ parameterized ORM/query၊ dependency patching၊ rate limiting၊ backups၊ least privilege နှင့် audit logging ကို အသုံးပြုပါ။ `ALLOWED_HOSTS`၊ CORS၊ media upload နှင့် admin access ကို production အတွက် သီးခြားစစ်ပါ။\n\nCommon mistakes နှင့် troubleshooting\n\nMigration မလုပ်ခြင်း၊ N+1 query၊ permission မစစ်ခြင်း၊ `SECRET_KEY` commit လုပ်ခြင်း၊ raw SQL injection risk၊ CSRF/CORS ရောထွေးခြင်း၊ static/media config မှားခြင်း၊ async/sync boundary မစစ်ခြင်းနှင့် test မတည်ငြိမ်ခြင်းတို့ကို ရှောင်ပါ။ Error ဖြစ်လျှင် traceback၊ settings၊ environment variable၊ migration graph၊ query count၊ status code၊ dependency version နှင့် minimal reproduction ကို စစ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းနှင့် homework\n\n1. Django web architecture နှင့် maintainable backend practice အတွက် request၊ data၊ permission နှင့် expected response ကို ရေးပါ။\n2. Minimal implementation နှင့် validation/test တစ်ခု တည်ဆောက်ပါ။\n3. Unauthorized၊ invalid၊ empty၊ timeout သို့မဟုတ် duplicate case တစ်ခုကို handle လုပ်ပါ။\n4. Logging၊ security၊ query/performance နှင့် rollback checklist ထည့်ပါ။\n5. Homework အဖြစ် deployment note၊ dependency version၊ limitation နှင့် next improvement ကို ရေးပါ။\n\nQuiz နှင့် answer explanation\n\nမှန်ကန်သောအဖြေရွေးရာတွင် framework feature သိရုံမက security boundary၊ database consistency၊ permission၊ test evidence နှင့် production configuration ကို စဉ်းစားပါ။ Error path နှင့် recovery ပါသော solution ကို ဦးစားပေးပါ။\n\nအနှစ်ချုပ်\n\nType Hints, Clean Code and Professional Python — မြန်မာလို လေ့လာခြင်း ပြီးဆုံးသောအခါ Django web architecture နှင့် maintainable backend practice ကို syntax မှတ်သားခြင်းမျှမဟုတ်ဘဲ request lifecycle၊ data boundary၊ security၊ testing၊ observability နှင့် deployment trade-off အဖြစ် ရှင်းပြနိုင်ရမည်။\n\nReferences\n\nDjango official documentation၊ Django REST Framework documentation၊ Python documentation၊ PostgreSQL/Redis/Celery/Channels documentation နှင့် OWASP guidance ကို version နှင့်အတူ ဖတ်ရှုပါ။",
   "course_id": "0aa4f70b-b333-47d6-a553-d523402d81d7",
   "course_slug": "django",
   "description": "Use type hints and clean-code practices to make Python services easier to understand, test, and safely evolve into Django applications.",
@@ -69,7 +69,31 @@
       "slug": "django-python-foundations-6-practice",
       "starter_code": "# Implement the exercise in an isolated project.\n",
       "tests": [],
-      "title": "Type Hints, Clean Code and Professional Python practice"
+      "title": "Type Hints, Clean Code and Professional Python practice",
+      "title_mm": "Type Hints, Clean Code and Professional Python Django လေ့ကျင့်ခန်း 1",
+      "instructions_mm": "Version၊ input၊ permission၊ expected response၊ test နှင့် rollback step ကို အရင်ရေးပြီး implementation ကို စစ်ပါ။",
+      "expected_result_mm": "Correct response/behavior၊ security consideration နှင့် troubleshooting note ကို ရှင်းပြနိုင်ရမည်။",
+      "safety_notes_mm": "Real secret၊ personal data နှင့် production database မသုံးပါနှင့်။"
+    },
+    {
+      "id": "df978244-b49c-457e-86f9-2e978c60891d-exercise-2",
+      "title": "Type Hints, Clean Code and Professional Python exercise 2",
+      "description": "Practice Type Hints, Clean Code and Professional Python in a local Django project.",
+      "title_mm": "Type Hints, Clean Code and Professional Python Django လေ့ကျင့်ခန်း 2",
+      "description_mm": "Type Hints, Clean Code and Professional Python ကို safe local Django project တွင် လက်တွေ့လေ့ကျင့်ပါ။",
+      "instructions_mm": "Version၊ input၊ permission၊ expected response၊ test နှင့် rollback step ကို အရင်ရေးပြီး implementation ကို စစ်ပါ။",
+      "expected_result_mm": "Correct response/behavior၊ security consideration နှင့် troubleshooting note ကို ရှင်းပြနိုင်ရမည်။",
+      "safety_notes_mm": "Real secret၊ personal data နှင့် production database မသုံးပါနှင့်။"
+    },
+    {
+      "id": "df978244-b49c-457e-86f9-2e978c60891d-exercise-3",
+      "title": "Type Hints, Clean Code and Professional Python exercise 3",
+      "description": "Practice Type Hints, Clean Code and Professional Python in a local Django project.",
+      "title_mm": "Type Hints, Clean Code and Professional Python Django လေ့ကျင့်ခန်း 3",
+      "description_mm": "Type Hints, Clean Code and Professional Python ကို safe local Django project တွင် လက်တွေ့လေ့ကျင့်ပါ။",
+      "instructions_mm": "Version၊ input၊ permission၊ expected response၊ test နှင့် rollback step ကို အရင်ရေးပြီး implementation ကို စစ်ပါ။",
+      "expected_result_mm": "Correct response/behavior၊ security consideration နှင့် troubleshooting note ကို ရှင်းပြနိုင်ရမည်။",
+      "safety_notes_mm": "Real secret၊ personal data နှင့် production database မသုံးပါနှင့်။"
     }
   ],
   "id": "df978244-b49c-457e-86f9-2e978c60891d",
@@ -89,7 +113,13 @@
         ],
         "position": 1,
         "prompt": "Do Python type hints automatically validate runtime input?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Do Python type hints automatically validate runtime input? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "No — မြန်မာလို ရွေးချယ်မှု",
+          "Yes — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Runtime validation must be implemented explicitly or supplied by a validation library. Version၊ permission၊ validation နှင့် error handling ကိုလည်း စဉ်းစားပါ။"
       },
       {
         "explanation": "dataclass reduces boilerplate for data-focused classes.",
@@ -102,7 +132,15 @@
         ],
         "position": 2,
         "prompt": "What does dataclass provide conveniently?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "What does dataclass provide conveniently? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Value-object methods such as an initializer and repr — မြန်မာလို ရွေးချယ်မှု",
+          "A database server — မြန်မာလို ရွေးချယ်မှု",
+          "A URL router — မြန်မာလို ရွေးချယ်မှု",
+          "A password — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "dataclass reduces boilerplate for data-focused classes. Version၊ permission၊ validation နှင့် error handling ကိုလည်း စဉ်းစားပါ။"
       },
       {
         "explanation": "TypedDict is a static shape description.",
@@ -115,7 +153,15 @@
         ],
         "position": 3,
         "prompt": "What does TypedDict describe?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "What does TypedDict describe? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "The expected keys and value types of a dictionary — မြန်မာလို ရွေးချယ်မှု",
+          "A SQL table automatically — မြန်မာလို ရွေးချယ်မှု",
+          "A CSS class — မြန်မာလို ရွေးချယ်မှု",
+          "A file encoding — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "TypedDict is a static shape description. Version၊ permission၊ validation နှင့် error handling ကိုလည်း စဉ်းစားပါ။"
       },
       {
         "explanation": "Django models need framework model fields and ORM configuration.",
@@ -126,7 +172,13 @@
         ],
         "position": 4,
         "prompt": "True or false: a dataclass is automatically a Django model.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "True or false: a dataclass is automatically a Django model. — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "True — မြန်မာလို ရွေးချယ်မှု",
+          "False — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Django models need framework model fields and ORM configuration. Version၊ permission၊ validation နှင့် error handling ကိုလည်း စဉ်းစားပါ။"
       },
       {
         "explanation": "Cohesion makes code easier to test and change.",
@@ -139,7 +191,15 @@
         ],
         "position": 5,
         "prompt": "What is a clean function usually characterized by?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "What is a clean function usually characterized by? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "One cohesive responsibility — မြန်မာလို ရွေးချယ်မှု",
+          "Many hidden side effects — မြန်မာလို ရွေးချယ်မှု",
+          "No inputs — မြန်မာလို ရွေးချယ်မှု",
+          "A very long body — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Cohesion makes code easier to test and change. Version၊ permission၊ validation နှင့် error handling ကိုလည်း စဉ်းစားပါ။"
       },
       {
         "explanation": "Compatibility is part of a reliable learning example.",
@@ -152,7 +212,15 @@
         ],
         "position": 6,
         "prompt": "Why must syntax match the selected Python version?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Why must syntax match the selected Python version? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Unsupported syntax cannot run in that environment — မြန်မာလို ရွေးချယ်မှု",
+          "It changes database passwords — မြန်မာလို ရွေးချယ်မှု",
+          "It removes all tests — မြန်မာလို ရွေးချယ်မှု",
+          "It publishes code — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Compatibility is part of a reliable learning example. Version၊ permission၊ validation နှင့် error handling ကိုလည်း စဉ်းစားပါ။"
       },
       {
         "explanation": "Behavior-focused tests remain useful during refactoring.",
@@ -165,7 +233,15 @@
         ],
         "position": 7,
         "prompt": "What should unit tests primarily verify?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "What should unit tests primarily verify? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Observable behavior and contracts — မြန်မာလို ရွေးချယ်မှု",
+          "Private whitespace — မြန်မာလို ရွေးချယ်မှု",
+          "A student's password — မြန်မာလို ရွေးချယ်မှု",
+          "Network availability only — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Behavior-focused tests remain useful during refactoring. Version၊ permission၊ validation နှင့် error handling ကိုလည်း စဉ်းစားပါ။"
       },
       {
         "explanation": "Static hints do not replace runtime checks.",
@@ -178,10 +254,20 @@
         ],
         "position": 8,
         "prompt": "Where should external JSON values be validated?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Where should external JSON values be validated? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "At the runtime trust boundary — မြန်မာလို ရွေးချယ်မှု",
+          "Only in a comment — မြန်မာလို ရွေးချယ်မှု",
+          "After saving blindly — မြန်မာလို ရွေးချယ်မှု",
+          "Never — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Static hints do not replace runtime checks. Version၊ permission၊ validation နှင့် error handling ကိုလည်း စဉ်းစားပါ။"
       }
     ],
-    "title": "Type Hints, Clean Code and Professional Python knowledge check"
+    "title": "Type Hints, Clean Code and Professional Python knowledge check",
+    "title_mm": "Type Hints, Clean Code and Professional Python knowledge check",
+    "explanation_mm": "Django lifecycle၊ validation၊ permission၊ database နှင့် deployment risk ကို ပြန်လည်စစ်ဆေးပါ။"
   },
   "slug": "02-type-hints-clean-code-and-professional-python",
   "syntax_reference_ids": [],
@@ -190,6 +276,9 @@
     "english_available": true,
     "english_length": 8391,
     "myanmar_available": true,
-    "myanmar_length": 8058
-  }
+    "myanmar_length": 5369,
+    "myanmar_complete": true
+  },
+  "title_mm": "Type Hints, Clean Code and Professional Python — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "Use type hints and clean-code practices to make Python services easier to understand, test, and safely evolve into Django applications. — Django web architecture နှင့် maintainable backend practice ကို မြန်မာလို လေ့လာပြီး Django workflow နှင့် ချိတ်ဆက်ပါ။"
 }
