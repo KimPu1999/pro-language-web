@@ -23,12 +23,40 @@
   ],
   "content_en": "Introduction\nFiltering with WHERE introduces comparisons, boolean logic, NULL, and parameterized filters through safe, dialect-labelled SQL practice.\n\nLearning objectives\n- Explain comparisons, boolean logic, NULL, and parameterized filters and its relational data boundary.\n- Write readable queries with validation, parameters, limits, and verification.\n- Keep experiments isolated from platform PostgreSQL and private data.\n\nPrerequisites\nComplete Module 1 lesson 4 first.\n\nDatabase architecture diagram\napplication/API -> parameterized SQL -> database planner -> tables/indexes -> transaction/log -> result\n\nDetailed theory\nWHERE filters rows before projection. Use parameters for values, IS NULL for null checks, deliberate parentheses for OR logic, and allowlists for dynamic identifiers. Validation and authorization must still scope the query to the current user or permitted tenant.\n\nSQL example (sql; confirm dialect)\nSELECT id, title\nFROM courses\nWHERE published = :published\n  AND title IS NOT NULL;\n\nExpected query output\nExact rows, type names, timestamps, and error wording vary by engine. Verify columns, order, row counts, affected rows, transaction state, and null behavior.\n\nStep-by-step implementation\n1. Choose an isolated sample database and label its SQL dialect.\n2. Inspect a small known dataset and explicit schema.\n3. Use parameters, precise predicates, bounded output, and explicit columns.\n4. Verify results and authorization scope; test empty and error cases.\n5. Reset disposable data and document cleanup before trying mutations.\n\nInteractive visualizer\nUse the SQL playground, logical query visualizer, JOIN visualizer, ERD designer, normalization lab, transaction lab, and guided labs. They are deterministic simulations and never send student SQL to platform PostgreSQL.\n\nCommon SQL errors\n- Ambiguous column names after a join.\n- NULL compared with = instead of IS NULL.\n- Missing GROUP BY columns or an incorrect join condition.\n- UPDATE/DELETE without a precise predicate.\n- SQL injection from concatenated user input.\n\nTroubleshooting\nCheck table/column names, dialect syntax, data types, null behavior, join cardinality, parameters, indexes, locks, affected rows, and the smallest reproducible query. Reset the simulator when state is unclear.\n\nBest practices\n- Use explicit columns, parameters, constraints, least privilege, bounded pagination, transactions, stable ordering, tested migrations, and measured query plans.\n- Keep credentials server-side and treat PostgreSQL or another durable database as the platform source of truth.\n\nSecurity considerations\nThe Academy uses isolated sample data and deterministic simulations. It does not run arbitrary student SQL against platform PostgreSQL, expose credentials, connect to production databases, or provide unrestricted server-side query execution.\n\nHands-on exercise\nAdd a parameterized title search and bounded page size; explain the unauthorized case.\n\nQuiz\nUser input ကို SQL ထဲဘယ်လိုထည့်သင့်သနည်း?\nOptions: Parameterized values and allowlisted identifiers | String concatenation | A hidden HTML input\nCorrect answer: Parameterized values and allowlisted identifiers\nExplanation: Parameters keep data separate from SQL structure.\n\nMini project\nBuild an isolated course-report schema with keys, a parameterized filter, a JOIN aggregate, stable pagination, an authorization note, expected output, and a reset plan.\n\nSummary\nYou can now reason about comparisons, boolean logic, NULL, and parameterized filters with schema, query, performance, security, and cleanup boundaries in view.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nWHERE သည် row များကို filter လုပ်သည်။ Value များအတွက် parameter သုံးပြီး NULL ကို IS NULL ဖြင့်စစ်ပါ။\n",
   "content_file": "lessons/01-filtering-with-where.json",
-  "content_mm": "Filtering with WHERE\n\nWHERE သည် row များကို filter လုပ်သည်။ Value များအတွက် parameter သုံးပြီး NULL ကို IS NULL ဖြင့်စစ်ပါ။\n\nလေ့ကျင့်ခန်း\nAdd a parameterized title search and bounded page size; explain the unauthorized case.",
+  "content_mm": "Filtering with WHERE ကို SQL standard၊ relational modeling နှင့် database development အဖြစ် လေ့လာပါမည်။\n\nSQL standard နှင့် dialect boundary\nStandard SQL concept ကို အရင်ရှင်းပြပြီး PostgreSQL ကို advanced practical primary reference အဖြစ် သုံးပါမည်။ MySQL၊ SQLite၊ Microsoft SQL Server၊ Oracle နှင့် MariaDB syntax/feature ကွာခြားမှုများကို သီးခြား code block နှင့် version note ဖြင့် ရေးပါ။ PostgreSQL query ကို MySQL/SQLite query ဟု မရောပါနှင့်။ SQL keyword၊ table/column identifier၊ function၊ placeholder၊ command နှင့် configuration syntax ကို valid code အဖြစ် မဘာသာပြန်ပါနှင့်။\n\nRelational architecture\nApplication → connection/pool → database/schema → table/constraint/index → planner/executor → storage/transaction ဟု ခွဲခြားပါ။ Primary key၊ foreign key၊ cardinality၊ NULL၊ three-valued logic၊ normalization နှင့် referential integrity ကို query result နှင့် တွဲဖက်ရှင်းပြပါ။\n\nSQL example\nCREATE TABLE students (id INTEGER PRIMARY KEY, name VARCHAR(120) NOT NULL);\nSELECT id, name FROM students ORDER BY id;\n\nParameters၊ result columns၊ affected rows၊ NULL behavior၊ required privilege၊ dialect compatibility နှင့် query plan ကို official documentation ဖြင့် စစ်ပါ။ Result order ကို အားကိုးလျှင် ORDER BY ထည့်ပါ။ Sample data/schema ကို disposable database ထဲမှာသာ သုံးပါ။\n\nTransactions၊ performance နှင့် security\nACID၊ isolation၊ lock၊ deadlock၊ MVCC၊ retry၊ index၊ selectivity၊ EXPLAIN နှင့် controlled benchmark ကို engine အလိုက် ခွဲခြားပါ။ Index ကို column အားလုံးမှာ မတပ်ပါနှင့်။ Prepared/parameterized query၊ least privilege၊ GRANT/REVOKE၊ TLS၊ secret handling နှင့် SQL injection prevention သုံးပါ။ Client-side user/tenant input ကို authorization အဖြစ် မယုံပါနှင့်။\n\nလေ့ကျင့်ခန်းနှင့် quiz\n1. CREATE TABLE၊ constraints၊ sample INSERT နှင့် expected result table တည်ဆောက်ပါ။\n2. NULL၊ duplicate join၊ pagination၊ transaction rollback နှင့် permission-denied case တစ်ခုစီ စမ်းပါ။\n3. PostgreSQL query ကို MySQL/SQLite/SQL Server/Oracle alternative နှင့် compatibility note ဖြင့် နှိုင်းယှဉ်ပါ။\nDestructive SQL၊ migration၊ EXPLAIN ANALYZE နှင့် backup/restore ကို disposable or isolated environment တွင်သာ လုပ်ပါ။\n\nAcademy limitation\nဤစာမျက်နှာသည် frontend-only learning content ဖြစ်ပြီး arbitrary SQL execution၊ real database connection၊ production mutation၊ real credential သို့မဟုတ် fabricated query plan/benchmark မလုပ်ပါ။ Actual SQL output ကို local database/test runner ဖြင့် သီးခြား verify ရမည်။\n\nအနှစ်ချုပ်\nFiltering with WHERE ကို standard SQL၊ dialect-aware query၊ relational integrity၊ secure transaction နှင့် evidence-based database engineering အဖြစ် တည်ဆောက်နိုင်ပါပြီ။",
   "course_id": "a3172e5d-613b-40aa-8e23-bb16c91ac1ff",
   "course_slug": "sql",
   "description": "comparisons, boolean logic, NULL, and parameterized filters",
   "duration_minutes": 55,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "ce3baf89-68b8-4816-a22d-23cc7197dbb5-exercise-1",
+      "title": "Filtering with WHERE SQL exercise 1",
+      "title_mm": "Filtering with WHERE SQL လေ့ကျင့်ခန်း 1",
+      "instructions": "Implement exercise 1 for Filtering with WHERE with schema, query, expected rows, dialect note and safety review.",
+      "instructions_mm": "Filtering with WHERE အတွက် schema၊ query၊ expected rows၊ dialect note နှင့် safety review ပါသော SQL လေ့ကျင့်ခန်း 1 ကို ရေးပါ။",
+      "expected_result": "A reviewable SQL solution with deterministic ordering, compatibility note and no production mutation.",
+      "expected_result_mm": "Deterministic ORDER BY၊ dialect compatibility note နှင့် production mutation မပါသော reviewable SQL solution ရရမည်။"
+    },
+    {
+      "id": "ce3baf89-68b8-4816-a22d-23cc7197dbb5-exercise-2",
+      "title": "Filtering with WHERE SQL exercise 2",
+      "title_mm": "Filtering with WHERE SQL လေ့ကျင့်ခန်း 2",
+      "instructions": "Implement exercise 2 for Filtering with WHERE with schema, query, expected rows, dialect note and safety review.",
+      "instructions_mm": "Filtering with WHERE အတွက် schema၊ query၊ expected rows၊ dialect note နှင့် safety review ပါသော SQL လေ့ကျင့်ခန်း 2 ကို ရေးပါ။",
+      "expected_result": "A reviewable SQL solution with deterministic ordering, compatibility note and no production mutation.",
+      "expected_result_mm": "Deterministic ORDER BY၊ dialect compatibility note နှင့် production mutation မပါသော reviewable SQL solution ရရမည်။"
+    },
+    {
+      "id": "ce3baf89-68b8-4816-a22d-23cc7197dbb5-exercise-3",
+      "title": "Filtering with WHERE SQL exercise 3",
+      "title_mm": "Filtering with WHERE SQL လေ့ကျင့်ခန်း 3",
+      "instructions": "Implement exercise 3 for Filtering with WHERE with schema, query, expected rows, dialect note and safety review.",
+      "instructions_mm": "Filtering with WHERE အတွက် schema၊ query၊ expected rows၊ dialect note နှင့် safety review ပါသော SQL လေ့ကျင့်ခန်း 3 ကို ရေးပါ။",
+      "expected_result": "A reviewable SQL solution with deterministic ordering, compatibility note and no production mutation.",
+      "expected_result_mm": "Deterministic ORDER BY၊ dialect compatibility note နှင့် production mutation မပါသော reviewable SQL solution ရရမည်။"
+    }
+  ],
   "id": "ce3baf89-68b8-4816-a22d-23cc7197dbb5",
   "module_id": "0b772032-53a1-41c7-98d2-a8875e1bb4c6",
   "order_index": 5,
@@ -47,7 +75,14 @@
         ],
         "position": 1,
         "prompt": "User input ကို SQL ထဲဘယ်လိုထည့်သင့်သနည်း?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Filtering with WHERE အတွက် မှန်ကန်ပြီး safe ဖြစ်သော SQL practice က ဘာလဲ?",
+        "options_mm": [
+          "Parameterized query၊ constraints၊ deterministic ORDER BY၊ least privilege နှင့် rollback သုံးခြင်း",
+          "Production table တွင် WHERE မပါဘဲ UPDATE/DELETE လုပ်ခြင်း",
+          "PostgreSQL syntax ကို dialect မစစ်ဘဲ database အားလုံးတွင် သုံးခြင်း"
+        ],
+        "explanation_mm": "Query correctness သည် syntax၊ schema၊ result order၊ security နှင့် transaction အားလုံးပေါ် မူတည်သည်။"
       },
       {
         "explanation": "Parameters protect query structure; authorization still scopes the current user's access.",
@@ -58,7 +93,14 @@
         ],
         "position": 2,
         "prompt": "True or false: SQL parameters replace server-side authorization.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "Filtering with WHERE အတွက် မှန်ကန်ပြီး safe ဖြစ်သော SQL practice က ဘာလဲ?",
+        "options_mm": [
+          "Parameterized query၊ constraints၊ deterministic ORDER BY၊ least privilege နှင့် rollback သုံးခြင်း",
+          "Production table တွင် WHERE မပါဘဲ UPDATE/DELETE လုပ်ခြင်း",
+          "PostgreSQL syntax ကို dialect မစစ်ဘဲ database အားလုံးတွင် သုံးခြင်း"
+        ],
+        "explanation_mm": "SQL dialect နှင့် production safety ကို မစစ်ဘဲ query ကို ပြန်သုံးမရပါ။"
       },
       {
         "explanation": "Practice queries must not touch platform or private data.",
@@ -70,7 +112,14 @@
         ],
         "position": 3,
         "prompt": "Where should SQL practice run?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Filtering with WHERE အတွက် မှန်ကန်ပြီး safe ဖြစ်သော SQL practice က ဘာလဲ?",
+        "options_mm": [
+          "Parameterized query၊ constraints၊ deterministic ORDER BY၊ least privilege နှင့် rollback သုံးခြင်း",
+          "Production table တွင် WHERE မပါဘဲ UPDATE/DELETE လုပ်ခြင်း",
+          "PostgreSQL syntax ကို dialect မစစ်ဘဲ database အားလုံးတွင် သုံးခြင်း"
+        ],
+        "explanation_mm": "SQL dialect နှင့် production safety ကို မစစ်ဘဲ query ကို ပြန်သုံးမရပါ။"
       },
       {
         "explanation": "SQL systems need reproducible, secure, correct, and observable evidence.",
@@ -82,18 +131,52 @@
         ],
         "position": 4,
         "prompt": "Which evidence supports a professional SQL workflow?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Filtering with WHERE အတွက် မှန်ကန်ပြီး safe ဖြစ်သော SQL practice က ဘာလဲ?",
+        "options_mm": [
+          "Parameterized query၊ constraints၊ deterministic ORDER BY၊ least privilege နှင့် rollback သုံးခြင်း",
+          "Production table တွင် WHERE မပါဘဲ UPDATE/DELETE လုပ်ခြင်း",
+          "PostgreSQL syntax ကို dialect မစစ်ဘဲ database အားလုံးတွင် သုံးခြင်း"
+        ],
+        "explanation_mm": "SQL dialect နှင့် production safety ကို မစစ်ဘဲ query ကို ပြန်သုံးမရပါ။"
       }
     ],
-    "title": "Filtering with WHERE knowledge check"
+    "title": "Filtering with WHERE knowledge check",
+    "title_mm": "Filtering with WHERE knowledge check — မြန်မာမေးခွန်း",
+    "explanation_mm": "SQL semantics၊ NULL၊ joins၊ transaction၊ privilege၊ index နှင့် dialect boundary ကို အတူတကွ စဉ်းစားပါ။"
   },
   "slug": "01-filtering-with-where",
-  "syntax_reference_ids": [],
+  "syntax_reference_ids": [
+    "syntax-sql-1",
+    "syntax-sql-2",
+    "syntax-sql-3",
+    "syntax-sql-4",
+    "syntax-sql-5"
+  ],
   "title": "Filtering with WHERE",
   "translation": {
     "english_available": true,
     "english_length": 3750,
     "myanmar_available": true,
-    "myanmar_length": 224
-  }
+    "myanmar_length": 2593,
+    "myanmar_complete": true,
+    "translation_method": "authored-burmese-standard-sql-explanation"
+  },
+  "title_mm": "Filtering with WHERE — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "SQL standard၊ relational modeling နှင့် database development ကို Filtering with WHERE အဖြစ် PostgreSQL primary နှင့် dialect-aware SQL workflow ဖြင့် ရှင်းပြထားသည်။",
+  "sql_version": "Standard SQL concepts first; PostgreSQL primary practical reference; MySQL 8.4, SQLite 3, SQL Server, Oracle and MariaDB alternatives declared per example",
+  "database_compatibility_mm": "SQL standard၊ PostgreSQL၊ MySQL၊ SQLite၊ SQL Server၊ Oracle နှင့် MariaDB syntax/behavior ကွာခြားမှုကို executable block မရောဘဲ သီးခြားရေးပါ။",
+  "sample_schema_mm": "Related lessons တွင် consistent synthetic customers/orders/products/students schema နှင့် deterministic seed rows သုံးပါ။",
+  "safety_notes_mm": "Destructive SQL၊ migration၊ permission၊ EXPLAIN ANALYZE နှင့် backup/restore ကို disposable or isolated database ထဲမှာသာ စမ်းပါ။",
+  "official_references": [
+    "https://www.iso.org/standard/76583.html",
+    "https://www.postgresql.org/docs/18/",
+    "https://dev.mysql.com/doc/refman/8.4/en/",
+    "https://www.sqlite.org/docs.html",
+    "https://learn.microsoft.com/sql/",
+    "https://docs.oracle.com/en/database/oracle/oracle-database/23/",
+    "https://mariadb.com/kb/en/documentation/",
+    "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+  ],
+  "prerequisites_mm": "SQL၊ relational database၊ command line နှင့် ယခင် module ၏ အခြေခံများကို သိထားပါ။"
 }
