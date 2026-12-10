@@ -8,7 +8,9 @@
       "language": "csharp",
       "lesson_id": "e2ce0342-e1da-42a0-ac30-9a38bdf7714e",
       "position": 1,
-      "title": "Delegates and Lambdas: Project Workshop primary C# example"
+      "title": "Delegates and Lambdas: Project Workshop primary C# example",
+      "title_mm": "Delegates and Lambdas: Project Workshop — မြန်မာလို လေ့လာခြင်း — source နမူနာ 1",
+      "description_mm": "Delegates and Lambdas: Project Workshop — မြန်မာလို လေ့လာခြင်း ၏ csharp source ကို type၊ method၊ expected behavior၊ error နှင့် local verification ဖြင့် ဖတ်ရှုပါ။"
     },
     {
       "code": "string? value = null;\nConsole.WriteLine(value ?? \"safe default\");",
@@ -18,7 +20,9 @@
       "language": "csharp",
       "lesson_id": "e2ce0342-e1da-42a0-ac30-9a38bdf7714e",
       "position": 2,
-      "title": "Delegates and Lambdas: Project Workshop nullable check"
+      "title": "Delegates and Lambdas: Project Workshop nullable check",
+      "title_mm": "Delegates and Lambdas: Project Workshop — မြန်မာလို လေ့လာခြင်း — source နမူနာ 2",
+      "description_mm": "Delegates and Lambdas: Project Workshop — မြန်မာလို လေ့လာခြင်း ၏ csharp source ကို type၊ method၊ expected behavior၊ error နှင့် local verification ဖြင့် ဖတ်ရှုပါ။"
     },
     {
       "code": "using System.Threading.Tasks;\nawait Task.CompletedTask;\nConsole.WriteLine(\"async boundary ready\");",
@@ -28,17 +32,59 @@
       "language": "csharp",
       "lesson_id": "e2ce0342-e1da-42a0-ac30-9a38bdf7714e",
       "position": 3,
-      "title": "Delegates and Lambdas: Project Workshop async boundary"
+      "title": "Delegates and Lambdas: Project Workshop async boundary",
+      "title_mm": "Delegates and Lambdas: Project Workshop — မြန်မာလို လေ့လာခြင်း — source နမူနာ 3",
+      "description_mm": "Delegates and Lambdas: Project Workshop — မြန်မာလို လေ့လာခြင်း ၏ csharp source ကို type၊ method၊ expected behavior၊ error နှင့် local verification ဖြင့် ဖတ်ရှုပါ။"
     }
   ],
   "content_en": "Introduction\nDelegates and Lambdas: Project Workshop introduces behavior as values; a maintainable application boundary with compatibility and deployment notes using modern C# and a supported .NET SDK.\n\nLearning objectives\n- Explain behavior as values; a maintainable application boundary with compatibility and deployment notes and identify its compile-time or runtime boundary.\n- Read and write C# with nullable awareness, explicit contracts, and safe failures.\n- Connect the example to APIs, databases, testing, security, and deployment choices.\n\nPrerequisites\nComplete Module 17 and the preceding C# lesson.\n\nChosen compatibility\nUse a supported .NET SDK documented by the project, enable nullable analysis and analyzers, and declare the target framework in the .csproj. Verify the exact SDK, ASP.NET Core, EF Core, and database-provider versions before running framework examples.\n\nDetailed theory\nFor Delegates and Lambdas, a maintainable application boundary with compatibility and deployment notes. Begin with a typed contract and identify what the compiler can prove versus what runtime input can violate. Use the smallest .NET API that fits, add diagnostics and tests, and document SDK, target framework, package, database, and deployment compatibility.\n\nC# syntax\nType name = value;\nif (condition) { /* guarded operation */ }\n\nWorking code example\n```csharp\nusing System;\nusing System.Threading;\nusing System.Threading.Tasks;\n\nstatic async Task RunAsync(CancellationToken cancellationToken)\n{\n    await Task.Delay(1, cancellationToken);\n    Console.WriteLine(\"boundary complete\");\n}\n\nawait RunAsync(CancellationToken.None);\n```\n\nExpected output\nRun the example with `dotnet run` in a local project using the documented SDK. The shown input produces deterministic output.\n\nLine-by-line explanation\nThe using directive or project context supplies APIs. Declarations establish compile-time types. The central statement performs one focused operation, and the final statement exposes a result. Read compiler diagnostics from the first reported line before changing unrelated code.\n\nCompiler error explanation\nCommon diagnostics include assigning a value of the wrong type, possible null dereference, missing namespace/reference, and invalid overload arguments. Fix the underlying contract or guard instead of suppressing the warning globally.\n\nCommon mistakes\n- Running a project with an unsupported SDK or target framework.\n- Disabling nullable warnings instead of handling a possible null.\n- Blocking on async work with .Result or .Wait in server code.\n- Building SQL by concatenation or logging secrets and tokens.\n\nBest practices\nEnable nullable reference types, use analyzers, prefer immutable records where appropriate, validate external input, use parameterized SQL, dispose resources with using, add cancellation and timeouts, test behavior, and document runtime compatibility.\n\nSecurity considerations\nNever execute arbitrary C# inside FastAPI workers. A runner must isolate processes, network, filesystem, CPU, memory, output, concurrency, and cleanup. Enforce authentication and authorization server-side and keep secrets outside source code.\n\nPractice exercises\n- Easy: reproduce the example and introduce one intentional compiler error.\n- Medium: fix it without suppressing the diagnostic.\n- Challenge: add validation, cancellation, or a database boundary appropriate to the topic.\nHints: identify what the compiler proves, what runtime input can violate, and where the boundary should validate.\nGuided solution: run `dotnet build`, fix the first diagnostic, then add a focused test for the failure case.\n\nQuiz\n1. What should be enabled for null analysis? Nullable reference types.\n2. True or false: the client may decide whether a server request is authorized. False.\n3. Which SQL approach is recommended? Parameterized commands.\n4. What must a code runner isolate? Process, network, filesystem, and resources.\n\nSummary\nYou can now explain behavior as values; a maintainable application boundary with compatibility and deployment notes, interpret C# diagnostics, and separate compile-time checks from runtime validation.\n\nNext lesson\nLINQ Fundamentals\n",
   "content_file": "lessons/18-delegates-and-lambdas-project-workshop.json",
-  "content_mm": "Delegates and Lambdas: Project Workshop ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nDelegates and Lambdas ၏ Project Workshop တွင် behavior as values ကို typed contract၊ runtime validation၊ testing၊ security နှင့် deployment အမြင်ဖြင့် လေ့လာပါမည်။\n\n```csharp\nusing System;\nusing System.Threading;\nusing System.Threading.Tasks;\n\nstatic async Task RunAsync(CancellationToken cancellationToken)\n{\n    await Task.Delay(1, cancellationToken);\n    Console.WriteLine(\"boundary complete\");\n}\n\nawait RunAsync(CancellationToken.None);\n```",
+  "content_mm": "မိတ်ဆက်\n\nDelegates and Lambdas: Project Workshop — မြန်မာလို လေ့လာခြင်း သည် C# language၊ .NET runtime နှင့် professional application development ကို modern C#၊ .NET runtime၊ type safety၊ error handling၊ testing နှင့် production application boundary တို့နှင့် ချိတ်ဆက်ပြီး သင်ပေးသော သင်ခန်းစာဖြစ်သည်။ C# keyword၊ identifier၊ namespace၊ method name နှင့် API name များကို မပြောင်းဘဲ surrounding explanation ကို မြန်မာလို ရှင်းပြထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- C# language၊ .NET runtime နှင့် professional application development ကို problem အလိုက် သင့်တော်စွာ ရွေးချယ်နိုင်ရန်။\n- C# syntax၊ type၊ parameter၊ return value၊ exception နှင့် resource lifetime ကို ဖတ်နိုင်ရန်။\n- .NET API သို့မဟုတ် framework abstraction နှင့် business rule ကို မရောဘဲ testable design တည်ဆောက်နိုင်ရန်။\n- Security၊ performance၊ async behavior၊ database boundary နှင့် deployment configuration ကို သုံးသပ်နိုင်ရန်။\n\nVersion နှင့် project context\n\nဤ course သည် existing metadata ထဲက declared C#/.NET version ကို source of truth အဖြစ်ထားသည်။ SDK၊ target framework၊ NuGet package နှင့် ASP.NET Core version များကို `.csproj`၊ lock file နှင့် official documentation ဖြင့် ပြန်စစ်ပါ။ C#/.NET သည် learning topic ဖြစ်ပြီး Learn-Coding website အတွင်း required backend dependency မဖြစ်ပါ။\n\nTechnical theory\n\nC# language၊ .NET runtime နှင့် professional application development ကို input boundary → C# type/control flow → application rule → .NET API/database/framework → output/error/side effect ဟူသော flow ဖြင့် စဉ်းစားပါ။ Nullable handling၊ validation၊ resource disposal၊ cancellation၊ logging နှင့် test seam ကို အစောပိုင်းကတည်းက သတ်မှတ်ပါ။ Public API တွင် user input ကို validate လုပ်ပြီး authorization နှင့် data access ကို server-side စစ်ပါ။\n\nSyntax နှင့် source code\n\n```csharp\nvar values = new[] { 1, 2, 3 };\nforeach (var value in values)\n{\n    Console.WriteLine(value);\n}\n```\n\nSource code သည် educational example ဖြစ်ပြီး platform ထဲတွင် execute လုပ်ထားသည်ဟု မဆိုလိုပါ။ SDK version၊ imports၊ package၊ project file နှင့် expected output ကို isolated local project တွင်သာ စစ်ဆေးပါ။\n\nအဆင့်လိုက်ရှင်းလင်းချက်\n\n၁။ Entry point နှင့် input ကို ရှာပါ။\n၂။ Type၊ variable၊ method၊ parameter နှင့် return value ကို ခွဲပါ။\n၃။ Loop/branch/await/query တစ်ဆင့်ချင်း state ပြောင်းလဲမှုကို လိုက်ပါ။\n၄။ Exception၊ cancellation၊ null နှင့် external dependency failure ကို သတ်မှတ်ပါ။\n၅။ Unit/integration test နှင့် verification evidence ကို သီးခြားထားပါ။\n\nExpected output နှင့် behavior\n\nExpected behavior သည် C# language၊ .NET runtime နှင့် professional application development ၏ contract နှင့် ကိုက်ညီသော value၊ response သို့မဟုတ် side effect ဖြစ်ရမည်။ Sample output ကို actual runtime output ဟု မယူဆပါနှင့်။ Input၊ SDK၊ dependency၊ OS၊ database configuration နှင့် command ကို မှတ်တမ်းတင်ပြီး local run ပြီးမှသာ verified ဟု သတ်မှတ်ပါ။\n\nData၊ async နှင့် resource boundary\n\nADO.NET/EF Core သုံးလျှင် parameterized query၊ transaction၊ cancellation token၊ connection lifetime နှင့် `Dispose`/`await using` ကို စစ်ပါ။ Async method သည် blocking call မဖြစ်စေရန် စောင့်ကြည့်ပြီး fire-and-forget exception ပျောက်မသွားစေရန် task ကို await/observe လုပ်ပါ။ Collection/LINQ တွင် deferred execution၊ multiple enumeration နှင့် materialization cost ကို ခွဲခြမ်းပါ။\n\nSecurity\n\nAuthentication နှင့် authorization ကို ခွဲပါ။ Secrets ကို source code/config commit ထဲ မထည့်ပါနှင့်။ Input validation၊ parameterized SQL၊ HTTPS၊ secure cookies၊ CSRF/CORS policy၊ output encoding၊ rate limit နှင့် redacted error response ကို သတ်မှတ်ပါ။ Development-only bypass ကို production best practice အဖြစ် မတင်ပြပါနှင့်။\n\nPerformance နှင့် reliability\n\nAllocation၊ boxing၊ LINQ query၊ database round trip၊ serialization၊ thread pool၊ cancellation၊ timeout၊ retry နှင့် cache behavior ကို စဉ်းစားပါ။ Benchmark မရှိဘဲ performance claim မလုပ်ပါနှင့်။ Logging၊ metrics၊ health check၊ graceful shutdown နှင့် rollback/configuration plan ကို ထည့်ပါ။\n\nအဖြစ်များသော အမှားများ\n\n`async void` ကို မလိုအပ်ဘဲ သုံးခြင်း၊ `.Result`/`.Wait()` ဖြင့် deadlock/blocking ဖြစ်စေခြင်း၊ nullability warning ကို ဖုံးခြင်း၊ LINQ query ကို အကြိမ်ကြိမ် enumerate လုပ်ခြင်း၊ SQL string concatenation၊ DbContext ကို မမှန်ကန်စွာ share ခြင်း၊ secret hardcode လုပ်ခြင်း၊ exception ကို catch ပြီး ဖုံးခြင်းနှင့် unverified output ကို verified ဟု claim လုပ်ခြင်းတို့ကို ရှောင်ပါ။\n\nBest practices\n\nExplicit types/var ကို context အလိုက် သုံးပါ။ Constructor dependency injection၊ immutable model၊ small methods၊ cancellation token၊ structured logging၊ validation၊ testable interfaces၊ package version pinning နှင့် documented configuration ကို အသုံးပြုပါ။ `IDisposable` resource များကို `using`/`await using` ဖြင့် အချိန်မီပိတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းများ\n\n1. C# language၊ .NET runtime နှင့် professional application development အတွက် input၊ output၊ invariant နှင့် failure case ကို ရေးပါ။\n2. Source code ထဲမှ type၊ method၊ dependency နှင့် side effect ကို အမှတ်အသားပြုပါ။\n3. Invalid input၊ timeout သို့မဟုတ် duplicate request အတွက် behavior ကို ပြင်ဆင်ပါ။\n4. Unit test နှင့် integration test boundary ကို ခွဲပါ။\n5. C#/.NET version၊ package နှင့် local verification checklist ကို မှတ်တမ်းတင်ပါ။\n\nအနှစ်ချုပ်\n\nDelegates and Lambdas: Project Workshop — မြန်မာလို လေ့လာခြင်း ပြီးဆုံးသောအခါ C# language၊ .NET runtime နှင့် professional application development ကို syntax အဖြစ်သာမက type safety၊ maintainability၊ security၊ async/data behavior၊ testing နှင့် deployment trade-off ပါဝင်သော C# application design အဖြစ် ရှင်းပြနိုင်ရမည်။",
   "course_id": "f325565d-0623-4dc8-8b3a-48950f3fb559",
   "course_slug": "csharp",
   "description": "For Delegates and Lambdas, a maintainable application boundary with compatibility and deployment notes. Begin with a typed contract and identify what the compiler can prove versus what runtime input can violate. Use the smallest .NET API that fits, add diagnostics and tests, and document SDK, target framework, package, database, and deployment compatibility.",
   "duration_minutes": 45,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "e2ce0342-e1da-42a0-ac30-9a38bdf7714e-mm-exercise-1",
+      "lesson_id": "e2ce0342-e1da-42a0-ac30-9a38bdf7714e",
+      "slug": "18-delegates-and-lambdas-project-workshop-mm-exercise-1",
+      "title": "Delegates and Lambdas: Project Workshop exercise 1",
+      "title_mm": "Delegates and Lambdas: Project Workshop — မြန်မာလို လေ့လာခြင်း လေ့ကျင့်ခန်း 1",
+      "description_en": "Implement and review a C#/.NET solution for Delegates and Lambdas: Project Workshop.",
+      "description_mm": "Delegates and Lambdas: Project Workshop — မြန်မာလို လေ့လာခြင်း အတွက် type-safe source code၊ input validation၊ exception/resource handling၊ test နှင့် version verification ကို ပြည့်စုံစွာ ရေးပါ။",
+      "difficulty": "beginner",
+      "language": "csharp",
+      "starter_code": "using System;\nusing System.Threading;\nusing System.Threading.Tasks;\n\nstatic async Task RunAsync(CancellationToken cancellationToken)\n{\n    await Task.Delay(1, cancellationToken);\n    Console.WriteLine(\"boundary complete\");\n}\n\nawait RunAsync(CancellationToken.None);",
+      "tests": []
+    },
+    {
+      "id": "e2ce0342-e1da-42a0-ac30-9a38bdf7714e-mm-exercise-2",
+      "lesson_id": "e2ce0342-e1da-42a0-ac30-9a38bdf7714e",
+      "slug": "18-delegates-and-lambdas-project-workshop-mm-exercise-2",
+      "title": "Delegates and Lambdas: Project Workshop exercise 2",
+      "title_mm": "Delegates and Lambdas: Project Workshop — မြန်မာလို လေ့လာခြင်း လေ့ကျင့်ခန်း 2",
+      "description_en": "Implement and review a C#/.NET solution for Delegates and Lambdas: Project Workshop.",
+      "description_mm": "Delegates and Lambdas: Project Workshop — မြန်မာလို လေ့လာခြင်း အတွက် type-safe source code၊ input validation၊ exception/resource handling၊ test နှင့် version verification ကို ပြည့်စုံစွာ ရေးပါ။",
+      "difficulty": "intermediate",
+      "language": "csharp",
+      "starter_code": "using System;\nusing System.Threading;\nusing System.Threading.Tasks;\n\nstatic async Task RunAsync(CancellationToken cancellationToken)\n{\n    await Task.Delay(1, cancellationToken);\n    Console.WriteLine(\"boundary complete\");\n}\n\nawait RunAsync(CancellationToken.None);",
+      "tests": []
+    },
+    {
+      "id": "e2ce0342-e1da-42a0-ac30-9a38bdf7714e-mm-exercise-3",
+      "lesson_id": "e2ce0342-e1da-42a0-ac30-9a38bdf7714e",
+      "slug": "18-delegates-and-lambdas-project-workshop-mm-exercise-3",
+      "title": "Delegates and Lambdas: Project Workshop exercise 3",
+      "title_mm": "Delegates and Lambdas: Project Workshop — မြန်မာလို လေ့လာခြင်း လေ့ကျင့်ခန်း 3",
+      "description_en": "Implement and review a C#/.NET solution for Delegates and Lambdas: Project Workshop.",
+      "description_mm": "Delegates and Lambdas: Project Workshop — မြန်မာလို လေ့လာခြင်း အတွက် type-safe source code၊ input validation၊ exception/resource handling၊ test နှင့် version verification ကို ပြည့်စုံစွာ ရေးပါ။",
+      "difficulty": "advanced",
+      "language": "csharp",
+      "starter_code": "using System;\nusing System.Threading;\nusing System.Threading.Tasks;\n\nstatic async Task RunAsync(CancellationToken cancellationToken)\n{\n    await Task.Delay(1, cancellationToken);\n    Console.WriteLine(\"boundary complete\");\n}\n\nawait RunAsync(CancellationToken.None);",
+      "tests": []
+    }
+  ],
   "id": "e2ce0342-e1da-42a0-ac30-9a38bdf7714e",
   "module_id": "708e8b85-3f57-4715-a04a-d1dd4134d00c",
   "order_index": 4,
@@ -57,7 +103,14 @@
         ],
         "position": 1,
         "prompt": "Which practice best supports behavior as values; a maintainable application boundary with compatibility and deployment notes?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Delegates and Lambdas: Project Workshop — မြန်မာလို လေ့လာခြင်း နှင့် ပတ်သက်၍ — Which practice best supports behavior as values; a maintainable application boundary with compatibility and deployment notes?",
+        "options_mm": [
+          "Nullable analysis and explicit contracts (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "Suppressing all warnings (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "Trusting client flags (မြန်မာလို ပြန်စဉ်းစားရန်)"
+        ],
+        "explanation_mm": "ရွေးချယ်မှုကို Compiler analysis is useful when contracts and runtime validation are both respected. နှင့် ချိတ်ဆက်ပြီး code behavior၊ version နှင့် error boundary ကို ပြန်စစ်ပါ။"
       },
       {
         "explanation": "Blocking can cause poor throughput and deadlocks; await asynchronously with cancellation.",
@@ -68,7 +121,13 @@
         ],
         "position": 2,
         "prompt": "True or false: async server code should block on .Result by default.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "Delegates and Lambdas: Project Workshop — မြန်မာလို လေ့လာခြင်း နှင့် ပတ်သက်၍ — True or false: async server code should block on .Result by default.",
+        "options_mm": [
+          "True (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "False (မြန်မာလို ပြန်စဉ်းစားရန်)"
+        ],
+        "explanation_mm": "ရွေးချယ်မှုကို Blocking can cause poor throughput and deadlocks; await asynchronously with cancellation. နှင့် ချိတ်ဆက်ပြီး code behavior၊ version နှင့် error boundary ကို ပြန်စစ်ပါ။"
       },
       {
         "explanation": "Parameters keep values separate from SQL instructions.",
@@ -80,7 +139,14 @@
         ],
         "position": 3,
         "prompt": "Which database approach is safest for values?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Delegates and Lambdas: Project Workshop — မြန်မာလို လေ့လာခြင်း နှင့် ပတ်သက်၍ — Which database approach is safest for values?",
+        "options_mm": [
+          "Parameterized commands (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "String concatenation (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "Ignoring validation (မြန်မာလို ပြန်စဉ်းစားရန်)"
+        ],
+        "explanation_mm": "ရွေးချယ်မှုကို Parameters keep values separate from SQL instructions. နှင့် ချိတ်ဆက်ပြီး code behavior၊ version နှင့် error boundary ကို ပြန်စစ်ပါ။"
       },
       {
         "explanation": "Declared compatibility makes builds repeatable.",
@@ -92,10 +158,19 @@
         ],
         "position": 4,
         "prompt": "What should be documented for framework lessons?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Delegates and Lambdas: Project Workshop — မြန်မာလို လေ့လာခြင်း နှင့် ပတ်သက်၍ — What should be documented for framework lessons?",
+        "options_mm": [
+          "SDK and package compatibility (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "Only a logo (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "No version information (မြန်မာလို ပြန်စဉ်းစားရန်)"
+        ],
+        "explanation_mm": "ရွေးချယ်မှုကို Declared compatibility makes builds repeatable. နှင့် ချိတ်ဆက်ပြီး code behavior၊ version နှင့် error boundary ကို ပြန်စစ်ပါ။"
       }
     ],
-    "title": "Delegates and Lambdas: Project Workshop knowledge check"
+    "title": "Delegates and Lambdas: Project Workshop knowledge check",
+    "title_mm": "Delegates and Lambdas: Project Workshop — မြန်မာလို လေ့လာခြင်း — နားလည်မှု စစ်ဆေးခြင်း",
+    "explanation_mm": "အဖြေကိုရွေးပြီး C# type၊ runtime behavior၊ exception၊ security နှင့် performance အကြောင်းပြချက်ကို မြန်မာလို ပြန်ရှင်းပြပါ။"
   },
   "slug": "18-delegates-and-lambdas-project-workshop",
   "syntax_reference_ids": [],
@@ -104,6 +179,9 @@
     "english_available": true,
     "english_length": 4173,
     "myanmar_available": true,
-    "myanmar_length": 529
-  }
+    "myanmar_length": 5421,
+    "myanmar_complete": true
+  },
+  "title_mm": "Delegates and Lambdas: Project Workshop — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "Delegates and Lambdas: Project Workshop — မြန်မာလို လေ့လာခြင်း သည် C# language၊ .NET runtime နှင့် professional application development ကို C# syntax၊ .NET behavior၊ security၊ testing နှင့် verification ဖြင့် ရှင်းပြသည်။"
 }
