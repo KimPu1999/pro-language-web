@@ -23,12 +23,40 @@
   ],
   "content_en": "Introduction\nTransactions, WAL, and Safe SQLite Workflow introduces BEGIN, COMMIT, ROLLBACK, SAVEPOINT, WAL, and cleanup through safe, dialect-labelled SQLite practice.\n\nLearning objectives\n- Explain BEGIN, COMMIT, ROLLBACK, SAVEPOINT, WAL, and cleanup and its embedded database boundary.\n- Write queries and schema changes with parameters, constraints, and verification.\n- Keep experiments isolated from platform PostgreSQL and private database files.\n\nPrerequisites\nComplete Module 1 lesson 7 first.\n\nSQLite architecture diagram\napplication -> sqlite connection -> database file/:memory: -> tables/indexes -> journal/WAL -> result\n\nDetailed theory\nTransactions provide atomicity and rollback; SAVEPOINT supports nested recovery points. WAL can improve reader/writer behavior but does not remove locking, busy timeouts, backup, or filesystem concerns. A safe workflow uses isolated sample data, parameters, expected output, integrity checks, and reset.\n\nSQLite example (sql; SQLite syntax)\nBEGIN;\nUPDATE courses SET title = :title WHERE id = :id;\nCOMMIT;\nPRAGMA journal_mode = WAL;\n\nExpected query output\nExact rows, affinity conversions, pragma values, and error wording vary by SQLite version and client. Verify schema, values, affected rows, transaction state, and integrity.\n\nStep-by-step implementation\n1. Use an isolated :memory: database or disposable local file.\n2. Inspect schema and enable required connection settings such as foreign_keys.\n3. Use parameters, explicit columns, constraints, bounded result sets, and precise predicates.\n4. Test empty, invalid, rollback, lock, and restore cases.\n5. Reset disposable state and document backup/cleanup before changing files.\n\nInteractive visualizer\nUse the SQLite playground, schema designer, query visualizer, index lab, transaction lab, ERD designer, and guided labs. They are deterministic simulations and never execute student SQL against platform PostgreSQL.\n\nCommon SQLite errors\n- Foreign keys silently not enforced because the connection pragma was not enabled.\n- Type affinity conversion differs from a server database expectation.\n- `database is locked` during concurrent writes.\n- Unsupported ALTER TABLE or dialect-specific syntax.\n- UPDATE/DELETE without a precise predicate.\n\nTroubleshooting\nCheck SQLite version, connection pragmas, file permissions, journal mode, busy timeout, schema, parameters, indexes, transaction state, and `PRAGMA integrity_check`. Reset the simulator when its state is unclear.\n\nBest practices\n- Use parameterized queries, constraints, foreign keys, strict tables where appropriate, least file permissions, WAL with a tested backup plan, migrations, bounded queries, and integrity checks.\n- Keep secrets server-side and do not replace the platform PostgreSQL source of truth with a course practice database.\n\nSecurity considerations\nThe Academy uses isolated sample data and deterministic SQLite simulations. It does not run arbitrary student SQL against platform PostgreSQL, open private files, expose credentials, or provide unrestricted server-side query execution.\n\nHands-on exercise\nSimulate a successful update, rollback, savepoint, WAL mode note, busy timeout, and reset plan.\n\nQuiz\nStudent SQLite query သည် ဘယ်နေရာမှာ run သင့်သနည်း?\nOptions: An isolated browser/local SQLite environment | Platform production database | A private file copied without permission\nCorrect answer: An isolated browser/local SQLite environment\nExplanation: SQLite practice must be isolated, bounded, and authorized.\n\nMini project\nBuild an isolated SQLite course catalog with STRICT or documented affinity choices, keys, foreign keys, a JOIN report, a transaction, integrity check, backup note, and reset plan.\n\nSummary\nYou can now reason about BEGIN, COMMIT, ROLLBACK, SAVEPOINT, WAL, and cleanup with file, schema, query, transaction, security, and recovery boundaries in view.\n\nNext lesson\nNext: open the SQLite playground, schema designer, and transaction lab.\n\nMyanmar explanation\nTransaction သည် atomicity နှင့် rollback ကိုပေးပြီး WAL သည် read/write behavior ကိုကူညီနိုင်သော်လည်း lock/backup ကိုမဖျောက်နိုင်ပါ။\n",
   "content_file": "lessons/01-transactions-wal-and-safe-sqlite-workflow.json",
-  "content_mm": "Transactions, WAL, and Safe SQLite Workflow\n\nTransaction သည် atomicity နှင့် rollback ကိုပေးပြီး WAL သည် read/write behavior ကိုကူညီနိုင်သော်လည်း lock/backup ကိုမဖျောက်နိုင်ပါ။\n\nလေ့ကျင့်ခန်း\nSimulate a successful update, rollback, savepoint, WAL mode note, busy timeout, and reset plan.",
+  "content_mm": "Transactions, WAL, and Safe SQLite Workflow ကို SQLite transaction၊ locking၊ WAL၊ PRAGMA၊ index နှင့် performance အဖြစ် လေ့လာပါမည်။\n\nSQLite version နှင့် runtime boundary\nSQLite 3.55.0 ကို current documentation snapshot အဖြစ် မှတ်သားထားသော်လည်း learner environment တစ်ခုချင်းစီတွင် SELECT sqlite_version(), SELECT sqlite_source_id() နှင့် PRAGMA compile_options ဖြင့် version/compile feature ကို စစ်ရမည်။ Python sqlite3၊ Android၊ iOS၊ Node.js၊ Flutter နှင့် Expo SQLite သည် တူညီသော SQLite build မဖြစ်နိုင်ပါ။ JSON/JSONB၊ FTS5၊ R-Tree၊ math functions၊ RIGHT/FULL JOIN၊ RETURNING၊ generated columns နှင့် STRICT tables ကို version/compile option အလိုက် သီးခြားရေးပါ။\n\nEmbedded database architecture\nSQLite သည် server process မလိုသော library/file database ဖြစ်သည်။ Application → SQLite connection → parser/VDBE → pager/page cache → B-tree/file system ဟု ခွဲခြားပါ။ Database file၊ rollback journal၊ WAL နှင့် shared-memory file ၏ lifecycle ကို ရှင်းပြပါ။ SQLite သည် PostgreSQL/Redis ကဲ့သို့ built-in client/server replication၊ clustering သို့မဟုတ် unrestricted simultaneous writers မပေးပါ။\n\nSQL/PRAGMA example\nPRAGMA foreign_keys = ON;\nPRAGMA journal_mode = WAL;\nPRAGMA busy_timeout = 5000;\n\nType၊ integrity နှင့် transaction\nSQLite storage classes သည် NULL၊ INTEGER၊ REAL၊ TEXT၊ BLOB ဖြစ်ပြီး declared type၊ affinity နှင့် STRICT table သည် မတူပါ။ Date/time တွင် native storage class မရှိသဖြင့် ISO text၊ Unix integer သို့မဟုတ် Julian real ကို consistent သုံးပါ။ PRAGMA foreign_keys = ON ကို connection တိုင်း verify လုပ်ပါ။ WAL သည် reader/writer concurrency ကောင်းစေသော်လည်း writer တစ်ခုတည်း limitation မပျောက်ပါ။ SQLITE_BUSY/LOCKED ကို timeout/retry နှင့် transaction size ဖြင့် စီမံပါ။\n\nSecurity၊ recovery နှင့် performance\nParameterized query၊ file permission၊ secure database path၊ encryption at rest/SQLCipher boundary၊ migration version၊ integrity_check၊ backup/restore၊ VACUUM၊ checkpoint၊ index၊ EXPLAIN QUERY PLAN နှင့် deterministic benchmark သုံးပါ။ INSERT OR REPLACE သည် conflicting row ကို delete/reinsert လုပ်နိုင်သဖြင့် UPSERT နှင့် မတူပါ။ Monetary value ကို integer minor units သို့မဟုတ် exact decimal strategy ဖြင့် သိမ်းပါ။\n\nလေ့ကျင့်ခန်းနှင့် quiz\n1. Schema၊ foreign key၊ deterministic seed၊ CRUD query နှင့် expected result table ရေးပါ။\n2. WAL၊ busy timeout၊ transaction rollback၊ migration၊ JSON/FTS5 feature check နှင့် backup restore စမ်းသပ်ပုံရေးပါ။\n3. Python/Node/mobile integration အတွက် parameter binding၊ lifecycle၊ offline queue၊ conflict resolution နှင့် idempotency plan ပြုလုပ်ပါ။\nActual output မရှိလျှင် sample result ကို verified runtime output ဟု မဆိုပါနှင့်။\n\nAcademy limitation\nဤစာမျက်နှာသည် frontend-only learning content ဖြစ်ပြီး real SQLite file/database၊ arbitrary SQL execution၊ native mobile dependency၊ production file၊ backup restore သို့မဟုတ် migration ကို မလုပ်ပါ။\n\nအနှစ်ချုပ်\nTransactions, WAL, and Safe SQLite Workflow ကို SQLite version-aware၊ embedded architecture၊ safe transaction၊ portable schema နှင့် offline-first production workflow အဖြစ် တည်ဆောက်နိုင်ပါပြီ။",
   "course_id": "b9dcfc91-d3a8-4614-86cf-1b1bca26b0ea",
   "course_slug": "sqlite",
   "description": "BEGIN, COMMIT, ROLLBACK, SAVEPOINT, WAL, and cleanup",
   "duration_minutes": 55,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "5f2a665c-7982-4c73-a920-7f498341204f-exercise-1",
+      "title": "Transactions, WAL, and Safe SQLite Workflow SQLite exercise 1",
+      "title_mm": "Transactions, WAL, and Safe SQLite Workflow SQLite လေ့ကျင့်ခန်း 1",
+      "instructions": "Implement exercise 1 for Transactions, WAL, and Safe SQLite Workflow with SQLite schema, query, PRAGMA/version note and safe cleanup.",
+      "instructions_mm": "Transactions, WAL, and Safe SQLite Workflow အတွက် SQLite schema၊ query၊ PRAGMA/version note နှင့် safe cleanup ပါသော လေ့ကျင့်ခန်း 1 ကို ရေးပါ။",
+      "expected_result": "A reviewable static SQLite solution with deterministic ordering and documented runtime limitations.",
+      "expected_result_mm": "Deterministic ordering၊ runtime limitation နှင့် reviewable static SQLite solution ရရမည်။"
+    },
+    {
+      "id": "5f2a665c-7982-4c73-a920-7f498341204f-exercise-2",
+      "title": "Transactions, WAL, and Safe SQLite Workflow SQLite exercise 2",
+      "title_mm": "Transactions, WAL, and Safe SQLite Workflow SQLite လေ့ကျင့်ခန်း 2",
+      "instructions": "Implement exercise 2 for Transactions, WAL, and Safe SQLite Workflow with SQLite schema, query, PRAGMA/version note and safe cleanup.",
+      "instructions_mm": "Transactions, WAL, and Safe SQLite Workflow အတွက် SQLite schema၊ query၊ PRAGMA/version note နှင့် safe cleanup ပါသော လေ့ကျင့်ခန်း 2 ကို ရေးပါ။",
+      "expected_result": "A reviewable static SQLite solution with deterministic ordering and documented runtime limitations.",
+      "expected_result_mm": "Deterministic ordering၊ runtime limitation နှင့် reviewable static SQLite solution ရရမည်။"
+    },
+    {
+      "id": "5f2a665c-7982-4c73-a920-7f498341204f-exercise-3",
+      "title": "Transactions, WAL, and Safe SQLite Workflow SQLite exercise 3",
+      "title_mm": "Transactions, WAL, and Safe SQLite Workflow SQLite လေ့ကျင့်ခန်း 3",
+      "instructions": "Implement exercise 3 for Transactions, WAL, and Safe SQLite Workflow with SQLite schema, query, PRAGMA/version note and safe cleanup.",
+      "instructions_mm": "Transactions, WAL, and Safe SQLite Workflow အတွက် SQLite schema၊ query၊ PRAGMA/version note နှင့် safe cleanup ပါသော လေ့ကျင့်ခန်း 3 ကို ရေးပါ။",
+      "expected_result": "A reviewable static SQLite solution with deterministic ordering and documented runtime limitations.",
+      "expected_result_mm": "Deterministic ordering၊ runtime limitation နှင့် reviewable static SQLite solution ရရမည်။"
+    }
+  ],
   "id": "5f2a665c-7982-4c73-a920-7f498341204f",
   "module_id": "3b69d94d-0733-4bf8-bc90-b6ba40f45fc4",
   "order_index": 8,
@@ -47,7 +75,14 @@
         ],
         "position": 1,
         "prompt": "Student SQLite query သည် ဘယ်နေရာမှာ run သင့်သနည်း?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Transactions, WAL, and Safe SQLite Workflow အတွက် မှန်ကန်ပြီး safe ဖြစ်သော SQLite practice က ဘာလဲ?",
+        "options_mm": [
+          "Version/compile options စစ်ပြီး foreign keys၊ parameter binding၊ transaction နှင့် backup test သုံးခြင်း",
+          "SQLite runtime အားလုံးတွင် extension/feature အားလုံးရှိသည်ဟု ယူဆခြင်း",
+          "INSERT OR REPLACE ကို ordinary UPDATE နှင့် တူသည်ဟု ယူဆခြင်း"
+        ],
+        "explanation_mm": "SQLite portability သည် runtime၊ compile option၊ connection setting နှင့် application safety ပေါ်မူတည်သည်။"
       },
       {
         "explanation": "Practice must use isolated SQLite memory or disposable files.",
@@ -58,7 +93,14 @@
         ],
         "position": 2,
         "prompt": "True or false: SQLite practice should use the platform PostgreSQL database.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "Transactions, WAL, and Safe SQLite Workflow အတွက် မှန်ကန်ပြီး safe ဖြစ်သော SQLite practice က ဘာလဲ?",
+        "options_mm": [
+          "Version/compile options စစ်ပြီး foreign keys၊ parameter binding၊ transaction နှင့် backup test သုံးခြင်း",
+          "SQLite runtime အားလုံးတွင် extension/feature အားလုံးရှိသည်ဟု ယူဆခြင်း",
+          "INSERT OR REPLACE ကို ordinary UPDATE နှင့် တူသည်ဟု ယူဆခြင်း"
+        ],
+        "explanation_mm": "SQLite feature၊ conflict behavior နှင့် platform runtime ကို သီးခြား verify လုပ်ရမည်။"
       },
       {
         "explanation": "Safe database work combines query and operational controls.",
@@ -70,7 +112,14 @@
         ],
         "position": 3,
         "prompt": "What protects a SQLite query boundary?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Transactions, WAL, and Safe SQLite Workflow အတွက် မှန်ကန်ပြီး safe ဖြစ်သော SQLite practice က ဘာလဲ?",
+        "options_mm": [
+          "Version/compile options စစ်ပြီး foreign keys၊ parameter binding၊ transaction နှင့် backup test သုံးခြင်း",
+          "SQLite runtime အားလုံးတွင် extension/feature အားလုံးရှိသည်ဟု ယူဆခြင်း",
+          "INSERT OR REPLACE ကို ordinary UPDATE နှင့် တူသည်ဟု ယူဆခြင်း"
+        ],
+        "explanation_mm": "SQLite feature၊ conflict behavior နှင့် platform runtime ကို သီးခြား verify လုပ်ရမည်။"
       },
       {
         "explanation": "SQLite systems need reproducible, secure, correct, and recoverable evidence.",
@@ -82,18 +131,58 @@
         ],
         "position": 4,
         "prompt": "Which evidence supports a professional SQLite workflow?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Transactions, WAL, and Safe SQLite Workflow အတွက် မှန်ကန်ပြီး safe ဖြစ်သော SQLite practice က ဘာလဲ?",
+        "options_mm": [
+          "Version/compile options စစ်ပြီး foreign keys၊ parameter binding၊ transaction နှင့် backup test သုံးခြင်း",
+          "SQLite runtime အားလုံးတွင် extension/feature အားလုံးရှိသည်ဟု ယူဆခြင်း",
+          "INSERT OR REPLACE ကို ordinary UPDATE နှင့် တူသည်ဟု ယူဆခြင်း"
+        ],
+        "explanation_mm": "SQLite feature၊ conflict behavior နှင့် platform runtime ကို သီးခြား verify လုပ်ရမည်။"
       }
     ],
-    "title": "Transactions, WAL, and Safe SQLite Workflow knowledge check"
+    "title": "Transactions, WAL, and Safe SQLite Workflow knowledge check",
+    "title_mm": "Transactions, WAL, and Safe SQLite Workflow knowledge check — မြန်မာမေးခွန်း",
+    "explanation_mm": "SQLite storage/type affinity၊ foreign keys၊ transactions၊ WAL၊ version/compile options နှင့် security ကို အတူတကွ စဉ်းစားပါ။"
   },
   "slug": "01-transactions-wal-and-safe-sqlite-workflow",
-  "syntax_reference_ids": [],
+  "syntax_reference_ids": [
+    "syntax-sqlite-1",
+    "syntax-sqlite-2",
+    "syntax-sqlite-3",
+    "syntax-sqlite-4",
+    "syntax-sqlite-5"
+  ],
   "title": "Transactions, WAL, and Safe SQLite Workflow",
   "translation": {
     "english_available": true,
     "english_length": 4102,
     "myanmar_available": true,
-    "myanmar_length": 286
-  }
+    "myanmar_length": 3012,
+    "myanmar_complete": true,
+    "translation_method": "authored-burmese-sqlite-explanation"
+  },
+  "title_mm": "Transactions, WAL, and Safe SQLite Workflow — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "SQLite transaction၊ locking၊ WAL၊ PRAGMA၊ index နှင့် performance ကို Transactions, WAL, and Safe SQLite Workflow အဖြစ် SQLite 3.x version-aware workflow ဖြင့် ရှင်းပြထားသည်။",
+  "sqlite_version": "SQLite 3.55.0 documentation snapshot; runtime version and compile options must be inspected per environment",
+  "platform_notes_mm": "SQLite CLI၊ Python၊ Node.js၊ Android၊ iOS၊ Flutter နှင့် Expo runtime များ၏ SQLite build/extension ကွာခြားမှုကို သီးခြား verify လုပ်ရမည်။",
+  "feature_compatibility_mm": "JSON/JSONB၊ FTS5၊ R-Tree၊ math functions၊ RIGHT/FULL JOIN၊ RETURNING၊ generated columns၊ STRICT နှင့် WAL ကို version/compile option အလိုက် label လုပ်ရမည်။",
+  "sample_schema_mm": "Related lessons တွင် consistent synthetic students/orders/products/events schema နှင့် deterministic seed rows သုံးပါ။",
+  "official_references": [
+    "https://www.sqlite.org/docs.html",
+    "https://www.sqlite.org/lang.html",
+    "https://www.sqlite.org/changes.html",
+    "https://www.sqlite.org/version3.html",
+    "https://www.sqlite.org/cli.html",
+    "https://www.sqlite.org/pragma.html",
+    "https://www.sqlite.org/wal.html",
+    "https://www.sqlite.org/fts5.html",
+    "https://www.sqlite.org/json1.html",
+    "https://www.sqlite.org/stricttables.html",
+    "https://www.sqlite.org/lang_returning.html",
+    "https://docs.python.org/3/library/sqlite3.html",
+    "https://developer.android.com/training/data-storage/room",
+    "https://docs.expo.dev/versions/latest/sdk/sqlite/"
+  ],
+  "prerequisites_mm": "SQL၊ command line၊ file system နှင့် programming အခြေခံများကို သိထားပါ။"
 }

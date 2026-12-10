@@ -23,12 +23,40 @@
   ],
   "content_en": "Introduction\nSELECT, Joins, and Query Results introduces reading data, relationships, aliases, and NULL behavior through safe, dialect-labelled SQLite practice.\n\nLearning objectives\n- Explain reading data, relationships, aliases, and NULL behavior and its embedded database boundary.\n- Write queries and schema changes with parameters, constraints, and verification.\n- Keep experiments isolated from platform PostgreSQL and private database files.\n\nPrerequisites\nComplete Module 1 lesson 6 first.\n\nSQLite architecture diagram\napplication -> sqlite connection -> database file/:memory: -> tables/indexes -> journal/WAL -> result\n\nDetailed theory\nSELECT reads rows, JOIN combines relations, and GROUP BY aggregates them. Use explicit columns, aliases, stable ordering, and bounded output. A LEFT JOIN preserves the left row and may produce NULL right-side fields. Parameterize user values and scope data to the authorized principal.\n\nSQLite example (sql; SQLite syntax)\nSELECT c.title, COUNT(e.user_id) AS learners\nFROM courses AS c\nLEFT JOIN enrollments AS e ON e.course_id = c.id\nGROUP BY c.id, c.title;\n\nExpected query output\nExact rows, affinity conversions, pragma values, and error wording vary by SQLite version and client. Verify schema, values, affected rows, transaction state, and integrity.\n\nStep-by-step implementation\n1. Use an isolated :memory: database or disposable local file.\n2. Inspect schema and enable required connection settings such as foreign_keys.\n3. Use parameters, explicit columns, constraints, bounded result sets, and precise predicates.\n4. Test empty, invalid, rollback, lock, and restore cases.\n5. Reset disposable state and document backup/cleanup before changing files.\n\nInteractive visualizer\nUse the SQLite playground, schema designer, query visualizer, index lab, transaction lab, ERD designer, and guided labs. They are deterministic simulations and never execute student SQL against platform PostgreSQL.\n\nCommon SQLite errors\n- Foreign keys silently not enforced because the connection pragma was not enabled.\n- Type affinity conversion differs from a server database expectation.\n- `database is locked` during concurrent writes.\n- Unsupported ALTER TABLE or dialect-specific syntax.\n- UPDATE/DELETE without a precise predicate.\n\nTroubleshooting\nCheck SQLite version, connection pragmas, file permissions, journal mode, busy timeout, schema, parameters, indexes, transaction state, and `PRAGMA integrity_check`. Reset the simulator when its state is unclear.\n\nBest practices\n- Use parameterized queries, constraints, foreign keys, strict tables where appropriate, least file permissions, WAL with a tested backup plan, migrations, bounded queries, and integrity checks.\n- Keep secrets server-side and do not replace the platform PostgreSQL source of truth with a course practice database.\n\nSecurity considerations\nThe Academy uses isolated sample data and deterministic SQLite simulations. It does not run arbitrary student SQL against platform PostgreSQL, open private files, expose credentials, or provide unrestricted server-side query execution.\n\nHands-on exercise\nWrite a course report that includes courses with zero enrollments and explain the NULL case.\n\nQuiz\nLEFT JOIN ၏ အကျိုးက ဘာလဲ?\nOptions: Preserve every row from the left table | Return only matching rows | Disable constraints\nCorrect answer: Preserve every row from the left table\nExplanation: LEFT JOIN keeps the left relation even when no right match exists.\n\nMini project\nBuild an isolated SQLite course catalog with STRICT or documented affinity choices, keys, foreign keys, a JOIN report, a transaction, integrity check, backup note, and reset plan.\n\nSummary\nYou can now reason about reading data, relationships, aliases, and NULL behavior with file, schema, query, transaction, security, and recovery boundaries in view.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nSELECT ဖတ်ပြီး JOIN က relation များကိုပေါင်းသည်။ LEFT JOIN တွင် match မရှိသောညာဘက် value သည် NULL ဖြစ်နိုင်သည်။\n",
   "content_file": "lessons/01-select-joins-and-query-results.json",
-  "content_mm": "SELECT, Joins, and Query Results\n\nSELECT ဖတ်ပြီး JOIN က relation များကိုပေါင်းသည်။ LEFT JOIN တွင် match မရှိသောညာဘက် value သည် NULL ဖြစ်နိုင်သည်။\n\nလေ့ကျင့်ခန်း\nWrite a course report that includes courses with zero enrollments and explain the NULL case.",
+  "content_mm": "SELECT, Joins, and Query Results ကို SQLite file database၊ storage class၊ schema၊ CRUD နှင့် query semantics အဖြစ် လေ့လာပါမည်။\n\nSQLite version နှင့် runtime boundary\nSQLite 3.55.0 ကို current documentation snapshot အဖြစ် မှတ်သားထားသော်လည်း learner environment တစ်ခုချင်းစီတွင် SELECT sqlite_version(), SELECT sqlite_source_id() နှင့် PRAGMA compile_options ဖြင့် version/compile feature ကို စစ်ရမည်။ Python sqlite3၊ Android၊ iOS၊ Node.js၊ Flutter နှင့် Expo SQLite သည် တူညီသော SQLite build မဖြစ်နိုင်ပါ။ JSON/JSONB၊ FTS5၊ R-Tree၊ math functions၊ RIGHT/FULL JOIN၊ RETURNING၊ generated columns နှင့် STRICT tables ကို version/compile option အလိုက် သီးခြားရေးပါ။\n\nEmbedded database architecture\nSQLite သည် server process မလိုသော library/file database ဖြစ်သည်။ Application → SQLite connection → parser/VDBE → pager/page cache → B-tree/file system ဟု ခွဲခြားပါ။ Database file၊ rollback journal၊ WAL နှင့် shared-memory file ၏ lifecycle ကို ရှင်းပြပါ။ SQLite သည် PostgreSQL/Redis ကဲ့သို့ built-in client/server replication၊ clustering သို့မဟုတ် unrestricted simultaneous writers မပေးပါ။\n\nSQL/PRAGMA example\nCREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT NOT NULL);\nSELECT id, name FROM students ORDER BY id;\n\nType၊ integrity နှင့် transaction\nSQLite storage classes သည် NULL၊ INTEGER၊ REAL၊ TEXT၊ BLOB ဖြစ်ပြီး declared type၊ affinity နှင့် STRICT table သည် မတူပါ။ Date/time တွင် native storage class မရှိသဖြင့် ISO text၊ Unix integer သို့မဟုတ် Julian real ကို consistent သုံးပါ။ PRAGMA foreign_keys = ON ကို connection တိုင်း verify လုပ်ပါ။ WAL သည် reader/writer concurrency ကောင်းစေသော်လည်း writer တစ်ခုတည်း limitation မပျောက်ပါ။ SQLITE_BUSY/LOCKED ကို timeout/retry နှင့် transaction size ဖြင့် စီမံပါ။\n\nSecurity၊ recovery နှင့် performance\nParameterized query၊ file permission၊ secure database path၊ encryption at rest/SQLCipher boundary၊ migration version၊ integrity_check၊ backup/restore၊ VACUUM၊ checkpoint၊ index၊ EXPLAIN QUERY PLAN နှင့် deterministic benchmark သုံးပါ။ INSERT OR REPLACE သည် conflicting row ကို delete/reinsert လုပ်နိုင်သဖြင့် UPSERT နှင့် မတူပါ။ Monetary value ကို integer minor units သို့မဟုတ် exact decimal strategy ဖြင့် သိမ်းပါ။\n\nလေ့ကျင့်ခန်းနှင့် quiz\n1. Schema၊ foreign key၊ deterministic seed၊ CRUD query နှင့် expected result table ရေးပါ။\n2. WAL၊ busy timeout၊ transaction rollback၊ migration၊ JSON/FTS5 feature check နှင့် backup restore စမ်းသပ်ပုံရေးပါ။\n3. Python/Node/mobile integration အတွက် parameter binding၊ lifecycle၊ offline queue၊ conflict resolution နှင့် idempotency plan ပြုလုပ်ပါ။\nActual output မရှိလျှင် sample result ကို verified runtime output ဟု မဆိုပါနှင့်။\n\nAcademy limitation\nဤစာမျက်နှာသည် frontend-only learning content ဖြစ်ပြီး real SQLite file/database၊ arbitrary SQL execution၊ native mobile dependency၊ production file၊ backup restore သို့မဟုတ် migration ကို မလုပ်ပါ။\n\nအနှစ်ချုပ်\nSELECT, Joins, and Query Results ကို SQLite version-aware၊ embedded architecture၊ safe transaction၊ portable schema နှင့် offline-first production workflow အဖြစ် တည်ဆောက်နိုင်ပါပြီ။",
   "course_id": "b9dcfc91-d3a8-4614-86cf-1b1bca26b0ea",
   "course_slug": "sqlite",
   "description": "reading data, relationships, aliases, and NULL behavior",
   "duration_minutes": 55,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "eaffc160-4c8b-4ad0-9519-62a38f4ab2a9-exercise-1",
+      "title": "SELECT, Joins, and Query Results SQLite exercise 1",
+      "title_mm": "SELECT, Joins, and Query Results SQLite လေ့ကျင့်ခန်း 1",
+      "instructions": "Implement exercise 1 for SELECT, Joins, and Query Results with SQLite schema, query, PRAGMA/version note and safe cleanup.",
+      "instructions_mm": "SELECT, Joins, and Query Results အတွက် SQLite schema၊ query၊ PRAGMA/version note နှင့် safe cleanup ပါသော လေ့ကျင့်ခန်း 1 ကို ရေးပါ။",
+      "expected_result": "A reviewable static SQLite solution with deterministic ordering and documented runtime limitations.",
+      "expected_result_mm": "Deterministic ordering၊ runtime limitation နှင့် reviewable static SQLite solution ရရမည်။"
+    },
+    {
+      "id": "eaffc160-4c8b-4ad0-9519-62a38f4ab2a9-exercise-2",
+      "title": "SELECT, Joins, and Query Results SQLite exercise 2",
+      "title_mm": "SELECT, Joins, and Query Results SQLite လေ့ကျင့်ခန်း 2",
+      "instructions": "Implement exercise 2 for SELECT, Joins, and Query Results with SQLite schema, query, PRAGMA/version note and safe cleanup.",
+      "instructions_mm": "SELECT, Joins, and Query Results အတွက် SQLite schema၊ query၊ PRAGMA/version note နှင့် safe cleanup ပါသော လေ့ကျင့်ခန်း 2 ကို ရေးပါ။",
+      "expected_result": "A reviewable static SQLite solution with deterministic ordering and documented runtime limitations.",
+      "expected_result_mm": "Deterministic ordering၊ runtime limitation နှင့် reviewable static SQLite solution ရရမည်။"
+    },
+    {
+      "id": "eaffc160-4c8b-4ad0-9519-62a38f4ab2a9-exercise-3",
+      "title": "SELECT, Joins, and Query Results SQLite exercise 3",
+      "title_mm": "SELECT, Joins, and Query Results SQLite လေ့ကျင့်ခန်း 3",
+      "instructions": "Implement exercise 3 for SELECT, Joins, and Query Results with SQLite schema, query, PRAGMA/version note and safe cleanup.",
+      "instructions_mm": "SELECT, Joins, and Query Results အတွက် SQLite schema၊ query၊ PRAGMA/version note နှင့် safe cleanup ပါသော လေ့ကျင့်ခန်း 3 ကို ရေးပါ။",
+      "expected_result": "A reviewable static SQLite solution with deterministic ordering and documented runtime limitations.",
+      "expected_result_mm": "Deterministic ordering၊ runtime limitation နှင့် reviewable static SQLite solution ရရမည်။"
+    }
+  ],
   "id": "eaffc160-4c8b-4ad0-9519-62a38f4ab2a9",
   "module_id": "3b69d94d-0733-4bf8-bc90-b6ba40f45fc4",
   "order_index": 7,
@@ -47,7 +75,14 @@
         ],
         "position": 1,
         "prompt": "LEFT JOIN ၏ အကျိုးက ဘာလဲ?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "SELECT, Joins, and Query Results အတွက် မှန်ကန်ပြီး safe ဖြစ်သော SQLite practice က ဘာလဲ?",
+        "options_mm": [
+          "Version/compile options စစ်ပြီး foreign keys၊ parameter binding၊ transaction နှင့် backup test သုံးခြင်း",
+          "SQLite runtime အားလုံးတွင် extension/feature အားလုံးရှိသည်ဟု ယူဆခြင်း",
+          "INSERT OR REPLACE ကို ordinary UPDATE နှင့် တူသည်ဟု ယူဆခြင်း"
+        ],
+        "explanation_mm": "SQLite portability သည် runtime၊ compile option၊ connection setting နှင့် application safety ပေါ်မူတည်သည်။"
       },
       {
         "explanation": "Practice must use isolated SQLite memory or disposable files.",
@@ -58,7 +93,14 @@
         ],
         "position": 2,
         "prompt": "True or false: SQLite practice should use the platform PostgreSQL database.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "SELECT, Joins, and Query Results အတွက် မှန်ကန်ပြီး safe ဖြစ်သော SQLite practice က ဘာလဲ?",
+        "options_mm": [
+          "Version/compile options စစ်ပြီး foreign keys၊ parameter binding၊ transaction နှင့် backup test သုံးခြင်း",
+          "SQLite runtime အားလုံးတွင် extension/feature အားလုံးရှိသည်ဟု ယူဆခြင်း",
+          "INSERT OR REPLACE ကို ordinary UPDATE နှင့် တူသည်ဟု ယူဆခြင်း"
+        ],
+        "explanation_mm": "SQLite feature၊ conflict behavior နှင့် platform runtime ကို သီးခြား verify လုပ်ရမည်။"
       },
       {
         "explanation": "Safe database work combines query and operational controls.",
@@ -70,7 +112,14 @@
         ],
         "position": 3,
         "prompt": "What protects a SQLite query boundary?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "SELECT, Joins, and Query Results အတွက် မှန်ကန်ပြီး safe ဖြစ်သော SQLite practice က ဘာလဲ?",
+        "options_mm": [
+          "Version/compile options စစ်ပြီး foreign keys၊ parameter binding၊ transaction နှင့် backup test သုံးခြင်း",
+          "SQLite runtime အားလုံးတွင် extension/feature အားလုံးရှိသည်ဟု ယူဆခြင်း",
+          "INSERT OR REPLACE ကို ordinary UPDATE နှင့် တူသည်ဟု ယူဆခြင်း"
+        ],
+        "explanation_mm": "SQLite feature၊ conflict behavior နှင့် platform runtime ကို သီးခြား verify လုပ်ရမည်။"
       },
       {
         "explanation": "SQLite systems need reproducible, secure, correct, and recoverable evidence.",
@@ -82,18 +131,58 @@
         ],
         "position": 4,
         "prompt": "Which evidence supports a professional SQLite workflow?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "SELECT, Joins, and Query Results အတွက် မှန်ကန်ပြီး safe ဖြစ်သော SQLite practice က ဘာလဲ?",
+        "options_mm": [
+          "Version/compile options စစ်ပြီး foreign keys၊ parameter binding၊ transaction နှင့် backup test သုံးခြင်း",
+          "SQLite runtime အားလုံးတွင် extension/feature အားလုံးရှိသည်ဟု ယူဆခြင်း",
+          "INSERT OR REPLACE ကို ordinary UPDATE နှင့် တူသည်ဟု ယူဆခြင်း"
+        ],
+        "explanation_mm": "SQLite feature၊ conflict behavior နှင့် platform runtime ကို သီးခြား verify လုပ်ရမည်။"
       }
     ],
-    "title": "SELECT, Joins, and Query Results knowledge check"
+    "title": "SELECT, Joins, and Query Results knowledge check",
+    "title_mm": "SELECT, Joins, and Query Results knowledge check — မြန်မာမေးခွန်း",
+    "explanation_mm": "SQLite storage/type affinity၊ foreign keys၊ transactions၊ WAL၊ version/compile options နှင့် security ကို အတူတကွ စဉ်းစားပါ။"
   },
   "slug": "01-select-joins-and-query-results",
-  "syntax_reference_ids": [],
+  "syntax_reference_ids": [
+    "syntax-sqlite-1",
+    "syntax-sqlite-2",
+    "syntax-sqlite-3",
+    "syntax-sqlite-4",
+    "syntax-sqlite-5"
+  ],
   "title": "SELECT, Joins, and Query Results",
   "translation": {
     "english_available": true,
     "english_length": 4016,
     "myanmar_available": true,
-    "myanmar_length": 252
-  }
+    "myanmar_length": 3026,
+    "myanmar_complete": true,
+    "translation_method": "authored-burmese-sqlite-explanation"
+  },
+  "title_mm": "SELECT, Joins, and Query Results — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "SQLite file database၊ storage class၊ schema၊ CRUD နှင့် query semantics ကို SELECT, Joins, and Query Results အဖြစ် SQLite 3.x version-aware workflow ဖြင့် ရှင်းပြထားသည်။",
+  "sqlite_version": "SQLite 3.55.0 documentation snapshot; runtime version and compile options must be inspected per environment",
+  "platform_notes_mm": "SQLite CLI၊ Python၊ Node.js၊ Android၊ iOS၊ Flutter နှင့် Expo runtime များ၏ SQLite build/extension ကွာခြားမှုကို သီးခြား verify လုပ်ရမည်။",
+  "feature_compatibility_mm": "JSON/JSONB၊ FTS5၊ R-Tree၊ math functions၊ RIGHT/FULL JOIN၊ RETURNING၊ generated columns၊ STRICT နှင့် WAL ကို version/compile option အလိုက် label လုပ်ရမည်။",
+  "sample_schema_mm": "Related lessons တွင် consistent synthetic students/orders/products/events schema နှင့် deterministic seed rows သုံးပါ။",
+  "official_references": [
+    "https://www.sqlite.org/docs.html",
+    "https://www.sqlite.org/lang.html",
+    "https://www.sqlite.org/changes.html",
+    "https://www.sqlite.org/version3.html",
+    "https://www.sqlite.org/cli.html",
+    "https://www.sqlite.org/pragma.html",
+    "https://www.sqlite.org/wal.html",
+    "https://www.sqlite.org/fts5.html",
+    "https://www.sqlite.org/json1.html",
+    "https://www.sqlite.org/stricttables.html",
+    "https://www.sqlite.org/lang_returning.html",
+    "https://docs.python.org/3/library/sqlite3.html",
+    "https://developer.android.com/training/data-storage/room",
+    "https://docs.expo.dev/versions/latest/sdk/sqlite/"
+  ],
+  "prerequisites_mm": "SQL၊ command line၊ file system နှင့် programming အခြေခံများကို သိထားပါ။"
 }
