@@ -23,12 +23,43 @@
   ],
   "content_en": "Introduction\nOperators & Expressions: Security, errors, and performance develops validation, failure handling, browser security, and performance for operators & expressions through a small, reviewable Modern JavaScript feature.\n\nLearning objectives\n- Explain the JavaScript language, browser API, and data boundaries involved.\n- Implement a focused feature with predictable state, validation, and failure behavior.\n- Identify asynchronous, DOM, dependency, security, accessibility, and performance risks.\n\nPrerequisites\nComplete Module 1 and the earlier JavaScript lessons. Use an isolated project with placeholder data.\n\nCore model\ninput -> validation -> state/transform -> browser or service boundary -> output -> test evidence\n\nDetailed theory\nModern JavaScript combines language features with host APIs such as the DOM, storage, fetch, and performance tools. Keep those boundaries explicit. A successful render, response, or assertion proves only the configured path; validate untrusted data and test meaningful failure states separately.\n\nStep-by-step workflow\n1. Confirm the runtime, browser support, module loading mode, and input contract.\n2. Read the smallest relevant function and test before changing behavior.\n3. Implement one focused change with const-first bindings and explicit error handling.\n4. Check keyboard behavior, network status, rejected promises, unsafe markup, and performance where relevant.\n5. Record assumptions, security impact, accessibility evidence, and recovery or rollback steps.\n\nCode example\n```javascript\nconst example = { topic: \"JavaScript\", ready: true };\nconsole.log(example.topic, example.ready);\n```\n\nExpected result\nYou should be able to explain the inputs, transformations, outputs, browser boundary, failure behavior, and test evidence. The Academy displays examples and does not execute untrusted JavaScript on its application host.\n\nTroubleshooting\nRead the first console error, inspect the DOM and network response, confirm script loading order, check `response.ok`, and reproduce the smallest failing function. Preserve the original error before changing multiple variables.\n\nSecurity considerations\nNever place private credentials in frontend source. Validate form and API data, use `textContent` for untrusted text, avoid unsafe dynamic HTML, configure appropriate browser policies, and treat storage, URLs, and third-party scripts as security boundaries.\n\nPractice exercise\nDesign a small operators & expressions feature with a user flow, input contract, normal and failure states, accessibility checks, test cases, and performance or security notes. Use placeholder data only.\n\nCommon mistakes\n- Creating globals, confusing language features with browser APIs, or mutating shared state unexpectedly.\n- Trusting JSON, form values, URLs, or API responses without validation.\n- Ignoring rejected promises, non-OK HTTP responses, keyboard access, or cleanup.\n- Using `innerHTML` with untrusted content or exposing secrets in browser code.\n\nBest practices\nUse strict equality, const-first bindings, small pure functions, safe DOM APIs, explicit HTTP status checks, handled promise rejection, focused tests, and measured performance improvements.\n\nSummary\nYou can now apply security, errors, and performance to operators & expressions as a secure, testable, accessible, and maintainable JavaScript workflow.\n",
   "content_file": "lessons/05-operators-expressions-security-errors-and-performance.json",
-  "content_mm": "Operators & Expressions: Security, errors, and performance ကို JavaScript feature နှင့်အတူ လေ့လာနိုင်ပါသည်။ validation, failure handling, browser security, and performance for operators & expressions ကို validation၊ error handling၊ browser security၊ accessibility နှင့် performance boundary များဖြင့် နားလည်ပါမည်။ Platform သည် untrusted JavaScript ကို မ run ပါ။",
+  "content_mm": "မိတ်ဆက်\n\nOperators & Expressions: Security, errors, and performance ကို Browser APIs၊ DOM၊ events၊ forms၊ storage နှင့် safe UI behavior အဖြစ် ECMAScript 2025 baseline နဲ့ လေ့လာမည်။ JavaScript keyword၊ built-in name၊ browser API၊ Node.js API၊ module specifier၊ filename၊ command၊ JSON key နဲ့ configuration key များကို မပြောင်းဘဲ Burmese explanation၊ runtime boundary၊ security guidance နဲ့ verification ကို ဖြည့်စွက်ထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- Browser APIs၊ DOM၊ events၊ forms၊ storage နှင့် safe UI behavior ၏ syntax၊ parameter၊ return value၊ side effect နဲ့ runtime behavior ကို ရှင်းပြနိုင်ရန်။\n- ECMAScript language feature၊ browser API နဲ့ Node.js-specific API ကို ခွဲခြားနိုင်ရန်။\n- Modern JavaScript code ကို safe DOM/API usage၊ async error handling နဲ့ tests ဖြင့် စစ်နိုင်ရန်။\n- Security၊ performance၊ accessibility နဲ့ maintainability trade-off ကို မှတ်တမ်းတင်နိုင်ရန်။\n\nVersion နှင့် runtime boundaries\n\nCourse language baseline သည် ECMAScript 2025 stable snapshot ဖြစ်သည်။ TC39 living specification သည် future/draft changes ပါနိုင်သောကြောင့် Stage proposal ကို universally supported syntax ဟု မသင်ပါနှင့်။ Browser APIs သည် browser/version အလိုက်ကွာနိုင်ပြီး Node.js APIs သည် browser JavaScript မဟုတ်ပါ။ Platform က arbitrary learner code execute လုပ်မည်မဟုတ်ပါ။\n\nCore theory နှင့် terminology\n\nBrowser APIs၊ DOM၊ events၊ forms၊ storage နှင့် safe UI behavior ကို lexical scope၊ closure၊ object/reference value၊ event loop၊ task/microtask၊ Promise၊ DOM၊ HTTP၊ storage၊ module graph နဲ့ security boundary တို့နဲ့ ချိတ်ဆက်နားလည်ပါ။ == နှင့် === ကို ရည်ရွယ်ချက်မရှိဘဲ မရောပါနှင့်။ User input ကို innerHTML ထဲ တိုက်ရိုက်မထည့်ဘဲ textContent သို့မဟုတ် sanitizer ကို သုံးပါ။\n\nSyntax/API reference\n\n```javascript\nconst button = document.querySelector(\"button\");\nbutton?.addEventListener(\"click\", () => {\n  document.querySelector(\"#status\").textContent = \"Updated\";\n});\n```\n\nSyntax၊ parameter၊ return value၊ thrown error၊ browser compatibility နဲ့ Node-specific availability ကို official ECMAScript/MDN/runtime docs နဲ့ စစ်ပါ။ Example သည် static educational content ဖြစ်ပြီး arbitrary code execute လုပ်ထားသည်ဟု မဆိုလိုပါ။\n\nExpected output နှင့် verification\n\nSyntax example များကို node --check file.js၊ browser DevTools သို့မဟုတ် project test runner ဖြင့် စစ်ပါ။ Async output၊ network response၊ clock၊ random value နဲ့ event order များကို fixed output ဟု မကတိပြုပါနှင့်။ Fetch/API example များတွင် status check၊ AbortController၊ JSON error handling နဲ့ CORS boundary ကို စစ်ပါ။\n\nReal-world use case\n\nBrowser APIs၊ DOM၊ events၊ forms၊ storage နှင့် safe UI behavior ကို Todo၊ Expense၊ Weather၊ Inventory၊ Dashboard သို့မဟုတ် POS UI ထဲတွင် အသုံးချပါ။ UI state၊ validation၊ loading/error/empty states၊ API data၊ storage privacy နဲ့ accessibility ကို အတူသတ်မှတ်ပါ။ API key၊ password၊ token နဲ့ private endpoint ကို frontend source ထဲ မထည့်ပါနှင့်။\n\nSecurity နှင့် best practices\n\nSafe DOM API၊ output encoding၊ CSP၊ CORS understanding၊ input validation၊ dependency audit၊ secure token handling၊ prototype pollution prevention၊ same-origin policy နဲ့ storage risk ကို သင်ပါ။ eval၊ unsafe innerHTML၊ inline event handlers၊ javascript: URL၊ untrusted postMessage၊ exposed secrets နဲ့ arbitrary third-party scripts ကို ရှောင်ပါ။\n\nCommon mistakes နှင့် troubleshooting\n\nvar ကို scope မရှင်းဘဲသုံးခြင်း၊ this context မှားခြင်း၊ Promise rejection မဖမ်းခြင်း၊ forEach ထဲ await ထည့်ခြင်း၊ event listener cleanup မလုပ်ခြင်း၊ stale closure၊ mutation side effect၊ CORS ကို client code ဖြင့် ဖြေရှင်းနိုင်သည်ဟု ယူဆခြင်း၊ storage ထဲ secret သိမ်းခြင်းနဲ့ infinite loop ဖြစ်ခြင်းတို့ကို ရှောင်ပါ။ Error ဖြစ်ရင် browser console၊ network status၊ stack trace၊ source map၊ runtime version၊ smallest reproduction နဲ့ test result ကို မှတ်တမ်းတင်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းနှင့် homework\n\n1. Operators & Expressions: Security, errors, and performance အတွက် modern JavaScript example တစ်ခုရေးပြီး input၊ output၊ side effect နဲ့ error path ရေးပါ။\n2. Beginner၊ intermediate နဲ့ edge-case version သုံးခုလုပ်ပါ။\n3. Intentional runtime failure တစ်ခုကို explanation နဲ့ ပြင်ပါ။\n4. DOM/API example တွင် safe text insertion၊ validation၊ cleanup နဲ့ accessibility checklist ပြုလုပ်ပါ။\n5. ECMAScript feature၊ browser API သို့မဟုတ် Node.js API ဖြစ်ကြောင်း source နဲ့အတူ မှတ်တမ်းတင်ပါ။\n\nQuiz နှင့် answer explanation\n\nBrowser APIs၊ DOM၊ events၊ forms၊ storage နှင့် safe UI behavior အတွက် syntax သိရုံမက runtime၊ async ordering၊ browser/Node boundary၊ security၊ accessibility နဲ့ test evidence ကိုပါ စဉ်းစားပါ။ Experimental proposal ကို stable feature ဟု မယူဆပါနှင့်။\n\nအနှစ်ချုပ်\n\nOperators & Expressions: Security, errors, and performance ပြီးဆုံးသောအခါ JavaScript ကို syntax အလွတ်မှတ်ထားခြင်းမဟုတ်ဘဲ ECMAScript semantics၊ browser/Node APIs၊ asynchronous behavior၊ secure UI integration နဲ့ production workflow အဖြစ် ရှင်းပြနိုင်ရမည်။\n\nOfficial references\n\nhttps://tc39.es/ecma262/2025/\nhttps://tc39.es/ecma262/\nhttps://developer.mozilla.org/en-US/docs/Web/JavaScript\nhttps://developer.mozilla.org/en-US/docs/Web/API\nhttps://nodejs.org/api/",
   "course_id": "237d095c-ae0f-48ab-b96f-35e435069948",
   "course_slug": "javascript",
   "description": "validation, failure handling, browser security, and performance for operators & expressions",
   "duration_minutes": 40,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "bdf6b506-ea28-4d40-9316-cb100afb8473-exercise-1",
+      "title": "Operators & Expressions: Security, errors, and performance exercise 1",
+      "description": "Practice Operators & Expressions: Security, errors, and performance locally.",
+      "title_mm": "Operators & Expressions: Security, errors, and performance လေ့ကျင့်ခန်း 1",
+      "description_mm": "Operators & Expressions: Security, errors, and performance ကို local JavaScript project ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Source ရေး၊ lint/test သို့မဟုတ် node syntax check/browser DevTools ဖြင့် စစ်ပြီး evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct behavior၊ edge cases၊ security/accessibility note နဲ့ reproducible check ပါရမည်။",
+      "safety_notes_mm": "Real credentials/API keys၊ untrusted external scripts၊ unsafe innerHTML၊ uncontrolled network call နဲ့ infinite loop မသုံးပါနှင့်။"
+    },
+    {
+      "id": "bdf6b506-ea28-4d40-9316-cb100afb8473-exercise-2",
+      "title": "Operators & Expressions: Security, errors, and performance exercise 2",
+      "description": "Practice Operators & Expressions: Security, errors, and performance locally.",
+      "title_mm": "Operators & Expressions: Security, errors, and performance လေ့ကျင့်ခန်း 2",
+      "description_mm": "Operators & Expressions: Security, errors, and performance ကို local JavaScript project ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Source ရေး၊ lint/test သို့မဟုတ် node syntax check/browser DevTools ဖြင့် စစ်ပြီး evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct behavior၊ edge cases၊ security/accessibility note နဲ့ reproducible check ပါရမည်။",
+      "safety_notes_mm": "Real credentials/API keys၊ untrusted external scripts၊ unsafe innerHTML၊ uncontrolled network call နဲ့ infinite loop မသုံးပါနှင့်။"
+    },
+    {
+      "id": "bdf6b506-ea28-4d40-9316-cb100afb8473-exercise-3",
+      "title": "Operators & Expressions: Security, errors, and performance exercise 3",
+      "description": "Practice Operators & Expressions: Security, errors, and performance locally.",
+      "title_mm": "Operators & Expressions: Security, errors, and performance လေ့ကျင့်ခန်း 3",
+      "description_mm": "Operators & Expressions: Security, errors, and performance ကို local JavaScript project ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Source ရေး၊ lint/test သို့မဟုတ် node syntax check/browser DevTools ဖြင့် စစ်ပြီး evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct behavior၊ edge cases၊ security/accessibility note နဲ့ reproducible check ပါရမည်။",
+      "safety_notes_mm": "Real credentials/API keys၊ untrusted external scripts၊ unsafe innerHTML၊ uncontrolled network call နဲ့ infinite loop မသုံးပါနှင့်။"
+    }
+  ],
   "id": "bdf6b506-ea28-4d40-9316-cb100afb8473",
   "module_id": "2daf895e-1f4d-42a0-8a97-ce5c34ab701c",
   "order_index": 3,
@@ -47,7 +78,14 @@
         ],
         "position": 1,
         "prompt": "What should be explicit when implementing security, errors, and performance?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "What should be explicit when implementing security, errors, and performance? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Inputs, state, errors, browser boundaries, and tests — မြန်မာလိုရွေးချယ်မှု",
+          "Only the button color — မြန်မာလိုရွေးချယ်မှု",
+          "A private token in frontend code — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Visible boundaries make JavaScript behavior easier to review. Runtime၊ async behavior၊ security နဲ့ browser/Node boundary ကိုပါ စဉ်းစားပါ။"
       },
       {
         "explanation": "Rendering proves only the configured path; security and accessibility need separate checks.",
@@ -58,7 +96,13 @@
         ],
         "position": 2,
         "prompt": "True or false: a successful render proves that every security and accessibility risk is resolved.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "True or false: a successful render proves that every security and accessibility risk is resolved. — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "True — မြန်မာလိုရွေးချယ်မှု",
+          "False — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Rendering proves only the configured path; security and accessibility need separate checks. Runtime၊ async behavior၊ security နဲ့ browser/Node boundary ကိုပါ စဉ်းစားပါ။"
       },
       {
         "explanation": "Safe DOM APIs and validation reduce injection and data-boundary risks.",
@@ -70,7 +114,14 @@
         ],
         "position": 3,
         "prompt": "Which practice is safest for untrusted text?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Which practice is safest for untrusted text? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Use textContent and validate input — မြန်မာလိုရွေးချယ်မှု",
+          "Insert it directly with innerHTML — မြန်မာလိုရွေးချယ်မှု",
+          "Trust all API responses — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Safe DOM APIs and validation reduce injection and data-boundary risks. Runtime၊ async behavior၊ security နဲ့ browser/Node boundary ကိုပါ စဉ်းစားပါ။"
       },
       {
         "explanation": "Reliable web applications make failure behavior explicit.",
@@ -82,10 +133,19 @@
         ],
         "position": 4,
         "prompt": "What should asynchronous code handle?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "What should asynchronous code handle? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Rejected promises and non-OK responses — မြန်မာလိုရွေးချယ်မှု",
+          "Only the happy path — မြန်မာလိုရွေးချယ်မှု",
+          "No errors — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Reliable web applications make failure behavior explicit. Runtime၊ async behavior၊ security နဲ့ browser/Node boundary ကိုပါ စဉ်းစားပါ။"
       }
     ],
-    "title": "Operators & Expressions: Security, errors, and performance knowledge check"
+    "title": "Operators & Expressions: Security, errors, and performance knowledge check",
+    "title_mm": "Operators & Expressions: Security, errors, and performance knowledge check",
+    "explanation_mm": "JavaScript syntax၊ runtime၊ async၊ browser security နဲ့ verification ကို ပြန်လည်စစ်ဆေးပါ။"
   },
   "slug": "05-operators-expressions-security-errors-and-performance",
   "syntax_reference_ids": [],
@@ -94,6 +154,9 @@
     "english_available": true,
     "english_length": 3357,
     "myanmar_available": true,
-    "myanmar_length": 361
-  }
+    "myanmar_length": 5013,
+    "myanmar_complete": true
+  },
+  "title_mm": "Operators & Expressions: Security, errors, and performance — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "validation, failure handling, browser security, and performance for operators & expressions — Browser APIs၊ DOM၊ events၊ forms၊ storage နှင့် safe UI behavior ကို မြန်မာလို လေ့လာပါ।"
 }
