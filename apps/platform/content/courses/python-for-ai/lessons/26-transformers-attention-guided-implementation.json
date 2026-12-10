@@ -23,18 +23,46 @@
   ],
   "content_en": "# Transformers & Attention: Guided implementation\n\n## Introduction\nThis lesson develops a reproducible Python AI implementation with validation for transformers & attention within a reproducible and responsible AI workflow.\n\n## Learning objectives\n- Explain the data, model, evaluation, safety, or service boundary involved.\n- Build a small typed or deterministic example with explicit assumptions.\n- Evaluate quality, privacy, resource use, limitations, and rollback evidence.\n\n## Prerequisites\nComplete Module 1 and earlier Python AI lessons. Use synthetic or approved data, a pinned environment, and a local or isolated lab.\n\n## Detailed theory\nA reproducible python ai implementation with validation for is reliable only when the problem, dataset contract, intended use, feature/label or prompt boundary, metric, uncertainty, privacy, and deployment owner are explicit. A library call or high score does not prove generalization, fairness, safety, or production readiness. Keep data preparation separate from evaluation and protect model artifacts and credentials.\n\n## Python AI example\n```python\ntokens = ['safe', 'synthetic', 'prompt']\nprint({'token_count': len(tokens), 'source': 'demo'})\n```\n\n## Step-by-step workflow\n1. Define the measurable task, intended use, and prohibited or high-risk use.\n2. Record data provenance, license, privacy status, schema, split, and random seed.\n3. Implement the smallest deterministic baseline with input and output validation.\n4. Evaluate with task-appropriate metrics, error analysis, subgroup context, and uncertainty.\n5. Document artifact version, dependencies, latency/resource budget, monitoring, human review, and rollback.\n\n## Expected result\nThe example should return a small inspectable result related to a reproducible Python AI implementation with validation for transformers & attention. Verify shapes, types, counts, status, metrics, and assumptions instead of copying an unexplained number.\n\n## Common mistakes\n- Leakage from future information, prompt context, or preprocessing fitted on test data.\n- Reporting one metric without a baseline, error cost, subgroup analysis, or limitations.\n- Loading private data or untrusted model files without authorization or verification.\n- Deploying an AI response without validation, rate limits, human escalation, and rollback.\n\n## Safety, performance, and MLOps\nUse pinned dependencies, checksums, model cards, dataset cards, secret managers, access controls, redacted logs, rate limits, timeouts, drift and quality monitoring, evaluation gates, human review, and rollback triggers. Measure latency, memory, cost, and error rates with representative synthetic workloads.\n\n## Practical exercise\nDesign an isolated transformers & attention experiment with a dataset or prompt contract, expected result, evaluation metric, privacy control, resource budget, human review point, and rollback plan.\n\n## Mini project\nBuild a small AI feature with reproducible preprocessing, a baseline model or deterministic service, evaluation report, FastAPI boundary, tests, model/data documentation, monitoring, and safe deployment notes.\n\n## Summary\nYou can now apply a reproducible Python AI implementation with validation for transformers & attention with explicit data, evaluation, safety, service, and lifecycle boundaries.\n",
   "content_file": "lessons/26-transformers-attention-guided-implementation.json",
-  "content_mm": "Transformers & Attention: Guided implementation\n\nဤသင်ခန်းစာတွင် Transformers & Attention အတွက် a reproducible Python AI implementation with validation for ကို reproducible နှင့် responsible AI workflow ဖြင့် လေ့လာမည်။ Dataset/prompt contract၊ provenance၊ metric၊ privacy၊ human review၊ monitoring နှင့် rollback ကို ရှင်းလင်းစွာ သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nSynthetic သို့မဟုတ် ခွင့်ပြုထားသော data ဖြင့် experiment တစ်ခုရေးပြီး expected result၊ evaluation၊ safety control၊ resource budget နှင့် rollback plan ထည့်ပါ။\n\nAcademy သည် arbitrary Python သို့မဟုတ် untrusted model artifact ကို execute/load မလုပ်ပါ။",
+  "content_mm": "Transformers & Attention: Guided implementation ကို deep learning၊ tensors၊ neural networks၊ vision၊ NLP နှင့် transformers အဖြစ် လေ့လာပါမည်။\n\nVersion နှင့် ရည်ရွယ်ချက်\nPython 3.14 primary baseline ဖြစ်ပြီး NumPy၊ pandas၊ scikit-learn၊ PyTorch၊ TensorFlow၊ Transformers၊ FastAPI နှင့် MLOps tool version များကို lockfile/official docs ဖြင့် verify ရမည်။ Local/open-source နှင့် optional paid API ကို သီးခြားခွဲပါ။ Core course သည် paid subscription မလိုပါ။\n\nData နှင့် mathematics\nDataset → split → preprocessing → feature/model → validation → evaluation → deployment pipeline ခွဲပါ။ Leakage မဖြစ်စေပါနှင့်။ Vector၊ matrix၊ tensor၊ gradient၊ probability၊ cosine similarity နှင့် loss ကို variable/assumption ဖြင့် ရှင်းပြပါ။\n\nCode example\nfrom dataclasses import dataclass\n@dataclass\nclass Prediction:\n    label: str\n    score: float\nImports၊ dependencies၊ shape/output၊ seed နှင့် CPU/GPU assumption ကို မှတ်တမ်းတင်ပါ။ Accuracy၊ latency၊ cost သို့မဟုတ် benchmark ကို run မထားလျှင် claim မလုပ်ပါနှင့်။\n\nAI safety\nAPI keys ကို server-side secret manager မှာသာထားပါ။ Personal data ကို minimize/anonymize လုပ်ပါ။ Prompt injection၊ data poisoning၊ unsafe tool calling၊ unauthorized retrieval၊ untrusted document နှင့် insecure deserialization ကို ကာကွယ်ပါ။ Tool permission၊ human approval၊ source attribution၊ output validation၊ rate limit၊ audit log နှင့် tenant isolation သုံးပါ။\n\nEvaluation နှင့် MLOps\nBaseline၊ validation set၊ regression set၊ precision/recall/F1၊ MAE/RMSE/R2၊ hallucination၊ retrieval quality၊ drift၊ throughput၊ p95 latency နှင့် cost ကို reproducible environment ဖြင့် မှတ်တမ်းတင်ပါ။ Model/dataset version၊ registry၊ rollback နှင့် monitoring ထည့်ပါ။ Fabricated score မလုပ်ပါနှင့်။\n\nလေ့ကျင့်ခန်းနှင့် homework\n1. Synthetic dataset ဖြင့် preprocessing၊ split၊ baseline၊ metric နှင့် error analysis ရေးပါ။\n2. Invalid input၊ safety refusal၊ source citation နှင့် regression test ထည့်ပါ။\n3. CPU/GPU assumption၊ privacy/cost limitation၊ monitoring alert နှင့် rollback plan ရေးပါ။\nHomework အနေဖြင့် architecture၊ data/model card၊ tests နှင့် Burmese summary တင်ပြပါ။\nCommon errors များမှာ leakage၊ wrong shape၊ non-reproducible seed၊ overfitting၊ prompt injection၊ secret leakage၊ unbounded cost၊ unsafe tool permission နှင့် unsupported API ဖြစ်သည်။\n\nအနှစ်ချုပ်\nTransformers & Attention: Guided implementation ကို Python 3.14 AI system အဖြစ် reproducible၊ measurable၊ secure၊ privacy-aware နှင့် production-aware boundary ဖြင့် တည်ဆောက်နိုင်ပါပြီ။",
   "course_id": "49719af9-d8d6-4dbc-afbf-eafcc6b3a762",
   "course_slug": "python-for-ai",
   "description": "a reproducible Python AI implementation with validation for transformers & attention",
   "duration_minutes": 55,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "e6c0358f-87f1-4dc2-8772-5c7ecadad6df-exercise-1",
+      "title": "Transformers & Attention: Guided implementation AI exercise 1",
+      "title_mm": "Transformers & Attention: Guided implementation AI လေ့ကျင့်ခန်း 1",
+      "instructions": "Implement and evaluate exercise 1 for Transformers & Attention: Guided implementation with synthetic data and documented assumptions.",
+      "instructions_mm": "Synthetic data နှင့် assumptions ဖြင့် Transformers & Attention: Guided implementation AI လေ့ကျင့်ခန်း 1 ကို implement/evaluate လုပ်ပြီး privacy၊ safety နှင့် tests ရေးပါ။",
+      "expected_result": "Reproducible typed behavior with metrics and limitations; no real secret.",
+      "expected_result_mm": "Reproducible typed behavior၊ metric နှင့် limitation ရရမည်။ Real secret မပါရပါ။"
+    },
+    {
+      "id": "e6c0358f-87f1-4dc2-8772-5c7ecadad6df-exercise-2",
+      "title": "Transformers & Attention: Guided implementation AI exercise 2",
+      "title_mm": "Transformers & Attention: Guided implementation AI လေ့ကျင့်ခန်း 2",
+      "instructions": "Implement and evaluate exercise 2 for Transformers & Attention: Guided implementation with synthetic data and documented assumptions.",
+      "instructions_mm": "Synthetic data နှင့် assumptions ဖြင့် Transformers & Attention: Guided implementation AI လေ့ကျင့်ခန်း 2 ကို implement/evaluate လုပ်ပြီး privacy၊ safety နှင့် tests ရေးပါ။",
+      "expected_result": "Reproducible typed behavior with metrics and limitations; no real secret.",
+      "expected_result_mm": "Reproducible typed behavior၊ metric နှင့် limitation ရရမည်။ Real secret မပါရပါ။"
+    },
+    {
+      "id": "e6c0358f-87f1-4dc2-8772-5c7ecadad6df-exercise-3",
+      "title": "Transformers & Attention: Guided implementation AI exercise 3",
+      "title_mm": "Transformers & Attention: Guided implementation AI လေ့ကျင့်ခန်း 3",
+      "instructions": "Implement and evaluate exercise 3 for Transformers & Attention: Guided implementation with synthetic data and documented assumptions.",
+      "instructions_mm": "Synthetic data နှင့် assumptions ဖြင့် Transformers & Attention: Guided implementation AI လေ့ကျင့်ခန်း 3 ကို implement/evaluate လုပ်ပြီး privacy၊ safety နှင့် tests ရေးပါ။",
+      "expected_result": "Reproducible typed behavior with metrics and limitations; no real secret.",
+      "expected_result_mm": "Reproducible typed behavior၊ metric နှင့် limitation ရရမည်။ Real secret မပါရပါ။"
+    }
+  ],
   "id": "e6c0358f-87f1-4dc2-8772-5c7ecadad6df",
   "module_id": "08d26249-7344-45eb-bf87-524c7d56509c",
   "order_index": 2,
   "project_links": [],
   "quiz": {
-    "explanation": "Review data contracts, evaluation, reproducibility, privacy, safety, and deployment boundaries.",
+    "explanation": "Connect model/data choice to leakage, metrics, reproducibility, privacy and deployment limits.",
     "id": "552fb880-aa98-4355-bbb4-e81535dee9b1",
     "questions": [
       {
@@ -47,7 +75,14 @@
         ],
         "position": 1,
         "prompt": "What should be explicit before applying transformers & attention?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Transformers & Attention: Guided implementation အတွက် မှန်ကန်ပြီး responsible AI practice က ဘာလဲ?",
+        "options_mm": [
+          "Reproducible split၊ documented metric၊ privacy control နှင့် output validation သုံးခြင်း",
+          "Training data leakage နှင့် API key ကို notebook ထဲထည့်ခြင်း",
+          "Score တစ်ခုတည်းဖြင့် production safety claim လုပ်ခြင်း"
+        ],
+        "explanation_mm": "AI system တွင် data၊ metric၊ privacy၊ safety နှင့် limitation အားလုံးကို စစ်ရမည်။"
       },
       {
         "explanation": "Context, subgroup behavior, privacy, human review, and limitations need separate evidence.",
@@ -58,7 +93,14 @@
         ],
         "position": 2,
         "prompt": "True or false: a high evaluation score proves an AI system is safe and fair in every context.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "Transformers & Attention: Guided implementation အတွက် မှန်ကန်ပြီး responsible AI practice က ဘာလဲ?",
+        "options_mm": [
+          "Reproducible split၊ documented metric၊ privacy control နှင့် output validation သုံးခြင်း",
+          "Training data leakage နှင့် API key ကို notebook ထဲထည့်ခြင်း",
+          "Score တစ်ခုတည်းဖြင့် production safety claim လုပ်ခြင်း"
+        ],
+        "explanation_mm": "Score တစ်ခုတည်းသည် safety နှင့် reliability ကို မအာမခံပါ။"
       },
       {
         "explanation": "Reproducibility requires software, data, and experiment context.",
@@ -70,30 +112,56 @@
         ],
         "position": 3,
         "prompt": "Which practice improves reproducibility?",
-        "question_type": "multiple_choice"
-      },
-      {
-        "explanation": "AI services need normal application controls plus model-specific evaluation.",
-        "id": "46f8d167-7b0d-4261-9936-5629515d87ce",
-        "options": [
-          "Input validation, authorization, rate limits, output checks, monitoring, and rollback",
-          "Unbounded prompts and no logging",
-          "Secrets in client code"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Transformers & Attention: Guided implementation အတွက် မှန်ကန်ပြီး responsible AI practice က ဘာလဲ?",
+        "options_mm": [
+          "Reproducible split၊ documented metric၊ privacy control နှင့် output validation သုံးခြင်း",
+          "Training data leakage နှင့် API key ကို notebook ထဲထည့်ခြင်း",
+          "Score တစ်ခုတည်းဖြင့် production safety claim လုပ်ခြင်း"
         ],
-        "position": 4,
-        "prompt": "What belongs at an AI inference boundary?",
-        "question_type": "multiple_choice"
+        "explanation_mm": "Score တစ်ခုတည်းသည် safety နှင့် reliability ကို မအာမခံပါ။"
       }
     ],
-    "title": "Transformers & Attention: Guided implementation knowledge check"
+    "title": "Transformers & Attention: Guided implementation knowledge check",
+    "explanation_mm": "Model/data choice ကို leakage၊ metrics၊ reproducibility၊ privacy နှင့် deployment limit နှင့် ချိတ်ဆက်ပါ။"
   },
   "slug": "26-transformers-attention-guided-implementation",
-  "syntax_reference_ids": [],
+  "syntax_reference_ids": [
+    "syntax-python-for-ai-1",
+    "syntax-python-for-ai-2",
+    "syntax-python-for-ai-3",
+    "syntax-python-for-ai-4",
+    "syntax-python-for-ai-5"
+  ],
   "title": "Transformers & Attention: Guided implementation",
   "translation": {
     "english_available": true,
     "english_length": 3310,
     "myanmar_available": true,
-    "myanmar_length": 610
-  }
+    "myanmar_length": 2462,
+    "myanmar_complete": true,
+    "translation_method": "authored-burmese-python-ai-explanation"
+  },
+  "title_mm": "Transformers & Attention: Guided implementation — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "deep learning၊ tensors၊ neural networks၊ vision၊ NLP နှင့် transformers နှင့် ဆက်စပ်သော Transformers & Attention: Guided implementation ကို Python 3.14 AI workflow အဖြစ် ရှင်းပြထားသည်။",
+  "python_version": "Python 3.14 primary; compatible library versions declared per project",
+  "ai_metadata": {
+    "dataset": "synthetic or documented public dataset",
+    "reproducibility": "record seed, split and environment",
+    "evaluation": "state metric and limitation",
+    "privacy": "minimize and anonymize sensitive data",
+    "execution": "static content; no arbitrary code execution"
+  },
+  "prerequisites_mm": "Python၊ basic mathematics/statistics နှင့် အရင် AI module ၏ အခြေခံများကို လေ့လာထားပါ။",
+  "official_references": [
+    "https://docs.python.org/3/",
+    "https://numpy.org/doc/stable/",
+    "https://pandas.pydata.org/docs/",
+    "https://scikit-learn.org/stable/",
+    "https://pytorch.org/docs/stable/",
+    "https://huggingface.co/docs/transformers/",
+    "https://fastapi.tiangolo.com/",
+    "https://mlflow.org/docs/latest/",
+    "https://docs.docker.com/"
+  ]
 }
