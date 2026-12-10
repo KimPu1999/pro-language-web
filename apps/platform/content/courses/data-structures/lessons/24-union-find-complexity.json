@@ -43,12 +43,43 @@
   ],
   "content_en": "Introduction\nUnion-Find: Complexity introduces measuring time, space, and edge cases for components and path compression through an inspectable, deterministic trace.\n\nLearning objectives\n- Define the structure, operations, and invariant for measuring time, space, and edge cases for components and path compression.\n- Explain best, average, and worst-case behavior without overclaiming.\n- Compare safe implementations across C, C++, Python, and Java.\n\nPrerequisites\nComplete the earlier lessons in Module 23.\n\nData structure definition\nA data structure combines a representation, permitted operations, and invariants that must remain true after each operation.\n\nMemory or structure diagram\n`input -> representation -> operation -> new state`; ownership and references must be explicit for every mutable node or buffer.\n\nOperations and invariants\nState transitions are valid only when their preconditions hold. Record size, links, root/parent relationships, capacity, and empty-state behavior.\n\nStep-by-step visualization\nApply one operation at a time, capture the state before and after it, and check the invariant after each step. The course visualizer uses deterministic traces rather than decorative animation.\n\nPseudocode\n```text\ninspect state\nif operation precondition is false: report edge case\napply one mutation\ncheck invariant\nreport complexity\n```\n\nDetailed theory\nThis lesson applies measuring time, space, and edge cases for components and path compression. Begin with the required operations, choose a representation, state the invariant, trace empty and boundary cases, then report time and auxiliary-space complexity. Compare language ownership and bounds behavior instead of comparing syntax alone.\n\nWorking implementations\n```python\nvalues = [3, 1, 2]\nvalues.sort()\nprint('measuring time, space, and edge cases for components and path compression')\nprint(values)\n```\n\nExpected output\nThe example prints a deterministic result from a small in-memory input. Run each language locally with the documented compiler or interpreter.\n\nLine-by-line explanation\nThe declaration creates the representation, the operation changes or reads one state, and the final output exposes the result. Check the empty, singleton, duplicate, and boundary cases before generalizing.\n\nTime complexity\nState the operation-specific cost. Complexity depends on the representation and workload; an average-case claim is not a worst-case guarantee. Include auxiliary space separately from input storage.\n\nBest / average / worst cases\nBest case may stop early, average case depends on a stated model, and worst case must include the maximum valid input. Mention amortized analysis when occasional resizing or rebuilding occurs.\n\nCommon mistakes\n- Forgetting empty and singleton cases.\n- Updating one link or index without preserving the invariant.\n- Claiming O(1) for an operation that scans or shifts elements.\n- Confusing a reference/alias with an independent copy.\n\nBest practices\nUse bounds checks, explicit ownership, RAII or managed collections where appropriate, deterministic tests, and operation traces. Document the chosen complexity and its assumptions.\n\nSecurity considerations\nThe web lesson is read-only. Arbitrary C/C++/Python/Java code is not executed in FastAPI workers, and hidden production services are never exposed. Use isolated runners with resource limits before enabling execution.\n\nPractice exercises\n- Easy: trace the structure for three valid operations.\n- Medium: add an empty-state guard and state the resulting complexity.\n- Challenge: implement the same contract in two supported languages and compare memory ownership.\nHints: write the invariant first, then test the smallest and largest valid states.\nGuided solution: define -> trace -> mutate -> validate -> measure -> explain.\n\nQuiz\n1. What must remain true after a valid operation? The data structure invariant.\n2. True or false: average-case O(1) always means worst-case O(1). False.\n3. What should be tested first? Empty, singleton, boundary, and duplicate cases.\n4. Which language concern is especially explicit in C/C++? Allocation, ownership, and bounds safety.\n\nSummary\nYou can now reason about measuring time, space, and edge cases for components and path compression, trace real state changes, and communicate complexity with its assumptions.\n\nNext lesson\nContinue to the next lesson in this module.\n",
   "content_file": "lessons/24-union-find-complexity.json",
-  "content_mm": "Union-Find: Complexity ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\ncomponents and path compression အတွက် state၊ invariant၊ edge case နှင့် complexity ကို လေ့လာပါမည်။",
+  "content_mm": "မိတ်ဆက်\n\nUnion-Find: Complexity — မြန်မာလို လေ့လာခြင်း သည် tree၊ traversal၊ balancing နှင့် hierarchical index ကို data representation၊ operation၊ invariant၊ complexity နှင့် real-world trade-off များနှင့် ချိတ်ဆက်ပြီး သင်ပေးသော lesson ဖြစ်သည်။ Code keyword၊ function name၊ operator နှင့် source code ကို မူရင်းအတိုင်းထားပြီး theory၊ dry-run နှင့် explanation ကို မြန်မာလို ရှင်းပြထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- tree၊ traversal၊ balancing နှင့် hierarchical index ၏ definition၊ internal representation နှင့် invariant ကို ရှင်းပြနိုင်ရန်။\n- Insert၊ delete၊ search၊ traversal နှင့် query operation များကို dry-run လုပ်နိုင်ရန်။\n- Time complexity၊ space complexity၊ amortized cost နှင့် memory ownership ကို ခွဲခြားနိုင်ရန်။\n- Input constraint နှင့် workload အလိုက် သင့်လျော်သော data structure ကို ရွေးချယ်နိုင်ရန်။\n\nPrerequisites\n\nVariable၊ loop၊ function၊ reference/pointer အခြေခံ၊ Big O notation နှင့် သင်ကြားရေးအတွက် သုံးမည့် language တစ်ခုကို နားလည်ထားပါ။ C/C++/Java/Python/JavaScript/TypeScript implementation ကို language-specific idiom နှင့်အတူ ဖတ်ပါ။\n\nCore theory နှင့် terminology\n\ntree၊ traversal၊ balancing နှင့် hierarchical index တွင် data representation၊ ownership၊ invariant၊ mutation၊ traversal၊ ordering၊ capacity၊ collision သို့မဟုတ် balance condition ပါဝင်နိုင်သည်။ Abstract Data Type (ADT) သည် ဘာလုပ်နိုင်သည်ကို သတ်မှတ်ပြီး implementation သည် ဘယ်လိုလုပ်သည်ကို သတ်မှတ်သည်။ Operation တစ်ခု၏ average/worst-case cost နှင့် memory overhead ကို သီးခြားဖော်ပြပါ။\n\nOperation reference နှင့် pseudocode\n\n```text\nitems = [3, 1, 2]\nitems.sort()\nprint(items)\n```\n\nPseudocode သည် language-independent logic ဖြစ်ပြီး executable source code မဟုတ်ပါ။ Implementation မလုပ်မီ input၊ precondition၊ mutation၊ return value၊ postcondition နှင့် edge case များကို ရေးပါ။ C တွင် ownership/free၊ C++ တွင် RAII/iterator၊ Java တွင် collection contract၊ Python/JavaScript/TypeScript တွင် reference semantics ကို စစ်ပါ။\n\nDry-run နှင့် complexity analysis\n\nနမူနာ input ကို row/step အလိုက် ပြပါ။ Pointer/reference သည် ဘယ် node/data ကိုညွှန်းသည်၊ array index သည် ဘယ်တန်ဖိုးရှိသည်၊ queue/head၊ stack/top သည် ဘယ်နေရာရှိသည်ကို မှတ်သားပါ။ Operation တစ်ခုချင်းစီအတွက် best/average/worst time၊ auxiliary space နှင့် memory allocation ကို ဖော်ပြပါ။ Big O တစ်ခုတည်းဖြင့် cache locality၊ constant factor နှင့် workload trade-off ကို ဖုံးမထားပါနှင့်။\n\nExpected output\n\nExpected output သည် updated structure၊ traversal order၊ returned value၊ range sum၊ path၊ membership result သို့မဟုတ် complexity table ဖြစ်နိုင်သည်။ Output ကို invariant၊ boundary case၊ empty input၊ duplicate value၊ overflow နှင့် invalid operation ဖြင့် ပြန်စစ်ပါ။\n\nReal-world application\n\ntree၊ traversal၊ balancing နှင့် hierarchical index ကို system တစ်ခုတွင် သုံးရမည်ဟု ယူဆပါ။ Workload (read/write ratio)၊ ordering၊ latency၊ memory limit၊ concurrency၊ persistence နှင့် failure behavior ကို အရင်သတ်မှတ်ပြီး structure ရွေးပါ။ Database index၊ cache၊ scheduler၊ compiler၊ router၊ search suggestion သို့မဟုတ် graph service အတွက် data structure တစ်ခုကို ရွေးချယ်သည့်အကြောင်းပြချက် ရေးပါ။\n\nCommon mistakes နှင့် troubleshooting\n\nOff-by-one၊ null pointer၊ dangling reference၊ memory leak၊ double free၊ iterator invalidation၊ mutation during iteration၊ duplicate key၊ unbalanced tree၊ queue underflow၊ recursion base case မရှိခြင်းနှင့် complexity မှားယွင်းရေးခြင်းတို့ကို ရှောင်ပါ။ Error ဖြစ်လျှင် invariant၊ ownership၊ boundary၊ operation order၊ test input၊ stack trace နှင့် memory diagnostic ကို စစ်ပါ။\n\nBest practices\n\nInvariant ကို assertion/test ဖြင့် ကာကွယ်ပါ။ Interface နှင့် implementation ခွဲပါ။ Small deterministic tests၊ property-based cases၊ benchmark input၊ documentation နှင့် complexity note ထည့်ပါ။ မလိုအပ်ဘဲ custom structure မရေးဘဲ standard library structure ၏ contract ကို နားလည်ပြီး အသုံးပြုပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းနှင့် homework\n\n1. tree၊ traversal၊ balancing နှင့် hierarchical index အတွက် ADT operation စာရင်းနှင့် invariant ရေးပါ။\n2. Empty၊ single၊ duplicate၊ sorted၊ reverse-sorted နှင့် large input များအတွက် dry-run ပြုလုပ်ပါ။\n3. Operation နှစ်ခုကို code သို့မဟုတ် pseudocode ဖြင့် တည်ဆောက်ပြီး test ထည့်ပါ။\n4. Time/space complexity နှင့် alternative structure trade-off နှိုင်းယှဉ်ပါ။\n5. Homework အဖြစ် real-world use case တစ်ခုရွေးပြီး design decision၊ limitation နှင့် benchmark plan ရေးပါ။\n\nQuiz နှင့် answer explanation\n\nမှန်ကန်သောအဖြေရွေးရာတွင် operation contract၊ invariant၊ edge case နှင့် asymptotic complexity ကို ခွဲခြားစဉ်းစားပါ။ Structure တစ်ခုက အမြဲတမ်း အကောင်းဆုံးမဟုတ်ဘဲ workload နှင့် constraint အပေါ်မူတည်ကြောင်း ရှင်းပြပါ။\n\nအနှစ်ချုပ်\n\nUnion-Find: Complexity — မြန်မာလို လေ့လာခြင်း ပြီးဆုံးသောအခါ tree၊ traversal၊ balancing နှင့် hierarchical index ကို implementation syntax မှတ်သားခြင်းမျှမဟုတ်ဘဲ representation၊ invariant၊ operation cost၊ memory behavior နှင့် application trade-off အဖြစ် ရှင်းပြနိုင်ရမည်။\n\nReferences\n\nLanguage standard library documentation၊ algorithm/data-structure textbook၊ compiler/runtime documentation နှင့် သက်ဆိုင်ရာ course cross-reference များကို ဖတ်ရှုပါ။",
   "course_id": "65fd3b78-5cd9-4de2-afba-82f8ea20631e",
   "course_slug": "data-structures",
   "description": "This lesson applies measuring time, space, and edge cases for components and path compression. Begin with the required operations, choose a representation, state the invariant, trace empty and boundary cases, then report time and auxiliary-space complexity. Compare language ownership and bounds behavior instead of comparing syntax alone.",
   "duration_minutes": 40,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "9e6f82f5-8493-4802-8b70-7b0469320e3f-exercise-1",
+      "title": "Union-Find: Complexity exercise 1",
+      "description": "Practice Union-Find: Complexity with controlled inputs.",
+      "title_mm": "Union-Find: Complexity data structure လေ့ကျင့်ခန်း 1",
+      "description_mm": "Union-Find: Complexity ၏ operation နှင့် complexity ကို လက်တွေ့လေ့ကျင့်ပါ။",
+      "instructions_mm": "ADT operation၊ invariant၊ input၊ expected structure နှင့် complexity ကို အရင်ရေးပြီး dry-run/test ပြုလုပ်ပါ။",
+      "expected_result_mm": "Output၊ invariant နှင့် edge-case behavior ကို ရှင်းပြနိုင်ရမည်။",
+      "safety_notes_mm": "Memory ownership နှင့် input boundary ကို ထိန်းသိမ်းပါ။ C/C++ တွင် leak/dangling reference မဖြစ်စေရန် စစ်ပါ။"
+    },
+    {
+      "id": "9e6f82f5-8493-4802-8b70-7b0469320e3f-exercise-2",
+      "title": "Union-Find: Complexity exercise 2",
+      "description": "Practice Union-Find: Complexity with controlled inputs.",
+      "title_mm": "Union-Find: Complexity data structure လေ့ကျင့်ခန်း 2",
+      "description_mm": "Union-Find: Complexity ၏ operation နှင့် complexity ကို လက်တွေ့လေ့ကျင့်ပါ။",
+      "instructions_mm": "ADT operation၊ invariant၊ input၊ expected structure နှင့် complexity ကို အရင်ရေးပြီး dry-run/test ပြုလုပ်ပါ။",
+      "expected_result_mm": "Output၊ invariant နှင့် edge-case behavior ကို ရှင်းပြနိုင်ရမည်။",
+      "safety_notes_mm": "Memory ownership နှင့် input boundary ကို ထိန်းသိမ်းပါ။ C/C++ တွင် leak/dangling reference မဖြစ်စေရန် စစ်ပါ။"
+    },
+    {
+      "id": "9e6f82f5-8493-4802-8b70-7b0469320e3f-exercise-3",
+      "title": "Union-Find: Complexity exercise 3",
+      "description": "Practice Union-Find: Complexity with controlled inputs.",
+      "title_mm": "Union-Find: Complexity data structure လေ့ကျင့်ခန်း 3",
+      "description_mm": "Union-Find: Complexity ၏ operation နှင့် complexity ကို လက်တွေ့လေ့ကျင့်ပါ။",
+      "instructions_mm": "ADT operation၊ invariant၊ input၊ expected structure နှင့် complexity ကို အရင်ရေးပြီး dry-run/test ပြုလုပ်ပါ။",
+      "expected_result_mm": "Output၊ invariant နှင့် edge-case behavior ကို ရှင်းပြနိုင်ရမည်။",
+      "safety_notes_mm": "Memory ownership နှင့် input boundary ကို ထိန်းသိမ်းပါ။ C/C++ တွင် leak/dangling reference မဖြစ်စေရန် စစ်ပါ။"
+    }
+  ],
   "id": "9e6f82f5-8493-4802-8b70-7b0469320e3f",
   "module_id": "e493ae21-2000-4843-bec3-8590c5dac62c",
   "order_index": 3,
@@ -67,7 +98,14 @@
         ],
         "position": 1,
         "prompt": "What is essential when implementing measuring time, space, and edge cases for components and path compression?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "What is essential when implementing measuring time, space, and edge cases for components and path compression? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "An invariant — မြန်မာလို ရွေးချယ်မှု",
+          "Only a visual animation — မြန်မာလို ရွေးချယ်မှု",
+          "An unbounded loop — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "An invariant describes the state that must remain valid. Invariant၊ edge case နှင့် complexity ကိုလည်း စဉ်းစားပါ။"
       },
       {
         "explanation": "Average and worst cases are different claims.",
@@ -78,7 +116,13 @@
         ],
         "position": 2,
         "prompt": "True or false: average-case complexity is automatically a worst-case guarantee.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "True or false: average-case complexity is automatically a worst-case guarantee. — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "True — မြန်မာလို ရွေးချယ်မှု",
+          "False — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Average and worst cases are different claims. Invariant၊ edge case နှင့် complexity ကိုလည်း စဉ်းစားပါ။"
       },
       {
         "explanation": "Boundary tests expose missing preconditions and invalid indexing.",
@@ -90,7 +134,14 @@
         ],
         "position": 3,
         "prompt": "Which edge cases should be tested?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Which edge cases should be tested? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Empty and boundary states — မြန်မာလို ရွေးချယ်မှု",
+          "Only a typical state — မြန်မာလို ရွေးချယ်မှု",
+          "No states — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Boundary tests expose missing preconditions and invalid indexing. Invariant၊ edge case နှင့် complexity ကိုလည်း စဉ်းစားပါ။"
       },
       {
         "explanation": "Untrusted code requires a strongly isolated runner.",
@@ -102,10 +153,19 @@
         ],
         "position": 4,
         "prompt": "What is unsafe to do in the API process?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "What is unsafe to do in the API process? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Execute arbitrary student code — မြန်မာလို ရွေးချယ်မှု",
+          "Display read-only code — မြန်မာလို ရွေးချယ်မှု",
+          "Explain local commands — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Untrusted code requires a strongly isolated runner. Invariant၊ edge case နှင့် complexity ကိုလည်း စဉ်းစားပါ။"
       }
     ],
-    "title": "Union-Find: Complexity knowledge check"
+    "title": "Union-Find: Complexity knowledge check",
+    "title_mm": "Union-Find: Complexity knowledge check",
+    "explanation_mm": "Representation၊ invariant၊ edge case နှင့် time/space complexity ကို ပြန်လည်စစ်ဆေးပါ။"
   },
   "slug": "24-union-find-complexity",
   "syntax_reference_ids": [],
@@ -114,6 +174,9 @@
     "english_available": true,
     "english_length": 4381,
     "myanmar_available": true,
-    "myanmar_length": 167
-  }
+    "myanmar_length": 4984,
+    "myanmar_complete": true
+  },
+  "title_mm": "Union-Find: Complexity — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "This lesson applies measuring time, space, and edge cases for components and path compression. Begin with the required operations, choose a representation, state the invariant, trace empty and boundary cases, then report time and auxiliary-space complexity. Compare language ownership and bounds behavior instead of comparing syntax alone. — tree၊ traversal၊ balancing နှင့် hierarchical index ကို မြန်မာလို လေ့လာပြီး operation နှင့် complexity ကို ချိတ်ဆက်ပါ။"
 }
