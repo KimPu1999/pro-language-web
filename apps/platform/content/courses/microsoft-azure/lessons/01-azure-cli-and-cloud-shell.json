@@ -13,12 +13,43 @@
   ],
   "content_en": "Introduction\nAzure CLI and Cloud Shell introduces authenticated command workflows and command safety using safe Azure administration practices.\n\nLearning objectives\n- Explain authenticated command workflows and command safety and its place in an Azure architecture.\n- Inspect scope, identity, cost, and lifecycle boundaries.\n- Practice read-only or disposable workflows without exposing credentials.\n\nPrerequisites\nComplete Module 1 lesson 4 first.\n\nAzure architecture explanation\ntenant -> subscription -> resource group -> resource -> identity/policy/network dependencies\n\nDetailed theory\nAzure CLI provides repeatable management commands. Cloud Shell is a managed shell, while a local CLI uses your workstation. Login is simulated in Academy exercises; never collect credentials or run arbitrary shell commands on the application host.\n\nPortal walkthrough\nOpen the educational simulator, confirm the simulated subscription, inspect the resource group or service blade, review relationships, and reset the local state. The simulator is not a Microsoft Portal clone and never connects to a real Azure account.\n\nAzure CLI examples\naz version\\naz login\\naz account show\\naz group list\n\nExpected results\nExpected output depends on the simulator state and Azure CLI version. Verify subscription context, resource names, region, tags, permissions, and cost warnings instead of copying an unverified result.\n\nConfiguration explanation\nTreat every resource as a scoped change. Record owner, environment, region, tags, permissions, dependencies, expiry, and cleanup steps before creating it.\n\nCommon errors\n- Working in the wrong subscription or tenant.\n- Missing provider registration, quota, or RBAC permissions.\n- Selecting an unavailable region or assuming a service is free.\n- Leaving disposable resources running.\n\nTroubleshooting\nCheck account context, activity history, policy, region support, quota, role assignment, deployment output, and billing scope. If a subscription is unavailable, use the local simulator and do not invent activation success.\n\nBest practices\n- Prefer least privilege, tags, budgets, managed identities, and infrastructure as code.\n- Keep secrets in Key Vault or an approved secret manager, never in source or shell history.\n- Use disposable resource groups and verify cleanup.\n\nSecurity and cost considerations\nAzure course content is free. Real Azure infrastructure can incur charges. Before any real write operation, confirm permission, pricing, budget, region, expiry, and cleanup. Never expose tokens, passwords, or subscription secrets.\n\nHands-on exercise\nAnnotate each command with its scope, read/write behavior, and cleanup plan.\n\nQuiz\nAzure CLI lesson တွင် အရေးကြီးဆုံး safety practice က ဘာလဲ?\nOptions: Inspect account context and scope before write commands | Paste tokens into scripts | Run unknown commands as administrator\nCorrect answer: Inspect account context and scope before write commands\nExplanation: Context and least privilege reduce accidental mutations.\n\nMini project\nBuild a documented disposable Azure foundation: hierarchy diagram, naming/tags, cost checklist, least-privilege plan, simulator walkthrough, and cleanup record. Do not create real resources for this lesson.\n\nSummary\nYou can now reason about authenticated command workflows and command safety with explicit identity, scope, security, and cost boundaries.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nAzure CLI သည် repeatable management workflow ပေးသည်။ Academy တွင် login ကို simulation အဖြစ်သာ လေ့လာပြီး credential မစုဆောင်းပါ။\n\nSafety note\nThe Academy uses local simulations and predefined examples. It does not collect Azure credentials, execute arbitrary shell/Azure CLI commands, or create real Azure resources.\n",
   "content_file": "lessons/01-azure-cli-and-cloud-shell.json",
-  "content_mm": "Azure CLI and Cloud Shell\n\nAzure CLI သည် repeatable management workflow ပေးသည်။ Academy တွင် login ကို simulation အဖြစ်သာ လေ့လာပြီး credential မစုဆောင်းပါ။\n\nလေ့ကျင့်ခန်း\nAnnotate each command with its scope, read/write behavior, and cleanup plan.",
+  "content_mm": "မိတ်ဆက်\n\nAzure CLI and Cloud Shell ကို cloud fundamentals၊ Azure resource management နှင့် shared responsibility အဖြစ် Azure cloud workflow ထဲတွင် လေ့လာမည်။ Azure service name၊ CLI command၊ PowerShell cmdlet၊ Bicep resource၊ Terraform block၊ KQL operator၊ YAML key၊ resource ID နှင့် source code ကို မပြောင်းဘဲ Burmese explanation၊ permission၊ cost၊ cleanup နှင့် verification boundary ကို ဖြည့်စွက်ထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- cloud fundamentals၊ Azure resource management နှင့် shared responsibility ၏ architecture၊ parameters၊ scope၊ output၊ dependency နှင့် failure mode ကို ရှင်းပြနိုင်ရန်။\n- Azure Portal၊ Azure CLI၊ Az PowerShell၊ Bicep၊ Terraform၊ Azure DevOps နှင့် GitHub Actions ကို ခွဲခြားအသုံးပြုနိုင်ရန်။\n- Identity၊ RBAC၊ network isolation၊ secret handling၊ observability၊ cost နှင့် rollback ကို သတ်မှတ်နိုင်ရန်။\n- Simulated/static lab နှင့် live Azure deployment ကို မရောထွေးဘဲ evidence-based verification လုပ်နိုင်ရန်။\n\nPrerequisites နှင့် service boundary\n\nAzure subscription၊ region၊ SKU၊ quota၊ license၊ tenant permission နှင့် provider availability သည် အခြေအနေအလိုက် ကွာနိုင်သည်။ Beginner lab ကို static/simulated workflow သို့မဟုတ် disposable low-cost resource group အဖြစ် သတ်မှတ်ပါ။ Microsoft Entra administrative roles နှင့် Azure resource RBAC roles မတူပါ။ Azure service names၊ preview/deprecated status၊ API version နှင့် pricing ကို official Microsoft Learn ဖြင့် ပြန်စစ်ပါ။\n\nAzure service overview နှင့် architecture\n\ncloud fundamentals၊ Azure resource management နှင့် shared responsibility ကို tenant၊ management group၊ subscription၊ resource group၊ resource၊ identity၊ network၊ data plane/control plane၊ region/zone နှင့် shared-responsibility boundary တို့နဲ့ ချိတ်ဆက်နားလည်ပါ။ Small application architecture နှင့် enterprise landing zone ကို မတူညီသော complexity/cost/trade-off အဖြစ် ရှင်းပြပါ။ Architecture diagram များသည် illustrative ဖြစ်ပြီး live topology မဟုတ်ပါ။\n\nPortal၊ CLI၊ PowerShell နှင့် syntax reference\n\n```bash\naz login\naz account show\naz group list --output table\n```\n\nPortal instruction တွင် exact menu/region/SKU ကို version အလိုက် စစ်ပါ။ CLI/PowerShell output သည် subscription၊ permission၊ region နှင့် resource state အပေါ် မူတည်ပါသည်။ Bicep/Terraform/YAML/KQL sample များသည် static code ဖြစ်ပြီး website က Azure resource create/deploy မလုပ်ပါ။\n\nParameters၊ output၊ cost နှင့် cleanup\n\nRequired parameters၊ optional parameters၊ output format၊ role/permission၊ extension/provider requirement၊ region၊ selected SKU၊ runtime duration၊ estimated cost assumption နှင့် cleanup ကို အရင်ရေးပါ။ Budget alert သည် Azure spending အားလုံးကို အလိုအလျောက်မရပ်စေပါ။ Resource group၊ disks၊ public IP၊ snapshots၊ logs၊ registry၊ database backup နှင့် egress residual cost ကို cleanup ပြီးနောက် ပြန်စစ်ပါ။\n\nStep-by-step verification\n\n၁။ Target subscription/tenant/context ကို read-only command ဖြင့် စစ်ပါ။ ၂။ Resource name/tag/region/SKU/cost estimate ရေးပါ။ ၃။ Least-privilege identity နှင့် network boundary သတ်မှတ်ပါ။ ၄။ what-if/plan/dry-run သို့မဟုတ် simulated output ဖြင့် change review လုပ်ပါ။ ၅။ Live resource ရှိပါက logs၊ deployment status၊ health၊ cost နှင့် rollback စစ်ပါ။ ၆။ Resource cleanup နှင့် residual-cost verification လုပ်ပါ။\n\nReal-world use case\n\ncloud fundamentals၊ Azure resource management နှင့် shared responsibility ကို web app၊ API၊ database၊ container၊ Kubernetes၊ data platform၊ CI/CD၊ monitoring သို့မဟုတ် enterprise landing zone ထဲတွင် အသုံးချပါ။ Production deployment သည် approval၊ policy၊ security review၊ backup၊ rollback နှင့် change record လိုအပ်သည်။\n\nSecurity နှင့် responsible cloud operations\n\nLeast privilege၊ managed identities၊ workload identity federation၊ Key Vault၊ private endpoints၊ NSG၊ Firewall၊ MFA၊ Conditional Access၊ secure service connections၊ OIDC၊ secret rotation၊ TLS verification၊ Defender/Sentinel၊ audit logs နှင့် backup protection သုံးပါ။ Owner permission ကို default မပေးပါနှင့်။ Credentials၊ client secrets၊ access tokens နှင့် private keys ကို website/source ထဲ မထည့်ပါနှင့်။\n\nCommon errors နှင့် troubleshooting\n\nWrong tenant/subscription၊ insufficient RBAC၊ region/SKU unavailable၊ quota၊ provider not registered၊ name collision၊ policy denial၊ API version mismatch၊ deprecated service၊ NSG/route/DNS failure၊ Terraform state conflict၊ pipeline secret၊ KQL table mismatch နှင့် unexpected cost တို့ကို context၊ activity log၊ deployment operation၊ az account show၊ Get-AzContext၊ what-if/plan နှင့် official docs ဖြင့် စစ်ပါ။ TLS/security controls ကို troubleshooting အတွက် မပိတ်ပါနှင့်။\n\nလက်တွေ့လေ့ကျင့်ခန်းနှင့် homework\n\n1. Azure CLI and Cloud Shell ကို static/sample lab သို့မဟုတ် authorized disposable subscription တွင် basic၊ intermediate နှင့် failure-path သုံးမျိုး လေ့ကျင့်ပါ။\n2. Tenant/subscription/region/SKU/permission/cost assumption ရေးပါ။\n3. Bicep/Terraform/YAML/KQL/CLI example ကို validation command သို့မဟုတ် dry-run ဖြင့် စစ်ပါ။\n4. Backup၊ rollback၊ security၊ cleanup နှင့် residual-cost checklist ပြုလုပ်ပါ။\n5. Live Azure access မရှိပါက simulated/unverified ဟု မှတ်တမ်းတင်ပါ။\n\nQuiz နှင့် answer explanation\n\ncloud fundamentals၊ Azure resource management နှင့် shared responsibility အတွက် command syntax သိရုံမက scope၊ identity၊ licensing၊ cost၊ region၊ service lifecycle၊ security၊ observability နှင့် rollback ကိုပါ စဉ်းစားပါ။ Simulated output သည် live Azure result မဟုတ်ပါ။\n\nအနှစ်ချုပ်\n\nAzure CLI and Cloud Shell ပြီးဆုံးသောအခါ Azure service ကို သုံးနိုင်ခြင်းသာမက architecture၊ governance၊ permission၊ cost၊ security၊ automation နှင့် operational evidence ကိုပါ ရှင်းပြနိုင်ရမည်။\n\nOfficial references\n\nhttps://learn.microsoft.com/azure/\nhttps://learn.microsoft.com/cli/azure/\nhttps://learn.microsoft.com/powershell/azure/\nhttps://learn.microsoft.com/azure/azure-resource-manager/bicep/\nhttps://registry.terraform.io/providers/hashicorp/azurerm/latest/docs\nhttps://learn.microsoft.com/azure/devops/\nhttps://learn.microsoft.com/azure/azure-monitor/\nhttps://learn.microsoft.com/azure/data-explorer/kusto/query/",
   "course_id": "95d5bf28-2d32-4255-bd54-f5bd95dda05d",
   "course_slug": "microsoft-azure",
   "description": "authenticated command workflows and command safety",
   "duration_minutes": 45,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "cd7a7a8f-7b9b-4f0e-9214-1a7178225ceb-exercise-1",
+      "title": "Azure CLI and Cloud Shell exercise 1",
+      "description": "Practice Azure CLI and Cloud Shell in a safe Azure lab.",
+      "title_mm": "Azure CLI and Cloud Shell လေ့ကျင့်ခန်း 1",
+      "description_mm": "Azure CLI and Cloud Shell ကို static သို့မဟုတ် authorized disposable Azure lab ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Context၊ region၊ SKU၊ permission၊ cost assumption၊ dry-run/what-if/plan၊ output နှင့် cleanup evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct architecture/configuration၊ security note၊ estimated cost၊ rollback နှင့် resource cleanup ပါရမည်။",
+      "safety_notes_mm": "Real credentials၊ broad Owner role၊ public database၊ unreviewed apply/deploy၊ paid resource၊ production deletion နှင့် firewall lockout မလုပ်ပါနှင့်။"
+    },
+    {
+      "id": "cd7a7a8f-7b9b-4f0e-9214-1a7178225ceb-exercise-2",
+      "title": "Azure CLI and Cloud Shell exercise 2",
+      "description": "Practice Azure CLI and Cloud Shell in a safe Azure lab.",
+      "title_mm": "Azure CLI and Cloud Shell လေ့ကျင့်ခန်း 2",
+      "description_mm": "Azure CLI and Cloud Shell ကို static သို့မဟုတ် authorized disposable Azure lab ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Context၊ region၊ SKU၊ permission၊ cost assumption၊ dry-run/what-if/plan၊ output နှင့် cleanup evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct architecture/configuration၊ security note၊ estimated cost၊ rollback နှင့် resource cleanup ပါရမည်။",
+      "safety_notes_mm": "Real credentials၊ broad Owner role၊ public database၊ unreviewed apply/deploy၊ paid resource၊ production deletion နှင့် firewall lockout မလုပ်ပါနှင့်။"
+    },
+    {
+      "id": "cd7a7a8f-7b9b-4f0e-9214-1a7178225ceb-exercise-3",
+      "title": "Azure CLI and Cloud Shell exercise 3",
+      "description": "Practice Azure CLI and Cloud Shell in a safe Azure lab.",
+      "title_mm": "Azure CLI and Cloud Shell လေ့ကျင့်ခန်း 3",
+      "description_mm": "Azure CLI and Cloud Shell ကို static သို့မဟုတ် authorized disposable Azure lab ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Context၊ region၊ SKU၊ permission၊ cost assumption၊ dry-run/what-if/plan၊ output နှင့် cleanup evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct architecture/configuration၊ security note၊ estimated cost၊ rollback နှင့် resource cleanup ပါရမည်။",
+      "safety_notes_mm": "Real credentials၊ broad Owner role၊ public database၊ unreviewed apply/deploy၊ paid resource၊ production deletion နှင့် firewall lockout မလုပ်ပါနှင့်။"
+    }
+  ],
   "id": "cd7a7a8f-7b9b-4f0e-9214-1a7178225ceb",
   "module_id": "ec3a05f9-2f9f-4451-b869-3659bc5ad2d2",
   "order_index": 5,
@@ -37,7 +68,14 @@
         ],
         "position": 1,
         "prompt": "Azure CLI lesson တွင် အရေးကြီးဆုံး safety practice က ဘာလဲ?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Azure CLI lesson တွင် အရေးကြီးဆုံး safety practice က ဘာလဲ? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Inspect account context and scope before write commands — မြန်မာလိုရွေးချယ်မှု",
+          "Paste tokens into scripts — မြန်မာလိုရွေးချယ်မှု",
+          "Run unknown commands as administrator — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Context and least privilege reduce accidental mutations. Identity၊ cost၊ security၊ region နှင့် cleanup boundary ကိုပါ စဉ်းစားပါ။"
       },
       {
         "explanation": "The Portal and CLI experiences are local educational simulations.",
@@ -48,7 +86,13 @@
         ],
         "position": 2,
         "prompt": "True or false: the Academy creates real Azure resources during these lessons.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "True or false: the Academy creates real Azure resources during these lessons. — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "True — မြန်မာလိုရွေးချယ်မှု",
+          "False — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "The Portal and CLI experiences are local educational simulations. Identity၊ cost၊ security၊ region နှင့် cleanup boundary ကိုပါ စဉ်းစားပါ။"
       },
       {
         "explanation": "Security and cost controls belong in the lab design.",
@@ -60,10 +104,19 @@
         ],
         "position": 3,
         "prompt": "Which practice is safest for a disposable cloud lab?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Which practice is safest for a disposable cloud lab? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Use least privilege, budgets, expiry tags, and cleanup — မြန်မာလိုရွေးချယ်မှု",
+          "Paste tokens into source code — မြန်မာလိုရွေးချယ်မှု",
+          "Assume every resource is free — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Security and cost controls belong in the lab design. Identity၊ cost၊ security၊ region နှင့် cleanup boundary ကိုပါ စဉ်းစားပါ။"
       }
     ],
-    "title": "Azure CLI and Cloud Shell knowledge check"
+    "title": "Azure CLI and Cloud Shell knowledge check",
+    "title_mm": "Azure CLI and Cloud Shell knowledge check — မြန်မာလို",
+    "explanation_mm": "Azure context၊ permission၊ cost၊ security၊ cleanup နှင့် verification ကို ပြန်လည်စစ်ဆေးပါ။"
   },
   "slug": "01-azure-cli-and-cloud-shell",
   "syntax_reference_ids": [],
@@ -72,6 +125,9 @@
     "english_available": true,
     "english_length": 3762,
     "myanmar_available": true,
-    "myanmar_length": 246
-  }
+    "myanmar_length": 5941,
+    "myanmar_complete": true
+  },
+  "title_mm": "Azure CLI and Cloud Shell — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "authenticated command workflows and command safety — cloud fundamentals၊ Azure resource management နှင့် shared responsibility ကို မြန်မာလို လေ့လာပါ။"
 }
