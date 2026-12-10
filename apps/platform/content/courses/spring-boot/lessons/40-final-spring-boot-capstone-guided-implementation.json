@@ -8,7 +8,9 @@
       "language": "java",
       "lesson_id": "c2439c99-4094-4cb9-8e16-a1ec46c7465a",
       "position": 1,
-      "title": "Final Spring Boot Capstone: Guided implementation — java example"
+      "title": "Final Spring Boot Capstone: Guided implementation — java example",
+      "title_mm": "Final Spring Boot Capstone: Guided implementation code နမူနာ 1",
+      "description_mm": "Java/Spring source ကို import၊ annotation၊ type၊ expected behavior နှင့် verification boundary ဖြင့် စစ်ဆေးပါ။"
     },
     {
       "code": "Verify DTO/input contract, authorization, transaction, tests, dependency versions, secrets, health, metrics, and rollback evidence.",
@@ -18,17 +20,47 @@
       "language": "text",
       "lesson_id": "c2439c99-4094-4cb9-8e16-a1ec46c7465a",
       "position": 2,
-      "title": "Final Spring Boot Capstone: Guided implementation — text example"
+      "title": "Final Spring Boot Capstone: Guided implementation — text example",
+      "title_mm": "Final Spring Boot Capstone: Guided implementation code နမူနာ 2",
+      "description_mm": "Java/Spring source ကို import၊ annotation၊ type၊ expected behavior နှင့် verification boundary ဖြင့် စစ်ဆေးပါ။"
     }
   ],
   "content_en": "# Final Spring Boot Capstone: Guided implementation\n\n## Introduction\nThis lesson develops a typed, validated Spring Boot implementation for final spring boot capstone in a secure, testable Spring Boot service.\n\n## Learning objectives\n- Explain the Spring, Java, API, persistence, security, or operations boundary involved.\n- Build a typed implementation with DTOs, validation, explicit errors, and bounded work.\n- Verify authorization, tests, observability, dependency safety, and deployment evidence.\n\n## Prerequisites\nComplete Module 1 and earlier Spring Boot lessons. Use a disposable local project, supported JDK, pinned dependencies, and synthetic data.\n\n## Detailed theory\nA typed, validated spring boot implementation for is reliable only when request contracts, bean ownership, transaction boundaries, persistence identity, authorization, dependency versions, and operational ownership are explicit. Spring auto-configuration accelerates setup but does not replace validation, object authorization, secure secrets, tests, or rollback planning. Keep the platform FastAPI backend separate from student Spring applications.\n\n## Spring Boot example\n```java\npublic record CourseDto(UUID id, String title) {}\n\n@Service\nclass CourseService {\n    CourseDto find(UUID id) { return null; }\n}\n```\n\n## Step-by-step workflow\n1. Define the API or service contract, DTOs, validation, ownership, and failure cases.\n2. Use constructor injection and keep Controller-Service-Repository responsibilities explicit.\n3. Enforce authentication, object authorization, parameterized data access, transactions, and safe errors server-side.\n4. Add unit, MVC, integration, contract, security, and migration tests using disposable dependencies.\n5. Measure query, memory, latency, retry, and resource behavior before optimization.\n6. Review dependency changes, secrets, health checks, monitoring, staged rollout, and rollback before release.\n\n## Expected result\nThe example should produce an inspectable typed response, test result, query plan, event, health signal, or build result. Verify status, response shape, authorization, transaction behavior, and assumptions locally.\n\n## Common mistakes\n- Returning persistence entities directly, trusting frontend guards, or skipping DTO validation.\n- Missing transaction boundaries, N+1 queries, unbounded pagination, or non-idempotent retries.\n- Hardcoding secrets, exposing stack traces, accepting invalid tokens, or logging private data.\n- Changing schemas destructively or deploying without health, metrics, dependency, and rollback evidence.\n\n## Security, testing, and operations\nUse constructor injection, Bean Validation, least privilege, secure password hashing, server-side RBAC/object authorization, parameterized queries, additive migrations, dependency review, deterministic tests, structured logs, safe health checks, metrics/traces, secret managers, and rollback triggers.\n\n## Practical exercise\nDesign an isolated final spring boot capstone feature with a typed contract, validation, authorization matrix, test plan, migration or dependency note, observability signal, and recovery plan.\n\n## Mini project\nBuild a small Spring Boot backend feature with DTOs, Controller-Service-Repository layers, secure API behavior, persistence or messaging boundaries, tests, health checks, and a production handoff runbook.\n\n## Summary\nYou can now apply a typed, validated Spring Boot implementation for final spring boot capstone with explicit Java, Spring, data, security, testing, and operational boundaries.\n",
   "content_file": "lessons/40-final-spring-boot-capstone-guided-implementation.json",
-  "content_mm": "Final Spring Boot Capstone: Guided implementation\n\nဤသင်ခန်းစာတွင် Final Spring Boot Capstone အတွက် a typed, validated Spring Boot implementation for ကို Spring Boot ဖြင့် လေ့လာမည်။ DTO၊ validation၊ constructor injection၊ authorization၊ transaction၊ test၊ dependency၊ secret၊ observability နှင့် rollback ကို ရှင်းလင်းစွာ သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nDisposable Spring Boot project နှင့် synthetic data ဖြင့် feature တစ်ခုတည်ဆောက်ပြီး expected result၊ authorization matrix၊ test plan၊ migration/dependency note၊ monitoring signal နှင့် recovery plan ထည့်ပါ။",
+  "content_mm": "မိတ်ဆက်\n\nFinal Spring Boot Capstone: Guided implementation ကို Spring IoC၊ dependency injection၊ Java enterprise design နှင့် Spring Boot foundations အဖြစ် Spring Boot enterprise backend flow နဲ့ မြန်မာလို လေ့လာမည်။ Java identifier၊ annotation၊ package၊ API path၊ configuration key၊ SQL၊ JSON key နဲ့ code syntax ကို မပြောင်းဘဲ theory၊ version boundary၊ security guidance နဲ့ verification ကို ဖြည့်စွက်ထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- Spring IoC၊ dependency injection၊ Java enterprise design နှင့် Spring Boot foundations ၏ concept၊ lifecycle၊ API contract နဲ့ configuration ကို ရှင်းပြနိုင်ရန်။\n- Request၊ validation၊ business rule၊ persistence/integration နဲ့ response boundary ကို ခွဲခြားနိုင်ရန်။\n- Error၊ transaction၊ security၊ test၊ observability နဲ့ deployment trade-off ကို evidence ဖြင့် ဆုံးဖြတ်နိုင်ရန်။\n\nVersion နှင့် compatibility\n\nPrimary baseline သည် Spring Boot 4.0.x၊ Spring Framework 7၊ Jakarta namespace နှင့် Java 17–25 compatible toolchain ဖြစ်သည်။ Existing Spring Boot 3.x example များကို legacy/compatibility note အဖြစ်သာ ထားပြီး javax.* နှင့် jakarta.* ကို မရောပါနှင့်။ Maven/Gradle BOM နှင့် managed dependency version ကို ဦးစားပေးပါ။ Official version-specific documentation၊ release notes နှင့် security advisories ဖြင့် အမြဲ verify လုပ်ရမည်။\n\nအသေးစိတ်သီအိုရီ\n\nSpring IoC၊ dependency injection၊ Java enterprise design နှင့် Spring Boot foundations ကို request/input boundary → controller → DTO/validation → service/domain rule → repository/external client → response/observability ဟူသော flow ဖြင့် စဉ်းစားပါ။ Required dependency အတွက် constructor injection သုံးပါ။ State-changing operation တိုင်းတွင် authentication၊ authorization၊ transaction၊ idempotency၊ timeout၊ rollback နဲ့ audit boundary သတ်မှတ်ပါ။\n\nSyntax နှင့် worked code\n\n```java\n@RestController\n@RequestMapping(\"/api/items\")\nclass FinalSpringBootC1Controller {\n  private final ItemService service;\n  FinalSpringBootC1Controller(ItemService service) { this.service = service; }\n}\n```\n\nဤ code သည် static educational example ဖြစ်ပြီး platform တွင် arbitrary Java/Spring code execute ထားသည်ဟု မဆိုလိုပါ။ Compatible local project ထဲတွင် version၊ dependency၊ database၊ credentials placeholder နဲ့ tests ကို သီးခြားစစ်ပါ။\n\nExpected behavior နှင့် verification\n\nExpected behavior ကို request၊ status code၊ response body၊ database state၊ emitted event၊ log/metric နဲ့ error path အဖြစ် ရေးပါ။ `mvnw test`၊ `gradlew test`၊ MockMvc၊ Testcontainers သို့မဟုတ် isolated local runtime ဖြင့်သာ verified ဟု သတ်မှတ်ပါ။ Generated IDs၊ timestamps၊ scheduling နဲ့ distributed ordering ကို deterministic exact output ဟု မယူဆပါနှင့်။\n\nSecurity နှင့် best practices\n\nPassword ကို strong adaptive hashing ဖြင့်သိမ်းပါ။ Secrets ကို source၊ log၊ image ထဲမထည့်ပါနှင့်။ Parameterized query၊ server-side validation၊ object-level authorization၊ secure session/token handling၊ TLS certificate validation၊ CSRF/CORS policy၊ rate limit၊ SSRF/file upload boundary၊ redacted errors နဲ့ least privilege ကို သုံးပါ။ Management endpoints ကို public မဖွင့်ပါနှင့်။\n\nCommon mistakes နှင့် troubleshooting\n\nField injection၊ circular dependency ကို ဖုံးကွယ်ခြင်း၊ `ddl-auto` ကို production migration အဖြစ်ယုံခြင်း၊ Open Session in View/N+1 query မစစ်ခြင်း၊ retry ဖြင့် duplicate side effect ဖြစ်ခြင်း၊ JWT signature စစ်ရုံဖြင့် authorization ပြီးပြီထင်ခြင်း၊ `spring.profiles.active` ကို image ထဲ hardcode ခြင်း၊ blocking call ကို WebFlux ထဲထည့်ခြင်းနဲ့ unverified runtime result ကို claim လုပ်ခြင်းတို့ကို ရှောင်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းများ\n\n1. Final Spring Boot Capstone: Guided implementation အတွက် request၊ invariant၊ trust boundary နဲ့ failure mode table ရေးပါ။\n2. Constructor injection၊ DTO validation နဲ့ explicit error response ပါသော Java/Spring variation တစ်ခုရေးပါ။\n3. Security၊ transaction၊ timeout၊ retry သို့မဟုတ် idempotency control တစ်ခုထည့်ပါ။\n4. Unit/integration/negative test တစ်ခုစီအတွက် expected evidence သတ်မှတ်ပါ။\n5. Spring Boot၊ Java၊ dependency၊ database နဲ့ deployment version ကို official docs ဖြင့် verify လုပ်ပြီး မှတ်တမ်းတင်ပါ။\n\nအနှစ်ချုပ်\n\nFinal Spring Boot Capstone: Guided implementation ပြီးဆုံးသောအခါ Spring IoC၊ dependency injection၊ Java enterprise design နှင့် Spring Boot foundations ကို annotation မှတ်သားမှုတစ်ခုအဖြစ်မဟုတ်ဘဲ correctness၊ security၊ maintainability၊ performance နဲ့ production operations အားလုံးပါဝင်သော backend decision အဖြစ် ရှင်းပြနိုင်ရမည်။",
   "course_id": "e60520bf-4ea9-4108-b15f-1d140f43b8b3",
   "course_slug": "spring-boot",
   "description": "a typed, validated Spring Boot implementation for final spring boot capstone",
   "duration_minutes": 55,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "c2439c99-4094-4cb9-8e16-a1ec46c7465a-exercise-1",
+      "title": "Final Spring Boot Capstone: Guided implementation exercise 1",
+      "title_mm": "Final Spring Boot Capstone: Guided implementation မြန်မာလေ့ကျင့်ခန်း 1",
+      "instructions": "Implement and review Final Spring Boot Capstone: Guided implementation in an isolated compatible Spring Boot project.",
+      "instructions_mm": "Compatible isolated Spring Boot project ထဲတွင် Final Spring Boot Capstone: Guided implementation ကို implementation၊ test၊ security နှင့် verification evidence ပါအောင် လေ့ကျင့်ပါ။",
+      "expected_result": "Documented behavior, test evidence and limitations; no production credentials or public service access.",
+      "expected_result_mm": "Documented behavior၊ test evidence နှင့် limitation ရရမည်။ Production credential သို့မဟုတ် public service access မပါရပါ။"
+    },
+    {
+      "id": "c2439c99-4094-4cb9-8e16-a1ec46c7465a-exercise-2",
+      "title": "Final Spring Boot Capstone: Guided implementation exercise 2",
+      "title_mm": "Final Spring Boot Capstone: Guided implementation မြန်မာလေ့ကျင့်ခန်း 2",
+      "instructions": "Implement and review Final Spring Boot Capstone: Guided implementation in an isolated compatible Spring Boot project.",
+      "instructions_mm": "Compatible isolated Spring Boot project ထဲတွင် Final Spring Boot Capstone: Guided implementation ကို implementation၊ test၊ security နှင့် verification evidence ပါအောင် လေ့ကျင့်ပါ။",
+      "expected_result": "Documented behavior, test evidence and limitations; no production credentials or public service access.",
+      "expected_result_mm": "Documented behavior၊ test evidence နှင့် limitation ရရမည်။ Production credential သို့မဟုတ် public service access မပါရပါ။"
+    },
+    {
+      "id": "c2439c99-4094-4cb9-8e16-a1ec46c7465a-exercise-3",
+      "title": "Final Spring Boot Capstone: Guided implementation exercise 3",
+      "title_mm": "Final Spring Boot Capstone: Guided implementation မြန်မာလေ့ကျင့်ခန်း 3",
+      "instructions": "Implement and review Final Spring Boot Capstone: Guided implementation in an isolated compatible Spring Boot project.",
+      "instructions_mm": "Compatible isolated Spring Boot project ထဲတွင် Final Spring Boot Capstone: Guided implementation ကို implementation၊ test၊ security နှင့် verification evidence ပါအောင် လေ့ကျင့်ပါ။",
+      "expected_result": "Documented behavior, test evidence and limitations; no production credentials or public service access.",
+      "expected_result_mm": "Documented behavior၊ test evidence နှင့် limitation ရရမည်။ Production credential သို့မဟုတ် public service access မပါရပါ။"
+    }
+  ],
   "id": "c2439c99-4094-4cb9-8e16-a1ec46c7465a",
   "module_id": "1bdfe0bd-e791-4270-a9fc-b77aeb400f1e",
   "order_index": 2,
@@ -47,7 +79,14 @@
         ],
         "position": 1,
         "prompt": "What should be explicit before shipping final spring boot capstone?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Final Spring Boot Capstone: Guided implementation အတွက် မှန်ကန်သော Spring Boot practice က ဘာလဲ?",
+        "options_mm": [
+          "Constructor injection၊ validation၊ authorization၊ tests နှင့် version verification သုံးခြင်း",
+          "Hardcoded secret နှင့် unverified dependency သုံးခြင်း",
+          "Client-side check တစ်ခုတည်းကို server authorization အဖြစ် ယုံခြင်း"
+        ],
+        "explanation_mm": "Production-ready backend သည် correctness၊ security၊ test evidence နှင့် operational boundary ကို အတူစစ်ရသည်။"
       },
       {
         "explanation": "Authorization must be enforced server-side for every protected object and action.",
@@ -58,7 +97,14 @@
         ],
         "position": 2,
         "prompt": "True or false: a frontend route guard replaces Spring Security authorization.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "Final Spring Boot Capstone: Guided implementation အတွက် မှန်ကန်သော Spring Boot practice က ဘာလဲ?",
+        "options_mm": [
+          "Constructor injection၊ validation၊ authorization၊ tests နှင့် version verification သုံးခြင်း",
+          "Hardcoded secret နှင့် unverified dependency သုံးခြင်း",
+          "Client-side check တစ်ခုတည်းကို server authorization အဖြစ် ယုံခြင်း"
+        ],
+        "explanation_mm": "Production-ready backend သည် correctness၊ security၊ test evidence နှင့် operational boundary ကို အတူစစ်ရသည်။"
       },
       {
         "explanation": "Backend reliability needs explicit contracts, security, testing, and observability.",
@@ -70,7 +116,14 @@
         ],
         "position": 3,
         "prompt": "Which practice improves Spring Boot reliability?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Final Spring Boot Capstone: Guided implementation အတွက် မှန်ကန်သော Spring Boot practice က ဘာလဲ?",
+        "options_mm": [
+          "Constructor injection၊ validation၊ authorization၊ tests နှင့် version verification သုံးခြင်း",
+          "Hardcoded secret နှင့် unverified dependency သုံးခြင်း",
+          "Client-side check တစ်ခုတည်းကို server authorization အဖြစ် ယုံခြင်း"
+        ],
+        "explanation_mm": "Production-ready backend သည် correctness၊ security၊ test evidence နှင့် operational boundary ကို အတူစစ်ရသည်။"
       },
       {
         "explanation": "Secrets belong in controlled configuration and must not be exposed to clients.",
@@ -82,10 +135,19 @@
         ],
         "position": 4,
         "prompt": "Where should Spring credentials be stored?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Final Spring Boot Capstone: Guided implementation အတွက် မှန်ကန်သော Spring Boot practice က ဘာလဲ?",
+        "options_mm": [
+          "Constructor injection၊ validation၊ authorization၊ tests နှင့် version verification သုံးခြင်း",
+          "Hardcoded secret နှင့် unverified dependency သုံးခြင်း",
+          "Client-side check တစ်ခုတည်းကို server authorization အဖြစ် ယုံခြင်း"
+        ],
+        "explanation_mm": "Production-ready backend သည် correctness၊ security၊ test evidence နှင့် operational boundary ကို အတူစစ်ရသည်။"
       }
     ],
-    "title": "Final Spring Boot Capstone: Guided implementation knowledge check"
+    "title": "Final Spring Boot Capstone: Guided implementation knowledge check",
+    "title_mm": "Final Spring Boot Capstone: Guided implementation — မြန်မာနားလည်မှု စစ်ဆေးခြင်း",
+    "explanation_mm": "Spring abstraction၊ version compatibility၊ validation၊ security၊ transaction၊ testing နှင့် operations ကို အတူတကွ စဉ်းစားပါ။"
   },
   "slug": "40-final-spring-boot-capstone-guided-implementation",
   "syntax_reference_ids": [],
@@ -94,6 +156,28 @@
     "english_available": true,
     "english_length": 3535,
     "myanmar_available": true,
-    "myanmar_length": 559
-  }
+    "myanmar_length": 4350,
+    "myanmar_complete": true
+  },
+  "title_mm": "Final Spring Boot Capstone: Guided implementation — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "Final Spring Boot Capstone: Guided implementation ကို Spring IoC၊ dependency injection၊ Java enterprise design နှင့် Spring Boot foundations အဖြစ် ရှင်းပြထားသည်။",
+  "official_references": [
+    "https://docs.spring.io/spring-boot/4.0/system-requirements.html",
+    "https://docs.spring.io/spring-boot/4.0/reference/",
+    "https://docs.spring.io/spring-framework/reference/",
+    "https://docs.spring.io/spring-security/reference/",
+    "https://docs.spring.io/spring-data/jpa/reference/",
+    "https://jakarta.ee/specifications/bean-validation/",
+    "https://jakarta.ee/specifications/persistence/",
+    "https://spring.io/projects/spring-cloud",
+    "https://docs.spring.io/spring-kafka/reference/",
+    "https://java.testcontainers.org/",
+    "https://docs.spring.io/spring-boot/reference/actuator/",
+    "https://springdoc.org/",
+    "https://www.postgresql.org/docs/current/",
+    "https://docs.spring.io/spring-data/redis/reference/",
+    "https://resilience4j.readme.io/"
+  ],
+  "version_compatibility_mm": "Spring Boot 4.0.x/Framework 7 နှင့် Spring Boot 3.x compatibility boundary ကို official version-specific docs ဖြင့် စစ်ပါ။",
+  "security_notes_mm": "Authentication၊ authorization၊ validation၊ secret၊ TLS၊ SQL၊ file၊ rate limit၊ error redaction နှင့် least privilege ကို environment အလိုက် verify လုပ်ပါ။"
 }

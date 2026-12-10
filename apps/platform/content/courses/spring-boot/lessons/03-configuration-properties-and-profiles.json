@@ -8,7 +8,9 @@
       "language": "java",
       "lesson_id": "c975c905-f52c-4e2e-bf8c-f99bd6be59f2",
       "position": 1,
-      "title": "Configuration Properties and Profiles example"
+      "title": "Configuration Properties and Profiles example",
+      "title_mm": "Configuration Properties and Profiles code နမူနာ 1",
+      "description_mm": "Java/Spring source ကို import၊ annotation၊ type၊ expected behavior နှင့် verification boundary ဖြင့် စစ်ဆေးပါ။"
     },
     {
       "code": "Verify DTO/input contract, authorization, transaction, tests, dependency versions, secrets, health, metrics, and rollback evidence.",
@@ -18,35 +20,56 @@
       "language": "text",
       "lesson_id": "c975c905-f52c-4e2e-bf8c-f99bd6be59f2",
       "position": 2,
-      "title": "Configuration Properties and Profiles verification"
+      "title": "Configuration Properties and Profiles verification",
+      "title_mm": "Configuration Properties and Profiles code နမူနာ 2",
+      "description_mm": "Java/Spring source ကို import၊ annotation၊ type၊ expected behavior နှင့် verification boundary ဖြင့် စစ်ဆေးပါ။"
     }
   ],
   "content_en": "# Configuration Properties and Profiles\n\n## Introduction\nThis lesson develops typed properties, environment overrides, and validation in a secure, testable Spring Boot service.\n\n## Prerequisites\nComplete the preceding lesson in Module 3; use a supported JDK and pinned build dependencies.\n\n## Learning objectives\n- Explain typed properties, environment overrides, and validation and its responsibility in a Spring Boot application.\n- Inspect a typed example with explicit inputs, outputs, and failure behavior.\n- Identify data, authorization, testing, and deployment risks.\n\n## Detailed theory\nConfiguration Properties and Profiles is useful only when its contract, transaction or request boundary, ownership, and operational limits are explicit. Spring conventions reduce boilerplate but do not replace validation, server-side authorization, tests, observability, or secure configuration.\n\n## Main concepts\nIoC boundary, constructor dependency injection, DTO contract, validation, transaction, persistence identity, least privilege, migration compatibility, metrics, and rollback are the core concepts.\n\n## Syntax / API / command\n```java\nrecord ApiProperties(String baseUrl, int timeoutMs) {}\nSystem.out.println(new ApiProperties(\"https://example.invalid\", 1000));\n```\n\n## Practical examples\n### Example 1 — inspect\nRun or read the safe example in a disposable local project and inspect its type, status, configuration, or contract.\n\n### Example 2 — extend\nChange one value or boundary, predict the result, and record the observed behavior. Add validation or authorization where the input is untrusted.\n\n### Example 3 — verify\nAdd an assertion, controller contract test, repository test, migration check, or health signal. Compare it with the expectation.\n\n## Dataset and reproducibility notes\nUse synthetic records and a disposable local database. Record JDK, build tool, dependency versions, schema migration, input contract, expected output, and limitation. Never add credentials or platform production data.\n\n## Expected output\nThe example should produce a small inspectable result related to typed properties, environment overrides, and validation. Verify types, status, transaction behavior, security boundary, and tests rather than inventing production claims.\n\n## Line-by-line explanation\n1. The first lines define a typed input, record, or reviewed API.\n2. The central operation applies typed properties, environment overrides, and validation without accessing platform secrets or unrestricted data.\n3. The final statement prints or asserts a result that should be compared with the stated expectation.\n\n## Common mistakes\n- Returning entities directly, skipping validation, or trusting frontend route guards.\n- Missing transaction boundaries, unbounded queries, or N+1 database access.\n- Hardcoding secrets, exposing stack traces, or accepting invalid tokens.\n- Changing schemas destructively or deploying without rollback evidence.\n\n## Best practices\n- Use constructor injection, DTOs, Bean Validation, parameterized queries, pagination, least privilege, and focused tests.\n- Externalize secrets, pin dependencies, document migrations, emit structured logs, expose safe health checks, and monitor SLOs.\n\n## Security considerations\nThe Academy displays predefined Spring examples and simulations only. It does not execute arbitrary Java, connect to platform PostgreSQL, expose credentials, or provide unrestricted sandbox access. Enforce authentication and object authorization on the server.\n\n## Exercises\n1. Reproduce the example with synthetic data in a disposable project.\n2. Add one validation, authorization, or error case and predict the result.\n3. Write one focused test and one operational risk for this lesson.\n\n## Practical exercises\nBuild a small local component for typed properties, environment overrides, and validation with a typed contract, validation, safe error behavior, focused test, and one limitation.\n\n## Homework\nWrite a Spring implementation note with JDK/dependency versions, contract, observed behavior, test evidence, security boundary, migration note, and recovery plan.\n\n## Quiz\n1. What replaces frontend-only authorization? Server-side authentication and object authorization.\n2. True or false: auto-configuration is a complete security policy. False.\n3. What improves safe deployment? Tests, additive migrations, observability, externalized secrets, and rollback.\n\n## Mini project\nDesign a local course API with Controller-Service-Repository layers, DTO validation, RBAC, PostgreSQL migration notes, tests, health checks, and a secure handoff runbook.\n\n## Summary\nYou can now apply typed properties, environment overrides, and validation with Spring boundaries, data contracts, security, testing, and operations in view.\n\n## Key takeaways\nProfessional Spring Boot services make dependencies, contracts, authorization, persistence, tests, and recovery visible.\n\n## References\n- Spring Boot documentation: https://docs.spring.io/spring-boot/docs/current/reference/html/\n- Spring Security documentation: https://docs.spring.io/spring-security/reference/\n- OWASP API Security: https://owasp.org/www-project-api-security/\n\n## Next lesson\nModule 4 review\n",
   "content_file": "lessons/03-configuration-properties-and-profiles.json",
-  "content_mm": "# Configuration Properties and Profiles\n\n## မိတ်ဆက်\nဤ lesson တွင် Typed property နှင့် environment override ကို validate လုပ်ပါ။ ကို secure၊ testable Spring Boot service အတွင်း လေ့လာပါမည်။\n\n## လိုအပ်ချက်\nModule Configuration Properties and Profiles မတိုင်မီ lesson များကို ပြီးစီးထားပြီး supported JDK နှင့် pinned dependency သုံးပါ။\n\n## လေ့လာရမည့် ရည်မှန်းချက်များ\n- Typed property နှင့် environment override ကို validate လုပ်ပါ။ ၏ Spring Boot အတွင်းရှိ တာဝန်ကို ရှင်းပြနိုင်ရန်။\n- Typed example ၏ input၊ output နှင့် failure ကို စစ်နိုင်ရန်။\n- Data၊ authorization၊ testing နှင့် deployment risk ကို ဖော်ထုတ်နိုင်ရန်။\n\n## အသေးစိတ်သီအိုရီ\nTyped property နှင့် environment override ကို validate လုပ်ပါ။ ကို အသုံးပြုရာတွင် contract၊ transaction/request boundary၊ ownership နှင့် operation limitation ကို ရှင်းလင်းရပါမည်။ Spring convention သည် validation၊ server-side authorization၊ test နှင့် secure configuration အစားမဖြစ်ပါ။\n\n## အဓိကအယူအဆများ\nIoC၊ constructor injection၊ DTO၊ validation၊ transaction၊ persistence identity၊ least privilege၊ migration compatibility၊ metric နှင့် rollback ကို မှတ်တမ်းတင်ပါ။\n\n## Syntax / API / command\n```java\nrecord ApiProperties(String baseUrl, int timeoutMs) {}\nSystem.out.println(new ApiProperties(\"https://example.invalid\", 1000));\n```\n\n## လက်တွေ့ဥပမာများ\nDisposable local project တွင် example ကို run/read ပါ။ Value တစ်ခု ပြောင်းပြီး result ကို ကြိုခန့်မှန်းပါ။ နောက်ဆုံးတွင် assertion၊ controller test၊ migration check သို့မဟုတ် health signal ထည့်ပါ။\n\n## Dataset နှင့် ပြန်လည်လုပ်ဆောင်နိုင်မှု\nSynthetic record နှင့် disposable local database သုံးပါ။ JDK၊ build tool၊ dependency၊ schema migration၊ contract၊ expected output နှင့် limitation ကို မှတ်တမ်းတင်ပါ။ Credential နှင့် production data မထည့်ပါနှင့်။\n\n## မျှော်မှန်းရလဒ်\nExample သည် Typed property နှင့် environment override ကို validate လုပ်ပါ။ နှင့် သက်ဆိုင်သော inspect လုပ်နိုင်သည့် result ပေးရမည်။ Type၊ status၊ transaction၊ security boundary နှင့် test ကို စစ်ပါ။\n\n## Code ရှင်းလင်းချက်\nအစတွင် typed input/record/API ကို သတ်မှတ်သည်။ အလယ်တွင် feature ကို အသုံးပြုပြီး platform secret/data ကို မထိတွေ့စေပါ။ နောက်ဆုံးတွင် result ကို print/assert လုပ်သည်။\n\n## အများဆုံးမှားတတ်သောအချက်များ\n- Entity ကို တိုက်ရိုက်ပြခြင်း၊ validation မလုပ်ခြင်း၊ frontend guard ကိုသာ ယုံခြင်း။\n- Transaction မထားခြင်း၊ unbounded query/N+1 query ဖြစ်ခြင်း။\n- Secret hardcode လုပ်ခြင်း၊ stack trace/token ဖော်ပြခြင်း။\n- Schema ကို destructive ပြောင်းခြင်း၊ rollback evidence မရှိဘဲ deploy လုပ်ခြင်း။\n\n## ကောင်းမွန်သောနည်းလမ်းများ\nConstructor injection၊ DTO၊ Bean Validation၊ parameterized query၊ pagination၊ least privilege၊ focused test၊ externalized secret၊ pinned dependency၊ migration review၊ structured log၊ health check နှင့် SLO သုံးပါ။\n\n## Security considerations\nAcademy သည် predefined Spring example နှင့် simulation သာ ပြသသည်။ Arbitrary Java ကို execute မလုပ်ဘဲ platform PostgreSQL/credential ကို မထိပါ။ Authorization ကို server-side စစ်ပါ။\n\n## လေ့ကျင့်ခန်း\n1. Disposable project တွင် synthetic data ဖြင့် example ကို ပြန်လုပ်ပါ။\n2. Validation၊ authorization သို့မဟုတ် error case တစ်ခု ထည့်ပါ။\n3. Focused test တစ်ခုနှင့် operational risk တစ်ခု ရေးပါ။\n\n## Practical exercises\ntyped properties, environment overrides, and validation အတွက် typed contract၊ validation၊ safe error၊ focused test နှင့် limitation ပါသော local component တည်ဆောက်ပါ။\n\n## အိမ်စာ\nJDK/dependency version၊ contract၊ observed behavior၊ test evidence၊ security boundary၊ migration note နှင့် recovery plan ပါသော note ရေးပါ။\n\n## Quiz\n1. Frontend-only authorization အစား ဘာလိုသနည်း။ Server-side authentication နှင့် object authorization လိုသည်။\n2. Auto-configuration သည် complete security policy ဖြစ်သလား။ မဖြစ်ပါ။\n3. Safe deployment အတွက် test၊ additive migration၊ observability၊ externalized secret နှင့် rollback လိုသည်။\n\n## Mini project\nController-Service-Repository layer၊ DTO validation၊ RBAC၊ PostgreSQL migration note၊ test၊ health check နှင့် secure runbook ပါသော local course API design လုပ်ပါ။\n\n## အနှစ်ချုပ်\nTyped property နှင့် environment override ကို validate လုပ်ပါ။ ကို Spring boundary၊ data contract၊ security၊ testing နှင့် operation ဖြင့် အသုံးပြုနိုင်ပါပြီ။\n\n## Key takeaways\nProfessional Spring Boot service သည် dependency၊ contract၊ authorization၊ persistence၊ test နှင့် recovery ကို ရှင်းလင်းရသည်။\n\n## References\nSpring Boot၊ Spring Security နှင့် OWASP API Security documentation ကို project version နှင့် ကိုက်ညီအောင် ဖတ်ပါ။\n\n## နောက် lesson\nModule 4 review\n",
+  "content_mm": "မိတ်ဆက်\n\nConfiguration Properties and Profiles ကို Spring IoC၊ dependency injection၊ Java enterprise design နှင့် Spring Boot foundations အဖြစ် Spring Boot enterprise backend flow နဲ့ မြန်မာလို လေ့လာမည်။ Java identifier၊ annotation၊ package၊ API path၊ configuration key၊ SQL၊ JSON key နဲ့ code syntax ကို မပြောင်းဘဲ theory၊ version boundary၊ security guidance နဲ့ verification ကို ဖြည့်စွက်ထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- Spring IoC၊ dependency injection၊ Java enterprise design နှင့် Spring Boot foundations ၏ concept၊ lifecycle၊ API contract နဲ့ configuration ကို ရှင်းပြနိုင်ရန်။\n- Request၊ validation၊ business rule၊ persistence/integration နဲ့ response boundary ကို ခွဲခြားနိုင်ရန်။\n- Error၊ transaction၊ security၊ test၊ observability နဲ့ deployment trade-off ကို evidence ဖြင့် ဆုံးဖြတ်နိုင်ရန်။\n\nVersion နှင့် compatibility\n\nPrimary baseline သည် Spring Boot 4.0.x၊ Spring Framework 7၊ Jakarta namespace နှင့် Java 17–25 compatible toolchain ဖြစ်သည်။ Existing Spring Boot 3.x example များကို legacy/compatibility note အဖြစ်သာ ထားပြီး javax.* နှင့် jakarta.* ကို မရောပါနှင့်။ Maven/Gradle BOM နှင့် managed dependency version ကို ဦးစားပေးပါ။ Official version-specific documentation၊ release notes နှင့် security advisories ဖြင့် အမြဲ verify လုပ်ရမည်။\n\nအသေးစိတ်သီအိုရီ\n\nSpring IoC၊ dependency injection၊ Java enterprise design နှင့် Spring Boot foundations ကို request/input boundary → controller → DTO/validation → service/domain rule → repository/external client → response/observability ဟူသော flow ဖြင့် စဉ်းစားပါ။ Required dependency အတွက် constructor injection သုံးပါ။ State-changing operation တိုင်းတွင် authentication၊ authorization၊ transaction၊ idempotency၊ timeout၊ rollback နဲ့ audit boundary သတ်မှတ်ပါ။\n\nSyntax နှင့် worked code\n\n```java\n@RestController\n@RequestMapping(\"/api/items\")\nclass ConfigurationPro1Controller {\n  private final ItemService service;\n  ConfigurationPro1Controller(ItemService service) { this.service = service; }\n}\n```\n\nဤ code သည် static educational example ဖြစ်ပြီး platform တွင် arbitrary Java/Spring code execute ထားသည်ဟု မဆိုလိုပါ။ Compatible local project ထဲတွင် version၊ dependency၊ database၊ credentials placeholder နဲ့ tests ကို သီးခြားစစ်ပါ။\n\nExpected behavior နှင့် verification\n\nExpected behavior ကို request၊ status code၊ response body၊ database state၊ emitted event၊ log/metric နဲ့ error path အဖြစ် ရေးပါ။ `mvnw test`၊ `gradlew test`၊ MockMvc၊ Testcontainers သို့မဟုတ် isolated local runtime ဖြင့်သာ verified ဟု သတ်မှတ်ပါ။ Generated IDs၊ timestamps၊ scheduling နဲ့ distributed ordering ကို deterministic exact output ဟု မယူဆပါနှင့်။\n\nSecurity နှင့် best practices\n\nPassword ကို strong adaptive hashing ဖြင့်သိမ်းပါ။ Secrets ကို source၊ log၊ image ထဲမထည့်ပါနှင့်။ Parameterized query၊ server-side validation၊ object-level authorization၊ secure session/token handling၊ TLS certificate validation၊ CSRF/CORS policy၊ rate limit၊ SSRF/file upload boundary၊ redacted errors နဲ့ least privilege ကို သုံးပါ။ Management endpoints ကို public မဖွင့်ပါနှင့်။\n\nCommon mistakes နှင့် troubleshooting\n\nField injection၊ circular dependency ကို ဖုံးကွယ်ခြင်း၊ `ddl-auto` ကို production migration အဖြစ်ယုံခြင်း၊ Open Session in View/N+1 query မစစ်ခြင်း၊ retry ဖြင့် duplicate side effect ဖြစ်ခြင်း၊ JWT signature စစ်ရုံဖြင့် authorization ပြီးပြီထင်ခြင်း၊ `spring.profiles.active` ကို image ထဲ hardcode ခြင်း၊ blocking call ကို WebFlux ထဲထည့်ခြင်းနဲ့ unverified runtime result ကို claim လုပ်ခြင်းတို့ကို ရှောင်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းများ\n\n1. Configuration Properties and Profiles အတွက် request၊ invariant၊ trust boundary နဲ့ failure mode table ရေးပါ။\n2. Constructor injection၊ DTO validation နဲ့ explicit error response ပါသော Java/Spring variation တစ်ခုရေးပါ။\n3. Security၊ transaction၊ timeout၊ retry သို့မဟုတ် idempotency control တစ်ခုထည့်ပါ။\n4. Unit/integration/negative test တစ်ခုစီအတွက် expected evidence သတ်မှတ်ပါ။\n5. Spring Boot၊ Java၊ dependency၊ database နဲ့ deployment version ကို official docs ဖြင့် verify လုပ်ပြီး မှတ်တမ်းတင်ပါ။\n\nအနှစ်ချုပ်\n\nConfiguration Properties and Profiles ပြီးဆုံးသောအခါ Spring IoC၊ dependency injection၊ Java enterprise design နှင့် Spring Boot foundations ကို annotation မှတ်သားမှုတစ်ခုအဖြစ်မဟုတ်ဘဲ correctness၊ security၊ maintainability၊ performance နဲ့ production operations အားလုံးပါဝင်သော backend decision အဖြစ် ရှင်းပြနိုင်ရမည်။",
   "course_id": "e60520bf-4ea9-4108-b15f-1d140f43b8b3",
   "course_slug": "spring-boot",
   "description": "typed properties, environment overrides, and validation",
   "duration_minutes": 50,
   "exercises": [
     {
-      "description_en": "Practice typed properties, environment overrides, and validation in a disposable Spring Boot project with DTO validation, a focused test, safe errors, and one limitation. Do not connect platform infrastructure.",
-      "description_mm": "Disposable Spring Boot project တွင် Typed property နှင့် environment override ကို validate လုပ်ပါ။ ကို လေ့ကျင့်ပါ။ DTO validation၊ focused test၊ safe error နှင့် limitation ထည့်ပါ။ Platform infrastructure မချိတ်ပါနှင့်။",
-      "difficulty": "intermediate",
-      "id": "f509f510-8554-432d-afce-498d3b83be7a",
-      "language": "java",
-      "lesson_id": "c975c905-f52c-4e2e-bf8c-f99bd6be59f2",
-      "slug": "spring-boot-03-configuration-properties-and-profiles-practice",
-      "starter_code": "// Work in a disposable local Spring Boot project.\n",
-      "tests": [],
-      "title": "Configuration Properties and Profiles practice"
+      "id": "c975c905-f52c-4e2e-bf8c-f99bd6be59f2-exercise-1",
+      "title": "Configuration Properties and Profiles exercise 1",
+      "title_mm": "Configuration Properties and Profiles မြန်မာလေ့ကျင့်ခန်း 1",
+      "instructions": "Implement and review Configuration Properties and Profiles in an isolated compatible Spring Boot project.",
+      "instructions_mm": "Compatible isolated Spring Boot project ထဲတွင် Configuration Properties and Profiles ကို implementation၊ test၊ security နှင့် verification evidence ပါအောင် လေ့ကျင့်ပါ။",
+      "expected_result": "Documented behavior, test evidence and limitations; no production credentials or public service access.",
+      "expected_result_mm": "Documented behavior၊ test evidence နှင့် limitation ရရမည်။ Production credential သို့မဟုတ် public service access မပါရပါ။"
+    },
+    {
+      "id": "c975c905-f52c-4e2e-bf8c-f99bd6be59f2-exercise-2",
+      "title": "Configuration Properties and Profiles exercise 2",
+      "title_mm": "Configuration Properties and Profiles မြန်မာလေ့ကျင့်ခန်း 2",
+      "instructions": "Implement and review Configuration Properties and Profiles in an isolated compatible Spring Boot project.",
+      "instructions_mm": "Compatible isolated Spring Boot project ထဲတွင် Configuration Properties and Profiles ကို implementation၊ test၊ security နှင့် verification evidence ပါအောင် လေ့ကျင့်ပါ။",
+      "expected_result": "Documented behavior, test evidence and limitations; no production credentials or public service access.",
+      "expected_result_mm": "Documented behavior၊ test evidence နှင့် limitation ရရမည်။ Production credential သို့မဟုတ် public service access မပါရပါ။"
+    },
+    {
+      "id": "c975c905-f52c-4e2e-bf8c-f99bd6be59f2-exercise-3",
+      "title": "Configuration Properties and Profiles exercise 3",
+      "title_mm": "Configuration Properties and Profiles မြန်မာလေ့ကျင့်ခန်း 3",
+      "instructions": "Implement and review Configuration Properties and Profiles in an isolated compatible Spring Boot project.",
+      "instructions_mm": "Compatible isolated Spring Boot project ထဲတွင် Configuration Properties and Profiles ကို implementation၊ test၊ security နှင့် verification evidence ပါအောင် လေ့ကျင့်ပါ။",
+      "expected_result": "Documented behavior, test evidence and limitations; no production credentials or public service access.",
+      "expected_result_mm": "Documented behavior၊ test evidence နှင့် limitation ရရမည်။ Production credential သို့မဟုတ် public service access မပါရပါ။"
     }
   ],
   "id": "c975c905-f52c-4e2e-bf8c-f99bd6be59f2",
   "module_id": "23eba204-9f1b-4efe-b6a7-378e3e74641c",
   "order_index": 4,
   "project_links": [],
-  "quiz": null,
+  "quiz": {
+    "title_mm": "Configuration Properties and Profiles — မြန်မာနားလည်မှု စစ်ဆေးခြင်း",
+    "explanation_mm": "Spring abstraction၊ version compatibility၊ validation၊ security၊ transaction၊ testing နှင့် operations ကို အတူတကွ စဉ်းစားပါ။",
+    "questions": []
+  },
   "slug": "03-configuration-properties-and-profiles",
   "syntax_reference_ids": [],
   "title": "Configuration Properties and Profiles",
@@ -54,6 +77,28 @@
     "english_available": true,
     "english_length": 5193,
     "myanmar_available": true,
-    "myanmar_length": 4436
-  }
+    "myanmar_length": 4314,
+    "myanmar_complete": true
+  },
+  "title_mm": "Configuration Properties and Profiles — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "Configuration Properties and Profiles ကို Spring IoC၊ dependency injection၊ Java enterprise design နှင့် Spring Boot foundations အဖြစ် ရှင်းပြထားသည်။",
+  "official_references": [
+    "https://docs.spring.io/spring-boot/4.0/system-requirements.html",
+    "https://docs.spring.io/spring-boot/4.0/reference/",
+    "https://docs.spring.io/spring-framework/reference/",
+    "https://docs.spring.io/spring-security/reference/",
+    "https://docs.spring.io/spring-data/jpa/reference/",
+    "https://jakarta.ee/specifications/bean-validation/",
+    "https://jakarta.ee/specifications/persistence/",
+    "https://spring.io/projects/spring-cloud",
+    "https://docs.spring.io/spring-kafka/reference/",
+    "https://java.testcontainers.org/",
+    "https://docs.spring.io/spring-boot/reference/actuator/",
+    "https://springdoc.org/",
+    "https://www.postgresql.org/docs/current/",
+    "https://docs.spring.io/spring-data/redis/reference/",
+    "https://resilience4j.readme.io/"
+  ],
+  "version_compatibility_mm": "Spring Boot 4.0.x/Framework 7 နှင့် Spring Boot 3.x compatibility boundary ကို official version-specific docs ဖြင့် စစ်ပါ။",
+  "security_notes_mm": "Authentication၊ authorization၊ validation၊ secret၊ TLS၊ SQL၊ file၊ rate limit၊ error redaction နှင့် least privilege ကို environment အလိုက် verify လုပ်ပါ။"
 }
