@@ -154,9 +154,9 @@ export function LessonReader({ lesson, syntaxReferences: initialSyntaxReferences
     setCompleted(localState.completed);
     setBookmarked(localState.bookmarked);
     let active = true;
-    lessonQuizApi.get(lesson.id).then(value => { if (active) setQuiz(value); }).catch(() => { if (active) setQuiz(null); }).finally(() => { if (active) setQuizLoading(false); });
+    lessonQuizApi.get(lesson.id).then(value => { if (active) setQuiz(value ?? lesson.quiz ?? null); }).catch(() => { if (active) setQuiz(lesson.quiz ?? null); }).finally(() => { if (active) setQuizLoading(false); });
     return () => { active = false; };
-  }, [courseSlug, lesson.id]);
+  }, [courseSlug, lesson.id, lesson.quiz]);
 
   useEffect(() => {
     const localState = getLocalLessonState(courseSlug, lesson.id);

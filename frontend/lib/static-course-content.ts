@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import catalog from "../../apps/platform/content/courses/index.json";
-import type { CourseDetail, CourseLearning, Lesson, Module, ProgrammingExample, SyntaxReference } from "./types";
+import type { CourseDetail, CourseLearning, Lesson, LessonQuiz, Module, ProgrammingExample, SyntaxReference } from "./types";
 
 const contentRoot = path.resolve(process.cwd(), "../apps/platform/content/courses");
 type CatalogCourse = (typeof catalog.courses)[number] & { title_mm?: string; description_mm?: string; short_description_mm?: string; outcomes?: string[]; outcomes_mm?: string[]; requirements?: string[]; requirements_mm?: string[] };
@@ -103,6 +103,27 @@ function toLesson(record: Record<string, any>, examples?: ProgrammingExample[]):
       description: example.description ?? "",
       description_mm: example.description_mm,
     })),
+    exercises: record.exercises ?? [],
+    quiz: record.quiz ? {
+      id: record.quiz.id,
+      lesson_id: record.id,
+      title: record.quiz.title ?? `${record.title} knowledge check`,
+      title_mm: record.quiz.title_mm,
+      explanation: record.quiz.explanation ?? "",
+      explanation_mm: record.quiz.explanation_mm,
+      questions: (record.quiz.questions ?? []).map((question: Record<string, any>) => ({
+        id: question.id,
+        prompt: question.prompt,
+        prompt_mm: question.prompt_mm,
+        question_type: question.question_type,
+        options: question.options ?? [],
+        options_mm: question.options_mm,
+        position: question.position,
+        explanation: question.explanation,
+        explanation_mm: question.explanation_mm,
+      })),
+      latest_attempt: null,
+    } satisfies LessonQuiz : null,
     programming_examples: [...authoredProgrammingExamples(record), ...(examples ?? [])],
   };
 }
