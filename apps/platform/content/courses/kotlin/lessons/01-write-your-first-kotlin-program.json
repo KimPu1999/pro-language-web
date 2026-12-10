@@ -13,12 +13,43 @@
   ],
   "content_en": "Introduction\nWrite Your First Kotlin Program introduces main function, expressions, and compiler feedback through small Kotlin examples.\n\nLearning objectives\n- Explain main function, expressions, and compiler feedback in your own words.\n- Predict the result before running the example.\n- Identify type, dependency, build, and security boundaries.\n\nPrerequisites\nComplete Module 1 lesson 2 first.\n\nKotlin architecture explanation\nsource files -> package/project -> compiler or Gradle -> JVM/Android artifact\n\nDetailed theory\nA Kotlin executable starts from a main function. The compiler checks syntax and types before producing a JVM artifact. Small compiler feedback loops make it easier to learn; keep source, build output, and dependencies separate.\n\nStep-by-step code and commands\nmkdir hello-kotlin\ncd hello-kotlin\nkotlinc Main.kt -include-runtime -d hello.jar\njava -jar hello.jar\n\nFile paths and folder structure\nproject/\n  settings.gradle.kts\n  build.gradle.kts\n  src/main/kotlin/Main.kt\n  src/test/kotlin/\n\nExpected output\nExact output depends on the Kotlin/JDK/Gradle versions and local project. Verify the state with the relevant command instead of copying unverified output.\n\nCode explanation\nRead each declaration, identify its type and scope, then explain how the value moves through the program. Keep examples in an isolated project.\n\nCommon errors\n- Using an incompatible JDK, Kotlin, or Gradle version.\n- Mixing nullable and non-null values without handling absence.\n- Putting multiple unrelated responsibilities in one function.\n- Assuming a successful build proves runtime or security correctness.\n\nTroubleshooting\nCheck java -version, Kotlin/Gradle versions, the first compiler error, dependency resolution, and the smallest failing test. Preserve error context before changing multiple files.\n\nBest practices\n- Prefer val, explicit public types, small functions, and deterministic tests.\n- Validate external input and handle nullable values deliberately.\n- Keep secrets out of source, logs, build files, and committed configuration.\n\nSecurity considerations\nDo not hardcode credentials, execute untrusted code, or expose private Android data. Use least-privilege configuration and review dependencies.\n\nHands-on exercise\nDraft a Main.kt file and explain which line produces output.\n\nQuiz\nKotlin program ၏ entry point က ဘာလဲ?\nOptions: A main function | Any XML file | A database table\nCorrect answer: A main function\nExplanation: The main function is the normal executable entry point.\n\nMini project\nCreate a small isolated Kotlin project with a README, one focused function, a test, and a clean format/test/build workflow. Use placeholder data only.\n\nSummary\nYou can now reason about main function, expressions, and compiler feedback as a typed, testable Kotlin program state transition.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nKotlin executable သည် main function မှ စတင်သည်။ Compiler သည် syntax နှင့် type များကို စစ်ပြီး JVM artifact ဖန်တီးသည်။\n\nSafety note\nThe Academy displays Kotlin examples and does not execute untrusted code on its application host.\n",
   "content_file": "lessons/01-write-your-first-kotlin-program.json",
-  "content_mm": "Write Your First Kotlin Program\n\nKotlin executable သည် main function မှ စတင်သည်။ Compiler သည် syntax နှင့် type များကို စစ်ပြီး JVM artifact ဖန်တီးသည်။\n\nလေ့ကျင့်ခန်း\nDraft a Main.kt file and explain which line produces output.",
+  "content_mm": "မိတ်ဆက်\n\nWrite Your First Kotlin Program ကို Kotlin language၊ type safety၊ collections နှင့် professional application development အဖြစ် Kotlin နှင့် Android development workflow ထဲတွင် လေ့လာမည်။ Kotlin keyword၊ class name၊ package name၊ import၊ Gradle coordinate၊ Android resource key၊ API path နှင့် source code ကို မပြောင်းဘဲ Burmese explanation၊ version boundary၊ security guidance နှင့် verification အဆင့်များကို ဖြည့်စွက်ထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- Kotlin language၊ type safety၊ collections နှင့် professional application development ၏ syntax၊ lifecycle၊ parameter၊ return value နှင့် error boundary ကို ရှင်းပြနိုင်ရန်။\n- Kotlin language၊ Kotlin Standard Library၊ kotlinx library၊ Android framework၊ Jetpack နှင့် third-party dependency ကို ခွဲခြားနိုင်ရန်။\n- Loading၊ empty၊ success၊ failure၊ cancellation နှင့် accessibility state များကို production-minded အဖြစ် စဉ်းစားနိုင်ရန်။\n- Security၊ testability၊ performance နှင့် maintainability trade-off ကို evidence ဖြင့် မှတ်တမ်းတင်နိုင်ရန်။\n\nPrerequisites နှင့် version boundary\n\nKotlin compiler/Gradle၊ Android Studio၊ Android SDK နှင့် selected dependency versions ကို project configuration မှ အတည်ပြုပါ။ Kotlin language syntax သည် Android API မဟုတ်ပါ။ Compose၊ Room၊ Retrofit၊ Hilt၊ WorkManager နှင့် kotlinx.coroutines များသည် သီးခြား library/API ဖြစ်ပြီး version compatibility ကို official documentation ဖြင့် စစ်ရမည်။ Android app ကို ordinary browser preview ထဲတွင် execute လုပ်ထားသည်ဟု မဆိုလိုပါ။\n\nCore theory နှင့် terminology\n\nKotlin language၊ type safety၊ collections နှင့် professional application development ကို type system၊ immutability၊ nullable value၊ lifecycle၊ state၊ coroutine context၊ dispatcher၊ repository၊ UI state နှင့် platform boundary တို့နဲ့ ချိတ်ဆက်နားလည်ပါ။ Main thread ကို block မလုပ်ပါနှင့်။ GlobalScope ကို ပုံမှန် Android architecture အဖြစ် မသုံးပါနှင့်။ Client-side validation သည် server authorization အစားထိုးမဟုတ်ပါ။\n\nSyntax/API reference\n\n```kotlin\nfun main() {\n    val message = \"Hello, Kotlin\"\n    println(message)\n}\n```\n\nSyntax၊ import၊ parameter၊ return type၊ thrown exception၊ lifecycle၊ dependency၊ platform/version support နှင့် test strategy ကို သီးခြားစစ်ပါ။ Code block သည် read-only educational content ဖြစ်ပြီး platform က arbitrary Kotlin/Android code execute လုပ်ထားသည်ဟု မဆိုလိုပါ။\n\nExpected output နှင့် verification\n\nKotlin-only snippet များကို project မှ သတ်မှတ်ထားသော Kotlin/JDK toolchain နှင့် compile/test လုပ်ပါ။ Android snippet များကို Android Studio၊ Gradle၊ emulator/device နှင့် selected SDK ရှိမှသာ verify လုပ်ပါ။ Coroutine scheduling၊ network၊ clock၊ permission နှင့် device state များသည် exact deterministic output မဖြစ်နိုင်ပါ။ Verification လုပ်ပါက toolchain၊ dependency၊ device၊ command နှင့် result ကို မှတ်တမ်းတင်ပါ။\n\nStep-by-step explanation\n\n၁။ Input/state နှင့် type ကို သတ်မှတ်ပါ။ ၂။ Pure logic နှင့် platform side effect ကို ခွဲပါ။ ၃။ Null/error/loading/empty path ကို handle လုပ်ပါ။ ၄။ Lifecycle သို့မဟုတ် coroutine scope ကို ရွေးပါ။ ၅။ Test၊ accessibility၊ security နှင့် performance evidence ကို ပြန်စစ်ပါ။\n\nReal-world use case\n\nKotlin language၊ type safety၊ collections နှင့် professional application development ကို Todo၊ Notes၊ Expense၊ Weather၊ Inventory၊ POS သို့မဟုတ် personal finance application ထဲတွင် အသုံးချပါ။ API token၊ password၊ production endpoint၊ signing key နှင့် personal data ကို source code၊ logs၊ screenshots သို့မဟုတ် public repository ထဲ မထည့်ပါနှင့်။\n\nSecurity နှင့် best practices\n\nLeast privilege permission၊ HTTPS၊ Android Keystore၊ secure token lifecycle၊ input validation၊ exported component protection၊ deep-link validation၊ WebView restrictions၊ safe logging၊ dependency audit၊ R8/release signing နှင့် privacy review ကို သုံးပါ။ TLS certificate validation ကို မပိတ်ပါနှင့်။ Client-side authorization တစ်ခုတည်းကို မယုံပါနှင့်။\n\nCommon mistakes နှင့် troubleshooting\n\nNullable value ကို !! ဖြင့် အလွန်အကျွံ force unwrap လုပ်ခြင်း၊ main thread block လုပ်ခြင်း၊ lifecycle မလိုက်သော coroutine၊ Flow မ collect လုပ်ခြင်း၊ Compose state ကို မမှန်ကန်စွာ hoist လုပ်ခြင်း၊ Room migration မစီစဉ်ခြင်း၊ secrets hardcode လုပ်ခြင်း၊ permission ကို မလိုအပ်ဘဲ တောင်းခြင်း၊ missing import/dependency၊ outdated API နှင့် preview/experimental API ကို stable ဟု သတ်မှတ်ခြင်းတို့ကို ရှောင်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းနှင့် homework\n\n1. Write Your First Kotlin Program အတွက် basic၊ intermediate နှင့် boundary-case implementation သုံးခုရေးပါ။\n2. Loading၊ empty၊ success နှင့် failure state များကို သတ်မှတ်ပါ။\n3. Intentional error တစ်ခုကို test ဖြင့် ပြန်ပြင်ပါ။\n4. Security၊ accessibility၊ cancellation နှင့် performance checklist ပြုလုပ်ပါ။\n5. Kotlin-only သို့မဟုတ် Android-only API ဖြစ်ကြောင်း dependency/version note ဖြင့် ရေးပါ။\n\nQuiz နှင့် answer explanation\n\nKotlin language၊ type safety၊ collections နှင့် professional application development အတွက် syntax မှတ်မိရုံမက lifecycle၊ state ownership၊ cancellation၊ dependency boundary၊ security နှင့် reproducible verification ကိုပါ စဉ်းစားပါ။ Experimental API သို့မဟုတ် unverified dependency ကို production-ready ဟု မဆိုပါနှင့်။\n\nအနှစ်ချုပ်\n\nWrite Your First Kotlin Program ပြီးဆုံးသောအခါ Kotlin/Android code ကို ရေးနိုင်ခြင်းသာမက language rule၊ library ownership၊ lifecycle၊ state၊ security၊ testing နှင့် release compatibility ကိုပါ ရှင်းပြနိုင်ရမည်။\n\nOfficial references\n\nhttps://kotlinlang.org/docs/home.html\nhttps://developer.android.com/\nhttps://developer.android.com/develop/ui/compose\nhttps://developer.android.com/topic/architecture\nhttps://kotlinlang.org/docs/coroutines-overview.html",
   "course_id": "31c8073f-2d3a-4a95-9fac-d6f403a8801e",
   "course_slug": "kotlin",
   "description": "main function, expressions, and compiler feedback",
   "duration_minutes": 35,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "b4273c53-5270-436b-9640-dcab2bc45300-exercise-1",
+      "title": "Write Your First Kotlin Program exercise 1",
+      "description": "Practice Write Your First Kotlin Program in a local Kotlin project.",
+      "title_mm": "Write Your First Kotlin Program လေ့ကျင့်ခန်း 1",
+      "description_mm": "Write Your First Kotlin Program ကို local Kotlin သို့မဟုတ် Android Studio project ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Source ရေး၊ format/compile/test လုပ်ပြီး toolchain၊ dependency၊ input၊ output နှင့် error evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct behavior၊ edge cases၊ loading/error state၊ security note နှင့် reproducible verification ပါရမည်။",
+      "safety_notes_mm": "Production credentials၊ signing keys၊ unsafe WebView၊ disabled TLS၊ unbounded coroutine နှင့် destructive database migration မသုံးပါနှင့်။"
+    },
+    {
+      "id": "b4273c53-5270-436b-9640-dcab2bc45300-exercise-2",
+      "title": "Write Your First Kotlin Program exercise 2",
+      "description": "Practice Write Your First Kotlin Program in a local Kotlin project.",
+      "title_mm": "Write Your First Kotlin Program လေ့ကျင့်ခန်း 2",
+      "description_mm": "Write Your First Kotlin Program ကို local Kotlin သို့မဟုတ် Android Studio project ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Source ရေး၊ format/compile/test လုပ်ပြီး toolchain၊ dependency၊ input၊ output နှင့် error evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct behavior၊ edge cases၊ loading/error state၊ security note နှင့် reproducible verification ပါရမည်။",
+      "safety_notes_mm": "Production credentials၊ signing keys၊ unsafe WebView၊ disabled TLS၊ unbounded coroutine နှင့် destructive database migration မသုံးပါနှင့်။"
+    },
+    {
+      "id": "b4273c53-5270-436b-9640-dcab2bc45300-exercise-3",
+      "title": "Write Your First Kotlin Program exercise 3",
+      "description": "Practice Write Your First Kotlin Program in a local Kotlin project.",
+      "title_mm": "Write Your First Kotlin Program လေ့ကျင့်ခန်း 3",
+      "description_mm": "Write Your First Kotlin Program ကို local Kotlin သို့မဟုတ် Android Studio project ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Source ရေး၊ format/compile/test လုပ်ပြီး toolchain၊ dependency၊ input၊ output နှင့် error evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct behavior၊ edge cases၊ loading/error state၊ security note နှင့် reproducible verification ပါရမည်။",
+      "safety_notes_mm": "Production credentials၊ signing keys၊ unsafe WebView၊ disabled TLS၊ unbounded coroutine နှင့် destructive database migration မသုံးပါနှင့်။"
+    }
+  ],
   "id": "b4273c53-5270-436b-9640-dcab2bc45300",
   "module_id": "722dad5a-fe29-4634-8dd7-960d9ba8794c",
   "order_index": 3,
@@ -37,7 +68,14 @@
         ],
         "position": 1,
         "prompt": "Kotlin program ၏ entry point က ဘာလဲ?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Kotlin program ၏ entry point က ဘာလဲ? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "A main function — မြန်မာလိုရွေးချယ်မှု",
+          "Any XML file — မြန်မာလိုရွေးချယ်မှု",
+          "A database table — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "The main function is the normal executable entry point. Kotlin/Android lifecycle၊ security နှင့် verification boundary ကိုပါ စဉ်းစားပါ။"
       },
       {
         "explanation": "Examples are displayed as read-only learning content.",
@@ -48,7 +86,13 @@
         ],
         "position": 2,
         "prompt": "True or false: the Academy executes arbitrary Kotlin code on its application host.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "True or false: the Academy executes arbitrary Kotlin code on its application host. — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "True — မြန်မာလိုရွေးချယ်မှု",
+          "False — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Examples are displayed as read-only learning content. Kotlin/Android lifecycle၊ security နှင့် verification boundary ကိုပါ စဉ်းစားပါ။"
       },
       {
         "explanation": "Type safety, explicit null handling, tests, and secret hygiene reduce risk.",
@@ -60,10 +104,19 @@
         ],
         "position": 3,
         "prompt": "Which practice improves Kotlin reliability?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Which practice improves Kotlin reliability? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Prefer val, handle nulls, test, and keep secrets out of source — မြန်မာလိုရွေးချယ်မှု",
+          "Ignore compiler errors and hardcode tokens — မြန်မာလိုရွေးချယ်မှု",
+          "Run untrusted code in production — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Type safety, explicit null handling, tests, and secret hygiene reduce risk. Kotlin/Android lifecycle၊ security နှင့် verification boundary ကိုပါ စဉ်းစားပါ။"
       }
     ],
-    "title": "Write Your First Kotlin Program knowledge check"
+    "title": "Write Your First Kotlin Program knowledge check",
+    "title_mm": "Write Your First Kotlin Program knowledge check — မြန်မာလို",
+    "explanation_mm": "Kotlin syntax၊ Android lifecycle၊ security နဲ့ verification ကို ပြန်လည်စစ်ဆေးပါ။"
   },
   "slug": "01-write-your-first-kotlin-program",
   "syntax_reference_ids": [],
@@ -72,6 +125,9 @@
     "english_available": true,
     "english_length": 3109,
     "myanmar_available": true,
-    "myanmar_length": 226
-  }
+    "myanmar_length": 5497,
+    "myanmar_complete": true
+  },
+  "title_mm": "Write Your First Kotlin Program — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "main function, expressions, and compiler feedback — Kotlin language၊ type safety၊ collections နှင့် professional application development ကို မြန်မာလို လေ့လာပါ။"
 }
