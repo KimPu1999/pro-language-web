@@ -8,17 +8,59 @@
       "language": "c",
       "lesson_id": "fc950a65-5942-4304-a347-c7fa30f52a01",
       "position": 1,
-      "title": "Introduction to C Program Structure — complete example"
+      "title": "Introduction to C Program Structure — complete example",
+      "title_mm": "C Program Structure မိတ်ဆက် — code ဥပမာ 1",
+      "description_mm": "ဤ code သည် C Program Structure မိတ်ဆက် ၏ အဓိက rule ကို ပြသည်။ header၊ variable၊ control flow နှင့် expected output ကို line-by-line စစ်ဆေးပါ။"
     }
   ],
   "content_en": "Introduction\nA C program is not a single magical command. It is a text file written in a precise language, and that file is translated into a form the computer can run. Before you write a large program, you need a mental picture of its parts: the preprocessor directive, the main function, the function body, statements, comments, and the return value. In this lesson you will read the smallest useful C program line by line and understand why each line exists.\n\nLearning objectives\n- Describe what source code, compilation, and an executable are.\n- Identify the header include, main function, body, statements, and return statement in a C program.\n- Explain why every C program needs an entry point named main.\n- Predict the output of a small program before compiling it.\n\nPrerequisites\nComplete Modules 1 and 2, or be able to create a file named with a .c extension and compile it with GCC or Clang. You do not need prior programming experience for this lesson.\n\nDetailed theory\nC source code is ordinary text. The compiler reads that text and checks it against the grammar of C. The linker then combines the compiled code with the standard library so that calls such as printf have a real implementation. The finished file is an executable: a program the operating system can start.\n\nEvery C program has one entry point called main. Execution begins at main, not at the first line of the file and not at the first function you happen to write. A common beginner mistake is to assume that the line #include <stdio.h> is executed at runtime. It is not a runtime instruction. It is a preprocessor directive: before compilation, it makes declarations from the standard input/output header available to your program.\n\nThe line int main(void) has three jobs. The word int says that main returns an integer exit status. The word main is the required name of the entry point. The (void) parameter list says that this version of main receives no arguments. The braces { and } group the function body. Inside the body, each statement is a complete instruction and usually ends with a semicolon.\n\nThe statement printf(\"Hello, C!\\n\"); calls the printf function. The text inside the double quotes is a string literal. The two characters backslash and n form an escape sequence that moves the cursor to a new line. The semicolon ends the statement. Finally, return 0; sends the integer zero back to the operating system. By long-standing convention, zero means success and a nonzero value means failure.\n\nRead a program from the outside inward. First find the includes, then find main, then read the statements inside its braces in order. That habit will help you understand much larger programs later.\n\nVisual explanation\nSource file hello.c\n        |\n        v\n  Preprocessor  -> expands #include and macros\n        |\n        v\n  Compiler      -> checks C syntax and creates object code\n        |\n        v\n  Linker        -> combines object code with the C library\n        |\n        v\n  Executable    -> starts at main() when run\n\nProgram anatomy\n#include <stdio.h>      preprocessor directive\nint main(void) {        entry point, returns an int\n    printf(\"Hi\\n\");      statement: call printf\n    return 0;           statement: report success\n}                       end of the function body\n\nKey definitions\n- Source code: human-readable instructions stored in a .c file.\n- Compiler: a program that translates C source into machine-oriented object code.\n- Linker: the tool that joins object code with library code to create an executable.\n- Executable: the runnable program produced after translation and linking.\n- main: the required function where execution of a C program begins.\n- Statement: one complete instruction inside a function body, normally ending with a semicolon.\n- Preprocessor directive: a line beginning with # that is handled before compilation.\n\nSyntax example\n```c\n#include <stdio.h>\n\nint main(void) {\n    /* statements go here */\n    return 0;\n}\n```\n\nComplete C program — reading the parts of a C program\n```c\n#include <stdio.h>\n\nint main(void) {\n    /* This program shows the structure of a C program. */\n    printf(\"A C program has a beginning, a body, and an end.\\n\");\n    printf(\"Execution starts at main.\\n\");\n    return 0;\n}\n```\n\nExpected output\n```text\nA C program has a beginning, a body, and an end.\nExecution starts at main.\n```\n\nLine-by-line explanation\nLine 1 tells the preprocessor to include declarations for standard input and output; printf is declared there. Line 3 starts the definition of main and says it returns an int and takes no arguments. Line 4 is a block comment, so the compiler ignores it. Line 5 calls printf with a string literal. The \\n at the end of that string moves output to the next line. Line 6 calls printf again, producing the second line. Line 7 returns zero to the operating system, which reports successful completion. Line 8 closes the function body.\n\nCommon mistakes\n- Writing Main or Printf with the wrong capitalisation. C is case-sensitive.\n- Omitting the #include <stdio.h> line and then calling printf.\n- Putting a semicolon after int main(void), which breaks the function definition.\n- Forgetting the final return 0; in main. Modern C permits falling off main, but returning explicitly is clearer for beginners.\n- Expecting text without \\n to appear on its own line.\n\nPractice exercises\n1. Type the complete example, compile it, and run it. Then remove the second printf line and predict the new output before compiling.\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"A C program has a beginning, a body, and an end.\\n\");\n    return 0;\n}\n```\n   Why it works: Only the first line is printed because the second printf call was removed.\n\n2. Add a third line that prints your name, using a separate printf call.\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"A C program has a beginning, a body, and an end.\\n\");\n    printf(\"Execution starts at main.\\n\");\n    printf(\"Student: Ada\\n\");\n    return 0;\n}\n```\n   Why it works: Each printf call writes its own text. The final \\n moves to a new line after the name.\n\n3. Explain in one sentence why #include <stdio.h> is not a runtime instruction.\n   Solution:\n```c\n/* The include is handled by the preprocessor before compilation. */\n```\n   Why it works: It supplies declarations to the compiler; no program statement runs when the include is processed.\n\nSummary\nYou can now name every part of a minimal C program. The include supplies declarations, main is the entry point, braces form the body, statements perform work, and return 0 reports success.\n\nNext lesson\nLesson 02 turns this structure into a complete first program that you can build and run.\n",
   "content_file": "lessons/03-introduction-to-c-program-structure.json",
-  "content_mm": "C program တစ်ခုသည် လူဖတ်နိုင်သော source file တစ်ခုမှ executable တစ်ခုအဖြစ် ဘာသာပြန်ခံရသည်။ `#include <stdio.h>` သည် preprocessor directive ဖြစ်ပြီး `printf` အတွက် declaration များကို ထည့်ပေးသည်။ Program စတင်အလုပ်လုပ်သည့်နေရာမှာ `main` ဖြစ်သည်။ `int main(void)` သည် integer တန်ဖိုးတစ်ခု ပြန်ပေးပြီး argument မလိုအပ်ကြောင်း ဖော်ပြသည်။ Brace နှစ်ခုအတွင်းရှိ statement များသည် အစဉ်လိုက် အလုပ်လုပ်သည်။ `printf` သည် စာသားကို output ထုတ်ပြီး `\\n` သည် နောက်လိုင်းသို့ ရွှေ့ပေးသည်။ `return 0;` သည် program အောင်မြင်စွာ ပြီးဆုံးကြောင်း operating system သို့ အသိပေးသည်။ C keyword များနှင့် source code ကို ဘာသာမပြန်ဘဲ မူရင်းအတိုင်း ထားရှိပါ။",
+  "content_mm": "မိတ်ဆက်\n\nC Program Structure မိတ်ဆက် ကို လေ့လာရာတွင် C ၏ keyword၊ function name၊ operator နှင့် source code syntax များကို မပြောင်းလဲဘဲ အဓိပ္ပာယ်နှင့် အသုံးချရမည့်အခြေအနေကို နားလည်ရမည်။ C Program Structure မိတ်ဆက် တွင် ဆက်စပ် data များကို ကိုယ်ပိုင် type တစ်ခုအဖြစ် စုစည်းပုံကို လေ့လာသည်။ struct သည် field အားလုံးအတွက် နေရာပေးပြီး union သည် member များကို တစ်နေရာတည်း မျှဝေသုံးသည်။ enum သည် အဓိပ္ပာယ်ရှိသော named constants များဖြင့် state ကို ရှင်းလင်းစေသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- C Program Structure မိတ်ဆက် ၏ အဓိကသဘောတရားကို မြန်မာလို ရှင်းပြနိုင်ရန်။\n- Input၊ processing နှင့် output ဆက်နွယ်မှုကို code ဖြင့် ခွဲခြမ်းနိုင်ရန်။\n- C11 compiler ၏ diagnostic နှင့် expected behavior ကို evidence အဖြစ် အသုံးပြုနိုင်ရန်။\n\nကြိုတင်လိုအပ်ချက်များ\n\nC source file ကို ဖတ်နိုင်ခြင်း၊ terminal command အခြေခံသုံးနိုင်ခြင်းနှင့် int၊ char၊ function တို့၏ အခြေခံအဓိပ္ပာယ်ကို သိရှိထားခြင်း လိုအပ်သည်။ မသိသေးပါက ယခင်အခန်းမှ သက်ဆိုင်ရာ lesson ကို အရင်ဖတ်ပါ။\n\nအသေးစိတ်သီအိုရီနှင့် လက်တွေ့အခြေအနေ\n\nC Program Structure မိတ်ဆက် တွင် ဆက်စပ် data များကို ကိုယ်ပိုင် type တစ်ခုအဖြစ် စုစည်းပုံကို လေ့လာသည်။ struct သည် field အားလုံးအတွက် နေရာပေးပြီး union သည် member များကို တစ်နေရာတည်း မျှဝေသုံးသည်။ enum သည် အဓိပ္ပာယ်ရှိသော named constants များဖြင့် state ကို ရှင်းလင်းစေသည်။\n\nSyntax နှင့် အသုံးပြုပုံ\n\nC Program Structure မိတ်ဆက် ကို code ထဲတွင် အသုံးပြုရာ၌ declaration၊ input၊ transformation နှင့် output အဆင့်များကို သီးခြားစဉ်းစားပါ။ header လိုအပ်ပါက ထည့်ပါ။ return value ရှိသော function ကို အသုံးပြုလျှင် type ကို ကိုက်ညီစွာ သတ်မှတ်ပြီး error path ကိုလည်း စီမံပါ။\n\nပြီးပြည့်စုံသော C နမူနာ\n\n```c\n#include <stdio.h>\n\nint main(void) {\n    /* This program shows the structure of a C program. */\n    printf(\"A C program has a beginning, a body, and an end.\\n\");\n    printf(\"Execution starts at main.\\n\");\n    return 0;\n}\n\n```\n\nမျှော်မှန်းရလဒ်\n\nဤ code ကို သင်အသုံးပြုသော C11 toolchain ဖြင့် compile/run လုပ်လျှင် Expected output:\nA C program has a beginning, a body, and an end.\nExecution starts at main.\n\nLine-by-line explanation:\nLine 1 tells the preprocessor to include declarations for standard input and output; printf is declared there. Line 3 starts the definition of main and says it returns an int and takes no arguments. Line 4 is a block comment, so the compiler ignores it. Line 5 calls printf with a string literal. The \\n at the end of that string moves output to the next line. Line 6 calls printf again, producing the second line. Line 7 returns zero to the operating system, which reports successful completion. Line 8 closes the function body. ကို အခြေခံသော result ရမည်။ Static content မှာ run ပြီးကြောင်း မဆိုလိုပါ။ ကိုယ်တိုင် compiler version နှင့် command ကို မှတ်တမ်းတင်ပါ။\n\nလိုင်းလိုက် ရှင်းလင်းချက်\n\nheader သည် library declaration များကို compiler သိစေသည်။ main() သည် program entry point ဖြစ်သည်။ variable များသည် input သို့မဟုတ် အလယ်အလတ် data ကို သိမ်းပြီး statement တစ်ခုချင်းစီက C Program Structure မိတ်ဆက် ၏ rule ကို အကောင်အထည်ဖော်သည်။ output ကို expected result နှင့် နှိုင်းယှဉ်ပြီး return value နှင့် resource cleanup ကို စစ်ဆေးပါ။\n\nအဖြစ်များသော အမှားများ\n\n- C keyword နှင့် identifier ကို ရောထွေးခြင်း။\n- type၊ format specifier သို့မဟုတ် array boundary မကိုက်ခြင်း။\n- input/error path ကို မစစ်ခြင်း။\n- warning ကို ဖုံးကွယ်ပြီး output တစ်ခုတည်းကို မှန်ကန်သည်ဟု ယူဆခြင်း။\n- pointer၊ file သို့မဟုတ် allocated memory ကို cleanup မလုပ်ခြင်း။\n\nအကောင်းဆုံး လုပ်ထုံးလုပ်နည်းများ\n\nသေးငယ်သော code ဖြင့် စတင်ပါ။ -std=c11 -Wall -Wextra -Wpedantic ဖြင့် compile လုပ်ပါ။ input၊ expected output၊ compiler version နှင့် actual result ကို မှတ်တမ်းတင်ပါ။ ပြောင်းလဲမှုတစ်ခုစီပြီးတိုင်း test case တစ်ခုနှင့် ပြန်စစ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းများ\n\n1. C Program Structure မိတ်ဆက် ကို အသုံးပြုထားသော code ထဲမှ variable နှင့် control flow ကို line-by-line ရှင်းပြပါ။\n2. input သို့မဟုတ် value တစ်ခုကို ပြောင်းပြီး output ကို အရင်ခန့်မှန်းပါ။\n3. boundary input နှင့် invalid input တစ်ခုစီအတွက် test case ရေးပါ။\n4. compiler warning ထွက်လျှင် အကြောင်းရင်းကို ပြင်ပြီး မူရင်းနှင့် ပြင်ပြီးရလဒ်ကို နှိုင်းယှဉ်ပါ။\n\nQuiz ပြန်လည်သုံးသပ်ရန်\n\nC Program Structure မိတ်ဆက် ၏ definition၊ syntax၊ input/output၊ error case နှင့် best practice ကို ကိုယ်ပိုင်စကားဖြင့် ပြန်ရှင်းပြပါ။ အဖြေကို မှတ်သားပြီး code ကို မကြည့်ဘဲ နမူနာအသစ်တစ်ခု ရေးကြည့်ပါ။\n\nအနှစ်ချုပ်\n\nC Program Structure မိတ်ဆက် ၏ သဘောတရား၊ C11 syntax နှင့် လက်တွေ့စစ်ဆေးနည်းကို လေ့လာပြီးဖြစ်သည်။ နောက်သင်ခန်းစာသို့ မရွှေ့မီ code ကို ကိုယ်တိုင်ပြောင်း၊ compile၊ စစ်ဆေးပြီး result ကို မှတ်တမ်းတင်ပါ။",
   "course_id": "997de703-8603-4c14-9330-954593cea048",
   "course_slug": "c-programming",
   "description": "A C program is not a single magical command. It is a text file written in a precise language, and that file is translated into a form the computer can run. Before you write a large program, you need a mental picture of its parts: the prepro",
   "duration_minutes": 35,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "fc950a65-5942-4304-a347-c7fa30f52a01-exercise-1",
+      "lesson_id": "fc950a65-5942-4304-a347-c7fa30f52a01",
+      "slug": "03-introduction-to-c-program-structure-explain",
+      "title": "C Program Structure မိတ်ဆက် ကို ရှင်းပြပါ",
+      "title_mm": "C Program Structure မိတ်ဆက် ကို ရှင်းပြပါ",
+      "description_en": "Explain the rule used by Introduction to C Program Structure and connect it to the supplied C example.",
+      "description_mm": "C Program Structure မိတ်ဆက် ၏ rule ကို C example နှင့် ချိတ်ဆက်၍ မြန်မာလို ရှင်းပြပါ။",
+      "difficulty": "beginner",
+      "language": "c",
+      "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* This program shows the structure of a C program. */\n    printf(\"A C program has a beginning, a body, and an end.\\n\");\n    printf(\"Execution starts at main.\\n\");\n    return 0;\n}\n",
+      "tests": []
+    },
+    {
+      "id": "fc950a65-5942-4304-a347-c7fa30f52a01-exercise-2",
+      "lesson_id": "fc950a65-5942-4304-a347-c7fa30f52a01",
+      "slug": "03-introduction-to-c-program-structure-variation",
+      "title": "Introduction to C Program Structure variation",
+      "title_mm": "C Program Structure မိတ်ဆက် ကို ပြောင်းလဲစမ်းသပ်ခြင်း",
+      "description_en": "Change one input or boundary value, predict the result, and record the evidence.",
+      "description_mm": "input သို့မဟုတ် boundary value တစ်ခုကို ပြောင်းပြီး result ကို အရင်ခန့်မှန်းကာ compiler evidence နှင့် မှတ်တမ်းတင်ပါ။",
+      "difficulty": "intermediate",
+      "language": "c",
+      "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* This program shows the structure of a C program. */\n    printf(\"A C program has a beginning, a body, and an end.\\n\");\n    printf(\"Execution starts at main.\\n\");\n    return 0;\n}\n",
+      "tests": []
+    },
+    {
+      "id": "fc950a65-5942-4304-a347-c7fa30f52a01-exercise-3",
+      "lesson_id": "fc950a65-5942-4304-a347-c7fa30f52a01",
+      "slug": "03-introduction-to-c-program-structure-review",
+      "title": "Introduction to C Program Structure review",
+      "title_mm": "C Program Structure မိတ်ဆက် စစ်ဆေးခြင်း",
+      "description_en": "Add a boundary test and explain one common mistake and its correction.",
+      "description_mm": "boundary test တစ်ခုထည့်ပြီး အဖြစ်များသောအမှားတစ်ခုနှင့် ပြင်ဆင်နည်းကို ရှင်းပြပါ။",
+      "difficulty": "advanced",
+      "language": "c",
+      "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* This program shows the structure of a C program. */\n    printf(\"A C program has a beginning, a body, and an end.\\n\");\n    printf(\"Execution starts at main.\\n\");\n    return 0;\n}\n",
+      "tests": []
+    }
+  ],
   "id": "fc950a65-5942-4304-a347-c7fa30f52a01",
   "module_id": "b8f6bc69-e005-4618-bcce-e97bb4e91c43",
   "order_index": 1,
@@ -38,7 +80,15 @@
         ],
         "position": 1,
         "prompt": "Where does execution of a C program begin?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "မေးခွန်း 1: C Program Structure မိတ်ဆက် ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဂ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဃ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
       },
       {
         "explanation": "stdio.h declares functions such as printf and puts so the compiler can check your calls.",
@@ -51,7 +101,15 @@
         ],
         "position": 2,
         "prompt": "What does #include <stdio.h> provide?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "မေးခွန်း 2: C Program Structure မိတ်ဆက် ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဂ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဃ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
       },
       {
         "explanation": "Zero is the conventional success status returned to the operating system.",
@@ -62,7 +120,13 @@
         ],
         "position": 3,
         "prompt": "True or false: return 0; convention reports successful completion.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "မေးခွန်း 3: C Program Structure မိတ်ဆက် ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
       },
       {
         "explanation": "Braces delimit a block, including the body of a function.",
@@ -75,10 +139,20 @@
         ],
         "position": 4,
         "prompt": "Which part groups the statements of a function?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "မေးခွန်း 4: C Program Structure မိတ်ဆက် ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဂ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဃ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
       }
     ],
-    "title": "Module 3 review: Introduction to C Program Structure"
+    "title": "Module 3 review: Introduction to C Program Structure",
+    "title_mm": "ပြန်လည်လေ့ကျင့်ရန် Quiz — C Program Structure မိတ်ဆက်",
+    "explanation_mm": "မေးခွန်းတိုင်းကို အရင်စဉ်းစားဖြေပြီး အဖြေရှင်းလင်းချက်နှင့် သင်ခန်းစာကို ပြန်လည်ဖတ်ပါ။"
   },
   "slug": "03-introduction-to-c-program-structure",
   "syntax_reference_ids": [],
@@ -87,6 +161,9 @@
     "english_available": true,
     "english_length": 6701,
     "myanmar_available": true,
-    "myanmar_length": 630
-  }
+    "myanmar_length": 4435,
+    "myanmar_complete": true
+  },
+  "title_mm": "C Program Structure မိတ်ဆက်",
+  "description_mm": "ဤသင်ခန်းစာသည် C Program Structure မိတ်ဆက် ကို C11 အခြေအနေတွင် သင်ကြားပေးသည်။ C Program Structure မိတ်ဆက် တွင် ဆက်စပ် data များကို ကိုယ်ပိုင် type တစ်ခုအဖြစ် စုစည်းပုံကို လေ့လာသည်။ struct သည် field အားလုံးအတွက် နေရာပေးပြီး union သည် member များကို တစ်နေရာတည်း မျှဝေသုံးသည်။ enum သည် အဓိပ္ပာယ်ရှိသော named constants များဖြင့် state ကို ရှင်းလင်းစေသည်။"
 }

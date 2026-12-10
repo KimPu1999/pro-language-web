@@ -10,7 +10,7 @@ test.describe("compact lesson header and selectors", () => {
 
     for (const width of widths) {
       await page.setViewportSize({ width, height: 844 });
-      await expect(page.getByTestId("learning-navigation")).toBeVisible();
+      await expect(page.getByTestId("learning-navigation").first()).toBeVisible();
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       const metrics = await page.evaluate(() => ({
         documentWidth: document.documentElement.scrollWidth,
@@ -54,7 +54,7 @@ test.describe("compact lesson header and selectors", () => {
     });
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(lessonPath);
-    await expect(page.getByTestId("learning-navigation")).toBeVisible();
+    await expect(page.getByTestId("learning-navigation").first()).toBeVisible();
     await expect.poll(() => page.locator("html").getAttribute("data-theme")).toBe("dark");
     await expect.poll(() => page.locator("html").evaluate(element => getComputedStyle(element).getPropertyValue("--font-size-body").trim())).toBe("18px");
     const metrics = await page.evaluate(() => ({ documentWidth: document.documentElement.scrollWidth, viewportWidth: window.innerWidth }));

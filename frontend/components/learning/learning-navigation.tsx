@@ -78,9 +78,9 @@ function SearchableSelector({ kind, label, selectedLabel, options, open, onToggl
   }, [closeAndRestoreFocus, open]);
 
   return <div ref={rootRef} className="relative min-w-0">
-    <button ref={buttonRef} type="button" role="combobox" aria-label={kind === "module" ? "Current module" : "Current lesson"} disabled={disabled} aria-haspopup="listbox" aria-expanded={open} aria-controls={`${kind}-selector-menu`} onClick={onToggle} className="flex min-h-10 w-full min-w-0 items-center gap-2 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-left transition-colors hover:border-line-hover hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:cursor-not-allowed disabled:opacity-60">
-      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-surface-secondary text-accent">{options.find(option => option.current)?.icon}</span>
-      <span className="min-w-0 flex-1"><span className="block text-[9px] font-semibold uppercase tracking-[.14em] text-muted">{label}</span><span className="mt-0.5 block break-words text-sm font-semibold leading-5 text-text">{selectedLabel}</span></span>
+    <button ref={buttonRef} type="button" role="combobox" aria-label={kind === "module" ? "Current module" : "Current lesson"} disabled={disabled} aria-haspopup="listbox" aria-expanded={open} aria-controls={`${kind}-selector-menu`} onClick={onToggle} className="flex h-full min-h-12 w-full min-w-0 items-center gap-2 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-left transition-colors hover:border-line-hover hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:cursor-not-allowed disabled:opacity-60">
+      <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-surface-secondary text-accent">{options.find(option => option.current)?.icon}</span>
+      <span className="min-w-0 flex-1"><span className="block text-[10px] font-medium text-muted">{label}</span><span className="mt-0.5 block break-words text-sm font-semibold leading-5 text-text">{selectedLabel}</span></span>
       {open ? <ArrowUp size={17} className="shrink-0 text-muted" aria-hidden="true" /> : <ArrowDown size={17} className="shrink-0 text-muted" aria-hidden="true" />}
     </button>
     {open && <div id={`${kind}-selector-menu`} role="listbox" aria-label={label} className={`absolute z-50 mt-2 w-full min-w-[min(20rem,calc(100vw-2rem))] rounded-lg border border-line bg-surface p-2 shadow-lg ${above ? "bottom-full mb-2 mt-0" : "top-full"}`}>
@@ -114,8 +114,8 @@ export function LearningNavigation({ courseSlug, course, currentModuleId, curren
   }), [course.modules, currentModule?.id, localized, progress, t]);
   const lessonOptions = useMemo<SelectorOption[]>(() => (currentModule?.lessons ?? []).map(lesson => {
     const status = progressLesson(progress, lesson.id);
-    return { id: lesson.id, label: lesson.title, secondary: `${t("lesson")} ${lesson.order_index} · ${lesson.duration_minutes ?? 30} min`, icon: <LessonIcon title={lesson.title} completed={Boolean(status?.completed)} size={16} />, completed: Boolean(status?.completed), current: lesson.id === currentLessonId };
-  }), [currentLessonId, currentModule?.lessons, progress, t]);
+    return { id: lesson.id, label: localized(lesson.title, lesson.title_mm), searchText: `${lesson.title} ${lesson.title_mm ?? ""}`, secondary: `${t("lesson")} ${lesson.order_index} · ${lesson.duration_minutes ?? 30} min`, icon: <LessonIcon title={lesson.title} completed={Boolean(status?.completed)} size={16} />, completed: Boolean(status?.completed), current: lesson.id === currentLessonId };
+  }), [currentLessonId, currentModule?.lessons, localized, progress, t]);
   useEffect(() => { let active = true; api.courseProgress(courseSlug).then(value => { if (active) setProgress(value); }).catch(() => { if (active) setProgress(null); }); return () => { active = false; }; }, [courseSlug]);
 
   function navigateModule(moduleId: string) {
@@ -136,6 +136,6 @@ export function LearningNavigation({ courseSlug, course, currentModuleId, curren
 
   return <section aria-label={t("learningNavigation")} data-testid="learning-navigation" className="relative z-30 mt-3 min-w-0">
     {progress && <div className="mb-1 flex justify-end text-[11px] text-muted"><span>{progress.completed_lessons}/{progress.total_lessons} {t("lessons")}</span></div>}
-    <div className="grid gap-2 sm:grid-cols-2"><SearchableSelector kind="module" label={t("module")} selectedLabel={currentModule ? `${currentModule.order_index}. ${localized(currentModule.title, currentModule.title_mm)}` : t("noModule")} options={moduleOptions} open={openSelector === "module"} onToggle={() => setOpenSelector(openSelector === "module" ? null : "module")} onSelect={navigateModule} disabled={!course.modules.length} /><SearchableSelector kind="lesson" label={t("lesson")} selectedLabel={currentLesson ? `${currentLesson.order_index}. ${currentLesson.title}` : t("noLessonsInModule")} options={lessonOptions} open={openSelector === "lesson"} onToggle={() => setOpenSelector(openSelector === "lesson" ? null : "lesson")} onSelect={navigateLesson} disabled={!lessonOptions.length} /></div>
+    <div className="grid min-w-0 items-stretch gap-2 md:grid-cols-2"><SearchableSelector kind="module" label={t("module")} selectedLabel={currentModule ? `${currentModule.order_index}. ${localized(currentModule.title, currentModule.title_mm)}` : t("noModule")} options={moduleOptions} open={openSelector === "module"} onToggle={() => setOpenSelector(openSelector === "module" ? null : "module")} onSelect={navigateModule} disabled={!course.modules.length} /><SearchableSelector kind="lesson" label={t("lesson")} selectedLabel={currentLesson ? `${currentLesson.order_index}. ${localized(currentLesson.title, currentLesson.title_mm)}` : t("noLessonsInModule")} options={lessonOptions} open={openSelector === "lesson"} onToggle={() => setOpenSelector(openSelector === "lesson" ? null : "lesson")} onSelect={navigateLesson} disabled={!lessonOptions.length} /></div>
   </section>;
 }

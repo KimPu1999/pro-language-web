@@ -1,7 +1,7 @@
 import catalog from "../../apps/platform/content/courses/index.json";
 import type { Course, Language, Paginated } from "./types";
 
-type CatalogCourse = (typeof catalog.courses)[number];
+type CatalogCourse = (typeof catalog.courses)[number] & { title_mm?: string; description_mm?: string; short_description_mm?: string; outcomes?: string[]; outcomes_mm?: string[]; requirements?: string[]; requirements_mm?: string[] };
 
 export function getStaticCourses(): Course[] {
   return (catalog.courses as CatalogCourse[])
@@ -9,10 +9,13 @@ export function getStaticCourses(): Course[] {
     .map((course) => ({
       id: course.id,
       title: course.title,
+      title_mm: course.title_mm,
       display_title: course.display_title || undefined,
       slug: course.slug,
       description: course.short_description,
+      description_mm: course.description_mm,
       short_description: course.short_description,
+      short_description_mm: course.short_description_mm,
       card_short_description: course.short_description,
       technology_name: course.technology_name || course.language.name,
       card_logo_url: course.card_logo_url,
@@ -26,8 +29,10 @@ export function getStaticCourses(): Course[] {
       category: course.category,
       duration_minutes: course.duration_minutes,
       language: { ...course.language, color: "" } satisfies Language,
-      outcomes: [],
-      requirements: [],
+      outcomes: course.outcomes ?? [],
+      outcomes_mm: course.outcomes_mm ?? [],
+      requirements: course.requirements ?? [],
+      requirements_mm: course.requirements_mm ?? [],
       module_count: course.module_count,
       lesson_count: course.lesson_count,
     }));

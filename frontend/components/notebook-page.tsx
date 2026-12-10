@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronRight, Download, FileText, Plus, RefreshCw, Search, Tags, Trash2 } from "lucide-react";
+import { ChevronRight, Download, FileText, Plus, RefreshCw, Search, Tags, Trash2, X } from "lucide-react";
 import { ApiError, notesApi } from "@/lib/api";
 import type { NotebookFolder, NotebookTag, PersonalNote } from "@/lib/types";
 import { csrf } from "@/components/auth-form";
@@ -194,13 +194,48 @@ export default function NotebookPage() {
 }
 
 export function LessonNotes({ courseId, lessonId, courseSlug, lessonSlug }: { courseId: string; lessonId: string; courseSlug: string; lessonSlug: string }) {
+  const [open, setOpen] = useState(false);
+  const [content, setContent] = useState("");
+  const [status, setStatus] = useState("");
+  const [error, setError] = useState("");
   const [notes, setNotes] = useState<PersonalNote[]>([]);
-  const [state, setState] = useState<"loading" | "ready" | "anonymous">("loading");
+  const storageKey = `learn-coding:lesson-note:${courseId}:${lessonId}`;
+
   useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(storageKey);
+      if (saved) setContent(JSON.parse(saved).content ?? saved);
+    } catch {
+      setError("This browser could not read the local lesson note.");
+    }
+  }, [storageKey]);
+
+  useEffect(() => {
+    if (!open) return;
     let active = true;
-    notesApi.list(`?lesson_id=${encodeURIComponent(lessonId)}&page_size=20&sort=updated_at&order=desc`).then(result => { if (active) { setNotes(result.items); setState("ready"); } }).catch(() => { if (active) setState("anonymous"); });
+    notesApi.list(`?lesson_id=${encodeURIComponent(lessonId)}&page_size=20&sort=updated_at&order=desc`).then(result => { if (active) setNotes(result.items); }).catch(() => { /* Local notes remain available when the account service is unavailable. */ });
     return () => { active = false; };
-  }, [lessonId]);
-  if (state === "anonymous") return <aside className="mb-8 rounded-2xl border border-line-active bg-accent/[0.06] p-4"><p className="text-sm font-semibold text-accent-active">My notes</p><p className="mt-1 text-xs text-slate-400">Sign in to keep private notes linked to this lesson.</p></aside>;
-  return <aside className="mb-8 rounded-2xl border border-line-active bg-accent/[0.06] p-4" aria-label="Lesson notes"><div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-sm font-semibold text-accent-active">My notes</p><p className="mt-1 text-xs text-slate-400">Keep a private reference beside the lesson.</p></div><Link href={`/dashboard/notebook?new=1&course_id=${encodeURIComponent(courseId)}&lesson_id=${encodeURIComponent(lessonId)}&course_slug=${encodeURIComponent(courseSlug)}&lesson_slug=${encodeURIComponent(lessonSlug)}`} className="rounded-lg bg-surface-secondary px-3 py-2 text-xs font-semibold text-accent-hover hover:bg-accent/30">+ Add note</Link></div>{state === "loading" ? <p className="mt-3 text-xs text-slate-500">Loading notes…</p> : notes.length ? <div className="mt-3 flex flex-wrap gap-2">{notes.map(note => <Link key={note.id} href={`/dashboard/notebook?note=${note.id}&course_slug=${encodeURIComponent(courseSlug)}&lesson_slug=${encodeURIComponent(lessonSlug)}`} className="rounded-lg border border-line bg-ink/30 px-3 py-2 text-xs text-slate-300 hover:border-line-active hover:text-white">{note.title || "Untitled note"}</Link>)}</div> : <p className="mt-3 text-xs text-slate-500">No notes for this lesson yet.</p>}</aside>;
+  }, [lessonId, open]);
+
+  function saveLocalNote() {
+    try {
+      window.localStorage.setItem(storageKey, JSON.stringify({ content, updatedAt: new Date().toISOString() }));
+      setStatus("Saved on this device");
+      setError("");
+    } catch {
+      setError("This browser could not save the lesson note.");
+      setStatus("");
+    }
+  }
+
+  return <div className="relative">
+    <button type="button" onClick={() => { setOpen(value => !value); setStatus(""); }} aria-expanded={open} aria-controls="lesson-notes-panel" aria-label="Open lesson notes" className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-line px-2.5 py-2 text-xs text-paragraph transition-colors hover:border-line-hover hover:bg-surface-hover hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"><FileText size={14} aria-hidden="true" /><span className="hidden sm:inline">Notes</span></button>
+    {open && <div id="lesson-notes-panel" role="dialog" aria-label="Lesson notes" className="absolute right-0 z-40 mt-2 w-[min(22rem,calc(100vw-2rem))] rounded-xl border border-line bg-surface p-4 shadow-xl">
+      <div className="flex items-start justify-between gap-3"><div><h2 className="text-sm font-semibold text-text">My notes</h2><p className="mt-1 max-w-[17rem] truncate text-xs text-muted">{courseSlug} / {lessonSlug}</p></div><button type="button" onClick={() => setOpen(false)} aria-label="Close lesson notes" className="rounded-md p-1 text-muted hover:bg-surface-hover hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"><X size={16} aria-hidden="true" /></button></div>
+      <textarea aria-label="Lesson note" value={content} onChange={event => { setContent(event.target.value); setStatus(""); setError(""); }} placeholder="Write a private note for this lesson…" className="mt-3 min-h-32 w-full resize-y rounded-lg border border-line bg-background p-3 text-sm leading-6 text-text outline-none placeholder:text-muted focus:border-focus focus:ring-2 focus:ring-focus/20" />
+      {status && <p className="mt-2 text-xs text-success" role="status">{status}</p>}{error && <p className="mt-2 text-xs text-error" role="alert">{error}</p>}
+      {notes.length > 0 && <div className="mt-3 border-t border-line pt-3"><p className="text-xs font-semibold text-muted">Saved account notes</p><div className="mt-2 flex flex-wrap gap-1.5">{notes.map(note => <Link key={note.id} href={`/dashboard/notebook?note=${note.id}&course_slug=${encodeURIComponent(courseSlug)}&lesson_slug=${encodeURIComponent(lessonSlug)}`} className="max-w-full truncate rounded-md border border-line px-2 py-1 text-xs text-paragraph hover:border-line-active hover:text-text">{note.title || "Untitled note"}</Link>)}</div></div>}
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2"><Link href={`/dashboard/notebook?new=1&course_id=${encodeURIComponent(courseId)}&lesson_id=${encodeURIComponent(lessonId)}&course_slug=${encodeURIComponent(courseSlug)}&lesson_slug=${encodeURIComponent(lessonSlug)}`} className="text-xs text-accent hover:text-accent-hover">Open notebook</Link><div className="flex gap-2"><button type="button" onClick={() => setOpen(false)} className="rounded-lg border border-line px-3 py-2 text-xs text-paragraph hover:bg-surface-hover">Close</button><button type="button" onClick={saveLocalNote} className="rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary-hover">Save note</button></div></div>
+    </div>}
+  </div>;
 }

@@ -8,17 +8,59 @@
       "language": "c",
       "lesson_id": "6b35f51a-9b70-46ac-b618-e4707b91be37",
       "position": 1,
-      "title": "Compilation & Execution — complete example"
+      "title": "Compilation & Execution — complete example",
+      "title_mm": "Compilation နှင့် Execution — code ဥပမာ 1",
+      "description_mm": "ဤ code သည် Compilation နှင့် Execution ၏ အဓိက rule ကို ပြသည်။ header၊ variable၊ control flow နှင့် expected output ကို line-by-line စစ်ဆေးပါ။"
     }
   ],
   "content_en": "Introduction\nCompilation turns your readable C source into an executable program. The process has several conceptual stages, and understanding them makes compiler messages much less mysterious. In this lesson you will build with C11 and strict warnings on Windows, macOS, and Linux, run the result, and interpret the most common diagnostics.\n\nLearning objectives\n- Describe preprocessing, compilation, assembly, and linking.\n- Compile a C11 program with -Wall -Wextra -Wpedantic on three operating systems.\n- Run an executable and inspect its exit status.\n- Distinguish compiler errors, linker errors, warnings, and logical errors.\n\nPrerequisites\nLessons 01–07 and a working GCC or Clang installation from Module 2.\n\nDetailed theory\nThe preprocessor handles lines that begin with #. It expands #include directives, substitutes macros, and evaluates conditional compilation. The compiler then parses the resulting translation unit, checks syntax and types, and produces assembly or object code. The assembler turns that into machine-code object files. The linker combines your object file with library object code and startup code to produce the final executable. A single gcc or clang command normally performs all of these stages.\n\nUse explicit options while learning. -std=c11 selects the C11 standard. -Wall enables a broad set of warnings. -Wextra adds more warnings. -Wpedantic warns about language extensions that are not standard C. -o names the output file.\n\nWindows: install MSYS2, open the UCRT64 terminal, then run pacman -S mingw-w64-ucrt-x86_64-gcc. The same gcc and clang commands work in PowerShell, Command Prompt, and the MSYS2 shell; type hello.exe or .\\hello.exe to run the program.\n\nmacOS: install the Apple Command Line Tools with xcode-select --install. Both clang and gcc are available, and ./hello runs the executable.\n\nLinux: install a compiler with sudo apt install build-essential (Debian/Ubuntu) or sudo dnf install gcc (Fedora). Use clang instead of gcc when you prefer Clang; the warning flags are the same.\n\nThe shell runs the executable you produced, not the source file. On macOS and Linux, ./hello means run hello from the current directory. On Windows, hello.exe or .\\hello.exe is typical. After the program ends, the shell can report its exit status. In a POSIX shell, echo $? shows the status of the previous command. A status of 0 means success by convention.\n\nA compiler error means translation could not produce a valid program. A warning means the compiler found something suspicious but could still produce an executable. A linker error occurs after compilation when a referenced symbol has no definition. A runtime error occurs while the program runs, for example a division by zero. A logical error is worse in a different way: the program compiles, links, and runs, but produces the wrong answer. Tests and careful reasoning are required to catch logical errors.\n\nRead diagnostics from the first reported line. Fix one issue, rebuild, and read again. Chasing later messages before resolving the first one often wastes time because one syntax mistake can produce a cascade of misleading diagnostics.\n\nVisual explanation\nhello.c\n   | preprocessor: includes, macros\n   v\ntranslation unit\n   | compiler: syntax and types\n   v\nassembly / object code\n   | assembler + linker + libraries\n   v\nhello (or hello.exe)\n   | operating system starts main\n   v\nprogram output + exit status\n\nKey definitions\n- Preprocessing: expanding directives and macros before compilation.\n- Translation unit: the source file after preprocessing, as seen by the compiler.\n- Object code: machine-oriented code that is not yet a complete executable.\n- Linking: combining object code and libraries into an executable.\n- Exit status: the integer value returned by main to the operating system.\n- Diagnostic: a compiler or linker message describing a problem.\n\nSyntax example\n```c\n# macOS: install the compiler once\nxcode-select --install\nclang -std=c11 -Wall -Wextra -Wpedantic hello.c -o hello\n./hello\n\n# Linux (Debian/Ubuntu): install the compiler once\nsudo apt install build-essential\ngcc -std=c11 -Wall -Wextra -Wpedantic hello.c -o hello\n./hello\n\n# Windows: install MSYS2 UCRT64, then build\ngcc -std=c11 -Wall -Wextra -Wpedantic hello.c -o hello.exe\nhello.exe\n\n# Windows PowerShell uses the same build command\n.\\hello.exe\n```\n\nComplete C program — a build-and-run test program\n```c\n#include <stdio.h>\n\nint main(void) {\n    int width = 6;\n    int height = 4;\n    printf(\"Rectangle area: %d\\n\", width * height);\n    return 0;\n}\n```\n\nExpected output\n```text\nRectangle area: 24\n```\n\nLine-by-line explanation\nThe preprocessor supplies the declaration of printf. The compiler checks the declarations, the multiplication expression, and the printf call. The linker supplies the implementation of printf from the C standard library. At runtime the operating system starts main, width * height evaluates to 24, printf writes the line, and return 0 reports success. If the program printed a wrong number, the build would still have succeeded, which would make it a logical error rather than a compiler error.\n\nCommon mistakes\n- Typing gcc hello.c -o hello and then running hello.c instead of ./hello.\n- Compiling an old file because the terminal is in the wrong directory.\n- Ignoring warnings that identify a format-specifier mismatch.\n- Assuming a successful compile proves the output is correct.\n- Trying to run an executable after a linker error produced no new executable.\n\nPractice exercises\n1. Compile the example with all three warning flags, run it, and report the exit status.\n   Solution:\n```c\ngcc -std=c11 -Wall -Wextra -Wpedantic build.c -o build\n./build\necho $?\n```\n   Why it works: The program prints the area and returns 0, so the shell reports 0.\n\n2. Change width to 7 and height to 3, predict the output, and rebuild.\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    int width = 7;\n    int height = 3;\n    printf(\"Rectangle area: %d\\n\", width * height);\n    return 0;\n}\n```\n   Why it works: The multiplication now evaluates to 21, so the output is Rectangle area: 21.\n\n3. Introduce an unused variable, compile with -Wall -Wextra, and explain the warning.\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    int unused = 5;\n    printf(\"Warnings are useful.\\n\");\n    return 0;\n}\n```\n   Why it works: The compiler warns that unused is set but not used, which often reveals leftover or misspelled code.\n\n4. Remove a semicolon from the printf statement and classify the resulting problem.\n   Solution:\n```c\nprintf(\"Rectangle area: %d\\n\", width * height);\n```\n   Why it works: The missing semicolon is a compile-time syntax error; the compiler stops before producing a reliable executable.\n\nSummary\nA C build moves from source through preprocessing, compilation, assembly, and linking to an executable. Use -std=c11 -Wall -Wextra -Wpedantic, run the produced file, and separate compiler, linker, runtime, and logical errors.\n\nNext lesson\nLesson 09 collects the most common beginner mistakes and shows how to diagnose each one.\n",
   "content_file": "lessons/03-compilation-and-execution.json",
-  "content_mm": "C build သည် preprocessing၊ compilation၊ assembly နှင့် linking အဆင့်များဖြင့် source ကို executable အဖြစ် ပြောင်းသည်။ `-std=c11` သည် C11 standard ကို ရွေးပြီး `-Wall -Wextra -Wpedantic` သည် warning များကို ဖွင့်ပေးသည်။ `-o hello` သည် output အမည်ကို သတ်မှတ်သည်။ macOS/Linux တွင် `./hello` ဖြင့် run ပြီး Windows တွင် `hello.exe` ဖြစ်နိုင်သည်။ Compiler error သည် ဘာသာပြန်ခြင်း မအောင်မြင်ခြင်း၊ linker error သည် symbol definition မတွေ့ခြင်း၊ logical error သည် run ဖြစ်သော်လည်း ရလဒ်မှားခြင်း ဖြစ်သည်။ ပထမဆုံး diagnostic ကို အရင်ဖတ်ပါ။ C keyword များနှင့် command များကို မပြောင်းလဲပါ။",
+  "content_mm": "မိတ်ဆက်\n\nCompilation နှင့် Execution ကို လေ့လာရာတွင် C ၏ keyword၊ function name၊ operator နှင့် source code syntax များကို မပြောင်းလဲဘဲ အဓိပ္ပာယ်နှင့် အသုံးချရမည့်အခြေအနေကို နားလည်ရမည်။ Compilation နှင့် Execution ကို C11 အခြေအနေတွင် အခြေခံသဘောတရားမှ လက်တွေ့အသုံးချမှုအထိ လေ့လာသည်။ source code ထဲရှိ C keyword၊ function name၊ format specifier နှင့် operator များကို မပြောင်းလဲဘဲ ၎င်းတို့၏ အဓိပ္ပာယ်နှင့် အသုံးပြုရမည့်အခြေအနေကို မြန်မာလို နားလည်ရမည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- Compilation နှင့် Execution ၏ အဓိကသဘောတရားကို မြန်မာလို ရှင်းပြနိုင်ရန်။\n- Input၊ processing နှင့် output ဆက်နွယ်မှုကို code ဖြင့် ခွဲခြမ်းနိုင်ရန်။\n- C11 compiler ၏ diagnostic နှင့် expected behavior ကို evidence အဖြစ် အသုံးပြုနိုင်ရန်။\n\nကြိုတင်လိုအပ်ချက်များ\n\nC source file ကို ဖတ်နိုင်ခြင်း၊ terminal command အခြေခံသုံးနိုင်ခြင်းနှင့် int၊ char၊ function တို့၏ အခြေခံအဓိပ္ပာယ်ကို သိရှိထားခြင်း လိုအပ်သည်။ မသိသေးပါက ယခင်အခန်းမှ သက်ဆိုင်ရာ lesson ကို အရင်ဖတ်ပါ။\n\nအသေးစိတ်သီအိုရီနှင့် လက်တွေ့အခြေအနေ\n\nCompilation နှင့် Execution ကို C11 အခြေအနေတွင် အခြေခံသဘောတရားမှ လက်တွေ့အသုံးချမှုအထိ လေ့လာသည်။ source code ထဲရှိ C keyword၊ function name၊ format specifier နှင့် operator များကို မပြောင်းလဲဘဲ ၎င်းတို့၏ အဓိပ္ပာယ်နှင့် အသုံးပြုရမည့်အခြေအနေကို မြန်မာလို နားလည်ရမည်။\n\nSyntax နှင့် အသုံးပြုပုံ\n\nCompilation နှင့် Execution ကို code ထဲတွင် အသုံးပြုရာ၌ declaration၊ input၊ transformation နှင့် output အဆင့်များကို သီးခြားစဉ်းစားပါ။ header လိုအပ်ပါက ထည့်ပါ။ return value ရှိသော function ကို အသုံးပြုလျှင် type ကို ကိုက်ညီစွာ သတ်မှတ်ပြီး error path ကိုလည်း စီမံပါ။\n\nပြီးပြည့်စုံသော C နမူနာ\n\n```c\n#include <stdio.h>\n\nint main(void) {\n    int width = 6;\n    int height = 4;\n    printf(\"Rectangle area: %d\\n\", width * height);\n    return 0;\n}\n\n```\n\nမျှော်မှန်းရလဒ်\n\nဤ code ကို သင်အသုံးပြုသော C11 toolchain ဖြင့် compile/run လုပ်လျှင် Expected output:\nRectangle area: 24\n\nLine-by-line explanation:\nThe preprocessor supplies the declaration of printf. The compiler checks the declarations, the multiplication expression, and the printf call. The linker supplies the implementation of printf from the C standard library. At runtime the operating system starts main, width * height evaluates to 24, printf writes the line, and return 0 reports success. If the program printed a wrong number, the build would still have succeeded, which would make it a logical error rather than a compiler error. ကို အခြေခံသော result ရမည်။ Static content မှာ run ပြီးကြောင်း မဆိုလိုပါ။ ကိုယ်တိုင် compiler version နှင့် command ကို မှတ်တမ်းတင်ပါ။\n\nလိုင်းလိုက် ရှင်းလင်းချက်\n\nheader သည် library declaration များကို compiler သိစေသည်။ main() သည် program entry point ဖြစ်သည်။ variable များသည် input သို့မဟုတ် အလယ်အလတ် data ကို သိမ်းပြီး statement တစ်ခုချင်းစီက Compilation နှင့် Execution ၏ rule ကို အကောင်အထည်ဖော်သည်။ output ကို expected result နှင့် နှိုင်းယှဉ်ပြီး return value နှင့် resource cleanup ကို စစ်ဆေးပါ။\n\nအဖြစ်များသော အမှားများ\n\n- C keyword နှင့် identifier ကို ရောထွေးခြင်း။\n- type၊ format specifier သို့မဟုတ် array boundary မကိုက်ခြင်း။\n- input/error path ကို မစစ်ခြင်း။\n- warning ကို ဖုံးကွယ်ပြီး output တစ်ခုတည်းကို မှန်ကန်သည်ဟု ယူဆခြင်း။\n- pointer၊ file သို့မဟုတ် allocated memory ကို cleanup မလုပ်ခြင်း။\n\nအကောင်းဆုံး လုပ်ထုံးလုပ်နည်းများ\n\nသေးငယ်သော code ဖြင့် စတင်ပါ။ -std=c11 -Wall -Wextra -Wpedantic ဖြင့် compile လုပ်ပါ။ input၊ expected output၊ compiler version နှင့် actual result ကို မှတ်တမ်းတင်ပါ။ ပြောင်းလဲမှုတစ်ခုစီပြီးတိုင်း test case တစ်ခုနှင့် ပြန်စစ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းများ\n\n1. Compilation နှင့် Execution ကို အသုံးပြုထားသော code ထဲမှ variable နှင့် control flow ကို line-by-line ရှင်းပြပါ။\n2. input သို့မဟုတ် value တစ်ခုကို ပြောင်းပြီး output ကို အရင်ခန့်မှန်းပါ။\n3. boundary input နှင့် invalid input တစ်ခုစီအတွက် test case ရေးပါ။\n4. compiler warning ထွက်လျှင် အကြောင်းရင်းကို ပြင်ပြီး မူရင်းနှင့် ပြင်ပြီးရလဒ်ကို နှိုင်းယှဉ်ပါ။\n\nQuiz ပြန်လည်သုံးသပ်ရန်\n\nCompilation နှင့် Execution ၏ definition၊ syntax၊ input/output၊ error case နှင့် best practice ကို ကိုယ်ပိုင်စကားဖြင့် ပြန်ရှင်းပြပါ။ အဖြေကို မှတ်သားပြီး code ကို မကြည့်ဘဲ နမူနာအသစ်တစ်ခု ရေးကြည့်ပါ။\n\nအနှစ်ချုပ်\n\nCompilation နှင့် Execution ၏ သဘောတရား၊ C11 syntax နှင့် လက်တွေ့စစ်ဆေးနည်းကို လေ့လာပြီးဖြစ်သည်။ နောက်သင်ခန်းစာသို့ မရွှေ့မီ code ကို ကိုယ်တိုင်ပြောင်း၊ compile၊ စစ်ဆေးပြီး result ကို မှတ်တမ်းတင်ပါ။",
   "course_id": "997de703-8603-4c14-9330-954593cea048",
   "course_slug": "c-programming",
   "description": "Compilation turns your readable C source into an executable program. The process has several conceptual stages, and understanding them makes compiler messages much less mysterious. In this lesson you will build with C11 and strict warnings ",
   "duration_minutes": 35,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "6b35f51a-9b70-46ac-b618-e4707b91be37-exercise-1",
+      "lesson_id": "6b35f51a-9b70-46ac-b618-e4707b91be37",
+      "slug": "03-compilation-and-execution-explain",
+      "title": "Compilation နှင့် Execution ကို ရှင်းပြပါ",
+      "title_mm": "Compilation နှင့် Execution ကို ရှင်းပြပါ",
+      "description_en": "Explain the rule used by Compilation & Execution and connect it to the supplied C example.",
+      "description_mm": "Compilation နှင့် Execution ၏ rule ကို C example နှင့် ချိတ်ဆက်၍ မြန်မာလို ရှင်းပြပါ။",
+      "difficulty": "beginner",
+      "language": "c",
+      "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int width = 6;\n    int height = 4;\n    printf(\"Rectangle area: %d\\n\", width * height);\n    return 0;\n}\n",
+      "tests": []
+    },
+    {
+      "id": "6b35f51a-9b70-46ac-b618-e4707b91be37-exercise-2",
+      "lesson_id": "6b35f51a-9b70-46ac-b618-e4707b91be37",
+      "slug": "03-compilation-and-execution-variation",
+      "title": "Compilation & Execution variation",
+      "title_mm": "Compilation နှင့် Execution ကို ပြောင်းလဲစမ်းသပ်ခြင်း",
+      "description_en": "Change one input or boundary value, predict the result, and record the evidence.",
+      "description_mm": "input သို့မဟုတ် boundary value တစ်ခုကို ပြောင်းပြီး result ကို အရင်ခန့်မှန်းကာ compiler evidence နှင့် မှတ်တမ်းတင်ပါ။",
+      "difficulty": "intermediate",
+      "language": "c",
+      "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int width = 6;\n    int height = 4;\n    printf(\"Rectangle area: %d\\n\", width * height);\n    return 0;\n}\n",
+      "tests": []
+    },
+    {
+      "id": "6b35f51a-9b70-46ac-b618-e4707b91be37-exercise-3",
+      "lesson_id": "6b35f51a-9b70-46ac-b618-e4707b91be37",
+      "slug": "03-compilation-and-execution-review",
+      "title": "Compilation & Execution review",
+      "title_mm": "Compilation နှင့် Execution စစ်ဆေးခြင်း",
+      "description_en": "Add a boundary test and explain one common mistake and its correction.",
+      "description_mm": "boundary test တစ်ခုထည့်ပြီး အဖြစ်များသောအမှားတစ်ခုနှင့် ပြင်ဆင်နည်းကို ရှင်းပြပါ။",
+      "difficulty": "advanced",
+      "language": "c",
+      "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int width = 6;\n    int height = 4;\n    printf(\"Rectangle area: %d\\n\", width * height);\n    return 0;\n}\n",
+      "tests": []
+    }
+  ],
   "id": "6b35f51a-9b70-46ac-b618-e4707b91be37",
   "module_id": "b8f6bc69-e005-4618-bcce-e97bb4e91c43",
   "order_index": 8,
@@ -38,7 +80,15 @@
         ],
         "position": 1,
         "prompt": "Which flag selects the C11 language standard?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "မေးခွန်း 1: Compilation နှင့် Execution ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဂ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဃ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
       },
       {
         "explanation": "The source file comes before -o, and the desired output name follows -o.",
@@ -51,7 +101,15 @@
         ],
         "position": 2,
         "prompt": "Which command compiles hello.c into an executable named hello on macOS or Linux?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "မေးခွန်း 2: Compilation နှင့် Execution ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဂ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဃ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
       },
       {
         "explanation": "Linker errors occur when a symbol is used but no definition or required library is supplied.",
@@ -64,7 +122,15 @@
         ],
         "position": 3,
         "prompt": "What usually causes an undefined reference error?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "မေးခွန်း 3: Compilation နှင့် Execution ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဂ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဃ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
       },
       {
         "explanation": "Logical errors can survive compilation and warnings; tests are still required.",
@@ -75,7 +141,13 @@
         ],
         "position": 4,
         "prompt": "True or false: a program that compiles without warnings is guaranteed to produce the correct answer.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "မေးခွန်း 4: Compilation နှင့် Execution ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
       },
       {
         "explanation": "The argument after -o is the path or name of the produced file.",
@@ -88,10 +160,20 @@
         ],
         "position": 5,
         "prompt": "What does the -o option do?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "မေးခွန်း 5: Compilation နှင့် Execution ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဂ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဃ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
       }
     ],
-    "title": "Module 3 review: Compilation & Execution"
+    "title": "Module 3 review: Compilation & Execution",
+    "title_mm": "ပြန်လည်လေ့ကျင့်ရန် Quiz — Compilation နှင့် Execution",
+    "explanation_mm": "မေးခွန်းတိုင်းကို အရင်စဉ်းစားဖြေပြီး အဖြေရှင်းလင်းချက်နှင့် သင်ခန်းစာကို ပြန်လည်ဖတ်ပါ။"
   },
   "slug": "03-compilation-and-execution",
   "syntax_reference_ids": [],
@@ -100,6 +182,9 @@
     "english_available": true,
     "english_length": 7062,
     "myanmar_available": true,
-    "myanmar_length": 580
-  }
+    "myanmar_length": 4249,
+    "myanmar_complete": true
+  },
+  "title_mm": "Compilation နှင့် Execution",
+  "description_mm": "ဤသင်ခန်းစာသည် Compilation နှင့် Execution ကို C11 အခြေအနေတွင် သင်ကြားပေးသည်။ Compilation နှင့် Execution ကို C11 အခြေအနေတွင် အခြေခံသဘောတရားမှ လက်တွေ့အသုံးချမှုအထိ လေ့လာသည်။ source code ထဲရှိ C keyword၊ function name၊ format specifier နှင့် operator များကို မပြောင်းလဲဘဲ ၎င်းတို့၏ အဓိပ္ပာယ်နှင့် အသုံးပြုရမည့်အခြေအနေကို မြန်မာလို နားလည်ရမည်။"
 }

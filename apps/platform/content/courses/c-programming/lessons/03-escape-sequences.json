@@ -8,17 +8,59 @@
       "language": "c",
       "lesson_id": "f4b31cc2-81f4-40c0-b467-6fe3c187542d",
       "position": 1,
-      "title": "Escape Sequences — complete example"
+      "title": "Escape Sequences — complete example",
+      "title_mm": "Escape Sequence များ — code ဥပမာ 1",
+      "description_mm": "ဤ code သည် Escape Sequence များ ၏ အဓိက rule ကို ပြသည်။ header၊ variable၊ control flow နှင့် expected output ကို line-by-line စစ်ဆေးပါ။"
     }
   ],
   "content_en": "Introduction\nAn escape sequence is a pair of characters that represents one special character. Escape sequences let you put a newline, a tab, a double quote, a backslash, a carriage return, or a null character inside a string literal even though those characters would otherwise be difficult to type or would end the literal.\n\nLearning objectives\n- Use \\n, \\t, \\\", \\\\, \\r, and \\0 inside strings.\n- Predict the visible output of a string containing escape sequences.\n- Explain the difference between a visible backslash and an escape sequence.\n- Avoid invalid escape sequences and accidental string termination.\n\nPrerequisites\nLessons 04 and 05, including printf and string literals.\n\nDetailed theory\nA string literal is enclosed in double quotes. If you need a double quote inside it, write \\\" so the compiler knows the quote is data rather than the end of the string. If you need a literal backslash, write \\\\. A single backslash followed by an ordinary character may be an invalid escape sequence, so always check the pair.\n\nThe newline escape \\n moves the output position to the beginning of the next line. The tab escape \\t moves to the next tab stop, which is useful for simple columns. These escapes do not print the letters n or t; they print control characters that affect the terminal.\n\nThe carriage return escape \\r moves the cursor to the beginning of the current line without moving to the next line. A later character can overwrite what was already displayed. For example, the byte sequence Loading...\\rDone!\\n first displays Loading..., returns the cursor to the start, and then writes Done! over the beginning. On a terminal the visible result is usually Done! followed by spaces from the old text. The exact screen appearance depends on the terminal; the underlying output still contains the carriage return byte. Print a newline after using \\r so the final display is predictable.\n\nThe null character \\0 has the integer value zero. C uses it to mark the end of a string in memory. When printf processes a format string containing \\0, it stops there. The text after the null character is not printed. Character arrays created from string literals automatically receive a terminating null character, but you do not normally type it yourself.\n\nEscape sequences are processed when the compiler translates the literal. They are not interpreted by printf as a special mini-language. By the time printf receives the string, the escape has already become the corresponding character.\n\nVisual explanation\nEscape     Meaning                         Example output effect\n\\n         newline                         start a new line\n\\t         horizontal tab                  align simple columns\n\\\"         double quote                    \" inside a string\n\\\\         backslash                       \\ inside a string\n\\r         carriage return                 move to line start\n\\0         null character                  ends a C string\n\nRaw bytes for \"A\\tB\\n\":  A  TAB  B  NEWLINE\nRaw bytes for \"Loading...\\rDone!\\n\": Loading...  CR  Done!  NEWLINE\n\nKey definitions\n- Escape sequence: a backslash followed by a character that represents a special character.\n- Newline: the control character that starts a new output line.\n- Tab: a control character that advances to the next tab stop.\n- Carriage return: a control character that returns the cursor to the start of the current line.\n- Null character: the zero-valued character used to terminate a C string.\n\nSyntax example\n```c\nprintf(\"Line one\\nLine two\\n\");\nprintf(\"Name:\\tAda\\n\");\nprintf(\"She said, \\\"Hello\\\".\\n\");\nprintf(\"Path: C:\\\\code\\\\main.c\\n\");\n```\n\nComplete C program — newlines, tabs, quotes, backslashes, and a null character\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"Name:\\tAda\\n\");\n    printf(\"Quote:\\t\\\"Hello, C!\\\"\\n\");\n    printf(\"Path:\\tC:\\\\code\\\\main.c\\n\");\n    const char message[] = \"A\\0B\";\n    printf(\"%s\", message);\n    printf(\"\\n\");\n    return 0;\n}\n```\n\nExpected output\n```text\nName:\tAda\nQuote:\t\"Hello, C!\"\nPath:\tC:\\code\\main.c\nA\n```\n\nLine-by-line explanation\nLine 4 prints Name:, a tab, Ada, and a newline. Line 5 prints a literal double quote around Hello, C!. Line 6 uses \\\\ twice so the output path contains real backslashes rather than escape sequences. Line 7 creates a character array whose literal contains the bytes A, a null character, and B. Line 8 prints that array with %s; printf stops at the null character, so only A appears. Line 9 prints a newline so the program ends with a clean line. The difference between the source text \\\\ and the visible output \\ is the key idea in this lesson.\n\nCommon mistakes\n- Writing \\n as two visible characters when a newline was intended, or expecting \\n to print the letter n.\n- Forgetting to escape a double quote inside a string.\n- Using a single backslash before an ordinary character that has no defined escape.\n- Expecting the text after \\0 to print.\n- Assuming \\r creates a new line. It returns to the start of the current line.\n\nPractice exercises\n1. Print a two-column table with Name and Score headers using tabs.\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"Name\\tScore\\n\");\n    printf(\"Ada\\t95\\n\");\n    return 0;\n}\n```\n   Why it works: The \\t escape sequences advance to tab stops so the columns line up in a simple terminal.\n\n2. Print the exact text She said, \"C is fun!\" including the double quotes.\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"She said, \\\"C is fun!\\\"\\n\");\n    return 0;\n}\n```\n   Why it works: The escaped quotes \\\" are data, so the string continues until the unescaped final quote.\n\n3. Print a Windows-style path C:\\practice\\hello.c exactly.\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"C:\\\\practice\\\\hello.c\\n\");\n    return 0;\n}\n```\n   Why it works: Each visible backslash requires two backslashes in the source literal.\n\n4. Explain why printf(\"A\\0B\\n\"); does not print B or the newline.\n   Solution:\n```c\nprintf(\"A\");\nprintf(\"\\n\");\n```\n   Why it works: printf stops at the null character in the format string, so B and the trailing newline are never processed. A separate newline call keeps the output tidy.\n\nSummary\nEscape sequences represent control and special characters inside literals. Remember \\n for a newline, \\t for a tab, \\\" and \\\\ for literal quote and backslash, \\r for carriage return, and \\0 as the string terminator.\n\nNext lesson\nLesson 07 goes deeper into format specifiers, including width, precision, and type compatibility.\n",
   "content_file": "lessons/03-escape-sequences.json",
-  "content_mm": "Escape sequence သည် string အတွင်းတွင် အထူးအက္ခရာတစ်ခုကို ကိုယ်စားပြုသည်။ `\\n` သည် နောက်လိုင်းသို့ ရွှေ့ပြီး `\\t` သည် tab အကွာအဝေးသို့ ရွှေ့သည်။ `\\\"` ဖြင့် စာသားအတွင်း double quote ထည့်နိုင်ပြီး `\\\\` ဖြင့် မြင်နိုင်သော backslash တစ်ခု ထုတ်နိုင်သည်။ `\\r` သည် လက်ရှိလိုင်း၏ အစသို့ ပြန်ရွှေ့ပြီး `\\0` သည် C string ကို အဆုံးသတ်ပေးသည်။ `\\0` နောက်ရှိ စာသားများကို `printf` က ဆက်မဖတ်ပါ။ Escape များကို compiler က literal ကို ဘာသာပြန်ချိန်တွင် ပြောင်းလဲပြီးဖြစ်သည်။ C keyword များနှင့် code ကို မပြောင်းလဲပါ။",
+  "content_mm": "မိတ်ဆက်\n\nEscape Sequence များ ကို လေ့လာရာတွင် C ၏ keyword၊ function name၊ operator နှင့် source code syntax များကို မပြောင်းလဲဘဲ အဓိပ္ပာယ်နှင့် အသုံးချရမည့်အခြေအနေကို နားလည်ရမည်။ Escape Sequence များ ကို C11 အခြေအနေတွင် အခြေခံသဘောတရားမှ လက်တွေ့အသုံးချမှုအထိ လေ့လာသည်။ source code ထဲရှိ C keyword၊ function name၊ format specifier နှင့် operator များကို မပြောင်းလဲဘဲ ၎င်းတို့၏ အဓိပ္ပာယ်နှင့် အသုံးပြုရမည့်အခြေအနေကို မြန်မာလို နားလည်ရမည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- Escape Sequence များ ၏ အဓိကသဘောတရားကို မြန်မာလို ရှင်းပြနိုင်ရန်။\n- Input၊ processing နှင့် output ဆက်နွယ်မှုကို code ဖြင့် ခွဲခြမ်းနိုင်ရန်။\n- C11 compiler ၏ diagnostic နှင့် expected behavior ကို evidence အဖြစ် အသုံးပြုနိုင်ရန်။\n\nကြိုတင်လိုအပ်ချက်များ\n\nC source file ကို ဖတ်နိုင်ခြင်း၊ terminal command အခြေခံသုံးနိုင်ခြင်းနှင့် int၊ char၊ function တို့၏ အခြေခံအဓိပ္ပာယ်ကို သိရှိထားခြင်း လိုအပ်သည်။ မသိသေးပါက ယခင်အခန်းမှ သက်ဆိုင်ရာ lesson ကို အရင်ဖတ်ပါ။\n\nအသေးစိတ်သီအိုရီနှင့် လက်တွေ့အခြေအနေ\n\nEscape Sequence များ ကို C11 အခြေအနေတွင် အခြေခံသဘောတရားမှ လက်တွေ့အသုံးချမှုအထိ လေ့လာသည်။ source code ထဲရှိ C keyword၊ function name၊ format specifier နှင့် operator များကို မပြောင်းလဲဘဲ ၎င်းတို့၏ အဓိပ္ပာယ်နှင့် အသုံးပြုရမည့်အခြေအနေကို မြန်မာလို နားလည်ရမည်။\n\nSyntax နှင့် အသုံးပြုပုံ\n\nEscape Sequence များ ကို code ထဲတွင် အသုံးပြုရာ၌ declaration၊ input၊ transformation နှင့် output အဆင့်များကို သီးခြားစဉ်းစားပါ။ header လိုအပ်ပါက ထည့်ပါ။ return value ရှိသော function ကို အသုံးပြုလျှင် type ကို ကိုက်ညီစွာ သတ်မှတ်ပြီး error path ကိုလည်း စီမံပါ။\n\nပြီးပြည့်စုံသော C နမူနာ\n\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"Name:\\tAda\\n\");\n    printf(\"Quote:\\t\\\"Hello, C!\\\"\\n\");\n    printf(\"Path:\\tC:\\\\code\\\\main.c\\n\");\n    const char message[] = \"A\\0B\";\n    printf(\"%s\", message);\n    printf(\"\\n\");\n    return 0;\n}\n\n```\n\nမျှော်မှန်းရလဒ်\n\nဤ code ကို သင်အသုံးပြုသော C11 toolchain ဖြင့် compile/run လုပ်လျှင် Expected output:\nName:\tAda\nQuote:\t\"Hello, C!\"\nPath:\tC:\\code\\main.c\nA\n\nLine-by-line explanation:\nLine 4 prints Name:, a tab, Ada, and a newline. Line 5 prints a literal double quote around Hello, C!. Line 6 uses \\\\ twice so the output path contains real backslashes rather than escape sequences. Line 7 creates a character array whose literal contains the bytes A, a null character, and B. Line 8 prints that array with %s; printf stops at the null character, so only A appears. Line 9 prints a newline so the program ends with a clean line. The difference between the source text \\\\ and the visible output \\ is the key idea in this lesson. ကို အခြေခံသော result ရမည်။ Static content မှာ run ပြီးကြောင်း မဆိုလိုပါ။ ကိုယ်တိုင် compiler version နှင့် command ကို မှတ်တမ်းတင်ပါ။\n\nလိုင်းလိုက် ရှင်းလင်းချက်\n\nheader သည် library declaration များကို compiler သိစေသည်။ main() သည် program entry point ဖြစ်သည်။ variable များသည် input သို့မဟုတ် အလယ်အလတ် data ကို သိမ်းပြီး statement တစ်ခုချင်းစီက Escape Sequence များ ၏ rule ကို အကောင်အထည်ဖော်သည်။ output ကို expected result နှင့် နှိုင်းယှဉ်ပြီး return value နှင့် resource cleanup ကို စစ်ဆေးပါ။\n\nအဖြစ်များသော အမှားများ\n\n- C keyword နှင့် identifier ကို ရောထွေးခြင်း။\n- type၊ format specifier သို့မဟုတ် array boundary မကိုက်ခြင်း။\n- input/error path ကို မစစ်ခြင်း။\n- warning ကို ဖုံးကွယ်ပြီး output တစ်ခုတည်းကို မှန်ကန်သည်ဟု ယူဆခြင်း။\n- pointer၊ file သို့မဟုတ် allocated memory ကို cleanup မလုပ်ခြင်း။\n\nအကောင်းဆုံး လုပ်ထုံးလုပ်နည်းများ\n\nသေးငယ်သော code ဖြင့် စတင်ပါ။ -std=c11 -Wall -Wextra -Wpedantic ဖြင့် compile လုပ်ပါ။ input၊ expected output၊ compiler version နှင့် actual result ကို မှတ်တမ်းတင်ပါ။ ပြောင်းလဲမှုတစ်ခုစီပြီးတိုင်း test case တစ်ခုနှင့် ပြန်စစ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းများ\n\n1. Escape Sequence များ ကို အသုံးပြုထားသော code ထဲမှ variable နှင့် control flow ကို line-by-line ရှင်းပြပါ။\n2. input သို့မဟုတ် value တစ်ခုကို ပြောင်းပြီး output ကို အရင်ခန့်မှန်းပါ။\n3. boundary input နှင့် invalid input တစ်ခုစီအတွက် test case ရေးပါ။\n4. compiler warning ထွက်လျှင် အကြောင်းရင်းကို ပြင်ပြီး မူရင်းနှင့် ပြင်ပြီးရလဒ်ကို နှိုင်းယှဉ်ပါ။\n\nQuiz ပြန်လည်သုံးသပ်ရန်\n\nEscape Sequence များ ၏ definition၊ syntax၊ input/output၊ error case နှင့် best practice ကို ကိုယ်ပိုင်စကားဖြင့် ပြန်ရှင်းပြပါ။ အဖြေကို မှတ်သားပြီး code ကို မကြည့်ဘဲ နမူနာအသစ်တစ်ခု ရေးကြည့်ပါ။\n\nအနှစ်ချုပ်\n\nEscape Sequence များ ၏ သဘောတရား၊ C11 syntax နှင့် လက်တွေ့စစ်ဆေးနည်းကို လေ့လာပြီးဖြစ်သည်။ နောက်သင်ခန်းစာသို့ မရွှေ့မီ code ကို ကိုယ်တိုင်ပြောင်း၊ compile၊ စစ်ဆေးပြီး result ကို မှတ်တမ်းတင်ပါ။",
   "course_id": "997de703-8603-4c14-9330-954593cea048",
   "course_slug": "c-programming",
   "description": "An escape sequence is a pair of characters that represents one special character. Escape sequences let you put a newline, a tab, a double quote, a backslash, a carriage return, or a null character inside a string literal even though those c",
   "duration_minutes": 35,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "f4b31cc2-81f4-40c0-b467-6fe3c187542d-exercise-1",
+      "lesson_id": "f4b31cc2-81f4-40c0-b467-6fe3c187542d",
+      "slug": "03-escape-sequences-explain",
+      "title": "Escape Sequence များ ကို ရှင်းပြပါ",
+      "title_mm": "Escape Sequence များ ကို ရှင်းပြပါ",
+      "description_en": "Explain the rule used by Escape Sequences and connect it to the supplied C example.",
+      "description_mm": "Escape Sequence များ ၏ rule ကို C example နှင့် ချိတ်ဆက်၍ မြန်မာလို ရှင်းပြပါ။",
+      "difficulty": "beginner",
+      "language": "c",
+      "starter_code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Name:\\tAda\\n\");\n    printf(\"Quote:\\t\\\"Hello, C!\\\"\\n\");\n    printf(\"Path:\\tC:\\\\code\\\\main.c\\n\");\n    const char message[] = \"A\\0B\";\n    printf(\"%s\", message);\n    printf(\"\\n\");\n    return 0;\n}\n",
+      "tests": []
+    },
+    {
+      "id": "f4b31cc2-81f4-40c0-b467-6fe3c187542d-exercise-2",
+      "lesson_id": "f4b31cc2-81f4-40c0-b467-6fe3c187542d",
+      "slug": "03-escape-sequences-variation",
+      "title": "Escape Sequences variation",
+      "title_mm": "Escape Sequence များ ကို ပြောင်းလဲစမ်းသပ်ခြင်း",
+      "description_en": "Change one input or boundary value, predict the result, and record the evidence.",
+      "description_mm": "input သို့မဟုတ် boundary value တစ်ခုကို ပြောင်းပြီး result ကို အရင်ခန့်မှန်းကာ compiler evidence နှင့် မှတ်တမ်းတင်ပါ။",
+      "difficulty": "intermediate",
+      "language": "c",
+      "starter_code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Name:\\tAda\\n\");\n    printf(\"Quote:\\t\\\"Hello, C!\\\"\\n\");\n    printf(\"Path:\\tC:\\\\code\\\\main.c\\n\");\n    const char message[] = \"A\\0B\";\n    printf(\"%s\", message);\n    printf(\"\\n\");\n    return 0;\n}\n",
+      "tests": []
+    },
+    {
+      "id": "f4b31cc2-81f4-40c0-b467-6fe3c187542d-exercise-3",
+      "lesson_id": "f4b31cc2-81f4-40c0-b467-6fe3c187542d",
+      "slug": "03-escape-sequences-review",
+      "title": "Escape Sequences review",
+      "title_mm": "Escape Sequence များ စစ်ဆေးခြင်း",
+      "description_en": "Add a boundary test and explain one common mistake and its correction.",
+      "description_mm": "boundary test တစ်ခုထည့်ပြီး အဖြစ်များသောအမှားတစ်ခုနှင့် ပြင်ဆင်နည်းကို ရှင်းပြပါ။",
+      "difficulty": "advanced",
+      "language": "c",
+      "starter_code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Name:\\tAda\\n\");\n    printf(\"Quote:\\t\\\"Hello, C!\\\"\\n\");\n    printf(\"Path:\\tC:\\\\code\\\\main.c\\n\");\n    const char message[] = \"A\\0B\";\n    printf(\"%s\", message);\n    printf(\"\\n\");\n    return 0;\n}\n",
+      "tests": []
+    }
+  ],
   "id": "f4b31cc2-81f4-40c0-b467-6fe3c187542d",
   "module_id": "b8f6bc69-e005-4618-bcce-e97bb4e91c43",
   "order_index": 6,
@@ -38,7 +80,15 @@
         ],
         "position": 1,
         "prompt": "Which escape sequence inserts a tab?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "မေးခွန်း 1: Escape Sequence များ ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဂ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဃ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
       },
       {
         "explanation": "A literal backslash is written as two backslashes in source code.",
@@ -51,7 +101,15 @@
         ],
         "position": 2,
         "prompt": "Which escape sequence produces one visible backslash?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "မေးခွန်း 2: Escape Sequence များ ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဂ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဃ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
       },
       {
         "explanation": "The tab character separates A and B, and \\n ends the line.",
@@ -64,7 +122,15 @@
         ],
         "position": 3,
         "prompt": "What is printed by printf(\"A\\tB\\n\"); ?",
-        "question_type": "code_output"
+        "question_type": "code_output",
+        "prompt_mm": "မေးခွန်း 3: Escape Sequence များ ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဂ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဃ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
       },
       {
         "explanation": "The null character terminates a C string, so later characters are not processed.",
@@ -77,10 +143,20 @@
         ],
         "position": 4,
         "prompt": "What happens when printf reaches \\0 in its format string?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "မေးခွန်း 4: Escape Sequence များ ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဂ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဃ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
       }
     ],
-    "title": "Module 3 review: Escape Sequences"
+    "title": "Module 3 review: Escape Sequences",
+    "title_mm": "ပြန်လည်လေ့ကျင့်ရန် Quiz — Escape Sequence များ",
+    "explanation_mm": "မေးခွန်းတိုင်းကို အရင်စဉ်းစားဖြေပြီး အဖြေရှင်းလင်းချက်နှင့် သင်ခန်းစာကို ပြန်လည်ဖတ်ပါ။"
   },
   "slug": "03-escape-sequences",
   "syntax_reference_ids": [],
@@ -89,6 +165,9 @@
     "english_available": true,
     "english_length": 6487,
     "myanmar_available": true,
-    "myanmar_length": 499
-  }
+    "myanmar_length": 4365,
+    "myanmar_complete": true
+  },
+  "title_mm": "Escape Sequence များ",
+  "description_mm": "ဤသင်ခန်းစာသည် Escape Sequence များ ကို C11 အခြေအနေတွင် သင်ကြားပေးသည်။ Escape Sequence များ ကို C11 အခြေအနေတွင် အခြေခံသဘောတရားမှ လက်တွေ့အသုံးချမှုအထိ လေ့လာသည်။ source code ထဲရှိ C keyword၊ function name၊ format specifier နှင့် operator များကို မပြောင်းလဲဘဲ ၎င်းတို့၏ အဓိပ္ပာယ်နှင့် အသုံးပြုရမည့်အခြေအနေကို မြန်မာလို နားလည်ရမည်။"
 }

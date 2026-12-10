@@ -48,6 +48,6 @@ test.describe("professional lesson learning experience", () => {
     await expect.poll(() => page.locator("html").evaluate(element => ({ size: getComputedStyle(element).getPropertyValue("--font-size-body").trim(), width: getComputedStyle(element).getPropertyValue("--lesson-reading-width").trim() }))).toEqual({ size: "18px", width: "760px" });
     const overflow = await page.evaluate(() => ({ document: document.documentElement.scrollWidth, viewport: window.innerWidth }));
     expect(overflow.document).toBeLessThanOrEqual(overflow.viewport + 1);
-    await expect(page.locator('[data-testid="lesson-tabs"]')).toBeVisible();
+    await expect(page.locator('[data-testid="lesson-tabs"]').first()).toBeVisible();
   });
 });

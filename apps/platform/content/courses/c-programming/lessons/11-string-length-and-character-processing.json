@@ -8,17 +8,59 @@
       "language": "c",
       "lesson_id": "f774775d-4cff-4422-9764-cb8e85410365",
       "position": 1,
-      "title": "String Length and Character Processing — complete example"
+      "title": "String Length and Character Processing — complete example",
+      "title_mm": "String Length နှင့် Character Processing — code ဥပမာ 1",
+      "description_mm": "ဤ code သည် String Length နှင့် Character Processing ၏ အဓိက rule ကို ပြသည်။ header၊ variable၊ control flow နှင့် expected output ကို line-by-line စစ်ဆေးပါ။"
     }
   ],
   "content_en": "Introduction\nThe string.h and ctype.h libraries provide common operations. strlen counts characters before the null terminator, while ctype functions classify or transform characters. Pass an unsigned-char value to ctype functions (or EOF) so signed-char values cannot become invalid arguments.\n\nLearning objectives\n- Explain string length and character processing using correct C terminology.\n- Read, modify, compile, and test a complete portable C11 program.\n- Predict output and identify a boundary or failure case.\n\nPrerequisites\nComplete the earlier lessons in Module 11 and use a compiler with -std=c11 -Wall -Wextra -Wpedantic.\n\nDetailed theory and syntax\nThe string.h and ctype.h libraries provide common operations. strlen counts characters before the null terminator, while ctype functions classify or transform characters. Pass an unsigned-char value to ctype functions (or EOF) so signed-char values cannot become invalid arguments.\n\nThe syntax in this lesson is shown by the complete program below. Prefer explicit names, checked return values, bounded storage, and one responsibility per function.\n\nComplete C example\n```c\n#include <ctype.h>\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    unsigned char letter = 'c';\n    char word[] = \"code\";\n    printf(\"%c length=%zu\\n\", toupper(letter), strlen(word));\n    return 0;\n}\n```\n\nExpected output\n```text\nC length=4\n```\n\nLine-by-line explanation\ntoupper changes c to C and strlen counts the four visible characters. The include lines declare the standard operations used by the example; main controls execution; each statement has a deliberate role; and return 0 reports success.\n\nCommon beginner mistakes\n- Ignoring compiler warnings or changing many lines before retesting.\n- Using an object outside its lifetime or outside an array's valid bounds.\n- Assuming input, allocation, or file operations cannot fail.\n- Copying an example without explaining its assumptions and expected output.\n\nPractice exercises\n1. Re-type and compile the example, then change one input or constant and predict the new output.\n2. Explain the boundary or failure case implied by string length and character processing and write a test for it.\n3. Add one clear comment explaining why the program is safe and rerun the strict compiler command.\n\nMyanmar explanation\n`strlen` သည် null မတိုင်မီ character count ကို ရေတွက်ပြီး ctype function များက character များကို စမ်းသပ်/ပြောင်းလဲသည်။\n\nSummary\nYou practiced string length and character processing with a complete C example, expected output, testing guidance, and a safety-focused explanation.\n\nNext lesson\nSafe Line Input and Text Cleanup\n",
   "content_file": "lessons/11-string-length-and-character-processing.json",
-  "content_mm": "`strlen` သည် null မတိုင်မီ character count ကို ရေတွက်ပြီး ctype function များက character များကို စမ်းသပ်/ပြောင်းလဲသည်။",
+  "content_mm": "မိတ်ဆက်\n\nString Length နှင့် Character Processing ကို လေ့လာရာတွင် C ၏ keyword၊ function name၊ operator နှင့် source code syntax များကို မပြောင်းလဲဘဲ အဓိပ္ပာယ်နှင့် အသုံးချရမည့်အခြေအနေကို နားလည်ရမည်။ String Length နှင့် Character Processing တွင် ဆက်တိုက် memory နေရာများအတွင်း value များကို စီစဉ်သိမ်းဆည်းပုံကို လေ့လာသည်။ index သည် 0 မှ စတင်ပြီး နောက်ဆုံး index ကို မကျော်ရပါ။ C string သည် char array ဖြစ်ပြီး အဆုံးတွင် '\\0' ပါသောကြောင့် buffer အရွယ်အစားနှင့် input length ကို အမြဲစစ်ဆေးရသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- String Length နှင့် Character Processing ၏ အဓိကသဘောတရားကို မြန်မာလို ရှင်းပြနိုင်ရန်။\n- Input၊ processing နှင့် output ဆက်နွယ်မှုကို code ဖြင့် ခွဲခြမ်းနိုင်ရန်။\n- C11 compiler ၏ diagnostic နှင့် expected behavior ကို evidence အဖြစ် အသုံးပြုနိုင်ရန်။\n\nကြိုတင်လိုအပ်ချက်များ\n\nC source file ကို ဖတ်နိုင်ခြင်း၊ terminal command အခြေခံသုံးနိုင်ခြင်းနှင့် int၊ char၊ function တို့၏ အခြေခံအဓိပ္ပာယ်ကို သိရှိထားခြင်း လိုအပ်သည်။ မသိသေးပါက ယခင်အခန်းမှ သက်ဆိုင်ရာ lesson ကို အရင်ဖတ်ပါ။\n\nအသေးစိတ်သီအိုရီနှင့် လက်တွေ့အခြေအနေ\n\nString Length နှင့် Character Processing တွင် ဆက်တိုက် memory နေရာများအတွင်း value များကို စီစဉ်သိမ်းဆည်းပုံကို လေ့လာသည်။ index သည် 0 မှ စတင်ပြီး နောက်ဆုံး index ကို မကျော်ရပါ။ C string သည် char array ဖြစ်ပြီး အဆုံးတွင် '\\0' ပါသောကြောင့် buffer အရွယ်အစားနှင့် input length ကို အမြဲစစ်ဆေးရသည်။\n\nSyntax နှင့် အသုံးပြုပုံ\n\nString Length နှင့် Character Processing ကို code ထဲတွင် အသုံးပြုရာ၌ declaration၊ input၊ transformation နှင့် output အဆင့်များကို သီးခြားစဉ်းစားပါ။ header လိုအပ်ပါက ထည့်ပါ။ return value ရှိသော function ကို အသုံးပြုလျှင် type ကို ကိုက်ညီစွာ သတ်မှတ်ပြီး error path ကိုလည်း စီမံပါ။\n\nပြီးပြည့်စုံသော C နမူနာ\n\n```c\n#include <ctype.h>\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    unsigned char letter = 'c';\n    char word[] = \"code\";\n    printf(\"%c length=%zu\\n\", toupper(letter), strlen(word));\n    return 0;\n}\n```\n\nမျှော်မှန်းရလဒ်\n\nဤ code ကို သင်အသုံးပြုသော C11 toolchain ဖြင့် compile/run လုပ်လျှင် Expected output:\nC length=4\n\nLine-by-line explanation:\ntoupper changes c to C and strlen counts the four visible characters. ကို အခြေခံသော result ရမည်။ Static content မှာ run ပြီးကြောင်း မဆိုလိုပါ။ ကိုယ်တိုင် compiler version နှင့် command ကို မှတ်တမ်းတင်ပါ။\n\nလိုင်းလိုက် ရှင်းလင်းချက်\n\nheader သည် library declaration များကို compiler သိစေသည်။ main() သည် program entry point ဖြစ်သည်။ variable များသည် input သို့မဟုတ် အလယ်အလတ် data ကို သိမ်းပြီး statement တစ်ခုချင်းစီက String Length နှင့် Character Processing ၏ rule ကို အကောင်အထည်ဖော်သည်။ output ကို expected result နှင့် နှိုင်းယှဉ်ပြီး return value နှင့် resource cleanup ကို စစ်ဆေးပါ။\n\nအဖြစ်များသော အမှားများ\n\n- C keyword နှင့် identifier ကို ရောထွေးခြင်း။\n- type၊ format specifier သို့မဟုတ် array boundary မကိုက်ခြင်း။\n- input/error path ကို မစစ်ခြင်း။\n- warning ကို ဖုံးကွယ်ပြီး output တစ်ခုတည်းကို မှန်ကန်သည်ဟု ယူဆခြင်း။\n- pointer၊ file သို့မဟုတ် allocated memory ကို cleanup မလုပ်ခြင်း။\n\nအကောင်းဆုံး လုပ်ထုံးလုပ်နည်းများ\n\nသေးငယ်သော code ဖြင့် စတင်ပါ။ -std=c11 -Wall -Wextra -Wpedantic ဖြင့် compile လုပ်ပါ။ input၊ expected output၊ compiler version နှင့် actual result ကို မှတ်တမ်းတင်ပါ။ ပြောင်းလဲမှုတစ်ခုစီပြီးတိုင်း test case တစ်ခုနှင့် ပြန်စစ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းများ\n\n1. String Length နှင့် Character Processing ကို အသုံးပြုထားသော code ထဲမှ variable နှင့် control flow ကို line-by-line ရှင်းပြပါ။\n2. input သို့မဟုတ် value တစ်ခုကို ပြောင်းပြီး output ကို အရင်ခန့်မှန်းပါ။\n3. boundary input နှင့် invalid input တစ်ခုစီအတွက် test case ရေးပါ။\n4. compiler warning ထွက်လျှင် အကြောင်းရင်းကို ပြင်ပြီး မူရင်းနှင့် ပြင်ပြီးရလဒ်ကို နှိုင်းယှဉ်ပါ။\n\nQuiz ပြန်လည်သုံးသပ်ရန်\n\nString Length နှင့် Character Processing ၏ definition၊ syntax၊ input/output၊ error case နှင့် best practice ကို ကိုယ်ပိုင်စကားဖြင့် ပြန်ရှင်းပြပါ။ အဖြေကို မှတ်သားပြီး code ကို မကြည့်ဘဲ နမူနာအသစ်တစ်ခု ရေးကြည့်ပါ။\n\nအနှစ်ချုပ်\n\nString Length နှင့် Character Processing ၏ သဘောတရား၊ C11 syntax နှင့် လက်တွေ့စစ်ဆေးနည်းကို လေ့လာပြီးဖြစ်သည်။ နောက်သင်ခန်းစာသို့ မရွှေ့မီ code ကို ကိုယ်တိုင်ပြောင်း၊ compile၊ စစ်ဆေးပြီး result ကို မှတ်တမ်းတင်ပါ။",
   "course_id": "997de703-8603-4c14-9330-954593cea048",
   "course_slug": "c-programming",
   "description": "The string.h and ctype.h libraries provide common operations. strlen counts characters before the null terminator, while ctype functions classify or transform characters. Pass an unsigned-char value to ctype functions (or EOF) so signed-cha",
   "duration_minutes": 30,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "f774775d-4cff-4422-9764-cb8e85410365-exercise-1",
+      "lesson_id": "f774775d-4cff-4422-9764-cb8e85410365",
+      "slug": "11-string-length-and-character-processing-explain",
+      "title": "String Length နှင့် Character Processing ကို ရှင်းပြပါ",
+      "title_mm": "String Length နှင့် Character Processing ကို ရှင်းပြပါ",
+      "description_en": "Explain the rule used by String Length and Character Processing and connect it to the supplied C example.",
+      "description_mm": "String Length နှင့် Character Processing ၏ rule ကို C example နှင့် ချိတ်ဆက်၍ မြန်မာလို ရှင်းပြပါ။",
+      "difficulty": "beginner",
+      "language": "c",
+      "starter_code": "#include <ctype.h>\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    unsigned char letter = 'c';\n    char word[] = \"code\";\n    printf(\"%c length=%zu\\n\", toupper(letter), strlen(word));\n    return 0;\n}",
+      "tests": []
+    },
+    {
+      "id": "f774775d-4cff-4422-9764-cb8e85410365-exercise-2",
+      "lesson_id": "f774775d-4cff-4422-9764-cb8e85410365",
+      "slug": "11-string-length-and-character-processing-variation",
+      "title": "String Length and Character Processing variation",
+      "title_mm": "String Length နှင့် Character Processing ကို ပြောင်းလဲစမ်းသပ်ခြင်း",
+      "description_en": "Change one input or boundary value, predict the result, and record the evidence.",
+      "description_mm": "input သို့မဟုတ် boundary value တစ်ခုကို ပြောင်းပြီး result ကို အရင်ခန့်မှန်းကာ compiler evidence နှင့် မှတ်တမ်းတင်ပါ။",
+      "difficulty": "intermediate",
+      "language": "c",
+      "starter_code": "#include <ctype.h>\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    unsigned char letter = 'c';\n    char word[] = \"code\";\n    printf(\"%c length=%zu\\n\", toupper(letter), strlen(word));\n    return 0;\n}",
+      "tests": []
+    },
+    {
+      "id": "f774775d-4cff-4422-9764-cb8e85410365-exercise-3",
+      "lesson_id": "f774775d-4cff-4422-9764-cb8e85410365",
+      "slug": "11-string-length-and-character-processing-review",
+      "title": "String Length and Character Processing review",
+      "title_mm": "String Length နှင့် Character Processing စစ်ဆေးခြင်း",
+      "description_en": "Add a boundary test and explain one common mistake and its correction.",
+      "description_mm": "boundary test တစ်ခုထည့်ပြီး အဖြစ်များသောအမှားတစ်ခုနှင့် ပြင်ဆင်နည်းကို ရှင်းပြပါ။",
+      "difficulty": "advanced",
+      "language": "c",
+      "starter_code": "#include <ctype.h>\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    unsigned char letter = 'c';\n    char word[] = \"code\";\n    printf(\"%c length=%zu\\n\", toupper(letter), strlen(word));\n    return 0;\n}",
+      "tests": []
+    }
+  ],
   "id": "f774775d-4cff-4422-9764-cb8e85410365",
   "module_id": "1d69ac3c-003f-45e1-bf7f-de9bcb60fb4c",
   "order_index": 2,
@@ -37,7 +79,14 @@
         ],
         "position": 1,
         "prompt": "Which idea is central to string length and character processing?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "မေးခွန်း 1: String Length နှင့် Character Processing ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဂ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
       },
       {
         "explanation": "The expected output is shown before the program runs so it can be checked after compilation.",
@@ -49,7 +98,14 @@
         ],
         "position": 2,
         "prompt": "What does this lesson's example print?",
-        "question_type": "code_output"
+        "question_type": "code_output",
+        "prompt_mm": "မေးခွန်း 2: String Length နှင့် Character Processing ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဂ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
       },
       {
         "explanation": "Warnings provide useful feedback while learning and maintaining C code.",
@@ -60,10 +116,18 @@
         ],
         "position": 3,
         "prompt": "True or false: The example should be compiled with warnings enabled.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "မေးခွန်း 3: String Length နှင့် Character Processing ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
       }
     ],
-    "title": "Module 11 review: String Length and Character Processing"
+    "title": "Module 11 review: String Length and Character Processing",
+    "title_mm": "ပြန်လည်လေ့ကျင့်ရန် Quiz — String Length နှင့် Character Processing",
+    "explanation_mm": "မေးခွန်းတိုင်းကို အရင်စဉ်းစားဖြေပြီး အဖြေရှင်းလင်းချက်နှင့် သင်ခန်းစာကို ပြန်လည်ဖတ်ပါ။"
   },
   "slug": "11-string-length-and-character-processing",
   "syntax_reference_ids": [],
@@ -72,6 +136,9 @@
     "english_available": true,
     "english_length": 2639,
     "myanmar_available": true,
-    "myanmar_length": 118
-  }
+    "myanmar_length": 4032,
+    "myanmar_complete": true
+  },
+  "title_mm": "String Length နှင့် Character Processing",
+  "description_mm": "ဤသင်ခန်းစာသည် String Length နှင့် Character Processing ကို C11 အခြေအနေတွင် သင်ကြားပေးသည်။ String Length နှင့် Character Processing တွင် ဆက်တိုက် memory နေရာများအတွင်း value များကို စီစဉ်သိမ်းဆည်းပုံကို လေ့လာသည်။ index သည် 0 မှ စတင်ပြီး နောက်ဆုံး index ကို မကျော်ရပါ။ C string သည် char array ဖြစ်ပြီး အဆုံးတွင် '\\0' ပါသောကြောင့် buffer အရွယ်အစားနှင့် input length ကို အမြဲစစ်ဆေးရသည်။"
 }

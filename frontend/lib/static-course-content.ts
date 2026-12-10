@@ -4,7 +4,7 @@ import catalog from "../../apps/platform/content/courses/index.json";
 import type { CourseDetail, CourseLearning, Lesson, Module, ProgrammingExample, SyntaxReference } from "./types";
 
 const contentRoot = path.resolve(process.cwd(), "../apps/platform/content/courses");
-type CatalogCourse = (typeof catalog.courses)[number];
+type CatalogCourse = (typeof catalog.courses)[number] & { title_mm?: string; description_mm?: string; short_description_mm?: string; outcomes?: string[]; outcomes_mm?: string[]; requirements?: string[]; requirements_mm?: string[] };
 const slugify = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 function courseRecord(slug: string): CatalogCourse | null {
@@ -60,18 +60,18 @@ function authoredProgrammingExamples(record: Record<string, any>): ProgrammingEx
     scope: "lesson",
     order: index + 1,
     level: "beginner",
-    title: { en: example.title },
-    objective: { en: `Read and reason about ${example.title}.` },
-    description: { en: example.description ?? "" },
+    title: { en: example.title, my: example.title_mm },
+    objective: { en: `Read and reason about ${example.title}.`, my: `ဤ ${example.title_mm ?? example.title} နမူနာကို ဖတ်ပြီး အကြောင်းပြချက်ကို လိုက်လံစဉ်းစားပါ။` },
+    description: { en: example.description ?? "", my: example.description_mm ?? example.description ?? "" },
     language: example.language,
     filename: example.filename ?? null,
     source_code: example.code,
-    expected_behavior: example.description ? { en: example.description } : null,
-    explanation: example.description ? [{ en: example.description }] : [{ en: `This authored example demonstrates ${record.title}.` }],
-    key_concepts: [{ en: record.title }],
+    expected_behavior: example.description ? { en: example.description, my: example.description_mm ?? example.description } : null,
+    explanation: example.description ? [{ en: example.description, my: example.description_mm ?? example.description }] : [{ en: `This authored example demonstrates ${record.title}.`, my: `${record.title_mm ?? record.title} ကို ပြသသော authored နမူနာဖြစ်သည်။` }],
+    key_concepts: [{ en: record.title, my: record.title_mm ?? record.title }],
     common_mistakes: [],
     best_practices: [],
-    practice_task: { en: `Change one input in ${example.title} and compare the result.` },
+    practice_task: { en: `Change one input in ${example.title} and compare the result.`, my: `${example.title_mm ?? example.title} ထဲမှ input တစ်ခုကို ပြောင်းပြီး ရလဒ်ကို နှိုင်းယှဉ်ပါ။` },
     solution: null,
     execution_mode: ["html", "css", "javascript"].includes(String(example.language).toLowerCase()) ? "browser" : "manual",
     verification_status: "unverified",
@@ -83,21 +83,25 @@ function toLesson(record: Record<string, any>, examples?: ProgrammingExample[]):
   return {
     id: record.id,
     title: record.title,
+    title_mm: record.title_mm ?? record.title_my,
     slug: record.slug,
+    description_mm: record.description_mm ?? record.description_my,
     content_en: record.content_en ?? "",
     content_mm: record.content_mm ?? null,
     order_index: record.order_index ?? 1,
     duration_minutes: record.duration_minutes ?? 30,
-    translation_status: record.translation?.myanmar_available ? "available" : "missing",
+    translation_status: record.translation?.myanmar_complete ? "available" : record.translation?.myanmar_available ? "partial" : "missing",
     translation_available: Boolean(record.translation?.myanmar_available),
     syntax_reference_ids: record.syntax_reference_ids ?? [],
     code_examples: (record.code_examples ?? []).map((example: Record<string, any>) => ({
       id: example.id,
       title: example.title,
+      title_mm: example.title_mm,
       language: example.language,
       code: example.code,
       filename: example.filename ?? null,
       description: example.description ?? "",
+      description_mm: example.description_mm,
     })),
     programming_examples: [...authoredProgrammingExamples(record), ...(examples ?? [])],
   };
@@ -162,10 +166,13 @@ function baseCourse(course: CatalogCourse) {
   return {
     id: course.id,
     title: course.title,
+    title_mm: course.title_mm,
     display_title: course.display_title || undefined,
     slug: course.slug,
     description: course.short_description,
+    description_mm: course.description_mm,
     short_description: course.short_description,
+    short_description_mm: course.short_description_mm,
     card_short_description: course.short_description,
     technology_name: course.technology_name || course.language.name,
     card_logo_url: course.card_logo_url,
@@ -179,8 +186,10 @@ function baseCourse(course: CatalogCourse) {
     category: course.category,
     duration_minutes: course.duration_minutes,
     language: { ...course.language, color: "" },
-    outcomes: [],
-    requirements: [],
+    outcomes: course.outcomes ?? [],
+    outcomes_mm: course.outcomes_mm ?? [],
+    requirements: course.requirements ?? [],
+    requirements_mm: course.requirements_mm ?? [],
     module_count: course.module_count,
     lesson_count: course.lesson_count,
   };
@@ -237,7 +246,7 @@ export function getStaticCourseLearning(slug: string): CourseLearning | null {
       description_mm: module.description_mm,
       learning_objectives: module.learning_objectives,
       learning_objectives_mm: module.learning_objectives_mm,
-      lessons: module.lessons.map(lesson => ({ id: lesson.id, title: lesson.title, slug: lesson.slug, order_index: lesson.order_index, duration_minutes: lesson.duration_minutes ?? 30 })),
+      lessons: module.lessons.map(lesson => ({ id: lesson.id, title: lesson.title, title_mm: lesson.title_mm, slug: lesson.slug, order_index: lesson.order_index, duration_minutes: lesson.duration_minutes ?? 30 })),
     })),
   };
 }

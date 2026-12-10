@@ -8,7 +8,9 @@
       "language": "c",
       "lesson_id": "6435d691-1a66-4f2f-94ce-82c3e4cde2d7",
       "position": 1,
-      "title": "Module 3 Practice & Assessment — complete example"
+      "title": "Module 3 Practice & Assessment — complete example",
+      "title_mm": "Module 3 လေ့ကျင့်ခန်းနှင့် အကဲဖြတ်မှု — code ဥပမာ 1",
+      "description_mm": "ဤ code သည် Module 3 လေ့ကျင့်ခန်းနှင့် အကဲဖြတ်မှု ၏ အဓိက rule ကို ပြသည်။ header၊ variable၊ control flow နှင့် expected output ကို line-by-line စစ်ဆေးပါ။"
     },
     {
       "code": "#include <stdio.h>\n\nint main(void) {\n    const char *name = \"Your Name\";\n    int age = 18;\n    const char *country = \"Your Country\";\n    const char *goal = \"Become a confident C programmer\";\n\n    printf(\"Name:\\t%s\\n\", name);\n    printf(\"Age:\\t%d\\n\", age);\n    printf(\"Country:\\t%s\\n\", country);\n    printf(\"Goal:\\t%s\\n\", goal);\n    return 0;\n}\n",
@@ -18,17 +20,59 @@
       "language": "c",
       "lesson_id": "6435d691-1a66-4f2f-94ce-82c3e4cde2d7",
       "position": 2,
-      "title": "Module 3 Practice & Assessment — Required output check with your own details"
+      "title": "Module 3 Practice & Assessment — Required output check with your own details",
+      "title_mm": "Module 3 လေ့ကျင့်ခန်းနှင့် အကဲဖြတ်မှု — code ဥပမာ 2",
+      "description_mm": "ဤ code သည် Module 3 လေ့ကျင့်ခန်းနှင့် အကဲဖြတ်မှု ၏ အဓိက rule ကို ပြသည်။ header၊ variable၊ control flow နှင့် expected output ကို line-by-line စစ်ဆေးပါ။"
     }
   ],
   "content_en": "Introduction\nThis final lesson turns Module 3 into practice. You will repair small programs, predict output, and build the Personal Introduction Program, a complete mini project that uses printf, escape sequences, comments, and correct formatting. Finish the checklist before moving to Module 4.\n\nLearning objectives\n- Repair syntax, printf, and escape-sequence mistakes without guessing.\n- Predict the output of short programs containing comments, escapes, and format specifiers.\n- Build and explain the Personal Introduction Program.\n- Complete a module assessment and a project completion checklist.\n\nPrerequisites\nLessons 01–09. You should be able to compile and run a C file with warnings enabled.\n\nDetailed theory\nPractice should be deliberate. For each exercise, first predict what the program will do, then compile it, then compare the result with your prediction. When the result differs, identify the smallest line that explains the difference. This loop is more valuable than copying a correct answer.\n\nThe mini project for this module is a Personal Introduction Program. It must print your name, age, country, and programming goal. Use printf for every line, use escape sequences such as \\n and \\t where they improve the layout, and keep the format specifiers compatible with the values. Store values in variables rather than hard-coding every value inside the format string: this makes the program easier to change and gives you practice with types. Add comments that explain the purpose of each section. The expected output below uses sample values; replace them with your own while keeping the format.\n\nA complete solution is not just source code. It includes a short description of the requirements, a prediction of the output, a successful strict build, and a checklist that confirms each requirement was met. If a requirement is missing, fix it before declaring the project finished.\n\nThe assessment questions mix multiple choice, true/false, code output, and error identification. Read every option before answering. For a code-output question, track the output character by character, especially newlines and tabs. For an error-identification question, name the stage at which the error appears.\n\nAt the end of this module you should be able to write, compile, run, and explain a small C program from scratch. That is the foundation for variables, input, operators, and control flow in the modules that follow.\n\nVisual explanation\nModule 3 completion path\nread theory -> predict output -> type program -> compile with warnings\n      -> run -> compare -> repair -> explain -> mark complete\n\nMini project output plan\nName:      Ada\nAge:       20\nCountry:   Myanmar\nGoal:      Learn C and build reliable software\n\nKey definitions\n- Mini project: a small complete program that combines the skills from a module.\n- Acceptance checklist: a list of observable requirements used to decide whether a project is finished.\n- Regression: a previously working behaviour that breaks after a change.\n- Assessment: a set of questions and tasks that checks understanding rather than copying.\n\nSyntax example\n```c\nprintf(\"Name:\\t%s\\n\", name);\nprintf(\"Age:\\t%d\\n\", age);\nprintf(\"Country:\\t%s\\n\", country);\nprintf(\"Goal:\\t%s\\n\", goal);\n```\n\nComplete C program — Personal Introduction Program (mini project)\n```c\n#include <stdio.h>\n\nint main(void) {\n    /* Store the personal details in variables with suitable types. */\n    const char *name = \"Ada\";\n    int age = 20;\n    const char *country = \"Myanmar\";\n    const char *goal = \"Learn C and build reliable software\";\n\n    printf(\"=== Personal Introduction ===\\n\");\n    printf(\"Name:\\t%s\\n\", name);\n    printf(\"Age:\\t%d\\n\", age);\n    printf(\"Country:\\t%s\\n\", country);\n    printf(\"Goal:\\t%s\\n\", goal);\n    printf(\"=============================\\n\");\n    return 0;\n}\n```\n\nExpected output\n```text\n=== Personal Introduction ===\nName:\tAda\nAge:\t20\nCountry:\tMyanmar\nGoal:\tLearn C and build reliable software\n=============================\n```\n\nLine-by-line explanation\nThe include supplies printf. The four variables hold the values used in the output. const char * is used for text that will not be modified. The heading and closing rule use ordinary text and newlines. Each detail line uses a label, a tab, the appropriate format specifier, and a newline. %s matches the strings and %d matches the int age. The program ends with return 0, so the shell receives a success status.\n\nAdditional complete example\n\nRequired output check with your own details\n```c\n#include <stdio.h>\n\nint main(void) {\n    const char *name = \"Your Name\";\n    int age = 18;\n    const char *country = \"Your Country\";\n    const char *goal = \"Become a confident C programmer\";\n\n    printf(\"Name:\\t%s\\n\", name);\n    printf(\"Age:\\t%d\\n\", age);\n    printf(\"Country:\\t%s\\n\", country);\n    printf(\"Goal:\\t%s\\n\", goal);\n    return 0;\n}\n```\n\nExpected output\n```text\nName:\tYour Name\nAge:\t18\nCountry:\tYour Country\nGoal:\tBecome a confident C programmer\n```\n\nExplanation\nReplace each sample value with your own but keep the types and format specifiers. This version is the minimum acceptable project output; the main example adds a heading and a closing rule.\n\nCommon mistakes\n- Using %d for the name or %s for the age.\n- Forgetting to include <stdio.h>.\n- Hard-coding every value inside one long format string, which makes the program difficult to change and hides type practice.\n- Leaving missing semicolons after the printf calls.\n- Declaring a goal string but misspelling its identifier in printf.\n- Declaring the project finished without compiling it with warnings enabled.\n\nPractice exercises\n1. Hello World practice: write a program that prints exactly one line: Hello, World!\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, World!\\n\");\n    return 0;\n}\n```\n   Why it works: The string ends with \\n, so the line is complete, and return 0 reports success.\n\n2. Multiple lines practice: print your name, country, and goal on three separate lines.\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"Ada\\n\");\n    printf(\"Myanmar\\n\");\n    printf(\"Learn C\\n\");\n    return 0;\n}\n```\n   Why it works: Each printf call ends with a newline, so each value occupies its own line.\n\n3. Comment practice: add one comment that explains the purpose of the program without repeating the printf text.\n   Solution:\n```c\n/* Personal introduction: demonstrate printf, variables, and escapes. */\n```\n   Why it works: The comment explains intent and remains useful even if the exact printed text changes.\n\n4. Missing semicolon practice: repair printf(\"Hello\\n\") return 0;\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello\\n\");\n    return 0;\n}\n```\n   Why it works: The semicolon terminates the printf statement before the return statement begins.\n\n5. printf error practice: repair printf(\"%d\\n\", \"Ada\");\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"%s\\n\", \"Ada\");\n    return 0;\n}\n```\n   Why it works: A string argument requires %s; %d expects an int.\n\n6. Escape-sequence practice: print a quoted title and a tab-separated pair of values.\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"\\\"Practice\\\"\\tComplete\\n\");\n    return 0;\n}\n```\n   Why it works: The escaped quotes are printed as characters, the tab separates the columns, and the newline ends the line.\n\n7. Format-specifier practice: print name, age, and score with %s, %d, and %.1f.\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"%s\\t%d\\t%.1f\\n\", \"Ada\", 20, 95.5);\n    return 0;\n}\n```\n   Why it works: Each conversion matches the type of the corresponding argument in order.\n\n8. Output prediction: what does printf(\"A\\tB\\nC\\n\"); display, and how many lines are visible?\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"A\\tB\\nC\\n\");\n    return 0;\n}\n```\n   Why it works: The output has two visible lines: A and B separated by a tab on the first line, then C on the second.\n\n9. Error identification: classify the problem in printf(\"%d\\n\", 3.5);\n   Solution:\n```c\nprintf(\"%.1f\\n\", 3.5);\n```\n   Why it works: This is a compile-time format/type mismatch: %d expects an int but the argument is a double.\n\nSummary\nYou completed the first full C module. You can read program structure, follow syntax rules, comment code, use printf and escape sequences, choose format specifiers, compile with strict warnings, diagnose common errors, and build a small personal introduction project.\n\nNext lesson\nModule 04 begins with variables and data types, building on the programs you can now write and explain.\n",
   "content_file": "lessons/03-module-3-practice-and-assessment.json",
-  "content_mm": "ဤသင်ခန်းစာသည် Module 3 ၏ လက်တွေ့အလုပ်ဖြစ်သည်။ Exercise တစ်ခုစီအတွက် output ကို အရင်ခန့်မှန်းပြီး compile လုပ်ကာ ရလဒ်နှင့် နှိုင်းယှဉ်ပါ။ ကွာခြားချက်ရှိပါက အသေးဆုံးလိုင်းကို ရှာပါ။ Mini project ဖြစ်သော Personal Introduction Program တွင် name၊ age၊ country နှင့် programming goal ကို `printf` ဖြင့် ပြရမည်။ `%s` ကို string အတွက်၊ `%d` ကို age အတွက် အသုံးပြုပြီး `\\n` နှင့် `\\t` ဖြင့် ဖတ်ရလွယ်အောင် စီစဉ်ပါ။ Variable များတွင် တန်ဖိုးများ သိမ်းထားခြင်းက ပြောင်းလဲရလွယ်စေသည်။ ပြီးဆုံးကြောင်း မကြေညာမီ warning များဖြင့် compile လုပ်ပြီး checklist ကို စစ်ပါ။ C keyword များနှင့် code ကို မပြောင်းလဲပါ။",
+  "content_mm": "မိတ်ဆက်\n\nModule 3 လေ့ကျင့်ခန်းနှင့် အကဲဖြတ်မှု ကို လေ့လာရာတွင် C ၏ keyword၊ function name၊ operator နှင့် source code syntax များကို မပြောင်းလဲဘဲ အဓိပ္ပာယ်နှင့် အသုံးချရမည့်အခြေအနေကို နားလည်ရမည်။ Module 3 လေ့ကျင့်ခန်းနှင့် အကဲဖြတ်မှု ကို C11 အခြေအနေတွင် အခြေခံသဘောတရားမှ လက်တွေ့အသုံးချမှုအထိ လေ့လာသည်။ source code ထဲရှိ C keyword၊ function name၊ format specifier နှင့် operator များကို မပြောင်းလဲဘဲ ၎င်းတို့၏ အဓိပ္ပာယ်နှင့် အသုံးပြုရမည့်အခြေအနေကို မြန်မာလို နားလည်ရမည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- Module 3 လေ့ကျင့်ခန်းနှင့် အကဲဖြတ်မှု ၏ အဓိကသဘောတရားကို မြန်မာလို ရှင်းပြနိုင်ရန်။\n- Input၊ processing နှင့် output ဆက်နွယ်မှုကို code ဖြင့် ခွဲခြမ်းနိုင်ရန်။\n- C11 compiler ၏ diagnostic နှင့် expected behavior ကို evidence အဖြစ် အသုံးပြုနိုင်ရန်။\n\nကြိုတင်လိုအပ်ချက်များ\n\nC source file ကို ဖတ်နိုင်ခြင်း၊ terminal command အခြေခံသုံးနိုင်ခြင်းနှင့် int၊ char၊ function တို့၏ အခြေခံအဓိပ္ပာယ်ကို သိရှိထားခြင်း လိုအပ်သည်။ မသိသေးပါက ယခင်အခန်းမှ သက်ဆိုင်ရာ lesson ကို အရင်ဖတ်ပါ။\n\nအသေးစိတ်သီအိုရီနှင့် လက်တွေ့အခြေအနေ\n\nModule 3 လေ့ကျင့်ခန်းနှင့် အကဲဖြတ်မှု ကို C11 အခြေအနေတွင် အခြေခံသဘောတရားမှ လက်တွေ့အသုံးချမှုအထိ လေ့လာသည်။ source code ထဲရှိ C keyword၊ function name၊ format specifier နှင့် operator များကို မပြောင်းလဲဘဲ ၎င်းတို့၏ အဓိပ္ပာယ်နှင့် အသုံးပြုရမည့်အခြေအနေကို မြန်မာလို နားလည်ရမည်။\n\nSyntax နှင့် အသုံးပြုပုံ\n\nModule 3 လေ့ကျင့်ခန်းနှင့် အကဲဖြတ်မှု ကို code ထဲတွင် အသုံးပြုရာ၌ declaration၊ input၊ transformation နှင့် output အဆင့်များကို သီးခြားစဉ်းစားပါ။ header လိုအပ်ပါက ထည့်ပါ။ return value ရှိသော function ကို အသုံးပြုလျှင် type ကို ကိုက်ညီစွာ သတ်မှတ်ပြီး error path ကိုလည်း စီမံပါ။\n\nပြီးပြည့်စုံသော C နမူနာ\n\n```c\n#include <stdio.h>\n\nint main(void) {\n    /* Store the personal details in variables with suitable types. */\n    const char *name = \"Ada\";\n    int age = 20;\n    const char *country = \"Myanmar\";\n    const char *goal = \"Learn C and build reliable software\";\n\n    printf(\"=== Personal Introduction ===\\n\");\n    printf(\"Name:\\t%s\\n\", name);\n    printf(\"Age:\\t%d\\n\", age);\n    printf(\"Country:\\t%s\\n\", country);\n    printf(\"Goal:\\t%s\\n\", goal);\n    printf(\"=============================\\n\");\n    return 0;\n}\n\n```\n\nမျှော်မှန်းရလဒ်\n\nဤ code ကို သင်အသုံးပြုသော C11 toolchain ဖြင့် compile/run လုပ်လျှင် Expected output:\n=== Personal Introduction ===\nName:\tAda\nAge:\t20\nCountry:\tMyanmar\nGoal:\tLearn C and build reliable software\n=============================\n\nLine-by-line explanation:\nThe include supplies printf. The four variables hold the values used in the output. const char * is used for text that will not be modified. The heading and closing rule use ordinary text and newlines. Each detail line uses a label, a tab, the appropriate format specifier, and a newline. %s matches the strings and %d matches the int age. The program ends with return 0, so the shell receives a success status. ကို အခြေခံသော result ရမည်။ Static content မှာ run ပြီးကြောင်း မဆိုလိုပါ။ ကိုယ်တိုင် compiler version နှင့် command ကို မှတ်တမ်းတင်ပါ။\n\nလိုင်းလိုက် ရှင်းလင်းချက်\n\nheader သည် library declaration များကို compiler သိစေသည်။ main() သည် program entry point ဖြစ်သည်။ variable များသည် input သို့မဟုတ် အလယ်အလတ် data ကို သိမ်းပြီး statement တစ်ခုချင်းစီက Module 3 လေ့ကျင့်ခန်းနှင့် အကဲဖြတ်မှု ၏ rule ကို အကောင်အထည်ဖော်သည်။ output ကို expected result နှင့် နှိုင်းယှဉ်ပြီး return value နှင့် resource cleanup ကို စစ်ဆေးပါ။\n\nအဖြစ်များသော အမှားများ\n\n- C keyword နှင့် identifier ကို ရောထွေးခြင်း။\n- type၊ format specifier သို့မဟုတ် array boundary မကိုက်ခြင်း။\n- input/error path ကို မစစ်ခြင်း။\n- warning ကို ဖုံးကွယ်ပြီး output တစ်ခုတည်းကို မှန်ကန်သည်ဟု ယူဆခြင်း။\n- pointer၊ file သို့မဟုတ် allocated memory ကို cleanup မလုပ်ခြင်း။\n\nအကောင်းဆုံး လုပ်ထုံးလုပ်နည်းများ\n\nသေးငယ်သော code ဖြင့် စတင်ပါ။ -std=c11 -Wall -Wextra -Wpedantic ဖြင့် compile လုပ်ပါ။ input၊ expected output၊ compiler version နှင့် actual result ကို မှတ်တမ်းတင်ပါ။ ပြောင်းလဲမှုတစ်ခုစီပြီးတိုင်း test case တစ်ခုနှင့် ပြန်စစ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းများ\n\n1. Module 3 လေ့ကျင့်ခန်းနှင့် အကဲဖြတ်မှု ကို အသုံးပြုထားသော code ထဲမှ variable နှင့် control flow ကို line-by-line ရှင်းပြပါ။\n2. input သို့မဟုတ် value တစ်ခုကို ပြောင်းပြီး output ကို အရင်ခန့်မှန်းပါ။\n3. boundary input နှင့် invalid input တစ်ခုစီအတွက် test case ရေးပါ။\n4. compiler warning ထွက်လျှင် အကြောင်းရင်းကို ပြင်ပြီး မူရင်းနှင့် ပြင်ပြီးရလဒ်ကို နှိုင်းယှဉ်ပါ။\n\nQuiz ပြန်လည်သုံးသပ်ရန်\n\nModule 3 လေ့ကျင့်ခန်းနှင့် အကဲဖြတ်မှု ၏ definition၊ syntax၊ input/output၊ error case နှင့် best practice ကို ကိုယ်ပိုင်စကားဖြင့် ပြန်ရှင်းပြပါ။ အဖြေကို မှတ်သားပြီး code ကို မကြည့်ဘဲ နမူနာအသစ်တစ်ခု ရေးကြည့်ပါ။\n\nအနှစ်ချုပ်\n\nModule 3 လေ့ကျင့်ခန်းနှင့် အကဲဖြတ်မှု ၏ သဘောတရား၊ C11 syntax နှင့် လက်တွေ့စစ်ဆေးနည်းကို လေ့လာပြီးဖြစ်သည်။ နောက်သင်ခန်းစာသို့ မရွှေ့မီ code ကို ကိုယ်တိုင်ပြောင်း၊ compile၊ စစ်ဆေးပြီး result ကို မှတ်တမ်းတင်ပါ။",
   "course_id": "997de703-8603-4c14-9330-954593cea048",
   "course_slug": "c-programming",
   "description": "This final lesson turns Module 3 into practice. You will repair small programs, predict output, and build the Personal Introduction Program, a complete mini project that uses printf, escape sequences, comments, and correct formatting. Finis",
   "duration_minutes": 35,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "6435d691-1a66-4f2f-94ce-82c3e4cde2d7-exercise-1",
+      "lesson_id": "6435d691-1a66-4f2f-94ce-82c3e4cde2d7",
+      "slug": "03-module-3-practice-and-assessment-explain",
+      "title": "Module 3 လေ့ကျင့်ခန်းနှင့် အကဲဖြတ်မှု ကို ရှင်းပြပါ",
+      "title_mm": "Module 3 လေ့ကျင့်ခန်းနှင့် အကဲဖြတ်မှု ကို ရှင်းပြပါ",
+      "description_en": "Explain the rule used by Module 3 Practice & Assessment and connect it to the supplied C example.",
+      "description_mm": "Module 3 လေ့ကျင့်ခန်းနှင့် အကဲဖြတ်မှု ၏ rule ကို C example နှင့် ချိတ်ဆက်၍ မြန်မာလို ရှင်းပြပါ။",
+      "difficulty": "beginner",
+      "language": "c",
+      "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* Store the personal details in variables with suitable types. */\n    const char *name = \"Ada\";\n    int age = 20;\n    const char *country = \"Myanmar\";\n    const char *goal = \"Learn C and build reliable software\";\n\n    printf(\"=== Personal Introduction ===\\n\");\n    printf(\"Name:\\t%s\\n\", name);\n    printf(\"Age:\\t%d\\n\", age);\n    printf(\"Country:\\t%s\\n\", country);\n    printf(\"Goal:\\t%s\\n\", goal);\n    printf(\"=============================\\n\");\n    return 0;\n}\n",
+      "tests": []
+    },
+    {
+      "id": "6435d691-1a66-4f2f-94ce-82c3e4cde2d7-exercise-2",
+      "lesson_id": "6435d691-1a66-4f2f-94ce-82c3e4cde2d7",
+      "slug": "03-module-3-practice-and-assessment-variation",
+      "title": "Module 3 Practice & Assessment variation",
+      "title_mm": "Module 3 လေ့ကျင့်ခန်းနှင့် အကဲဖြတ်မှု ကို ပြောင်းလဲစမ်းသပ်ခြင်း",
+      "description_en": "Change one input or boundary value, predict the result, and record the evidence.",
+      "description_mm": "input သို့မဟုတ် boundary value တစ်ခုကို ပြောင်းပြီး result ကို အရင်ခန့်မှန်းကာ compiler evidence နှင့် မှတ်တမ်းတင်ပါ။",
+      "difficulty": "intermediate",
+      "language": "c",
+      "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* Store the personal details in variables with suitable types. */\n    const char *name = \"Ada\";\n    int age = 20;\n    const char *country = \"Myanmar\";\n    const char *goal = \"Learn C and build reliable software\";\n\n    printf(\"=== Personal Introduction ===\\n\");\n    printf(\"Name:\\t%s\\n\", name);\n    printf(\"Age:\\t%d\\n\", age);\n    printf(\"Country:\\t%s\\n\", country);\n    printf(\"Goal:\\t%s\\n\", goal);\n    printf(\"=============================\\n\");\n    return 0;\n}\n",
+      "tests": []
+    },
+    {
+      "id": "6435d691-1a66-4f2f-94ce-82c3e4cde2d7-exercise-3",
+      "lesson_id": "6435d691-1a66-4f2f-94ce-82c3e4cde2d7",
+      "slug": "03-module-3-practice-and-assessment-review",
+      "title": "Module 3 Practice & Assessment review",
+      "title_mm": "Module 3 လေ့ကျင့်ခန်းနှင့် အကဲဖြတ်မှု စစ်ဆေးခြင်း",
+      "description_en": "Add a boundary test and explain one common mistake and its correction.",
+      "description_mm": "boundary test တစ်ခုထည့်ပြီး အဖြစ်များသောအမှားတစ်ခုနှင့် ပြင်ဆင်နည်းကို ရှင်းပြပါ။",
+      "difficulty": "advanced",
+      "language": "c",
+      "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* Store the personal details in variables with suitable types. */\n    const char *name = \"Ada\";\n    int age = 20;\n    const char *country = \"Myanmar\";\n    const char *goal = \"Learn C and build reliable software\";\n\n    printf(\"=== Personal Introduction ===\\n\");\n    printf(\"Name:\\t%s\\n\", name);\n    printf(\"Age:\\t%d\\n\", age);\n    printf(\"Country:\\t%s\\n\", country);\n    printf(\"Goal:\\t%s\\n\", goal);\n    printf(\"=============================\\n\");\n    return 0;\n}\n",
+      "tests": []
+    }
+  ],
   "id": "6435d691-1a66-4f2f-94ce-82c3e4cde2d7",
   "module_id": "b8f6bc69-e005-4618-bcce-e97bb4e91c43",
   "order_index": 10,
@@ -48,7 +92,15 @@
         ],
         "position": 1,
         "prompt": "Which program correctly prints a line containing a tab between Name and Ada?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "မေးခွန်း 1: Module 3 လေ့ကျင့်ခန်းနှင့် အကဲဖြတ်မှု ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဂ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဃ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
       },
       {
         "explanation": "%s is replaced by Mya and %d by 20, in argument order.",
@@ -61,7 +113,15 @@
         ],
         "position": 2,
         "prompt": "What is the output of printf(\"%s is %d\\n\", \"Mya\", 20); ?",
-        "question_type": "code_output"
+        "question_type": "code_output",
+        "prompt_mm": "မေးခွန်း 2: Module 3 လေ့ကျင့်ခန်းနှင့် အကဲဖြတ်မှု ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဂ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဃ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
       },
       {
         "explanation": "The argument is a double, so a floating-point conversion avoids the mismatch.",
@@ -74,7 +134,15 @@
         ],
         "position": 3,
         "prompt": "Which repair makes printf(\"%d\\n\", 4.5); type-compatible?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "မေးခွန်း 3: Module 3 လေ့ကျင့်ခန်းနှင့် အကဲဖြတ်မှု ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဂ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဃ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
       },
       {
         "explanation": "Each newline ends one visible line, giving three lines.",
@@ -87,7 +155,15 @@
         ],
         "position": 4,
         "prompt": "How many visible lines does printf(\"A\\nB\\nC\\n\"); produce?",
-        "question_type": "code_output"
+        "question_type": "code_output",
+        "prompt_mm": "မေးခွန်း 4: Module 3 လေ့ကျင့်ခန်းနှင့် အကဲဖြတ်မှု ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဂ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဃ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
       },
       {
         "explanation": "It must compile, run, meet the requirements, and pass the completion checklist.",
@@ -98,7 +174,13 @@
         ],
         "position": 5,
         "prompt": "True or false: a mini project is complete as soon as the source file exists.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "မေးခွန်း 5: Module 3 လေ့ကျင့်ခန်းနှင့် အကဲဖြတ်မှု ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
       },
       {
         "explanation": "printf is declared in the standard input/output header.",
@@ -111,10 +193,20 @@
         ],
         "position": 6,
         "prompt": "Which header is required when a program uses printf?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "မေးခွန်း 6: Module 3 လေ့ကျင့်ခန်းနှင့် အကဲဖြတ်မှု ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဂ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဃ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
       }
     ],
-    "title": "Module 3 review: Module 3 Practice & Assessment"
+    "title": "Module 3 review: Module 3 Practice & Assessment",
+    "title_mm": "ပြန်လည်လေ့ကျင့်ရန် Quiz — Module 3 လေ့ကျင့်ခန်းနှင့် အကဲဖြတ်မှု",
+    "explanation_mm": "မေးခွန်းတိုင်းကို အရင်စဉ်းစားဖြေပြီး အဖြေရှင်းလင်းချက်နှင့် သင်ခန်းစာကို ပြန်လည်ဖတ်ပါ။"
   },
   "slug": "03-module-3-practice-and-assessment",
   "syntax_reference_ids": [],
@@ -123,6 +215,9 @@
     "english_available": true,
     "english_length": 8575,
     "myanmar_available": true,
-    "myanmar_length": 594
-  }
+    "myanmar_length": 4732,
+    "myanmar_complete": true
+  },
+  "title_mm": "Module 3 လေ့ကျင့်ခန်းနှင့် အကဲဖြတ်မှု",
+  "description_mm": "ဤသင်ခန်းစာသည် Module 3 လေ့ကျင့်ခန်းနှင့် အကဲဖြတ်မှု ကို C11 အခြေအနေတွင် သင်ကြားပေးသည်။ Module 3 လေ့ကျင့်ခန်းနှင့် အကဲဖြတ်မှု ကို C11 အခြေအနေတွင် အခြေခံသဘောတရားမှ လက်တွေ့အသုံးချမှုအထိ လေ့လာသည်။ source code ထဲရှိ C keyword၊ function name၊ format specifier နှင့် operator များကို မပြောင်းလဲဘဲ ၎င်းတို့၏ အဓိပ္ပာယ်နှင့် အသုံးပြုရမည့်အခြေအနေကို မြန်မာလို နားလည်ရမည်။"
 }

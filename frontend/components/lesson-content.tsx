@@ -11,11 +11,16 @@ export type ContentBlock =
 
 const SECTION_HEADINGS = new Set([
   "Introduction",
+  "မိတ်ဆက်",
   "Learning objectives",
+  "လေ့လာရမည့် ရည်မှန်းချက်များ",
   "Prerequisites",
+  "ကြိုတင်လိုအပ်ချက်များ",
   "Detailed theory",
   "Detailed theory and real-world example",
+  "အသေးစိတ်သီအိုရီနှင့် လက်တွေ့အခြေအနေ",
   "Detailed theory and syntax",
+  "Syntax နှင့် အသုံးပြုပုံ",
   "Visual explanation",
   "Diagram",
   "Key definitions",
@@ -28,21 +33,28 @@ const SECTION_HEADINGS = new Set([
   "CSS example",
   "Code example",
   "Complete example",
+  "ပြီးပြည့်စုံသော C နမူနာ",
   "Step-by-step setup",
   "Portable VS Code workspace examples",
   "Troubleshooting",
   "Expected output",
+  "မျှော်မှန်းရလဒ်",
   "Browser preview",
   "Line-by-line explanation",
+  "လိုင်းလိုက် ရှင်းလင်းချက်",
   "Additional complete example",
   "Explanation",
   "Common mistakes",
+  "အဖြစ်များသော အမှားများ",
   "Accessibility guidance",
   "Best practices",
+  "အကောင်းဆုံး လုပ်ထုံးလုပ်နည်းများ",
   "Practice exercises",
+  "လက်တွေ့လေ့ကျင့်ခန်းများ",
   "Exercises",
   "Myanmar explanation",
   "Summary",
+  "အနှစ်ချုပ်",
   "Next lesson",
 ]);
 
@@ -288,7 +300,7 @@ export function LessonContent({ content, className = "", excludeSections = [], i
   const blocks = parseLessonContent(content).filter(block => !excluded.has(block.section) && (!included || included.has(block.section)));
   const renderBlock = (block: ContentBlock, index: number) => {
     if (block.kind === "heading") {
-      const id = block.text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+      const id = block.text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") || `lesson-section-${index}`;
       return block.level === 3 ? (
         <h3 className="mt-7 scroll-mt-28 text-lg font-semibold text-accent" key={index} id={id}>{block.text}</h3>
       ) : (

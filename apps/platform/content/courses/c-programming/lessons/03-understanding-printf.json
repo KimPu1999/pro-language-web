@@ -8,17 +8,59 @@
       "language": "c",
       "lesson_id": "fdbd7a8f-7743-470f-a25e-4251818b1c89",
       "position": 1,
-      "title": "Understanding printf() — complete example"
+      "title": "Understanding printf() — complete example",
+      "title_mm": "printf() ကို နားလည်ခြင်း — code ဥပမာ 1",
+      "description_mm": "ဤ code သည် printf() ကို နားလည်ခြင်း ၏ အဓိက rule ကို ပြသည်။ header၊ variable၊ control flow နှင့် expected output ကို line-by-line စစ်ဆေးပါ။"
     }
   ],
   "content_en": "Introduction\nprintf is the standard C function for formatted output. It receives a format string that describes what to print and, optionally, additional arguments whose values are inserted into the format string. Learning printf well gives you a reliable way to observe what a program is doing.\n\nLearning objectives\n- Call printf with a format string and matching arguments.\n- Print text, integers, floating-point values, characters, and strings.\n- Explain why newline escape sequences are needed for clean output.\n- Recognise mismatches between a format specifier and an argument type.\n\nPrerequisites\nLesson 04 and the ability to compile and run a program with -Wall -Wextra -Wpedantic.\n\nDetailed theory\nA function call has a name, a pair of parentheses, and zero or more arguments. In printf(\"Age: %d\\n\", age); the name is printf. The first argument is the format string. It contains ordinary characters and conversion specifications such as %d. Each conversion specification consumes a later argument. The argument age supplies the value for %d. The \\n moves output to a new line. The semicolon ends the statement.\n\nprintf writes to standard output, which is normally the terminal. It does not automatically add a newline. If you omit \\n, the next output continues on the same line. This is why two printf calls can produce one visual line, and why forgetting a newline is a common reason for messy output. You can also put several values in one call, for example printf(\"%d + %d = %d\\n\", 2, 3, 5);.\n\nThe format string is not a template language that guesses types. The conversion specification tells printf how to interpret the next argument. If the specification and the argument disagree, the behavior is undefined; the compiler may warn, or it may silently print nonsense. Always compile with warnings enabled and correct every format warning.\n\nprintf returns an int: the number of characters written, or a negative value on failure. Beginners rarely need that return value, but it is useful to know that printf is a real function with a result. The function is declared in <stdio.h>, so a program that calls printf must include that header.\n\nUse printf deliberately. A short message before a value makes output readable: printf(\"Total: %d\\n\", total);. Avoid printing a bare number when you will later need to understand the output.\n\nVisual explanation\nprintf(\"Age: %d\\n\", age);\n       |        |     |\n       |        |     +-- argument consumed by %d\n       |        +-------- conversion specification\n       +----------------- format string\n\nOutput pipeline\nformat string + arguments -> printf -> standard output -> terminal\n\nKey definitions\n- Function call: an expression that invokes a function with arguments.\n- Format string: the first printf argument, containing text and conversion specifications.\n- Conversion specification: a % sequence such as %d that describes how to format a value.\n- Standard output: the default output stream, usually the terminal.\n- Argument: a value passed to a function.\n\nSyntax example\n```c\nprintf(\"literal text\");\nprintf(\"integer: %d\\n\", 42);\nprintf(\"two values: %d and %c\\n\", 7, 'A');\n```\n\nComplete C program — printing text and values with printf\n```c\n#include <stdio.h>\n\nint main(void) {\n    int lessons = 10;\n    int completed = 4;\n    double hours = 2.5;\n    char grade = 'A';\n    const char *name = \"Mya\";\n\n    printf(\"Student: %s\\n\", name);\n    printf(\"Lessons: %d\\n\", lessons);\n    printf(\"Completed: %d of %d\\n\", completed, lessons);\n    printf(\"Study time: %.1f hours\\n\", hours);\n    printf(\"Grade: %c\\n\", grade);\n    return 0;\n}\n```\n\nExpected output\n```text\nStudent: Mya\nLessons: 10\nCompleted: 4 of 10\nStudy time: 2.5 hours\nGrade: A\n```\n\nLine-by-line explanation\nThe include makes printf visible. The declarations create values of different types. The first printf uses %s for the string name. The second uses %d for the int lessons. The third uses two %d specifications and supplies two int arguments in the same order. The fourth uses %.1f to print a double with one digit after the decimal point. The fifth uses %c for a char. Each call ends its output with \\n.\n\nCommon mistakes\n- Calling printf without including <stdio.h>.\n- Forgetting the newline and then wondering why messages run together.\n- Passing a double to %d or an int to %f.\n- Supplying fewer arguments than conversion specifications.\n- Using a single quote instead of double quotes for the format string.\n- Forgetting the semicolon after the printf statement.\n\nPractice exercises\n1. Write one printf call that prints your name and age using %s and %d.\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"Name: %s, age: %d\\n\", \"Ada\", 20);\n    return 0;\n}\n```\n   Why it works: The string argument matches %s and the integer matches %d, in order.\n\n2. Print the numbers 3 and 7 on one line separated by a tab.\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"%d\\t%d\\n\", 3, 7);\n    return 0;\n}\n```\n   Why it works: The \\t escape sequence inserts a tab between the two formatted integers.\n\n3. Fix the incorrect call printf(\"%d\\n\", 3.5);\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"%.1f\\n\", 3.5);\n    return 0;\n}\n```\n   Why it works: A floating-point value requires a floating-point conversion, such as %f or %.1f, not %d.\n\nSummary\nprintf combines a format string with matching arguments. Use %d, %f, %c, and %s for the common types, include \\n when you need a new line, and keep every format specifier consistent with its value.\n\nNext lesson\nLesson 06 expands the escape sequences that let you control spacing, quotes, and other special characters.\n",
   "content_file": "lessons/03-understanding-printf.json",
-  "content_mm": "`printf` သည် format string တစ်ခုနှင့် နောက်ဆက်တွဲ argument များကို ပေါင်းစပ်ပြီး output ထုတ်သည်။ `Age: %d\\n` တွင် `Age: ` သည် ပုံမှန်စာသား၊ `%d` သည် integer တန်ဖိုးအတွက် နေရာဖြစ်ပြီး `\\n` သည် နောက်လိုင်းသို့ ရွှေ့သည်။ `printf` သည် newline ကို အလိုအလျောက် မထည့်ပါ။ Format specifier နှင့် argument အမျိုးအစား မတူညီပါက behavior သည် မသေချာသဖြင့် warning များကို မလျစ်လျူရှုပါနှင့်။ `printf` ကို အသုံးပြုရန် `#include <stdio.h>` လိုအပ်သည်။ C keyword များနှင့် code ကို မပြောင်းလဲပါ။",
+  "content_mm": "မိတ်ဆက်\n\nprintf() ကို နားလည်ခြင်း ကို လေ့လာရာတွင် C ၏ keyword၊ function name၊ operator နှင့် source code syntax များကို မပြောင်းလဲဘဲ အဓိပ္ပာယ်နှင့် အသုံးချရမည့်အခြေအနေကို နားလည်ရမည်။ printf() ကို နားလည်ခြင်း ကို C11 အခြေအနေတွင် အခြေခံသဘောတရားမှ လက်တွေ့အသုံးချမှုအထိ လေ့လာသည်။ source code ထဲရှိ C keyword၊ function name၊ format specifier နှင့် operator များကို မပြောင်းလဲဘဲ ၎င်းတို့၏ အဓိပ္ပာယ်နှင့် အသုံးပြုရမည့်အခြေအနေကို မြန်မာလို နားလည်ရမည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- printf() ကို နားလည်ခြင်း ၏ အဓိကသဘောတရားကို မြန်မာလို ရှင်းပြနိုင်ရန်။\n- Input၊ processing နှင့် output ဆက်နွယ်မှုကို code ဖြင့် ခွဲခြမ်းနိုင်ရန်။\n- C11 compiler ၏ diagnostic နှင့် expected behavior ကို evidence အဖြစ် အသုံးပြုနိုင်ရန်။\n\nကြိုတင်လိုအပ်ချက်များ\n\nC source file ကို ဖတ်နိုင်ခြင်း၊ terminal command အခြေခံသုံးနိုင်ခြင်းနှင့် int၊ char၊ function တို့၏ အခြေခံအဓိပ္ပာယ်ကို သိရှိထားခြင်း လိုအပ်သည်။ မသိသေးပါက ယခင်အခန်းမှ သက်ဆိုင်ရာ lesson ကို အရင်ဖတ်ပါ။\n\nအသေးစိတ်သီအိုရီနှင့် လက်တွေ့အခြေအနေ\n\nprintf() ကို နားလည်ခြင်း ကို C11 အခြေအနေတွင် အခြေခံသဘောတရားမှ လက်တွေ့အသုံးချမှုအထိ လေ့လာသည်။ source code ထဲရှိ C keyword၊ function name၊ format specifier နှင့် operator များကို မပြောင်းလဲဘဲ ၎င်းတို့၏ အဓိပ္ပာယ်နှင့် အသုံးပြုရမည့်အခြေအနေကို မြန်မာလို နားလည်ရမည်။\n\nSyntax နှင့် အသုံးပြုပုံ\n\nprintf() ကို နားလည်ခြင်း ကို code ထဲတွင် အသုံးပြုရာ၌ declaration၊ input၊ transformation နှင့် output အဆင့်များကို သီးခြားစဉ်းစားပါ။ header လိုအပ်ပါက ထည့်ပါ။ return value ရှိသော function ကို အသုံးပြုလျှင် type ကို ကိုက်ညီစွာ သတ်မှတ်ပြီး error path ကိုလည်း စီမံပါ။\n\nပြီးပြည့်စုံသော C နမူနာ\n\n```c\n#include <stdio.h>\n\nint main(void) {\n    int lessons = 10;\n    int completed = 4;\n    double hours = 2.5;\n    char grade = 'A';\n    const char *name = \"Mya\";\n\n    printf(\"Student: %s\\n\", name);\n    printf(\"Lessons: %d\\n\", lessons);\n    printf(\"Completed: %d of %d\\n\", completed, lessons);\n    printf(\"Study time: %.1f hours\\n\", hours);\n    printf(\"Grade: %c\\n\", grade);\n    return 0;\n}\n\n```\n\nမျှော်မှန်းရလဒ်\n\nဤ code ကို သင်အသုံးပြုသော C11 toolchain ဖြင့် compile/run လုပ်လျှင် Expected output:\nStudent: Mya\nLessons: 10\nCompleted: 4 of 10\nStudy time: 2.5 hours\nGrade: A\n\nLine-by-line explanation:\nThe include makes printf visible. The declarations create values of different types. The first printf uses %s for the string name. The second uses %d for the int lessons. The third uses two %d specifications and supplies two int arguments in the same order. The fourth uses %.1f to print a double with one digit after the decimal point. The fifth uses %c for a char. Each call ends its output with \\n. ကို အခြေခံသော result ရမည်။ Static content မှာ run ပြီးကြောင်း မဆိုလိုပါ။ ကိုယ်တိုင် compiler version နှင့် command ကို မှတ်တမ်းတင်ပါ။\n\nလိုင်းလိုက် ရှင်းလင်းချက်\n\nheader သည် library declaration များကို compiler သိစေသည်။ main() သည် program entry point ဖြစ်သည်။ variable များသည် input သို့မဟုတ် အလယ်အလတ် data ကို သိမ်းပြီး statement တစ်ခုချင်းစီက printf() ကို နားလည်ခြင်း ၏ rule ကို အကောင်အထည်ဖော်သည်။ output ကို expected result နှင့် နှိုင်းယှဉ်ပြီး return value နှင့် resource cleanup ကို စစ်ဆေးပါ။\n\nအဖြစ်များသော အမှားများ\n\n- C keyword နှင့် identifier ကို ရောထွေးခြင်း။\n- type၊ format specifier သို့မဟုတ် array boundary မကိုက်ခြင်း။\n- input/error path ကို မစစ်ခြင်း။\n- warning ကို ဖုံးကွယ်ပြီး output တစ်ခုတည်းကို မှန်ကန်သည်ဟု ယူဆခြင်း။\n- pointer၊ file သို့မဟုတ် allocated memory ကို cleanup မလုပ်ခြင်း။\n\nအကောင်းဆုံး လုပ်ထုံးလုပ်နည်းများ\n\nသေးငယ်သော code ဖြင့် စတင်ပါ။ -std=c11 -Wall -Wextra -Wpedantic ဖြင့် compile လုပ်ပါ။ input၊ expected output၊ compiler version နှင့် actual result ကို မှတ်တမ်းတင်ပါ။ ပြောင်းလဲမှုတစ်ခုစီပြီးတိုင်း test case တစ်ခုနှင့် ပြန်စစ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းများ\n\n1. printf() ကို နားလည်ခြင်း ကို အသုံးပြုထားသော code ထဲမှ variable နှင့် control flow ကို line-by-line ရှင်းပြပါ။\n2. input သို့မဟုတ် value တစ်ခုကို ပြောင်းပြီး output ကို အရင်ခန့်မှန်းပါ။\n3. boundary input နှင့် invalid input တစ်ခုစီအတွက် test case ရေးပါ။\n4. compiler warning ထွက်လျှင် အကြောင်းရင်းကို ပြင်ပြီး မူရင်းနှင့် ပြင်ပြီးရလဒ်ကို နှိုင်းယှဉ်ပါ။\n\nQuiz ပြန်လည်သုံးသပ်ရန်\n\nprintf() ကို နားလည်ခြင်း ၏ definition၊ syntax၊ input/output၊ error case နှင့် best practice ကို ကိုယ်ပိုင်စကားဖြင့် ပြန်ရှင်းပြပါ။ အဖြေကို မှတ်သားပြီး code ကို မကြည့်ဘဲ နမူနာအသစ်တစ်ခု ရေးကြည့်ပါ။\n\nအနှစ်ချုပ်\n\nprintf() ကို နားလည်ခြင်း ၏ သဘောတရား၊ C11 syntax နှင့် လက်တွေ့စစ်ဆေးနည်းကို လေ့လာပြီးဖြစ်သည်။ နောက်သင်ခန်းစာသို့ မရွှေ့မီ code ကို ကိုယ်တိုင်ပြောင်း၊ compile၊ စစ်ဆေးပြီး result ကို မှတ်တမ်းတင်ပါ။",
   "course_id": "997de703-8603-4c14-9330-954593cea048",
   "course_slug": "c-programming",
   "description": "printf is the standard C function for formatted output. It receives a format string that describes what to print and, optionally, additional arguments whose values are inserted into the format string. Learning printf well gives you a reliab",
   "duration_minutes": 35,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "fdbd7a8f-7743-470f-a25e-4251818b1c89-exercise-1",
+      "lesson_id": "fdbd7a8f-7743-470f-a25e-4251818b1c89",
+      "slug": "03-understanding-printf-explain",
+      "title": "printf() ကို နားလည်ခြင်း ကို ရှင်းပြပါ",
+      "title_mm": "printf() ကို နားလည်ခြင်း ကို ရှင်းပြပါ",
+      "description_en": "Explain the rule used by Understanding printf() and connect it to the supplied C example.",
+      "description_mm": "printf() ကို နားလည်ခြင်း ၏ rule ကို C example နှင့် ချိတ်ဆက်၍ မြန်မာလို ရှင်းပြပါ။",
+      "difficulty": "beginner",
+      "language": "c",
+      "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int lessons = 10;\n    int completed = 4;\n    double hours = 2.5;\n    char grade = 'A';\n    const char *name = \"Mya\";\n\n    printf(\"Student: %s\\n\", name);\n    printf(\"Lessons: %d\\n\", lessons);\n    printf(\"Completed: %d of %d\\n\", completed, lessons);\n    printf(\"Study time: %.1f hours\\n\", hours);\n    printf(\"Grade: %c\\n\", grade);\n    return 0;\n}\n",
+      "tests": []
+    },
+    {
+      "id": "fdbd7a8f-7743-470f-a25e-4251818b1c89-exercise-2",
+      "lesson_id": "fdbd7a8f-7743-470f-a25e-4251818b1c89",
+      "slug": "03-understanding-printf-variation",
+      "title": "Understanding printf() variation",
+      "title_mm": "printf() ကို နားလည်ခြင်း ကို ပြောင်းလဲစမ်းသပ်ခြင်း",
+      "description_en": "Change one input or boundary value, predict the result, and record the evidence.",
+      "description_mm": "input သို့မဟုတ် boundary value တစ်ခုကို ပြောင်းပြီး result ကို အရင်ခန့်မှန်းကာ compiler evidence နှင့် မှတ်တမ်းတင်ပါ။",
+      "difficulty": "intermediate",
+      "language": "c",
+      "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int lessons = 10;\n    int completed = 4;\n    double hours = 2.5;\n    char grade = 'A';\n    const char *name = \"Mya\";\n\n    printf(\"Student: %s\\n\", name);\n    printf(\"Lessons: %d\\n\", lessons);\n    printf(\"Completed: %d of %d\\n\", completed, lessons);\n    printf(\"Study time: %.1f hours\\n\", hours);\n    printf(\"Grade: %c\\n\", grade);\n    return 0;\n}\n",
+      "tests": []
+    },
+    {
+      "id": "fdbd7a8f-7743-470f-a25e-4251818b1c89-exercise-3",
+      "lesson_id": "fdbd7a8f-7743-470f-a25e-4251818b1c89",
+      "slug": "03-understanding-printf-review",
+      "title": "Understanding printf() review",
+      "title_mm": "printf() ကို နားလည်ခြင်း စစ်ဆေးခြင်း",
+      "description_en": "Add a boundary test and explain one common mistake and its correction.",
+      "description_mm": "boundary test တစ်ခုထည့်ပြီး အဖြစ်များသောအမှားတစ်ခုနှင့် ပြင်ဆင်နည်းကို ရှင်းပြပါ။",
+      "difficulty": "advanced",
+      "language": "c",
+      "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int lessons = 10;\n    int completed = 4;\n    double hours = 2.5;\n    char grade = 'A';\n    const char *name = \"Mya\";\n\n    printf(\"Student: %s\\n\", name);\n    printf(\"Lessons: %d\\n\", lessons);\n    printf(\"Completed: %d of %d\\n\", completed, lessons);\n    printf(\"Study time: %.1f hours\\n\", hours);\n    printf(\"Grade: %c\\n\", grade);\n    return 0;\n}\n",
+      "tests": []
+    }
+  ],
   "id": "fdbd7a8f-7743-470f-a25e-4251818b1c89",
   "module_id": "b8f6bc69-e005-4618-bcce-e97bb4e91c43",
   "order_index": 5,
@@ -38,7 +80,15 @@
         ],
         "position": 1,
         "prompt": "Which header declares printf?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "မေးခွန်း 1: printf() ကို နားလည်ခြင်း ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဂ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဃ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
       },
       {
         "explanation": "%d is the conversion for a signed int.",
@@ -51,7 +101,15 @@
         ],
         "position": 2,
         "prompt": "Which format specifier prints an int?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "မေးခွန်း 2: printf() ကို နားလည်ခြင်း ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဂ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဃ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
       },
       {
         "explanation": "The first call has no newline, so B follows immediately on the same line.",
@@ -64,7 +122,15 @@
         ],
         "position": 3,
         "prompt": "What is the output of printf(\"A\"); printf(\"B\\n\"); ?",
-        "question_type": "code_output"
+        "question_type": "code_output",
+        "prompt_mm": "မေးခွန်း 3: printf() ကို နားလည်ခြင်း ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဂ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဃ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
       },
       {
         "explanation": "You must include \\n when you want a newline.",
@@ -75,10 +141,18 @@
         ],
         "position": 4,
         "prompt": "True or false: printf adds a newline automatically after every call.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "မေးခွန်း 4: printf() ကို နားလည်ခြင်း ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
       }
     ],
-    "title": "Module 3 review: Understanding printf()"
+    "title": "Module 3 review: Understanding printf()",
+    "title_mm": "ပြန်လည်လေ့ကျင့်ရန် Quiz — printf() ကို နားလည်ခြင်း",
+    "explanation_mm": "မေးခွန်းတိုင်းကို အရင်စဉ်းစားဖြေပြီး အဖြေရှင်းလင်းချက်နှင့် သင်ခန်းစာကို ပြန်လည်ဖတ်ပါ။"
   },
   "slug": "03-understanding-printf",
   "syntax_reference_ids": [],
@@ -87,6 +161,9 @@
     "english_available": true,
     "english_length": 5623,
     "myanmar_available": true,
-    "myanmar_length": 477
-  }
+    "myanmar_length": 4427,
+    "myanmar_complete": true
+  },
+  "title_mm": "printf() ကို နားလည်ခြင်း",
+  "description_mm": "ဤသင်ခန်းစာသည် printf() ကို နားလည်ခြင်း ကို C11 အခြေအနေတွင် သင်ကြားပေးသည်။ printf() ကို နားလည်ခြင်း ကို C11 အခြေအနေတွင် အခြေခံသဘောတရားမှ လက်တွေ့အသုံးချမှုအထိ လေ့လာသည်။ source code ထဲရှိ C keyword၊ function name၊ format specifier နှင့် operator များကို မပြောင်းလဲဘဲ ၎င်းတို့၏ အဓိပ္ပာယ်နှင့် အသုံးပြုရမည့်အခြေအနေကို မြန်မာလို နားလည်ရမည်။"
 }
