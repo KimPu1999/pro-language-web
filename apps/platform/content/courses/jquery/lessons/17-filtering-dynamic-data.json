@@ -33,12 +33,40 @@
   ],
   "content_en": "Introduction\nFiltering Dynamic Data introduces searchable tables with modern jQuery 4.x syntax and a compatibility note for maintained jQuery 3.x applications.\n\nLearning objectives\n- Explain searchable tables and identify the browser boundary involved.\n- Read and write jQuery with safe text handling, accessible state, and predictable cleanup.\n- Compare the jQuery approach with the underlying browser API when choosing an implementation.\n\nPrerequisites\nComplete the earlier lessons in Module 16.\n\nDetailed theory\nThis foundation lesson explains searchable tables. Apply the pattern to a small accessible feature, then test it with missing data, keyboard input, and network failure where relevant.\n\njQuery syntax\n$(function () { /* initialize a component */ });\n\nHTML/CSS/JavaScript example\n```javascript\n$(function () {\n  $(\"#demo\").text(\"filtering-dynamic-data ready\");\n});\n```\n\nExpected result\nThe example updates only the intended element or reports the documented local state. Use a real browser page with the pinned, reviewed jQuery version to observe the interaction.\n\nLive preview\nHosted arbitrary JavaScript execution is disabled until an isolated preview is configured and verified. Copy the example into a local test page using a pinned jQuery build; never load unknown scripts or put secrets in browser code.\n\nLine-by-line explanation\nThe selector identifies a small DOM boundary. The jQuery method performs one focused operation, and the event or callback controls when it runs. Read the DOM state after each line and verify the result with browser developer tools.\n\nVanilla JavaScript comparison\nThe equivalent browser API may use querySelector, addEventListener, classList, textContent, fetch, or closest. jQuery is useful in existing applications and WordPress themes; choose native APIs for new code when they provide the same clarity without adding a dependency.\n\nCommon mistakes\n- Running initialization before the document exists.\n- Using html() with untrusted input instead of text().\n- Binding the same handler repeatedly after partial page updates.\n- Relying on fragile selectors or ignoring empty collections.\n- Treating jQuery 3.x compatibility as automatic without migration testing.\n\nSecurity considerations\nValidate server responses, use text() for untrusted strings, protect state-changing requests with server-side CSRF controls, avoid secrets in browser code, and keep preview execution out of the parent application.\n\nBest practices\nPin and audit the jQuery version, use namespaced handlers, support keyboard interaction, honor prefers-reduced-motion, handle AJAX failures, clean up handlers, and document browser compatibility.\n\nPractice exercises\n- Easy: reproduce the example and change one selector.\n- Medium: add an empty-state message and keyboard support.\n- Challenge: implement the same behavior with a native browser API and compare trade-offs.\nHints: identify the DOM boundary, input trust level, event lifecycle, and failure state before coding.\nGuided solution: start with one element, test missing elements, then add repeated and keyboard interactions.\n\nQuiz\n1. Which method is safer for untrusted text? text().\n2. True or false: jQuery should be loaded from an unknown unpinned URL. False.\n3. What should AJAX code handle? Success, failure, timeout, and loading states.\n4. Why compare vanilla APIs? To choose the smallest clear dependency for the project.\n\nSummary\nYou can now explain searchable tables, apply safe jQuery patterns, and compare them with native browser APIs.\n\nNext lesson\nContinue to the next lesson.\n",
   "content_file": "lessons/17-filtering-dynamic-data.json",
-  "content_mm": "Filtering Dynamic Data ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nဤ lesson တွင် searchable tables ကို လေ့လာပြီး accessible feature အဖြစ် အသုံးချပါမည်။",
+  "content_mm": "မိတ်ဆက်\n\nFiltering Dynamic Data ကို event handling၊ delegation၊ propagation နှင့် interactive state အဖြစ် jQuery 4.x baseline နဲ့ မြန်မာလို လေ့လာမည်။ Selector၊ method၊ event name၊ HTTP header၊ API path၊ HTML attribute၊ command နဲ့ JavaScript identifier များကို မပြောင်းဘဲ theory၊ browser behavior၊ security၊ performance နှင့် verification ကို ရှင်းပြထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- event handling၊ delegation၊ propagation နှင့် interactive state ၏ selector၊ method signature၊ parameter၊ return value နှင့် lifecycle ကို ရှင်းပြနိုင်ရန်။\n- DOM/event/AJAX behavior ကို local/mock UI တွင် စမ်းသပ်ပြီး expected result ကို မှတ်တမ်းတင်နိုင်ရန်။\n- Accessibility၊ XSS/CSRF၊ validation၊ dependency၊ performance နှင့် compatibility boundary ကို သတ်မှတ်နိုင်ရန်။\n\nVersion နှင့် installation\n\nPrimary baseline သည် jQuery 4.x ဖြစ်သည်။ Local file၊ npm/bundler သို့မဟုတ် CDN ဖြင့် install လုပ်နိုင်သော်လည်း production တွင် trusted source၊ version pin၊ Subresource Integrity နှင့် upgrade guide ကို စစ်ပါ။ jQuery 3.x/older API များကို migration context အဖြစ် label လုပ်ပြီး 4.x modern syntax နှင့် မရောပါနှင့်။ Slim build သည် AJAX/effects မပါနိုင်သဖြင့် feature လိုအပ်ချက်နှင့် ကိုက်ညီမှု စစ်ပါ။\n\nCore theory နှင့် method mapping\n\nevent handling၊ delegation၊ propagation နှင့် interactive state ကို selector → jQuery collection → method/event → browser DOM/network effect → cleanup ဟူသော flow ဖြင့် စဉ်းစားပါ။ jQuery object သည် native DOM element မဟုတ်သော wrapper ဖြစ်သည်။ Chaining သည် collection ပြန်ပေးသော method များတွင်သာ ဆက်လုပ်နိုင်သည်။ .text() သည် untrusted text အတွက် ပိုလုံခြုံပြီး .html() သည် trusted/sanitized markup အတွက်သာ သုံးပါ။\n\nSyntax နှင့် code walkthrough\n\n```js\n$(function() {\n  $(\".card\").each(function() {\n    $(this).toggleClass(\"is-ready\", true);\n  });\n});\n```\n\nဤ code သည် static educational example ဖြစ်ပြီး platform တွင် browser code execute ထားသည်ဟု မဆိုလိုပါ။\n\nParameters၊ return နှင့် expected browser behavior\n\nMethod ရဲ့ parameter type၊ optional callback၊ return value၊ matched element မရှိသည့်အခါ behavior၊ event context၊ async success/error path နှင့် cleanup ကို အဆင့်လိုက် စစ်ပါ။ Static content ထဲက output သည် authored expectation ဖြစ်ပြီး actual browser/network result မဟုတ်ပါ။\n\nSecurity နှင့် accessibility\n\nUntrusted value ကို .html() မထည့်ပါနှင့်။ Input validation၊ output encoding၊ server-side authorization၊ CSRF token/nonce၊ same-origin/CORS policy၊ secure cookies၊ HTTPS၊ dependency update၊ error redaction နဲ့ safe AJAX handling သုံးပါ။ Semantic HTML၊ label၊ keyboard event/focus၊ accessible name၊ ARIA state နှင့် reduced motion ကို စစ်ပါ။\n\nPerformance နှင့် compatibility\n\nRepeated selector များကို cache လုပ်ပါ၊ delegated events ကို dynamic list တွင် သုံးပါ၊ unnecessary layout read/write မရောပါနှင့်၊ animation queue ကို ထိန်းပါ၊ large collection ကို chunk/paginate လုပ်ပါ။ Browser support၊ jQuery 4.x breaking changes၊ plugin compatibility၊ WordPress noConflict နဲ့ slim/full build ကို verify လုပ်ပါ။\n\nCommon mistakes\n\nDOM ready မစောင့်ခြင်း၊ dynamic element တွင် direct handler တပ်ခြင်း၊ event handler မဖြုတ်ခြင်း၊ .html() ဖြင့် XSS ဖြစ်စေခြင်း၊ AJAX error မကိုင်ခြင်း၊ JSON shape မစစ်ခြင်း၊ form default submit မထိန်းခြင်း၊ selector အလွန်ကျယ်ခြင်း၊ plugin global conflict ဖြစ်ခြင်းနှင့် deprecated 3.x behavior ကို 4.x API ထင်ခြင်းတို့ကို ရှောင်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းများ\n\n1. Filtering Dynamic Data အတွက် selector၊ method၊ input၊ expected DOM/network result နှင့် error path table ရေးပါ။\n2. Dynamic/mock UI တစ်ခုတွင် keyboard-accessible event handling ထည့်ပါ။\n3. Unsafe HTML/input ကို safe text/validation အဖြစ် ပြောင်းပြီး negative test ရေးပါ။\n4. AJAX success၊ timeout၊ malformed JSON နှင့် authorization failure ကို သီးခြားကိုင်တွယ်ပါ။\n5. jQuery version၊ browser၊ plugin၊ WordPress/noConflict နှင့် performance verification note မှတ်တမ်းတင်ပါ။\n\nအနှစ်ချုပ်\n\nFiltering Dynamic Data ပြီးဆုံးသောအခါ event handling၊ delegation၊ propagation နှင့် interactive state ကို syntax အလွတ်မှတ်ခြင်းမဟုတ်ဘဲ DOM၊ event၊ async၊ accessibility၊ security၊ performance နှင့် compatibility အားလုံးပါသော frontend engineering workflow အဖြစ် အသုံးချနိုင်ရမည်။",
   "course_id": "7c55cbc9-0b91-4804-b6df-3ecb545baca6",
   "course_slug": "jquery",
   "description": "This foundation lesson explains searchable tables. Apply the pattern to a small accessible feature, then test it with missing data, keyboard input, and network failure where relevant.",
   "duration_minutes": 35,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "6704f440-cda2-4b52-ab43-5cf96f592c0c-exercise-1",
+      "title": "Filtering Dynamic Data jQuery exercise 1",
+      "title_mm": "Filtering Dynamic Data jQuery လေ့ကျင့်ခန်း 1",
+      "instructions": "Implement exercise 1 for Filtering Dynamic Data with DOM/events/AJAX boundaries, tests and accessibility notes.",
+      "instructions_mm": "Filtering Dynamic Data အတွက် DOM/events/AJAX boundary၊ tests နှင့် accessibility note ပါသော လေ့ကျင့်ခန်း 1 ကို ရေးပါ။",
+      "expected_result": "Documented browser behavior, security boundary and limitations; runtime/network result is verified separately.",
+      "expected_result_mm": "Documented browser behavior၊ security boundary နှင့် limitation ရရမည်။ Runtime/network result ကို သီးခြား verify ရမည်။"
+    },
+    {
+      "id": "6704f440-cda2-4b52-ab43-5cf96f592c0c-exercise-2",
+      "title": "Filtering Dynamic Data jQuery exercise 2",
+      "title_mm": "Filtering Dynamic Data jQuery လေ့ကျင့်ခန်း 2",
+      "instructions": "Implement exercise 2 for Filtering Dynamic Data with DOM/events/AJAX boundaries, tests and accessibility notes.",
+      "instructions_mm": "Filtering Dynamic Data အတွက် DOM/events/AJAX boundary၊ tests နှင့် accessibility note ပါသော လေ့ကျင့်ခန်း 2 ကို ရေးပါ။",
+      "expected_result": "Documented browser behavior, security boundary and limitations; runtime/network result is verified separately.",
+      "expected_result_mm": "Documented browser behavior၊ security boundary နှင့် limitation ရရမည်။ Runtime/network result ကို သီးခြား verify ရမည်။"
+    },
+    {
+      "id": "6704f440-cda2-4b52-ab43-5cf96f592c0c-exercise-3",
+      "title": "Filtering Dynamic Data jQuery exercise 3",
+      "title_mm": "Filtering Dynamic Data jQuery လေ့ကျင့်ခန်း 3",
+      "instructions": "Implement exercise 3 for Filtering Dynamic Data with DOM/events/AJAX boundaries, tests and accessibility notes.",
+      "instructions_mm": "Filtering Dynamic Data အတွက် DOM/events/AJAX boundary၊ tests နှင့် accessibility note ပါသော လေ့ကျင့်ခန်း 3 ကို ရေးပါ။",
+      "expected_result": "Documented browser behavior, security boundary and limitations; runtime/network result is verified separately.",
+      "expected_result_mm": "Documented browser behavior၊ security boundary နှင့် limitation ရရမည်။ Runtime/network result ကို သီးခြား verify ရမည်။"
+    }
+  ],
   "id": "6704f440-cda2-4b52-ab43-5cf96f592c0c",
   "module_id": "57eea9c9-7eec-4d2b-966b-656061c72298",
   "order_index": 1,
@@ -57,7 +85,14 @@
         ],
         "position": 1,
         "prompt": "Which practice best supports Filtering Dynamic Data?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Filtering Dynamic Data အတွက် မှန်ကန်သော jQuery engineering practice က ဘာလဲ?",
+        "options_mm": [
+          "Delegation၊ safe text insertion၊ validation၊ error handling နှင့် version verification သုံးခြင်း",
+          "Untrusted HTML ကို .html() ဖြင့် တိုက်ရိုက်ထည့်ခြင်း",
+          "AJAX success တစ်ခုတည်းကို ယုံပြီး error/authorization မစစ်ခြင်း"
+        ],
+        "explanation_mm": "Modern jQuery code သည် browser behavior တင်မက security၊ accessibility၊ async failure နှင့် compatibility ကိုပါ စစ်ရသည်။"
       },
       {
         "explanation": "text() does not interpret the value as HTML markup.",
@@ -68,7 +103,14 @@
         ],
         "position": 2,
         "prompt": "True or false: text() is preferred for untrusted user text.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "Filtering Dynamic Data အတွက် မှန်ကန်သော jQuery engineering practice က ဘာလဲ?",
+        "options_mm": [
+          "Delegation၊ safe text insertion၊ validation၊ error handling နှင့် version verification သုံးခြင်း",
+          "Untrusted HTML ကို .html() ဖြင့် တိုက်ရိုက်ထည့်ခြင်း",
+          "AJAX success တစ်ခုတည်းကို ယုံပြီး error/authorization မစစ်ခြင်း"
+        ],
+        "explanation_mm": "Modern jQuery code သည် browser behavior တင်မက security၊ accessibility၊ async failure နှင့် compatibility ကိုပါ စစ်ရသည်။"
       },
       {
         "explanation": "Network and server failures are normal application states.",
@@ -80,7 +122,14 @@
         ],
         "position": 3,
         "prompt": "What must AJAX code handle?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Filtering Dynamic Data အတွက် မှန်ကန်သော jQuery engineering practice က ဘာလဲ?",
+        "options_mm": [
+          "Delegation၊ safe text insertion၊ validation၊ error handling နှင့် version verification သုံးခြင်း",
+          "Untrusted HTML ကို .html() ဖြင့် တိုက်ရိုက်ထည့်ခြင်း",
+          "AJAX success တစ်ခုတည်းကို ယုံပြီး error/authorization မစစ်ခြင်း"
+        ],
+        "explanation_mm": "Modern jQuery code သည် browser behavior တင်မက security၊ accessibility၊ async failure နှင့် compatibility ကိုပါ စစ်ရသည်။"
       },
       {
         "explanation": "Pinning makes behavior and security reviewable.",
@@ -92,10 +141,19 @@
         ],
         "position": 4,
         "prompt": "What should be pinned and reviewed?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Filtering Dynamic Data အတွက် မှန်ကန်သော jQuery engineering practice က ဘာလဲ?",
+        "options_mm": [
+          "Delegation၊ safe text insertion၊ validation၊ error handling နှင့် version verification သုံးခြင်း",
+          "Untrusted HTML ကို .html() ဖြင့် တိုက်ရိုက်ထည့်ခြင်း",
+          "AJAX success တစ်ခုတည်းကို ယုံပြီး error/authorization မစစ်ခြင်း"
+        ],
+        "explanation_mm": "Modern jQuery code သည် browser behavior တင်မက security၊ accessibility၊ async failure နှင့် compatibility ကိုပါ စစ်ရသည်။"
       }
     ],
-    "title": "Filtering Dynamic Data knowledge check"
+    "title": "Filtering Dynamic Data knowledge check",
+    "title_mm": "Filtering Dynamic Data — မြန်မာနားလည်မှု စစ်ဆေးခြင်း",
+    "explanation_mm": "Selector၊ method၊ event lifecycle၊ async error၊ accessibility၊ security နှင့် version compatibility ကို အတူစဉ်းစားပါ။"
   },
   "slug": "17-filtering-dynamic-data",
   "syntax_reference_ids": [],
@@ -104,6 +162,24 @@
     "english_available": true,
     "english_length": 3564,
     "myanmar_available": true,
-    "myanmar_length": 153
-  }
+    "myanmar_length": 4081,
+    "myanmar_complete": true,
+    "translation_method": "authored-burmese-jquery-content"
+  },
+  "title_mm": "Filtering Dynamic Data — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "Filtering Dynamic Data ကို event handling၊ delegation၊ propagation နှင့် interactive state အဖြစ် jQuery 4.x workflow ဖြင့် ရှင်းပြထားသည်။",
+  "jquery_version": "jQuery 4.x primary; older APIs are labeled migration/legacy context",
+  "platform_notes_mm": "Academy သည် frontend-only ဖြစ်ပြီး arbitrary browser code၊ AJAX endpoint၊ WordPress backend သို့မဟုတ် real credential ကို execute/access ထားသည်ဟု မဆိုလိုပါ။",
+  "official_references": [
+    "https://jquery.com/download/",
+    "https://api.jquery.com/",
+    "https://learn.jquery.com/",
+    "https://jquery.com/upgrade-guide/4.0/",
+    "https://github.com/jquery/jquery-migrate",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model",
+    "https://developer.wordpress.org/plugins/javascript/",
+    "https://cheatsheetseries.owasp.org/",
+    "https://api.jquery.com/category/ajax/"
+  ],
+  "prerequisites_mm": "HTML/CSS၊ JavaScript၊ DOM နှင့် HTTP အခြေခံများ။"
 }

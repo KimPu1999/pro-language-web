@@ -23,12 +23,40 @@
   ],
   "content_en": "Introduction\nAuthentication, Authorization, and Sessions introduces identity proof, permission checks, cookies, and session lifecycle through authorized defensive practice.\n\nLearning objectives\n- Explain identity proof, permission checks, cookies, and session lifecycle and its place in a secure web architecture.\n- Identify trust boundaries, root causes, and safe remediation.\n- Keep all testing inside an authorized local training environment.\n\nPrerequisites\nComplete Module 1 lesson 6 first.\n\nSecurity architecture explanation\nbrowser -> TLS/HTTP boundary -> application/API -> authorization -> data store -> audit and monitoring\n\nDetailed theory\nAuthentication answers who the user is; authorization answers what they may do. Sessions need secure cookie attributes, rotation after privilege changes, expiry, revocation, CSRF protection where applicable, and server-side ownership checks. Never trust a user ID supplied by the browser.\n\nSafe code and command examples\nprintf 'authenticate identity -> authorize resource -> rotate session -> log decision\\n'\n\nExpected results\nUse the local simulator or a disposable training app. Expected output should show the security decision, validation result, or remediation state; do not test public websites.\n\nRoot cause analysis\nDescribe which trust boundary failed, what the attacker-controlled input or identity could influence, why existing controls were insufficient, and which server-side control closes the gap.\n\nSecure implementation\nUse allowlists and context-aware encoding, parameterized database queries, server-side authorization, secure cookies, safe errors, secret managers, dependency updates, and regression tests.\n\nCommon mistakes\n- Treating client-side checks or hidden buttons as authorization.\n- Testing public targets without written permission.\n- Logging passwords, tokens, or sensitive request bodies.\n- Copying exploit payloads without understanding scope and remediation.\n\nTroubleshooting\nConfirm the local app, test account, scope, browser origin, request method, server logs, and expected security policy. Minimize reproduction and remove sensitive evidence before sharing.\n\nBest practices\n- Define scope and rules of engagement before testing.\n- Use least privilege, secure defaults, defense in depth, and threat modeling.\n- Fix root causes and add a regression test after each finding.\n\nPrevention and remediation\nReview the secure code path, validate on the server, authorize the requested object/action, encode output for its context, rotate or revoke secrets, and monitor the outcome.\n\nSecurity and ethics\nThe Academy does not scan external targets, execute arbitrary student code, access host filesystems, or collect credentials. Practice only on local or explicitly authorized environments.\n\nHands-on exercise\nDraw a login-to-request session lifecycle and mark where authorization must occur.\n\nQuiz\nAuthorization check ကို ဘယ်မှာလုပ်သင့်သနည်း?\nOptions: On the server for every protected resource/action | Only by hiding a button | Only in a client-side route\nCorrect answer: On the server for every protected resource/action\nExplanation: Client UI is not a security boundary.\n\nMini project\nCreate a local feature threat model, document one safe reproduction, implement a defensive fix, add a regression test, and write a remediation report. Do not target any public system.\n\nSummary\nYou can now approach web security as authorized risk reduction: scope, evidence, root cause, remediation, and verification.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nAuthentication သည် identity ကိုစစ်ပြီး authorization သည် permission ကိုစစ်သည်။ Session တွင် secure cookie၊ rotation၊ expiry နှင့် ownership check လိုအပ်သည်။\n\nSafety note\nExamples are defensive and predefined. Never use them to test systems without explicit authorization.\n",
   "content_file": "lessons/01-authentication-authorization-and-sessions.json",
-  "content_mm": "Authentication, Authorization, and Sessions\n\nAuthentication သည် identity ကိုစစ်ပြီး authorization သည် permission ကိုစစ်သည်။ Session တွင် secure cookie၊ rotation၊ expiry နှင့် ownership check လိုအပ်သည်။\n\nလေ့ကျင့်ခန်း\nDraw a login-to-request session lifecycle and mark where authorization must occur.",
+  "content_mm": "မိတ်ဆက်\n\nAuthentication, Authorization, and Sessions ကို authentication၊ authorization၊ session နှင့် tenant isolation အဖြစ် Web Application Security Engineer workflow နဲ့ မြန်မာလို လေ့လာမည်။ HTTP header၊ API path၊ command၊ package name၊ code identifier၊ file path နှင့် security identifier များကို မပြောင်းဘဲ theory၊ root cause၊ impact၊ control၊ verification နှင့် limitation ကို ရှင်းပြထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- authentication၊ authorization၊ session နှင့် tenant isolation ၏ asset၊ trust boundary၊ root cause၊ impact နှင့် control ကို ရှင်းပြနိုင်ရန်။\n- Vulnerability ကို authorized local/mock application တွင်သာ safe အဖြစ် identify လုပ်နိုင်ရန်။\n- Remediation၊ negative test၊ regression test၊ logging နှင့် residual risk ကို မှတ်တမ်းတင်နိုင်ရန်။\n\nSecurity reference baseline\n\nOWASP Top 10:2025၊ OWASP API Security Top 10:2023၊ ASVS၊ WSTG၊ Cheat Sheet Series၊ CWE နှင့် NIST SSDF တို့ကို awareness၊ verification method၊ control catalog နှင့် secure development guidance အဖြစ် ခွဲခြားသုံးပါ။ Standard တစ်ခုကို formal certification သို့မဟုတ် complete security guarantee ဟု မဆိုပါနှင့်။ Version နှင့် current advisory ကို official source ဖြင့် verify လုပ်ရမည်။\n\nVulnerability analysis\n\nauthentication၊ authorization၊ session နှင့် tenant isolation တွင် asset → actor → trust boundary → abuse case → root cause → impact → control → test evidence → residual risk flow ဖြင့် စဉ်းစားပါ။ Vulnerability သည် code bug တစ်ခုတည်းမဟုတ်ဘဲ identity၊ data flow၊ configuration၊ dependency၊ business logic နှင့် operational process တို့၏ ပေါင်းစပ်မှု ဖြစ်နိုင်သည်။\n\nDefensive syntax example\n\n```text\nres.cookie(\"session\", value, { httpOnly: true, secure: true, sameSite: \"lax\" });\n```\n\nဤ example သည် defensive static guidance ဖြစ်ပြီး unauthorized target တွင် မစမ်းသပ်ရပါ။\n\nအဆင့်လိုက် remediation\n\n၁။ Authorized scope နှင့် synthetic data သတ်မှတ်ပါ။ ၂။ Safe negative input သို့မဟုတ် expected policy violation တစ်ခုရေးပါ။ ၃။ Log/response ကို redacted အဖြစ် စစ်ပါ။ ၄။ Secure control ကို ထည့်ပါ။ ၅။ Positive/negative regression test ပြန် run ပါ။ ၆။ Evidence၊ version၊ limitation နှင့် disclosure/rollback note မှတ်တမ်းတင်ပါ။\n\nSecurity impact နှင့် prevention\n\nImpact ကို confidentiality၊ integrity၊ availability၊ privacy၊ account၊ tenant၊ business flow နှင့် supply chain အပေါ် ခွဲခြမ်းပါ။ Server-side validation၊ context-aware encoding၊ parameterized query၊ server authorization၊ secure cookies၊ TLS၊ rate limiting၊ least privilege၊ dependency pinning၊ secret rotation၊ audit logging နှင့် safe error handling ကို အသုံးပြုပါ။\n\nTools and safe testing\n\nOWASP ZAP၊ Browser DevTools၊ Burp Suite Community၊ Postman၊ curl၊ OpenSSL၊ Semgrep၊ SonarQube၊ Bandit၊ npm audit၊ pip-audit၊ Trivy၊ Dependency-Check၊ Gitleaks၊ Dependabot နှင့် CodeQL တို့ကို authorized local/disposable scope တွင်သာ သုံးပါ။ Public target scan၊ credential theft၊ persistence၊ destructive exploit နှင့် real secret မသုံးပါနှင့်။\n\nCommon mistakes\n\nClient-side validation ကို authorization ထင်ခြင်း၊ JWT decode ကို signature verification ထင်ခြင်း၊ CORS ကို access control ထင်ခြင်း၊ `*` CORS/verbose errors/default credentials သုံးခြင်း၊ scanner finding ကို proof မစစ်ဘဲ vulnerability claim လုပ်ခြင်း၊ rate limit မထားခြင်း၊ sensitive log ထုတ်ခြင်းနှင့် remediation ပြီးနောက် regression မစမ်းခြင်းတို့ကို ရှောင်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းများ\n\n1. Authentication, Authorization, and Sessions အတွက် asset၊ trust boundary၊ root cause၊ impact နှင့် control table ရေးပါ။\n2. Mock/local app ထဲတွင် safe negative test တစ်ခုရေးပြီး unauthorized scope မကျော်ကြောင်း ရှင်းပြပါ။\n3. Secure remediation၊ positive/negative regression test နှင့် evidence checklist ထည့်ပါ။\n4. Tool output ရှိပါက finding၊ confidence၊ false positive၊ remediation နှင့် retest status ခွဲပါ။\n5. Responsible disclosure၊ rollback၊ monitoring နှင့် residual risk note ပြုလုပ်ပါ။\n\nအနှစ်ချုပ်\n\nAuthentication, Authorization, and Sessions ပြီးဆုံးသောအခါ authentication၊ authorization၊ session နှင့် tenant isolation ကို exploit recipe အဖြစ်မဟုတ်ဘဲ authorized verification၊ secure implementation၊ remediation၊ regression နှင့် operational risk management အဖြစ် အသုံးချနိုင်ရမည်။",
   "course_id": "2f675a75-782c-4747-9e7a-d0c8b4cc1494",
   "course_slug": "web-security",
   "description": "identity proof, permission checks, cookies, and session lifecycle",
   "duration_minutes": 45,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "288ab48a-a838-49df-8144-87cadc544b02-exercise-1",
+      "title": "Authentication, Authorization, and Sessions defensive security exercise 1",
+      "title_mm": "Authentication, Authorization, and Sessions defensive security လေ့ကျင့်ခန်း 1",
+      "instructions": "Review Authentication, Authorization, and Sessions in an authorized local/mock application with threat, control, negative test, remediation and evidence.",
+      "instructions_mm": "Authorized local/mock application တွင် Authentication, Authorization, and Sessions ကို threat၊ control၊ safe negative test၊ remediation နှင့် evidence ပါအောင် လေ့ကျင့်ပါ။",
+      "expected_result": "Documented defensive behavior, remediation evidence and limitations; no unauthorized target or real secret.",
+      "expected_result_mm": "Documented defensive behavior၊ remediation evidence နှင့် limitation ရရမည်။ Unauthorized target သို့မဟုတ် real secret မပါရပါ။"
+    },
+    {
+      "id": "288ab48a-a838-49df-8144-87cadc544b02-exercise-2",
+      "title": "Authentication, Authorization, and Sessions defensive security exercise 2",
+      "title_mm": "Authentication, Authorization, and Sessions defensive security လေ့ကျင့်ခန်း 2",
+      "instructions": "Review Authentication, Authorization, and Sessions in an authorized local/mock application with threat, control, negative test, remediation and evidence.",
+      "instructions_mm": "Authorized local/mock application တွင် Authentication, Authorization, and Sessions ကို threat၊ control၊ safe negative test၊ remediation နှင့် evidence ပါအောင် လေ့ကျင့်ပါ။",
+      "expected_result": "Documented defensive behavior, remediation evidence and limitations; no unauthorized target or real secret.",
+      "expected_result_mm": "Documented defensive behavior၊ remediation evidence နှင့် limitation ရရမည်။ Unauthorized target သို့မဟုတ် real secret မပါရပါ။"
+    },
+    {
+      "id": "288ab48a-a838-49df-8144-87cadc544b02-exercise-3",
+      "title": "Authentication, Authorization, and Sessions defensive security exercise 3",
+      "title_mm": "Authentication, Authorization, and Sessions defensive security လေ့ကျင့်ခန်း 3",
+      "instructions": "Review Authentication, Authorization, and Sessions in an authorized local/mock application with threat, control, negative test, remediation and evidence.",
+      "instructions_mm": "Authorized local/mock application တွင် Authentication, Authorization, and Sessions ကို threat၊ control၊ safe negative test၊ remediation နှင့် evidence ပါအောင် လေ့ကျင့်ပါ။",
+      "expected_result": "Documented defensive behavior, remediation evidence and limitations; no unauthorized target or real secret.",
+      "expected_result_mm": "Documented defensive behavior၊ remediation evidence နှင့် limitation ရရမည်။ Unauthorized target သို့မဟုတ် real secret မပါရပါ။"
+    }
+  ],
   "id": "288ab48a-a838-49df-8144-87cadc544b02",
   "module_id": "c9190612-5bb1-465b-8fd4-68dcfbe8aa8c",
   "order_index": 7,
@@ -47,7 +75,14 @@
         ],
         "position": 1,
         "prompt": "Authorization check ကို ဘယ်မှာလုပ်သင့်သနည်း?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Authentication, Authorization, and Sessions အတွက် မှန်ကန်သော defensive security practice က ဘာလဲ?",
+        "options_mm": [
+          "Authorized scope၊ threat model၊ secure control၊ negative/regression test နှင့် remediation evidence သုံးခြင်း",
+          "Public target ကို ခွင့်ပြုချက်မရှိဘဲ scan/exploit လုပ်ခြင်း",
+          "Client-side check သို့မဟုတ် scanner output တစ်ခုတည်းကို security proof အဖြစ် ယုံခြင်း"
+        ],
+        "explanation_mm": "Professional security engineering သည် authorized scope၊ root cause၊ control၊ verification နှင့် limitation ကို ပေါင်းစပ်ရသည်။"
       },
       {
         "explanation": "Practice is limited to local or explicitly authorized environments.",
@@ -58,7 +93,14 @@
         ],
         "position": 2,
         "prompt": "True or false: the Academy authorizes testing public websites by default.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "Authentication, Authorization, and Sessions အတွက် မှန်ကန်သော defensive security practice က ဘာလဲ?",
+        "options_mm": [
+          "Authorized scope၊ threat model၊ secure control၊ negative/regression test နှင့် remediation evidence သုံးခြင်း",
+          "Public target ကို ခွင့်ပြုချက်မရှိဘဲ scan/exploit လုပ်ခြင်း",
+          "Client-side check သို့မဟုတ် scanner output တစ်ခုတည်းကို security proof အဖြစ် ယုံခြင်း"
+        ],
+        "explanation_mm": "Professional security engineering သည် authorized scope၊ root cause၊ control၊ verification နှင့် limitation ကို ပေါင်းစပ်ရသည်။"
       },
       {
         "explanation": "Server-side remediation and verification provide durable protection.",
@@ -70,7 +112,14 @@
         ],
         "position": 3,
         "prompt": "Which response best closes a web security finding?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Authentication, Authorization, and Sessions အတွက် မှန်ကန်သော defensive security practice က ဘာလဲ?",
+        "options_mm": [
+          "Authorized scope၊ threat model၊ secure control၊ negative/regression test နှင့် remediation evidence သုံးခြင်း",
+          "Public target ကို ခွင့်ပြုချက်မရှိဘဲ scan/exploit လုပ်ခြင်း",
+          "Client-side check သို့မဟုတ် scanner output တစ်ခုတည်းကို security proof အဖြစ် ယုံခြင်း"
+        ],
+        "explanation_mm": "Professional security engineering သည် authorized scope၊ root cause၊ control၊ verification နှင့် limitation ကို ပေါင်းစပ်ရသည်။"
       },
       {
         "explanation": "Security work needs authorized, scoped, reproducible, and operational evidence.",
@@ -82,10 +131,19 @@
         ],
         "position": 4,
         "prompt": "Which evidence supports a professional web security release?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Authentication, Authorization, and Sessions အတွက် မှန်ကန်သော defensive security practice က ဘာလဲ?",
+        "options_mm": [
+          "Authorized scope၊ threat model၊ secure control၊ negative/regression test နှင့် remediation evidence သုံးခြင်း",
+          "Public target ကို ခွင့်ပြုချက်မရှိဘဲ scan/exploit လုပ်ခြင်း",
+          "Client-side check သို့မဟုတ် scanner output တစ်ခုတည်းကို security proof အဖြစ် ယုံခြင်း"
+        ],
+        "explanation_mm": "Professional security engineering သည် authorized scope၊ root cause၊ control၊ verification နှင့် limitation ကို ပေါင်းစပ်ရသည်။"
       }
     ],
-    "title": "Authentication, Authorization, and Sessions knowledge check"
+    "title": "Authentication, Authorization, and Sessions knowledge check",
+    "title_mm": "Authentication, Authorization, and Sessions — မြန်မာ security knowledge check",
+    "explanation_mm": "Scope၊ root cause၊ impact၊ control၊ test evidence၊ residual risk နှင့် responsible disclosure ကို အတူစဉ်းစားပါ။"
   },
   "slug": "01-authentication-authorization-and-sessions",
   "syntax_reference_ids": [],
@@ -94,6 +152,37 @@
     "english_available": true,
     "english_length": 3830,
     "myanmar_available": true,
-    "myanmar_length": 298
-  }
+    "myanmar_length": 4089,
+    "myanmar_complete": true,
+    "translation_method": "authored-burmese-defensive-web-security"
+  },
+  "title_mm": "Authentication, Authorization, and Sessions — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "Authentication, Authorization, and Sessions ကို authentication၊ authorization၊ session နှင့် tenant isolation အဖြစ် defensive web security workflow ဖြင့် ရှင်းပြထားသည်။",
+  "security_version": "OWASP Top 10:2025 / API Security Top 10:2023 / ASVS / WSTG / CWE / NIST SSDF version-aware",
+  "security_metadata": {
+    "scope": "authorized local/mock/disposable only",
+    "category": "authentication၊ authorization၊ session နှင့် tenant isolation",
+    "cwe": "Map the concrete weakness; do not invent a finding",
+    "owasp": "Map applicable OWASP category/control",
+    "execution": "No public scanning, credential theft, persistence, malware, or destructive action",
+    "certification": "Not a formal certification or security guarantee"
+  },
+  "platform_notes_mm": "Security lesson များသည် frontend-only authored content ဖြစ်ပြီး public target၊ real credential၊ privileged tool execution သို့မဟုတ် live exploit result မပါပါ။",
+  "official_references": [
+    "https://top10.owasp.org/",
+    "https://owasp.org/projects/top-ten",
+    "https://api-security.owasp.org/",
+    "https://owasp.org/www-project-application-security-verification-standard/",
+    "https://wstg.owasp.org/",
+    "https://cheatsheetseries.owasp.org/",
+    "https://cwe.mitre.org/",
+    "https://csrc.nist.gov/projects/ssdf",
+    "https://developer.mozilla.org/en-US/docs/Web/Security",
+    "https://www.zaproxy.org/",
+    "https://semgrep.dev/docs/",
+    "https://trivy.dev/latest/",
+    "https://gitleaks.org/",
+    "https://codeql.github.com/docs/"
+  ],
+  "prerequisites_mm": "HTTP၊ web application၊ programming နှင့် command line အခြေခံများ။ Lab ကို authorized local/mock environment တွင်သာ လုပ်ပါ။"
 }

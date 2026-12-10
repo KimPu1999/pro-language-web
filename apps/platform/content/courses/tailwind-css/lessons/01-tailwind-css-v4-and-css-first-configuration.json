@@ -23,12 +23,40 @@
   ],
   "content_en": "Introduction\nTailwind CSS v4 and CSS-First Configuration introduces installation, source scanning, @import, and @theme tokens using Tailwind CSS v4 and controlled UI composition.\n\nLearning objectives\n- Explain installation, source scanning, @import, and @theme tokens and its HTML/CSS rendering boundary.\n- Build a responsive, accessible interface with known utility classes.\n- Preview changes safely without executing untrusted scripts in the platform context.\n\nPrerequisites\nComplete Module 1 lesson 1 first.\n\nUI architecture diagram\nsemantic HTML -> Tailwind utilities/theme tokens -> controlled build -> responsive browser rendering\n\nDetailed theory\nTailwind CSS v4 uses a CSS-first approach: import Tailwind and define theme variables with @theme. Source scanning generates only discovered utilities in the controlled build. Legacy v3 tailwind.config.js patterns should be labeled explicitly when teaching migration; do not mix syntax without understanding the version.\n\nTailwind example (css; v4)\n@import \"tailwindcss\";\n\n@theme {\n  --color-brand-500: oklch(0.72 0.16 190);\n  --radius-card: 1rem;\n}\n\nExpected visual result\nThe preview should preserve hierarchy, readable contrast, keyboard focus, content order, and mobile/tablet/desktop behavior. Exact fonts and browser rendering vary.\n\nStep-by-step implementation\n1. Start with semantic HTML and a mobile-first base layout.\n2. Add known Tailwind v4 utilities and CSS-first @theme tokens.\n3. Add responsive, state, dark-mode, and reduced-motion behavior deliberately.\n4. Preview at multiple widths and test keyboard, contrast, text scaling, and empty states.\n5. Keep class generation controlled, review build output, and remove disposable examples.\n\nInteractive visualizer\nUse the Tailwind playground, class explorer, responsive lab, Flex/Grid lab, theme builder, component builder, and guided lab. They use predefined or controlled previews and do not execute arbitrary scripts.\n\nCommon errors\n- Using Tailwind v3 config syntax as if it were v4 CSS-first syntax.\n- Constructing unbounded runtime class names that the source scanner cannot detect.\n- Styling only hover and ignoring keyboard focus or reduced motion.\n- Using color alone to communicate state or omitting semantic HTML.\n\nTroubleshooting\nCheck Tailwind version, source scanning paths, @import/@theme syntax, class spelling, responsive breakpoint, generated CSS, browser width, contrast, and the smallest reproducible component. Reset the controlled preview when state is unclear.\n\nBest practices\n- Prefer stable utilities, semantic components, CSS-first v4 tokens, mobile-first layouts, explicit variants, reusable APIs, accessible focus, and measured CSS output.\n- Label legacy v3 configuration during migration and do not mix versions accidentally.\n\nAccessibility considerations\nUse semantic elements, labels, logical reading order, visible focus-visible states, sufficient contrast, text alternatives, keyboard interaction, and prefers-reduced-motion handling. Tailwind classes do not provide automatic compliance.\n\nHands-on exercise\nCreate a v4 stylesheet with a brand color and card radius token; note the equivalent legacy v3 configuration separately.\n\nQuiz\nTailwind v4 theme token ကို ဘယ်မှာသတ်မှတ်သနည်း?\nOptions: CSS @theme variables | A SQL table | A client cookie\nCorrect answer: CSS @theme variables\nExplanation: v4 encourages CSS-first theme configuration.\n\nMini project\nBuild a responsive course card with a semantic heading, accessible action, Tailwind v4 @theme token, light/dark states, focus-visible ring, and mobile/tablet/desktop preview.\n\nSummary\nYou can now reason about installation, source scanning, @import, and @theme tokens with responsive layout, design tokens, accessibility, version boundaries, and safe preview behavior.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nTailwind CSS v4 တွင် CSS-first `@import` နှင့် `@theme` ကိုအသုံးပြုသည်။ v3 config syntax ကို migration context အဖြစ်သာ label လုပ်ပါ။\n",
   "content_file": "lessons/01-tailwind-css-v4-and-css-first-configuration.json",
-  "content_mm": "Tailwind CSS v4 and CSS-First Configuration\n\nTailwind CSS v4 တွင် CSS-first `@import` နှင့် `@theme` ကိုအသုံးပြုသည်။ v3 config syntax ကို migration context အဖြစ်သာ label လုပ်ပါ။\n\nလေ့ကျင့်ခန်း\nCreate a v4 stylesheet with a brand color and card radius token; note the equivalent legacy v3 configuration separately.",
+  "content_mm": "မိတ်ဆက်\n\nTailwind CSS v4 and CSS-First Configuration ကို Tailwind CSS v4 utility-first styling၊ CSS-first configuration နှင့် maintainable frontend design အဖြစ် Tailwind CSS v4 baseline နဲ့ မြန်မာလို လေ့လာမည်။ HTML/JSX tag၊ class name၊ CSS directive၊ variant၊ design token နဲ့ configuration key များကို မပြောင်းဘဲ theory၊ visual expectation၊ accessibility နဲ့ verification ကို ဖြည့်စွက်ထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- Tailwind CSS v4 utility-first styling၊ CSS-first configuration နှင့် maintainable frontend design ကို သင့်တော်သော UI problem အတွက် ရွေးချယ်နိုင်ရန်။\n- Utility တစ်ခုချင်းစီ၏ generated CSS၊ responsive/state behavior နဲ့ component boundary ကို ရှင်းပြနိုင်ရန်။\n- Mobile၊ tablet၊ desktop၊ dark mode၊ keyboard၊ reduced motion နဲ့ localization အခြေအနေများကို စစ်နိုင်ရန်။\n\nTailwind CSS v4 နှင့် setup\n\nPrimary baseline သည် Tailwind CSS v4 ဖြစ်သည်။ Vite အတွက် tailwindcss နှင့် @tailwindcss/vite၊ PostCSS အတွက် tailwindcss နှင့် @tailwindcss/postcss၊ CLI အတွက် tailwindcss နှင့် @tailwindcss/cli ကို official guide အတိုင်း သုံးပါ။ CSS-first setup တွင် @import tailwindcss ကို အခြေခံပြီး @theme၊ @utility၊ @custom-variant နှင့် @source ကို လိုအပ်မှသာ ထည့်ပါ။ Tailwind v3 ၏ @tailwind directives နှင့် JavaScript config ကို default v4 setup မဖြစ်စေရန် label လုပ်ပါ။\n\nConcept နှင့် utility mapping\n\nTailwind CSS v4 utility-first styling၊ CSS-first configuration နှင့် maintainable frontend design ကို class composition → generated CSS → browser cascade → visual output ဟူသော flow ဖြင့် စဉ်းစားပါ။ p-4 သည် padding၊ text-sm သည် font size၊ md:grid-cols-3 သည် breakpoint အလိုက် grid columns ပြောင်းခြင်း၊ hover:/focus-visible: သည် interaction state နှင့် dark: သည် color scheme state ဖြစ်သည်။ Arbitrary value/property ကို design token မရှိသော တိကျသည့် case တွင်သာ သုံးပြီး class conflict၊ specificity နဲ့ source detection ကို စစ်ပါ။\n\nSyntax နှင့် worked example\n\n```tsx\n<button type=\"button\" className=\"rounded-lg bg-sky-600 px-4 py-2 font-medium text-white hover:bg-sky-700 focus-visible:outline-2\">Save</button>\n```\n\nဤ code သည် static UI example ဖြစ်ပြီး Academy သည် arbitrary JSX/TSX ကို browser တွင် run ထားသည်ဟု မဆိုလိုပါ။\n\nResponsive နှင့် visual verification\n\nMobile-first အနေဖြင့် default class ကို small viewport အတွက်ရေးပြီး sm:၊ md:၊ lg: variants ဖြင့် ချဲ့ပါ။ 320px မှ desktop အထိ overflow၊ clipping၊ wrapping၊ tap target၊ line length၊ layout shift နဲ့ focus visibility ကို စစ်ပါ။ Container query သည် viewport မဟုတ်ဘဲ component container အရွယ်အစားအပေါ် မူတည်ကြောင်း ခွဲခြားပါ။\n\nAccessibility နှင့် inclusive UI\n\nSemantic HTML သုံးပါ။ Button ကို action အတွက်၊ link ကို navigation အတွက် သုံးပါ။ Visible label၊ keyboard order၊ focus-visible indicator၊ contrast၊ aria-* meaning၊ error text၊ motion-reduce နှင့် screen-reader name ကို စစ်ပါ။ Color တစ်ခုတည်းနဲ့ state မဖော်ပြပါနှင့်။ Icon-only control တွင် accessible name ထည့်ပါ။\n\nPerformance နှင့် production\n\nTailwind v4 automatic source detection သည် project template တွေကို scan လုပ်သော်လည်း dynamic string concatenation ကြောင့် class မတွေ့နိုင်သည်။ Class tokens ကို static mapping ဖြင့် ထိန်းပါ။ Generated CSS size၊ source boundary၊ unused output၊ cache၊ critical UI၊ browser compatibility နဲ့ production build output ကို measure လုပ်ပါ။\n\nCommon mistakes\n\nv3 installation ကို v4 default ထင်ခြင်း၊ class name ကို runtime string ဖြင့် မတည်ငြိမ်စွာ ပေါင်းခြင်း၊ overflow-hidden ဖြင့် bug ဖုံးခြင်း၊ arbitrary value အလွန်အကျွံသုံးခြင်း၊ focus ring ဖျက်ခြင်း၊ contrast မစစ်ခြင်း၊ semantic HTML မသုံးခြင်း၊ dark mode နှင့် Burmese text wrapping မစစ်ခြင်းတို့ကို ရှောင်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းများ\n\n1. Tailwind CSS v4 utility-first styling၊ CSS-first configuration နှင့် maintainable frontend design အတွက် semantic HTML/JSX structure တစ်ခုရေးပြီး utility class တစ်ခုချင်းစီ၏ CSS role ရှင်းပြပါ။\n2. Mobile၊ tablet၊ desktop၊ dark mode နှင့် keyboard state အတွက် expected UI table ပြုလုပ်ပါ။\n3. Accessibility issue တစ်ခုနှင့် class/source-detection issue တစ်ခုကို ပြုပြင်ပါ။\n4. React/TypeScript component အဖြစ် props/state boundary သတ်မှတ်ပါ။\n5. Tailwind version၊ build method၊ browser၊ viewport နှင့် verification evidence ကို မှတ်တမ်းတင်ပါ။\n\nအနှစ်ချုပ်\n\nTailwind CSS v4 and CSS-First Configuration ပြီးဆုံးသောအခါ Tailwind CSS v4 utility-first styling၊ CSS-first configuration နှင့် maintainable frontend design ကို class list မှတ်သားမှုတစ်ခုအဖြစ်မဟုတ်ဘဲ responsive၊ accessible၊ maintainable၊ measurable frontend UI design အဖြစ် အသုံးချနိုင်ရမည်။",
   "course_id": "995d88f8-391b-433b-bbc4-0b3213db7892",
   "course_slug": "tailwind-css",
   "description": "installation, source scanning, @import, and @theme tokens",
   "duration_minutes": 55,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "b1508eb6-850e-4fab-967d-088dd2fb37dc-exercise-1",
+      "title": "Tailwind CSS v4 and CSS-First Configuration exercise 1",
+      "title_mm": "Tailwind CSS v4 and CSS-First Configuration မြန်မာလေ့ကျင့်ခန်း 1",
+      "instructions": "Implement and review Tailwind CSS v4 and CSS-First Configuration in an isolated Tailwind CSS v4 UI project.",
+      "instructions_mm": "Isolated Tailwind CSS v4 UI project ထဲတွင် Tailwind CSS v4 and CSS-First Configuration ကို implementation၊ responsive၊ accessibility နှင့် verification evidence ပါအောင် လေ့ကျင့်ပါ။",
+      "expected_result": "Documented UI behavior, responsive evidence and limitations; no arbitrary browser execution is claimed.",
+      "expected_result_mm": "Documented UI behavior၊ responsive evidence နှင့် limitation ရရမည်။ Arbitrary browser execution claim မလုပ်ရပါ။"
+    },
+    {
+      "id": "b1508eb6-850e-4fab-967d-088dd2fb37dc-exercise-2",
+      "title": "Tailwind CSS v4 and CSS-First Configuration exercise 2",
+      "title_mm": "Tailwind CSS v4 and CSS-First Configuration မြန်မာလေ့ကျင့်ခန်း 2",
+      "instructions": "Implement and review Tailwind CSS v4 and CSS-First Configuration in an isolated Tailwind CSS v4 UI project.",
+      "instructions_mm": "Isolated Tailwind CSS v4 UI project ထဲတွင် Tailwind CSS v4 and CSS-First Configuration ကို implementation၊ responsive၊ accessibility နှင့် verification evidence ပါအောင် လေ့ကျင့်ပါ။",
+      "expected_result": "Documented UI behavior, responsive evidence and limitations; no arbitrary browser execution is claimed.",
+      "expected_result_mm": "Documented UI behavior၊ responsive evidence နှင့် limitation ရရမည်။ Arbitrary browser execution claim မလုပ်ရပါ။"
+    },
+    {
+      "id": "b1508eb6-850e-4fab-967d-088dd2fb37dc-exercise-3",
+      "title": "Tailwind CSS v4 and CSS-First Configuration exercise 3",
+      "title_mm": "Tailwind CSS v4 and CSS-First Configuration မြန်မာလေ့ကျင့်ခန်း 3",
+      "instructions": "Implement and review Tailwind CSS v4 and CSS-First Configuration in an isolated Tailwind CSS v4 UI project.",
+      "instructions_mm": "Isolated Tailwind CSS v4 UI project ထဲတွင် Tailwind CSS v4 and CSS-First Configuration ကို implementation၊ responsive၊ accessibility နှင့် verification evidence ပါအောင် လေ့ကျင့်ပါ။",
+      "expected_result": "Documented UI behavior, responsive evidence and limitations; no arbitrary browser execution is claimed.",
+      "expected_result_mm": "Documented UI behavior၊ responsive evidence နှင့် limitation ရရမည်။ Arbitrary browser execution claim မလုပ်ရပါ။"
+    }
+  ],
   "id": "b1508eb6-850e-4fab-967d-088dd2fb37dc",
   "module_id": "7a4393a4-6201-4ca8-aa44-fd500dcaa2be",
   "order_index": 2,
@@ -47,7 +75,14 @@
         ],
         "position": 1,
         "prompt": "Tailwind v4 theme token ကို ဘယ်မှာသတ်မှတ်သနည်း?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Tailwind CSS v4 and CSS-First Configuration အတွက် မှန်ကန်သော Tailwind CSS v4 practice က ဘာလဲ?",
+        "options_mm": [
+          "Static utility mapping၊ semantic HTML၊ responsive variants၊ focus state နှင့် version verification သုံးခြင်း",
+          "Tailwind v3 setup ကို v4 default အဖြစ် ရောသုံးခြင်း",
+          "Focus indicator ဖျက်ပြီး color တစ်ခုတည်းနဲ့ state ဖော်ပြခြင်း"
+        ],
+        "explanation_mm": "Professional UI သည် visual appearance တင်မက responsive၊ accessible၊ maintainable နှင့် version-compatible ဖြစ်ရမည်။"
       },
       {
         "explanation": "Keyboard users need visible focus and appropriate semantic interaction.",
@@ -58,7 +93,14 @@
         ],
         "position": 2,
         "prompt": "True or false: a hover style alone is sufficient keyboard accessibility.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "Tailwind CSS v4 and CSS-First Configuration အတွက် မှန်ကန်သော Tailwind CSS v4 practice က ဘာလဲ?",
+        "options_mm": [
+          "Static utility mapping၊ semantic HTML၊ responsive variants၊ focus state နှင့် version verification သုံးခြင်း",
+          "Tailwind v3 setup ကို v4 default အဖြစ် ရောသုံးခြင်း",
+          "Focus indicator ဖျက်ပြီး color တစ်ခုတည်းနဲ့ state ဖော်ပြခြင်း"
+        ],
+        "explanation_mm": "Professional UI သည် visual appearance တင်မက responsive၊ accessible၊ maintainable နှင့် version-compatible ဖြစ်ရမည်။"
       },
       {
         "explanation": "Untrusted markup and scripts must not reach the privileged application context.",
@@ -70,7 +112,14 @@
         ],
         "position": 3,
         "prompt": "Where should a student HTML/JS preview run?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Tailwind CSS v4 and CSS-First Configuration အတွက် မှန်ကန်သော Tailwind CSS v4 practice က ဘာလဲ?",
+        "options_mm": [
+          "Static utility mapping၊ semantic HTML၊ responsive variants၊ focus state နှင့် version verification သုံးခြင်း",
+          "Tailwind v3 setup ကို v4 default အဖြစ် ရောသုံးခြင်း",
+          "Focus indicator ဖျက်ပြီး color တစ်ခုတည်းနဲ့ state ဖော်ပြခြင်း"
+        ],
+        "explanation_mm": "Professional UI သည် visual appearance တင်မက responsive၊ accessible၊ maintainable နှင့် version-compatible ဖြစ်ရမည်။"
       },
       {
         "explanation": "UI releases need reproducible, accessible, maintainable, and measured evidence.",
@@ -82,10 +131,19 @@
         ],
         "position": 4,
         "prompt": "Which evidence supports a professional Tailwind UI release?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Tailwind CSS v4 and CSS-First Configuration အတွက် မှန်ကန်သော Tailwind CSS v4 practice က ဘာလဲ?",
+        "options_mm": [
+          "Static utility mapping၊ semantic HTML၊ responsive variants၊ focus state နှင့် version verification သုံးခြင်း",
+          "Tailwind v3 setup ကို v4 default အဖြစ် ရောသုံးခြင်း",
+          "Focus indicator ဖျက်ပြီး color တစ်ခုတည်းနဲ့ state ဖော်ပြခြင်း"
+        ],
+        "explanation_mm": "Professional UI သည် visual appearance တင်မက responsive၊ accessible၊ maintainable နှင့် version-compatible ဖြစ်ရမည်။"
       }
     ],
-    "title": "Tailwind CSS v4 and CSS-First Configuration knowledge check"
+    "title": "Tailwind CSS v4 and CSS-First Configuration knowledge check",
+    "title_mm": "Tailwind CSS v4 and CSS-First Configuration — မြန်မာနားလည်မှု စစ်ဆေးခြင်း",
+    "explanation_mm": "Utility၊ variant၊ responsive behavior၊ accessibility၊ version နှင့် production verification ကို အတူစဉ်းစားပါ။"
   },
   "slug": "01-tailwind-css-v4-and-css-first-configuration",
   "syntax_reference_ids": [],
@@ -94,6 +152,25 @@
     "english_available": true,
     "english_length": 3976,
     "myanmar_available": true,
-    "myanmar_length": 312
-  }
+    "myanmar_length": 4410,
+    "myanmar_complete": true
+  },
+  "title_mm": "Tailwind CSS v4 and CSS-First Configuration — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "Tailwind CSS v4 and CSS-First Configuration ကို Tailwind CSS v4 utility-first styling၊ CSS-first configuration နှင့် maintainable frontend design အဖြစ် ရှင်းပြထားသည်။",
+  "tailwind_version": "Tailwind CSS v4 primary; v3 syntax is legacy/migration context",
+  "platform_notes_mm": "Academy သည် frontend-only ဖြစ်ပြီး arbitrary HTML/CSS/JSX ကို execute ထားသည်ဟု မဆိုလိုပါ။ Browser၊ framework၊ package၊ CSS build နှင့် source detection ကို local project အလိုက် verify လုပ်ရမည်။",
+  "official_references": [
+    "https://tailwindcss.com/docs",
+    "https://tailwindcss.com/docs/installation",
+    "https://tailwindcss.com/docs/installation/using-vite",
+    "https://tailwindcss.com/docs/installation/using-postcss",
+    "https://tailwindcss.com/docs/installation/tailwind-cli",
+    "https://tailwindcss.com/docs/theme",
+    "https://tailwindcss.com/docs/functions-and-directives",
+    "https://tailwindcss.com/docs/hover-focus-and-other-states",
+    "https://tailwindcss.com/docs/responsive-design",
+    "https://tailwindcss.com/docs/container-queries",
+    "https://tailwindcss.com/docs/hover-focus-and-other-states#aria-states",
+    "https://tailwindcss.com/blog/tailwindcss-v4"
+  ]
 }
