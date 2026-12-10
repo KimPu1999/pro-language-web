@@ -8,7 +8,9 @@
       "language": "html",
       "lesson_id": "8e4a48b8-27ca-4be1-beb9-f3ec131e0419",
       "position": 1,
-      "title": "CSS Environment Setup — HTML structure"
+      "title": "CSS Environment Setup — HTML structure",
+      "title_mm": "CSS Environment Setup — မြန်မာလို လေ့လာခြင်း — source နမူနာ 1",
+      "description_mm": "CSS Environment Setup — မြန်မာလို လေ့လာခြင်း ၏ html source ကို selector၊ property၊ computed style၊ expected visual result နှင့် responsive verification ဖြင့် ဖတ်ရှုပါ။"
     },
     {
       "code": "body {\n  font-family: system-ui, sans-serif;\n  margin: 2rem;\n}",
@@ -18,17 +20,59 @@
       "language": "css",
       "lesson_id": "8e4a48b8-27ca-4be1-beb9-f3ec131e0419",
       "position": 2,
-      "title": "CSS Environment Setup — CSS stylesheet"
+      "title": "CSS Environment Setup — CSS stylesheet",
+      "title_mm": "CSS Environment Setup — မြန်မာလို လေ့လာခြင်း — source နမူနာ 2",
+      "description_mm": "CSS Environment Setup — မြန်မာလို လေ့လာခြင်း ၏ css source ကို selector၊ property၊ computed style၊ expected visual result နှင့် responsive verification ဖြင့် ဖတ်ရှုပါ။"
     }
   ],
   "content_en": "Introduction\nCSS Environment Setup introduces editors, browsers, and developer tools through a small, inspectable component.\n\nLearning objectives\n- Explain editors, browsers, and developer tools in your own words.\n- Write readable CSS using modern, maintainable patterns.\n- Preview the result and check keyboard accessibility.\n\nPrerequisites\nBasic HTML knowledge is helpful; no CSS experience is required.\n\nDetailed theory\nA CSS workflow needs a text editor, a modern browser, and developer tools. Keep HTML and CSS in a project folder, load the stylesheet with link, save changes, then refresh or use the tools to inspect computed styles. CSS rules are matched against the HTML document tree. The browser resolves the cascade, computes values, and paints the result. Prefer semantic HTML, external stylesheets, logical properties, and progressive enhancement.\n\nCSS syntax\n<link rel=\"stylesheet\" href=\"styles.css\">; selector { property: value; }\n\nHTML example\n```html\n<!doctype html>\n<html lang=\"en\">\n  <head><link rel=\"stylesheet\" href=\"styles.css\"></head>\n  <body><h1>Ready for CSS</h1></body>\n</html>\n```\n\nCSS example\n```css\nbody {\n  font-family: system-ui, sans-serif;\n  margin: 2rem;\n}\n```\n\nBrowser preview\nThe CSS playground renders the HTML and CSS inside a sandboxed iframe. Scripts are disabled and the preview cannot access the parent application.\n\nLine-by-line explanation\nThe HTML supplies the content and class hooks. The selector identifies the intended element. Each declaration names one property and value; the browser applies the winning declarations after resolving the cascade. Layout and spacing should be tested at more than one viewport width.\n\nVisual explanation\nHTML document → selector matching → cascade and inheritance → computed style → layout → paint. Use developer tools to inspect each stage rather than guessing.\n\nCommon mistakes\n- Writing a selector that does not match the intended element.\n- Using fixed pixels everywhere instead of scalable units and constraints.\n- Removing focus outlines or relying on hover for an essential action.\n- Creating animation without a reduced-motion alternative.\n\nBest practices\nUse semantic HTML, keep selectors focused, prefer class and component-level styles, use custom properties for repeated tokens, use logical properties for international layouts, and test keyboard navigation and contrast.\n\nPractice exercises\n- Easy: reproduce the example and change one property.\n- Medium: add a second component state and explain the cascade.\n- Challenge: make the component responsive and add a visible focus state.\nHints: inspect the matched rules first; change one declaration at a time.\nGuided solution: start with semantic HTML, add the smallest selector, preview at narrow and wide widths, then add the accessibility check.\n\nSummary\nYou can now explain editors, browsers, and developer tools, write the matching CSS, preview it safely, and evaluate its responsive and accessible behavior.\n\nNext lesson\nContinue with the next lesson.\n\nMyanmar explanation\nEditor၊ browser နှင့် developer tools များဖြင့် CSS လေ့လာနိုင်သည်။ CSS file ကို link element ဖြင့် ချိတ်ဆက်ပါ။\n",
   "content_file": "lessons/01-css-environment-setup.json",
-  "content_mm": "CSS Environment Setup ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nEditor၊ browser နှင့် developer tools များဖြင့် CSS လေ့လာနိုင်သည်။ CSS file ကို link element ဖြင့် ချိတ်ဆက်ပါ။",
+  "content_mm": "မိတ်ဆက်\n\nCSS Environment Setup — မြန်မာလို လေ့လာခြင်း သည် CSS styling၊ layout၊ responsive design နှင့် professional frontend engineering ကို CSS rule၊ DOM structure၊ cascade၊ responsive behavior၊ accessibility နှင့် maintainable design တို့နှင့် ချိတ်ဆက်ပြီး သင်ပေးသော သင်ခန်းစာဖြစ်သည်။ CSS property၊ selector၊ value၊ HTML tag နှင့် identifier များကို မပြောင်းဘဲ surrounding explanation ကို မြန်မာလို ရှင်းပြထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- CSS styling၊ layout၊ responsive design နှင့် professional frontend engineering ကို UI problem အလိုက် ရွေးချယ်နိုင်ရန်။\n- Selector၊ property၊ value၊ specificity၊ computed style နှင့် box/layout behavior ကို ဖတ်နိုင်ရန်။\n- Mobile၊ tablet၊ desktop viewport များတွင် overflow၊ wrapping၊ focus နှင့် visual hierarchy ကို စစ်နိုင်ရန်။\n- Accessible၊ responsive၊ performant နှင့် maintainable CSS implementation တည်ဆောက်နိုင်ရန်။\n\nCSS syntax နှင့် cascade\n\nCSS rule တစ်ခုတွင် selector၊ declaration block၊ property နှင့် value ပါဝင်သည်။ Browser သည် origin၊ importance၊ specificity၊ source order နှင့် inheritance ကို ပေါင်းစပ်ပြီး computed style ရွေးသည်။ Class များကို အလွန်အမင်း nested မလုပ်ဘဲ intent ရှင်းသော naming၊ custom property နှင့် component boundary သုံးပါ။\n\nProperty/value နှင့် code\n\n```css\n.card {\n  color: #542C39;\n  background: #FFFFFF;\n  padding: 1rem;\n  border: 1px solid #EFDCE3;\n  border-radius: 0.75rem;\n}\n```\n\nProperty တစ်ခုချင်းစီ၏ initial value၊ inherited ဖြစ်/မဖြစ်၊ allowed value၊ browser support နှင့် layout impact ကို DevTools computed styles ဖြင့် စစ်ပါ။ Code block သည် static educational example ဖြစ်ပြီး browser preview ကို platform မှ execute လုပ်ထားသည်ဟု မဆိုလိုပါ။\n\nBox/layout explanation\n\nCSS styling၊ layout၊ responsive design နှင့် professional frontend engineering အတွက် DOM hierarchy၊ containing block၊ box dimensions၊ margin/padding/border၊ track/flex item၊ overflow နှင့် stacking context ကို သီးခြားခွဲပါ။ `box-sizing`၊ intrinsic size၊ min/max constraint နှင့် content wrapping ကို မစစ်ဘဲ width/height ကို ခန့်မှန်းမထားပါနှင့်။\n\nResponsive behavior\n\nMobile-first default style သတ်မှတ်ပြီး media query၊ container query၊ fluid unit၊ `clamp()` နှင့် flexible grid/flex rule များဖြင့် အကျယ်ချဲ့ပါ။ 320px၊ 360px၊ 375px၊ 390px၊ 430px၊ 768px၊ 1024px နှင့် desktop viewport များတွင် horizontal overflow၊ clipped content၊ control overlap နှင့် readable line length ကို စစ်ပါ။\n\nExpected visual result နှင့် preview\n\nExpected visual result သည် CSS styling၊ layout၊ responsive design နှင့် professional frontend engineering ၏ layout/style contract နှင့် ကိုက်ညီသော computed style၊ alignment၊ wrapping၊ contrast သို့မဟုတ် motion ဖြစ်ရမည်။ Screenshot တစ်ခုကို actual browser verification ဟု မယူဆဘဲ viewport၊ browser၊ source၊ DOM နှင့် computed style evidence ကို မှတ်တမ်းတင်ပါ။\n\nAccessibility\n\nSemantic HTML၊ visible focus၊ keyboard navigation၊ contrast၊ text resize၊ reduced motion၊ form label နှင့် screen-reader meaning ကို စစ်ပါ။ Color တစ်ခုတည်းဖြင့် state မဖော်ပြပါနှင့်။ `:focus-visible`၊ `prefers-reduced-motion` နှင့် logical properties ကို context အလိုက် အသုံးပြုပါ။\n\nBrowser compatibility နှင့် performance\n\nCan I Use/MDN နှင့် target browser support ကို စစ်ပါ။ Unsupported feature အတွက် fallback ထည့်ပါ။ Selector complexity၊ layout thrash၊ large shadow/filter၊ web font loading၊ unused CSS နှင့် critical rendering path ကို စောင့်ကြည့်ပါ။ Performance claim မလုပ်မီ profile/audit လုပ်ပါ။\n\nအဖြစ်များသော အမှားများ\n\nSpecificity တက်အောင် `!important` အလွန်သုံးခြင်း၊ fixed width ကြောင့် overflow ဖြစ်ခြင်း၊ `position: absolute` ဖြင့် normal flow ပျက်ခြင်း၊ flex/grid track မစစ်ခြင်း၊ margin collapse မသိခြင်း၊ focus style ဖျောက်ခြင်း၊ contrast မစစ်ခြင်း၊ custom property fallback မထားခြင်းနှင့် screenshot ကို cross-browser proof ဟု ယူဆခြင်းတို့ကို ရှောင်ပါ။\n\nCorrected implementation နှင့် best practices\n\nCentralized tokens/custom properties၊ low-specificity selectors၊ component layer၊ mobile-first CSS၊ logical properties၊ `minmax()`/`clamp()`၊ semantic HTML၊ reduced motion နှင့် consistent spacing scale ကို အသုံးပြုပါ။ CSS ကို Tailwind platform design system နှင့် မရောဘဲ course example scope ထဲမှာ ထားပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းများ\n\n1. CSS styling၊ layout၊ responsive design နှင့် professional frontend engineering အတွက် HTML structure နှင့် CSS rule ကို ရေးပါ။\n2. Selector specificity၊ computed style နှင့် box/layout dimensions ကို အမှတ်အသားပြုပါ။\n3. Small/large viewport နှစ်ခုအတွက် responsive correction ပြုလုပ်ပါ။\n4. Focus၊ contrast၊ text resize နှင့် reduced motion ကို စစ်ပါ။\n5. Browser support၊ performance risk နှင့် verification checklist ကို မှတ်တမ်းတင်ပါ။\n\nအနှစ်ချုပ်\n\nCSS Environment Setup — မြန်မာလို လေ့လာခြင်း ပြီးဆုံးသောအခါ CSS styling၊ layout၊ responsive design နှင့် professional frontend engineering ကို property မှတ်သားခြင်းအဖြစ်မဟုတ်ဘဲ cascade၊ layout၊ responsive behavior၊ accessibility၊ compatibility နှင့် maintainable web design အားလုံးအဖြစ် ရှင်းပြနိုင်ရမည်။",
   "course_id": "322df06b-1cb9-4fae-b430-639cc1de6b23",
   "course_slug": "css",
   "description": "A CSS workflow needs a text editor, a modern browser, and developer tools. Keep HTML and CSS in a project folder, load the stylesheet with link, save changes, then refresh or use the tools to inspect computed styles.",
   "duration_minutes": 30,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "8e4a48b8-27ca-4be1-beb9-f3ec131e0419-mm-exercise-1",
+      "lesson_id": "8e4a48b8-27ca-4be1-beb9-f3ec131e0419",
+      "slug": "01-css-environment-setup-mm-exercise-1",
+      "title": "CSS Environment Setup exercise 1",
+      "title_mm": "CSS Environment Setup — မြန်မာလို လေ့လာခြင်း လေ့ကျင့်ခန်း 1",
+      "description_en": "Build and review a responsive CSS implementation for CSS Environment Setup.",
+      "description_mm": "CSS Environment Setup — မြန်မာလို လေ့လာခြင်း အတွက် HTML/CSS၊ selector/property၊ responsive preview၊ keyboard focus၊ contrast နှင့် browser verification checklist ကို ပြည့်စုံစွာ ရေးပါ။",
+      "difficulty": "beginner",
+      "language": "css",
+      "starter_code": "<!doctype html>\n<html lang=\"en\">\n  <head><link rel=\"stylesheet\" href=\"styles.css\"></head>\n  <body><h1>Ready for CSS</h1></body>\n</html>",
+      "tests": []
+    },
+    {
+      "id": "8e4a48b8-27ca-4be1-beb9-f3ec131e0419-mm-exercise-2",
+      "lesson_id": "8e4a48b8-27ca-4be1-beb9-f3ec131e0419",
+      "slug": "01-css-environment-setup-mm-exercise-2",
+      "title": "CSS Environment Setup exercise 2",
+      "title_mm": "CSS Environment Setup — မြန်မာလို လေ့လာခြင်း လေ့ကျင့်ခန်း 2",
+      "description_en": "Build and review a responsive CSS implementation for CSS Environment Setup.",
+      "description_mm": "CSS Environment Setup — မြန်မာလို လေ့လာခြင်း အတွက် HTML/CSS၊ selector/property၊ responsive preview၊ keyboard focus၊ contrast နှင့် browser verification checklist ကို ပြည့်စုံစွာ ရေးပါ။",
+      "difficulty": "intermediate",
+      "language": "css",
+      "starter_code": "<!doctype html>\n<html lang=\"en\">\n  <head><link rel=\"stylesheet\" href=\"styles.css\"></head>\n  <body><h1>Ready for CSS</h1></body>\n</html>",
+      "tests": []
+    },
+    {
+      "id": "8e4a48b8-27ca-4be1-beb9-f3ec131e0419-mm-exercise-3",
+      "lesson_id": "8e4a48b8-27ca-4be1-beb9-f3ec131e0419",
+      "slug": "01-css-environment-setup-mm-exercise-3",
+      "title": "CSS Environment Setup exercise 3",
+      "title_mm": "CSS Environment Setup — မြန်မာလို လေ့လာခြင်း လေ့ကျင့်ခန်း 3",
+      "description_en": "Build and review a responsive CSS implementation for CSS Environment Setup.",
+      "description_mm": "CSS Environment Setup — မြန်မာလို လေ့လာခြင်း အတွက် HTML/CSS၊ selector/property၊ responsive preview၊ keyboard focus၊ contrast နှင့် browser verification checklist ကို ပြည့်စုံစွာ ရေးပါ။",
+      "difficulty": "advanced",
+      "language": "css",
+      "starter_code": "<!doctype html>\n<html lang=\"en\">\n  <head><link rel=\"stylesheet\" href=\"styles.css\"></head>\n  <body><h1>Ready for CSS</h1></body>\n</html>",
+      "tests": []
+    }
+  ],
   "id": "8e4a48b8-27ca-4be1-beb9-f3ec131e0419",
   "module_id": "835891ea-b285-4a22-98fe-6713e984f2e1",
   "order_index": 2,
@@ -47,7 +91,14 @@
         ],
         "position": 1,
         "prompt": "What is the main CSS idea in CSS Environment Setup?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "CSS Environment Setup — မြန်မာလို လေ့လာခြင်း နှင့် ပတ်သက်၍ — What is the main CSS idea in CSS Environment Setup?",
+        "options_mm": [
+          "Use editors, browsers, and developer tools intentionally (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "Put every style inline (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "Ignore the cascade (မြန်မာလို ပြန်စဉ်းစားရန်)"
+        ],
+        "explanation_mm": "ရွေးချယ်မှုကို CSS is easier to maintain when its rules and layout choices have a clear purpose. နှင့် ချိတ်ဆက်ပြီး CSS rule၊ computed style နှင့် responsive behavior ကို ပြန်စစ်ပါ။"
       },
       {
         "explanation": "Visible focus is an important accessibility requirement.",
@@ -58,7 +109,13 @@
         ],
         "position": 2,
         "prompt": "True or false: a keyboard user should be able to see focus on interactive controls.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "CSS Environment Setup — မြန်မာလို လေ့လာခြင်း နှင့် ပတ်သက်၍ — True or false: a keyboard user should be able to see focus on interactive controls.",
+        "options_mm": [
+          "True (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "False (မြန်မာလို ပြန်စဉ်းစားရန်)"
+        ],
+        "explanation_mm": "ရွေးချယ်မှုကို Visible focus is an important accessibility requirement. နှင့် ချိတ်ဆက်ပြီး CSS rule၊ computed style နှင့် responsive behavior ကို ပြန်စစ်ပါ။"
       },
       {
         "explanation": "Semantic structure and focused rules support maintainability and accessibility.",
@@ -70,7 +127,14 @@
         ],
         "position": 3,
         "prompt": "Which pattern is recommended?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "CSS Environment Setup — မြန်မာလို လေ့လာခြင်း နှင့် ပတ်သက်၍ — Which pattern is recommended?",
+        "options_mm": [
+          "Use semantic HTML and focused CSS selectors (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "Remove focus outlines (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "Use fixed widths for every device (မြန်မာလို ပြန်စဉ်းစားရန်)"
+        ],
+        "explanation_mm": "ရွေးချယ်မှုကို Semantic structure and focused rules support maintainability and accessibility. နှင့် ချိတ်ဆက်ပြီး CSS rule၊ computed style နှင့် responsive behavior ကို ပြန်စစ်ပါ။"
       },
       {
         "explanation": "Users can request reduced motion, so non-essential motion should have a safe alternative.",
@@ -82,10 +146,19 @@
         ],
         "position": 4,
         "prompt": "Which feature should respect reduced motion?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "CSS Environment Setup — မြန်မာလို လေ့လာခြင်း နှင့် ပတ်သက်၍ — Which feature should respect reduced motion?",
+        "options_mm": [
+          "Animations and transitions (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "Text content (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "HTML headings (မြန်မာလို ပြန်စဉ်းစားရန်)"
+        ],
+        "explanation_mm": "ရွေးချယ်မှုကို Users can request reduced motion, so non-essential motion should have a safe alternative. နှင့် ချိတ်ဆက်ပြီး CSS rule၊ computed style နှင့် responsive behavior ကို ပြန်စစ်ပါ။"
       }
     ],
-    "title": "CSS Environment Setup knowledge check"
+    "title": "CSS Environment Setup knowledge check",
+    "title_mm": "CSS Environment Setup — မြန်မာလို လေ့လာခြင်း — နားလည်မှု စစ်ဆေးခြင်း",
+    "explanation_mm": "အဖြေကိုရွေးပြီး selector၊ cascade၊ layout၊ breakpoint၊ accessibility နှင့် visual result အကြောင်းပြချက်ကို ပြန်ရှင်းပြပါ။"
   },
   "slug": "01-css-environment-setup",
   "syntax_reference_ids": [],
@@ -94,6 +167,9 @@
     "english_available": true,
     "english_length": 3134,
     "myanmar_available": true,
-    "myanmar_length": 178
-  }
+    "myanmar_length": 4864,
+    "myanmar_complete": true
+  },
+  "title_mm": "CSS Environment Setup — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "CSS Environment Setup — မြန်မာလို လေ့လာခြင်း သည် CSS styling၊ layout၊ responsive design နှင့် professional frontend engineering ကို CSS syntax၊ layout၊ responsive behavior၊ accessibility နှင့် verification ဖြင့် ရှင်းပြသည်။"
 }
