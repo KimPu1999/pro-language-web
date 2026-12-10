@@ -23,7 +23,7 @@ Authenticated student routes include `GET/PATCH /me/profile`, `GET /me/enrollmen
 
 Admin routes are under `/api/v1/admin`: dashboard statistics, language/category list and mutation routes, course list/create/update/duplicate/archive routes, builder and curriculum routes, module/lesson/example creation, and publishing decisions. Every mutation requires an authenticated administrator or authorized instructor plus CSRF validation. Instructors are checked against course ownership or `course_instructors`.
 
-Runner routes are under `/api/v1/runner`: `GET /languages`, `POST /execute`, `GET /jobs/{id}`, `POST /jobs/{id}/cancel`, `GET /exercises/{slug}`, `POST /exercises/{id}/submit`, `GET /submissions`, and editor preference GET/PUT routes. Jobs are scoped to the authenticated student. The API returns `runner_unavailable` when the secure worker is disabled and never executes source in-process.
+The public lesson, syntax, example, project, and lab viewers do not call a code runner. The former generic runner client (`POST /runner/execute`, language discovery, job cancellation, submissions, and editor preferences) has been retired from the frontend because it depended on a backend worker that is not part of the Vercel deployment. Challenge-specific run/submit routes remain isolated to the optional challenge workflow.
 
 Challenge routes are under `/api/v1/challenges`: public catalog/detail, authenticated `POST /{id}/run` and `POST /{id}/submit`, owned `GET /submissions/history`, daily challenge, skills, and achievements routes. Admin challenge creation, language/test configuration, and publishing are under `/api/v1/challenges/admin` and require instructor/admin authorization plus CSRF.
 
@@ -69,7 +69,7 @@ Tenant authoring endpoints are under `/api/v1/organizations/{slug}/content-studi
 
 ## Phase 24 learning labs
 
-Lab APIs include `GET /api/v1/labs`, `GET /api/v1/labs/{id}`, `GET /api/v1/me/labs`, workspace creation and file/snapshot/run endpoints, instructor lab endpoints, and `GET /api/v1/platform/labs`. Run responses report `runner_unavailable` when the isolated worker is absent.
+Lab viewers use the catalog/detail/dashboard routes for published guidance. The old workspace file/run calls are no longer used by the frontend. Students copy examples and run them in their own local toolchain; browser-only lesson demonstrations remain local to the browser.
 ## Phase 25 collaboration APIs
 
 The collaboration API includes `/api/v1/collaboration/dashboard`, room CRUD and membership, documents, snapshots, chat, pair sessions, shared execution, recording consent, and `/api/v1/platform/collaboration`. The WebSocket endpoint is `/api/v1/ws/collaboration/{room_id}`. All room operations require authenticated active membership; mutations require CSRF validation.

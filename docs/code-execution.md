@@ -1,7 +1,5 @@
-# Interactive classroom
+# Code execution policy
 
-Phase 4 adds the execution contract without running untrusted source inside FastAPI. Students use the Monaco editor on the lesson page. `POST /api/v1/runner/execute` creates an idempotent job, and the queue adapter publishes it to Redis only when `RUNNER_ENABLED=true`.
+The lesson, syntax, example, project, and lab viewers are frontend-only. They display source code, copy controls, expected output or behavior, explanations, practice tasks, and local execution instructions. They do not submit source code, create execution sessions, poll jobs, or render an empty remote output panel.
 
-The default development behavior is deliberately safe: the API records `runner_unavailable` and returns a clear result. This means the classroom UI is functional as an editor and job-status surface while execution remains disabled until a hardened worker is deployed.
-
-Supported runtime identifiers are Python, JavaScript, TypeScript, Java, C++, and PHP. The registry records a version, filename, and image reference for a future worker. Exercises expose public test cases only; hidden tests remain server-side.
+The former generic `POST /api/v1/runner/execute` classroom integration was removed because it depended on a backend worker that is not present in the Vercel deployment and caused the reported 404. Browser-only HTML/CSS/JavaScript demonstrations and deterministic visualizers remain available from lesson Practice tabs. Challenge run/submit is a separate optional workflow and is not used by lesson examples.
