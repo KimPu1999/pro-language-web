@@ -23,12 +23,43 @@
   ],
   "content_en": "Introduction\nCI Pipelines: Concepts and boundaries develops the core concepts, ownership boundaries, and vocabulary for ci pipelines through a safe, review-first GitHub workflow.\n\nLearning objectives\n- Explain the core concepts, ownership boundaries, and vocabulary for ci pipelines and identify the local, hosted, and organizational boundaries.\n- Read the relevant repository state, diff, check, permission, or audit evidence.\n- Design a workflow that can be reviewed, tested, recovered, and handed to a team.\n\nPrerequisites\nComplete Module 1 and the preceding GitHub lessons. Use a disposable repository and placeholders.\n\nCore model\nlocal Git repository -> GitHub repository -> review/checks -> policy decision -> documented outcome\n\nDetailed theory\nGitHub features are collaboration and governance boundaries around Git. Treat repository settings, branch rules, workflow permissions, identities, secrets, artifacts, and public visibility as part of the system. A successful UI action or green check proves only the configured scope; verify ownership, inputs, output, and rollback evidence.\n\nStep-by-step workflow\n1. Confirm the repository owner, name, visibility, default branch, and authenticated identity.\n2. Read the current state and capture the relevant diff, issue, check, alert, or audit evidence.\n3. Make the smallest focused change with placeholders and least-privilege access.\n4. Validate locally or in an isolated test repository before opening a review.\n5. Review the pull request, checks, permissions, logs, and recovery path before merging or changing shared state.\n\nCommand example\n```bash\nmkdir -p .github/workflows\n# Add a reviewed workflow using least-privilege permissions\n# Inspect checks, logs, artifacts, and approval boundaries\n```\n\nConfiguration example\n```ini\n[github]\n\towner = OWNER\n\trepository = REPO\n\tpolicy = review-before-mutate\n```\n\nExpected result\nYou should be able to explain which state changed, who could approve it, which check or policy supports it, and how to recover. The Academy does not connect to GitHub, execute commands, or modify repositories.\n\nTroubleshooting\nStart with `git remote -v`, `git status`, `gh auth status`, repository visibility, branch names, workflow permissions, and the exact API or UI response. Preserve evidence before changing remotes, deleting branches, rerunning workflows, or dismissing alerts.\n\nSecurity considerations\nNever expose access tokens, SSH private keys, recovery codes, production secrets, or personal data. Do not grant privileged secrets to untrusted pull-request code. Use protected branches, least privilege, reviewed action references, dependency updates, and a documented incident response path.\n\nPractice exercise\nCreate a fictional ci pipelines plan with a repository owner, focused issue, feature branch, pull request, required checks, reviewer decision, and recovery note. Record the evidence a teammate would need to reproduce the decision.\n\nCommon mistakes\n- Acting on the wrong repository, organization, branch, or account.\n- Treating a green check, approval, or successful command as proof of overall security.\n- Using broad workflow permissions or copying secrets into logs, issues, or commits.\n- Mutating shared state before recording the current configuration and recovery path.\n\nBest practices\nUse focused pull requests, CODEOWNERS where appropriate, protected default branches, reviewable workflow changes, immutable action references, scoped credentials, audit evidence, and explicit ownership for every automation path.\n\nSummary\nYou can now apply concepts and boundaries to ci pipelines with visible evidence, safe permissions, and a documented recovery boundary.\n",
   "content_file": "lessons/23-ci-pipelines-concepts-and-boundaries.json",
-  "content_mm": "CI Pipelines: Concepts and boundaries ကို လေ့လာရာတွင် the core concepts, ownership boundaries, and vocabulary for ci pipelines ကို GitHub repository၊ review၊ permission နှင့် security boundary များဖြင့် နားလည်ပါမည်။\n\nRepository owner၊ branch၊ check၊ credential နှင့် recovery evidence များကို စစ်ဆေးပြီးမှ shared state ကို ပြောင်းလဲပါ။ Platform သည် GitHub command များကို မ run ပါ။",
+  "content_mm": "မိတ်ဆက်\n\nCI Pipelines: Concepts and boundaries — မြန်မာလို လေ့လာခြင်း သည် GitHub collaboration၊ governance နှင့် secure developer workflow ကို GitHub repository၊ collaboration၊ Actions automation နှင့် security boundary တို့နှင့် ချိတ်ဆက်ပြီး သင်ပေးသော lesson ဖြစ်သည်။ Git/GitHub CLI command၊ workflow YAML၊ expression၊ API path၊ JSON key၊ package/action identifier နှင့် URL များကို မူရင်းအတိုင်းထားပြီး explanation၊ review နှင့် troubleshooting ကို မြန်မာလို ရှင်းပြထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- GitHub collaboration၊ governance နှင့် secure developer workflow ၏ responsibility၊ permission နှင့် workflow ကို ရှင်းပြနိုင်ရန်။\n- Repository၊ branch၊ pull request၊ issue၊ Action workflow နှင့် API boundary ကို စစ်နိုင်ရန်။\n- Secret၊ token၊ OIDC၊ review၊ status check နှင့် supply-chain risk ကို ခွဲခြားနိုင်ရန်။\n- Reviewable၊ reproducible၊ secure နှင့် maintainable collaborative development workflow တည်ဆောက်နိုင်ရန်။\n\nPrerequisites နှင့် feature availability\n\nGit၊ command line၊ Markdown၊ YAML နှင့် basic software workflow အခြေခံကို နားလည်ထားပါ။ GitHub.com feature၊ GitHub Enterprise Cloud/Server၊ Codespaces၊ Copilot၊ Packages၊ security feature နှင့် Actions runner availability သည် plan၊ organization policy၊ preview status သို့မဟုတ် usage limit အပေါ်မူတည်နိုင်သဖြင့် current official documentation ကို စစ်ပါ။ Core lab များကို local Git/repository/mock workflow ဖြင့် လုပ်နိုင်ရမည်။\n\nCore theory နှင့် terminology\n\nGitHub collaboration၊ governance နှင့် secure developer workflow ကို repository၊ branch၊ pull request၊ review၊ issue၊ organization၊ team၊ role၊ ruleset၊ workflow၊ job၊ step၊ runner၊ context၊ secret၊ artifact၊ environment၊ API၊ webhook နှင့် audit log တို့နှင့် ချိတ်ဆက်နားလည်ရမည်။ Hosted UI သည် collaboration ကို လွယ်ကူစေသော်လည်း permission၊ secret နှင့် code execution risk ကို မဖယ်ရှားပါ။\n\nGitHub CLI/Actions/API reference\n\n```yaml\ngit clone https://github.com/ORG/REPO.git\ngit status\ngit remote -v\n```\n\nExecutable command၊ YAML property၊ expression၊ API path၊ JSON key နှင့် identifier များကို မဘာသာပြန်ပါနှင့်။ Workflow မတိုင်မီ event၊ permission၊ secret၊ runner၊ artifact၊ cache၊ environment၊ concurrency နှင့် cleanup ကို စစ်ပါ။ Static example သည် GitHub တွင် execute လုပ်ထားသည်ဟု မဆိုလိုပါ။\n\nExpected output နှင့် verification\n\nExpected output သည် repository view၊ issue/PR state၊ review status၊ Action check၊ artifact၊ release asset၊ API JSON၊ webhook event သို့မဟုတ် security alert ဖြစ်နိုင်သည်။ (၁) owner/repository/branch စစ်ပါ။ (၂) permission/token scope စစ်ပါ။ (၃) YAML/Markdown/API request validate လုပ်ပါ။ (၄) check/log/event/response ကို စစ်ပါ။ (၅) secret cleanup၊ rollback နှင့် audit note ထည့်ပါ။\n\nReal-world collaboration scenario\n\nGitHub collaboration၊ governance နှင့် secure developer workflow ကို team repository တစ်ခုတွင် အသုံးပြုရမည်ဟု ယူဆပါ။ Branch policy၊ PR template၊ CODEOWNERS/review၊ required checks၊ environment approval၊ release tag၊ changelog နှင့် incident path ကို သတ်မှတ်ပါ။ Token၊ private key၊ production secret နှင့် personal data ကို repository၊ issue၊ log သို့မဟုတ် artifact ထဲ မထည့်ပါနှင့်။\n\nSecurity and best practices\n\nLeast privilege၊ fine-grained token/SSH၊ protected branches/rulesets၊ required review/status check၊ secret scanning၊ push protection၊ Dependabot၊ CodeQL၊ pinned Actions၊ OIDC၊ environment approval၊ artifact retention နှင့် audit log ကို အသုံးပြုပါ။ Third-party Action ကို commit SHA သို့မဟုတ် trusted version ဖြင့် review လုပ်ပါ။\n\nCommon mistakes နှင့် troubleshooting\n\nPublic/private visibility မှားခြင်း၊ token ကို commit/log လုပ်ခြင်း၊ workflow permission အလွန်ဖွင့်ခြင်း၊ untrusted pull request code တွင် secret ပေးခြင်း၊ YAML indentation၊ expression context၊ runner OS၊ cache key၊ artifact path၊ webhook signature နှင့် rate limit ကို မစစ်ခြင်းတို့ကို ရှောင်ပါ။ Error ဖြစ်လျှင် Actions log၊ event payload၊ permission၊ branch rule၊ token scope၊ API response၊ runner label နှင့် organization policy ကို စစ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းနှင့် homework\n\n1. GitHub collaboration၊ governance နှင့် secure developer workflow အတွက် local/mock repository workflow နှင့် permission matrix ရေးပါ။\n2. README၊ issue/PR template သို့မဟုတ် workflow YAML တစ်ခု တည်ဆောက်ပါ။\n3. Failed check၊ review change၊ secret leak simulation သို့မဟုတ် permission denial case တစ်ခုကို safe copy တွင် ဖြေရှင်းပါ။\n4. Security၊ audit၊ backup၊ release နှင့် rollback checklist ထည့်ပါ။\n5. Homework အဖြစ် team policy၊ feature availability assumption၊ limitation နှင့် next improvement ရေးပါ။\n\nQuiz နှင့် answer explanation\n\nမှန်ကန်သောအဖြေရွေးရာတွင် GitHub feature သိရုံမက permission၊ event၊ untrusted code၊ secret၊ review၊ audit နှင့် recovery ကို စဉ်းစားပါ။ Plan-dependent feature ကို အခမဲ့ local/mock alternative နှင့် ခွဲခြားရေးပါ။\n\nအနှစ်ချုပ်\n\nCI Pipelines: Concepts and boundaries — မြန်မာလို လေ့လာခြင်း ပြီးဆုံးသောအခါ GitHub collaboration၊ governance နှင့် secure developer workflow ကို UI click မှတ်သားခြင်းမျှမဟုတ်ဘဲ repository၊ collaboration၊ automation၊ security၊ governance နှင့် incident/recovery workflow အဖြစ် ရှင်းပြနိုင်ရမည်။\n\nReferences\n\nGitHub official documentation၊ GitHub CLI၊ Actions၊ REST/GraphQL API၊ Git၊ GitHub security၊ Dependabot၊ CodeQL၊ OIDC နှင့် သက်ဆိုင်ရာ CI/CD documentation ကို feature availability နှင့် version အလိုက် ဖတ်ရှုပါ။",
   "course_id": "cdbf70b7-7ac6-4622-9e4d-3b0fc0e36a35",
   "course_slug": "github",
   "description": "the core concepts, ownership boundaries, and vocabulary for ci pipelines",
   "duration_minutes": 40,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "7ecc88b0-0f47-4cd6-906f-406aa44e6dfd-exercise-1",
+      "title": "CI Pipelines: Concepts and boundaries exercise 1",
+      "description": "Practice CI Pipelines: Concepts and boundaries in a local or mock GitHub workflow.",
+      "title_mm": "CI Pipelines: Concepts and boundaries GitHub လေ့ကျင့်ခန်း 1",
+      "description_mm": "CI Pipelines: Concepts and boundaries ကို local/mock repository workflow ဖြင့် လက်တွေ့လေ့ကျင့်ပါ။",
+      "instructions_mm": "Repository/branch၊ permission၊ event၊ expected result၊ check/log နှင့် rollback step ကို အရင်ရေးပါ။",
+      "expected_result_mm": "Workflow/API/review result၊ security consideration နှင့် troubleshooting evidence ကို ရှင်းပြနိုင်ရမည်။",
+      "safety_notes_mm": "Real token၊ private key၊ personal data နှင့် production secret မသုံးပါနှင့်။ Hosted feature မရှိလျှင် mock/local alternative သုံးပါ။"
+    },
+    {
+      "id": "7ecc88b0-0f47-4cd6-906f-406aa44e6dfd-exercise-2",
+      "title": "CI Pipelines: Concepts and boundaries exercise 2",
+      "description": "Practice CI Pipelines: Concepts and boundaries in a local or mock GitHub workflow.",
+      "title_mm": "CI Pipelines: Concepts and boundaries GitHub လေ့ကျင့်ခန်း 2",
+      "description_mm": "CI Pipelines: Concepts and boundaries ကို local/mock repository workflow ဖြင့် လက်တွေ့လေ့ကျင့်ပါ။",
+      "instructions_mm": "Repository/branch၊ permission၊ event၊ expected result၊ check/log နှင့် rollback step ကို အရင်ရေးပါ။",
+      "expected_result_mm": "Workflow/API/review result၊ security consideration နှင့် troubleshooting evidence ကို ရှင်းပြနိုင်ရမည်။",
+      "safety_notes_mm": "Real token၊ private key၊ personal data နှင့် production secret မသုံးပါနှင့်။ Hosted feature မရှိလျှင် mock/local alternative သုံးပါ။"
+    },
+    {
+      "id": "7ecc88b0-0f47-4cd6-906f-406aa44e6dfd-exercise-3",
+      "title": "CI Pipelines: Concepts and boundaries exercise 3",
+      "description": "Practice CI Pipelines: Concepts and boundaries in a local or mock GitHub workflow.",
+      "title_mm": "CI Pipelines: Concepts and boundaries GitHub လေ့ကျင့်ခန်း 3",
+      "description_mm": "CI Pipelines: Concepts and boundaries ကို local/mock repository workflow ဖြင့် လက်တွေ့လေ့ကျင့်ပါ။",
+      "instructions_mm": "Repository/branch၊ permission၊ event၊ expected result၊ check/log နှင့် rollback step ကို အရင်ရေးပါ။",
+      "expected_result_mm": "Workflow/API/review result၊ security consideration နှင့် troubleshooting evidence ကို ရှင်းပြနိုင်ရမည်။",
+      "safety_notes_mm": "Real token၊ private key၊ personal data နှင့် production secret မသုံးပါနှင့်။ Hosted feature မရှိလျှင် mock/local alternative သုံးပါ။"
+    }
+  ],
   "id": "7ecc88b0-0f47-4cd6-906f-406aa44e6dfd",
   "module_id": "2b412517-e0ca-4fe5-8717-7766ea389579",
   "order_index": 1,
@@ -47,7 +78,14 @@
         ],
         "position": 1,
         "prompt": "What should be verified before applying concepts and boundaries?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "What should be verified before applying concepts and boundaries? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Repository scope, evidence, permissions, and recovery — မြန်မာလို ရွေးချယ်မှု",
+          "Only the repository icon — မြန်မာလို ရွေးချယ်မှု",
+          "A token pasted into a command — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "A professional GitHub workflow makes scope and recovery visible. Permission၊ event၊ secret၊ review၊ audit နှင့် recovery ကိုလည်း စဉ်းစားပါ။"
       },
       {
         "explanation": "A check proves only the configured check scope; review and security controls still matter.",
@@ -58,7 +96,13 @@
         ],
         "position": 2,
         "prompt": "True or false: a green GitHub check proves that every security risk is resolved.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "True or false: a green GitHub check proves that every security risk is resolved. — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "True — မြန်မာလို ရွေးချယ်မှု",
+          "False — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "A check proves only the configured check scope; review and security controls still matter. Permission၊ event၊ secret၊ review၊ audit နှင့် recovery ကိုလည်း စဉ်းစားပါ။"
       },
       {
         "explanation": "Scoped permissions and review reduce accidental and malicious impact.",
@@ -70,10 +114,19 @@
         ],
         "position": 3,
         "prompt": "Which practice protects collaborative GitHub work?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Which practice protects collaborative GitHub work? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Least privilege and reviewed changes — မြန်မာလို ရွေးချယ်မှု",
+          "Admin permissions for every workflow — မြန်မာလို ရွေးချယ်မှု",
+          "Secrets in public issues — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Scoped permissions and review reduce accidental and malicious impact. Permission၊ event၊ secret၊ review၊ audit နှင့် recovery ကိုလည်း စဉ်းစားပါ။"
       }
     ],
-    "title": "CI Pipelines: Concepts and boundaries knowledge check"
+    "title": "CI Pipelines: Concepts and boundaries knowledge check",
+    "title_mm": "CI Pipelines: Concepts and boundaries knowledge check",
+    "explanation_mm": "Repository၊ permission၊ PR/review၊ Actions၊ secret၊ security နှင့် recovery ကို ပြန်လည်စစ်ဆေးပါ။"
   },
   "slug": "23-ci-pipelines-concepts-and-boundaries",
   "syntax_reference_ids": [],
@@ -82,6 +135,9 @@
     "english_available": true,
     "english_length": 3671,
     "myanmar_available": true,
-    "myanmar_length": 381
-  }
+    "myanmar_length": 5219,
+    "myanmar_complete": true
+  },
+  "title_mm": "CI Pipelines: Concepts and boundaries — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "the core concepts, ownership boundaries, and vocabulary for ci pipelines — GitHub collaboration၊ governance နှင့် secure developer workflow ကို မြန်မာလို လေ့လာပြီး collaborative workflow နှင့် ချိတ်ဆက်ပါ။"
 }

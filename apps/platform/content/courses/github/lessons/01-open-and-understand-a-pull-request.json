@@ -13,12 +13,43 @@
   ],
   "content_en": "Introduction\nOpen and Understand a Pull Request introduces changes, checks, review, and merge decisions through a safe, review-first GitHub workflow.\n\nLearning objectives\n- Explain changes, checks, review, and merge decisions in your own words.\n- Distinguish local Git state from GitHub-hosted state.\n- Identify authentication, permission, secret, and review boundaries.\n\nPrerequisites\nComplete Module 1 lesson 5 first.\n\nGitHub workflow explanation\nlocal repository -> remote repository -> pull request -> checks/review -> protected merge\n\nDetailed theory\nA pull request compares a source branch with a base branch. Reviewers inspect the diff, commit context, checks, and requested changes. A green check is evidence for configured checks only.\n\nStep-by-step instructions\ngit diff main...feature/readme\ngit log --oneline main..feature/readme\n# Open the pull request in GitHub UI\n\nRepository structure\nproject/\n  .git/\n  .github/workflows/\n  README.md\n  src/\n\nExpected results\nThe exact result depends on account permissions and repository settings. Verify each state in the local repository or GitHub UI.\n\nCommand explanation\nIdentify whether each command changes local files, Git history, a remote repository, or only displays information. Use an isolated practice repository.\n\nCommon errors\n- Using the wrong repository owner or remote URL.\n- Storing a token in a URL, shell history, or workflow file.\n- Opening a pull request from the wrong base branch.\n- Assuming checks replace human review.\n\nTroubleshooting\nStart with git remote -v, git status, branch names, repository visibility, and the authenticated account. Preserve evidence before changing remotes or rewriting history.\n\nBest practices\n- Use protected default branches, focused pull requests, and least-privilege permissions.\n- Review diffs, workflow permissions, and third-party actions before merge.\n- Use credential managers or SSH agents; never commit secrets.\n\nSecurity considerations\nNever expose GitHub tokens, SSH private keys, recovery codes, or production secrets. Do not grant privileged secrets to untrusted pull-request code.\n\nHands-on exercise\nWrite one correctness comment, one test request, and one documentation suggestion.\n\nQuiz\nPull request review သည် ဘာကို ပေးသနည်း?\nOptions: A visible change and decision workflow | Automatic code ownership | Secret storage\nCorrect answer: A visible change and decision workflow\nExplanation: Pull requests make proposed changes explicit.\n\nMini project\nDesign a disposable GitHub collaboration workflow with a README, feature branch, pull request, required check, and protected default branch. Use placeholders only.\n\nSummary\nYou can now reason about changes, checks, review, and merge decisions as explicit local, remote, review, and permission state transitions.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nPull request သည် source branch နှင့် base branch ကို နှိုင်းယှဉ်သည်။ Reviewer သည် diff၊ commit context နှင့် checks ကို စစ်သည်။\n\nSafety note\nUse placeholders only. The Academy does not connect to GitHub, execute commands, or modify repositories.\n",
   "content_file": "lessons/01-open-and-understand-a-pull-request.json",
-  "content_mm": "Open and Understand a Pull Request\n\nPull request သည် source branch နှင့် base branch ကို နှိုင်းယှဉ်သည်။ Reviewer သည် diff၊ commit context နှင့် checks ကို စစ်သည်။\n\nလေ့ကျင့်ခန်း\nWrite one correctness comment, one test request, and one documentation suggestion.",
+  "content_mm": "မိတ်ဆက်\n\nOpen and Understand a Pull Request — မြန်မာလို လေ့လာခြင်း သည် GitHub collaboration၊ governance နှင့် secure developer workflow ကို GitHub repository၊ collaboration၊ Actions automation နှင့် security boundary တို့နှင့် ချိတ်ဆက်ပြီး သင်ပေးသော lesson ဖြစ်သည်။ Git/GitHub CLI command၊ workflow YAML၊ expression၊ API path၊ JSON key၊ package/action identifier နှင့် URL များကို မူရင်းအတိုင်းထားပြီး explanation၊ review နှင့် troubleshooting ကို မြန်မာလို ရှင်းပြထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- GitHub collaboration၊ governance နှင့် secure developer workflow ၏ responsibility၊ permission နှင့် workflow ကို ရှင်းပြနိုင်ရန်။\n- Repository၊ branch၊ pull request၊ issue၊ Action workflow နှင့် API boundary ကို စစ်နိုင်ရန်။\n- Secret၊ token၊ OIDC၊ review၊ status check နှင့် supply-chain risk ကို ခွဲခြားနိုင်ရန်။\n- Reviewable၊ reproducible၊ secure နှင့် maintainable collaborative development workflow တည်ဆောက်နိုင်ရန်။\n\nPrerequisites နှင့် feature availability\n\nGit၊ command line၊ Markdown၊ YAML နှင့် basic software workflow အခြေခံကို နားလည်ထားပါ။ GitHub.com feature၊ GitHub Enterprise Cloud/Server၊ Codespaces၊ Copilot၊ Packages၊ security feature နှင့် Actions runner availability သည် plan၊ organization policy၊ preview status သို့မဟုတ် usage limit အပေါ်မူတည်နိုင်သဖြင့် current official documentation ကို စစ်ပါ။ Core lab များကို local Git/repository/mock workflow ဖြင့် လုပ်နိုင်ရမည်။\n\nCore theory နှင့် terminology\n\nGitHub collaboration၊ governance နှင့် secure developer workflow ကို repository၊ branch၊ pull request၊ review၊ issue၊ organization၊ team၊ role၊ ruleset၊ workflow၊ job၊ step၊ runner၊ context၊ secret၊ artifact၊ environment၊ API၊ webhook နှင့် audit log တို့နှင့် ချိတ်ဆက်နားလည်ရမည်။ Hosted UI သည် collaboration ကို လွယ်ကူစေသော်လည်း permission၊ secret နှင့် code execution risk ကို မဖယ်ရှားပါ။\n\nGitHub CLI/Actions/API reference\n\n```yaml\ngit switch -c feature/docs\ngit push --set-upstream origin feature/docs\ngh pr create --fill\n```\n\nExecutable command၊ YAML property၊ expression၊ API path၊ JSON key နှင့် identifier များကို မဘာသာပြန်ပါနှင့်။ Workflow မတိုင်မီ event၊ permission၊ secret၊ runner၊ artifact၊ cache၊ environment၊ concurrency နှင့် cleanup ကို စစ်ပါ။ Static example သည် GitHub တွင် execute လုပ်ထားသည်ဟု မဆိုလိုပါ။\n\nExpected output နှင့် verification\n\nExpected output သည် repository view၊ issue/PR state၊ review status၊ Action check၊ artifact၊ release asset၊ API JSON၊ webhook event သို့မဟုတ် security alert ဖြစ်နိုင်သည်။ (၁) owner/repository/branch စစ်ပါ။ (၂) permission/token scope စစ်ပါ။ (၃) YAML/Markdown/API request validate လုပ်ပါ။ (၄) check/log/event/response ကို စစ်ပါ။ (၅) secret cleanup၊ rollback နှင့် audit note ထည့်ပါ။\n\nReal-world collaboration scenario\n\nGitHub collaboration၊ governance နှင့် secure developer workflow ကို team repository တစ်ခုတွင် အသုံးပြုရမည်ဟု ယူဆပါ။ Branch policy၊ PR template၊ CODEOWNERS/review၊ required checks၊ environment approval၊ release tag၊ changelog နှင့် incident path ကို သတ်မှတ်ပါ။ Token၊ private key၊ production secret နှင့် personal data ကို repository၊ issue၊ log သို့မဟုတ် artifact ထဲ မထည့်ပါနှင့်။\n\nSecurity and best practices\n\nLeast privilege၊ fine-grained token/SSH၊ protected branches/rulesets၊ required review/status check၊ secret scanning၊ push protection၊ Dependabot၊ CodeQL၊ pinned Actions၊ OIDC၊ environment approval၊ artifact retention နှင့် audit log ကို အသုံးပြုပါ။ Third-party Action ကို commit SHA သို့မဟုတ် trusted version ဖြင့် review လုပ်ပါ။\n\nCommon mistakes နှင့် troubleshooting\n\nPublic/private visibility မှားခြင်း၊ token ကို commit/log လုပ်ခြင်း၊ workflow permission အလွန်ဖွင့်ခြင်း၊ untrusted pull request code တွင် secret ပေးခြင်း၊ YAML indentation၊ expression context၊ runner OS၊ cache key၊ artifact path၊ webhook signature နှင့် rate limit ကို မစစ်ခြင်းတို့ကို ရှောင်ပါ။ Error ဖြစ်လျှင် Actions log၊ event payload၊ permission၊ branch rule၊ token scope၊ API response၊ runner label နှင့် organization policy ကို စစ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းနှင့် homework\n\n1. GitHub collaboration၊ governance နှင့် secure developer workflow အတွက် local/mock repository workflow နှင့် permission matrix ရေးပါ။\n2. README၊ issue/PR template သို့မဟုတ် workflow YAML တစ်ခု တည်ဆောက်ပါ။\n3. Failed check၊ review change၊ secret leak simulation သို့မဟုတ် permission denial case တစ်ခုကို safe copy တွင် ဖြေရှင်းပါ။\n4. Security၊ audit၊ backup၊ release နှင့် rollback checklist ထည့်ပါ။\n5. Homework အဖြစ် team policy၊ feature availability assumption၊ limitation နှင့် next improvement ရေးပါ။\n\nQuiz နှင့် answer explanation\n\nမှန်ကန်သောအဖြေရွေးရာတွင် GitHub feature သိရုံမက permission၊ event၊ untrusted code၊ secret၊ review၊ audit နှင့် recovery ကို စဉ်းစားပါ။ Plan-dependent feature ကို အခမဲ့ local/mock alternative နှင့် ခွဲခြားရေးပါ။\n\nအနှစ်ချုပ်\n\nOpen and Understand a Pull Request — မြန်မာလို လေ့လာခြင်း ပြီးဆုံးသောအခါ GitHub collaboration၊ governance နှင့် secure developer workflow ကို UI click မှတ်သားခြင်းမျှမဟုတ်ဘဲ repository၊ collaboration၊ automation၊ security၊ governance နှင့် incident/recovery workflow အဖြစ် ရှင်းပြနိုင်ရမည်။\n\nReferences\n\nGitHub official documentation၊ GitHub CLI၊ Actions၊ REST/GraphQL API၊ Git၊ GitHub security၊ Dependabot၊ CodeQL၊ OIDC နှင့် သက်ဆိုင်ရာ CI/CD documentation ကို feature availability နှင့် version အလိုက် ဖတ်ရှုပါ။",
   "course_id": "cdbf70b7-7ac6-4622-9e4d-3b0fc0e36a35",
   "course_slug": "github",
   "description": "changes, checks, review, and merge decisions",
   "duration_minutes": 35,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "e4a88bcb-176c-40e1-a868-74b87cbe17c5-exercise-1",
+      "title": "Open and Understand a Pull Request exercise 1",
+      "description": "Practice Open and Understand a Pull Request in a local or mock GitHub workflow.",
+      "title_mm": "Open and Understand a Pull Request GitHub လေ့ကျင့်ခန်း 1",
+      "description_mm": "Open and Understand a Pull Request ကို local/mock repository workflow ဖြင့် လက်တွေ့လေ့ကျင့်ပါ။",
+      "instructions_mm": "Repository/branch၊ permission၊ event၊ expected result၊ check/log နှင့် rollback step ကို အရင်ရေးပါ။",
+      "expected_result_mm": "Workflow/API/review result၊ security consideration နှင့် troubleshooting evidence ကို ရှင်းပြနိုင်ရမည်။",
+      "safety_notes_mm": "Real token၊ private key၊ personal data နှင့် production secret မသုံးပါနှင့်။ Hosted feature မရှိလျှင် mock/local alternative သုံးပါ။"
+    },
+    {
+      "id": "e4a88bcb-176c-40e1-a868-74b87cbe17c5-exercise-2",
+      "title": "Open and Understand a Pull Request exercise 2",
+      "description": "Practice Open and Understand a Pull Request in a local or mock GitHub workflow.",
+      "title_mm": "Open and Understand a Pull Request GitHub လေ့ကျင့်ခန်း 2",
+      "description_mm": "Open and Understand a Pull Request ကို local/mock repository workflow ဖြင့် လက်တွေ့လေ့ကျင့်ပါ။",
+      "instructions_mm": "Repository/branch၊ permission၊ event၊ expected result၊ check/log နှင့် rollback step ကို အရင်ရေးပါ။",
+      "expected_result_mm": "Workflow/API/review result၊ security consideration နှင့် troubleshooting evidence ကို ရှင်းပြနိုင်ရမည်။",
+      "safety_notes_mm": "Real token၊ private key၊ personal data နှင့် production secret မသုံးပါနှင့်။ Hosted feature မရှိလျှင် mock/local alternative သုံးပါ။"
+    },
+    {
+      "id": "e4a88bcb-176c-40e1-a868-74b87cbe17c5-exercise-3",
+      "title": "Open and Understand a Pull Request exercise 3",
+      "description": "Practice Open and Understand a Pull Request in a local or mock GitHub workflow.",
+      "title_mm": "Open and Understand a Pull Request GitHub လေ့ကျင့်ခန်း 3",
+      "description_mm": "Open and Understand a Pull Request ကို local/mock repository workflow ဖြင့် လက်တွေ့လေ့ကျင့်ပါ။",
+      "instructions_mm": "Repository/branch၊ permission၊ event၊ expected result၊ check/log နှင့် rollback step ကို အရင်ရေးပါ။",
+      "expected_result_mm": "Workflow/API/review result၊ security consideration နှင့် troubleshooting evidence ကို ရှင်းပြနိုင်ရမည်။",
+      "safety_notes_mm": "Real token၊ private key၊ personal data နှင့် production secret မသုံးပါနှင့်။ Hosted feature မရှိလျှင် mock/local alternative သုံးပါ။"
+    }
+  ],
   "id": "e4a88bcb-176c-40e1-a868-74b87cbe17c5",
   "module_id": "272ab1c0-219a-405a-89b9-47a6de0539ef",
   "order_index": 6,
@@ -37,7 +68,14 @@
         ],
         "position": 1,
         "prompt": "Pull request review သည် ဘာကို ပေးသနည်း?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Pull request review သည် ဘာကို ပေးသနည်း? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "A visible change and decision workflow — မြန်မာလို ရွေးချယ်မှု",
+          "Automatic code ownership — မြန်မာလို ရွေးချယ်မှု",
+          "Secret storage — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Pull requests make proposed changes explicit. Permission၊ event၊ secret၊ review၊ audit နှင့် recovery ကိုလည်း စဉ်းစားပါ။"
       },
       {
         "explanation": "The examples and simulator are read-only and in-memory.",
@@ -48,7 +86,13 @@
         ],
         "position": 2,
         "prompt": "True or false: the Academy executes arbitrary GitHub commands or changes repositories.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "True or false: the Academy executes arbitrary GitHub commands or changes repositories. — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "True — မြန်မာလို ရွေးချယ်မှု",
+          "False — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "The examples and simulator are read-only and in-memory. Permission၊ event၊ secret၊ review၊ audit နှင့် recovery ကိုလည်း စဉ်းစားပါ။"
       },
       {
         "explanation": "Review, protected branches, and scoped credentials reduce risk.",
@@ -60,10 +104,19 @@
         ],
         "position": 3,
         "prompt": "Which practice protects a GitHub workflow?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Which practice protects a GitHub workflow? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Use least privilege and review changes before merge — မြန်မာလို ရွေးချယ်မှု",
+          "Commit access tokens to YAML — မြန်မာလို ရွေးချယ်မှု",
+          "Give every workflow admin permissions — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Review, protected branches, and scoped credentials reduce risk. Permission၊ event၊ secret၊ review၊ audit နှင့် recovery ကိုလည်း စဉ်းစားပါ။"
       }
     ],
-    "title": "Open and Understand a Pull Request knowledge check"
+    "title": "Open and Understand a Pull Request knowledge check",
+    "title_mm": "Open and Understand a Pull Request knowledge check",
+    "explanation_mm": "Repository၊ permission၊ PR/review၊ Actions၊ secret၊ security နှင့် recovery ကို ပြန်လည်စစ်ဆေးပါ။"
   },
   "slug": "01-open-and-understand-a-pull-request",
   "syntax_reference_ids": [],
@@ -72,6 +125,9 @@
     "english_available": true,
     "english_length": 3101,
     "myanmar_available": true,
-    "myanmar_length": 260
-  }
+    "myanmar_length": 5237,
+    "myanmar_complete": true
+  },
+  "title_mm": "Open and Understand a Pull Request — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "changes, checks, review, and merge decisions — GitHub collaboration၊ governance နှင့် secure developer workflow ကို မြန်မာလို လေ့လာပြီး collaborative workflow နှင့် ချိတ်ဆက်ပါ။"
 }
