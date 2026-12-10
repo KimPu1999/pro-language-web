@@ -1,0 +1,503 @@
+{
+  "course": "secure-coding",
+  "baseline": "OWASP Top 10:2025 / ASVS / NIST SSDF / CWE-aware",
+  "official_sources": {
+    "owaspTop10": "https://top10.owasp.org/",
+    "asvs": "https://owasp.org/www-project-application-security-verification-standard/",
+    "cheatsheets": "https://cheatsheetseries.owasp.org/",
+    "api": "https://owasp.org/API-Security/",
+    "masvs": "https://mas.owasp.org/MASVS/",
+    "wstg": "https://owasp.org/www-project-web-security-testing-guide/",
+    "nist": "https://csrc.nist.gov/projects/ssdf",
+    "cwe": "https://cwe.mitre.org/top25/",
+    "cvss": "https://www.first.org/cvss/",
+    "cert": "https://wiki.sei.cmu.edu/confluence/display/seccode",
+    "slsa": "https://slsa.dev/",
+    "spdx": "https://spdx.dev/",
+    "cyclonedx": "https://cyclonedx.org/",
+    "cis": "https://www.cisecurity.org/cis-benchmarks"
+  },
+  "security_controls": [
+    "CWE-20 input validation",
+    "CWE-22 path traversal",
+    "CWE-78 OS command injection",
+    "CWE-79 XSS",
+    "CWE-89 SQL injection",
+    "CWE-90 LDAP injection",
+    "CWE-94 code injection",
+    "CWE-113 HTTP response splitting",
+    "CWE-200 information exposure",
+    "CWE-250 least privilege",
+    "CWE-269 authorization",
+    "CWE-287 authentication",
+    "CWE-307 rate limiting",
+    "CWE-352 CSRF",
+    "CWE-400 resource exhaustion",
+    "CWE-416 use after free",
+    "CWE-476 null pointer",
+    "CWE-787 out of bounds",
+    "CWE-798 hard-coded credentials",
+    "CWE-862 missing authorization",
+    "CWE-918 SSRF",
+    "CWE-502 unsafe deserialization",
+    "CWE-611 XXE",
+    "CWE-918 SSRF",
+    "Argon2id",
+    "bcrypt",
+    "PBKDF2",
+    "AES-GCM",
+    "HMAC",
+    "TLS",
+    "HttpOnly Secure SameSite",
+    "CSP",
+    "PKCE",
+    "WebAuthn",
+    "ASVS verification",
+    "SAST",
+    "DAST",
+    "SCA",
+    "SBOM",
+    "SLSA provenance",
+    "secret scanning",
+    "container scanning",
+    "Kubernetes RBAC",
+    "network policy",
+    "security regression test",
+    "threat model",
+    "incident runbook",
+    "secure release gate",
+    "AI tool permission",
+    "human approval"
+  ],
+  "curriculum_modules": [
+    {
+      "order": 1,
+      "title": "Introduction to Secure Coding",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 2,
+      "title": "Cybersecurity Principles",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 3,
+      "title": "Risks, Threats and Vulnerabilities",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 4,
+      "title": "Secure Software Development Lifecycle",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 5,
+      "title": "Security Requirements and Secure Design",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 6,
+      "title": "Threat Modeling and STRIDE",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 7,
+      "title": "Input Validation and Data Sanitization",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 8,
+      "title": "Output Encoding and Safe Data Handling",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 9,
+      "title": "Secure Error Handling and Logging",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 10,
+      "title": "Secure Configuration and Secrets Management",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 11,
+      "title": "Authentication and Identity Management",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 12,
+      "title": "Password Security, Hashing and MFA",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 13,
+      "title": "Authorization, RBAC and ABAC",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 14,
+      "title": "Session Management and Cookie Security",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 15,
+      "title": "Cryptography and Secure Key Management",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 16,
+      "title": "SQL Injection Prevention",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 17,
+      "title": "Cross-Site Scripting Prevention",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 18,
+      "title": "Cross-Site Request Forgery Prevention",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 19,
+      "title": "Command Injection and Template Injection Prevention",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 20,
+      "title": "OWASP Top 10 and Application Security Controls",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 21,
+      "title": "REST API and GraphQL Security",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 22,
+      "title": "OAuth, OpenID Connect and JWT Security",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 23,
+      "title": "Secure File Uploads and Path Traversal Prevention",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 24,
+      "title": "SSRF, XXE and Unsafe Deserialization Prevention",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 25,
+      "title": "Database Security and Data Protection",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 26,
+      "title": "Race Conditions, Memory Safety and Concurrency",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 27,
+      "title": "Multi-Tenant Security and Business Logic Integrity",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 28,
+      "title": "Secure C, C++ and Java Development",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 29,
+      "title": "Secure Python, PHP and Laravel Development",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 30,
+      "title": "Secure JavaScript, TypeScript, React and Node.js",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 31,
+      "title": "Professional Secure Code Review",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 32,
+      "title": "CWE, CVE, CVSS and Vulnerability Management",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 33,
+      "title": "Static Application Security Testing",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 34,
+      "title": "Dynamic Application Security Testing",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 35,
+      "title": "Software Composition Analysis",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 36,
+      "title": "Secrets Detection and Dependency Scanning",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 37,
+      "title": "Security Unit and Integration Testing",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 38,
+      "title": "Fuzz Testing and Property-Based Testing",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 39,
+      "title": "Authorized Security Assessment Labs",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 40,
+      "title": "Vulnerability Remediation and Regression Testing",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 41,
+      "title": "Secure Enterprise Application Architecture",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 42,
+      "title": "Secure CI/CD and GitHub Actions",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 43,
+      "title": "Software Supply Chain Security and SBOM",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 44,
+      "title": "Docker and Container Security",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 45,
+      "title": "Kubernetes and Infrastructure Security",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 46,
+      "title": "Cloud Application Security",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 47,
+      "title": "Security Monitoring and Incident Response",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 48,
+      "title": "AI Application Security and Responsible Development",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 49,
+      "title": "Security Governance, Release and Production Operations",
+      "mapped_to_existing_course": true
+    },
+    {
+      "order": 50,
+      "title": "Professional Secure Coding Capstone Projects",
+      "mapped_to_existing_course": true
+    }
+  ],
+  "project_catalog": [
+    {
+      "order": 1,
+      "title": "Secure login and MFA",
+      "bilingual": true,
+      "authorized_local_only": true
+    },
+    {
+      "order": 2,
+      "title": "Password reset flow",
+      "bilingual": true,
+      "authorized_local_only": true
+    },
+    {
+      "order": 3,
+      "title": "RBAC admin portal",
+      "bilingual": true,
+      "authorized_local_only": true
+    },
+    {
+      "order": 4,
+      "title": "Multi-tenant API",
+      "bilingual": true,
+      "authorized_local_only": true
+    },
+    {
+      "order": 5,
+      "title": "Secure file upload",
+      "bilingual": true,
+      "authorized_local_only": true
+    },
+    {
+      "order": 6,
+      "title": "SQL injection prevention lab",
+      "bilingual": true,
+      "authorized_local_only": true
+    },
+    {
+      "order": 7,
+      "title": "XSS-safe content renderer",
+      "bilingual": true,
+      "authorized_local_only": true
+    },
+    {
+      "order": 8,
+      "title": "CSRF-protected form",
+      "bilingual": true,
+      "authorized_local_only": true
+    },
+    {
+      "order": 9,
+      "title": "SSRF-safe URL fetcher",
+      "bilingual": true,
+      "authorized_local_only": true
+    },
+    {
+      "order": 10,
+      "title": "Secure webhook receiver",
+      "bilingual": true,
+      "authorized_local_only": true
+    },
+    {
+      "order": 11,
+      "title": "OAuth PKCE client",
+      "bilingual": true,
+      "authorized_local_only": true
+    },
+    {
+      "order": 12,
+      "title": "JWT validation service",
+      "bilingual": true,
+      "authorized_local_only": true
+    },
+    {
+      "order": 13,
+      "title": "Secrets rotation service",
+      "bilingual": true,
+      "authorized_local_only": true
+    },
+    {
+      "order": 14,
+      "title": "Secure payment boundary",
+      "bilingual": true,
+      "authorized_local_only": true
+    },
+    {
+      "order": 15,
+      "title": "Inventory authorization",
+      "bilingual": true,
+      "authorized_local_only": true
+    },
+    {
+      "order": 16,
+      "title": "C secure memory lab",
+      "bilingual": true,
+      "authorized_local_only": true
+    },
+    {
+      "order": 17,
+      "title": "Java secure API",
+      "bilingual": true,
+      "authorized_local_only": true
+    },
+    {
+      "order": 18,
+      "title": "Python FastAPI security",
+      "bilingual": true,
+      "authorized_local_only": true
+    },
+    {
+      "order": 19,
+      "title": "Laravel secure application",
+      "bilingual": true,
+      "authorized_local_only": true
+    },
+    {
+      "order": 20,
+      "title": "React/Node secure frontend",
+      "bilingual": true,
+      "authorized_local_only": true
+    },
+    {
+      "order": 21,
+      "title": "SAST and DAST pipeline",
+      "bilingual": true,
+      "authorized_local_only": true
+    },
+    {
+      "order": 22,
+      "title": "Dependency and SBOM pipeline",
+      "bilingual": true,
+      "authorized_local_only": true
+    },
+    {
+      "order": 23,
+      "title": "Container hardening lab",
+      "bilingual": true,
+      "authorized_local_only": true
+    },
+    {
+      "order": 24,
+      "title": "Kubernetes policy lab",
+      "bilingual": true,
+      "authorized_local_only": true
+    },
+    {
+      "order": 25,
+      "title": "Incident response dashboard",
+      "bilingual": true,
+      "authorized_local_only": true
+    },
+    {
+      "order": 26,
+      "title": "AI tool safety gateway",
+      "bilingual": true,
+      "authorized_local_only": true
+    },
+    {
+      "order": 27,
+      "title": "Professional secure coding capstone",
+      "bilingual": true,
+      "authorized_local_only": true
+    }
+  ],
+  "boundaries": [
+    "defensive coding",
+    "authorized local testing",
+    "remediation",
+    "responsible disclosure"
+  ],
+  "exclusions": [
+    "unauthorized public scanning",
+    "credential theft",
+    "persistence",
+    "malware",
+    "destructive exploits",
+    "real secrets",
+    "formal certification claims"
+  ]
+}
