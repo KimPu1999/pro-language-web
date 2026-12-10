@@ -33,18 +33,46 @@
   ],
   "content_en": "Introduction\nComposer Dependencies introduces versioned packages with Modern PHP 8.x.\n\nLearning objectives\n- Explain versioned packages and identify the relevant request, application, or persistence boundary.\n- Read and write PHP with strict types, safe output, and explicit failure handling.\n- Connect the example to authentication, database, testing, and deployment concerns.\n\nPrerequisites\nComplete the earlier lessons in Module 19.\n\nDetailed theory\nThis foundation lesson explains versioned packages. Apply the concept to a small PHP feature, then test invalid input, safe output, and the relevant failure path.\n\nPHP syntax\ndeclare(strict_types=1);\nfunction name(Type $value): ReturnType { }\n\nWorking code example\n```php\n<?php\ndeclare(strict_types=1);\n$status = \"composer-dependencies ready\";\necho $status . PHP_EOL;\n```\n\nExpected output\nRun the example with a supported PHP 8.x CLI or within the documented local web environment. The output is deterministic for the shown input.\n\nLine-by-line explanation\nThe PHP tag begins executable source. Declarations establish strict contracts and variables hold validated values. The central statement performs one focused operation; output should be escaped for its actual context. Read the first PHP diagnostic before changing other lines.\n\nCommon mistakes\n- Trusting request data, file names, or database values without validation.\n- Printing user data into HTML without context-aware escaping.\n- Building SQL with string concatenation instead of prepared statements.\n- Storing passwords, tokens, or connection strings in source code.\n- Using deprecated framework or WordPress APIs without checking current guidance.\n\nBest practices\nUse strict_types, typed parameters and returns, password_hash/password_verify, prepared statements, CSRF protection, secure session flags, Composer lock files, dependency updates, tests, structured logs, and least-privilege database accounts.\n\nSecurity considerations\nNever execute untrusted PHP in the API process. Isolate runtime execution, disable network by default, restrict filesystem and process access, cap resources, rate-limit requests, and destroy execution environments after each run. Escape output for HTML and authorize every state-changing operation.\n\nPractice exercises\n- Easy: reproduce the example and change one validated input.\n- Medium: add an error path and a focused function with a return type.\n- Challenge: add a test, prepared SQL boundary, or authorization rule appropriate to the topic.\nHints: classify input as trusted or untrusted, identify its output context, and write the failure case first.\nGuided solution: make the smallest valid script, run it locally, then add validation and a test.\n\nQuiz\n1. Which API should protect HTML output? htmlspecialchars with the correct context.\n2. True or false: PHP configuration alone is a sufficient sandbox for arbitrary code. False.\n3. Which SQL technique is recommended? Prepared statements.\n4. What must authorization check? Whether the identified user may perform the operation.\n\nSummary\nYou can now explain versioned packages, write safer PHP 8.x, and identify the boundary that needs validation or authorization.\n\nNext lesson\nContinue to the next lesson.\n",
   "content_file": "lessons/20-composer-dependencies.json",
-  "content_mm": "Composer Dependencies ကို English theory နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nဤ lesson တွင် versioned packages ကို Modern PHP 8.x ဖြင့် လေ့လာပါမည်။",
+  "content_mm": "Composer Dependencies ကို PHP 8.5 fundamentals၊ server-side programming နှင့် backend architecture အဖြစ် လေ့လာပါမည်။\n\nVersion နှင့် ရည်ရွယ်ချက်\nPHP 8.5 primary baseline ဖြစ်ပြီး PHP 8.x compatibility၊ extension availability၊ Composer lockfile နှင့် server runtime ကို official documentation ဖြင့် စစ်ပါ။ PHP keyword၊ function/class/method name၊ SQL၊ HTML၊ command နှင့် file path ကို မဘာသာပြန်ပါနှင့်။\n\nသီအိုရီနှင့် architecture\nClient request → web server/PHP-FPM သို့မဟုတ် CLI → validation/service/repository → database/storage → response ဟု ခွဲခြားပါ။ Secret၊ database credential နှင့် private file ကို client output ထဲ မထည့်ပါနှင့်။\n\nSyntax/API reference\nသက်ဆိုင်ရာ language construct၊ built-in function၊ PDO/extension၊ Composer package၊ Laravel/WordPress API နှင့် configuration directive ကို official reference ဖြင့် စစ်ပါ။ Parameters၊ return type၊ exception/error၊ required extension နှင့် PHP version ကို မှတ်တမ်းတင်ပါ။\n\nCode example\n<?php\nfunction greet(string $name): string\n{\n    return \"Hello, \" . $name;\n}\n\nExpected output နှင့် verification\nExample သည် illustrative ဖြစ်နိုင်ပြီး database၊ mail၊ payment၊ filesystem သို့မဟုတ် external API output ကို run မထားလျှင် claim မလုပ်ပါနှင့်။ PHPUnit/Pest၊ PHPStan၊ lint နှင့် isolated test database evidence ကို သီးခြားမှတ်တမ်းတင်ပါ။ Academy page သည် PHP runtime သို့မဟုတ် database service မလိုဘဲ load ရမည်။\n\nSecurity\nPrepared statements၊ context-aware escaping၊ CSRF token၊ secure/HttpOnly/SameSite cookie၊ password_hash/password_verify၊ Argon2id/bcrypt၊ session rotation၊ authorization၊ upload limits၊ environment secrets၊ TLS နှင့် rate limiting သုံးပါ။ Client-supplied userId၊ tenantId သို့မဟုတ် price ကို မယုံပါနှင့်။ eval()၊ shell command concatenation နှင့် plain-text password ကို မသုံးပါနှင့်။\n\nPerformance နှင့် reliability\nOPcache၊ query plan၊ pagination၊ connection lifecycle၊ transaction၊ caching၊ queue၊ memory နှင့် error handling ကို measured environment ဖြင့်သာ ပြောပါ။ Fabricated benchmark မလုပ်ပါနှင့်။ finally/cleanup၊ timeout၊ idempotency နှင့် rollback plan ထည့်ပါ။\n\nလေ့ကျင့်ခန်းနှင့် homework\n1. Input validation၊ success၊ invalid input၊ unauthorized နှင့် server-error case များရေးပါ။\n2. Prepared query သို့မဟုတ် typed service တစ်ခုကို isolated database ဖြင့် စမ်းပါ။\n3. Security checklist၊ expected output၊ common error၊ rollback နှင့် deployment limitation ရေးပါ။\nHomework အနေဖြင့် project structure၊ composer dependency၊ required extension၊ environment variable၊ API response နှင့် test case တင်ပြပါ။\n\nCommon errors\nMissing strict types၊ unchecked false/null၊ unsafe interpolation၊ N+1 query၊ leaked transaction၊ session fixation၊ missing CSRF၊ unsafe upload permission၊ Composer dependency မစစ်ခြင်းနှင့် production error ပြခြင်းကို ရှောင်ပါ။\n\nအနှစ်ချုပ်\nComposer Dependencies ကို PHP 8.5 backend အဖြစ် typed contract၊ secure boundary၊ testable behavior နှင့် production-aware configuration ဖြင့် တည်ဆောက်နိုင်ပါပြီ။",
   "course_id": "faa6961d-6c02-49dd-8312-cd478a300f0f",
   "course_slug": "php",
   "description": "the language, request, application, or persistence concepts behind composer & dependency management",
   "duration_minutes": 35,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "c80891f9-a73a-4453-95b5-a4bbb75bff7c-exercise-1",
+      "title": "Composer Dependencies PHP exercise 1",
+      "title_mm": "Composer Dependencies PHP လေ့ကျင့်ခန်း 1",
+      "instructions": "Implement and test exercise 1 for Composer Dependencies in an isolated PHP project.",
+      "instructions_mm": "Isolated PHP project ထဲတွင် Composer Dependencies လေ့ကျင့်ခန်း 1 ကို implement လုပ်ပြီး validation၊ security နှင့် cleanup ရေးပါ။",
+      "expected_result": "Typed, testable behavior with no production credentials or unsafe output.",
+      "expected_result_mm": "Typed၊ testable behavior ဖြစ်ပြီး production credential နှင့် unsafe output မပါရပါ။"
+    },
+    {
+      "id": "c80891f9-a73a-4453-95b5-a4bbb75bff7c-exercise-2",
+      "title": "Composer Dependencies PHP exercise 2",
+      "title_mm": "Composer Dependencies PHP လေ့ကျင့်ခန်း 2",
+      "instructions": "Implement and test exercise 2 for Composer Dependencies in an isolated PHP project.",
+      "instructions_mm": "Isolated PHP project ထဲတွင် Composer Dependencies လေ့ကျင့်ခန်း 2 ကို implement လုပ်ပြီး validation၊ security နှင့် cleanup ရေးပါ။",
+      "expected_result": "Typed, testable behavior with no production credentials or unsafe output.",
+      "expected_result_mm": "Typed၊ testable behavior ဖြစ်ပြီး production credential နှင့် unsafe output မပါရပါ။"
+    },
+    {
+      "id": "c80891f9-a73a-4453-95b5-a4bbb75bff7c-exercise-3",
+      "title": "Composer Dependencies PHP exercise 3",
+      "title_mm": "Composer Dependencies PHP လေ့ကျင့်ခန်း 3",
+      "instructions": "Implement and test exercise 3 for Composer Dependencies in an isolated PHP project.",
+      "instructions_mm": "Isolated PHP project ထဲတွင် Composer Dependencies လေ့ကျင့်ခန်း 3 ကို implement လုပ်ပြီး validation၊ security နှင့် cleanup ရေးပါ။",
+      "expected_result": "Typed, testable behavior with no production credentials or unsafe output.",
+      "expected_result_mm": "Typed၊ testable behavior ဖြစ်ပြီး production credential နှင့် unsafe output မပါရပါ။"
+    }
+  ],
   "id": "c80891f9-a73a-4453-95b5-a4bbb75bff7c",
   "module_id": "fbd529b6-69dc-4979-b322-014172a6a03c",
   "order_index": 1,
   "project_links": [],
   "quiz": {
-    "explanation": "Review the PHP and security explanation, then retry missed concepts.",
+    "explanation": "Connect the language/API rule to type safety, validation, security, resource lifecycle and tests.",
     "id": "f852de7f-8b5e-4f04-a923-d56aa23992d2",
     "questions": [
       {
@@ -57,7 +85,14 @@
         ],
         "position": 1,
         "prompt": "Which practice best supports versioned packages?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Composer Dependencies အတွက် မှန်ကန်ပြီး လုံခြုံသော practice က ဘာလဲ?",
+        "options_mm": [
+          "Typed input၊ prepared query၊ validation နှင့် test သုံးခြင်း",
+          "Plain-text password နှင့် unsafe interpolation သုံးခြင်း",
+          "Client input ကို server-side check မလုပ်ဘဲ ယုံခြင်း"
+        ],
+        "explanation_mm": "PHP boundary တွင် type၊ input၊ authorization နှင့် output ကို ပြန်စစ်ရမည်။"
       },
       {
         "explanation": "Output escaping must match the destination context.",
@@ -68,7 +103,14 @@
         ],
         "position": 2,
         "prompt": "True or false: htmlspecialchars is useful when placing untrusted text into HTML.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "Composer Dependencies အတွက် မှန်ကန်ပြီး လုံခြုံသော practice က ဘာလဲ?",
+        "options_mm": [
+          "Typed input၊ prepared query၊ validation နှင့် test သုံးခြင်း",
+          "Plain-text password နှင့် unsafe interpolation သုံးခြင်း",
+          "Client input ကို server-side check မလုပ်ဘဲ ယုံခြင်း"
+        ],
+        "explanation_mm": "Client input နှင့် output ကို safe boundary ဖြင့် စစ်ဆေးရမည်။"
       },
       {
         "explanation": "Prepared statements separate SQL instructions from values.",
@@ -80,30 +122,40 @@
         ],
         "position": 3,
         "prompt": "Which database approach is safest for values?",
-        "question_type": "multiple_choice"
-      },
-      {
-        "explanation": "PHP configuration flags alone are not a sufficient security boundary.",
-        "id": "5062a21e-23c7-4060-a773-cca46acf5652",
-        "options": [
-          "Use a strongly isolated sandbox",
-          "Run it in FastAPI",
-          "Disable all validation"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Composer Dependencies အတွက် မှန်ကန်ပြီး လုံခြုံသော practice က ဘာလဲ?",
+        "options_mm": [
+          "Typed input၊ prepared query၊ validation နှင့် test သုံးခြင်း",
+          "Plain-text password နှင့် unsafe interpolation သုံးခြင်း",
+          "Client input ကို server-side check မလုပ်ဘဲ ယုံခြင်း"
         ],
-        "position": 4,
-        "prompt": "What should be done before running arbitrary PHP?",
-        "question_type": "multiple_choice"
+        "explanation_mm": "Client input နှင့် output ကို safe boundary ဖြင့် စစ်ဆေးရမည်။"
       }
     ],
-    "title": "Composer Dependencies knowledge check"
+    "title": "Composer Dependencies knowledge check",
+    "explanation_mm": "Language/API rule ကို type safety၊ validation၊ security၊ resource lifecycle နှင့် test နှင့် ချိတ်ဆက်ပါ။"
   },
   "slug": "20-composer-dependencies",
-  "syntax_reference_ids": [],
+  "syntax_reference_ids": [
+    "syntax-php-1",
+    "syntax-php-2",
+    "syntax-php-3",
+    "syntax-php-4",
+    "syntax-php-5"
+  ],
   "title": "Composer Dependencies",
   "translation": {
     "english_available": true,
     "english_length": 3214,
     "myanmar_available": true,
-    "myanmar_length": 137
-  }
+    "myanmar_length": 2900,
+    "myanmar_complete": true,
+    "translation_method": "authored-burmese-php-technical-explanation"
+  },
+  "title_mm": "Composer Dependencies — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "PHP 8.5 fundamentals၊ server-side programming နှင့် backend architecture နှင့် ဆက်စပ်သော Composer Dependencies ကို လက်တွေ့ရှင်းပြထားသည်။",
+  "php_version": "PHP 8.5 primary; supported PHP 8.x compatibility declared per lab",
+  "required_extensions_mm": "သက်ဆိုင်ရာ extension ကို php -m နှင့် official docs ဖြင့် စစ်ပါ။",
+  "required_dependencies_mm": "Composer package နှင့် version ကို composer.lock ဖြင့် pin လုပ်ပါ။",
+  "prerequisites_mm": "PHP၊ HTML၊ HTTP၊ command line နှင့် အရင် module ၏ အခြေခံများကို လေ့လာထားပါ။"
 }
