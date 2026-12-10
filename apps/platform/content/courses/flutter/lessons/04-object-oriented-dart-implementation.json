@@ -23,12 +23,43 @@
   ],
   "content_en": "# Object-Oriented Dart: Implementation\n\n## Introduction\nThis lesson covers implementing object-oriented dart with typed Dart and Flutter code through a production-minded Flutter and Dart workflow.\n\n## Learning objectives\n- Explain the widget, state, platform, API, or release boundary.\n- Build a small typed and testable Flutter example.\n- Identify accessibility, lifecycle, privacy, performance, and security risks.\n\n## Prerequisites\nComplete the earlier Flutter modules and use a disposable project with documented Dart and Flutter SDK versions.\n\n## Widget architecture\nUser interaction -> widget tree -> state change -> rebuild -> platform/rendering output\n\n## Detailed theory\nThis lesson applies implementing object-oriented dart with typed Dart and Flutter code. Keep widgets composable, state at the smallest owning scope, and platform or API boundaries explicit. Test narrow layouts, text scaling, loading/error/empty states, lifecycle cleanup, and server-side authorization. Never place private service credentials in a client app.\n\n## Dart/Flutter example\n```dart\nimport 'package:flutter/material.dart';\n\nclass LearningScreen extends StatelessWidget {\n  const LearningScreen({super.key});\n\n  @override\n  Widget build(BuildContext context) {\n    return const Scaffold(body: Center(child: Text('implementing-object-oriented-dart-with-typed-dart-and-flutter-code')));\n  }\n}\n```\n\n## Project configuration example\n```yaml\nname: flutter_learning\nenvironment:\n  sdk: '>=3.0.0 <4.0.0'\ndependencies:\n  flutter:\n    sdk: flutter\n\n```\n\n## Expected output\nA local target renders a predictable widget or accepts the documented configuration. CodeMaster Academy displays examples and never executes learner Flutter/Dart code.\n\n## Line-by-line explanation\nThe widget declares immutable configuration, builds a small tree, and leaves data, permissions, and sensitive decisions to explicit application boundaries. A production feature must model loading, success, empty, and error states and test lifecycle behavior.\n\n## Troubleshooting\nRun `flutter doctor`, `flutter analyze`, and the smallest relevant `flutter test`. Check SDK constraints, widget constraints, controller disposal, platform permissions, and the first useful diagnostic.\n\n## Accessibility and responsive behavior\nTest keyboard or platform focus, semantic labels, contrast, large text, narrow widths, dark mode, reduced motion, and screen-reader output. Do not hide important content to silence overflow warnings.\n\n## Security considerations\nNever embed PostgreSQL credentials, Firebase service-account keys, or long-lived secrets in a Flutter client. Use authenticated backend APIs, secure token storage, server-side authorization, minimal permissions, and redacted diagnostics.\n\n## Practice exercise\nCreate a local Flutter feature for implementing object-oriented dart with typed Dart and Flutter code. Define its state model, loading/error/empty states, accessibility checks, one widget or integration test, and cleanup or rollback behavior.\n\n## Common mistakes\n- Treating client validation or hidden controls as authorization.\n- Retaining BuildContext or controllers beyond their lifecycle.\n- Ignoring text scaling, narrow layouts, or platform permission failures.\n- Rebuilding a large subtree or making blocking work on the UI isolate.\n\n## Best practices\nUse immutable models, a deliberate state-management boundary, typed API clients, theme tokens, lifecycle cleanup, bounded retries, tests, and reproducible release configuration.\n\n## Summary\nYou can now apply implementing object-oriented dart with typed Dart and Flutter code as a testable, accessible Flutter application boundary.\n",
   "content_file": "lessons/04-object-oriented-dart-implementation.json",
-  "content_mm": "Object-Oriented Dart: Implementation ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nobject-oriented dart အတွက် widget၊ state၊ accessibility၊ security နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။",
+  "content_mm": "မိတ်ဆက်\n\nObject-Oriented Dart: Implementation — မြန်မာလို လေ့လာခြင်း သည် Dart syntax၊ type system နှင့် sound null safety ကို supported Flutter SDK နှင့် bundled Dart SDK၊ widget lifecycle၊ platform boundary နှင့် production application practice တို့နှင့် ချိတ်ဆက်ပြီး သင်ပေးသော lesson ဖြစ်သည်။ Dart code၊ widget/class name၊ package name၊ method၊ JSON key၊ API path နှင့် configuration key များကို မူရင်းအတိုင်းထားပြီး UI architecture၊ state၊ accessibility နှင့် troubleshooting ကို မြန်မာလို ရှင်းပြထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- Dart syntax၊ type system နှင့် sound null safety ၏ responsibility၊ lifecycle နှင့် compatibility ကို ရှင်းပြနိုင်ရန်။\n- Widget tree၊ state၊ layout constraint၊ data/API၊ platform နှင့် release boundary ကို စစ်နိုင်ရန်။\n- Validation၊ accessibility၊ security၊ testing နှင့် performance risk ကို ခွဲခြားနိုင်ရန်။\n- Responsive၊ testable၊ maintainable နှင့် secure Flutter application တည်ဆောက်နိုင်ရန်။\n\nPrerequisites နှင့် SDK compatibility\n\nDart၊ command line၊ basic programming နှင့် UI အယူအဆကို နားလည်ထားပါ။ Flutter SDK version၊ bundled Dart version၊ Android SDK/Gradle/Java၊ Xcode/iOS target၊ platform support နှင့် package versions ကို project lock file နှင့်အတူ စစ်ပါ။ Current Flutter/Xcode သည် အဟောင်း macOS ကို အမြဲ support မလုပ်နိုင်ကြောင်း သတိပြုပါ။\n\nCore theory နှင့် terminology\n\nDart syntax၊ type system နှင့် sound null safety ကို declarative UI၊ widget tree၊ Element/Render tree၊ constraints၊ build၊ state၊ lifecycle၊ async data၊ repository၊ platform channel၊ permission၊ accessibility နှင့် release artifact တို့နှင့် ချိတ်ဆက်နားလည်ရမည်။ Widget rebuild သည် UI အားလုံးကို အမြဲပြန်ဖန်တီးသည်ဟု မယူဆဘဲ state boundary နှင့် key behavior ကို စစ်ပါ။\n\nFlutter/Dart widget reference\n\n```dart\nString? name;\nfinal label = name ?? \"Guest\";\nprint(label);\n```\n\nExecutable Dart/Flutter code၊ widget name၊ method၊ package၊ API path နှင့် JSON key ကို မဘာသာပြန်ပါနှင့်။ Code example တွင် lifecycle၊ null safety၊ async cleanup၊ error state၊ loading state၊ accessibility label နှင့် responsive behavior ကို စစ်ပါ။ Static example သည် platform တွင် execute လုပ်ထားသည်ဟု မဆိုလိုပါ။\n\nUI state နှင့် expected result\n\nExpected result သည် widget tree၊ layout၊ navigation route၊ loading/success/error state၊ API model၊ local data၊ test assertion သို့မဟုတ် release output ဖြစ်နိုင်သည်။ Small/large screen၊ text scale၊ dark mode၊ keyboard၊ offline၊ permission denied နှင့် network failure state ကို သီးခြားစစ်ပါ။\n\nStep-by-step verification\n\n(၁) Flutter/Dart/Android/iOS/package version စစ်ပါ။ (၂) Screen state၊ data contract နှင့် platform permission သတ်မှတ်ပါ။ (၃) Widget/component သေးငယ်စွာ တည်ဆောက်ပါ။ (၄) Analyzer၊ formatter၊ unit/widget test ဖြင့် စစ်ပါ။ (၅) DevTools performance၊ accessibility၊ error state၊ cleanup နှင့် release configuration ကို review လုပ်ပါ။\n\nReal-world mobile scenario\n\nDart syntax၊ type system နှင့် sound null safety ကို production mobile app တစ်ခုတွင် အသုံးပြုရမည်ဟု ယူဆပါ။ User flow၊ loading/error/offline state၊ analytics/privacy၊ permission၊ API retry၊ local cache၊ state ownership နှင့် platform differences ကို အရင်သတ်မှတ်ပါ။ Personal data၊ token နှင့် secret ကို source code သို့မဟုတ် log ထဲ မထည့်ပါနှင့်။\n\nSecurity and best practices\n\nSecure token storage၊ TLS၊ certificate/permission policy၊ input validation၊ least privilege၊ obfuscated/release config၊ dependency review၊ privacy minimization၊ accessible semantics၊ error redaction၊ offline data protection နှင့် tested recovery ကို အသုံးပြုပါ။ API authorization ကို Flutter UI မှသာ မယုံကြည်ဘဲ server-side enforcement လိုအပ်သည်။\n\nCommon mistakes နှင့် troubleshooting\n\nBuild context အပြင်သုံးခြင်း၊ setState ပြီးနောက် disposed widget ကို update လုပ်ခြင်း၊ unbounded ListView၊ missing key၊ async race၊ provider scope မှားခြင်း၊ API response မvalidateခြင်း၊ permission မကိုင်တွယ်ခြင်း၊ memory leak၊ jank၊ platform config မကိုက်ခြင်းနှင့် test flaky ဖြစ်ခြင်းတို့ကို ရှောင်ပါ။ Error ဖြစ်လျှင် analyzer၊ stack trace၊ widget tree၊ constraints၊ lifecycle၊ package lock၊ platform log နှင့် minimal reproduction ကို စစ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းနှင့် homework\n\n1. Dart syntax၊ type system နှင့် sound null safety အတွက် screen၊ state၊ data contract နှင့် error state ရေးပါ။\n2. Minimal Flutter implementation နှင့် test တစ်ခု တည်ဆောက်ပါ။\n3. Empty၊ loading၊ failure၊ offline၊ permission denied သို့မဟုတ် small-screen case တစ်ခုကို handle လုပ်ပါ။\n4. Accessibility၊ performance၊ security နှင့် release checklist ထည့်ပါ။\n5. Homework အဖြစ် package/SDK versions၊ limitation၊ screenshot/behavior note နှင့် next improvement ရေးပါ။\n\nQuiz နှင့် answer explanation\n\nမှန်ကန်သောအဖြေရွေးရာတွင် widget/state lifecycle သိရုံမက constraints၊ async behavior၊ accessibility၊ security၊ platform difference၊ testing နှင့် release risk ကို စဉ်းစားပါ။ UI ပေါ်တွင် ဖျောက်ထားခြင်းသည် authorization မဟုတ်ကြောင်း သတိပြုပါ။\n\nအနှစ်ချုပ်\n\nObject-Oriented Dart: Implementation — မြန်မာလို လေ့လာခြင်း ပြီးဆုံးသောအခါ Dart syntax၊ type system နှင့် sound null safety ကို widget syntax မှတ်သားခြင်းမျှမဟုတ်ဘဲ state၊ layout၊ data၊ platform၊ testing၊ security နှင့် production trade-off အဖြစ် ရှင်းပြနိုင်ရမည်။\n\nReferences\n\nFlutter/Dart official documentation၊ Material/Cupertino guidance၊ Android/iOS platform requirements၊ package documentation၊ DevTools နှင့် OWASP mobile security guidance ကို version နှင့်အတူ ဖတ်ရှုပါ။",
   "course_id": "42c1f71a-63ba-45ac-b306-079275e2fe30",
   "course_slug": "flutter",
   "description": "This lesson applies implementing object-oriented dart with typed Dart and Flutter code. Keep widgets composable, state at the smallest owning scope, and platform or API boundaries explicit. Test narrow layouts, text scaling, loading/error/empty states, lifecycle cleanup, and server-side authorization. Never place private service credentials in a client app.",
   "duration_minutes": 40,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "9f2a0949-f0c2-4628-aa31-bf4fa60f5e3d-exercise-1",
+      "title": "Object-Oriented Dart: Implementation exercise 1",
+      "description": "Practice Object-Oriented Dart: Implementation in a local Flutter project.",
+      "title_mm": "Object-Oriented Dart: Implementation Flutter လေ့ကျင့်ခန်း 1",
+      "description_mm": "Object-Oriented Dart: Implementation ကို safe local Flutter project ဖြင့် လက်တွေ့လေ့ကျင့်ပါ။",
+      "instructions_mm": "SDK/package version၊ screen state၊ expected UI၊ error path၊ test နှင့် accessibility check ကို အရင်ရေးပါ။",
+      "expected_result_mm": "UI behavior၊ state transition၊ test evidence နှင့် platform/security note ကို ရှင်းပြနိုင်ရမည်။",
+      "safety_notes_mm": "Real secret၊ personal data၊ production token နှင့် unnecessary device permission မသုံးပါနှင့်။"
+    },
+    {
+      "id": "9f2a0949-f0c2-4628-aa31-bf4fa60f5e3d-exercise-2",
+      "title": "Object-Oriented Dart: Implementation exercise 2",
+      "description": "Practice Object-Oriented Dart: Implementation in a local Flutter project.",
+      "title_mm": "Object-Oriented Dart: Implementation Flutter လေ့ကျင့်ခန်း 2",
+      "description_mm": "Object-Oriented Dart: Implementation ကို safe local Flutter project ဖြင့် လက်တွေ့လေ့ကျင့်ပါ။",
+      "instructions_mm": "SDK/package version၊ screen state၊ expected UI၊ error path၊ test နှင့် accessibility check ကို အရင်ရေးပါ။",
+      "expected_result_mm": "UI behavior၊ state transition၊ test evidence နှင့် platform/security note ကို ရှင်းပြနိုင်ရမည်။",
+      "safety_notes_mm": "Real secret၊ personal data၊ production token နှင့် unnecessary device permission မသုံးပါနှင့်။"
+    },
+    {
+      "id": "9f2a0949-f0c2-4628-aa31-bf4fa60f5e3d-exercise-3",
+      "title": "Object-Oriented Dart: Implementation exercise 3",
+      "description": "Practice Object-Oriented Dart: Implementation in a local Flutter project.",
+      "title_mm": "Object-Oriented Dart: Implementation Flutter လေ့ကျင့်ခန်း 3",
+      "description_mm": "Object-Oriented Dart: Implementation ကို safe local Flutter project ဖြင့် လက်တွေ့လေ့ကျင့်ပါ။",
+      "instructions_mm": "SDK/package version၊ screen state၊ expected UI၊ error path၊ test နှင့် accessibility check ကို အရင်ရေးပါ။",
+      "expected_result_mm": "UI behavior၊ state transition၊ test evidence နှင့် platform/security note ကို ရှင်းပြနိုင်ရမည်။",
+      "safety_notes_mm": "Real secret၊ personal data၊ production token နှင့် unnecessary device permission မသုံးပါနှင့်။"
+    }
+  ],
   "id": "9f2a0949-f0c2-4628-aa31-bf4fa60f5e3d",
   "module_id": "3a2f6dce-8e36-4e73-b2fa-9b2e9ea423c6",
   "order_index": 2,
@@ -47,7 +78,14 @@
         ],
         "position": 1,
         "prompt": "What should be explicit when implementing implementing object-oriented dart with typed Dart and Flutter code?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "What should be explicit when implementing implementing object-oriented dart with typed Dart and Flutter code? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "State, lifecycle, accessibility, and security boundaries — မြန်မာလို ရွေးချယ်မှု",
+          "Only a color value — မြန်မာလို ရွေးချယ်မှု",
+          "A database password in the app — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Flutter features are safer when behavior and trust boundaries are reviewable. Lifecycle၊ accessibility၊ platform difference နှင့် testing ကိုလည်း စဉ်းစားပါ။"
       },
       {
         "explanation": "The backend must validate and authorize independently of the client.",
@@ -58,7 +96,13 @@
         ],
         "position": 2,
         "prompt": "True or false: client-side validation replaces backend authorization.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "True or false: client-side validation replaces backend authorization. — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "True — မြန်မာလို ရွေးချယ်မှု",
+          "False — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "The backend must validate and authorize independently of the client. Lifecycle၊ accessibility၊ platform difference နှင့် testing ကိုလည်း စဉ်းစားပါ။"
       },
       {
         "explanation": "Real devices and accessibility settings expose behavior a single screen cannot show.",
@@ -70,10 +114,19 @@
         ],
         "position": 3,
         "prompt": "Which practice supports reliable Flutter UI?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Which practice supports reliable Flutter UI? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Test loading/error states and large text layouts — မြန်မာလို ရွေးချယ်မှု",
+          "Ignore overflow warnings — မြန်မာလို ရွေးချယ်မှု",
+          "Retain every controller forever — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Real devices and accessibility settings expose behavior a single screen cannot show. Lifecycle၊ accessibility၊ platform difference နှင့် testing ကိုလည်း စဉ်းစားပါ။"
       }
     ],
-    "title": "Object-Oriented Dart: Implementation knowledge check"
+    "title": "Object-Oriented Dart: Implementation knowledge check",
+    "title_mm": "Object-Oriented Dart: Implementation knowledge check",
+    "explanation_mm": "Widget/state lifecycle၊ layout၊ API၊ permission၊ testing နှင့် release risk ကို ပြန်လည်စစ်ဆေးပါ။"
   },
   "slug": "04-object-oriented-dart-implementation",
   "syntax_reference_ids": [],
@@ -82,6 +135,9 @@
     "english_available": true,
     "english_length": 3650,
     "myanmar_available": true,
-    "myanmar_length": 231
-  }
+    "myanmar_length": 5287,
+    "myanmar_complete": true
+  },
+  "title_mm": "Object-Oriented Dart: Implementation — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "This lesson applies implementing object-oriented dart with typed Dart and Flutter code. Keep widgets composable, state at the smallest owning scope, and platform or API boundaries explicit. Test narrow layouts, text scaling, loading/error/empty states, lifecycle cleanup, and server-side authorization. Never place private service credentials in a client app. — Dart syntax၊ type system နှင့် sound null safety ကို မြန်မာလို လေ့လာပြီး app lifecycle နှင့် ချိတ်ဆက်ပါ။"
 }

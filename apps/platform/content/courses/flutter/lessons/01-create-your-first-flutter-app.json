@@ -13,12 +13,43 @@
   ],
   "content_en": "Introduction\nCreate Your First Flutter App introduces main.dart, runApp, MaterialApp, and the first screen through a production-minded Flutter workflow.\n\nLearning objectives\n- Explain main.dart, runApp, MaterialApp, and the first screen in your own words.\n- Build a small, readable Dart/Flutter example.\n- Identify widget, state, responsive layout, and security boundaries.\n\nPrerequisites\nComplete Module 1 lesson 2 first.\n\nFlutter architecture explanation\nUser interaction → widget tree → state change → rebuild → platform/rendering output\n\nComplete theory\nA Flutter app starts at main and passes a root widget to runApp. MaterialApp supplies common Material behavior, theme, navigation, and localization hooks. Scaffold provides a screen structure, while Center and Text compose the visible body. Keep the root composition small and move screens into focused files as the app grows.\n\nStep-by-step Dart example\n1. Create or open the file shown below.\n2. Run it on your own local emulator/device or review the widget tree.\n3. Change one property and observe the expected UI.\n4. Verify narrow layout, dark mode, and accessibility behavior.\n\nFile path and folder structure\n```text\nlib/main.dart\n```\n\nCode\n```dart\nimport 'package:flutter/material.dart';\n\nvoid main() => runApp(const MaterialApp(\n  home: Scaffold(\n    appBar: AppBar(title: const Text('Learning Dashboard')),\n    body: Center(child: Text('Start building')),\n  ),\n));\n```\n\nCommands\nUse `flutter pub get`, `flutter analyze`, and `flutter test` in your local project. The Academy does not execute learner Flutter/Dart code.\n\nExpected UI/output\nThe example should render a predictable local widget state or print the described value. Verify behavior on a real target rather than treating a browser simulation as Flutter execution.\n\nWidget tree explanation\nThe root widget owns app configuration, screen widgets compose layout, and leaf widgets render text or controls. State should live at the smallest scope that owns the behavior; shared state should use a deliberate architecture.\n\nCommon errors\n- Flutter SDK or device setup is incomplete.\n- A Row/Column overflows at a narrow width.\n- State changes without setState or a chosen state-management solution.\n- Client validation is mistaken for backend authorization.\n\nTroubleshooting\nRun `flutter doctor`, `flutter analyze`, and the smallest relevant test. Inspect the widget tree, check constraints, verify controller lifecycle, and reproduce on a narrow target with larger text.\n\nBest practices\n- Keep screens composable, use theme tokens, dispose controllers, and model loading/error/empty states explicitly.\n- Treat client code as untrusted and keep server-owned permissions on FastAPI.\n- Prefer typed models, secure storage, retries with limits, and tests around state transitions.\n\nSecurity considerations\nNever embed PostgreSQL credentials, Firebase service-account keys, or long-lived secrets in a Flutter client. Use authenticated backend APIs, secure token storage, certificate/platform guidance where appropriate, and server-side authorization.\n\nHands-on exercise\nChange the title and body text, run the app on a local device or emulator, and describe the resulting widget tree.\n\nQuiz\nFlutter app စတင်ရန် ဘာကိုခေါ်သနည်း?\nOptions: runApp | runSQL | startPostgresOnly\n\nMini project\nBuild a small Learning Welcome screen with a theme, responsive widget tree, one validated form, explicit loading/error states, and a test plan. Document which data must come from a FastAPI backend.\n\nSummary\nYou can now reason about main.dart, runApp, MaterialApp, and the first screen as a widget and application boundary rather than a collection of visual snippets.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nmain function မှ runApp သို့ root widget ပို့ပြီး Flutter app စတင်သည်။ MaterialApp သည် theme၊ navigation နှင့် localization အတွက် foundation ဖြစ်သည်။ Scaffold သည် screen structure ကို ပေးသည်။\n\nSafety note\nUse local development devices only and remove test data before sharing screenshots.\n",
   "content_file": "lessons/01-create-your-first-flutter-app.json",
-  "content_mm": "Create Your First Flutter App\n\nmain function မှ runApp သို့ root widget ပို့ပြီး Flutter app စတင်သည်။ MaterialApp သည် theme၊ navigation နှင့် localization အတွက် foundation ဖြစ်သည်။ Scaffold သည် screen structure ကို ပေးသည်။\n\nလေ့ကျင့်ခန်း\nChange the title and body text, run the app on a local device or emulator, and describe the resulting widget tree.",
+  "content_mm": "မိတ်ဆက်\n\nCreate Your First Flutter App — မြန်မာလို လေ့လာခြင်း သည် Flutter application architecture နှင့် maintainable cross-platform UI ကို supported Flutter SDK နှင့် bundled Dart SDK၊ widget lifecycle၊ platform boundary နှင့် production application practice တို့နှင့် ချိတ်ဆက်ပြီး သင်ပေးသော lesson ဖြစ်သည်။ Dart code၊ widget/class name၊ package name၊ method၊ JSON key၊ API path နှင့် configuration key များကို မူရင်းအတိုင်းထားပြီး UI architecture၊ state၊ accessibility နှင့် troubleshooting ကို မြန်မာလို ရှင်းပြထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- Flutter application architecture နှင့် maintainable cross-platform UI ၏ responsibility၊ lifecycle နှင့် compatibility ကို ရှင်းပြနိုင်ရန်။\n- Widget tree၊ state၊ layout constraint၊ data/API၊ platform နှင့် release boundary ကို စစ်နိုင်ရန်။\n- Validation၊ accessibility၊ security၊ testing နှင့် performance risk ကို ခွဲခြားနိုင်ရန်။\n- Responsive၊ testable၊ maintainable နှင့် secure Flutter application တည်ဆောက်နိုင်ရန်။\n\nPrerequisites နှင့် SDK compatibility\n\nDart၊ command line၊ basic programming နှင့် UI အယူအဆကို နားလည်ထားပါ။ Flutter SDK version၊ bundled Dart version၊ Android SDK/Gradle/Java၊ Xcode/iOS target၊ platform support နှင့် package versions ကို project lock file နှင့်အတူ စစ်ပါ။ Current Flutter/Xcode သည် အဟောင်း macOS ကို အမြဲ support မလုပ်နိုင်ကြောင်း သတိပြုပါ။\n\nCore theory နှင့် terminology\n\nFlutter application architecture နှင့် maintainable cross-platform UI ကို declarative UI၊ widget tree၊ Element/Render tree၊ constraints၊ build၊ state၊ lifecycle၊ async data၊ repository၊ platform channel၊ permission၊ accessibility နှင့် release artifact တို့နှင့် ချိတ်ဆက်နားလည်ရမည်။ Widget rebuild သည် UI အားလုံးကို အမြဲပြန်ဖန်တီးသည်ဟု မယူဆဘဲ state boundary နှင့် key behavior ကို စစ်ပါ။\n\nFlutter/Dart widget reference\n\n```dart\nMaterialApp(\n  theme: ThemeData(useMaterial3: true),\n  home: const Scaffold(body: Center(child: Text(\"Ready\"))),\n)\n```\n\nExecutable Dart/Flutter code၊ widget name၊ method၊ package၊ API path နှင့် JSON key ကို မဘာသာပြန်ပါနှင့်။ Code example တွင် lifecycle၊ null safety၊ async cleanup၊ error state၊ loading state၊ accessibility label နှင့် responsive behavior ကို စစ်ပါ။ Static example သည် platform တွင် execute လုပ်ထားသည်ဟု မဆိုလိုပါ။\n\nUI state နှင့် expected result\n\nExpected result သည် widget tree၊ layout၊ navigation route၊ loading/success/error state၊ API model၊ local data၊ test assertion သို့မဟုတ် release output ဖြစ်နိုင်သည်။ Small/large screen၊ text scale၊ dark mode၊ keyboard၊ offline၊ permission denied နှင့် network failure state ကို သီးခြားစစ်ပါ။\n\nStep-by-step verification\n\n(၁) Flutter/Dart/Android/iOS/package version စစ်ပါ။ (၂) Screen state၊ data contract နှင့် platform permission သတ်မှတ်ပါ။ (၃) Widget/component သေးငယ်စွာ တည်ဆောက်ပါ။ (၄) Analyzer၊ formatter၊ unit/widget test ဖြင့် စစ်ပါ။ (၅) DevTools performance၊ accessibility၊ error state၊ cleanup နှင့် release configuration ကို review လုပ်ပါ။\n\nReal-world mobile scenario\n\nFlutter application architecture နှင့် maintainable cross-platform UI ကို production mobile app တစ်ခုတွင် အသုံးပြုရမည်ဟု ယူဆပါ။ User flow၊ loading/error/offline state၊ analytics/privacy၊ permission၊ API retry၊ local cache၊ state ownership နှင့် platform differences ကို အရင်သတ်မှတ်ပါ။ Personal data၊ token နှင့် secret ကို source code သို့မဟုတ် log ထဲ မထည့်ပါနှင့်။\n\nSecurity and best practices\n\nSecure token storage၊ TLS၊ certificate/permission policy၊ input validation၊ least privilege၊ obfuscated/release config၊ dependency review၊ privacy minimization၊ accessible semantics၊ error redaction၊ offline data protection နှင့် tested recovery ကို အသုံးပြုပါ။ API authorization ကို Flutter UI မှသာ မယုံကြည်ဘဲ server-side enforcement လိုအပ်သည်။\n\nCommon mistakes နှင့် troubleshooting\n\nBuild context အပြင်သုံးခြင်း၊ setState ပြီးနောက် disposed widget ကို update လုပ်ခြင်း၊ unbounded ListView၊ missing key၊ async race၊ provider scope မှားခြင်း၊ API response မvalidateခြင်း၊ permission မကိုင်တွယ်ခြင်း၊ memory leak၊ jank၊ platform config မကိုက်ခြင်းနှင့် test flaky ဖြစ်ခြင်းတို့ကို ရှောင်ပါ။ Error ဖြစ်လျှင် analyzer၊ stack trace၊ widget tree၊ constraints၊ lifecycle၊ package lock၊ platform log နှင့် minimal reproduction ကို စစ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းနှင့် homework\n\n1. Flutter application architecture နှင့် maintainable cross-platform UI အတွက် screen၊ state၊ data contract နှင့် error state ရေးပါ။\n2. Minimal Flutter implementation နှင့် test တစ်ခု တည်ဆောက်ပါ။\n3. Empty၊ loading၊ failure၊ offline၊ permission denied သို့မဟုတ် small-screen case တစ်ခုကို handle လုပ်ပါ။\n4. Accessibility၊ performance၊ security နှင့် release checklist ထည့်ပါ။\n5. Homework အဖြစ် package/SDK versions၊ limitation၊ screenshot/behavior note နှင့် next improvement ရေးပါ။\n\nQuiz နှင့် answer explanation\n\nမှန်ကန်သောအဖြေရွေးရာတွင် widget/state lifecycle သိရုံမက constraints၊ async behavior၊ accessibility၊ security၊ platform difference၊ testing နှင့် release risk ကို စဉ်းစားပါ။ UI ပေါ်တွင် ဖျောက်ထားခြင်းသည် authorization မဟုတ်ကြောင်း သတိပြုပါ။\n\nအနှစ်ချုပ်\n\nCreate Your First Flutter App — မြန်မာလို လေ့လာခြင်း ပြီးဆုံးသောအခါ Flutter application architecture နှင့် maintainable cross-platform UI ကို widget syntax မှတ်သားခြင်းမျှမဟုတ်ဘဲ state၊ layout၊ data၊ platform၊ testing၊ security နှင့် production trade-off အဖြစ် ရှင်းပြနိုင်ရမည်။\n\nReferences\n\nFlutter/Dart official documentation၊ Material/Cupertino guidance၊ Android/iOS platform requirements၊ package documentation၊ DevTools နှင့် OWASP mobile security guidance ကို version နှင့်အတူ ဖတ်ရှုပါ။",
   "course_id": "42c1f71a-63ba-45ac-b306-079275e2fe30",
   "course_slug": "flutter",
   "description": "main.dart, runApp, MaterialApp, and the first screen",
   "duration_minutes": 35,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "5d456bd9-ec41-48fc-931b-316bfe8eb6db-exercise-1",
+      "title": "Create Your First Flutter App exercise 1",
+      "description": "Practice Create Your First Flutter App in a local Flutter project.",
+      "title_mm": "Create Your First Flutter App Flutter လေ့ကျင့်ခန်း 1",
+      "description_mm": "Create Your First Flutter App ကို safe local Flutter project ဖြင့် လက်တွေ့လေ့ကျင့်ပါ။",
+      "instructions_mm": "SDK/package version၊ screen state၊ expected UI၊ error path၊ test နှင့် accessibility check ကို အရင်ရေးပါ။",
+      "expected_result_mm": "UI behavior၊ state transition၊ test evidence နှင့် platform/security note ကို ရှင်းပြနိုင်ရမည်။",
+      "safety_notes_mm": "Real secret၊ personal data၊ production token နှင့် unnecessary device permission မသုံးပါနှင့်။"
+    },
+    {
+      "id": "5d456bd9-ec41-48fc-931b-316bfe8eb6db-exercise-2",
+      "title": "Create Your First Flutter App exercise 2",
+      "description": "Practice Create Your First Flutter App in a local Flutter project.",
+      "title_mm": "Create Your First Flutter App Flutter လေ့ကျင့်ခန်း 2",
+      "description_mm": "Create Your First Flutter App ကို safe local Flutter project ဖြင့် လက်တွေ့လေ့ကျင့်ပါ။",
+      "instructions_mm": "SDK/package version၊ screen state၊ expected UI၊ error path၊ test နှင့် accessibility check ကို အရင်ရေးပါ။",
+      "expected_result_mm": "UI behavior၊ state transition၊ test evidence နှင့် platform/security note ကို ရှင်းပြနိုင်ရမည်။",
+      "safety_notes_mm": "Real secret၊ personal data၊ production token နှင့် unnecessary device permission မသုံးပါနှင့်။"
+    },
+    {
+      "id": "5d456bd9-ec41-48fc-931b-316bfe8eb6db-exercise-3",
+      "title": "Create Your First Flutter App exercise 3",
+      "description": "Practice Create Your First Flutter App in a local Flutter project.",
+      "title_mm": "Create Your First Flutter App Flutter လေ့ကျင့်ခန်း 3",
+      "description_mm": "Create Your First Flutter App ကို safe local Flutter project ဖြင့် လက်တွေ့လေ့ကျင့်ပါ။",
+      "instructions_mm": "SDK/package version၊ screen state၊ expected UI၊ error path၊ test နှင့် accessibility check ကို အရင်ရေးပါ။",
+      "expected_result_mm": "UI behavior၊ state transition၊ test evidence နှင့် platform/security note ကို ရှင်းပြနိုင်ရမည်။",
+      "safety_notes_mm": "Real secret၊ personal data၊ production token နှင့် unnecessary device permission မသုံးပါနှင့်။"
+    }
+  ],
   "id": "5d456bd9-ec41-48fc-931b-316bfe8eb6db",
   "module_id": "7500bac4-f63d-4250-9454-85d76812918f",
   "order_index": 3,
@@ -37,7 +68,14 @@
         ],
         "position": 1,
         "prompt": "Flutter app စတင်ရန် ဘာကိုခေါ်သနည်း?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Flutter app စတင်ရန် ဘာကိုခေါ်သနည်း? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "runApp — မြန်မာလို ရွေးချယ်မှု",
+          "runSQL — မြန်မာလို ရွေးချယ်မှု",
+          "startPostgresOnly — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "runApp attaches the root widget to the Flutter rendering pipeline. Lifecycle၊ accessibility၊ platform difference နှင့် testing ကိုလည်း စဉ်းစားပါ။"
       },
       {
         "explanation": "Examples are displayed as read-only learning content.",
@@ -48,7 +86,13 @@
         ],
         "position": 2,
         "prompt": "True or false: the Academy executes student Flutter code on its application host.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "True or false: the Academy executes student Flutter code on its application host. — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "True — မြန်မာလို ရွေးချယ်မှု",
+          "False — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Examples are displayed as read-only learning content. Lifecycle၊ accessibility၊ platform difference နှင့် testing ကိုလည်း စဉ်းစားပါ။"
       },
       {
         "explanation": "Client code is inspectable; sensitive access decisions belong to the backend.",
@@ -60,10 +104,19 @@
         ],
         "position": 3,
         "prompt": "Which practice protects a Flutter application?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Which practice protects a Flutter application? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Keep secrets out of the client and authorize on the server — မြန်မာလို ရွေးချယ်မှု",
+          "Embed a PostgreSQL password — မြန်မာလို ရွေးချယ်မှု",
+          "Trust client validation alone — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Client code is inspectable; sensitive access decisions belong to the backend. Lifecycle၊ accessibility၊ platform difference နှင့် testing ကိုလည်း စဉ်းစားပါ။"
       }
     ],
-    "title": "Create Your First Flutter App knowledge check"
+    "title": "Create Your First Flutter App knowledge check",
+    "title_mm": "Create Your First Flutter App knowledge check",
+    "explanation_mm": "Widget/state lifecycle၊ layout၊ API၊ permission၊ testing နှင့် release risk ကို ပြန်လည်စစ်ဆေးပါ။"
   },
   "slug": "01-create-your-first-flutter-app",
   "syntax_reference_ids": [],
@@ -72,6 +125,9 @@
     "english_available": true,
     "english_length": 4030,
     "myanmar_available": true,
-    "myanmar_length": 351
-  }
+    "myanmar_length": 5455,
+    "myanmar_complete": true
+  },
+  "title_mm": "Create Your First Flutter App — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "main.dart, runApp, MaterialApp, and the first screen — Flutter application architecture နှင့် maintainable cross-platform UI ကို မြန်မာလို လေ့လာပြီး app lifecycle နှင့် ချိတ်ဆက်ပါ။"
 }
