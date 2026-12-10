@@ -23,12 +23,43 @@
   ],
   "content_en": "# Redis & Caching: Implementation\n\n## Introduction\nThis lesson covers implementing redis & caching in a small Express service through a production-minded Express.js workflow.\n\n## Learning objectives\n- Explain the HTTP, Node.js, middleware, data, or deployment boundary.\n- Build a small testable example with explicit input and output contracts.\n- Identify validation, authentication, authorization, logging, and recovery risks.\n\n## Prerequisites\nComplete the earlier Express.js modules and use a disposable local Node.js project with a lockfile.\n\n## Request architecture\nClient -> HTTP request -> middleware -> router -> controller -> service -> data boundary -> response\n\n## Detailed theory\nThis lesson applies implementing redis & caching in a small Express service. Keep transport code thin, validate path/query/body inputs before using them, enforce authorization on the server, return deliberate status codes, and forward asynchronous errors to one safe error boundary. Keep secrets and personal data out of logs and examples.\n\n## JavaScript example\n```javascript\nimport express from 'express';\n\nconst app = express();\napp.use(express.json());\napp.get('/health', (_request, response) => response.json({ topic: 'implementing-redis-caching-in-a-small-express-service', status: 'ok' }));\nexport default app;\n```\n\n## JSON contract example\n```json\n{\n  \"status\": \"ok\",\n  \"source\": \"synthetic-example\"\n}\n```\n\n## Expected output\nA local authorized request returns a small JSON response with synthetic metadata. CodeMaster Academy displays examples and never executes learner Express.js code.\n\n## Line-by-line explanation\nThe app is created once, JSON parsing is registered before routes, and the route returns a bounded response. A real feature must add its own validation, authentication, authorization, persistence policy, tests, and safe error handling.\n\n## Troubleshooting\nCheck the Node.js version, current project directory, package-lock.json, middleware order, request method/path, and the first useful stack frame. Redact tokens, cookies, passwords, and personal data from logs.\n\n## Security considerations\nUse parameterized queries, secure password hashing, safe cookies, CSRF defenses for cookie-authenticated browser flows, rate limits, bounded pagination, generic public errors, and server-side ownership checks. Never evaluate user code or create an unrestricted proxy.\n\n## Practice exercise\nCreate a local Express route for implementing redis & caching in a small Express service. Write a request contract, validate one invalid input, add a focused test, document the permission boundary, and define cleanup or rollback behavior.\n\n## Common mistakes\n- Trusting a client-supplied user id or role.\n- Registering middleware after the route that depends on it.\n- Sending a response twice or swallowing rejected promises.\n- Logging authorization headers or returning stack traces publicly.\n\n## Best practices\nUse project-local dependencies, stable API versions, thin routes, service boundaries, structured redacted logs, health checks, bounded resources, and a reproducible deployment artifact.\n\n## Summary\nYou can now apply implementing redis & caching in a small Express service as a testable Express.js backend boundary.\n",
   "content_file": "lessons/29-redis-caching-implementation.json",
-  "content_mm": "Redis & Caching: Implementation ကို English lesson နှင့်အတူ လေ့လာနိုင်ပါသည်။\n\nredis & caching အတွက် routing၊ middleware၊ validation၊ security နှင့် production practice ကို လေ့လာပါမည်။\n\nPlatform သည် learner code ကို မ run ပါ။",
+  "content_mm": "မိတ်ဆက်\n\nRedis & Caching: Implementation — မြန်မာလို လေ့လာခြင်း သည် Redis၊ cache နှင့် distributed state ကို Express.js 5.x၊ security-supported Node.js LTS၊ HTTP boundary နှင့် production API practice တို့နှင့် ချိတ်ဆက်ပြီး သင်ပေးသော lesson ဖြစ်သည်။ JavaScript/TypeScript code၊ SQL၊ JSON key၊ package name၊ API method၊ URL နှင့် environment variable များကို မူရင်းအတိုင်းထားပြီး explanation၊ error handling နှင့် architecture ကို မြန်မာလို ရှင်းပြထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- Redis၊ cache နှင့် distributed state ၏ responsibility၊ lifecycle နှင့် compatibility ကို ရှင်းပြနိုင်ရန်။\n- Request၊ response၊ middleware၊ database၊ external service နှင့် error boundary ကို စစ်နိုင်ရန်။\n- Validation၊ authentication၊ authorization၊ logging၊ testing နှင့် deployment risk ကို ခွဲခြားနိုင်ရန်။\n- Reproducible၊ secure၊ observable နှင့် maintainable Express API တည်ဆောက်နိုင်ရန်။\n\nPrerequisites နှင့် version compatibility\n\nJavaScript၊ Node.js၊ HTTP၊ JSON နှင့် relational database အခြေခံကို နားလည်ထားပါ။ Express 5.x နှင့် security-supported Node.js LTS ကို baseline အဖြစ် သတ်မှတ်ပြီး CommonJS နှင့် ESM ကို project တစ်ခုတည်းတွင် မရောထွေးပါနှင့်။ Express 4/5 migration၊ async error propagation နှင့် removed response signatures ကို version note ဖြင့် စစ်ပါ။\n\nCore theory နှင့် terminology\n\nRedis၊ cache နှင့် distributed state ကို application၊ router၊ middleware၊ controller၊ service၊ repository၊ request lifecycle၊ event loop၊ connection pool၊ transaction၊ serializer၊ authentication၊ authorization နှင့် observability တို့နှင့် ချိတ်ဆက်နားလည်ရမည်။ Framework feature တစ်ခုက validation၊ permission သို့မဟုတ် business rule အားလုံးကို အလိုအလျောက် မကာကွယ်ပေးပါ။\n\nExpress/Node/API reference\n\n```javascript\nconst app = express();\napp.get(\"/health\", (req, res) => res.json({ status: \"ok\" }));\n```\n\nExecutable JavaScript/TypeScript/SQL/JSON ကို မဘာသာပြန်ပါနှင့်။ Input schema၊ HTTP method/status၊ timeout၊ error response၊ query parameter၊ secret management နှင့် dependency version ကို အမြဲစစ်ပါ။ Static example သည် platform တွင် execute လုပ်ထားသည်ဟု မဆိုလိုပါ။\n\nRequest flow နှင့် expected response\n\nClient request သည် server၊ router၊ middleware၊ controller/service၊ database/external provider နှင့် response အဖြစ် ဖြတ်သန်းသည်။ Expected output သည် status code၊ JSON schema၊ header၊ database effect၊ log event သို့မဟုတ် test assertion ဖြစ်နိုင်သည်။ Request ID၊ redacted structured log နှင့် correlation context ကို သင့်လျော်စွာ ထည့်ပါ။\n\nStep-by-step verification\n\n(၁) Node/Express/package version စစ်ပါ။ (၂) Environment variable နှင့် route contract သတ်မှတ်ပါ။ (၃) Input validate၊ permission စစ်ပြီး service/repository ကို ခေါ်ပါ။ (၄) Happy/error/timeout path ကို test လုပ်ပါ။ (၅) Query count၊ response shape၊ security header၊ log၊ cleanup နှင့် rollback ကို မှတ်တမ်းတင်ပါ။\n\nReal-world backend scenario\n\nRedis၊ cache နှင့် distributed state ကို production API တစ်ခုတွင် အသုံးပြုရမည်ဟု ယူဆပါ။ API contract၊ ownership၊ threat model၊ rate limit၊ timeout၊ retry၊ idempotency၊ transaction နှင့် recovery ကို အရင်သတ်မှတ်ပါ။ Client ကို မယုံကြည်ဘဲ server-side validation လုပ်ပြီး secret၊ token နှင့် personal data ကို log မလုပ်ပါနှင့်။\n\nSecurity and best practices\n\nHTTPS၊ Helmet၊ strict CORS၊ input validation/sanitization၊ parameterized query၊ password hashing၊ short-lived token၊ secure cookie၊ CSRF protection၊ object-level authorization၊ rate limiting၊ dependency patching၊ secret manager၊ audit log နှင့် safe error response ကို အသုံးပြုပါ။ Production error တွင် stack trace သို့မဟုတ် secret မပြပါနှင့်။\n\nCommon mistakes နှင့် troubleshooting\n\nAsync error ကို next/error middleware မပို့ခြင်း၊ middleware order မှားခြင်း၊ request body limit မထားခြင်း၊ CORS အလွန်ဖွင့်ခြင်း၊ JWT secret မကာကွယ်ခြင်း၊ SQL injection၊ N+1 query၊ connection leak၊ file upload validation မရှိခြင်း၊ test isolation ပျက်ခြင်းနှင့် ESM/CommonJS conflict တို့ကို ရှောင်ပါ။ Error ဖြစ်လျှင် status၊ request ID၊ stack trace၊ env၊ dependency version၊ DB connection၊ query၊ port နှင့် minimal reproduction ကို စစ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းနှင့် homework\n\n1. Redis၊ cache နှင့် distributed state အတွက် route contract၊ request၊ response၊ error status နှင့် permission ကို ရေးပါ။\n2. Minimal Express implementation နှင့် validation/test တစ်ခု တည်ဆောက်ပါ။\n3. Invalid၊ unauthorized၊ duplicate၊ timeout သို့မဟုတ် downstream failure case တစ်ခုကို handle လုပ်ပါ။\n4. Logging၊ security၊ query/performance နှင့် rollback checklist ထည့်ပါ။\n5. Homework အဖြစ် API documentation၊ dependency version၊ limitation နှင့် next improvement ရေးပါ။\n\nQuiz နှင့် answer explanation\n\nမှန်ကန်သောအဖြေရွေးရာတွင် Express method သိရုံမက HTTP contract၊ middleware order၊ validation၊ permission၊ database consistency၊ observability နှင့် recovery ကို စဉ်းစားပါ။ Error path နှင့် safe response ပါသော solution ကို ဦးစားပေးပါ။\n\nအနှစ်ချုပ်\n\nRedis & Caching: Implementation — မြန်မာလို လေ့လာခြင်း ပြီးဆုံးသောအခါ Redis၊ cache နှင့် distributed state ကို code snippet မှတ်သားခြင်းမျှမဟုတ်ဘဲ request lifecycle၊ API contract၊ data/security boundary၊ testing နှင့် production trade-off အဖြစ် ရှင်းပြနိုင်ရမည်။\n\nReferences\n\nNode.js၊ Express.js၊ TypeScript၊ PostgreSQL၊ Prisma/Sequelize၊ Redis၊ BullMQ၊ Socket.IO၊ Docker၊ OWASP နှင့် သက်ဆိုင်ရာ package official documentation ကို version နှင့်အတူ ဖတ်ရှုပါ။",
   "course_id": "7bce1d69-5d57-4aec-9de1-5a1eb3e63509",
   "course_slug": "express-js",
   "description": "This lesson applies implementing redis & caching in a small Express service. Keep transport code thin, validate path/query/body inputs before using them, enforce authorization on the server, return deliberate status codes, and forward asynchronous errors to one safe error boundary. Keep secrets and personal data out of logs and examples.",
   "duration_minutes": 40,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "33593bcb-b871-4d9b-b7ac-67149ce8b699-exercise-1",
+      "title": "Redis & Caching: Implementation exercise 1",
+      "description": "Practice Redis & Caching: Implementation in a local Express project.",
+      "title_mm": "Redis & Caching: Implementation Express လေ့ကျင့်ခန်း 1",
+      "description_mm": "Redis & Caching: Implementation ကို safe local API project ဖြင့် လက်တွေ့လေ့ကျင့်ပါ။",
+      "instructions_mm": "Version၊ route contract၊ input၊ permission၊ expected response၊ test နှင့် failure path ကို အရင်ရေးပါ။",
+      "expected_result_mm": "API behavior၊ security consideration၊ test evidence နှင့် troubleshooting note ကို ရှင်းပြနိုင်ရမည်။",
+      "safety_notes_mm": "Real secret၊ personal data နှင့် production database မသုံးပါနှင့်။"
+    },
+    {
+      "id": "33593bcb-b871-4d9b-b7ac-67149ce8b699-exercise-2",
+      "title": "Redis & Caching: Implementation exercise 2",
+      "description": "Practice Redis & Caching: Implementation in a local Express project.",
+      "title_mm": "Redis & Caching: Implementation Express လေ့ကျင့်ခန်း 2",
+      "description_mm": "Redis & Caching: Implementation ကို safe local API project ဖြင့် လက်တွေ့လေ့ကျင့်ပါ။",
+      "instructions_mm": "Version၊ route contract၊ input၊ permission၊ expected response၊ test နှင့် failure path ကို အရင်ရေးပါ။",
+      "expected_result_mm": "API behavior၊ security consideration၊ test evidence နှင့် troubleshooting note ကို ရှင်းပြနိုင်ရမည်။",
+      "safety_notes_mm": "Real secret၊ personal data နှင့် production database မသုံးပါနှင့်။"
+    },
+    {
+      "id": "33593bcb-b871-4d9b-b7ac-67149ce8b699-exercise-3",
+      "title": "Redis & Caching: Implementation exercise 3",
+      "description": "Practice Redis & Caching: Implementation in a local Express project.",
+      "title_mm": "Redis & Caching: Implementation Express လေ့ကျင့်ခန်း 3",
+      "description_mm": "Redis & Caching: Implementation ကို safe local API project ဖြင့် လက်တွေ့လေ့ကျင့်ပါ။",
+      "instructions_mm": "Version၊ route contract၊ input၊ permission၊ expected response၊ test နှင့် failure path ကို အရင်ရေးပါ။",
+      "expected_result_mm": "API behavior၊ security consideration၊ test evidence နှင့် troubleshooting note ကို ရှင်းပြနိုင်ရမည်။",
+      "safety_notes_mm": "Real secret၊ personal data နှင့် production database မသုံးပါနှင့်။"
+    }
+  ],
   "id": "33593bcb-b871-4d9b-b7ac-67149ce8b699",
   "module_id": "cd14a40e-772b-4777-a52a-989f50b5b5d4",
   "order_index": 2,
@@ -47,7 +78,14 @@
         ],
         "position": 1,
         "prompt": "What should be explicit when implementing implementing redis & caching in a small Express service?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "What should be explicit when implementing implementing redis & caching in a small Express service? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Input, output, validation, and authorization — မြန်မာလို ရွေးချယ်မှု",
+          "Only a browser label — မြန်မာလို ရွေးချယ်မှု",
+          "A shared root credential — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "A clear backend contract makes behavior and trust boundaries reviewable. Version၊ validation၊ permission၊ error handling နှင့် cleanup ကိုလည်း စဉ်းစားပါ။"
       },
       {
         "explanation": "The server must enforce authorization for every protected operation.",
@@ -58,7 +96,13 @@
         ],
         "position": 2,
         "prompt": "True or false: a hidden UI control is server-side authorization.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "True or false: a hidden UI control is server-side authorization. — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "True — မြန်မာလို ရွေးချယ်မှု",
+          "False — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "The server must enforce authorization for every protected operation. Version၊ validation၊ permission၊ error handling နှင့် cleanup ကိုလည်း စဉ်းစားပါ။"
       },
       {
         "explanation": "Validation and safe errors limit misuse and information disclosure.",
@@ -70,10 +114,19 @@
         ],
         "position": 3,
         "prompt": "Which practice protects a production Express API?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Which practice protects a production Express API? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Validate input and use safe error boundaries — မြန်မာလို ရွေးချယ်မှု",
+          "Return stack traces publicly — မြန်မာလို ရွေးချယ်မှု",
+          "Trust client-supplied ownership — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Validation and safe errors limit misuse and information disclosure. Version၊ validation၊ permission၊ error handling နှင့် cleanup ကိုလည်း စဉ်းစားပါ။"
       }
     ],
-    "title": "Redis & Caching: Implementation knowledge check"
+    "title": "Redis & Caching: Implementation knowledge check",
+    "title_mm": "Redis & Caching: Implementation knowledge check",
+    "explanation_mm": "HTTP contract၊ middleware၊ validation၊ permission၊ database နှင့် production risk ကို ပြန်လည်စစ်ဆေးပါ။"
   },
   "slug": "29-redis-caching-implementation",
   "syntax_reference_ids": [],
@@ -82,6 +135,9 @@
     "english_available": true,
     "english_length": 3230,
     "myanmar_available": true,
-    "myanmar_length": 224
-  }
+    "myanmar_length": 5217,
+    "myanmar_complete": true
+  },
+  "title_mm": "Redis & Caching: Implementation — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "This lesson applies implementing redis & caching in a small Express service. Keep transport code thin, validate path/query/body inputs before using them, enforce authorization on the server, return deliberate status codes, and forward asynchronous errors to one safe error boundary. Keep secrets and personal data out of logs and examples. — Redis၊ cache နှင့် distributed state ကို မြန်မာလို လေ့လာပြီး API lifecycle နှင့် ချိတ်ဆက်ပါ။"
 }

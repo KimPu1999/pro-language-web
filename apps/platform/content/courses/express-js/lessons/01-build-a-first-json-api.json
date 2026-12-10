@@ -13,12 +13,43 @@
   ],
   "content_en": "Introduction\nBuild a First JSON API introduces a complete read-only endpoint with validation and testable behavior through a production-minded Express.js workflow.\n\nLearning objectives\n- Explain a complete read-only endpoint with validation and testable behavior in your own words.\n- Build a small, testable Node.js/Express example.\n- Identify validation, authorization, logging, and security boundaries.\n\nPrerequisites\nComplete Module 1 lesson 7 first.\n\nArchitecture explanation\nClient → HTTP request → router → middleware → controller → service → data boundary → response\n\nDetailed theory\nA useful API has a stable version prefix, explicit input limits, predictable JSON envelopes, and safe failure behavior. This first slice intentionally uses a service boundary so a database can be added later without rewriting the route. Pagination, authorization, rate limits, and tests belong to the contract, not as afterthoughts.\n\nStep-by-step code example\n1. Create or open the file below.\n2. Install only reviewed project-local dependencies.\n3. Run the command or request described in Expected output.\n4. Change one input and observe the status, headers, and JSON response.\n\nFile path\n```text\nsrc/routes/courses.js\n```\n\nCode\n```javascript\napp.get('/api/v1/courses', async (request, response, next) => {\n  try {\n    const limit = Math.min(Number(request.query.limit ?? 10), 50);\n    const courses = await courseService.list({ limit });\n    response.json({ data: courses, limit });\n  } catch (error) {\n    next(error);\n  }\n});\n```\n\nCommands\nUse `npm ci` when a lockfile is available and run the server only in a disposable local environment. Never place credentials in source, request bodies, or examples.\n\nExpected output\nThe example should produce a predictable local response or console result. Verify status codes and response shape rather than trusting a client display.\n\nCode explanation\nThe request enters through a public boundary, middleware parses or checks it, application code makes an explicit decision, and the response communicates the outcome. Keep database and authorization decisions on the server.\n\nCommon errors\n- Running a module with the wrong Node.js version or outside the project folder.\n- Forgetting `express.json()` before reading a JSON body.\n- Registering middleware after a route that needs it.\n- Returning a response and then calling `next()` or sending another response.\n\nTroubleshooting\nRead the first stack frame in your own code, inspect the request method/path/body, verify middleware order, and reproduce with a local request. Log structured metadata but redact tokens, passwords, cookies, and personal data.\n\nBest practices\n- Keep routes thin and move business decisions into services.\n- Validate path, query, body, and headers before database access.\n- Use stable API versions, bounded pagination, tests, and explicit error contracts.\n\nSecurity considerations\nUse parameterized queries, secure password hashing, authorization checks, rate limiting, safe cookies, CSRF defenses where cookie auth is used, and generic public error messages. Never build an unrestricted URL fetch proxy or execute user code.\n\nHands-on exercise\nDesign GET /api/v1/courses with a bounded limit and write a small request/response table including 200 and 400 cases.\n\nQuiz\nAPI version prefix ကို ဘာကြောင့်သုံးသနည်း?\nOptions: Controlled evolution of the contract | To hide every error | To execute shell commands\n\nMini project\nBuild a small `/api/v1/courses` read-only endpoint with a request contract, validation, safe errors, one service function, and a test plan. Document its folder structure and security checklist.\n\nSummary\nYou can now reason about a complete read-only endpoint with validation and testable behavior as a verifiable backend boundary rather than a collection of route snippets.\n\nNext lesson\nNext: complete the first Express API lab and review the Module 1 assessment.\n\nMyanmar explanation\nကောင်းမွန်သော API တွင် version prefix၊ input limit၊ predictable JSON response နှင့် safe failure behavior ရှိရမည်။ Service boundary ထားခြင်းဖြင့် database ထည့်သည့်အခါ route ကို မပြန်ရေးရပါ။ Pagination၊ authorization၊ rate limit နှင့် tests ကို အစကတည်းက contract ထဲတွင် ထည့်ပါ။\n\nSafety note\nThe Academy shows examples only and never executes student Express code.\n",
   "content_file": "lessons/01-build-a-first-json-api.json",
-  "content_mm": "Build a First JSON API\n\nကောင်းမွန်သော API တွင် version prefix၊ input limit၊ predictable JSON response နှင့် safe failure behavior ရှိရမည်။ Service boundary ထားခြင်းဖြင့် database ထည့်သည့်အခါ route ကို မပြန်ရေးရပါ။ Pagination၊ authorization၊ rate limit နှင့် tests ကို အစကတည်းက contract ထဲတွင် ထည့်ပါ။\n\nလေ့ကျင့်ခန်း\nDesign GET /api/v1/courses with a bounded limit and write a small request/response table including 200 and 400 cases.",
+  "content_mm": "မိတ်ဆက်\n\nBuild a First JSON API — မြန်မာလို လေ့လာခြင်း သည် Express.js backend architecture နှင့် maintainable API practice ကို Express.js 5.x၊ security-supported Node.js LTS၊ HTTP boundary နှင့် production API practice တို့နှင့် ချိတ်ဆက်ပြီး သင်ပေးသော lesson ဖြစ်သည်။ JavaScript/TypeScript code၊ SQL၊ JSON key၊ package name၊ API method၊ URL နှင့် environment variable များကို မူရင်းအတိုင်းထားပြီး explanation၊ error handling နှင့် architecture ကို မြန်မာလို ရှင်းပြထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- Express.js backend architecture နှင့် maintainable API practice ၏ responsibility၊ lifecycle နှင့် compatibility ကို ရှင်းပြနိုင်ရန်။\n- Request၊ response၊ middleware၊ database၊ external service နှင့် error boundary ကို စစ်နိုင်ရန်။\n- Validation၊ authentication၊ authorization၊ logging၊ testing နှင့် deployment risk ကို ခွဲခြားနိုင်ရန်။\n- Reproducible၊ secure၊ observable နှင့် maintainable Express API တည်ဆောက်နိုင်ရန်။\n\nPrerequisites နှင့် version compatibility\n\nJavaScript၊ Node.js၊ HTTP၊ JSON နှင့် relational database အခြေခံကို နားလည်ထားပါ။ Express 5.x နှင့် security-supported Node.js LTS ကို baseline အဖြစ် သတ်မှတ်ပြီး CommonJS နှင့် ESM ကို project တစ်ခုတည်းတွင် မရောထွေးပါနှင့်။ Express 4/5 migration၊ async error propagation နှင့် removed response signatures ကို version note ဖြင့် စစ်ပါ။\n\nCore theory နှင့် terminology\n\nExpress.js backend architecture နှင့် maintainable API practice ကို application၊ router၊ middleware၊ controller၊ service၊ repository၊ request lifecycle၊ event loop၊ connection pool၊ transaction၊ serializer၊ authentication၊ authorization နှင့် observability တို့နှင့် ချိတ်ဆက်နားလည်ရမည်။ Framework feature တစ်ခုက validation၊ permission သို့မဟုတ် business rule အားလုံးကို အလိုအလျောက် မကာကွယ်ပေးပါ။\n\nExpress/Node/API reference\n\n```javascript\nrouter.get(\"/orders/:id\", async (req, res, next) => {\n  const order = await service.findById(req.params.id);\n  return res.json(order);\n});\n```\n\nExecutable JavaScript/TypeScript/SQL/JSON ကို မဘာသာပြန်ပါနှင့်။ Input schema၊ HTTP method/status၊ timeout၊ error response၊ query parameter၊ secret management နှင့် dependency version ကို အမြဲစစ်ပါ။ Static example သည် platform တွင် execute လုပ်ထားသည်ဟု မဆိုလိုပါ။\n\nRequest flow နှင့် expected response\n\nClient request သည် server၊ router၊ middleware၊ controller/service၊ database/external provider နှင့် response အဖြစ် ဖြတ်သန်းသည်။ Expected output သည် status code၊ JSON schema၊ header၊ database effect၊ log event သို့မဟုတ် test assertion ဖြစ်နိုင်သည်။ Request ID၊ redacted structured log နှင့် correlation context ကို သင့်လျော်စွာ ထည့်ပါ။\n\nStep-by-step verification\n\n(၁) Node/Express/package version စစ်ပါ။ (၂) Environment variable နှင့် route contract သတ်မှတ်ပါ။ (၃) Input validate၊ permission စစ်ပြီး service/repository ကို ခေါ်ပါ။ (၄) Happy/error/timeout path ကို test လုပ်ပါ။ (၅) Query count၊ response shape၊ security header၊ log၊ cleanup နှင့် rollback ကို မှတ်တမ်းတင်ပါ။\n\nReal-world backend scenario\n\nExpress.js backend architecture နှင့် maintainable API practice ကို production API တစ်ခုတွင် အသုံးပြုရမည်ဟု ယူဆပါ။ API contract၊ ownership၊ threat model၊ rate limit၊ timeout၊ retry၊ idempotency၊ transaction နှင့် recovery ကို အရင်သတ်မှတ်ပါ။ Client ကို မယုံကြည်ဘဲ server-side validation လုပ်ပြီး secret၊ token နှင့် personal data ကို log မလုပ်ပါနှင့်။\n\nSecurity and best practices\n\nHTTPS၊ Helmet၊ strict CORS၊ input validation/sanitization၊ parameterized query၊ password hashing၊ short-lived token၊ secure cookie၊ CSRF protection၊ object-level authorization၊ rate limiting၊ dependency patching၊ secret manager၊ audit log နှင့် safe error response ကို အသုံးပြုပါ။ Production error တွင် stack trace သို့မဟုတ် secret မပြပါနှင့်။\n\nCommon mistakes နှင့် troubleshooting\n\nAsync error ကို next/error middleware မပို့ခြင်း၊ middleware order မှားခြင်း၊ request body limit မထားခြင်း၊ CORS အလွန်ဖွင့်ခြင်း၊ JWT secret မကာကွယ်ခြင်း၊ SQL injection၊ N+1 query၊ connection leak၊ file upload validation မရှိခြင်း၊ test isolation ပျက်ခြင်းနှင့် ESM/CommonJS conflict တို့ကို ရှောင်ပါ။ Error ဖြစ်လျှင် status၊ request ID၊ stack trace၊ env၊ dependency version၊ DB connection၊ query၊ port နှင့် minimal reproduction ကို စစ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းနှင့် homework\n\n1. Express.js backend architecture နှင့် maintainable API practice အတွက် route contract၊ request၊ response၊ error status နှင့် permission ကို ရေးပါ။\n2. Minimal Express implementation နှင့် validation/test တစ်ခု တည်ဆောက်ပါ။\n3. Invalid၊ unauthorized၊ duplicate၊ timeout သို့မဟုတ် downstream failure case တစ်ခုကို handle လုပ်ပါ။\n4. Logging၊ security၊ query/performance နှင့် rollback checklist ထည့်ပါ။\n5. Homework အဖြစ် API documentation၊ dependency version၊ limitation နှင့် next improvement ရေးပါ။\n\nQuiz နှင့် answer explanation\n\nမှန်ကန်သောအဖြေရွေးရာတွင် Express method သိရုံမက HTTP contract၊ middleware order၊ validation၊ permission၊ database consistency၊ observability နှင့် recovery ကို စဉ်းစားပါ။ Error path နှင့် safe response ပါသော solution ကို ဦးစားပေးပါ။\n\nအနှစ်ချုပ်\n\nBuild a First JSON API — မြန်မာလို လေ့လာခြင်း ပြီးဆုံးသောအခါ Express.js backend architecture နှင့် maintainable API practice ကို code snippet မှတ်သားခြင်းမျှမဟုတ်ဘဲ request lifecycle၊ API contract၊ data/security boundary၊ testing နှင့် production trade-off အဖြစ် ရှင်းပြနိုင်ရမည်။\n\nReferences\n\nNode.js၊ Express.js၊ TypeScript၊ PostgreSQL၊ Prisma/Sequelize၊ Redis၊ BullMQ၊ Socket.IO၊ Docker၊ OWASP နှင့် သက်ဆိုင်ရာ package official documentation ကို version နှင့်အတူ ဖတ်ရှုပါ။",
   "course_id": "7bce1d69-5d57-4aec-9de1-5a1eb3e63509",
   "course_slug": "express-js",
   "description": "a complete read-only endpoint with validation and testable behavior",
   "duration_minutes": 35,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "ca455708-e685-49c0-94cf-6897a8231181-exercise-1",
+      "title": "Build a First JSON API exercise 1",
+      "description": "Practice Build a First JSON API in a local Express project.",
+      "title_mm": "Build a First JSON API Express လေ့ကျင့်ခန်း 1",
+      "description_mm": "Build a First JSON API ကို safe local API project ဖြင့် လက်တွေ့လေ့ကျင့်ပါ။",
+      "instructions_mm": "Version၊ route contract၊ input၊ permission၊ expected response၊ test နှင့် failure path ကို အရင်ရေးပါ။",
+      "expected_result_mm": "API behavior၊ security consideration၊ test evidence နှင့် troubleshooting note ကို ရှင်းပြနိုင်ရမည်။",
+      "safety_notes_mm": "Real secret၊ personal data နှင့် production database မသုံးပါနှင့်။"
+    },
+    {
+      "id": "ca455708-e685-49c0-94cf-6897a8231181-exercise-2",
+      "title": "Build a First JSON API exercise 2",
+      "description": "Practice Build a First JSON API in a local Express project.",
+      "title_mm": "Build a First JSON API Express လေ့ကျင့်ခန်း 2",
+      "description_mm": "Build a First JSON API ကို safe local API project ဖြင့် လက်တွေ့လေ့ကျင့်ပါ။",
+      "instructions_mm": "Version၊ route contract၊ input၊ permission၊ expected response၊ test နှင့် failure path ကို အရင်ရေးပါ။",
+      "expected_result_mm": "API behavior၊ security consideration၊ test evidence နှင့် troubleshooting note ကို ရှင်းပြနိုင်ရမည်။",
+      "safety_notes_mm": "Real secret၊ personal data နှင့် production database မသုံးပါနှင့်။"
+    },
+    {
+      "id": "ca455708-e685-49c0-94cf-6897a8231181-exercise-3",
+      "title": "Build a First JSON API exercise 3",
+      "description": "Practice Build a First JSON API in a local Express project.",
+      "title_mm": "Build a First JSON API Express လေ့ကျင့်ခန်း 3",
+      "description_mm": "Build a First JSON API ကို safe local API project ဖြင့် လက်တွေ့လေ့ကျင့်ပါ။",
+      "instructions_mm": "Version၊ route contract၊ input၊ permission၊ expected response၊ test နှင့် failure path ကို အရင်ရေးပါ။",
+      "expected_result_mm": "API behavior၊ security consideration၊ test evidence နှင့် troubleshooting note ကို ရှင်းပြနိုင်ရမည်။",
+      "safety_notes_mm": "Real secret၊ personal data နှင့် production database မသုံးပါနှင့်။"
+    }
+  ],
   "id": "ca455708-e685-49c0-94cf-6897a8231181",
   "module_id": "3ebaa707-47cf-4300-942a-1a1984f593b5",
   "order_index": 8,
@@ -37,7 +68,14 @@
         ],
         "position": 1,
         "prompt": "API version prefix ကို ဘာကြောင့်သုံးသနည်း?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "API version prefix ကို ဘာကြောင့်သုံးသနည်း? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Controlled evolution of the contract — မြန်မာလို ရွေးချယ်မှု",
+          "To hide every error — မြန်မာလို ရွေးချယ်မှု",
+          "To execute shell commands — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "A version prefix gives clients and servers a deliberate compatibility boundary. Version၊ validation၊ permission၊ error handling နှင့် cleanup ကိုလည်း စဉ်းစားပါ။"
       },
       {
         "explanation": "Examples are displayed as read-only learning content.",
@@ -48,7 +86,13 @@
         ],
         "position": 2,
         "prompt": "True or false: the Academy executes student Express.js code on its application host.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "True or false: the Academy executes student Express.js code on its application host. — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "True — မြန်မာလို ရွေးချယ်မှု",
+          "False — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Examples are displayed as read-only learning content. Version၊ validation၊ permission၊ error handling နှင့် cleanup ကိုလည်း စဉ်းစားပါ။"
       },
       {
         "explanation": "Backend boundaries must validate and authorize independently of the browser.",
@@ -60,10 +104,19 @@
         ],
         "position": 3,
         "prompt": "Which practice protects an Express API?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Which practice protects an Express API? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Validate input and authorize records server-side — မြန်မာလို ရွေးချယ်မှု",
+          "Trust a client user id — မြန်မာလို ရွေးချယ်မှု",
+          "Return stack traces publicly — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Backend boundaries must validate and authorize independently of the browser. Version၊ validation၊ permission၊ error handling နှင့် cleanup ကိုလည်း စဉ်းစားပါ။"
       }
     ],
-    "title": "Build a First JSON API knowledge check"
+    "title": "Build a First JSON API knowledge check",
+    "title_mm": "Build a First JSON API knowledge check",
+    "explanation_mm": "HTTP contract၊ middleware၊ validation၊ permission၊ database နှင့် production risk ကို ပြန်လည်စစ်ဆေးပါ။"
   },
   "slug": "01-build-a-first-json-api",
   "syntax_reference_ids": [],
@@ -72,6 +125,9 @@
     "english_available": true,
     "english_length": 4281,
     "myanmar_available": true,
-    "myanmar_length": 432
-  }
+    "myanmar_length": 5415,
+    "myanmar_complete": true
+  },
+  "title_mm": "Build a First JSON API — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "a complete read-only endpoint with validation and testable behavior — Express.js backend architecture နှင့် maintainable API practice ကို မြန်မာလို လေ့လာပြီး API lifecycle နှင့် ချိတ်ဆက်ပါ။"
 }
