@@ -48,7 +48,35 @@
     "solution": null,
     "execution_mode": "conceptual",
     "verification_status": "unverified",
-    "source_provenance": "course-scenario"
+    "source_provenance": "course-scenario",
+    "title_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း — အခြေခံ syntax နမူနာ 1",
+    "objective_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို အခြေခံ syntax အခြေအနေတွင် C++20 syntax၊ ownership၊ expected output နှင့် verification ဖြင့် ရှင်းပြရန်။",
+    "description_mm": "ဤနမူနာသည် [object Object] — မြန်မာလို လေ့လာခြင်း အတွက် အခြေခံ syntax ဖြစ်သည်။ Source code၊ input၊ output၊ compiler context၊ memory/lifetime နှင့် verification ကို သီးခြားဖော်ပြထားပြီး platform execution claim မရှိပါ။",
+    "problem_statement_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို အသုံးပြု၍ သတ်မှတ်ထားသော input/output contract နှင့် resource ownership ကို မှန်ကန်စွာ ဖြေရှင်းရန်။",
+    "constraints_mm": "C++20 standard၊ compiler version၊ header၊ input range၊ ownership၊ exception safety နှင့် portability rule ကို သတ်မှတ်ပါ။",
+    "expected_behavior_mm": "Valid input အတွက် expected output ဖြစ်ရမည်။ Empty input၊ boundary၊ invalid memory access၊ exception နှင့် ownership failure ကို သီးခြားစစ်ပါ။",
+    "algorithm_approach_mm": "Input validation → type-safe/RAII C++ implementation → error/lifetime handling → compile/test/sanitizer verification အစဉ်အတိုင်း လုပ်ပါ။",
+    "pseudocode_mm": "START → READ/VALIDATE input → APPLY C++ rule → PRESERVE lifetime/invariant → HANDLE error → OUTPUT → CLEAN UP → END",
+    "dry_run_mm": "Input၊ type၊ object lifetime၊ function call၊ iterator/state နှင့် output ကို အဆင့်လိုက် မှတ်တမ်းတင်ပါ။",
+    "explanation_mm": [
+      "Problem contract၊ C++ standard နှင့် ownership ကို ပထမဆုံး သတ်မှတ်ပါ။",
+      "Type၊ reference/pointer၊ function/class၊ STL operation နှင့် state ပြောင်းလဲမှုကို လိုက်ပါ။",
+      "Expected output၊ compiler warning၊ exception၊ cleanup နှင့် sanitizer evidence ကို ချိတ်ဆက်ပါ။"
+    ],
+    "time_complexity_mm": "Loop၊ STL algorithm၊ allocation၊ copy/move နှင့် I/O operation ကို implementation အလိုက် ခွဲခြမ်းပါ။",
+    "space_complexity_mm": "Stack၊ heap၊ container capacity၊ temporary object၊ recursion stack နှင့် shared ownership state ကို ခွဲခြားပါ။",
+    "common_mistakes_mm": [
+      "lifetime/ownership မစစ်ခြင်း",
+      "iterator/boundary မစစ်ခြင်း",
+      "unverified compiler output ကို actual result ဟု ယူဆခြင်း"
+    ],
+    "best_practices_mm": [
+      "RAII/Rule of Zero သုံးပါ",
+      "const/STL/standard algorithm သုံးပါ",
+      "warnings၊ sanitizer နှင့် tests run ပါ"
+    ],
+    "practice_task_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း နမူနာ၏ type၊ ownership သို့မဟုတ် input တစ်ခုကို ပြောင်းပြီး output၊ lifetime၊ safety နှင့် performance သက်ရောက်မှုကို ရှင်းပြပါ။",
+    "code_explanation_mm": "Source code တွင် cpp syntax နှင့် modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို ချိတ်ထားသည်။ Header၊ namespace၊ type၊ constructor/function၊ pointer/reference နှင့် cleanup boundary ကို code အတိုင်း ဖတ်ပါ။"
   },
   {
     "id": "ed0c52ac-31c1-3278-7d69-0092e6ffc156",
@@ -99,7 +127,35 @@
     "solution": null,
     "execution_mode": "conceptual",
     "verification_status": "unverified",
-    "source_provenance": "course-scenario"
+    "source_provenance": "course-scenario",
+    "title_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း — type/lifetime variation နမူနာ 2",
+    "objective_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို type/lifetime variation အခြေအနေတွင် C++20 syntax၊ ownership၊ expected output နှင့် verification ဖြင့် ရှင်းပြရန်။",
+    "description_mm": "ဤနမူနာသည် [object Object] — မြန်မာလို လေ့လာခြင်း အတွက် type/lifetime variation ဖြစ်သည်။ Source code၊ input၊ output၊ compiler context၊ memory/lifetime နှင့် verification ကို သီးခြားဖော်ပြထားပြီး platform execution claim မရှိပါ။",
+    "problem_statement_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို အသုံးပြု၍ သတ်မှတ်ထားသော input/output contract နှင့် resource ownership ကို မှန်ကန်စွာ ဖြေရှင်းရန်။",
+    "constraints_mm": "C++20 standard၊ compiler version၊ header၊ input range၊ ownership၊ exception safety နှင့် portability rule ကို သတ်မှတ်ပါ။",
+    "expected_behavior_mm": "Valid input အတွက် expected output ဖြစ်ရမည်။ Empty input၊ boundary၊ invalid memory access၊ exception နှင့် ownership failure ကို သီးခြားစစ်ပါ။",
+    "algorithm_approach_mm": "Input validation → type-safe/RAII C++ implementation → error/lifetime handling → compile/test/sanitizer verification အစဉ်အတိုင်း လုပ်ပါ။",
+    "pseudocode_mm": "START → READ/VALIDATE input → APPLY C++ rule → PRESERVE lifetime/invariant → HANDLE error → OUTPUT → CLEAN UP → END",
+    "dry_run_mm": "Input၊ type၊ object lifetime၊ function call၊ iterator/state နှင့် output ကို အဆင့်လိုက် မှတ်တမ်းတင်ပါ။",
+    "explanation_mm": [
+      "Problem contract၊ C++ standard နှင့် ownership ကို ပထမဆုံး သတ်မှတ်ပါ။",
+      "Type၊ reference/pointer၊ function/class၊ STL operation နှင့် state ပြောင်းလဲမှုကို လိုက်ပါ။",
+      "Expected output၊ compiler warning၊ exception၊ cleanup နှင့် sanitizer evidence ကို ချိတ်ဆက်ပါ။"
+    ],
+    "time_complexity_mm": "Loop၊ STL algorithm၊ allocation၊ copy/move နှင့် I/O operation ကို implementation အလိုက် ခွဲခြမ်းပါ။",
+    "space_complexity_mm": "Stack၊ heap၊ container capacity၊ temporary object၊ recursion stack နှင့် shared ownership state ကို ခွဲခြားပါ။",
+    "common_mistakes_mm": [
+      "lifetime/ownership မစစ်ခြင်း",
+      "iterator/boundary မစစ်ခြင်း",
+      "unverified compiler output ကို actual result ဟု ယူဆခြင်း"
+    ],
+    "best_practices_mm": [
+      "RAII/Rule of Zero သုံးပါ",
+      "const/STL/standard algorithm သုံးပါ",
+      "warnings၊ sanitizer နှင့် tests run ပါ"
+    ],
+    "practice_task_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း နမူနာ၏ type၊ ownership သို့မဟုတ် input တစ်ခုကို ပြောင်းပြီး output၊ lifetime၊ safety နှင့် performance သက်ရောက်မှုကို ရှင်းပြပါ။",
+    "code_explanation_mm": "Source code တွင် cpp syntax နှင့် modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို ချိတ်ထားသည်။ Header၊ namespace၊ type၊ constructor/function၊ pointer/reference နှင့် cleanup boundary ကို code အတိုင်း ဖတ်ပါ။"
   },
   {
     "id": "bbaf3708-63db-6c80-fdf1-2dbb0975aef1",
@@ -150,7 +206,35 @@
     "solution": null,
     "execution_mode": "conceptual",
     "verification_status": "unverified",
-    "source_provenance": "course-scenario"
+    "source_provenance": "course-scenario",
+    "title_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း — STL/application use case နမူနာ 3",
+    "objective_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို STL/application use case အခြေအနေတွင် C++20 syntax၊ ownership၊ expected output နှင့် verification ဖြင့် ရှင်းပြရန်။",
+    "description_mm": "ဤနမူနာသည် [object Object] — မြန်မာလို လေ့လာခြင်း အတွက် STL/application use case ဖြစ်သည်။ Source code၊ input၊ output၊ compiler context၊ memory/lifetime နှင့် verification ကို သီးခြားဖော်ပြထားပြီး platform execution claim မရှိပါ။",
+    "problem_statement_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို အသုံးပြု၍ သတ်မှတ်ထားသော input/output contract နှင့် resource ownership ကို မှန်ကန်စွာ ဖြေရှင်းရန်။",
+    "constraints_mm": "C++20 standard၊ compiler version၊ header၊ input range၊ ownership၊ exception safety နှင့် portability rule ကို သတ်မှတ်ပါ။",
+    "expected_behavior_mm": "Valid input အတွက် expected output ဖြစ်ရမည်။ Empty input၊ boundary၊ invalid memory access၊ exception နှင့် ownership failure ကို သီးခြားစစ်ပါ။",
+    "algorithm_approach_mm": "Input validation → type-safe/RAII C++ implementation → error/lifetime handling → compile/test/sanitizer verification အစဉ်အတိုင်း လုပ်ပါ။",
+    "pseudocode_mm": "START → READ/VALIDATE input → APPLY C++ rule → PRESERVE lifetime/invariant → HANDLE error → OUTPUT → CLEAN UP → END",
+    "dry_run_mm": "Input၊ type၊ object lifetime၊ function call၊ iterator/state နှင့် output ကို အဆင့်လိုက် မှတ်တမ်းတင်ပါ။",
+    "explanation_mm": [
+      "Problem contract၊ C++ standard နှင့် ownership ကို ပထမဆုံး သတ်မှတ်ပါ။",
+      "Type၊ reference/pointer၊ function/class၊ STL operation နှင့် state ပြောင်းလဲမှုကို လိုက်ပါ။",
+      "Expected output၊ compiler warning၊ exception၊ cleanup နှင့် sanitizer evidence ကို ချိတ်ဆက်ပါ။"
+    ],
+    "time_complexity_mm": "Loop၊ STL algorithm၊ allocation၊ copy/move နှင့် I/O operation ကို implementation အလိုက် ခွဲခြမ်းပါ။",
+    "space_complexity_mm": "Stack၊ heap၊ container capacity၊ temporary object၊ recursion stack နှင့် shared ownership state ကို ခွဲခြားပါ။",
+    "common_mistakes_mm": [
+      "lifetime/ownership မစစ်ခြင်း",
+      "iterator/boundary မစစ်ခြင်း",
+      "unverified compiler output ကို actual result ဟု ယူဆခြင်း"
+    ],
+    "best_practices_mm": [
+      "RAII/Rule of Zero သုံးပါ",
+      "const/STL/standard algorithm သုံးပါ",
+      "warnings၊ sanitizer နှင့် tests run ပါ"
+    ],
+    "practice_task_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း နမူနာ၏ type၊ ownership သို့မဟုတ် input တစ်ခုကို ပြောင်းပြီး output၊ lifetime၊ safety နှင့် performance သက်ရောက်မှုကို ရှင်းပြပါ။",
+    "code_explanation_mm": "Source code တွင် cpp syntax နှင့် modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို ချိတ်ထားသည်။ Header၊ namespace၊ type၊ constructor/function၊ pointer/reference နှင့် cleanup boundary ကို code အတိုင်း ဖတ်ပါ။"
   },
   {
     "id": "a7985aee-55c4-c396-107b-812152be6a35",
@@ -201,7 +285,35 @@
     "solution": null,
     "execution_mode": "conceptual",
     "verification_status": "unverified",
-    "source_provenance": "course-scenario"
+    "source_provenance": "course-scenario",
+    "title_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း — edge case နှင့် safety နမူနာ 4",
+    "objective_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို edge case နှင့် safety အခြေအနေတွင် C++20 syntax၊ ownership၊ expected output နှင့် verification ဖြင့် ရှင်းပြရန်။",
+    "description_mm": "ဤနမူနာသည် [object Object] — မြန်မာလို လေ့လာခြင်း အတွက် edge case နှင့် safety ဖြစ်သည်။ Source code၊ input၊ output၊ compiler context၊ memory/lifetime နှင့် verification ကို သီးခြားဖော်ပြထားပြီး platform execution claim မရှိပါ။",
+    "problem_statement_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို အသုံးပြု၍ သတ်မှတ်ထားသော input/output contract နှင့် resource ownership ကို မှန်ကန်စွာ ဖြေရှင်းရန်။",
+    "constraints_mm": "C++20 standard၊ compiler version၊ header၊ input range၊ ownership၊ exception safety နှင့် portability rule ကို သတ်မှတ်ပါ။",
+    "expected_behavior_mm": "Valid input အတွက် expected output ဖြစ်ရမည်။ Empty input၊ boundary၊ invalid memory access၊ exception နှင့် ownership failure ကို သီးခြားစစ်ပါ။",
+    "algorithm_approach_mm": "Input validation → type-safe/RAII C++ implementation → error/lifetime handling → compile/test/sanitizer verification အစဉ်အတိုင်း လုပ်ပါ။",
+    "pseudocode_mm": "START → READ/VALIDATE input → APPLY C++ rule → PRESERVE lifetime/invariant → HANDLE error → OUTPUT → CLEAN UP → END",
+    "dry_run_mm": "Input၊ type၊ object lifetime၊ function call၊ iterator/state နှင့် output ကို အဆင့်လိုက် မှတ်တမ်းတင်ပါ။",
+    "explanation_mm": [
+      "Problem contract၊ C++ standard နှင့် ownership ကို ပထမဆုံး သတ်မှတ်ပါ။",
+      "Type၊ reference/pointer၊ function/class၊ STL operation နှင့် state ပြောင်းလဲမှုကို လိုက်ပါ။",
+      "Expected output၊ compiler warning၊ exception၊ cleanup နှင့် sanitizer evidence ကို ချိတ်ဆက်ပါ။"
+    ],
+    "time_complexity_mm": "Loop၊ STL algorithm၊ allocation၊ copy/move နှင့် I/O operation ကို implementation အလိုက် ခွဲခြမ်းပါ။",
+    "space_complexity_mm": "Stack၊ heap၊ container capacity၊ temporary object၊ recursion stack နှင့် shared ownership state ကို ခွဲခြားပါ။",
+    "common_mistakes_mm": [
+      "lifetime/ownership မစစ်ခြင်း",
+      "iterator/boundary မစစ်ခြင်း",
+      "unverified compiler output ကို actual result ဟု ယူဆခြင်း"
+    ],
+    "best_practices_mm": [
+      "RAII/Rule of Zero သုံးပါ",
+      "const/STL/standard algorithm သုံးပါ",
+      "warnings၊ sanitizer နှင့် tests run ပါ"
+    ],
+    "practice_task_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း နမူနာ၏ type၊ ownership သို့မဟုတ် input တစ်ခုကို ပြောင်းပြီး output၊ lifetime၊ safety နှင့် performance သက်ရောက်မှုကို ရှင်းပြပါ။",
+    "code_explanation_mm": "Source code တွင် cpp syntax နှင့် modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို ချိတ်ထားသည်။ Header၊ namespace၊ type၊ constructor/function၊ pointer/reference နှင့် cleanup boundary ကို code အတိုင်း ဖတ်ပါ။"
   },
   {
     "id": "645d78d8-52b2-d10d-1be1-e11bf70ee095",
@@ -252,7 +364,35 @@
     "solution": null,
     "execution_mode": "conceptual",
     "verification_status": "unverified",
-    "source_provenance": "course-scenario"
+    "source_provenance": "course-scenario",
+    "title_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း — professional C++ design နမူနာ 5",
+    "objective_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို professional C++ design အခြေအနေတွင် C++20 syntax၊ ownership၊ expected output နှင့် verification ဖြင့် ရှင်းပြရန်။",
+    "description_mm": "ဤနမူနာသည် [object Object] — မြန်မာလို လေ့လာခြင်း အတွက် professional C++ design ဖြစ်သည်။ Source code၊ input၊ output၊ compiler context၊ memory/lifetime နှင့် verification ကို သီးခြားဖော်ပြထားပြီး platform execution claim မရှိပါ။",
+    "problem_statement_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို အသုံးပြု၍ သတ်မှတ်ထားသော input/output contract နှင့် resource ownership ကို မှန်ကန်စွာ ဖြေရှင်းရန်။",
+    "constraints_mm": "C++20 standard၊ compiler version၊ header၊ input range၊ ownership၊ exception safety နှင့် portability rule ကို သတ်မှတ်ပါ။",
+    "expected_behavior_mm": "Valid input အတွက် expected output ဖြစ်ရမည်။ Empty input၊ boundary၊ invalid memory access၊ exception နှင့် ownership failure ကို သီးခြားစစ်ပါ။",
+    "algorithm_approach_mm": "Input validation → type-safe/RAII C++ implementation → error/lifetime handling → compile/test/sanitizer verification အစဉ်အတိုင်း လုပ်ပါ။",
+    "pseudocode_mm": "START → READ/VALIDATE input → APPLY C++ rule → PRESERVE lifetime/invariant → HANDLE error → OUTPUT → CLEAN UP → END",
+    "dry_run_mm": "Input၊ type၊ object lifetime၊ function call၊ iterator/state နှင့် output ကို အဆင့်လိုက် မှတ်တမ်းတင်ပါ။",
+    "explanation_mm": [
+      "Problem contract၊ C++ standard နှင့် ownership ကို ပထမဆုံး သတ်မှတ်ပါ။",
+      "Type၊ reference/pointer၊ function/class၊ STL operation နှင့် state ပြောင်းလဲမှုကို လိုက်ပါ။",
+      "Expected output၊ compiler warning၊ exception၊ cleanup နှင့် sanitizer evidence ကို ချိတ်ဆက်ပါ။"
+    ],
+    "time_complexity_mm": "Loop၊ STL algorithm၊ allocation၊ copy/move နှင့် I/O operation ကို implementation အလိုက် ခွဲခြမ်းပါ။",
+    "space_complexity_mm": "Stack၊ heap၊ container capacity၊ temporary object၊ recursion stack နှင့် shared ownership state ကို ခွဲခြားပါ။",
+    "common_mistakes_mm": [
+      "lifetime/ownership မစစ်ခြင်း",
+      "iterator/boundary မစစ်ခြင်း",
+      "unverified compiler output ကို actual result ဟု ယူဆခြင်း"
+    ],
+    "best_practices_mm": [
+      "RAII/Rule of Zero သုံးပါ",
+      "const/STL/standard algorithm သုံးပါ",
+      "warnings၊ sanitizer နှင့် tests run ပါ"
+    ],
+    "practice_task_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း နမူနာ၏ type၊ ownership သို့မဟုတ် input တစ်ခုကို ပြောင်းပြီး output၊ lifetime၊ safety နှင့် performance သက်ရောက်မှုကို ရှင်းပြပါ။",
+    "code_explanation_mm": "Source code တွင် cpp syntax နှင့် modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို ချိတ်ထားသည်။ Header၊ namespace၊ type၊ constructor/function၊ pointer/reference နှင့် cleanup boundary ကို code အတိုင်း ဖတ်ပါ။"
   },
   {
     "id": "a77e5a63-b37d-0585-be01-a7e00976122d",
@@ -303,7 +443,35 @@
     "solution": null,
     "execution_mode": "conceptual",
     "verification_status": "unverified",
-    "source_provenance": "course-scenario"
+    "source_provenance": "course-scenario",
+    "title_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း — အခြေခံ syntax နမူနာ 6",
+    "objective_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို အခြေခံ syntax အခြေအနေတွင် C++20 syntax၊ ownership၊ expected output နှင့် verification ဖြင့် ရှင်းပြရန်။",
+    "description_mm": "ဤနမူနာသည် [object Object] — မြန်မာလို လေ့လာခြင်း အတွက် အခြေခံ syntax ဖြစ်သည်။ Source code၊ input၊ output၊ compiler context၊ memory/lifetime နှင့် verification ကို သီးခြားဖော်ပြထားပြီး platform execution claim မရှိပါ။",
+    "problem_statement_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို အသုံးပြု၍ သတ်မှတ်ထားသော input/output contract နှင့် resource ownership ကို မှန်ကန်စွာ ဖြေရှင်းရန်။",
+    "constraints_mm": "C++20 standard၊ compiler version၊ header၊ input range၊ ownership၊ exception safety နှင့် portability rule ကို သတ်မှတ်ပါ။",
+    "expected_behavior_mm": "Valid input အတွက် expected output ဖြစ်ရမည်။ Empty input၊ boundary၊ invalid memory access၊ exception နှင့် ownership failure ကို သီးခြားစစ်ပါ။",
+    "algorithm_approach_mm": "Input validation → type-safe/RAII C++ implementation → error/lifetime handling → compile/test/sanitizer verification အစဉ်အတိုင်း လုပ်ပါ။",
+    "pseudocode_mm": "START → READ/VALIDATE input → APPLY C++ rule → PRESERVE lifetime/invariant → HANDLE error → OUTPUT → CLEAN UP → END",
+    "dry_run_mm": "Input၊ type၊ object lifetime၊ function call၊ iterator/state နှင့် output ကို အဆင့်လိုက် မှတ်တမ်းတင်ပါ။",
+    "explanation_mm": [
+      "Problem contract၊ C++ standard နှင့် ownership ကို ပထမဆုံး သတ်မှတ်ပါ။",
+      "Type၊ reference/pointer၊ function/class၊ STL operation နှင့် state ပြောင်းလဲမှုကို လိုက်ပါ။",
+      "Expected output၊ compiler warning၊ exception၊ cleanup နှင့် sanitizer evidence ကို ချိတ်ဆက်ပါ။"
+    ],
+    "time_complexity_mm": "Loop၊ STL algorithm၊ allocation၊ copy/move နှင့် I/O operation ကို implementation အလိုက် ခွဲခြမ်းပါ။",
+    "space_complexity_mm": "Stack၊ heap၊ container capacity၊ temporary object၊ recursion stack နှင့် shared ownership state ကို ခွဲခြားပါ။",
+    "common_mistakes_mm": [
+      "lifetime/ownership မစစ်ခြင်း",
+      "iterator/boundary မစစ်ခြင်း",
+      "unverified compiler output ကို actual result ဟု ယူဆခြင်း"
+    ],
+    "best_practices_mm": [
+      "RAII/Rule of Zero သုံးပါ",
+      "const/STL/standard algorithm သုံးပါ",
+      "warnings၊ sanitizer နှင့် tests run ပါ"
+    ],
+    "practice_task_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း နမူနာ၏ type၊ ownership သို့မဟုတ် input တစ်ခုကို ပြောင်းပြီး output၊ lifetime၊ safety နှင့် performance သက်ရောက်မှုကို ရှင်းပြပါ။",
+    "code_explanation_mm": "Source code တွင် cpp syntax နှင့် modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို ချိတ်ထားသည်။ Header၊ namespace၊ type၊ constructor/function၊ pointer/reference နှင့် cleanup boundary ကို code အတိုင်း ဖတ်ပါ။"
   },
   {
     "id": "2b8a2f83-8fdf-f02a-3682-8852d1f7b4fa",
@@ -354,7 +522,35 @@
     "solution": null,
     "execution_mode": "conceptual",
     "verification_status": "unverified",
-    "source_provenance": "course-scenario"
+    "source_provenance": "course-scenario",
+    "title_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း — type/lifetime variation နမူနာ 7",
+    "objective_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို type/lifetime variation အခြေအနေတွင် C++20 syntax၊ ownership၊ expected output နှင့် verification ဖြင့် ရှင်းပြရန်။",
+    "description_mm": "ဤနမူနာသည် [object Object] — မြန်မာလို လေ့လာခြင်း အတွက် type/lifetime variation ဖြစ်သည်။ Source code၊ input၊ output၊ compiler context၊ memory/lifetime နှင့် verification ကို သီးခြားဖော်ပြထားပြီး platform execution claim မရှိပါ။",
+    "problem_statement_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို အသုံးပြု၍ သတ်မှတ်ထားသော input/output contract နှင့် resource ownership ကို မှန်ကန်စွာ ဖြေရှင်းရန်။",
+    "constraints_mm": "C++20 standard၊ compiler version၊ header၊ input range၊ ownership၊ exception safety နှင့် portability rule ကို သတ်မှတ်ပါ။",
+    "expected_behavior_mm": "Valid input အတွက် expected output ဖြစ်ရမည်။ Empty input၊ boundary၊ invalid memory access၊ exception နှင့် ownership failure ကို သီးခြားစစ်ပါ။",
+    "algorithm_approach_mm": "Input validation → type-safe/RAII C++ implementation → error/lifetime handling → compile/test/sanitizer verification အစဉ်အတိုင်း လုပ်ပါ။",
+    "pseudocode_mm": "START → READ/VALIDATE input → APPLY C++ rule → PRESERVE lifetime/invariant → HANDLE error → OUTPUT → CLEAN UP → END",
+    "dry_run_mm": "Input၊ type၊ object lifetime၊ function call၊ iterator/state နှင့် output ကို အဆင့်လိုက် မှတ်တမ်းတင်ပါ။",
+    "explanation_mm": [
+      "Problem contract၊ C++ standard နှင့် ownership ကို ပထမဆုံး သတ်မှတ်ပါ။",
+      "Type၊ reference/pointer၊ function/class၊ STL operation နှင့် state ပြောင်းလဲမှုကို လိုက်ပါ။",
+      "Expected output၊ compiler warning၊ exception၊ cleanup နှင့် sanitizer evidence ကို ချိတ်ဆက်ပါ။"
+    ],
+    "time_complexity_mm": "Loop၊ STL algorithm၊ allocation၊ copy/move နှင့် I/O operation ကို implementation အလိုက် ခွဲခြမ်းပါ။",
+    "space_complexity_mm": "Stack၊ heap၊ container capacity၊ temporary object၊ recursion stack နှင့် shared ownership state ကို ခွဲခြားပါ။",
+    "common_mistakes_mm": [
+      "lifetime/ownership မစစ်ခြင်း",
+      "iterator/boundary မစစ်ခြင်း",
+      "unverified compiler output ကို actual result ဟု ယူဆခြင်း"
+    ],
+    "best_practices_mm": [
+      "RAII/Rule of Zero သုံးပါ",
+      "const/STL/standard algorithm သုံးပါ",
+      "warnings၊ sanitizer နှင့် tests run ပါ"
+    ],
+    "practice_task_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း နမူနာ၏ type၊ ownership သို့မဟုတ် input တစ်ခုကို ပြောင်းပြီး output၊ lifetime၊ safety နှင့် performance သက်ရောက်မှုကို ရှင်းပြပါ။",
+    "code_explanation_mm": "Source code တွင် cpp syntax နှင့် modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို ချိတ်ထားသည်။ Header၊ namespace၊ type၊ constructor/function၊ pointer/reference နှင့် cleanup boundary ကို code အတိုင်း ဖတ်ပါ။"
   },
   {
     "id": "fcfb9dee-78a8-8270-ef67-474f7ee3033d",
@@ -405,7 +601,35 @@
     "solution": null,
     "execution_mode": "conceptual",
     "verification_status": "unverified",
-    "source_provenance": "course-scenario"
+    "source_provenance": "course-scenario",
+    "title_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း — STL/application use case နမူနာ 8",
+    "objective_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို STL/application use case အခြေအနေတွင် C++20 syntax၊ ownership၊ expected output နှင့် verification ဖြင့် ရှင်းပြရန်။",
+    "description_mm": "ဤနမူနာသည် [object Object] — မြန်မာလို လေ့လာခြင်း အတွက် STL/application use case ဖြစ်သည်။ Source code၊ input၊ output၊ compiler context၊ memory/lifetime နှင့် verification ကို သီးခြားဖော်ပြထားပြီး platform execution claim မရှိပါ။",
+    "problem_statement_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို အသုံးပြု၍ သတ်မှတ်ထားသော input/output contract နှင့် resource ownership ကို မှန်ကန်စွာ ဖြေရှင်းရန်။",
+    "constraints_mm": "C++20 standard၊ compiler version၊ header၊ input range၊ ownership၊ exception safety နှင့် portability rule ကို သတ်မှတ်ပါ။",
+    "expected_behavior_mm": "Valid input အတွက် expected output ဖြစ်ရမည်။ Empty input၊ boundary၊ invalid memory access၊ exception နှင့် ownership failure ကို သီးခြားစစ်ပါ။",
+    "algorithm_approach_mm": "Input validation → type-safe/RAII C++ implementation → error/lifetime handling → compile/test/sanitizer verification အစဉ်အတိုင်း လုပ်ပါ။",
+    "pseudocode_mm": "START → READ/VALIDATE input → APPLY C++ rule → PRESERVE lifetime/invariant → HANDLE error → OUTPUT → CLEAN UP → END",
+    "dry_run_mm": "Input၊ type၊ object lifetime၊ function call၊ iterator/state နှင့် output ကို အဆင့်လိုက် မှတ်တမ်းတင်ပါ။",
+    "explanation_mm": [
+      "Problem contract၊ C++ standard နှင့် ownership ကို ပထမဆုံး သတ်မှတ်ပါ။",
+      "Type၊ reference/pointer၊ function/class၊ STL operation နှင့် state ပြောင်းလဲမှုကို လိုက်ပါ။",
+      "Expected output၊ compiler warning၊ exception၊ cleanup နှင့် sanitizer evidence ကို ချိတ်ဆက်ပါ။"
+    ],
+    "time_complexity_mm": "Loop၊ STL algorithm၊ allocation၊ copy/move နှင့် I/O operation ကို implementation အလိုက် ခွဲခြမ်းပါ။",
+    "space_complexity_mm": "Stack၊ heap၊ container capacity၊ temporary object၊ recursion stack နှင့် shared ownership state ကို ခွဲခြားပါ။",
+    "common_mistakes_mm": [
+      "lifetime/ownership မစစ်ခြင်း",
+      "iterator/boundary မစစ်ခြင်း",
+      "unverified compiler output ကို actual result ဟု ယူဆခြင်း"
+    ],
+    "best_practices_mm": [
+      "RAII/Rule of Zero သုံးပါ",
+      "const/STL/standard algorithm သုံးပါ",
+      "warnings၊ sanitizer နှင့် tests run ပါ"
+    ],
+    "practice_task_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း နမူနာ၏ type၊ ownership သို့မဟုတ် input တစ်ခုကို ပြောင်းပြီး output၊ lifetime၊ safety နှင့် performance သက်ရောက်မှုကို ရှင်းပြပါ။",
+    "code_explanation_mm": "Source code တွင် cpp syntax နှင့် modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို ချိတ်ထားသည်။ Header၊ namespace၊ type၊ constructor/function၊ pointer/reference နှင့် cleanup boundary ကို code အတိုင်း ဖတ်ပါ။"
   },
   {
     "id": "76107b5f-d16e-76a6-4042-6b64eed5c6bb",
@@ -456,7 +680,35 @@
     "solution": null,
     "execution_mode": "conceptual",
     "verification_status": "unverified",
-    "source_provenance": "course-scenario"
+    "source_provenance": "course-scenario",
+    "title_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း — edge case နှင့် safety နမူနာ 9",
+    "objective_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို edge case နှင့် safety အခြေအနေတွင် C++20 syntax၊ ownership၊ expected output နှင့် verification ဖြင့် ရှင်းပြရန်။",
+    "description_mm": "ဤနမူနာသည် [object Object] — မြန်မာလို လေ့လာခြင်း အတွက် edge case နှင့် safety ဖြစ်သည်။ Source code၊ input၊ output၊ compiler context၊ memory/lifetime နှင့် verification ကို သီးခြားဖော်ပြထားပြီး platform execution claim မရှိပါ။",
+    "problem_statement_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို အသုံးပြု၍ သတ်မှတ်ထားသော input/output contract နှင့် resource ownership ကို မှန်ကန်စွာ ဖြေရှင်းရန်။",
+    "constraints_mm": "C++20 standard၊ compiler version၊ header၊ input range၊ ownership၊ exception safety နှင့် portability rule ကို သတ်မှတ်ပါ။",
+    "expected_behavior_mm": "Valid input အတွက် expected output ဖြစ်ရမည်။ Empty input၊ boundary၊ invalid memory access၊ exception နှင့် ownership failure ကို သီးခြားစစ်ပါ။",
+    "algorithm_approach_mm": "Input validation → type-safe/RAII C++ implementation → error/lifetime handling → compile/test/sanitizer verification အစဉ်အတိုင်း လုပ်ပါ။",
+    "pseudocode_mm": "START → READ/VALIDATE input → APPLY C++ rule → PRESERVE lifetime/invariant → HANDLE error → OUTPUT → CLEAN UP → END",
+    "dry_run_mm": "Input၊ type၊ object lifetime၊ function call၊ iterator/state နှင့် output ကို အဆင့်လိုက် မှတ်တမ်းတင်ပါ။",
+    "explanation_mm": [
+      "Problem contract၊ C++ standard နှင့် ownership ကို ပထမဆုံး သတ်မှတ်ပါ။",
+      "Type၊ reference/pointer၊ function/class၊ STL operation နှင့် state ပြောင်းလဲမှုကို လိုက်ပါ။",
+      "Expected output၊ compiler warning၊ exception၊ cleanup နှင့် sanitizer evidence ကို ချိတ်ဆက်ပါ။"
+    ],
+    "time_complexity_mm": "Loop၊ STL algorithm၊ allocation၊ copy/move နှင့် I/O operation ကို implementation အလိုက် ခွဲခြမ်းပါ။",
+    "space_complexity_mm": "Stack၊ heap၊ container capacity၊ temporary object၊ recursion stack နှင့် shared ownership state ကို ခွဲခြားပါ။",
+    "common_mistakes_mm": [
+      "lifetime/ownership မစစ်ခြင်း",
+      "iterator/boundary မစစ်ခြင်း",
+      "unverified compiler output ကို actual result ဟု ယူဆခြင်း"
+    ],
+    "best_practices_mm": [
+      "RAII/Rule of Zero သုံးပါ",
+      "const/STL/standard algorithm သုံးပါ",
+      "warnings၊ sanitizer နှင့် tests run ပါ"
+    ],
+    "practice_task_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း နမူနာ၏ type၊ ownership သို့မဟုတ် input တစ်ခုကို ပြောင်းပြီး output၊ lifetime၊ safety နှင့် performance သက်ရောက်မှုကို ရှင်းပြပါ။",
+    "code_explanation_mm": "Source code တွင် cpp syntax နှင့် modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို ချိတ်ထားသည်။ Header၊ namespace၊ type၊ constructor/function၊ pointer/reference နှင့် cleanup boundary ကို code အတိုင်း ဖတ်ပါ။"
   },
   {
     "id": "548936c6-8049-9fc7-78d7-24605afc7df9",
@@ -507,7 +759,35 @@
     "solution": null,
     "execution_mode": "conceptual",
     "verification_status": "unverified",
-    "source_provenance": "course-scenario"
+    "source_provenance": "course-scenario",
+    "title_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း — professional C++ design နမူနာ 10",
+    "objective_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို professional C++ design အခြေအနေတွင် C++20 syntax၊ ownership၊ expected output နှင့် verification ဖြင့် ရှင်းပြရန်။",
+    "description_mm": "ဤနမူနာသည် [object Object] — မြန်မာလို လေ့လာခြင်း အတွက် professional C++ design ဖြစ်သည်။ Source code၊ input၊ output၊ compiler context၊ memory/lifetime နှင့် verification ကို သီးခြားဖော်ပြထားပြီး platform execution claim မရှိပါ။",
+    "problem_statement_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို အသုံးပြု၍ သတ်မှတ်ထားသော input/output contract နှင့် resource ownership ကို မှန်ကန်စွာ ဖြေရှင်းရန်။",
+    "constraints_mm": "C++20 standard၊ compiler version၊ header၊ input range၊ ownership၊ exception safety နှင့် portability rule ကို သတ်မှတ်ပါ။",
+    "expected_behavior_mm": "Valid input အတွက် expected output ဖြစ်ရမည်။ Empty input၊ boundary၊ invalid memory access၊ exception နှင့် ownership failure ကို သီးခြားစစ်ပါ။",
+    "algorithm_approach_mm": "Input validation → type-safe/RAII C++ implementation → error/lifetime handling → compile/test/sanitizer verification အစဉ်အတိုင်း လုပ်ပါ။",
+    "pseudocode_mm": "START → READ/VALIDATE input → APPLY C++ rule → PRESERVE lifetime/invariant → HANDLE error → OUTPUT → CLEAN UP → END",
+    "dry_run_mm": "Input၊ type၊ object lifetime၊ function call၊ iterator/state နှင့် output ကို အဆင့်လိုက် မှတ်တမ်းတင်ပါ။",
+    "explanation_mm": [
+      "Problem contract၊ C++ standard နှင့် ownership ကို ပထမဆုံး သတ်မှတ်ပါ။",
+      "Type၊ reference/pointer၊ function/class၊ STL operation နှင့် state ပြောင်းလဲမှုကို လိုက်ပါ။",
+      "Expected output၊ compiler warning၊ exception၊ cleanup နှင့် sanitizer evidence ကို ချိတ်ဆက်ပါ။"
+    ],
+    "time_complexity_mm": "Loop၊ STL algorithm၊ allocation၊ copy/move နှင့် I/O operation ကို implementation အလိုက် ခွဲခြမ်းပါ။",
+    "space_complexity_mm": "Stack၊ heap၊ container capacity၊ temporary object၊ recursion stack နှင့် shared ownership state ကို ခွဲခြားပါ။",
+    "common_mistakes_mm": [
+      "lifetime/ownership မစစ်ခြင်း",
+      "iterator/boundary မစစ်ခြင်း",
+      "unverified compiler output ကို actual result ဟု ယူဆခြင်း"
+    ],
+    "best_practices_mm": [
+      "RAII/Rule of Zero သုံးပါ",
+      "const/STL/standard algorithm သုံးပါ",
+      "warnings၊ sanitizer နှင့် tests run ပါ"
+    ],
+    "practice_task_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း နမူနာ၏ type၊ ownership သို့မဟုတ် input တစ်ခုကို ပြောင်းပြီး output၊ lifetime၊ safety နှင့် performance သက်ရောက်မှုကို ရှင်းပြပါ။",
+    "code_explanation_mm": "Source code တွင် cpp syntax နှင့် modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို ချိတ်ထားသည်။ Header၊ namespace၊ type၊ constructor/function၊ pointer/reference နှင့် cleanup boundary ကို code အတိုင်း ဖတ်ပါ။"
   },
   {
     "id": "c6ae9805-baaf-adf1-06b3-bdcde60d484b",
@@ -558,7 +838,35 @@
     "solution": null,
     "execution_mode": "conceptual",
     "verification_status": "unverified",
-    "source_provenance": "course-scenario"
+    "source_provenance": "course-scenario",
+    "title_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း — အခြေခံ syntax နမူနာ 11",
+    "objective_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို အခြေခံ syntax အခြေအနေတွင် C++20 syntax၊ ownership၊ expected output နှင့် verification ဖြင့် ရှင်းပြရန်။",
+    "description_mm": "ဤနမူနာသည် [object Object] — မြန်မာလို လေ့လာခြင်း အတွက် အခြေခံ syntax ဖြစ်သည်။ Source code၊ input၊ output၊ compiler context၊ memory/lifetime နှင့် verification ကို သီးခြားဖော်ပြထားပြီး platform execution claim မရှိပါ။",
+    "problem_statement_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို အသုံးပြု၍ သတ်မှတ်ထားသော input/output contract နှင့် resource ownership ကို မှန်ကန်စွာ ဖြေရှင်းရန်။",
+    "constraints_mm": "C++20 standard၊ compiler version၊ header၊ input range၊ ownership၊ exception safety နှင့် portability rule ကို သတ်မှတ်ပါ။",
+    "expected_behavior_mm": "Valid input အတွက် expected output ဖြစ်ရမည်။ Empty input၊ boundary၊ invalid memory access၊ exception နှင့် ownership failure ကို သီးခြားစစ်ပါ။",
+    "algorithm_approach_mm": "Input validation → type-safe/RAII C++ implementation → error/lifetime handling → compile/test/sanitizer verification အစဉ်အတိုင်း လုပ်ပါ။",
+    "pseudocode_mm": "START → READ/VALIDATE input → APPLY C++ rule → PRESERVE lifetime/invariant → HANDLE error → OUTPUT → CLEAN UP → END",
+    "dry_run_mm": "Input၊ type၊ object lifetime၊ function call၊ iterator/state နှင့် output ကို အဆင့်လိုက် မှတ်တမ်းတင်ပါ။",
+    "explanation_mm": [
+      "Problem contract၊ C++ standard နှင့် ownership ကို ပထမဆုံး သတ်မှတ်ပါ။",
+      "Type၊ reference/pointer၊ function/class၊ STL operation နှင့် state ပြောင်းလဲမှုကို လိုက်ပါ။",
+      "Expected output၊ compiler warning၊ exception၊ cleanup နှင့် sanitizer evidence ကို ချိတ်ဆက်ပါ။"
+    ],
+    "time_complexity_mm": "Loop၊ STL algorithm၊ allocation၊ copy/move နှင့် I/O operation ကို implementation အလိုက် ခွဲခြမ်းပါ။",
+    "space_complexity_mm": "Stack၊ heap၊ container capacity၊ temporary object၊ recursion stack နှင့် shared ownership state ကို ခွဲခြားပါ။",
+    "common_mistakes_mm": [
+      "lifetime/ownership မစစ်ခြင်း",
+      "iterator/boundary မစစ်ခြင်း",
+      "unverified compiler output ကို actual result ဟု ယူဆခြင်း"
+    ],
+    "best_practices_mm": [
+      "RAII/Rule of Zero သုံးပါ",
+      "const/STL/standard algorithm သုံးပါ",
+      "warnings၊ sanitizer နှင့် tests run ပါ"
+    ],
+    "practice_task_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း နမူနာ၏ type၊ ownership သို့မဟုတ် input တစ်ခုကို ပြောင်းပြီး output၊ lifetime၊ safety နှင့် performance သက်ရောက်မှုကို ရှင်းပြပါ။",
+    "code_explanation_mm": "Source code တွင် cpp syntax နှင့် modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို ချိတ်ထားသည်။ Header၊ namespace၊ type၊ constructor/function၊ pointer/reference နှင့် cleanup boundary ကို code အတိုင်း ဖတ်ပါ။"
   },
   {
     "id": "b5bac408-6f8c-1562-5ac6-b3a0d82d0168",
@@ -609,7 +917,35 @@
     "solution": null,
     "execution_mode": "conceptual",
     "verification_status": "unverified",
-    "source_provenance": "course-scenario"
+    "source_provenance": "course-scenario",
+    "title_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း — type/lifetime variation နမူနာ 12",
+    "objective_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို type/lifetime variation အခြေအနေတွင် C++20 syntax၊ ownership၊ expected output နှင့် verification ဖြင့် ရှင်းပြရန်။",
+    "description_mm": "ဤနမူနာသည် [object Object] — မြန်မာလို လေ့လာခြင်း အတွက် type/lifetime variation ဖြစ်သည်။ Source code၊ input၊ output၊ compiler context၊ memory/lifetime နှင့် verification ကို သီးခြားဖော်ပြထားပြီး platform execution claim မရှိပါ။",
+    "problem_statement_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို အသုံးပြု၍ သတ်မှတ်ထားသော input/output contract နှင့် resource ownership ကို မှန်ကန်စွာ ဖြေရှင်းရန်။",
+    "constraints_mm": "C++20 standard၊ compiler version၊ header၊ input range၊ ownership၊ exception safety နှင့် portability rule ကို သတ်မှတ်ပါ။",
+    "expected_behavior_mm": "Valid input အတွက် expected output ဖြစ်ရမည်။ Empty input၊ boundary၊ invalid memory access၊ exception နှင့် ownership failure ကို သီးခြားစစ်ပါ။",
+    "algorithm_approach_mm": "Input validation → type-safe/RAII C++ implementation → error/lifetime handling → compile/test/sanitizer verification အစဉ်အတိုင်း လုပ်ပါ။",
+    "pseudocode_mm": "START → READ/VALIDATE input → APPLY C++ rule → PRESERVE lifetime/invariant → HANDLE error → OUTPUT → CLEAN UP → END",
+    "dry_run_mm": "Input၊ type၊ object lifetime၊ function call၊ iterator/state နှင့် output ကို အဆင့်လိုက် မှတ်တမ်းတင်ပါ။",
+    "explanation_mm": [
+      "Problem contract၊ C++ standard နှင့် ownership ကို ပထမဆုံး သတ်မှတ်ပါ။",
+      "Type၊ reference/pointer၊ function/class၊ STL operation နှင့် state ပြောင်းလဲမှုကို လိုက်ပါ။",
+      "Expected output၊ compiler warning၊ exception၊ cleanup နှင့် sanitizer evidence ကို ချိတ်ဆက်ပါ။"
+    ],
+    "time_complexity_mm": "Loop၊ STL algorithm၊ allocation၊ copy/move နှင့် I/O operation ကို implementation အလိုက် ခွဲခြမ်းပါ။",
+    "space_complexity_mm": "Stack၊ heap၊ container capacity၊ temporary object၊ recursion stack နှင့် shared ownership state ကို ခွဲခြားပါ။",
+    "common_mistakes_mm": [
+      "lifetime/ownership မစစ်ခြင်း",
+      "iterator/boundary မစစ်ခြင်း",
+      "unverified compiler output ကို actual result ဟု ယူဆခြင်း"
+    ],
+    "best_practices_mm": [
+      "RAII/Rule of Zero သုံးပါ",
+      "const/STL/standard algorithm သုံးပါ",
+      "warnings၊ sanitizer နှင့် tests run ပါ"
+    ],
+    "practice_task_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း နမူနာ၏ type၊ ownership သို့မဟုတ် input တစ်ခုကို ပြောင်းပြီး output၊ lifetime၊ safety နှင့် performance သက်ရောက်မှုကို ရှင်းပြပါ။",
+    "code_explanation_mm": "Source code တွင် cpp syntax နှင့် modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို ချိတ်ထားသည်။ Header၊ namespace၊ type၊ constructor/function၊ pointer/reference နှင့် cleanup boundary ကို code အတိုင်း ဖတ်ပါ။"
   },
   {
     "id": "1b5d5f68-a1ab-07e1-a18e-cf333431bf86",
@@ -660,7 +996,35 @@
     "solution": null,
     "execution_mode": "conceptual",
     "verification_status": "unverified",
-    "source_provenance": "course-scenario"
+    "source_provenance": "course-scenario",
+    "title_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း — STL/application use case နမူနာ 13",
+    "objective_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို STL/application use case အခြေအနေတွင် C++20 syntax၊ ownership၊ expected output နှင့် verification ဖြင့် ရှင်းပြရန်။",
+    "description_mm": "ဤနမူနာသည် [object Object] — မြန်မာလို လေ့လာခြင်း အတွက် STL/application use case ဖြစ်သည်။ Source code၊ input၊ output၊ compiler context၊ memory/lifetime နှင့် verification ကို သီးခြားဖော်ပြထားပြီး platform execution claim မရှိပါ။",
+    "problem_statement_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို အသုံးပြု၍ သတ်မှတ်ထားသော input/output contract နှင့် resource ownership ကို မှန်ကန်စွာ ဖြေရှင်းရန်။",
+    "constraints_mm": "C++20 standard၊ compiler version၊ header၊ input range၊ ownership၊ exception safety နှင့် portability rule ကို သတ်မှတ်ပါ။",
+    "expected_behavior_mm": "Valid input အတွက် expected output ဖြစ်ရမည်။ Empty input၊ boundary၊ invalid memory access၊ exception နှင့် ownership failure ကို သီးခြားစစ်ပါ။",
+    "algorithm_approach_mm": "Input validation → type-safe/RAII C++ implementation → error/lifetime handling → compile/test/sanitizer verification အစဉ်အတိုင်း လုပ်ပါ။",
+    "pseudocode_mm": "START → READ/VALIDATE input → APPLY C++ rule → PRESERVE lifetime/invariant → HANDLE error → OUTPUT → CLEAN UP → END",
+    "dry_run_mm": "Input၊ type၊ object lifetime၊ function call၊ iterator/state နှင့် output ကို အဆင့်လိုက် မှတ်တမ်းတင်ပါ။",
+    "explanation_mm": [
+      "Problem contract၊ C++ standard နှင့် ownership ကို ပထမဆုံး သတ်မှတ်ပါ။",
+      "Type၊ reference/pointer၊ function/class၊ STL operation နှင့် state ပြောင်းလဲမှုကို လိုက်ပါ။",
+      "Expected output၊ compiler warning၊ exception၊ cleanup နှင့် sanitizer evidence ကို ချိတ်ဆက်ပါ။"
+    ],
+    "time_complexity_mm": "Loop၊ STL algorithm၊ allocation၊ copy/move နှင့် I/O operation ကို implementation အလိုက် ခွဲခြမ်းပါ။",
+    "space_complexity_mm": "Stack၊ heap၊ container capacity၊ temporary object၊ recursion stack နှင့် shared ownership state ကို ခွဲခြားပါ။",
+    "common_mistakes_mm": [
+      "lifetime/ownership မစစ်ခြင်း",
+      "iterator/boundary မစစ်ခြင်း",
+      "unverified compiler output ကို actual result ဟု ယူဆခြင်း"
+    ],
+    "best_practices_mm": [
+      "RAII/Rule of Zero သုံးပါ",
+      "const/STL/standard algorithm သုံးပါ",
+      "warnings၊ sanitizer နှင့် tests run ပါ"
+    ],
+    "practice_task_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း နမူနာ၏ type၊ ownership သို့မဟုတ် input တစ်ခုကို ပြောင်းပြီး output၊ lifetime၊ safety နှင့် performance သက်ရောက်မှုကို ရှင်းပြပါ။",
+    "code_explanation_mm": "Source code တွင် cpp syntax နှင့် modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို ချိတ်ထားသည်။ Header၊ namespace၊ type၊ constructor/function၊ pointer/reference နှင့် cleanup boundary ကို code အတိုင်း ဖတ်ပါ။"
   },
   {
     "id": "ca0ae9e6-4624-48ef-0cc7-9f15df41522e",
@@ -711,7 +1075,35 @@
     "solution": null,
     "execution_mode": "conceptual",
     "verification_status": "unverified",
-    "source_provenance": "course-scenario"
+    "source_provenance": "course-scenario",
+    "title_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း — edge case နှင့် safety နမူနာ 14",
+    "objective_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို edge case နှင့် safety အခြေအနေတွင် C++20 syntax၊ ownership၊ expected output နှင့် verification ဖြင့် ရှင်းပြရန်။",
+    "description_mm": "ဤနမူနာသည် [object Object] — မြန်မာလို လေ့လာခြင်း အတွက် edge case နှင့် safety ဖြစ်သည်။ Source code၊ input၊ output၊ compiler context၊ memory/lifetime နှင့် verification ကို သီးခြားဖော်ပြထားပြီး platform execution claim မရှိပါ။",
+    "problem_statement_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို အသုံးပြု၍ သတ်မှတ်ထားသော input/output contract နှင့် resource ownership ကို မှန်ကန်စွာ ဖြေရှင်းရန်။",
+    "constraints_mm": "C++20 standard၊ compiler version၊ header၊ input range၊ ownership၊ exception safety နှင့် portability rule ကို သတ်မှတ်ပါ။",
+    "expected_behavior_mm": "Valid input အတွက် expected output ဖြစ်ရမည်။ Empty input၊ boundary၊ invalid memory access၊ exception နှင့် ownership failure ကို သီးခြားစစ်ပါ။",
+    "algorithm_approach_mm": "Input validation → type-safe/RAII C++ implementation → error/lifetime handling → compile/test/sanitizer verification အစဉ်အတိုင်း လုပ်ပါ။",
+    "pseudocode_mm": "START → READ/VALIDATE input → APPLY C++ rule → PRESERVE lifetime/invariant → HANDLE error → OUTPUT → CLEAN UP → END",
+    "dry_run_mm": "Input၊ type၊ object lifetime၊ function call၊ iterator/state နှင့် output ကို အဆင့်လိုက် မှတ်တမ်းတင်ပါ။",
+    "explanation_mm": [
+      "Problem contract၊ C++ standard နှင့် ownership ကို ပထမဆုံး သတ်မှတ်ပါ။",
+      "Type၊ reference/pointer၊ function/class၊ STL operation နှင့် state ပြောင်းလဲမှုကို လိုက်ပါ။",
+      "Expected output၊ compiler warning၊ exception၊ cleanup နှင့် sanitizer evidence ကို ချိတ်ဆက်ပါ။"
+    ],
+    "time_complexity_mm": "Loop၊ STL algorithm၊ allocation၊ copy/move နှင့် I/O operation ကို implementation အလိုက် ခွဲခြမ်းပါ။",
+    "space_complexity_mm": "Stack၊ heap၊ container capacity၊ temporary object၊ recursion stack နှင့် shared ownership state ကို ခွဲခြားပါ။",
+    "common_mistakes_mm": [
+      "lifetime/ownership မစစ်ခြင်း",
+      "iterator/boundary မစစ်ခြင်း",
+      "unverified compiler output ကို actual result ဟု ယူဆခြင်း"
+    ],
+    "best_practices_mm": [
+      "RAII/Rule of Zero သုံးပါ",
+      "const/STL/standard algorithm သုံးပါ",
+      "warnings၊ sanitizer နှင့် tests run ပါ"
+    ],
+    "practice_task_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း နမူနာ၏ type၊ ownership သို့မဟုတ် input တစ်ခုကို ပြောင်းပြီး output၊ lifetime၊ safety နှင့် performance သက်ရောက်မှုကို ရှင်းပြပါ။",
+    "code_explanation_mm": "Source code တွင် cpp syntax နှင့် modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို ချိတ်ထားသည်။ Header၊ namespace၊ type၊ constructor/function၊ pointer/reference နှင့် cleanup boundary ကို code အတိုင်း ဖတ်ပါ။"
   },
   {
     "id": "06a782bd-f5b0-c087-9f68-ba9ac15d5c6e",
@@ -762,7 +1154,35 @@
     "solution": null,
     "execution_mode": "conceptual",
     "verification_status": "unverified",
-    "source_provenance": "course-scenario"
+    "source_provenance": "course-scenario",
+    "title_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း — professional C++ design နမူနာ 15",
+    "objective_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို professional C++ design အခြေအနေတွင် C++20 syntax၊ ownership၊ expected output နှင့် verification ဖြင့် ရှင်းပြရန်။",
+    "description_mm": "ဤနမူနာသည် [object Object] — မြန်မာလို လေ့လာခြင်း အတွက် professional C++ design ဖြစ်သည်။ Source code၊ input၊ output၊ compiler context၊ memory/lifetime နှင့် verification ကို သီးခြားဖော်ပြထားပြီး platform execution claim မရှိပါ။",
+    "problem_statement_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို အသုံးပြု၍ သတ်မှတ်ထားသော input/output contract နှင့် resource ownership ကို မှန်ကန်စွာ ဖြေရှင်းရန်။",
+    "constraints_mm": "C++20 standard၊ compiler version၊ header၊ input range၊ ownership၊ exception safety နှင့် portability rule ကို သတ်မှတ်ပါ။",
+    "expected_behavior_mm": "Valid input အတွက် expected output ဖြစ်ရမည်။ Empty input၊ boundary၊ invalid memory access၊ exception နှင့် ownership failure ကို သီးခြားစစ်ပါ။",
+    "algorithm_approach_mm": "Input validation → type-safe/RAII C++ implementation → error/lifetime handling → compile/test/sanitizer verification အစဉ်အတိုင်း လုပ်ပါ။",
+    "pseudocode_mm": "START → READ/VALIDATE input → APPLY C++ rule → PRESERVE lifetime/invariant → HANDLE error → OUTPUT → CLEAN UP → END",
+    "dry_run_mm": "Input၊ type၊ object lifetime၊ function call၊ iterator/state နှင့် output ကို အဆင့်လိုက် မှတ်တမ်းတင်ပါ။",
+    "explanation_mm": [
+      "Problem contract၊ C++ standard နှင့် ownership ကို ပထမဆုံး သတ်မှတ်ပါ။",
+      "Type၊ reference/pointer၊ function/class၊ STL operation နှင့် state ပြောင်းလဲမှုကို လိုက်ပါ။",
+      "Expected output၊ compiler warning၊ exception၊ cleanup နှင့် sanitizer evidence ကို ချိတ်ဆက်ပါ။"
+    ],
+    "time_complexity_mm": "Loop၊ STL algorithm၊ allocation၊ copy/move နှင့် I/O operation ကို implementation အလိုက် ခွဲခြမ်းပါ။",
+    "space_complexity_mm": "Stack၊ heap၊ container capacity၊ temporary object၊ recursion stack နှင့် shared ownership state ကို ခွဲခြားပါ။",
+    "common_mistakes_mm": [
+      "lifetime/ownership မစစ်ခြင်း",
+      "iterator/boundary မစစ်ခြင်း",
+      "unverified compiler output ကို actual result ဟု ယူဆခြင်း"
+    ],
+    "best_practices_mm": [
+      "RAII/Rule of Zero သုံးပါ",
+      "const/STL/standard algorithm သုံးပါ",
+      "warnings၊ sanitizer နှင့် tests run ပါ"
+    ],
+    "practice_task_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း နမူနာ၏ type၊ ownership သို့မဟုတ် input တစ်ခုကို ပြောင်းပြီး output၊ lifetime၊ safety နှင့် performance သက်ရောက်မှုကို ရှင်းပြပါ။",
+    "code_explanation_mm": "Source code တွင် cpp syntax နှင့် modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို ချိတ်ထားသည်။ Header၊ namespace၊ type၊ constructor/function၊ pointer/reference နှင့် cleanup boundary ကို code အတိုင်း ဖတ်ပါ။"
   },
   {
     "id": "8c034a00-9fb3-b338-e18b-f6fd85e46ae5",
@@ -813,7 +1233,35 @@
     "solution": null,
     "execution_mode": "conceptual",
     "verification_status": "unverified",
-    "source_provenance": "course-scenario"
+    "source_provenance": "course-scenario",
+    "title_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း — အခြေခံ syntax နမူနာ 16",
+    "objective_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို အခြေခံ syntax အခြေအနေတွင် C++20 syntax၊ ownership၊ expected output နှင့် verification ဖြင့် ရှင်းပြရန်။",
+    "description_mm": "ဤနမူနာသည် [object Object] — မြန်မာလို လေ့လာခြင်း အတွက် အခြေခံ syntax ဖြစ်သည်။ Source code၊ input၊ output၊ compiler context၊ memory/lifetime နှင့် verification ကို သီးခြားဖော်ပြထားပြီး platform execution claim မရှိပါ။",
+    "problem_statement_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို အသုံးပြု၍ သတ်မှတ်ထားသော input/output contract နှင့် resource ownership ကို မှန်ကန်စွာ ဖြေရှင်းရန်။",
+    "constraints_mm": "C++20 standard၊ compiler version၊ header၊ input range၊ ownership၊ exception safety နှင့် portability rule ကို သတ်မှတ်ပါ။",
+    "expected_behavior_mm": "Valid input အတွက် expected output ဖြစ်ရမည်။ Empty input၊ boundary၊ invalid memory access၊ exception နှင့် ownership failure ကို သီးခြားစစ်ပါ။",
+    "algorithm_approach_mm": "Input validation → type-safe/RAII C++ implementation → error/lifetime handling → compile/test/sanitizer verification အစဉ်အတိုင်း လုပ်ပါ။",
+    "pseudocode_mm": "START → READ/VALIDATE input → APPLY C++ rule → PRESERVE lifetime/invariant → HANDLE error → OUTPUT → CLEAN UP → END",
+    "dry_run_mm": "Input၊ type၊ object lifetime၊ function call၊ iterator/state နှင့် output ကို အဆင့်လိုက် မှတ်တမ်းတင်ပါ။",
+    "explanation_mm": [
+      "Problem contract၊ C++ standard နှင့် ownership ကို ပထမဆုံး သတ်မှတ်ပါ။",
+      "Type၊ reference/pointer၊ function/class၊ STL operation နှင့် state ပြောင်းလဲမှုကို လိုက်ပါ။",
+      "Expected output၊ compiler warning၊ exception၊ cleanup နှင့် sanitizer evidence ကို ချိတ်ဆက်ပါ။"
+    ],
+    "time_complexity_mm": "Loop၊ STL algorithm၊ allocation၊ copy/move နှင့် I/O operation ကို implementation အလိုက် ခွဲခြမ်းပါ။",
+    "space_complexity_mm": "Stack၊ heap၊ container capacity၊ temporary object၊ recursion stack နှင့် shared ownership state ကို ခွဲခြားပါ။",
+    "common_mistakes_mm": [
+      "lifetime/ownership မစစ်ခြင်း",
+      "iterator/boundary မစစ်ခြင်း",
+      "unverified compiler output ကို actual result ဟု ယူဆခြင်း"
+    ],
+    "best_practices_mm": [
+      "RAII/Rule of Zero သုံးပါ",
+      "const/STL/standard algorithm သုံးပါ",
+      "warnings၊ sanitizer နှင့် tests run ပါ"
+    ],
+    "practice_task_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း နမူနာ၏ type၊ ownership သို့မဟုတ် input တစ်ခုကို ပြောင်းပြီး output၊ lifetime၊ safety နှင့် performance သက်ရောက်မှုကို ရှင်းပြပါ။",
+    "code_explanation_mm": "Source code တွင် cpp syntax နှင့် modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို ချိတ်ထားသည်။ Header၊ namespace၊ type၊ constructor/function၊ pointer/reference နှင့် cleanup boundary ကို code အတိုင်း ဖတ်ပါ။"
   },
   {
     "id": "7950a373-fe8f-5d19-c4bc-6d16bc4af81e",
@@ -864,7 +1312,35 @@
     "solution": null,
     "execution_mode": "conceptual",
     "verification_status": "unverified",
-    "source_provenance": "course-scenario"
+    "source_provenance": "course-scenario",
+    "title_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း — type/lifetime variation နမူနာ 17",
+    "objective_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို type/lifetime variation အခြေအနေတွင် C++20 syntax၊ ownership၊ expected output နှင့် verification ဖြင့် ရှင်းပြရန်။",
+    "description_mm": "ဤနမူနာသည် [object Object] — မြန်မာလို လေ့လာခြင်း အတွက် type/lifetime variation ဖြစ်သည်။ Source code၊ input၊ output၊ compiler context၊ memory/lifetime နှင့် verification ကို သီးခြားဖော်ပြထားပြီး platform execution claim မရှိပါ။",
+    "problem_statement_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို အသုံးပြု၍ သတ်မှတ်ထားသော input/output contract နှင့် resource ownership ကို မှန်ကန်စွာ ဖြေရှင်းရန်။",
+    "constraints_mm": "C++20 standard၊ compiler version၊ header၊ input range၊ ownership၊ exception safety နှင့် portability rule ကို သတ်မှတ်ပါ။",
+    "expected_behavior_mm": "Valid input အတွက် expected output ဖြစ်ရမည်။ Empty input၊ boundary၊ invalid memory access၊ exception နှင့် ownership failure ကို သီးခြားစစ်ပါ။",
+    "algorithm_approach_mm": "Input validation → type-safe/RAII C++ implementation → error/lifetime handling → compile/test/sanitizer verification အစဉ်အတိုင်း လုပ်ပါ။",
+    "pseudocode_mm": "START → READ/VALIDATE input → APPLY C++ rule → PRESERVE lifetime/invariant → HANDLE error → OUTPUT → CLEAN UP → END",
+    "dry_run_mm": "Input၊ type၊ object lifetime၊ function call၊ iterator/state နှင့် output ကို အဆင့်လိုက် မှတ်တမ်းတင်ပါ။",
+    "explanation_mm": [
+      "Problem contract၊ C++ standard နှင့် ownership ကို ပထမဆုံး သတ်မှတ်ပါ။",
+      "Type၊ reference/pointer၊ function/class၊ STL operation နှင့် state ပြောင်းလဲမှုကို လိုက်ပါ။",
+      "Expected output၊ compiler warning၊ exception၊ cleanup နှင့် sanitizer evidence ကို ချိတ်ဆက်ပါ။"
+    ],
+    "time_complexity_mm": "Loop၊ STL algorithm၊ allocation၊ copy/move နှင့် I/O operation ကို implementation အလိုက် ခွဲခြမ်းပါ။",
+    "space_complexity_mm": "Stack၊ heap၊ container capacity၊ temporary object၊ recursion stack နှင့် shared ownership state ကို ခွဲခြားပါ။",
+    "common_mistakes_mm": [
+      "lifetime/ownership မစစ်ခြင်း",
+      "iterator/boundary မစစ်ခြင်း",
+      "unverified compiler output ကို actual result ဟု ယူဆခြင်း"
+    ],
+    "best_practices_mm": [
+      "RAII/Rule of Zero သုံးပါ",
+      "const/STL/standard algorithm သုံးပါ",
+      "warnings၊ sanitizer နှင့် tests run ပါ"
+    ],
+    "practice_task_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း နမူနာ၏ type၊ ownership သို့မဟုတ် input တစ်ခုကို ပြောင်းပြီး output၊ lifetime၊ safety နှင့် performance သက်ရောက်မှုကို ရှင်းပြပါ။",
+    "code_explanation_mm": "Source code တွင် cpp syntax နှင့် modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို ချိတ်ထားသည်။ Header၊ namespace၊ type၊ constructor/function၊ pointer/reference နှင့် cleanup boundary ကို code အတိုင်း ဖတ်ပါ။"
   },
   {
     "id": "00fcbe60-3e68-2312-7faf-a7173284864e",
@@ -915,7 +1391,35 @@
     "solution": null,
     "execution_mode": "conceptual",
     "verification_status": "unverified",
-    "source_provenance": "course-scenario"
+    "source_provenance": "course-scenario",
+    "title_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း — STL/application use case နမူနာ 18",
+    "objective_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို STL/application use case အခြေအနေတွင် C++20 syntax၊ ownership၊ expected output နှင့် verification ဖြင့် ရှင်းပြရန်။",
+    "description_mm": "ဤနမူနာသည် [object Object] — မြန်မာလို လေ့လာခြင်း အတွက် STL/application use case ဖြစ်သည်။ Source code၊ input၊ output၊ compiler context၊ memory/lifetime နှင့် verification ကို သီးခြားဖော်ပြထားပြီး platform execution claim မရှိပါ။",
+    "problem_statement_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို အသုံးပြု၍ သတ်မှတ်ထားသော input/output contract နှင့် resource ownership ကို မှန်ကန်စွာ ဖြေရှင်းရန်။",
+    "constraints_mm": "C++20 standard၊ compiler version၊ header၊ input range၊ ownership၊ exception safety နှင့် portability rule ကို သတ်မှတ်ပါ။",
+    "expected_behavior_mm": "Valid input အတွက် expected output ဖြစ်ရမည်။ Empty input၊ boundary၊ invalid memory access၊ exception နှင့် ownership failure ကို သီးခြားစစ်ပါ။",
+    "algorithm_approach_mm": "Input validation → type-safe/RAII C++ implementation → error/lifetime handling → compile/test/sanitizer verification အစဉ်အတိုင်း လုပ်ပါ။",
+    "pseudocode_mm": "START → READ/VALIDATE input → APPLY C++ rule → PRESERVE lifetime/invariant → HANDLE error → OUTPUT → CLEAN UP → END",
+    "dry_run_mm": "Input၊ type၊ object lifetime၊ function call၊ iterator/state နှင့် output ကို အဆင့်လိုက် မှတ်တမ်းတင်ပါ။",
+    "explanation_mm": [
+      "Problem contract၊ C++ standard နှင့် ownership ကို ပထမဆုံး သတ်မှတ်ပါ။",
+      "Type၊ reference/pointer၊ function/class၊ STL operation နှင့် state ပြောင်းလဲမှုကို လိုက်ပါ။",
+      "Expected output၊ compiler warning၊ exception၊ cleanup နှင့် sanitizer evidence ကို ချိတ်ဆက်ပါ။"
+    ],
+    "time_complexity_mm": "Loop၊ STL algorithm၊ allocation၊ copy/move နှင့် I/O operation ကို implementation အလိုက် ခွဲခြမ်းပါ။",
+    "space_complexity_mm": "Stack၊ heap၊ container capacity၊ temporary object၊ recursion stack နှင့် shared ownership state ကို ခွဲခြားပါ။",
+    "common_mistakes_mm": [
+      "lifetime/ownership မစစ်ခြင်း",
+      "iterator/boundary မစစ်ခြင်း",
+      "unverified compiler output ကို actual result ဟု ယူဆခြင်း"
+    ],
+    "best_practices_mm": [
+      "RAII/Rule of Zero သုံးပါ",
+      "const/STL/standard algorithm သုံးပါ",
+      "warnings၊ sanitizer နှင့် tests run ပါ"
+    ],
+    "practice_task_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း နမူနာ၏ type၊ ownership သို့မဟုတ် input တစ်ခုကို ပြောင်းပြီး output၊ lifetime၊ safety နှင့် performance သက်ရောက်မှုကို ရှင်းပြပါ။",
+    "code_explanation_mm": "Source code တွင် cpp syntax နှင့် modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို ချိတ်ထားသည်။ Header၊ namespace၊ type၊ constructor/function၊ pointer/reference နှင့် cleanup boundary ကို code အတိုင်း ဖတ်ပါ။"
   },
   {
     "id": "a8b77253-9c78-3c84-032b-3fefebb1772d",
@@ -966,7 +1470,35 @@
     "solution": null,
     "execution_mode": "conceptual",
     "verification_status": "unverified",
-    "source_provenance": "course-scenario"
+    "source_provenance": "course-scenario",
+    "title_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း — edge case နှင့် safety နမူနာ 19",
+    "objective_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို edge case နှင့် safety အခြေအနေတွင် C++20 syntax၊ ownership၊ expected output နှင့် verification ဖြင့် ရှင်းပြရန်။",
+    "description_mm": "ဤနမူနာသည် [object Object] — မြန်မာလို လေ့လာခြင်း အတွက် edge case နှင့် safety ဖြစ်သည်။ Source code၊ input၊ output၊ compiler context၊ memory/lifetime နှင့် verification ကို သီးခြားဖော်ပြထားပြီး platform execution claim မရှိပါ။",
+    "problem_statement_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို အသုံးပြု၍ သတ်မှတ်ထားသော input/output contract နှင့် resource ownership ကို မှန်ကန်စွာ ဖြေရှင်းရန်။",
+    "constraints_mm": "C++20 standard၊ compiler version၊ header၊ input range၊ ownership၊ exception safety နှင့် portability rule ကို သတ်မှတ်ပါ။",
+    "expected_behavior_mm": "Valid input အတွက် expected output ဖြစ်ရမည်။ Empty input၊ boundary၊ invalid memory access၊ exception နှင့် ownership failure ကို သီးခြားစစ်ပါ။",
+    "algorithm_approach_mm": "Input validation → type-safe/RAII C++ implementation → error/lifetime handling → compile/test/sanitizer verification အစဉ်အတိုင်း လုပ်ပါ။",
+    "pseudocode_mm": "START → READ/VALIDATE input → APPLY C++ rule → PRESERVE lifetime/invariant → HANDLE error → OUTPUT → CLEAN UP → END",
+    "dry_run_mm": "Input၊ type၊ object lifetime၊ function call၊ iterator/state နှင့် output ကို အဆင့်လိုက် မှတ်တမ်းတင်ပါ။",
+    "explanation_mm": [
+      "Problem contract၊ C++ standard နှင့် ownership ကို ပထမဆုံး သတ်မှတ်ပါ။",
+      "Type၊ reference/pointer၊ function/class၊ STL operation နှင့် state ပြောင်းလဲမှုကို လိုက်ပါ။",
+      "Expected output၊ compiler warning၊ exception၊ cleanup နှင့် sanitizer evidence ကို ချိတ်ဆက်ပါ။"
+    ],
+    "time_complexity_mm": "Loop၊ STL algorithm၊ allocation၊ copy/move နှင့် I/O operation ကို implementation အလိုက် ခွဲခြမ်းပါ။",
+    "space_complexity_mm": "Stack၊ heap၊ container capacity၊ temporary object၊ recursion stack နှင့် shared ownership state ကို ခွဲခြားပါ။",
+    "common_mistakes_mm": [
+      "lifetime/ownership မစစ်ခြင်း",
+      "iterator/boundary မစစ်ခြင်း",
+      "unverified compiler output ကို actual result ဟု ယူဆခြင်း"
+    ],
+    "best_practices_mm": [
+      "RAII/Rule of Zero သုံးပါ",
+      "const/STL/standard algorithm သုံးပါ",
+      "warnings၊ sanitizer နှင့် tests run ပါ"
+    ],
+    "practice_task_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း နမူနာ၏ type၊ ownership သို့မဟုတ် input တစ်ခုကို ပြောင်းပြီး output၊ lifetime၊ safety နှင့် performance သက်ရောက်မှုကို ရှင်းပြပါ။",
+    "code_explanation_mm": "Source code တွင် cpp syntax နှင့် modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို ချိတ်ထားသည်။ Header၊ namespace၊ type၊ constructor/function၊ pointer/reference နှင့် cleanup boundary ကို code အတိုင်း ဖတ်ပါ။"
   },
   {
     "id": "5412b726-a8b3-4a73-1a5e-4316303de405",
@@ -1017,6 +1549,34 @@
     "solution": null,
     "execution_mode": "conceptual",
     "verification_status": "unverified",
-    "source_provenance": "course-scenario"
+    "source_provenance": "course-scenario",
+    "title_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း — professional C++ design နမူနာ 20",
+    "objective_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို professional C++ design အခြေအနေတွင် C++20 syntax၊ ownership၊ expected output နှင့် verification ဖြင့် ရှင်းပြရန်။",
+    "description_mm": "ဤနမူနာသည် [object Object] — မြန်မာလို လေ့လာခြင်း အတွက် professional C++ design ဖြစ်သည်။ Source code၊ input၊ output၊ compiler context၊ memory/lifetime နှင့် verification ကို သီးခြားဖော်ပြထားပြီး platform execution claim မရှိပါ။",
+    "problem_statement_mm": "modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို အသုံးပြု၍ သတ်မှတ်ထားသော input/output contract နှင့် resource ownership ကို မှန်ကန်စွာ ဖြေရှင်းရန်။",
+    "constraints_mm": "C++20 standard၊ compiler version၊ header၊ input range၊ ownership၊ exception safety နှင့် portability rule ကို သတ်မှတ်ပါ။",
+    "expected_behavior_mm": "Valid input အတွက် expected output ဖြစ်ရမည်။ Empty input၊ boundary၊ invalid memory access၊ exception နှင့် ownership failure ကို သီးခြားစစ်ပါ။",
+    "algorithm_approach_mm": "Input validation → type-safe/RAII C++ implementation → error/lifetime handling → compile/test/sanitizer verification အစဉ်အတိုင်း လုပ်ပါ။",
+    "pseudocode_mm": "START → READ/VALIDATE input → APPLY C++ rule → PRESERVE lifetime/invariant → HANDLE error → OUTPUT → CLEAN UP → END",
+    "dry_run_mm": "Input၊ type၊ object lifetime၊ function call၊ iterator/state နှင့် output ကို အဆင့်လိုက် မှတ်တမ်းတင်ပါ။",
+    "explanation_mm": [
+      "Problem contract၊ C++ standard နှင့် ownership ကို ပထမဆုံး သတ်မှတ်ပါ။",
+      "Type၊ reference/pointer၊ function/class၊ STL operation နှင့် state ပြောင်းလဲမှုကို လိုက်ပါ။",
+      "Expected output၊ compiler warning၊ exception၊ cleanup နှင့် sanitizer evidence ကို ချိတ်ဆက်ပါ။"
+    ],
+    "time_complexity_mm": "Loop၊ STL algorithm၊ allocation၊ copy/move နှင့် I/O operation ကို implementation အလိုက် ခွဲခြမ်းပါ။",
+    "space_complexity_mm": "Stack၊ heap၊ container capacity၊ temporary object၊ recursion stack နှင့် shared ownership state ကို ခွဲခြားပါ။",
+    "common_mistakes_mm": [
+      "lifetime/ownership မစစ်ခြင်း",
+      "iterator/boundary မစစ်ခြင်း",
+      "unverified compiler output ကို actual result ဟု ယူဆခြင်း"
+    ],
+    "best_practices_mm": [
+      "RAII/Rule of Zero သုံးပါ",
+      "const/STL/standard algorithm သုံးပါ",
+      "warnings၊ sanitizer နှင့် tests run ပါ"
+    ],
+    "practice_task_mm": "[object Object] — မြန်မာလို လေ့လာခြင်း နမူနာ၏ type၊ ownership သို့မဟုတ် input တစ်ခုကို ပြောင်းပြီး output၊ lifetime၊ safety နှင့် performance သက်ရောက်မှုကို ရှင်းပြပါ။",
+    "code_explanation_mm": "Source code တွင် cpp syntax နှင့် modern C++20၊ move semantics၊ smart pointer နှင့် structured binding ကို ချိတ်ထားသည်။ Header၊ namespace၊ type၊ constructor/function၊ pointer/reference နှင့် cleanup boundary ကို code အတိုင်း ဖတ်ပါ။"
   }
 ]
