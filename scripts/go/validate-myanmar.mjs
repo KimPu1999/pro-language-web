@@ -1,0 +1,12 @@
+import fs from "node:fs";
+import path from "node:path";
+const root = path.resolve("apps/platform/content/courses/go");
+const read = p => JSON.parse(fs.readFileSync(p, "utf8"));
+const mm = value => /[က-႟]/.test(String(value ?? ""));
+const course = read(path.join(root, "course.json")); const modulesData = read(path.join(root, "modules.json")); const examples = read(path.join(root, "examples/lesson-examples.json")); const syntax = read(path.join(root, "syntax/index.json"));
+const errors = [], warnings = [], lessons = [];
+if (!mm(course.title_mm) || !mm(course.description_mm) || !mm(course.outcomes_mm)) errors.push("course metadata Burmese coverage missing");
+for (const mod of modulesData.modules) { if (!mm(mod.title_mm) || !mm(mod.description_mm) || !mm(mod.learning_objectives_mm)) errors.push(`module missing Burmese fields: ${mod.title}`); for (const ref of mod.lessons ?? []) { const l = read(path.join(root, ref.content_file)); lessons.push(l); if (!mm(l.title_mm) || !mm(l.description_mm) || !mm(l.content_mm) || l.content_mm.length < 900 || !l.translation?.myanmar_complete) errors.push(`lesson translation incomplete: ${l.slug}`); if ((l.exercises ?? []).length < 3) errors.push(`lesson exercises < 3: ${l.slug}`); for (const ex of l.exercises ?? []) if (!mm(ex.title_mm) || !mm(ex.instructions_mm) || !mm(ex.expected_result_mm)) errors.push(`exercise translation incomplete: ${l.slug}`); if (!l.quiz?.questions?.length) warnings.push(`lesson has no quiz: ${l.slug}`); for (const q of l.quiz?.questions ?? []) if (!mm(q.prompt_mm) || !mm(q.explanation_mm)) errors.push(`quiz translation incomplete: ${l.slug}`); if ((examples.lessons[l.id] ?? []).length < 5) errors.push(`lesson examples < 5: ${l.slug}`); } }
+for (const item of syntax.items) { if (item.translation_status !== "myanmar-complete" || !mm(item.title_mm) || !mm(item.description_mm)) errors.push(`reference translation incomplete: ${item.title}`); const f = path.join(root, item.content_file); const ref = read(f); if ((ref.examples ?? []).length < 5) errors.push(`reference examples < 5: ${item.title}`); }
+const result = { course: "go", version: "1.27", modules: modulesData.modules.length, lessons: lessons.length, lesson_examples: Object.values(examples.lessons).reduce((n, x) => n + x.length, 0), references: syntax.items.length, errors, warnings, complete: errors.length === 0 };
+console.log(JSON.stringify(result, null, 2)); process.exitCode = errors.length ? 1 : 0;

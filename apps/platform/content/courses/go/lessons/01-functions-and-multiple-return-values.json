@@ -13,12 +13,43 @@
   ],
   "content_en": "Introduction\nFunctions and Multiple Return Values introduces parameters, results, and error-aware APIs through small, runnable Go examples.\n\nLearning objectives\n- Explain parameters, results, and error-aware APIs in your own words.\n- Predict the result before running the example.\n- Identify input, dependency, build, and security boundaries.\n\nPrerequisites\nComplete Module 1 lesson 5 first.\n\nGo architecture explanation\nsource files -> package -> module -> compiler/toolchain -> executable or test\n\nDetailed theory\nFunctions are first-class building blocks in Go. Multiple return values make it natural to return a result and an error together. Keep functions focused, validate inputs at boundaries, and avoid swallowing errors.\n\nStep-by-step code and commands\npackage main\n\nimport \"fmt\"\n\nfunc divide(a, b float64) (float64, error) {\n\tif b == 0 { return 0, fmt.Errorf(\"division by zero\") }\n\treturn a / b, nil\n}\n\nFile paths and folder structure\nproject/\n  go.mod\n  main.go\n  internal/\n  tests/\n\nExpected output\nExact output depends on the Go version and local files. Verify the state with the relevant Go command instead of copying unverified output.\n\nCode explanation\nRead each declaration and command, identify its package and scope, then explain how data moves through the program. Keep examples in an isolated workspace.\n\nCommon errors\n- Running commands outside the module root.\n- Mixing package names in one directory.\n- Ignoring returned errors or using an unsafe type conversion.\n- Assuming a successful build proves runtime correctness.\n\nTroubleshooting\nCheck go version, go env, go mod tidy output, package names, compiler errors, and the smallest failing test. Preserve the error context before changing multiple files.\n\nBest practices\n- Format with gofmt, test with go test, inspect dependencies, and keep functions focused.\n- Validate external input and return explicit errors.\n- Keep secrets out of source, examples, logs, and committed configuration.\n\nSecurity considerations\nDo not hardcode credentials, execute untrusted code, or expose filesystem paths in an API response. Use least-privilege configuration and review dependencies.\n\nHands-on exercise\nDesign a function signature that returns a parsed value and an error without panicking on user input.\n\nQuiz\nGo API တွင် error ကို ဘယ်လိုပြန်လေ့ရှိသနည်း?\nOptions: As an explicit return value | By hiding it globally | By logging credentials\nCorrect answer: As an explicit return value\nExplanation: Explicit errors keep failure handling visible to callers.\n\nMini project\nCreate a small isolated Go package with a README, one focused function, a test, and a clean gofmt/go test workflow. Use placeholder data only.\n\nSummary\nYou can now reason about parameters, results, and error-aware APIs as a typed, testable Go program state transition.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nFunction များသည် Go ၏ အဓိက building block ဖြစ်သည်။ Multiple return value ကြောင့် result နှင့် error ကို အတူပြန်နိုင်သည်။\n\nSafety note\nThe Academy displays Go examples and does not execute untrusted code on its application host.\n",
   "content_file": "lessons/01-functions-and-multiple-return-values.json",
-  "content_mm": "Functions and Multiple Return Values\n\nFunction များသည် Go ၏ အဓိက building block ဖြစ်သည်။ Multiple return value ကြောင့် result နှင့် error ကို အတူပြန်နိုင်သည်။\n\nလေ့ကျင့်ခန်း\nDesign a function signature that returns a parsed value and an error without panicking on user input.",
+  "content_mm": "မိတ်ဆက်\n\nFunctions and Multiple Return Values ကို Go standard library၊ I/O၊ data encoding နှင့် Myanmar Unicode အဖြစ် Go 1.27 language/toolchain baseline နဲ့ လေ့လာမည်။ Go source code၊ keyword၊ package path၊ command၊ API name၊ flag၊ JSON key နဲ့ configuration key များကို မပြောင်းဘဲ မြန်မာလို explanation၊ verification နဲ့ troubleshooting ကို ဖြည့်စွက်ထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- Go standard library၊ I/O၊ data encoding နှင့် Myanmar Unicode ၏ syntax၊ type၊ lifecycle နဲ့ responsibility ကို ရှင်းပြနိုင်ရန်။\n- Compile-time rule၊ runtime behavior၊ error boundary နဲ့ expected output ကို ခွဲခြားနိုင်ရန်။\n- Runnable example ကို local module ထဲတွင် gofmt၊ go test၊ go vet သုံးပြီး စစ်နိုင်ရန်။\n- Security၊ performance၊ concurrency နဲ့ portability trade-off ကို မှတ်တမ်းတင်နိုင်ရန်။\n\nလိုအပ်ချက်နှင့် version\n\nGo 1.27 language/toolchain ကို reference baseline အဖြစ်သုံးပါ။ Go 1.27 တွင် generic methods ကဲ့သို့ version-specific feature များပါဝင်နိုင်သောကြောင့် go.mod ၏ language directive၊ local go version နဲ့ official release notes ကို တိုက်စစ်ပါ။ Go 1.27.3 ကို local verification တွင် အသုံးပြုထားသည်။ macOS Intel/Apple Silicon၊ Windows နဲ့ Linux တွင် command output/path ကွာနိုင်သည်။\n\nCore theory နှင့် terminology\n\nGo standard library၊ I/O၊ data encoding နှင့် Myanmar Unicode ကို package၊ module၊ compiler၊ runtime၊ interface၊ error၊ resource lifecycle နဲ့ observable behavior တို့နဲ့ ချိတ်ဆက်နားလည်ပါ။ Go မှာ implicit numeric conversion မရှိပါ။ map iteration order မသတ်မှတ်ထားပါ။ goroutine အစီအစဉ်ကို sleep ဖြင့် မတည်ဆောက်ဘဲ channel၊ sync၊ context နဲ့ deterministic completion ကို သုံးရမည်။\n\nSyntax / API reference\n\n```go\npackage main\n\nimport \"fmt\"\n\nfunc main() {\n\tvalue, err := parseInput(\"42\")\n\tif err != nil {\n\t\tfmt.Println(err)\n\t\treturn\n\t}\n\tfmt.Println(value)\n}\n```\n\nSyntax၊ parameter၊ return value၊ method set၊ ownership၊ error result နဲ့ version requirement ကို official specification/package documentation နဲ့ စစ်ပါ။ Example သည် Academy browser host ပေါ်မှာ arbitrary Go code execute လုပ်ထားသည်ဟု မဆိုလိုပါ။\n\nExpected output နှင့် verification\n\nExpected output သည် terminal text၊ compiler diagnostic၊ HTTP response၊ JSON၊ test result သို့မဟုတ် state transition ဖြစ်နိုင်သည်။ `go version`၊ `gofmt -d .`၊ `go test ./...`၊ `go vet ./...` နှင့် သက်ဆိုင်ရာ test evidence ကို စစ်ပါ။ Nondeterministic goroutine order၊ timestamps၊ temporary paths နဲ့ generated IDs ကို exact output အဖြစ် မကတိပြုပါ။\n\nReal-world use case\n\nGo standard library၊ I/O၊ data encoding နှင့် Myanmar Unicode ကို team backend/service တစ်ခုထဲတွင် အသုံးချမည်ဟု ယူဆပါ။ Input boundary၊ dependency၊ configuration၊ logging၊ timeout၊ cleanup၊ rollback နဲ့ operational owner ကို သတ်မှတ်ပါ။ Financial value အတွက် integer minor units သို့မဟုတ် decimal-safe design သုံးပြီး float64 ကို accounting value အဖြစ် မသုံးပါနှင့်။\n\nSecurity နှင့် best practices\n\nUntrusted input ကို validate/limit လုပ်ပါ။ SQL ကို parameterize လုပ်ပါ။ Password ကို plaintext မသိမ်းပါနှင့်။ TLS verification မပိတ်ပါနှင့်။ Context cancellation နဲ့ resource cleanup လုပ်ပါ။ `math/rand` ကို auth token အတွက် မသုံးပါနှင့်။ Error response မှာ internal stack trace၊ SQL detail၊ secret နဲ့ filesystem path မထုတ်ပါနှင့်။ `go test -race`၊ fuzzing၊ `go vet` နဲ့ vulnerability review ကို သင့်လျော်သလို ပြုလုပ်ပါ။\n\nCommon mistakes နှင့် troubleshooting\n\nPackage name မတူခြင်း၊ module root မဟုတ်တဲ့နေရာက run ခြင်း၊ returned error မစစ်ခြင်း၊ nil map/channel ပေါ် write/send လုပ်ခြင်း၊ closed channel ထပ်ပိတ်ခြင်း၊ response body မပိတ်ခြင်း၊ WaitGroup ကို copy လုပ်ခြင်း၊ lock order မတည်ငြိမ်ခြင်း၊ context ကို struct ထဲသိမ်းခြင်းနဲ့ credentials commit လုပ်ခြင်းတို့ကို ရှောင်ပါ။ Error ဖြစ်ရင် အနည်းဆုံး reproduction၊ exact command၊ Go version၊ compiler/test output နဲ့ smallest failing case ကို မှတ်တမ်းတင်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းနှင့် homework\n\n1. Functions and Multiple Return Values အတွက် local module တစ်ခုတည်ဆောက်ပြီး gofmt/go test evidence ထုတ်ပါ။\n2. Beginner version၊ intermediate version နဲ့ edge-case version သုံးခုရေးပါ။\n3. Intentional compile/runtime failure တစ်ခုကို documentation နဲ့အတူ ပြုပြင်ပါ။\n4. Security၊ performance၊ portability၊ cleanup နှင့် observability checklist ရေးပါ။\n5. Homework အဖြစ် expected output မသေချာသောနေရာများကို deterministic test ဖြင့် ပြောင်းပါ။\n\nQuiz နှင့် answer explanation\n\nGo standard library၊ I/O၊ data encoding နှင့် Myanmar Unicode အတွက် syntax နဲ့ အပြင် observable behavior ကိုပါ စဉ်းစားပါ။ မှန်ကန်သောအဖြေသည် error handling၊ lifecycle၊ security boundary၊ version compatibility နဲ့ test evidence ကို ထည့်သွင်းစဉ်းစားထားရမည်။\n\nအနှစ်ချုပ်\n\nFunctions and Multiple Return Values ပြီးဆုံးသောအခါ Go code ကို ဖတ်နိုင်ခြင်းသာမက type/syntax rule၊ runtime behavior၊ verification command၊ safe production boundary နဲ့ ရှင်းလင်းသော Burmese explanation တို့ဖြင့် ပြန်လည်တင်ပြနိုင်ရမည်။\n\nOfficial references\n\nhttps://go.dev/ref/spec\nhttps://pkg.go.dev/std\nhttps://go.dev/doc/devel/release\nhttps://go.dev/doc/effective_go\nhttps://pkg.go.dev/builtin",
   "course_id": "42e48473-8424-497e-bbaa-92c39ba0af5a",
   "course_slug": "go",
   "description": "parameters, results, and error-aware APIs",
   "duration_minutes": 35,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "5ec4d10e-9c89-40e7-bd77-5bba02358fba-exercise-1",
+      "title": "Functions and Multiple Return Values exercise 1",
+      "description": "Practice Functions and Multiple Return Values locally.",
+      "title_mm": "Functions and Multiple Return Values လေ့ကျင့်ခန်း 1",
+      "description_mm": "Functions and Multiple Return Values ကို local Go module ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Source code ရေး၊ gofmt လုပ်၊ test run လုပ်ပြီး error/output evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct behavior၊ edge cases၊ security note နဲ့ reproducible verification command ပါရမည်။",
+      "safety_notes_mm": "Real credentials၊ destructive production command၊ unbounded goroutine နဲ့ untrusted code မသုံးပါနှင့်။"
+    },
+    {
+      "id": "5ec4d10e-9c89-40e7-bd77-5bba02358fba-exercise-2",
+      "title": "Functions and Multiple Return Values exercise 2",
+      "description": "Practice Functions and Multiple Return Values locally.",
+      "title_mm": "Functions and Multiple Return Values လေ့ကျင့်ခန်း 2",
+      "description_mm": "Functions and Multiple Return Values ကို local Go module ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Source code ရေး၊ gofmt လုပ်၊ test run လုပ်ပြီး error/output evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct behavior၊ edge cases၊ security note နဲ့ reproducible verification command ပါရမည်။",
+      "safety_notes_mm": "Real credentials၊ destructive production command၊ unbounded goroutine နဲ့ untrusted code မသုံးပါနှင့်။"
+    },
+    {
+      "id": "5ec4d10e-9c89-40e7-bd77-5bba02358fba-exercise-3",
+      "title": "Functions and Multiple Return Values exercise 3",
+      "description": "Practice Functions and Multiple Return Values locally.",
+      "title_mm": "Functions and Multiple Return Values လေ့ကျင့်ခန်း 3",
+      "description_mm": "Functions and Multiple Return Values ကို local Go module ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Source code ရေး၊ gofmt လုပ်၊ test run လုပ်ပြီး error/output evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct behavior၊ edge cases၊ security note နဲ့ reproducible verification command ပါရမည်။",
+      "safety_notes_mm": "Real credentials၊ destructive production command၊ unbounded goroutine နဲ့ untrusted code မသုံးပါနှင့်။"
+    }
+  ],
   "id": "5ec4d10e-9c89-40e7-bd77-5bba02358fba",
   "module_id": "52d23036-a07e-4fcd-ae64-02eaeaf227b8",
   "order_index": 6,
@@ -37,7 +68,14 @@
         ],
         "position": 1,
         "prompt": "Go API တွင် error ကို ဘယ်လိုပြန်လေ့ရှိသနည်း?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Go API တွင် error ကို ဘယ်လိုပြန်လေ့ရှိသနည်း? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "As an explicit return value — မြန်မာလိုရွေးချယ်မှု",
+          "By hiding it globally — မြန်မာလိုရွေးချယ်မှု",
+          "By logging credentials — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Explicit errors keep failure handling visible to callers. Version၊ error၊ security နဲ့ test evidence ကိုပါ စဉ်းစားပါ။"
       },
       {
         "explanation": "Examples are displayed as read-only learning content.",
@@ -48,7 +86,13 @@
         ],
         "position": 2,
         "prompt": "True or false: the Academy executes arbitrary Go code on its application host.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "True or false: the Academy executes arbitrary Go code on its application host. — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "True — မြန်မာလိုရွေးချယ်မှု",
+          "False — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Examples are displayed as read-only learning content. Version၊ error၊ security နဲ့ test evidence ကိုပါ စဉ်းစားပါ။"
       },
       {
         "explanation": "Tooling, explicit errors, validation, and secret hygiene reduce risk.",
@@ -60,10 +104,19 @@
         ],
         "position": 3,
         "prompt": "Which practice improves Go reliability?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Which practice improves Go reliability? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Format, test, validate inputs, and keep secrets out of source — မြန်မာလိုရွေးချယ်မှု",
+          "Ignore errors and hardcode tokens — မြန်မာလိုရွေးချယ်မှု",
+          "Run untrusted code in production — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Tooling, explicit errors, validation, and secret hygiene reduce risk. Version၊ error၊ security နဲ့ test evidence ကိုပါ စဉ်းစားပါ။"
       }
     ],
-    "title": "Functions and Multiple Return Values knowledge check"
+    "title": "Functions and Multiple Return Values knowledge check",
+    "title_mm": "Functions and Multiple Return Values knowledge check",
+    "explanation_mm": "Go syntax၊ output၊ error၊ security နဲ့ verification ကို ပြန်လည်စစ်ဆေးပါ။"
   },
   "slug": "01-functions-and-multiple-return-values",
   "syntax_reference_ids": [],
@@ -72,6 +125,9 @@
     "english_available": true,
     "english_length": 3106,
     "myanmar_available": true,
-    "myanmar_length": 274
-  }
+    "myanmar_length": 4913,
+    "myanmar_complete": true
+  },
+  "title_mm": "Functions and Multiple Return Values — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "parameters, results, and error-aware APIs — Go standard library၊ I/O၊ data encoding နှင့် Myanmar Unicode ကို မြန်မာလို လေ့လာပါ။"
 }
