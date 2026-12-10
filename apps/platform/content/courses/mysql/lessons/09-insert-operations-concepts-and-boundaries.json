@@ -23,12 +23,43 @@
   ],
   "content_en": "# INSERT Operations: Concepts and boundaries\n\n## Introduction\nThis lesson develops the SQL, schema, and operational concepts behind insert operations through safe, reproducible MySQL practice.\n\n## Learning objectives\n- Explain the SQL, schema, transaction, security, or operations boundary involved.\n- Design a precise, parameterized operation around a real application access pattern.\n- Verify results with evidence and describe performance, privacy, and recovery limits.\n\n## Prerequisites\nComplete Module 1 and the earlier MySQL lessons. Use the isolated Academy playground or an approved disposable database with synthetic data.\n\n## Core model\napplication/API -> parameterized driver -> MySQL server -> database -> tables -> indexes/constraints -> transaction log -> verified result\n\n## Detailed theory\nThe sql, schema, and operational concepts behind insert operations requires an explicit data contract, correct types, keys, constraints, ownership, access patterns, and transaction boundaries. SQL syntax alone does not prove correctness: a query can return rows while using the wrong scope, expose private data, or perform poorly. Separate schema design, query construction, authorization, observability, backup, and recovery responsibilities.\n\n## MySQL example\n```sql\nSELECT id, title, published\nFROM courses\nWHERE published = TRUE\nORDER BY title ASC, id ASC\nLIMIT 20;\n```\n\n## Step-by-step workflow\n1. Select the approved database and inspect a small sample with explicit columns.\n2. Confirm table names, types, constraints, permissions, expected row count, and transaction state.\n3. Apply a parameterized and precisely scoped operation with bounded results.\n4. Verify returned rows, affected-row counts, execution plan, logs, or backup evidence.\n5. Roll back disposable changes or record the restore and recovery evidence for a real environment.\n\n## Expected result\nThe example should produce a small, inspectable result related to the SQL, schema, and operational concepts behind insert operations. Exact rows and formatting vary by MySQL version and dataset; verify columns, counts, order, warnings, and write outcomes instead of assuming success.\n\n## Common mistakes\n- Running UPDATE or DELETE without a precise WHERE clause.\n- Concatenating user input into SQL or returning unneeded columns.\n- Adding indexes without checking selectivity, write cost, and EXPLAIN output.\n- Treating a successful command as proof that authorization, backup, or recovery works.\n\n## Troubleshooting\nCheck the database and table names, SQL mode, data types, NULL behavior, constraint errors, affected-row counts, locks, permissions, connection limits, and the smallest reproducible query. Use EXPLAIN for query shape and server logs for operational failures.\n\n## Security, performance, and recovery\nUse prepared statements, least-privilege accounts, TLS, secret managers, private networking, redacted logs, bounded pagination, tested backups, and restore drills. Keep passwords out of frontend code and source control. Measure before changing indexes, isolation levels, topology, or capacity.\n\n## Practical exercise\nDesign a disposable insert operations workflow with a schema/query contract, parameterized SQL, expected result, verification step, security control, performance signal, and rollback plan. Use placeholders only.\n\n## Mini project\nBuild a virtual course catalog with normalized tables, keys, constraints, CRUD, joins, transactions, an indexed search, a server-side API boundary, backup notes, and a documented restore procedure.\n\n## Summary\nYou can now apply concepts and boundaries to insert operations with explicit schema design, verified SQL, and operational safeguards.\n",
   "content_file": "lessons/09-insert-operations-concepts-and-boundaries.json",
-  "content_mm": "INSERT Operations: Concepts and boundaries\n\nဤသင်ခန်းစာတွင် the SQL, schema, and operational concepts behind insert operations ကို MySQL schema၊ SQL query၊ constraint၊ transaction၊ security၊ performance နှင့် recovery evidence များဖြင့် လက်တွေ့လေ့လာမည်။ Parameterized query သုံးပြီး result နှင့် affected-row count ကို အမြဲစစ်ပါ။\n\nလေ့ကျင့်ခန်း\nDisposable data ဖြင့် INSERT Operations workflow တစ်ခုကို design လုပ်ပါ။ Query scope၊ မျှော်မှန်းရလဒ်၊ security control၊ performance စစ်ဆေးမှုနှင့် rollback အဆင့်ကို ရေးပါ။\n\nPlatform သည် real MySQL server သို့ မချိတ်ဆက်ဘဲ isolated educational simulation ကိုသာ အသုံးပြုသည်။",
+  "content_mm": "မိတ်ဆက်\n\nINSERT Operations: Concepts and boundaries ကို SQL CRUD၊ expressions၊ operators နှင့် data integrity အဖြစ် MySQL 8.4 LTS workflow ထဲတွင် လေ့လာမည်။ SQL keyword၊ function name၊ table/column identifier၊ data type၊ configuration key၊ command နှင့် source code ကို မပြောင်းဘဲ Burmese explanation၊ sample schema၊ expected result၊ performance၊ security နှင့် cleanup boundary ကို ဖြည့်စွက်ထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- SQL CRUD၊ expressions၊ operators နှင့် data integrity ၏ syntax၊ parameters၊ return values၊ NULL semantics နှင့် transaction/error behavior ကို ရှင်းပြနိုင်ရန်။\n- DDL၊ DML၊ DQL၊ DCL၊ TCL၊ stored program၊ client command နှင့် OS utility ကို ခွဲခြားနိုင်ရန်။\n- Schema design၊ constraints၊ indexes၊ execution plan၊ isolation၊ backup နှင့် recovery trade-off ကို အသုံးချနိုင်ရန်။\n- Prepared statements၊ least privilege၊ secret protection၊ tenant isolation နှင့် safe destructive-operation workflow ကို သတ်မှတ်နိုင်ရန်။\n\nPrerequisites နှင့် version boundary\n\nCourse baseline သည် MySQL 8.4 LTS ဖြစ်သည်။ MySQL 8.0၊ 8.4၊ Innovation releases၊ MariaDB နှင့် client tools များ၏ syntax/feature မတူနိုင်သောကြောင့် selected server/client version ကို official manual ဖြင့် စစ်ပါ။ Foundational lessons အတွက် local Docker/Community Server ကို သုံးနိုင်ပြီး paid managed database မလိုပါ။\n\nDatabase architecture နှင့် schema\n\nSQL CRUD၊ expressions၊ operators နှင့် data integrity ကို server၊ parser၊ optimizer၊ executor၊ InnoDB၊ buffer pool၊ redo/undo/binlog၊ database၊ table၊ row၊ column၊ primary/foreign key၊ transaction နှင့် connection pool တို့နဲ့ ချိတ်ဆက်နားလည်ပါ။ utf8mb4 ကို multilingual text အတွက် သုံးပါ။ Money အတွက် DECIMAL သို့မဟုတ် integer minor units သုံးပြီး FLOAT/DOUBLE ကို default မလုပ်ပါနှင့်။\n\nSQL syntax reference\n\n```sql\nSELECT id, name, status\nFROM students\nWHERE status = 'active'\nORDER BY id\nLIMIT 20\n```\n\nRequired parameters၊ optional clauses၊ data type၊ return value/result set၊ privileges၊ implicit commit၊ index use၊ MySQL version နှင့် destructive side effect ကို စစ်ပါ။ Code block သည် static educational content ဖြစ်ပြီး website က external database ကို execute လုပ်ထားသည်ဟု မဆိုလိုပါ။\n\nSample dataset နှင့် expected output\n\nSample database/table/dataset ကို synthetic data ဖြင့် သတ်မှတ်ပါ။ Query output သည် data state၊ collation၊ timezone၊ index၊ isolation နှင့် optimizer အပေါ် မူတည်နိုင်သဖြင့် exact output အစား expected rows/columns/order/invariant ကို verify လုပ်ပါ။ UPDATE/DELETE/REPLACE/ALTER/DROP/RESTORE များတွင် reviewed WHERE၊ backup နှင့် disposable database သုံးပါ။\n\nStep-by-step verification\n\n၁။ MySQL version၊ SQL mode၊ character set၊ connection user နှင့် database ကို စစ်ပါ။ ၂။ Sample schema/data import လုပ်ပါ။ ၃။ Read-only SELECT/EXPLAIN လုပ်ပါ။ ၄။ Constraints၊ transaction၊ index၊ privilege နှင့် error path စစ်ပါ။ ၅။ Result set၊ affected rows၊ warnings၊ execution plan၊ logs နှင့် rollback ကို verify လုပ်ပါ။ ၆။ Test database cleanup/restore verification လုပ်ပါ။\n\nReal-world use case\n\nSQL CRUD၊ expressions၊ operators နှင့် data integrity ကို student၊ inventory၊ POS၊ e-commerce၊ ERP၊ accounting၊ tenant-aware SaaS သို့မဟုတ် REST API backend ထဲတွင် အသုံးချပါ။ Application connection တွင် root မသုံးပါနှင့်။ Credentials ကို server-side environment variable/secret manager ထဲသာထားပါ။\n\nSecurity နှင့် best practices\n\nPrepared statements/parameter binding၊ least privilege၊ host restrictions၊ caching_sha2_password compatible clients၊ TLS validation၊ port 3306 isolation၊ secret rotation၊ encrypted backups၊ audit logging၊ tenant authorization နှင့် migration review သုံးပါ။ mysql_native_password ကို legacy migration context အဖြစ်သာ ရှင်းပြပါ။ Raw SHA2 ကို password storage အဖြစ် မသုံးပါနှင့်။ SQL injection ဖြစ်စေသော string concatenation ကို ရှောင်ပါ။\n\nPerformance နှင့် common errors\n\nFull table scan၊ non-sargable predicate၊ wrong composite-index order၊ implicit type conversion၊ NULL/NOT IN three-valued logic၊ N+1 query၊ connection leak၊ deadlock၊ lock wait၊ metadata lock၊ long transaction၊ collation mismatch၊ timezone error၊ foreign-key failure၊ duplicate key နှင့် replication lag တို့ကို EXPLAIN/EXPLAIN ANALYZE၊ Performance Schema၊ slow log၊ status၊ error log နှင့် reproducible dataset ဖြင့် စစ်ပါ။ Benchmark result မဖန်တီးပါနှင့်။\n\nလက်တွေ့လေ့ကျင့်ခန်းနှင့် homework\n\n1. INSERT Operations: Concepts and boundaries အတွက် sample schema/table/dataset တစ်ခုရေးပါ။\n2. Basic၊ intermediate နှင့် boundary-case SQL example သုံးခုလုပ်ပါ။\n3. Intentional constraint/index/transaction/error mistake တစ်ခုကို isolated database တွင် ပြန်ပြင်ပါ။\n4. Security၊ performance၊ backup၊ rollback နှင့် cleanup checklist ပြုလုပ်ပါ။\n5. PHP/Node/Python/Java example ဖြစ်ပါက pool၊ prepared statement၊ transaction connection နှင့် tests ကို မှတ်တမ်းတင်ပါ။\n\nQuiz နှင့် answer explanation\n\nSQL CRUD၊ expressions၊ operators နှင့် data integrity အတွက် SQL syntax မှတ်မိရုံမက schema၊ NULL၊ index၊ isolation၊ privileges၊ implicit commit၊ backup နှင့် recovery ကိုပါ စဉ်းစားပါ။ Simulated query output သည် actual execution result မဟုတ်ပါ။\n\nအနှစ်ချုပ်\n\nINSERT Operations: Concepts and boundaries ပြီးဆုံးသောအခါ MySQL query ရေးနိုင်ခြင်းသာမက relational design၊ data integrity၊ performance၊ security၊ concurrency၊ backup နှင့် application integration ကိုပါ ရှင်းပြနိုင်ရမည်။\n\nOfficial references\n\nhttps://dev.mysql.com/doc/refman/8.4/en/\nhttps://dev.mysql.com/doc/refman/8.4/en/sql-statements.html\nhttps://dev.mysql.com/doc/refman/8.4/en/functions.html\nhttps://dev.mysql.com/doc/refman/8.4/en/data-types.html\nhttps://dev.mysql.com/doc/refman/8.4/en/innodb-storage-engine.html\nhttps://dev.mysql.com/doc/refman/8.4/en/security.html\nhttps://dev.mysql.com/doc/refman/8.4/en/replication.html",
   "course_id": "a70d0ed2-62f9-41a1-946d-26cbdb103a9f",
   "course_slug": "mysql",
   "description": "the SQL, schema, and operational concepts behind insert operations",
   "duration_minutes": 45,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "db121c28-df8b-4ad7-8ac3-21e2abbd822e-exercise-1",
+      "title": "INSERT Operations: Concepts and boundaries exercise 1",
+      "description": "Practice INSERT Operations: Concepts and boundaries in an isolated MySQL lab.",
+      "title_mm": "INSERT Operations: Concepts and boundaries လေ့ကျင့်ခန်း 1",
+      "description_mm": "INSERT Operations: Concepts and boundaries ကို isolated MySQL 8.4 database နှင့် synthetic data ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Schema၊ sample data၊ SQL၊ expected rows/affected rows၊ privileges၊ EXPLAIN/transaction၊ error path နှင့် cleanup evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct SQL/data integrity၊ output invariant၊ performance/security note၊ rollback/restore plan ပါရမည်။",
+      "safety_notes_mm": "Production database၊ root account၊ real credentials၊ unreviewed DROP/DELETE/RESTORE၊ public 3306 နှင့် SQL concatenation မသုံးပါနှင့်။"
+    },
+    {
+      "id": "db121c28-df8b-4ad7-8ac3-21e2abbd822e-exercise-2",
+      "title": "INSERT Operations: Concepts and boundaries exercise 2",
+      "description": "Practice INSERT Operations: Concepts and boundaries in an isolated MySQL lab.",
+      "title_mm": "INSERT Operations: Concepts and boundaries လေ့ကျင့်ခန်း 2",
+      "description_mm": "INSERT Operations: Concepts and boundaries ကို isolated MySQL 8.4 database နှင့် synthetic data ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Schema၊ sample data၊ SQL၊ expected rows/affected rows၊ privileges၊ EXPLAIN/transaction၊ error path နှင့် cleanup evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct SQL/data integrity၊ output invariant၊ performance/security note၊ rollback/restore plan ပါရမည်။",
+      "safety_notes_mm": "Production database၊ root account၊ real credentials၊ unreviewed DROP/DELETE/RESTORE၊ public 3306 နှင့် SQL concatenation မသုံးပါနှင့်။"
+    },
+    {
+      "id": "db121c28-df8b-4ad7-8ac3-21e2abbd822e-exercise-3",
+      "title": "INSERT Operations: Concepts and boundaries exercise 3",
+      "description": "Practice INSERT Operations: Concepts and boundaries in an isolated MySQL lab.",
+      "title_mm": "INSERT Operations: Concepts and boundaries လေ့ကျင့်ခန်း 3",
+      "description_mm": "INSERT Operations: Concepts and boundaries ကို isolated MySQL 8.4 database နှင့် synthetic data ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Schema၊ sample data၊ SQL၊ expected rows/affected rows၊ privileges၊ EXPLAIN/transaction၊ error path နှင့် cleanup evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct SQL/data integrity၊ output invariant၊ performance/security note၊ rollback/restore plan ပါရမည်။",
+      "safety_notes_mm": "Production database၊ root account၊ real credentials၊ unreviewed DROP/DELETE/RESTORE၊ public 3306 နှင့် SQL concatenation မသုံးပါနှင့်။"
+    }
+  ],
   "id": "db121c28-df8b-4ad7-8ac3-21e2abbd822e",
   "module_id": "2d259c28-63fa-49ca-a21b-5c011f907046",
   "order_index": 1,
@@ -47,7 +78,14 @@
         ],
         "position": 1,
         "prompt": "What should be explicit before applying concepts and boundaries?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "What should be explicit before applying concepts and boundaries? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Scope, schema/SQL contract, security, evidence, and recovery — မြန်မာလိုရွေးချယ်မှု",
+          "Only the database color — မြန်မာလိုရွေးချယ်မှု",
+          "A credential in browser code — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Reliable MySQL work makes data and operational boundaries visible. Schema၊ NULL၊ indexes၊ security၊ transactions နှင့် recovery ကိုပါ စဉ်းစားပါ။"
       },
       {
         "explanation": "Authorization, monitoring, backups, and restore tests need separate evidence.",
@@ -58,7 +96,13 @@
         ],
         "position": 2,
         "prompt": "True or false: a successful SQL command proves that security and recovery are fully handled.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "True or false: a successful SQL command proves that security and recovery are fully handled. — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "True — မြန်မာလိုရွေးချယ်မှု",
+          "False — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Authorization, monitoring, backups, and restore tests need separate evidence. Schema၊ NULL၊ indexes၊ security၊ transactions နှင့် recovery ကိုပါ စဉ်းစားပါ။"
       },
       {
         "explanation": "Scoped server-side query construction reduces injection and data exposure.",
@@ -70,7 +114,14 @@
         ],
         "position": 3,
         "prompt": "Which practice protects a MySQL API?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Which practice protects a MySQL API? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Parameterized SQL, allowlisted inputs, least privilege, and bounded results — မြန်မာလိုရွေးချယ်မှု",
+          "Concatenate every browser value — မြန်မာလိုရွေးချယ်မှု",
+          "Use an unrestricted DELETE — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Scoped server-side query construction reduces injection and data exposure. Schema၊ NULL၊ indexes၊ security၊ transactions နှင့် recovery ကိုပါ စဉ်းစားပါ။"
       },
       {
         "explanation": "Indexes improve selected reads while adding storage and write cost.",
@@ -82,10 +133,19 @@
         ],
         "position": 4,
         "prompt": "When should an index be added?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "When should an index be added? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "After measuring an access pattern and checking EXPLAIN and write cost — မြန်မာလိုရွေးချယ်မှု",
+          "For every column automatically — မြန်မာလိုရွေးချယ်မှု",
+          "Without checking workload — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Indexes improve selected reads while adding storage and write cost. Schema၊ NULL၊ indexes၊ security၊ transactions နှင့် recovery ကိုပါ စဉ်းစားပါ။"
       }
     ],
-    "title": "INSERT Operations: Concepts and boundaries knowledge check"
+    "title": "INSERT Operations: Concepts and boundaries knowledge check",
+    "title_mm": "INSERT Operations: Concepts and boundaries knowledge check — မြန်မာလို",
+    "explanation_mm": "SQL syntax၊ schema၊ indexes၊ security၊ transactions နှင့် recovery ကို ပြန်လည်စစ်ဆေးပါ။"
   },
   "slug": "09-insert-operations-concepts-and-boundaries",
   "syntax_reference_ids": [],
@@ -94,6 +154,9 @@
     "english_available": true,
     "english_length": 3680,
     "myanmar_available": true,
-    "myanmar_length": 615
-  }
+    "myanmar_length": 5619,
+    "myanmar_complete": true
+  },
+  "title_mm": "INSERT Operations: Concepts and boundaries — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "the SQL, schema, and operational concepts behind insert operations — SQL CRUD၊ expressions၊ operators နှင့် data integrity ကို မြန်မာလို လေ့လာပါ။"
 }

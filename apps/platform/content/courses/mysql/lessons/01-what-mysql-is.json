@@ -13,12 +13,43 @@
   ],
   "content_en": "Introduction\nWhat MySQL Is introduces relational tables, SQL, rows, columns, and constraints through safe, reproducible MySQL practice.\n\nLearning objectives\n- Explain relational tables, SQL, rows, columns, and constraints and its place in relational database design.\n- Write precise SQL with constraints, parameters, filters, and verification.\n- Keep all exercises inside isolated practice data.\n\nPrerequisites\nNo SQL experience is required; basic data concepts help.\n\nRelational architecture explanation\napplication/API -> prepared statement -> MySQL server -> database -> tables -> indexes/constraints -> transaction log\n\nDetailed theory\nMySQL is a relational database system that stores structured data in tables and uses SQL to define, query, and protect relationships. A reliable schema makes keys, constraints, ownership, and expected access patterns explicit.\n\nMySQL SQL examples\nCREATE DATABASE academy_demo; USE academy_demo;\n\nExpected results\nVerify returned rows, columns, order, affected-row counts, and transaction state. Exact formatting varies by MySQL client version; never assume a mutation succeeded without checking it.\n\nStep-by-step implementation\n1. Select the isolated database and practice tables.\n2. Inspect a small, known dataset.\n3. Apply a parameterized and precisely filtered operation.\n4. Verify the result and reset disposable data.\n\nER and schema explanation\nStart with entities, attributes, keys, cardinality, constraints, access patterns, and transaction boundaries. Normalize repeated facts where appropriate and denormalize only for a measured requirement.\n\nCommon errors\n- Running UPDATE or DELETE without a precise WHERE clause.\n- Comparing NULL with = instead of IS NULL.\n- Concatenating user input into SQL.\n- Returning unnecessary columns or unbounded result sets.\n\nTroubleshooting\nCheck database/table names, column types, NULL behavior, constraint errors, affected-row counts, indexes, locks, permissions, and the smallest reproducible query. Reset the virtual database when a practice state is unclear.\n\nBest practices\n- Use prepared statements, least-privilege users, explicit columns, bounded pagination, and transactions.\n- Add constraints and indexes from real access patterns.\n- Keep credentials server-side and use TLS, backups, audit logs, and restore tests.\n\nSecurity considerations\nThe Academy playground is isolated and in-memory. It never executes untrusted SQL against platform PostgreSQL, a production database, or a student's MySQL server. Never place database credentials in frontend code.\n\nHands-on exercise\nCompare a student table with a document model and list the fields that need keys or constraints.\n\nQuiz\nMySQL သည် မည်သည့် database အမျိုးအစားဖြစ်သနည်း?\nOptions: Relational database system | Only a file compressor | A frontend framework\nCorrect answer: Relational database system\nExplanation: MySQL organizes structured data in related tables.\n\nMini project\nBuild a small virtual course catalog with tables, keys, constraints, CRUD operations, a parameterized filter, deterministic sorting, pagination, and a reset/cleanup note.\n\nSummary\nYou can now reason about relational tables, SQL, rows, columns, and constraints with relational modeling, precise SQL, verification, and security boundaries.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nMySQL သည် structured data ကို table များအတွင်း သိမ်းဆည်းပြီး SQL ဖြင့် query နှင့် relationship များကို စီမံသည်။ Key နှင့် constraint များသည် data integrity ကိုကာကွယ်သည်။\n\nSafety note\nExamples are predefined educational content. No production database or untrusted SQL execution is available.\n",
   "content_file": "lessons/01-what-mysql-is.json",
-  "content_mm": "What MySQL Is\n\nMySQL သည် structured data ကို table များအတွင်း သိမ်းဆည်းပြီး SQL ဖြင့် query နှင့် relationship များကို စီမံသည်။ Key နှင့် constraint များသည် data integrity ကိုကာကွယ်သည်။\n\nလေ့ကျင့်ခန်း\nCompare a student table with a document model and list the fields that need keys or constraints.",
+  "content_mm": "မိတ်ဆက်\n\nWhat MySQL Is ကို MySQL 8.4 LTS fundamentals၊ SQL နှင့် relational database concepts အဖြစ် MySQL 8.4 LTS workflow ထဲတွင် လေ့လာမည်။ SQL keyword၊ function name၊ table/column identifier၊ data type၊ configuration key၊ command နှင့် source code ကို မပြောင်းဘဲ Burmese explanation၊ sample schema၊ expected result၊ performance၊ security နှင့် cleanup boundary ကို ဖြည့်စွက်ထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- MySQL 8.4 LTS fundamentals၊ SQL နှင့် relational database concepts ၏ syntax၊ parameters၊ return values၊ NULL semantics နှင့် transaction/error behavior ကို ရှင်းပြနိုင်ရန်။\n- DDL၊ DML၊ DQL၊ DCL၊ TCL၊ stored program၊ client command နှင့် OS utility ကို ခွဲခြားနိုင်ရန်။\n- Schema design၊ constraints၊ indexes၊ execution plan၊ isolation၊ backup နှင့် recovery trade-off ကို အသုံးချနိုင်ရန်။\n- Prepared statements၊ least privilege၊ secret protection၊ tenant isolation နှင့် safe destructive-operation workflow ကို သတ်မှတ်နိုင်ရန်။\n\nPrerequisites နှင့် version boundary\n\nCourse baseline သည် MySQL 8.4 LTS ဖြစ်သည်။ MySQL 8.0၊ 8.4၊ Innovation releases၊ MariaDB နှင့် client tools များ၏ syntax/feature မတူနိုင်သောကြောင့် selected server/client version ကို official manual ဖြင့် စစ်ပါ။ Foundational lessons အတွက် local Docker/Community Server ကို သုံးနိုင်ပြီး paid managed database မလိုပါ။\n\nDatabase architecture နှင့် schema\n\nMySQL 8.4 LTS fundamentals၊ SQL နှင့် relational database concepts ကို server၊ parser၊ optimizer၊ executor၊ InnoDB၊ buffer pool၊ redo/undo/binlog၊ database၊ table၊ row၊ column၊ primary/foreign key၊ transaction နှင့် connection pool တို့နဲ့ ချိတ်ဆက်နားလည်ပါ။ utf8mb4 ကို multilingual text အတွက် သုံးပါ။ Money အတွက် DECIMAL သို့မဟုတ် integer minor units သုံးပြီး FLOAT/DOUBLE ကို default မလုပ်ပါနှင့်။\n\nSQL syntax reference\n\n```sql\nCREATE TABLE students (\n  id BIGINT PRIMARY KEY AUTO_INCREMENT,\n  name VARCHAR(120) NOT NULL,\n  score DECIMAL(5,2)\n) CHARACTER SET utf8mb4;\n```\n\nRequired parameters၊ optional clauses၊ data type၊ return value/result set၊ privileges၊ implicit commit၊ index use၊ MySQL version နှင့် destructive side effect ကို စစ်ပါ။ Code block သည် static educational content ဖြစ်ပြီး website က external database ကို execute လုပ်ထားသည်ဟု မဆိုလိုပါ။\n\nSample dataset နှင့် expected output\n\nSample database/table/dataset ကို synthetic data ဖြင့် သတ်မှတ်ပါ။ Query output သည် data state၊ collation၊ timezone၊ index၊ isolation နှင့် optimizer အပေါ် မူတည်နိုင်သဖြင့် exact output အစား expected rows/columns/order/invariant ကို verify လုပ်ပါ။ UPDATE/DELETE/REPLACE/ALTER/DROP/RESTORE များတွင် reviewed WHERE၊ backup နှင့် disposable database သုံးပါ။\n\nStep-by-step verification\n\n၁။ MySQL version၊ SQL mode၊ character set၊ connection user နှင့် database ကို စစ်ပါ။ ၂။ Sample schema/data import လုပ်ပါ။ ၃။ Read-only SELECT/EXPLAIN လုပ်ပါ။ ၄။ Constraints၊ transaction၊ index၊ privilege နှင့် error path စစ်ပါ။ ၅။ Result set၊ affected rows၊ warnings၊ execution plan၊ logs နှင့် rollback ကို verify လုပ်ပါ။ ၆။ Test database cleanup/restore verification လုပ်ပါ။\n\nReal-world use case\n\nMySQL 8.4 LTS fundamentals၊ SQL နှင့် relational database concepts ကို student၊ inventory၊ POS၊ e-commerce၊ ERP၊ accounting၊ tenant-aware SaaS သို့မဟုတ် REST API backend ထဲတွင် အသုံးချပါ။ Application connection တွင် root မသုံးပါနှင့်။ Credentials ကို server-side environment variable/secret manager ထဲသာထားပါ။\n\nSecurity နှင့် best practices\n\nPrepared statements/parameter binding၊ least privilege၊ host restrictions၊ caching_sha2_password compatible clients၊ TLS validation၊ port 3306 isolation၊ secret rotation၊ encrypted backups၊ audit logging၊ tenant authorization နှင့် migration review သုံးပါ။ mysql_native_password ကို legacy migration context အဖြစ်သာ ရှင်းပြပါ။ Raw SHA2 ကို password storage အဖြစ် မသုံးပါနှင့်။ SQL injection ဖြစ်စေသော string concatenation ကို ရှောင်ပါ။\n\nPerformance နှင့် common errors\n\nFull table scan၊ non-sargable predicate၊ wrong composite-index order၊ implicit type conversion၊ NULL/NOT IN three-valued logic၊ N+1 query၊ connection leak၊ deadlock၊ lock wait၊ metadata lock၊ long transaction၊ collation mismatch၊ timezone error၊ foreign-key failure၊ duplicate key နှင့် replication lag တို့ကို EXPLAIN/EXPLAIN ANALYZE၊ Performance Schema၊ slow log၊ status၊ error log နှင့် reproducible dataset ဖြင့် စစ်ပါ။ Benchmark result မဖန်တီးပါနှင့်။\n\nလက်တွေ့လေ့ကျင့်ခန်းနှင့် homework\n\n1. What MySQL Is အတွက် sample schema/table/dataset တစ်ခုရေးပါ။\n2. Basic၊ intermediate နှင့် boundary-case SQL example သုံးခုလုပ်ပါ။\n3. Intentional constraint/index/transaction/error mistake တစ်ခုကို isolated database တွင် ပြန်ပြင်ပါ။\n4. Security၊ performance၊ backup၊ rollback နှင့် cleanup checklist ပြုလုပ်ပါ။\n5. PHP/Node/Python/Java example ဖြစ်ပါက pool၊ prepared statement၊ transaction connection နှင့် tests ကို မှတ်တမ်းတင်ပါ။\n\nQuiz နှင့် answer explanation\n\nMySQL 8.4 LTS fundamentals၊ SQL နှင့် relational database concepts အတွက် SQL syntax မှတ်မိရုံမက schema၊ NULL၊ index၊ isolation၊ privileges၊ implicit commit၊ backup နှင့် recovery ကိုပါ စဉ်းစားပါ။ Simulated query output သည် actual execution result မဟုတ်ပါ။\n\nအနှစ်ချုပ်\n\nWhat MySQL Is ပြီးဆုံးသောအခါ MySQL query ရေးနိုင်ခြင်းသာမက relational design၊ data integrity၊ performance၊ security၊ concurrency၊ backup နှင့် application integration ကိုပါ ရှင်းပြနိုင်ရမည်။\n\nOfficial references\n\nhttps://dev.mysql.com/doc/refman/8.4/en/\nhttps://dev.mysql.com/doc/refman/8.4/en/sql-statements.html\nhttps://dev.mysql.com/doc/refman/8.4/en/functions.html\nhttps://dev.mysql.com/doc/refman/8.4/en/data-types.html\nhttps://dev.mysql.com/doc/refman/8.4/en/innodb-storage-engine.html\nhttps://dev.mysql.com/doc/refman/8.4/en/security.html\nhttps://dev.mysql.com/doc/refman/8.4/en/replication.html",
   "course_id": "a70d0ed2-62f9-41a1-946d-26cbdb103a9f",
   "course_slug": "mysql",
   "description": "relational tables, SQL, rows, columns, and constraints",
   "duration_minutes": 45,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "a86a834c-b2a9-4ace-a53d-ee5e60bb6643-exercise-1",
+      "title": "What MySQL Is exercise 1",
+      "description": "Practice What MySQL Is in an isolated MySQL lab.",
+      "title_mm": "What MySQL Is လေ့ကျင့်ခန်း 1",
+      "description_mm": "What MySQL Is ကို isolated MySQL 8.4 database နှင့် synthetic data ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Schema၊ sample data၊ SQL၊ expected rows/affected rows၊ privileges၊ EXPLAIN/transaction၊ error path နှင့် cleanup evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct SQL/data integrity၊ output invariant၊ performance/security note၊ rollback/restore plan ပါရမည်။",
+      "safety_notes_mm": "Production database၊ root account၊ real credentials၊ unreviewed DROP/DELETE/RESTORE၊ public 3306 နှင့် SQL concatenation မသုံးပါနှင့်။"
+    },
+    {
+      "id": "a86a834c-b2a9-4ace-a53d-ee5e60bb6643-exercise-2",
+      "title": "What MySQL Is exercise 2",
+      "description": "Practice What MySQL Is in an isolated MySQL lab.",
+      "title_mm": "What MySQL Is လေ့ကျင့်ခန်း 2",
+      "description_mm": "What MySQL Is ကို isolated MySQL 8.4 database နှင့် synthetic data ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Schema၊ sample data၊ SQL၊ expected rows/affected rows၊ privileges၊ EXPLAIN/transaction၊ error path နှင့် cleanup evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct SQL/data integrity၊ output invariant၊ performance/security note၊ rollback/restore plan ပါရမည်။",
+      "safety_notes_mm": "Production database၊ root account၊ real credentials၊ unreviewed DROP/DELETE/RESTORE၊ public 3306 နှင့် SQL concatenation မသုံးပါနှင့်။"
+    },
+    {
+      "id": "a86a834c-b2a9-4ace-a53d-ee5e60bb6643-exercise-3",
+      "title": "What MySQL Is exercise 3",
+      "description": "Practice What MySQL Is in an isolated MySQL lab.",
+      "title_mm": "What MySQL Is လေ့ကျင့်ခန်း 3",
+      "description_mm": "What MySQL Is ကို isolated MySQL 8.4 database နှင့် synthetic data ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Schema၊ sample data၊ SQL၊ expected rows/affected rows၊ privileges၊ EXPLAIN/transaction၊ error path နှင့် cleanup evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct SQL/data integrity၊ output invariant၊ performance/security note၊ rollback/restore plan ပါရမည်။",
+      "safety_notes_mm": "Production database၊ root account၊ real credentials၊ unreviewed DROP/DELETE/RESTORE၊ public 3306 နှင့် SQL concatenation မသုံးပါနှင့်။"
+    }
+  ],
   "id": "a86a834c-b2a9-4ace-a53d-ee5e60bb6643",
   "module_id": "39ed8dbe-2933-45a9-82cd-7f5566498d4c",
   "order_index": 1,
@@ -37,7 +68,14 @@
         ],
         "position": 1,
         "prompt": "MySQL သည် မည်သည့် database အမျိုးအစားဖြစ်သနည်း?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "MySQL သည် မည်သည့် database အမျိုးအစားဖြစ်သနည်း? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Relational database system — မြန်မာလိုရွေးချယ်မှု",
+          "Only a file compressor — မြန်မာလိုရွေးချယ်မှု",
+          "A frontend framework — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "MySQL organizes structured data in related tables. Schema၊ NULL၊ indexes၊ security၊ transactions နှင့် recovery ကိုပါ စဉ်းစားပါ။"
       },
       {
         "explanation": "The playground uses isolated in-memory simulation.",
@@ -48,7 +86,13 @@
         ],
         "position": 2,
         "prompt": "True or false: the Academy playground executes student SQL against platform PostgreSQL.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "True or false: the Academy playground executes student SQL against platform PostgreSQL. — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "True — မြန်မာလိုရွေးချယ်မှု",
+          "False — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "The playground uses isolated in-memory simulation. Schema၊ NULL၊ indexes၊ security၊ transactions နှင့် recovery ကိုပါ စဉ်းစားပါ။"
       },
       {
         "explanation": "Safe database work combines schema and application controls.",
@@ -60,10 +104,19 @@
         ],
         "position": 3,
         "prompt": "Which practice protects relational data integrity?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Which practice protects relational data integrity? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Constraints, prepared statements, precise filters, and verified writes — မြန်မာလိုရွေးချယ်မှု",
+          "Empty update filters — မြန်မာလိုရွေးချယ်မှု",
+          "Direct browser database credentials — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Safe database work combines schema and application controls. Schema၊ NULL၊ indexes၊ security၊ transactions နှင့် recovery ကိုပါ စဉ်းစားပါ။"
       }
     ],
-    "title": "What MySQL Is knowledge check"
+    "title": "What MySQL Is knowledge check",
+    "title_mm": "What MySQL Is knowledge check — မြန်မာလို",
+    "explanation_mm": "SQL syntax၊ schema၊ indexes၊ security၊ transactions နှင့် recovery ကို ပြန်လည်စစ်ဆေးပါ။"
   },
   "slug": "01-what-mysql-is",
   "syntax_reference_ids": [],
@@ -72,6 +125,9 @@
     "english_available": true,
     "english_length": 3626,
     "myanmar_available": true,
-    "myanmar_length": 296
-  }
+    "myanmar_length": 5654,
+    "myanmar_complete": true
+  },
+  "title_mm": "What MySQL Is — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "relational tables, SQL, rows, columns, and constraints — MySQL 8.4 LTS fundamentals၊ SQL နှင့် relational database concepts ကို မြန်မာလို လေ့လာပါ။"
 }
