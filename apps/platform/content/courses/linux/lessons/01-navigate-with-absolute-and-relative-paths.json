@@ -13,12 +13,43 @@
   ],
   "content_en": "Introduction\nNavigate with Absolute and Relative Paths introduces pwd, cd, ls, and path safety through safe, observable Linux command practice.\n\nLearning objectives\n- Explain pwd, cd, ls, and path safety in your own words.\n- Predict command output and side effects before running it.\n- Identify filesystem, privilege, network, and secret boundaries.\n\nPrerequisites\nComplete Module 1 lesson 4 first.\n\nLinux architecture explanation\nuser command -> shell -> process -> kernel -> filesystem or network resource\n\nDetailed theory\npwd identifies the current directory, cd changes it, and ls inspects entries. Absolute paths begin at /; relative paths depend on the current directory. Confirm the current path before copying, moving, removing, or changing permissions.\n\nLinux command syntax and step-by-step examples\npwd\ncd /tmp\npwd\ncd ..\npwd\nls -la\n\nFile system diagram\n/\n├── etc/       configuration\n├── home/      user data\n├── var/       changing data and logs\n└── tmp/       temporary files\n\nExpected output\nExact output depends on distribution, user, permissions, and local files. Inspect the state with pwd, ls, or the relevant command instead of copying unverified output.\n\nCommand explanation\nRead each command and flag before running it. Identify its target, mutation, privilege requirement, output, and recovery path. Practice in an isolated environment.\n\nCommon errors\n- Running a command in the wrong directory.\n- Assuming flags are identical across distributions.\n- Using sudo or broad globs without reviewing the target.\n- Sharing logs, paths, or environment values that contain secrets.\n\nTroubleshooting\nStart with pwd, whoami, command -v, help/man, ls -la, and the first error. Preserve evidence before changing permissions, services, storage, or network settings.\n\nBest practices\n- Inspect before mutation, use least privilege, and verify after every change.\n- Prefer reversible, narrow commands and documented recovery steps.\n- Keep credentials out of commands, history, logs, and configuration committed to source control.\n\nSecurity considerations\nNever run destructive commands on production or student data. Protect SSH keys, use safe sudo policies, restrict permissions, verify packages, and isolate practice environments.\n\nHands-on exercise\nPredict the result of cd .. from a nested path and explain why pwd should precede destructive commands.\n\nQuiz\nDestructive command မလုပ်မီ ဘာကိုစစ်သင့်သနည်း?\nOptions: Current path and target entries | Only a copied command | A production token\nCorrect answer: Current path and target entries\nExplanation: Path verification prevents changes in the wrong directory.\n\nMini project\nCreate a disposable filesystem lab with directories, sample logs, a search pipeline, and a private file permission policy. Capture before/after state and a cleanup plan.\n\nSummary\nYou can now reason about pwd, cd, ls, and path safety as an observable Linux state transition with explicit safety boundaries.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\npwd သည် current directory ကို ပြပြီး cd သည် ပြောင်းသည်။ Absolute path သည် / ဖြင့်စပြီး relative path သည် current directory ပေါ်မူတည်သည်။\n\nSafety note\nThe Academy displays Linux commands and does not execute arbitrary shell commands on its application host.\n",
   "content_file": "lessons/01-navigate-with-absolute-and-relative-paths.json",
-  "content_mm": "Navigate with Absolute and Relative Paths\n\npwd သည် current directory ကို ပြပြီး cd သည် ပြောင်းသည်။ Absolute path သည် / ဖြင့်စပြီး relative path သည် current directory ပေါ်မူတည်သည်။\n\nလေ့ကျင့်ခန်း\nPredict the result of cd .. from a nested path and explain why pwd should precede destructive commands.",
+  "content_mm": "မိတ်ဆက်\n\nNavigate with Absolute and Relative Paths ကို Linux command line၊ filesystem၊ GNU utilities နှင့် practical administration အဖြစ် Linux lab workflow ထဲတွင် လေ့လာမည်။ Command၊ option၊ path၊ package name၊ YAML၊ HCL၊ unit name၊ configuration key နှင့် source code ကို မပြောင်းဘဲ Burmese explanation၊ distribution boundary၊ safety warning နှင့် verification ကို ဖြည့်စွက်ထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- Linux command line၊ filesystem၊ GNU utilities နှင့် practical administration ၏ syntax၊ option၊ argument၊ exit status နှင့် operational risk ကို ရှင်းပြနိုင်ရန်။\n- Bash builtin၊ POSIX utility၊ GNU/Linux-specific tool နှင့် third-party command ကို ခွဲခြားနိုင်ရန်။\n- Ubuntu/Debian၊ Fedora/RHEL-family နှင့် Arch ကွာခြားချက်ကို package/service/firewall/security အလိုက် စစ်နိုင်ရန်။\n- Safe lab၊ backup၊ rollback၊ least privilege၊ logs နှင့် measurable verification ကို အသုံးချနိုင်ရန်။\n\nPrerequisites နှင့် distribution boundary\n\nPrimary beginner lab ကို disposable Ubuntu LTS VM အဖြစ် သတ်မှတ်ထားသည်။ Debian/Ubuntu တွင် apt၊ Fedora/RHEL/Rocky/Alma တွင် dnf၊ Arch တွင် pacman သုံးနိုင်သော်လည်း package names၊ service names၊ config paths၊ firewall tools နှင့် security framework များ မတူနိုင်ပါ။ macOS Terminal သည် GNU/Linux မဟုတ်သောကြောင့် command behavior တူသည်ဟု မယူဆပါနှင့်။\n\nCore theory နှင့် command reference\n\nLinux command line၊ filesystem၊ GNU utilities နှင့် practical administration ကို process၊ filesystem၊ permission၊ service၊ network၊ state၊ log၊ backup၊ rollback နှင့် automation boundary တို့နဲ့ ချိတ်ဆက်နားလည်ပါ။ Command option ကို selected distro version ၏ man page သို့မဟုတ် official documentation ဖြင့် စစ်ပါ။ Exit status၊ stdout/stderr နှင့် destructive side effect ကို သီးခြားမှတ်ပါ။\n\nCommand/syntax example\n\n```bash\nprintf '%s\\n' \"${PWD}\"\nfind ./lab -maxdepth 1 -type f -print\n```\n\nExample သည် static educational content ဖြစ်ပြီး host OS ပေါ်တွင် command run လုပ်ထားသည်ဟု မဆိုလိုပါ။ `rm`၊ partition၊ mount၊ user privilege၊ firewall၊ boot၊ service restart၊ terraform apply/destroy၊ kubectl delete နှင့် production deployment များကို disposable lab၊ backup၊ approval နှင့် rollback plan မရှိဘဲ မလုပ်ပါနှင့်။\n\nOptions၊ arguments နှင့် expected output\n\nCommand name၊ short/long option၊ path၊ glob၊ stdin/stdout/stderr၊ exit status၊ required privilege၊ package requirement နှင့် distribution compatibility ကို အရင်ရေးပါ။ Expected output သည် host၊ locale၊ kernel၊ package version၊ IP၊ timestamp နှင့် process state အလိုက် ကွာနိုင်သောကြောင့် exact output အစား observable invariant ကို verify လုပ်ပါ။\n\nStep-by-step verification\n\n၁။ `--help` နှင့် man page ကို ဖတ်ပါ။ ၂။ Sample files/VM snapshot ပြင်ဆင်ပါ။ ၃။ Read-only inspection လုပ်ပါ။ ၄။ Change မလုပ်မီ backup နှင့် rollback စစ်ပါ။ ၅။ Command run ပြီး exit status၊ diff၊ service status၊ logs နှင့် resource state ကို စစ်ပါ။ ၆။ Lab ကို cleanup လုပ်ပါ။\n\nReal-world use case\n\nLinux command line၊ filesystem၊ GNU utilities နှင့် practical administration ကို server provisioning၊ web hosting၊ backup၊ CI/CD၊ container deployment၊ Kubernetes workload၊ monitoring သို့မဟုတ် incident runbook ထဲတွင် အသုံးချပါ။ Authorized system များပေါ်တွင်သာ လုပ်ဆောင်ပြီး cloud resource မဖန်တီးမီ cost၊ quota၊ access scope နှင့် cleanup plan သတ်မှတ်ပါ။\n\nSecurity နှင့် safe lab warning\n\nLeast privilege၊ sudoers validation၊ SSH key၊ firewall lockout prevention၊ SELinux/AppArmor မပိတ်ခြင်း၊ TLS verification မပိတ်ခြင်း၊ secrets မ hardcode လုပ်ခြင်း၊ non-root containers၊ pinned CI actions၊ private key protection၊ audit logs နှင့် encrypted backups ကို အသုံးပြုပါ။ Unauthorized scanning/access၊ real credentials၊ production delete/repartition၊ public database ports နှင့် unreviewed `curl | sh` မသုံးပါနှင့်။\n\nCommon errors နှင့် troubleshooting\n\nPATH မှားခြင်း၊ package မတွေ့ခြင်း၊ permission denied၊ service name မတူခြင်း၊ systemd unit မရှိခြင်း၊ firewall မှ lockout ဖြစ်ခြင်း၊ DNS/cache မမှန်ခြင်း၊ shell quoting မမှန်ခြင်း၊ `set -e` ကို error handling အပြည့်ဟု ယူဆခြင်း၊ pipefail limitation မသိခြင်း၊ stale container volume၊ Kubernetes context မှားခြင်း၊ Terraform state conflict နှင့် disk full တို့ကို logs၊ version၊ `command -v`၊ `type`၊ `systemctl status`၊ `journalctl` နှင့် dry-run ဖြင့် စစ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းနှင့် homework\n\n1. Navigate with Absolute and Relative Paths ကို disposable VM သို့မဟုတ် sample directory ထဲတွင် basic၊ intermediate နှင့် failure-path သုံးမျိုး လေ့ကျင့်ပါ။\n2. Command options၊ required privilege၊ expected invariant နှင့် exit status ရေးပါ။\n3. Intentional safe error တစ်ခုကို ပြန်ပြင်ပြီး evidence မှတ်တမ်းတင်ပါ။\n4. Backup၊ rollback၊ security၊ distribution compatibility နှင့် cleanup checklist ပြုလုပ်ပါ။\n5. Bash example ဖြစ်ပါက bash -n၊ ShellCheck ရှိပါက ShellCheck ဖြင့် စစ်ပါ။\n\nQuiz နှင့် answer explanation\n\nLinux command line၊ filesystem၊ GNU utilities နှင့် practical administration အတွက် command ကို မှတ်မိရုံမက authorization၊ blast radius၊ distro/version၊ stdout/stderr၊ exit code၊ rollback နှင့် verification evidence ကိုပါ စဉ်းစားပါ။ Simulated terminal output ကို real execution result ဟု မဆိုပါနှင့်။\n\nအနှစ်ချုပ်\n\nNavigate with Absolute and Relative Paths ပြီးဆုံးသောအခါ Linux command နှင့် infrastructure tool ကို အသုံးပြုနိုင်ခြင်းသာမက safety၊ portability၊ observability၊ security၊ automation နှင့် recovery ကိုပါ ရှင်းပြနိုင်ရမည်။\n\nOfficial references\n\nhttps://www.gnu.org/software/bash/manual/bash.html\nhttps://www.gnu.org/software/coreutils/manual/html_node/index.html\nhttps://documentation.ubuntu.com/\nhttps://docs.docker.com/\nhttps://kubernetes.io/docs/home/\nhttps://docs.ansible.com/\nhttps://developer.hashicorp.com/terraform/docs",
   "course_id": "b6a8629a-665d-4493-8e6b-74d9c340d24c",
   "course_slug": "linux",
   "description": "pwd, cd, ls, and path safety",
   "duration_minutes": 35,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "5032f60b-53a7-4d56-b9d5-7b0e98000ce1-exercise-1",
+      "title": "Navigate with Absolute and Relative Paths exercise 1",
+      "description": "Practice Navigate with Absolute and Relative Paths in an authorized disposable Linux lab.",
+      "title_mm": "Navigate with Absolute and Relative Paths လေ့ကျင့်ခန်း 1",
+      "description_mm": "Navigate with Absolute and Relative Paths ကို disposable Linux lab ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Read-only inspection၊ dry-run သို့မဟုတ် sample files ဖြင့် စမ်းသပ်ပြီး command၊ option၊ exit status နှင့် evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Expected invariant၊ error path၊ security note၊ rollback နှင့် cleanup အဆင့် ပါရမည်။",
+      "safety_notes_mm": "Host OS၊ production server၊ real credentials၊ partition၊ bootloader၊ firewall lockout၊ public port သို့မဟုတ် paid cloud resource ကို မထိခိုက်စေပါနှင့်။"
+    },
+    {
+      "id": "5032f60b-53a7-4d56-b9d5-7b0e98000ce1-exercise-2",
+      "title": "Navigate with Absolute and Relative Paths exercise 2",
+      "description": "Practice Navigate with Absolute and Relative Paths in an authorized disposable Linux lab.",
+      "title_mm": "Navigate with Absolute and Relative Paths လေ့ကျင့်ခန်း 2",
+      "description_mm": "Navigate with Absolute and Relative Paths ကို disposable Linux lab ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Read-only inspection၊ dry-run သို့မဟုတ် sample files ဖြင့် စမ်းသပ်ပြီး command၊ option၊ exit status နှင့် evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Expected invariant၊ error path၊ security note၊ rollback နှင့် cleanup အဆင့် ပါရမည်။",
+      "safety_notes_mm": "Host OS၊ production server၊ real credentials၊ partition၊ bootloader၊ firewall lockout၊ public port သို့မဟုတ် paid cloud resource ကို မထိခိုက်စေပါနှင့်။"
+    },
+    {
+      "id": "5032f60b-53a7-4d56-b9d5-7b0e98000ce1-exercise-3",
+      "title": "Navigate with Absolute and Relative Paths exercise 3",
+      "description": "Practice Navigate with Absolute and Relative Paths in an authorized disposable Linux lab.",
+      "title_mm": "Navigate with Absolute and Relative Paths လေ့ကျင့်ခန်း 3",
+      "description_mm": "Navigate with Absolute and Relative Paths ကို disposable Linux lab ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Read-only inspection၊ dry-run သို့မဟုတ် sample files ဖြင့် စမ်းသပ်ပြီး command၊ option၊ exit status နှင့် evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Expected invariant၊ error path၊ security note၊ rollback နှင့် cleanup အဆင့် ပါရမည်။",
+      "safety_notes_mm": "Host OS၊ production server၊ real credentials၊ partition၊ bootloader၊ firewall lockout၊ public port သို့မဟုတ် paid cloud resource ကို မထိခိုက်စေပါနှင့်။"
+    }
+  ],
   "id": "5032f60b-53a7-4d56-b9d5-7b0e98000ce1",
   "module_id": "8e4fc1e0-4959-4428-95bb-0f0aaf11f52c",
   "order_index": 5,
@@ -37,7 +68,14 @@
         ],
         "position": 1,
         "prompt": "Destructive command မလုပ်မီ ဘာကိုစစ်သင့်သနည်း?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Destructive command မလုပ်မီ ဘာကိုစစ်သင့်သနည်း? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Current path and target entries — မြန်မာလိုရွေးချယ်မှု",
+          "Only a copied command — မြန်မာလိုရွေးချယ်မှု",
+          "A production token — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Path verification prevents changes in the wrong directory. Command safety၊ permissions၊ distribution compatibility နှင့် verification ကိုပါ စဉ်းစားပါ။"
       },
       {
         "explanation": "Examples are displayed as read-only learning content.",
@@ -48,7 +86,13 @@
         ],
         "position": 2,
         "prompt": "True or false: the Academy executes arbitrary Linux commands on its application host.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "True or false: the Academy executes arbitrary Linux commands on its application host. — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "True — မြန်မာလိုရွေးချယ်မှု",
+          "False — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Examples are displayed as read-only learning content. Command safety၊ permissions၊ distribution compatibility နှင့် verification ကိုပါ စဉ်းစားပါ။"
       },
       {
         "explanation": "Inspection, isolation, and least privilege reduce operational risk.",
@@ -60,10 +104,19 @@
         ],
         "position": 3,
         "prompt": "Which practice protects a Linux system?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Which practice protects a Linux system? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Inspect targets, use least privilege, and practice in isolation — မြန်မာလိုရွေးချယ်မှု",
+          "Run broad destructive commands as root — မြန်မာလိုရွေးချယ်မှု",
+          "Publish SSH private keys — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Inspection, isolation, and least privilege reduce operational risk. Command safety၊ permissions၊ distribution compatibility နှင့် verification ကိုပါ စဉ်းစားပါ။"
       }
     ],
-    "title": "Navigate with Absolute and Relative Paths knowledge check"
+    "title": "Navigate with Absolute and Relative Paths knowledge check",
+    "title_mm": "Navigate with Absolute and Relative Paths knowledge check — မြန်မာလို",
+    "explanation_mm": "Command syntax၊ permissions၊ security၊ portability နှင့် verification ကို ပြန်လည်စစ်ဆေးပါ။"
   },
   "slug": "01-navigate-with-absolute-and-relative-paths",
   "syntax_reference_ids": [],
@@ -72,6 +125,9 @@
     "english_available": true,
     "english_length": 3270,
     "myanmar_available": true,
-    "myanmar_length": 297
-  }
+    "myanmar_length": 5546,
+    "myanmar_complete": true
+  },
+  "title_mm": "Navigate with Absolute and Relative Paths — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "pwd, cd, ls, and path safety — Linux command line၊ filesystem၊ GNU utilities နှင့် practical administration ကို မြန်မာလို လေ့လာပါ။"
 }

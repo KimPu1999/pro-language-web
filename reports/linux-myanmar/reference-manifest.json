@@ -1,0 +1,546 @@
+{
+  "course": "linux",
+  "lab_baseline": "Disposable Ubuntu LTS VM; distro-specific alternatives documented",
+  "authoritative_sources": [
+    "https://www.gnu.org/software/bash/manual/bash.html",
+    "https://www.gnu.org/software/coreutils/manual/html_node/index.html",
+    "https://documentation.ubuntu.com/",
+    "https://docs.docker.com/",
+    "https://kubernetes.io/docs/home/",
+    "https://docs.ansible.com/",
+    "https://developer.hashicorp.com/terraform/docs"
+  ],
+  "distributions": [
+    {
+      "name": "Ubuntu LTS",
+      "package_manager": "apt",
+      "note": "Confirm package/service/firewall/security differences for the selected version."
+    },
+    {
+      "name": "Debian",
+      "package_manager": "apt",
+      "note": "Confirm package/service/firewall/security differences for the selected version."
+    },
+    {
+      "name": "Fedora",
+      "package_manager": "dnf",
+      "note": "Confirm package/service/firewall/security differences for the selected version."
+    },
+    {
+      "name": "Red Hat Enterprise Linux",
+      "package_manager": "dnf",
+      "note": "Confirm package/service/firewall/security differences for the selected version."
+    },
+    {
+      "name": "Rocky Linux",
+      "package_manager": "dnf",
+      "note": "Confirm package/service/firewall/security differences for the selected version."
+    },
+    {
+      "name": "AlmaLinux",
+      "package_manager": "dnf",
+      "note": "Confirm package/service/firewall/security differences for the selected version."
+    },
+    {
+      "name": "Arch Linux",
+      "package_manager": "pacman",
+      "note": "Confirm package/service/firewall/security differences for the selected version."
+    }
+  ],
+  "command_groups": [
+    {
+      "commands": [
+        "pwd",
+        "cd",
+        "ls"
+      ],
+      "category": "navigation and paths",
+      "purpose": "filesystem location and directory navigation",
+      "english": true,
+      "myanmar": true,
+      "source": "https://www.gnu.org/software/bash/manual/bash.html"
+    },
+    {
+      "commands": [
+        "cp",
+        "mv",
+        "rm",
+        "mkdir",
+        "touch"
+      ],
+      "category": "files and directories",
+      "purpose": "create, copy, move and remove filesystem entries",
+      "english": true,
+      "myanmar": true,
+      "source": "https://www.gnu.org/software/bash/manual/bash.html"
+    },
+    {
+      "commands": [
+        "cat",
+        "less",
+        "head",
+        "tail"
+      ],
+      "category": "viewing files",
+      "purpose": "read text safely",
+      "english": true,
+      "myanmar": true,
+      "source": "https://www.gnu.org/software/bash/manual/bash.html"
+    },
+    {
+      "commands": [
+        "find",
+        "locate"
+      ],
+      "category": "search",
+      "purpose": "find paths and files",
+      "english": true,
+      "myanmar": true,
+      "source": "https://www.gnu.org/software/bash/manual/bash.html"
+    },
+    {
+      "commands": [
+        "grep",
+        "sed",
+        "awk",
+        "cut",
+        "sort",
+        "uniq"
+      ],
+      "category": "text processing",
+      "purpose": "filter and transform text",
+      "english": true,
+      "myanmar": true,
+      "source": "https://www.gnu.org/software/coreutils/manual/html_node/index.html"
+    },
+    {
+      "commands": [
+        "diff",
+        "cmp"
+      ],
+      "category": "text comparison",
+      "purpose": "compare files",
+      "english": true,
+      "myanmar": true,
+      "source": "https://www.gnu.org/software/bash/manual/bash.html"
+    },
+    {
+      "commands": [
+        "chmod",
+        "chown",
+        "chgrp",
+        "getfacl",
+        "setfacl"
+      ],
+      "category": "permissions and ACL",
+      "purpose": "ownership and access control",
+      "english": true,
+      "myanmar": true,
+      "source": "https://www.gnu.org/software/bash/manual/bash.html"
+    },
+    {
+      "commands": [
+        "useradd",
+        "usermod",
+        "userdel",
+        "groupadd",
+        "passwd"
+      ],
+      "category": "users and groups",
+      "purpose": "identity administration",
+      "english": true,
+      "myanmar": true,
+      "source": "https://www.gnu.org/software/bash/manual/bash.html"
+    },
+    {
+      "commands": [
+        "sudo",
+        "visudo",
+        "su"
+      ],
+      "category": "privilege management",
+      "purpose": "controlled elevation",
+      "english": true,
+      "myanmar": true,
+      "source": "https://www.gnu.org/software/bash/manual/bash.html"
+    },
+    {
+      "commands": [
+        "apt",
+        "dnf",
+        "yum",
+        "pacman"
+      ],
+      "category": "package management",
+      "purpose": "install and update packages by distribution",
+      "english": true,
+      "myanmar": true,
+      "source": "https://www.gnu.org/software/bash/manual/bash.html"
+    },
+    {
+      "commands": [
+        "ps",
+        "top",
+        "htop",
+        "pgrep",
+        "kill",
+        "jobs",
+        "bg",
+        "fg"
+      ],
+      "category": "processes and jobs",
+      "purpose": "inspect and control processes",
+      "english": true,
+      "myanmar": true,
+      "source": "https://www.gnu.org/software/bash/manual/bash.html"
+    },
+    {
+      "commands": [
+        "systemctl",
+        "journalctl"
+      ],
+      "category": "services and logs",
+      "purpose": "systemd service lifecycle and logs",
+      "english": true,
+      "myanmar": true,
+      "source": "https://www.gnu.org/software/bash/manual/bash.html"
+    },
+    {
+      "commands": [
+        "df",
+        "du",
+        "lsblk",
+        "mount",
+        "umount"
+      ],
+      "category": "storage",
+      "purpose": "disk usage, devices and mounts",
+      "english": true,
+      "myanmar": true,
+      "source": "https://www.gnu.org/software/bash/manual/bash.html"
+    },
+    {
+      "commands": [
+        "fdisk",
+        "parted",
+        "lvm",
+        "mdadm"
+      ],
+      "category": "disk LVM and RAID",
+      "purpose": "storage administration in disposable labs",
+      "english": true,
+      "myanmar": true,
+      "source": "https://www.gnu.org/software/bash/manual/bash.html"
+    },
+    {
+      "commands": [
+        "free",
+        "vmstat",
+        "iostat"
+      ],
+      "category": "memory and CPU",
+      "purpose": "resource inspection",
+      "english": true,
+      "myanmar": true,
+      "source": "https://www.gnu.org/software/bash/manual/bash.html"
+    },
+    {
+      "commands": [
+        "cron",
+        "crontab",
+        "at",
+        "systemd-run"
+      ],
+      "category": "scheduling",
+      "purpose": "scheduled tasks",
+      "english": true,
+      "myanmar": true,
+      "source": "https://www.gnu.org/software/bash/manual/bash.html"
+    },
+    {
+      "commands": [
+        "tar",
+        "gzip",
+        "zip",
+        "rsync"
+      ],
+      "category": "backup and transfer",
+      "purpose": "archives and controlled synchronization",
+      "english": true,
+      "myanmar": true,
+      "source": "https://www.gnu.org/software/bash/manual/bash.html"
+    },
+    {
+      "commands": [
+        "ip",
+        "ss",
+        "ping",
+        "traceroute",
+        "dig",
+        "resolvectl"
+      ],
+      "category": "networking",
+      "purpose": "interfaces, routes, sockets and DNS",
+      "english": true,
+      "myanmar": true,
+      "source": "https://www.gnu.org/software/bash/manual/bash.html"
+    },
+    {
+      "commands": [
+        "ssh",
+        "scp",
+        "sftp"
+      ],
+      "category": "remote administration",
+      "purpose": "authorized encrypted access",
+      "english": true,
+      "myanmar": true,
+      "source": "https://www.gnu.org/software/bash/manual/bash.html"
+    },
+    {
+      "commands": [
+        "ufw",
+        "firewall-cmd",
+        "nft"
+      ],
+      "category": "firewalls",
+      "purpose": "host network policy",
+      "english": true,
+      "myanmar": true,
+      "source": "https://www.gnu.org/software/bash/manual/bash.html"
+    },
+    {
+      "commands": [
+        "apachectl",
+        "nginx"
+      ],
+      "category": "web servers",
+      "purpose": "HTTP serving and reverse proxy",
+      "english": true,
+      "myanmar": true,
+      "source": "https://www.gnu.org/software/bash/manual/bash.html"
+    },
+    {
+      "commands": [
+        "mysql",
+        "psql",
+        "pg_dump"
+      ],
+      "category": "databases",
+      "purpose": "database administration",
+      "english": true,
+      "myanmar": true,
+      "source": "https://www.gnu.org/software/bash/manual/bash.html"
+    },
+    {
+      "commands": [
+        "git"
+      ],
+      "category": "version control",
+      "purpose": "source history and workflows",
+      "english": true,
+      "myanmar": true,
+      "source": "https://www.gnu.org/software/bash/manual/bash.html"
+    },
+    {
+      "commands": [
+        "docker",
+        "docker",
+        "compose"
+      ],
+      "category": "containers",
+      "purpose": "images, containers, networks and volumes",
+      "english": true,
+      "myanmar": true,
+      "source": "https://www.gnu.org/software/bash/manual/bash.html"
+    },
+    {
+      "commands": [
+        "kubectl",
+        "helm"
+      ],
+      "category": "Kubernetes",
+      "purpose": "cluster resources and releases",
+      "english": true,
+      "myanmar": true,
+      "source": "https://www.gnu.org/software/bash/manual/bash.html"
+    },
+    {
+      "commands": [
+        "ansible-playbook",
+        "ansible-vault"
+      ],
+      "category": "Ansible",
+      "purpose": "idempotent configuration management",
+      "english": true,
+      "myanmar": true,
+      "source": "https://www.gnu.org/software/bash/manual/bash.html"
+    },
+    {
+      "commands": [
+        "terraform",
+        "init",
+        "plan",
+        "apply",
+        "destroy"
+      ],
+      "category": "Terraform",
+      "purpose": "infrastructure as code with review and state safety",
+      "english": true,
+      "myanmar": true,
+      "source": "https://www.gnu.org/software/bash/manual/bash.html"
+    },
+    {
+      "commands": [
+        "gh",
+        "actions"
+      ],
+      "category": "CI/CD",
+      "purpose": "automation and release workflows",
+      "english": true,
+      "myanmar": true,
+      "source": "https://www.gnu.org/software/bash/manual/bash.html"
+    },
+    {
+      "commands": [
+        "prometheus",
+        "grafana"
+      ],
+      "category": "observability",
+      "purpose": "metrics, dashboards and alerting",
+      "english": true,
+      "myanmar": true,
+      "source": "https://www.gnu.org/software/bash/manual/bash.html"
+    }
+  ],
+  "practical_projects": [
+    {
+      "name": "Linux File Management Lab",
+      "bilingual": true,
+      "runtime": "authorized disposable lab or owned infrastructure only",
+      "destructive_operations": "manual approval, backup and rollback required"
+    },
+    {
+      "name": "User and Group Management System",
+      "bilingual": true,
+      "runtime": "authorized disposable lab or owned infrastructure only",
+      "destructive_operations": "manual approval, backup and rollback required"
+    },
+    {
+      "name": "System Information Script",
+      "bilingual": true,
+      "runtime": "authorized disposable lab or owned infrastructure only",
+      "destructive_operations": "manual approval, backup and rollback required"
+    },
+    {
+      "name": "Automated File Organization",
+      "bilingual": true,
+      "runtime": "authorized disposable lab or owned infrastructure only",
+      "destructive_operations": "manual approval, backup and rollback required"
+    },
+    {
+      "name": "Disk Usage Monitoring Script",
+      "bilingual": true,
+      "runtime": "authorized disposable lab or owned infrastructure only",
+      "destructive_operations": "manual approval, backup and rollback required"
+    },
+    {
+      "name": "Automated Backup System",
+      "bilingual": true,
+      "runtime": "authorized disposable lab or owned infrastructure only",
+      "destructive_operations": "manual approval, backup and rollback required"
+    },
+    {
+      "name": "Log Analysis and Reporting System",
+      "bilingual": true,
+      "runtime": "authorized disposable lab or owned infrastructure only",
+      "destructive_operations": "manual approval, backup and rollback required"
+    },
+    {
+      "name": "Secure SSH Server",
+      "bilingual": true,
+      "runtime": "authorized disposable lab or owned infrastructure only",
+      "destructive_operations": "manual approval, backup and rollback required"
+    },
+    {
+      "name": "Linux Firewall Configuration Lab",
+      "bilingual": true,
+      "runtime": "authorized disposable lab or owned infrastructure only",
+      "destructive_operations": "manual approval, backup and rollback required"
+    },
+    {
+      "name": "Apache Web Hosting Server",
+      "bilingual": true,
+      "runtime": "authorized disposable lab or owned infrastructure only",
+      "destructive_operations": "manual approval, backup and rollback required"
+    },
+    {
+      "name": "Nginx Reverse Proxy Server",
+      "bilingual": true,
+      "runtime": "authorized disposable lab or owned infrastructure only",
+      "destructive_operations": "manual approval, backup and rollback required"
+    },
+    {
+      "name": "PostgreSQL Database Server",
+      "bilingual": true,
+      "runtime": "authorized disposable lab or owned infrastructure only",
+      "destructive_operations": "manual approval, backup and rollback required"
+    },
+    {
+      "name": "Laravel Production Deployment",
+      "bilingual": true,
+      "runtime": "authorized disposable lab or owned infrastructure only",
+      "destructive_operations": "manual approval, backup and rollback required"
+    },
+    {
+      "name": "React and Node.js Production Deployment",
+      "bilingual": true,
+      "runtime": "authorized disposable lab or owned infrastructure only",
+      "destructive_operations": "manual approval, backup and rollback required"
+    },
+    {
+      "name": "Dockerized Full-stack Application",
+      "bilingual": true,
+      "runtime": "authorized disposable lab or owned infrastructure only",
+      "destructive_operations": "manual approval, backup and rollback required"
+    },
+    {
+      "name": "Ansible Server Automation",
+      "bilingual": true,
+      "runtime": "authorized disposable lab or owned infrastructure only",
+      "destructive_operations": "manual approval, backup and rollback required"
+    },
+    {
+      "name": "Terraform Cloud Infrastructure",
+      "bilingual": true,
+      "runtime": "authorized disposable lab or owned infrastructure only",
+      "destructive_operations": "manual approval, backup and rollback required"
+    },
+    {
+      "name": "Kubernetes Application Deployment",
+      "bilingual": true,
+      "runtime": "authorized disposable lab or owned infrastructure only",
+      "destructive_operations": "manual approval, backup and rollback required"
+    },
+    {
+      "name": "Automated CI/CD and Monitoring System",
+      "bilingual": true,
+      "runtime": "authorized disposable lab or owned infrastructure only",
+      "destructive_operations": "manual approval, backup and rollback required"
+    },
+    {
+      "name": "Enterprise Linux Infrastructure and DevOps Platform",
+      "bilingual": true,
+      "runtime": "authorized disposable lab or owned infrastructure only",
+      "destructive_operations": "manual approval, backup and rollback required"
+    }
+  ],
+  "exclusions": [
+    "unauthorized scanning/access",
+    "host destructive command execution",
+    "real credentials/private keys",
+    "unreviewed paid cloud provisioning",
+    "simulated terminal output presented as execution",
+    "unverified distribution options presented as universal"
+  ]
+}

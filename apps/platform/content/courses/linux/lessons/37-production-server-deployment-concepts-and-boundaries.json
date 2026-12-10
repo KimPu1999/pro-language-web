@@ -23,12 +23,43 @@
   ],
   "content_en": "Introduction\nProduction Server Deployment: Concepts and boundaries develops the Linux, system, network, or DevOps concepts behind production server deployment through safe, observable Linux administration practice.\n\nLearning objectives\n- Explain the system, process, filesystem, network, privilege, or delivery boundary involved.\n- Predict command effects and capture evidence before changing shared state.\n- Design a workflow with least privilege, failure handling, monitoring, and recovery.\n\nPrerequisites\nComplete Module 1 and the earlier Linux lessons. Use a disposable VM or approved container with a documented snapshot and network boundary.\n\nCore model\noperator -> shell/tool -> process/service -> kernel/resource -> logs/metrics -> recovery evidence\n\nDetailed theory\nLinux administration is state management. Commands can change files, permissions, processes, services, network exposure, storage, packages, or deployment artifacts. Distribution defaults differ, and a successful command or service status proves only a narrow condition. Always identify the target, privilege, side effect, evidence, and rollback path.\n\nStep-by-step workflow\n1. Confirm hostname, user, current path, distribution, environment, and approved scope.\n2. Inspect configuration, ownership, process state, logs, network listeners, or storage before mutation.\n3. Apply one narrow, reversible change with the least privilege required.\n4. Verify state and behavior using independent evidence such as logs, status, checksums, or a test request.\n5. Record the change, security impact, monitoring signal, and recovery procedure.\n\nCommand example\n```bash\nid\npwd\nfind . -maxdepth 2 -type f -print\n# Inspect scope, ownership, and side effects before changing state\n```\n\nConfiguration example\n```ini\n[linux-training]\n\tenvironment = isolated-lab\n\tpolicy = inspect-review-recover\n\tprivilege = least\n```\n\nExpected result\nYou should be able to explain which resource changed, which identity performed the action, which evidence supports success, and how to recover. The Academy displays Linux commands and does not execute arbitrary shell commands on its application host.\n\nTroubleshooting\nStart with `pwd`, `whoami`, `id`, `uname -a`, `cat /etc/os-release`, `command -v`, `systemctl status`, relevant logs, and the smallest reproducible check. Preserve evidence before changing permissions, services, storage, firewall rules, or packages.\n\nSecurity considerations\nNever run destructive commands on production or student data. Protect SSH keys and secrets, use least-privilege sudo, restrict file permissions, verify package sources, avoid broad globs, redact logs, and isolate practice environments.\n\nPractice exercise\nDesign a disposable production server deployment workflow with a scope statement, pre-change evidence, one reversible action, verification command, alert or log signal, and rollback plan. Use placeholder hosts and credentials only.\n\nCommon mistakes\n- Operating on the wrong host, directory, device, service, or environment.\n- Using sudo, root shells, wildcards, or force flags without reviewing the target.\n- Treating a green command exit status as proof of service health or security.\n- Committing secrets, copying private logs, or changing production without a recovery plan.\n\nBest practices\nUse idempotent automation, explicit paths, least privilege, immutable or versioned configuration, health checks, checksums, centralized logs, backups, and documented ownership.\n\nSummary\nYou can now apply concepts and boundaries to production server deployment as a reviewable Linux state transition with evidence and recovery.\n",
   "content_file": "lessons/37-production-server-deployment-concepts-and-boundaries.json",
-  "content_mm": "Production Server Deployment: Concepts and boundaries ကို Linux administration နှင့် DevOps workflow အဖြစ် လေ့လာနိုင်ပါသည်။ the Linux, system, network, or DevOps concepts behind production server deployment ကို scope၊ privilege၊ evidence၊ security နှင့် recovery boundary များဖြင့် နားလည်ပါမည်။ Platform သည် arbitrary shell command များကို မ run ပါ။",
+  "content_mm": "မိတ်ဆက်\n\nProduction Server Deployment: Concepts and boundaries ကို DevOps၊ automation၊ containers နှင့် infrastructure workflow အဖြစ် Linux lab workflow ထဲတွင် လေ့လာမည်။ Command၊ option၊ path၊ package name၊ YAML၊ HCL၊ unit name၊ configuration key နှင့် source code ကို မပြောင်းဘဲ Burmese explanation၊ distribution boundary၊ safety warning နှင့် verification ကို ဖြည့်စွက်ထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- DevOps၊ automation၊ containers နှင့် infrastructure workflow ၏ syntax၊ option၊ argument၊ exit status နှင့် operational risk ကို ရှင်းပြနိုင်ရန်။\n- Bash builtin၊ POSIX utility၊ GNU/Linux-specific tool နှင့် third-party command ကို ခွဲခြားနိုင်ရန်။\n- Ubuntu/Debian၊ Fedora/RHEL-family နှင့် Arch ကွာခြားချက်ကို package/service/firewall/security အလိုက် စစ်နိုင်ရန်။\n- Safe lab၊ backup၊ rollback၊ least privilege၊ logs နှင့် measurable verification ကို အသုံးချနိုင်ရန်။\n\nPrerequisites နှင့် distribution boundary\n\nPrimary beginner lab ကို disposable Ubuntu LTS VM အဖြစ် သတ်မှတ်ထားသည်။ Debian/Ubuntu တွင် apt၊ Fedora/RHEL/Rocky/Alma တွင် dnf၊ Arch တွင် pacman သုံးနိုင်သော်လည်း package names၊ service names၊ config paths၊ firewall tools နှင့် security framework များ မတူနိုင်ပါ။ macOS Terminal သည် GNU/Linux မဟုတ်သောကြောင့် command behavior တူသည်ဟု မယူဆပါနှင့်။\n\nCore theory နှင့် command reference\n\nDevOps၊ automation၊ containers နှင့် infrastructure workflow ကို process၊ filesystem၊ permission၊ service၊ network၊ state၊ log၊ backup၊ rollback နှင့် automation boundary တို့နဲ့ ချိတ်ဆက်နားလည်ပါ။ Command option ကို selected distro version ၏ man page သို့မဟုတ် official documentation ဖြင့် စစ်ပါ။ Exit status၊ stdout/stderr နှင့် destructive side effect ကို သီးခြားမှတ်ပါ။\n\nCommand/syntax example\n\n```bash\nprintf '%s\\n' \"${PWD}\"\nfind ./lab -maxdepth 1 -type f -print\n```\n\nExample သည် static educational content ဖြစ်ပြီး host OS ပေါ်တွင် command run လုပ်ထားသည်ဟု မဆိုလိုပါ။ `rm`၊ partition၊ mount၊ user privilege၊ firewall၊ boot၊ service restart၊ terraform apply/destroy၊ kubectl delete နှင့် production deployment များကို disposable lab၊ backup၊ approval နှင့် rollback plan မရှိဘဲ မလုပ်ပါနှင့်။\n\nOptions၊ arguments နှင့် expected output\n\nCommand name၊ short/long option၊ path၊ glob၊ stdin/stdout/stderr၊ exit status၊ required privilege၊ package requirement နှင့် distribution compatibility ကို အရင်ရေးပါ။ Expected output သည် host၊ locale၊ kernel၊ package version၊ IP၊ timestamp နှင့် process state အလိုက် ကွာနိုင်သောကြောင့် exact output အစား observable invariant ကို verify လုပ်ပါ။\n\nStep-by-step verification\n\n၁။ `--help` နှင့် man page ကို ဖတ်ပါ။ ၂။ Sample files/VM snapshot ပြင်ဆင်ပါ။ ၃။ Read-only inspection လုပ်ပါ။ ၄။ Change မလုပ်မီ backup နှင့် rollback စစ်ပါ။ ၅။ Command run ပြီး exit status၊ diff၊ service status၊ logs နှင့် resource state ကို စစ်ပါ။ ၆။ Lab ကို cleanup လုပ်ပါ။\n\nReal-world use case\n\nDevOps၊ automation၊ containers နှင့် infrastructure workflow ကို server provisioning၊ web hosting၊ backup၊ CI/CD၊ container deployment၊ Kubernetes workload၊ monitoring သို့မဟုတ် incident runbook ထဲတွင် အသုံးချပါ။ Authorized system များပေါ်တွင်သာ လုပ်ဆောင်ပြီး cloud resource မဖန်တီးမီ cost၊ quota၊ access scope နှင့် cleanup plan သတ်မှတ်ပါ။\n\nSecurity နှင့် safe lab warning\n\nLeast privilege၊ sudoers validation၊ SSH key၊ firewall lockout prevention၊ SELinux/AppArmor မပိတ်ခြင်း၊ TLS verification မပိတ်ခြင်း၊ secrets မ hardcode လုပ်ခြင်း၊ non-root containers၊ pinned CI actions၊ private key protection၊ audit logs နှင့် encrypted backups ကို အသုံးပြုပါ။ Unauthorized scanning/access၊ real credentials၊ production delete/repartition၊ public database ports နှင့် unreviewed `curl | sh` မသုံးပါနှင့်။\n\nCommon errors နှင့် troubleshooting\n\nPATH မှားခြင်း၊ package မတွေ့ခြင်း၊ permission denied၊ service name မတူခြင်း၊ systemd unit မရှိခြင်း၊ firewall မှ lockout ဖြစ်ခြင်း၊ DNS/cache မမှန်ခြင်း၊ shell quoting မမှန်ခြင်း၊ `set -e` ကို error handling အပြည့်ဟု ယူဆခြင်း၊ pipefail limitation မသိခြင်း၊ stale container volume၊ Kubernetes context မှားခြင်း၊ Terraform state conflict နှင့် disk full တို့ကို logs၊ version၊ `command -v`၊ `type`၊ `systemctl status`၊ `journalctl` နှင့် dry-run ဖြင့် စစ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းနှင့် homework\n\n1. Production Server Deployment: Concepts and boundaries ကို disposable VM သို့မဟုတ် sample directory ထဲတွင် basic၊ intermediate နှင့် failure-path သုံးမျိုး လေ့ကျင့်ပါ။\n2. Command options၊ required privilege၊ expected invariant နှင့် exit status ရေးပါ။\n3. Intentional safe error တစ်ခုကို ပြန်ပြင်ပြီး evidence မှတ်တမ်းတင်ပါ။\n4. Backup၊ rollback၊ security၊ distribution compatibility နှင့် cleanup checklist ပြုလုပ်ပါ။\n5. Bash example ဖြစ်ပါက bash -n၊ ShellCheck ရှိပါက ShellCheck ဖြင့် စစ်ပါ။\n\nQuiz နှင့် answer explanation\n\nDevOps၊ automation၊ containers နှင့် infrastructure workflow အတွက် command ကို မှတ်မိရုံမက authorization၊ blast radius၊ distro/version၊ stdout/stderr၊ exit code၊ rollback နှင့် verification evidence ကိုပါ စဉ်းစားပါ။ Simulated terminal output ကို real execution result ဟု မဆိုပါနှင့်။\n\nအနှစ်ချုပ်\n\nProduction Server Deployment: Concepts and boundaries ပြီးဆုံးသောအခါ Linux command နှင့် infrastructure tool ကို အသုံးပြုနိုင်ခြင်းသာမက safety၊ portability၊ observability၊ security၊ automation နှင့် recovery ကိုပါ ရှင်းပြနိုင်ရမည်။\n\nOfficial references\n\nhttps://www.gnu.org/software/bash/manual/bash.html\nhttps://www.gnu.org/software/coreutils/manual/html_node/index.html\nhttps://documentation.ubuntu.com/\nhttps://docs.docker.com/\nhttps://kubernetes.io/docs/home/\nhttps://docs.ansible.com/\nhttps://developer.hashicorp.com/terraform/docs",
   "course_id": "b6a8629a-665d-4493-8e6b-74d9c340d24c",
   "course_slug": "linux",
   "description": "the Linux, system, network, or DevOps concepts behind production server deployment",
   "duration_minutes": 40,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "2a1474cc-fae1-4c91-88cc-16652b32ff85-exercise-1",
+      "title": "Production Server Deployment: Concepts and boundaries exercise 1",
+      "description": "Practice Production Server Deployment: Concepts and boundaries in an authorized disposable Linux lab.",
+      "title_mm": "Production Server Deployment: Concepts and boundaries လေ့ကျင့်ခန်း 1",
+      "description_mm": "Production Server Deployment: Concepts and boundaries ကို disposable Linux lab ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Read-only inspection၊ dry-run သို့မဟုတ် sample files ဖြင့် စမ်းသပ်ပြီး command၊ option၊ exit status နှင့် evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Expected invariant၊ error path၊ security note၊ rollback နှင့် cleanup အဆင့် ပါရမည်။",
+      "safety_notes_mm": "Host OS၊ production server၊ real credentials၊ partition၊ bootloader၊ firewall lockout၊ public port သို့မဟုတ် paid cloud resource ကို မထိခိုက်စေပါနှင့်။"
+    },
+    {
+      "id": "2a1474cc-fae1-4c91-88cc-16652b32ff85-exercise-2",
+      "title": "Production Server Deployment: Concepts and boundaries exercise 2",
+      "description": "Practice Production Server Deployment: Concepts and boundaries in an authorized disposable Linux lab.",
+      "title_mm": "Production Server Deployment: Concepts and boundaries လေ့ကျင့်ခန်း 2",
+      "description_mm": "Production Server Deployment: Concepts and boundaries ကို disposable Linux lab ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Read-only inspection၊ dry-run သို့မဟုတ် sample files ဖြင့် စမ်းသပ်ပြီး command၊ option၊ exit status နှင့် evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Expected invariant၊ error path၊ security note၊ rollback နှင့် cleanup အဆင့် ပါရမည်။",
+      "safety_notes_mm": "Host OS၊ production server၊ real credentials၊ partition၊ bootloader၊ firewall lockout၊ public port သို့မဟုတ် paid cloud resource ကို မထိခိုက်စေပါနှင့်။"
+    },
+    {
+      "id": "2a1474cc-fae1-4c91-88cc-16652b32ff85-exercise-3",
+      "title": "Production Server Deployment: Concepts and boundaries exercise 3",
+      "description": "Practice Production Server Deployment: Concepts and boundaries in an authorized disposable Linux lab.",
+      "title_mm": "Production Server Deployment: Concepts and boundaries လေ့ကျင့်ခန်း 3",
+      "description_mm": "Production Server Deployment: Concepts and boundaries ကို disposable Linux lab ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Read-only inspection၊ dry-run သို့မဟုတ် sample files ဖြင့် စမ်းသပ်ပြီး command၊ option၊ exit status နှင့် evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Expected invariant၊ error path၊ security note၊ rollback နှင့် cleanup အဆင့် ပါရမည်။",
+      "safety_notes_mm": "Host OS၊ production server၊ real credentials၊ partition၊ bootloader၊ firewall lockout၊ public port သို့မဟုတ် paid cloud resource ကို မထိခိုက်စေပါနှင့်။"
+    }
+  ],
   "id": "2a1474cc-fae1-4c91-88cc-16652b32ff85",
   "module_id": "d6f4045d-c163-40ef-acb3-8b8654d37d60",
   "order_index": 1,
@@ -47,7 +78,14 @@
         ],
         "position": 1,
         "prompt": "What should be explicit before applying concepts and boundaries?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "What should be explicit before applying concepts and boundaries? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Target, identity, side effect, evidence, and recovery — မြန်မာလိုရွေးချယ်မှု",
+          "Only the command color — မြန်မာလိုရွေးချယ်မှု",
+          "A shared root password — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Safe administration makes scope and recovery visible. Command safety၊ permissions၊ distribution compatibility နှင့် verification ကိုပါ စဉ်းစားပါ။"
       },
       {
         "explanation": "Exit status is one signal; inspect behavior, logs, metrics, and security separately.",
@@ -58,7 +96,13 @@
         ],
         "position": 2,
         "prompt": "True or false: a successful command exit status proves that a production service is healthy.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "True or false: a successful command exit status proves that a production service is healthy. — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "True — မြန်မာလိုရွေးချယ်မှု",
+          "False — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Exit status is one signal; inspect behavior, logs, metrics, and security separately. Command safety၊ permissions၊ distribution compatibility နှင့် verification ကိုပါ စဉ်းစားပါ။"
       },
       {
         "explanation": "Narrow privileges and evidence reduce accidental impact.",
@@ -70,7 +114,14 @@
         ],
         "position": 3,
         "prompt": "Which Linux practice reduces operational risk?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Which Linux practice reduces operational risk? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Least privilege, inspection, verification, and documented rollback — မြန်မာလိုရွေးချယ်မှု",
+          "Run every command as root — မြန်မာလိုရွေးချယ်မှု",
+          "Publish SSH private keys — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Narrow privileges and evidence reduce accidental impact. Command safety၊ permissions၊ distribution compatibility နှင့် verification ကိုပါ စဉ်းစားပါ။"
       },
       {
         "explanation": "Isolation limits the impact of mistakes.",
@@ -82,10 +133,19 @@
         ],
         "position": 4,
         "prompt": "Where should destructive administration practice happen?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Where should destructive administration practice happen? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "An isolated, approved lab — မြန်မာလိုရွေးချယ်မှု",
+          "An unknown production host — မြန်မာလိုရွေးချယ်မှု",
+          "A shared secrets directory — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Isolation limits the impact of mistakes. Command safety၊ permissions၊ distribution compatibility နှင့် verification ကိုပါ စဉ်းစားပါ။"
       }
     ],
-    "title": "Production Server Deployment: Concepts and boundaries knowledge check"
+    "title": "Production Server Deployment: Concepts and boundaries knowledge check",
+    "title_mm": "Production Server Deployment: Concepts and boundaries knowledge check — မြန်မာလို",
+    "explanation_mm": "Command syntax၊ permissions၊ security၊ portability နှင့် verification ကို ပြန်လည်စစ်ဆေးပါ။"
   },
   "slug": "37-production-server-deployment-concepts-and-boundaries",
   "syntax_reference_ids": [],
@@ -94,6 +154,9 @@
     "english_available": true,
     "english_length": 3610,
     "myanmar_available": true,
-    "myanmar_length": 349
-  }
+    "myanmar_length": 5502,
+    "myanmar_complete": true
+  },
+  "title_mm": "Production Server Deployment: Concepts and boundaries — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "the Linux, system, network, or DevOps concepts behind production server deployment — DevOps၊ automation၊ containers နှင့် infrastructure workflow ကို မြန်မာလို လေ့လာပါ။"
 }
