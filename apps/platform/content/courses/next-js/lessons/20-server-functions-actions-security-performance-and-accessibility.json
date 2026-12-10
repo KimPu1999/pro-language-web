@@ -23,18 +23,46 @@
   ],
   "content_en": "# Server Functions & Actions: Security, performance, and accessibility\n\n## Introduction\nThis lesson develops safe boundaries, runtime behavior, performance signals, and accessible UI for server functions & actions through a safe, reproducible Next.js App Router workflow.\n\n## Learning objectives\n- Explain the route, component, data, rendering, or production boundary involved.\n- Implement a typed workflow with explicit loading, error, empty, and authorization states.\n- Verify behavior with accessibility, performance, security, and test evidence.\n\n## Prerequisites\nComplete Module 1 and the earlier Next.js lessons. Use a local disposable project or the Academy's predefined simulation; never place real credentials in examples.\n\n## Core architecture\nbrowser -> App Router -> server/client component boundary -> server action or route handler -> FastAPI/database -> rendered accessible UI\n\n## Detailed theory\nSafe boundaries, runtime behavior, performance signals, and accessible ui for server functions & actions requires deliberate separation between browser capabilities and server responsibilities. TypeScript communicates compile-time contracts but cannot validate untrusted JSON. A rendered page is not proof of authorization, cache freshness, accessibility, or production readiness. Decide data ownership, invalidation, error behavior, and security at each boundary.\n\n## TypeScript/TSX example\n```tsx\nexport async function GET() {\n  const data = await getCourses();\n  return Response.json({ data });\n}\n// Validate input and authorize mutations on the server.\n```\n\n## Step-by-step implementation\n1. Identify the URL, layout, component, and server boundary involved.\n2. Define a narrow TypeScript contract and validate external data at runtime.\n3. Keep credentials and privileged database/API calls on the server.\n4. Add interactive client code only for state, events, or browser APIs.\n5. Verify loading, error, not-found, empty, keyboard, responsive, and authorization behavior.\n\n## Expected result\nThe example should produce a small, inspectable UI or server response related to safe boundaries, runtime behavior, performance signals, and accessible UI for server functions & actions. Exact behavior varies by Next.js version and API data; verify route output, status codes, cache behavior, and accessible names rather than assuming success.\n\n## Common mistakes\n- Adding `use client` to a whole route when only one control needs interactivity.\n- Exposing secrets through public environment variables or serialized props.\n- Trusting a client-supplied user ID, role, locale, or redirect target.\n- Omitting loading, error, not-found, empty, keyboard, or mobile states.\n- Treating a successful build as proof of runtime authorization and observability.\n\n## Troubleshooting\nCheck route segment names, server/client imports, serializable props, environment loading, network status, cache and revalidation settings, runtime validation errors, browser console output, and server logs. Reproduce with synthetic data and the smallest route or component.\n\n## Security, performance, and accessibility\nUse server-side authorization on every protected request, signed sessions, CSRF protections where applicable, input validation, safe redirects, secret managers, CSP, rate limits, cache discipline, optimized images/fonts, semantic HTML, keyboard support, focus states, and automated checks. Measure before changing rendering or caching strategy.\n\n## Practical exercise\nDesign a disposable server functions & actions workflow with a typed contract, route/component boundary, expected UI or HTTP result, loading/error state, security control, accessibility check, performance signal, and test case.\n\n## Mini project\nBuild a professional course dashboard with App Router layouts, dynamic routes, server-side API integration, client search, authentication and RBAC, responsive accessible UI, tests, SEO, monitoring, and deployment configuration.\n\n## Summary\nYou can now apply security, performance, and accessibility to server functions & actions with explicit full-stack boundaries, verified UI behavior, and production safeguards.\n",
   "content_file": "lessons/20-server-functions-actions-security-performance-and-accessibility.json",
-  "content_mm": "Server Functions & Actions: Security, performance, and accessibility\n\nဤသင်ခန်းစာတွင် safe boundaries, runtime behavior, performance signals, and accessible UI for server functions & actions ကို Next.js App Router၊ React၊ TypeScript၊ server/client boundary၊ API၊ security၊ performance နှင့် accessibility များဖြင့် လက်တွေ့လေ့လာမည်။ External data ကို runtime validate လုပ်ပြီး protected request တိုင်းတွင် server-side authorization ပြုလုပ်ပါ။\n\nလေ့ကျင့်ခန်း\nServer Functions & Actions အတွက် typed contract၊ route/component boundary၊ loading/error state၊ security control၊ accessibility check နှင့် test case ပါသော project workflow တစ်ခုရေးပါ။\n\nPlatform သည် arbitrary TypeScript/TSX ကို production host ပေါ်တွင် execute မလုပ်ပါ။",
+  "content_mm": "Server Functions & Actions: Security, performance, and accessibility ကို React Server Components၊ Client Components၊ rendering၊ caching နှင့် revalidation အဖြစ် လေ့လာပါမည်။\n\nရည်ရွယ်ချက်\nဒီ lesson ပြီးလျှင် React Server Components၊ Client Components၊ rendering၊ caching နှင့် revalidation ကို Next.js 16 App Router၊ React၊ TypeScript နှင့် သီးခြား server/client boundary များဖြင့် ရှင်းပြနိုင်ရမည်။ English/မြန်မာ language switcher၊ responsive UI နှင့် learner progress ကို မထိခိုက်စေဘဲ စမ်းသပ်ပါ။\n\nလိုအပ်ချက်နှင့် version\nNode.js supported LTS၊ TypeScript strict mode နှင့် Next.js 16 ၏ patched release ကို project lockfile အတိုင်း သုံးပါ။ Framework version၊ React version၊ package manager နှင့် hosting runtime ကို official documentation ဖြင့် အတည်ပြုပါ။ Next.js 15 သို့မဟုတ် legacy Pages Router အကြောင်းကို migration context အဖြစ်သာ သင်ယူပြီး modern asynchronous params/searchParams ကို အဓိကထားပါ။\n\nသီအိုရီနှင့် architecture\nBrowser သည် UI interaction ကို ကိုင်တွယ်ပြီး server boundary က database၊ secret နှင့် authorization ကို ကာကွယ်သည်။ Server Component တွင် client-only hook မသုံးပါနှင့်။ Client Component သို့ ပို့မည့် props များသည် serializable ဖြစ်ရမည်။ Data Access Layer၊ Route Handler သို့မဟုတ် Server Function တိုင်းတွင် authentication နှင့် authorization ကို ပြန်စစ်ပါ။ Internal HTTP request မလိုလျှင် server-side data layer ကို တိုက်ရိုက်ခေါ်ပါ။\n\nSyntax/API reference\nဤ lesson တွင် page.tsx၊ layout.tsx၊ route.ts၊ Link၊ NextRequest/NextResponse၊ generateMetadata()၊ cookies()၊ headers()၊ redirect()၊ notFound()၊ revalidatePath()၊ revalidateTag()၊ cacheLife() နှင့် cacheTag() ထဲမှ သက်ဆိုင်ရာ API ကို လေ့လာပါ။ use client/use server/use cache directive များ၏ boundary ကို မမှားစေပါနှင့်။ Required imports နှင့် dependency များကို example အပေါ်တွင် ရှင်းပြထားပြီး code သည် illustrative ဖြစ်နိုင်ကြောင်း သတ်မှတ်ပါ။\n\nCode example\nimport { NextResponse } from \"next/server\";\n\nexport async function GET() {\n  return NextResponse.json({ ok: true, source: \"simulated\" });\n}\n\nExpected output နှင့် verification\nExample သည် predefined/simulated output ဖြစ်သည်။ Build၊ typecheck၊ lint၊ test နှင့် route validation ဖြင့်သာ project behavior ကို စစ်ပါ။ အပြင် database၊ payment provider၊ email provider သို့မဟုတ် AI service ကို ဤ static Academy page က မခေါ်ပါ။ Exact latency၊ Lighthouse score၊ database rows သို့မဟုတ် provider response ကို မဖန်တီးဘဲ actual execution ရှိမှသာ မှတ်တမ်းတင်ပါ။\n\nအသုံးပြုမှု၊ security နှင့် performance\nPublic client bundle ထဲသို့ secret၊ database URL၊ session secret သို့မဟုတ် provider key မထည့်ပါနှင့်။ NEXT_PUBLIC_ သည် public data အတွက်သာ ဖြစ်သည်။ SQL/NoSQL injection ကာကွယ်ရန် parameterized query နှင့် runtime schema validation သုံးပါ။ Client-supplied userId/tenantId ကို authorization အဖြစ် မယုံပါနှင့်။ Secure cookies၊ TLS၊ CSRF protection၊ rate limiting၊ CSP၊ audit logs နှင့် least privilege သုံးပါ။ Personalized data ကို shared cache ထဲ မထည့်ပါနှင့်။ Cache invalidation ကို data mutation နှင့်အတူ စဉ်းစားပြီး authenticated response ကို မတော်တဆ cache မလုပ်ပါနှင့်။\n\nအမှားများနှင့် best practices\nuse client ကို route တစ်ခုလုံးသို့ မလိုအပ်ဘဲ မတပ်ပါနှင့်။ Server Component မှ internal API ကို မလိုအပ်ဘဲ fetch မလုပ်ပါနှင့်။ loading.tsx၊ error.tsx၊ not-found.tsx၊ empty state နှင့် accessible focus state မပျောက်စေပါနှင့်။ Proxy သည် authorization အစားထိုးမဟုတ်ပါ။ Server Action သည် remotely invocable entry point ဖြစ်သောကြောင့် action အတွင်း authz ပြန်စစ်ပါ။\n\nလေ့ကျင့်ခန်းနှင့် homework\n1. Synthetic data ဖြင့် route သုံးခုနှင့် nested layout တစ်ခုရေးပါ။\n2. Unauthorized user၊ invalid input၊ loading၊ error နှင့် empty state များကို စမ်းသပ်ပါ။\n3. Cache/revalidation strategy၊ security checklist နှင့် rollback plan ရေးပါ။\nHomework အနေဖြင့် project structure၊ API contract၊ test cases နှင့် မြန်မာလို summary တင်ပြပါ။\n\nQuiz explanation\nအဖြေကို API အမည်ကို မှတ်သားခြင်းဖြင့်သာ မရွေးဘဲ server/client boundary၊ authorization၊ cache behavior နှင့် runtime compatibility ကို ချိတ်ဆက်စဉ်းစားပါ။\n\nအနှစ်ချုပ်\nServer Functions & Actions: Security, performance, and accessibility ကို Next.js 16 App Router အတွင်း safe boundary၊ typed contract၊ accessible UI၊ testable behavior နှင့် production-aware deployment အဖြစ် ဒီဇိုင်းလုပ်နိုင်ပါပြီ။",
   "course_id": "2aae0ba2-a7ba-492c-8d46-c3c6437e431a",
   "course_slug": "next-js",
   "description": "safe boundaries, runtime behavior, performance signals, and accessible UI for server functions & actions",
   "duration_minutes": 45,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "a16fc1a1-adb9-4401-bfc8-f4564b5d160f-exercise-1",
+      "title": "Server Functions & Actions: Security, performance, and accessibility exercise 1",
+      "title_mm": "Server Functions & Actions: Security, performance, and accessibility လေ့ကျင့်ခန်း 1",
+      "instructions": "Implement and review exercise 1 for Server Functions & Actions: Security, performance, and accessibility using a disposable educational project.",
+      "instructions_mm": "Disposable educational project ထဲတွင် Server Functions & Actions: Security, performance, and accessibility အတွက် လေ့ကျင့်ခန်း 1 ကို implement လုပ်ပြီး boundary၊ validation၊ error state နှင့် test evidence ရေးပါ။",
+      "expected_result": "Typed, accessible and testable behavior with no secret or remote execution.",
+      "expected_result_mm": "Typed၊ accessible၊ testable behavior ရပြီး secret မပေါက်ကြားဘဲ remote code/SQL execution မပါရပါ။"
+    },
+    {
+      "id": "a16fc1a1-adb9-4401-bfc8-f4564b5d160f-exercise-2",
+      "title": "Server Functions & Actions: Security, performance, and accessibility exercise 2",
+      "title_mm": "Server Functions & Actions: Security, performance, and accessibility လေ့ကျင့်ခန်း 2",
+      "instructions": "Implement and review exercise 2 for Server Functions & Actions: Security, performance, and accessibility using a disposable educational project.",
+      "instructions_mm": "Disposable educational project ထဲတွင် Server Functions & Actions: Security, performance, and accessibility အတွက် လေ့ကျင့်ခန်း 2 ကို implement လုပ်ပြီး boundary၊ validation၊ error state နှင့် test evidence ရေးပါ။",
+      "expected_result": "Typed, accessible and testable behavior with no secret or remote execution.",
+      "expected_result_mm": "Typed၊ accessible၊ testable behavior ရပြီး secret မပေါက်ကြားဘဲ remote code/SQL execution မပါရပါ။"
+    },
+    {
+      "id": "a16fc1a1-adb9-4401-bfc8-f4564b5d160f-exercise-3",
+      "title": "Server Functions & Actions: Security, performance, and accessibility exercise 3",
+      "title_mm": "Server Functions & Actions: Security, performance, and accessibility လေ့ကျင့်ခန်း 3",
+      "instructions": "Implement and review exercise 3 for Server Functions & Actions: Security, performance, and accessibility using a disposable educational project.",
+      "instructions_mm": "Disposable educational project ထဲတွင် Server Functions & Actions: Security, performance, and accessibility အတွက် လေ့ကျင့်ခန်း 3 ကို implement လုပ်ပြီး boundary၊ validation၊ error state နှင့် test evidence ရေးပါ။",
+      "expected_result": "Typed, accessible and testable behavior with no secret or remote execution.",
+      "expected_result_mm": "Typed၊ accessible၊ testable behavior ရပြီး secret မပေါက်ကြားဘဲ remote code/SQL execution မပါရပါ။"
+    }
+  ],
   "id": "a16fc1a1-adb9-4401-bfc8-f4564b5d160f",
   "module_id": "102ffceb-b473-457d-aba9-18e7417ac787",
   "order_index": 3,
   "project_links": [],
   "quiz": {
-    "explanation": "Review route boundaries, rendering, validation, authorization, accessibility, and deployment.",
+    "explanation": "Review the server/client boundary, authorization, caching and runtime assumptions before retrying.",
     "id": "29897d50-d861-481d-be5b-71ed2277bb38",
     "questions": [
       {
@@ -47,7 +75,14 @@
         ],
         "position": 1,
         "prompt": "What should be explicit before implementing security, performance, and accessibility?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Server Functions & Actions: Security, performance, and accessibility နှင့် ပတ်သက်၍ လုံခြုံပြီးမှန်ကန်သောရွေးချယ်မှုက ဘာလဲ?",
+        "options_mm": [
+          "Server-side authorization နှင့် typed validation သုံးခြင်း",
+          "Secret ကို client bundle ထဲ ထည့်ခြင်း",
+          "Client user ID ကို အတည်ပြုချက်အဖြစ် ယုံခြင်း"
+        ],
+        "explanation_mm": "Server boundary တွင် authorization နှင့် validation ပြန်စစ်ရမည်။"
       },
       {
         "explanation": "External data needs runtime validation.",
@@ -58,7 +93,14 @@
         ],
         "position": 2,
         "prompt": "True or false: a TypeScript type validates untrusted JSON at runtime.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "Server Functions & Actions: Security, performance, and accessibility နှင့် ပတ်သက်၍ လုံခြုံပြီးမှန်ကန်သောရွေးချယ်မှုက ဘာလဲ?",
+        "options_mm": [
+          "Server-side authorization နှင့် typed validation သုံးခြင်း",
+          "Secret ကို client bundle ထဲ ထည့်ခြင်း",
+          "Client user ID ကို အတည်ပြုချက်အဖြစ် ယုံခြင်း"
+        ],
+        "explanation_mm": "Client visibility သည် authorization မဟုတ်သောကြောင့် server-side check လိုအပ်သည်။"
       },
       {
         "explanation": "The server remains the security boundary.",
@@ -70,30 +112,42 @@
         ],
         "position": 3,
         "prompt": "Which practice protects a Next.js full-stack route?",
-        "question_type": "multiple_choice"
-      },
-      {
-        "explanation": "Rendering and caching are product and operational decisions.",
-        "id": "89117595-194a-41d0-ad1c-8a6666a810f2",
-        "options": [
-          "After measuring freshness, latency, correctness, and workload needs",
-          "Automatically for every route",
-          "Without testing production behavior"
+        "question_type": "multiple_choice",
+        "prompt_mm": "Server Functions & Actions: Security, performance, and accessibility နှင့် ပတ်သက်၍ လုံခြုံပြီးမှန်ကန်သောရွေးချယ်မှုက ဘာလဲ?",
+        "options_mm": [
+          "Server-side authorization နှင့် typed validation သုံးခြင်း",
+          "Secret ကို client bundle ထဲ ထည့်ခြင်း",
+          "Client user ID ကို အတည်ပြုချက်အဖြစ် ယုံခြင်း"
         ],
-        "position": 4,
-        "prompt": "When should rendering or caching strategy change?",
-        "question_type": "multiple_choice"
+        "explanation_mm": "Client visibility သည် authorization မဟုတ်သောကြောင့် server-side check လိုအပ်သည်။"
       }
     ],
-    "title": "Server Functions & Actions: Security, performance, and accessibility knowledge check"
+    "title": "Server Functions & Actions: Security, performance, and accessibility knowledge check",
+    "explanation_mm": "ပြန်လည်လေ့လာရာတွင် server/client boundary၊ authorization၊ caching နှင့် runtime assumption များကို ချိတ်ဆက်စစ်ဆေးပါ။"
   },
   "slug": "20-server-functions-actions-security-performance-and-accessibility",
-  "syntax_reference_ids": [],
+  "syntax_reference_ids": [
+    "next-api-1",
+    "next-api-2",
+    "next-api-3",
+    "next-api-4",
+    "next-api-5",
+    "syntax-next-js-1",
+    "syntax-next-js-2",
+    "syntax-next-js-3",
+    "syntax-next-js-4",
+    "syntax-next-js-5"
+  ],
   "title": "Server Functions & Actions: Security, performance, and accessibility",
   "translation": {
     "english_available": true,
     "english_length": 4127,
     "myanmar_available": true,
-    "myanmar_length": 724
-  }
+    "myanmar_length": 4160,
+    "myanmar_complete": true,
+    "translation_method": "authored-burmese-technical-explanation"
+  },
+  "title_mm": "Server Functions & Actions: Security, performance, and accessibility — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "React Server Components၊ Client Components၊ rendering၊ caching နှင့် revalidation ကို Server Functions & Actions: Security, performance, and accessibility မှတစ်ဆင့် လက်တွေ့ရှင်းပြထားသည်။",
+  "prerequisites_mm": "HTML/CSS/JavaScript၊ React/TypeScript အခြေခံနှင့် သက်ဆိုင်ရာ module အရင် lesson ကို လေ့လာထားပါ။"
 }

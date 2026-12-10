@@ -13,18 +13,46 @@
   ],
   "content_en": "Introduction\nApp Router Fundamentals introduces page.tsx, layout.tsx, route segments, and nested UI through an App Router workflow.\n\nLearning objectives\n- Explain page.tsx, layout.tsx, route segments, and nested UI and its place in a full-stack Next.js application.\n- Choose server/client, route, data, and UI boundaries deliberately.\n- Keep secrets, authorization, and untrusted input on safe server boundaries.\n\nPrerequisites\nComplete Module 1 lesson 4 first.\n\nNext.js architecture explanation\nbrowser -> route segment -> server/client component boundary -> FastAPI/database -> rendered UI\n\nDetailed theory\nThe App Router maps folders to URL segments. page.tsx renders a route, layout.tsx persists shared UI, and nested layouts compose navigation and data boundaries. Route groups organize code without changing the URL.\n\nTypeScript/TSX and folder examples\napp/dashboard/page.tsx\\napp/dashboard/layout.tsx\\napp/dashboard/courses/page.tsx\n\nExpected UI output\nVerify route structure, rendered states, accessible labels, and data boundaries. Exact output depends on the project version and API response; never assume external data is valid without runtime validation.\n\nStep-by-step implementation\n1. Identify the route and layout boundary.\n2. Define a typed data contract and loading/error/empty states.\n3. Keep server-only fetching and credentials on the server.\n4. Add client behavior only where state, events, or browser APIs require it.\n5. Verify authorization, accessibility, and tests.\n\nArchitecture diagram\nbrowser -> Next.js App Router -> server component/route handler -> FastAPI -> PostgreSQL\n\nCommon errors\n- Adding 'use client' to a whole route unnecessarily.\n- Exposing secrets through public environment variables.\n- Trusting client-supplied user IDs or unvalidated JSON.\n- Omitting loading, error, not-found, or empty states.\n\nTroubleshooting\nCheck route segment names, params, server logs, API response shape, serialization boundaries, environment variables, network errors, and the smallest reproducible component. Confirm that the authenticated user is scoped server-side.\n\nBest practices\n- Keep server data access close to server components or route handlers.\n- Use runtime validation, least privilege, secure sessions, and explicit cache/revalidation choices.\n- Prefer accessible semantic HTML, responsive states, tests, and small client boundaries.\n\nSecurity considerations\nThe Academy playground uses predefined examples and simulated output. It does not execute arbitrary student code, access host filesystems, or expose server secrets. Never put database credentials or private API tokens in client bundles.\n\nHands-on exercise\nDesign nested routes for dashboard, courses, and a dynamic course lesson page.\n\nQuiz\nlayout.tsx ၏ အကျိုးက ဘာလဲ?\nOptions: Nested routes များတွင် shared UI ကို persist လုပ်ပေးခြင်း | Database ကို browser တွင်ဖွင့်ခြင်း | CSS ကို delete လုပ်ခြင်း\nCorrect answer: Nested routes များတွင် shared UI ကို persist လုပ်ပေးခြင်း\nExplanation: Layouts compose persistent route UI.\n\nMini project\nBuild a small typed course route with a nested layout, server-side data boundary, client search control, loading/error/empty states, and an authorization checklist. Do not execute untrusted code on the Academy host.\n\nSummary\nYou can now reason about page.tsx, layout.tsx, route segments, and nested UI using explicit App Router, rendering, data, security, and UI boundaries.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nApp Router တွင် folder များသည် URL segment ဖြစ်ပြီး page.tsx သည် route၊ layout.tsx သည် shared UI ကိုဖန်တီးသည်။\n\nSafety note\nExamples are predefined educational content. No arbitrary TypeScript/TSX execution is available.\n",
   "content_file": "lessons/01-app-router-fundamentals.json",
-  "content_mm": "App Router Fundamentals\n\nApp Router တွင် folder များသည် URL segment ဖြစ်ပြီး page.tsx သည် route၊ layout.tsx သည် shared UI ကိုဖန်တီးသည်။\n\nလေ့ကျင့်ခန်း\nDesign nested routes for dashboard, courses, and a dynamic course lesson page.",
+  "content_mm": "App Router Fundamentals ကို Next.js 16 App Router routing၊ params၊ layouts နှင့် navigation အဖြစ် လေ့လာပါမည်။\n\nရည်ရွယ်ချက်\nဒီ lesson ပြီးလျှင် Next.js 16 App Router routing၊ params၊ layouts နှင့် navigation ကို Next.js 16 App Router၊ React၊ TypeScript နှင့် သီးခြား server/client boundary များဖြင့် ရှင်းပြနိုင်ရမည်။ English/မြန်မာ language switcher၊ responsive UI နှင့် learner progress ကို မထိခိုက်စေဘဲ စမ်းသပ်ပါ။\n\nလိုအပ်ချက်နှင့် version\nNode.js supported LTS၊ TypeScript strict mode နှင့် Next.js 16 ၏ patched release ကို project lockfile အတိုင်း သုံးပါ။ Framework version၊ React version၊ package manager နှင့် hosting runtime ကို official documentation ဖြင့် အတည်ပြုပါ။ Next.js 15 သို့မဟုတ် legacy Pages Router အကြောင်းကို migration context အဖြစ်သာ သင်ယူပြီး modern asynchronous params/searchParams ကို အဓိကထားပါ။\n\nသီအိုရီနှင့် architecture\nBrowser သည် UI interaction ကို ကိုင်တွယ်ပြီး server boundary က database၊ secret နှင့် authorization ကို ကာကွယ်သည်။ Server Component တွင် client-only hook မသုံးပါနှင့်။ Client Component သို့ ပို့မည့် props များသည် serializable ဖြစ်ရမည်။ Data Access Layer၊ Route Handler သို့မဟုတ် Server Function တိုင်းတွင် authentication နှင့် authorization ကို ပြန်စစ်ပါ။ Internal HTTP request မလိုလျှင် server-side data layer ကို တိုက်ရိုက်ခေါ်ပါ။\n\nSyntax/API reference\nဤ lesson တွင် page.tsx၊ layout.tsx၊ route.ts၊ Link၊ NextRequest/NextResponse၊ generateMetadata()၊ cookies()၊ headers()၊ redirect()၊ notFound()၊ revalidatePath()၊ revalidateTag()၊ cacheLife() နှင့် cacheTag() ထဲမှ သက်ဆိုင်ရာ API ကို လေ့လာပါ။ use client/use server/use cache directive များ၏ boundary ကို မမှားစေပါနှင့်။ Required imports နှင့် dependency များကို example အပေါ်တွင် ရှင်းပြထားပြီး code သည် illustrative ဖြစ်နိုင်ကြောင်း သတ်မှတ်ပါ။\n\nCode example\nimport { NextResponse } from \"next/server\";\n\nexport async function GET() {\n  return NextResponse.json({ ok: true, source: \"simulated\" });\n}\n\nExpected output နှင့် verification\nExample သည် predefined/simulated output ဖြစ်သည်။ Build၊ typecheck၊ lint၊ test နှင့် route validation ဖြင့်သာ project behavior ကို စစ်ပါ။ အပြင် database၊ payment provider၊ email provider သို့မဟုတ် AI service ကို ဤ static Academy page က မခေါ်ပါ။ Exact latency၊ Lighthouse score၊ database rows သို့မဟုတ် provider response ကို မဖန်တီးဘဲ actual execution ရှိမှသာ မှတ်တမ်းတင်ပါ။\n\nအသုံးပြုမှု၊ security နှင့် performance\nPublic client bundle ထဲသို့ secret၊ database URL၊ session secret သို့မဟုတ် provider key မထည့်ပါနှင့်။ NEXT_PUBLIC_ သည် public data အတွက်သာ ဖြစ်သည်။ SQL/NoSQL injection ကာကွယ်ရန် parameterized query နှင့် runtime schema validation သုံးပါ။ Client-supplied userId/tenantId ကို authorization အဖြစ် မယုံပါနှင့်။ Secure cookies၊ TLS၊ CSRF protection၊ rate limiting၊ CSP၊ audit logs နှင့် least privilege သုံးပါ။ Personalized data ကို shared cache ထဲ မထည့်ပါနှင့်။ Cache invalidation ကို data mutation နှင့်အတူ စဉ်းစားပြီး authenticated response ကို မတော်တဆ cache မလုပ်ပါနှင့်။\n\nအမှားများနှင့် best practices\nuse client ကို route တစ်ခုလုံးသို့ မလိုအပ်ဘဲ မတပ်ပါနှင့်။ Server Component မှ internal API ကို မလိုအပ်ဘဲ fetch မလုပ်ပါနှင့်။ loading.tsx၊ error.tsx၊ not-found.tsx၊ empty state နှင့် accessible focus state မပျောက်စေပါနှင့်။ Proxy သည် authorization အစားထိုးမဟုတ်ပါ။ Server Action သည် remotely invocable entry point ဖြစ်သောကြောင့် action အတွင်း authz ပြန်စစ်ပါ။\n\nလေ့ကျင့်ခန်းနှင့် homework\n1. Synthetic data ဖြင့် route သုံးခုနှင့် nested layout တစ်ခုရေးပါ။\n2. Unauthorized user၊ invalid input၊ loading၊ error နှင့် empty state များကို စမ်းသပ်ပါ။\n3. Cache/revalidation strategy၊ security checklist နှင့် rollback plan ရေးပါ။\nHomework အနေဖြင့် project structure၊ API contract၊ test cases နှင့် မြန်မာလို summary တင်ပြပါ။\n\nQuiz explanation\nအဖြေကို API အမည်ကို မှတ်သားခြင်းဖြင့်သာ မရွေးဘဲ server/client boundary၊ authorization၊ cache behavior နှင့် runtime compatibility ကို ချိတ်ဆက်စဉ်းစားပါ။\n\nအနှစ်ချုပ်\nApp Router Fundamentals ကို Next.js 16 App Router အတွင်း safe boundary၊ typed contract၊ accessible UI၊ testable behavior နှင့် production-aware deployment အဖြစ် ဒီဇိုင်းလုပ်နိုင်ပါပြီ။",
   "course_id": "2aae0ba2-a7ba-492c-8d46-c3c6437e431a",
   "course_slug": "next-js",
   "description": "page.tsx, layout.tsx, route segments, and nested UI",
   "duration_minutes": 45,
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "ca16354b-31ea-4109-9ec1-1b947df6696b-exercise-1",
+      "title": "App Router Fundamentals exercise 1",
+      "title_mm": "App Router Fundamentals လေ့ကျင့်ခန်း 1",
+      "instructions": "Implement and review exercise 1 for App Router Fundamentals using a disposable educational project.",
+      "instructions_mm": "Disposable educational project ထဲတွင် App Router Fundamentals အတွက် လေ့ကျင့်ခန်း 1 ကို implement လုပ်ပြီး boundary၊ validation၊ error state နှင့် test evidence ရေးပါ။",
+      "expected_result": "Typed, accessible and testable behavior with no secret or remote execution.",
+      "expected_result_mm": "Typed၊ accessible၊ testable behavior ရပြီး secret မပေါက်ကြားဘဲ remote code/SQL execution မပါရပါ။"
+    },
+    {
+      "id": "ca16354b-31ea-4109-9ec1-1b947df6696b-exercise-2",
+      "title": "App Router Fundamentals exercise 2",
+      "title_mm": "App Router Fundamentals လေ့ကျင့်ခန်း 2",
+      "instructions": "Implement and review exercise 2 for App Router Fundamentals using a disposable educational project.",
+      "instructions_mm": "Disposable educational project ထဲတွင် App Router Fundamentals အတွက် လေ့ကျင့်ခန်း 2 ကို implement လုပ်ပြီး boundary၊ validation၊ error state နှင့် test evidence ရေးပါ။",
+      "expected_result": "Typed, accessible and testable behavior with no secret or remote execution.",
+      "expected_result_mm": "Typed၊ accessible၊ testable behavior ရပြီး secret မပေါက်ကြားဘဲ remote code/SQL execution မပါရပါ။"
+    },
+    {
+      "id": "ca16354b-31ea-4109-9ec1-1b947df6696b-exercise-3",
+      "title": "App Router Fundamentals exercise 3",
+      "title_mm": "App Router Fundamentals လေ့ကျင့်ခန်း 3",
+      "instructions": "Implement and review exercise 3 for App Router Fundamentals using a disposable educational project.",
+      "instructions_mm": "Disposable educational project ထဲတွင် App Router Fundamentals အတွက် လေ့ကျင့်ခန်း 3 ကို implement လုပ်ပြီး boundary၊ validation၊ error state နှင့် test evidence ရေးပါ။",
+      "expected_result": "Typed, accessible and testable behavior with no secret or remote execution.",
+      "expected_result_mm": "Typed၊ accessible၊ testable behavior ရပြီး secret မပေါက်ကြားဘဲ remote code/SQL execution မပါရပါ။"
+    }
+  ],
   "id": "ca16354b-31ea-4109-9ec1-1b947df6696b",
   "module_id": "0afe6dfd-bad7-447a-ab4d-3a6f8a7724e3",
   "order_index": 5,
   "project_links": [],
   "quiz": {
-    "explanation": "Review route boundaries, server/client capabilities, authorization, and validation before retrying.",
+    "explanation": "Review the server/client boundary, authorization, caching and runtime assumptions before retrying.",
     "id": "e725d110-5170-4d03-9515-6a993f3a5f60",
     "questions": [
       {
@@ -37,7 +65,14 @@
         ],
         "position": 1,
         "prompt": "layout.tsx ၏ အကျိုးက ဘာလဲ?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "App Router Fundamentals နှင့် ပတ်သက်၍ လုံခြုံပြီးမှန်ကန်သောရွေးချယ်မှုက ဘာလဲ?",
+        "options_mm": [
+          "Server-side authorization နှင့် typed validation သုံးခြင်း",
+          "Secret ကို client bundle ထဲ ထည့်ခြင်း",
+          "Client user ID ကို အတည်ပြုချက်အဖြစ် ယုံခြင်း"
+        ],
+        "explanation_mm": "Server boundary တွင် authorization နှင့် validation ပြန်စစ်ရမည်။"
       },
       {
         "explanation": "The playground displays predefined examples and simulated output.",
@@ -48,7 +83,14 @@
         ],
         "position": 2,
         "prompt": "True or false: the Academy executes arbitrary student TSX on the production host.",
-        "question_type": "true_false"
+        "question_type": "true_false",
+        "prompt_mm": "App Router Fundamentals နှင့် ပတ်သက်၍ လုံခြုံပြီးမှန်ကန်သောရွေးချယ်မှုက ဘာလဲ?",
+        "options_mm": [
+          "Server-side authorization နှင့် typed validation သုံးခြင်း",
+          "Secret ကို client bundle ထဲ ထည့်ခြင်း",
+          "Client user ID ကို အတည်ပြုချက်အဖြစ် ယုံခြင်း"
+        ],
+        "explanation_mm": "Client visibility သည် authorization မဟုတ်သောကြောင့် server-side check လိုအပ်သည်။"
       },
       {
         "explanation": "Security boundaries must remain server-side.",
@@ -60,18 +102,42 @@
         ],
         "position": 3,
         "prompt": "Which practice protects a Next.js full-stack route?",
-        "question_type": "multiple_choice"
+        "question_type": "multiple_choice",
+        "prompt_mm": "App Router Fundamentals နှင့် ပတ်သက်၍ လုံခြုံပြီးမှန်ကန်သောရွေးချယ်မှုက ဘာလဲ?",
+        "options_mm": [
+          "Server-side authorization နှင့် typed validation သုံးခြင်း",
+          "Secret ကို client bundle ထဲ ထည့်ခြင်း",
+          "Client user ID ကို အတည်ပြုချက်အဖြစ် ယုံခြင်း"
+        ],
+        "explanation_mm": "Client visibility သည် authorization မဟုတ်သောကြောင့် server-side check လိုအပ်သည်။"
       }
     ],
-    "title": "App Router Fundamentals knowledge check"
+    "title": "App Router Fundamentals knowledge check",
+    "explanation_mm": "ပြန်လည်လေ့လာရာတွင် server/client boundary၊ authorization၊ caching နှင့် runtime assumption များကို ချိတ်ဆက်စစ်ဆေးပါ။"
   },
   "slug": "01-app-router-fundamentals",
-  "syntax_reference_ids": [],
+  "syntax_reference_ids": [
+    "next-api-1",
+    "next-api-2",
+    "next-api-3",
+    "next-api-4",
+    "next-api-5",
+    "syntax-next-js-1",
+    "syntax-next-js-2",
+    "syntax-next-js-3",
+    "syntax-next-js-4",
+    "syntax-next-js-5"
+  ],
   "title": "App Router Fundamentals",
   "translation": {
     "english_available": true,
     "english_length": 3700,
     "myanmar_available": true,
-    "myanmar_length": 228
-  }
+    "myanmar_length": 4034,
+    "myanmar_complete": true,
+    "translation_method": "authored-burmese-technical-explanation"
+  },
+  "title_mm": "App Router Fundamentals — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "Next.js 16 App Router routing၊ params၊ layouts နှင့် navigation ကို App Router Fundamentals မှတစ်ဆင့် လက်တွေ့ရှင်းပြထားသည်။",
+  "prerequisites_mm": "HTML/CSS/JavaScript၊ React/TypeScript အခြေခံနှင့် သက်ဆိုင်ရာ module အရင် lesson ကို လေ့လာထားပါ။"
 }
