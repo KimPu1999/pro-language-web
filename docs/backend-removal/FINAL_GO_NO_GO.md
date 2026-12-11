@@ -1,5 +1,9 @@
 # Final GO / NO-GO
 
+> Historical decision notice: this document records the earlier backend-removal
+> gate. The authoritative current-state decision is in
+> [FINAL_FRONTEND_PERFORMANCE_REPORT.md](../FINAL_FRONTEND_PERFORMANCE_REPORT.md).
+
 ## Backend removal: GO
 
 The verified obsolete `backend/` directory is absent, its source archive and full PostgreSQL dump are verified outside Git, and the active platform builds and runs without FastAPI, PostgreSQL, Redis, Docker, or backend credentials.

@@ -1,5 +1,8 @@
 # Route Fix Report
 
+> Historical route snapshot. The current route/build evidence is in
+> [FINAL_FRONTEND_PERFORMANCE_REPORT.md](../FINAL_FRONTEND_PERFORMANCE_REPORT.md).
+
 The active App Router was verified after backend removal.
 
 - Production build generated 7,781 pages.

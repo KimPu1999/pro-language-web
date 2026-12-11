@@ -10,8 +10,8 @@ test.describe("static syntax reference system", () => {
     await page.getByRole("link", { name: "Open reference" }).click();
     await expect(page.getByRole("heading", { name: "Variables and pointers", exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Examples" })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Example 05" })).toBeVisible();
-    await page.getByRole("button", { name: "Example 05" }).click();
+    await expect(page.getByRole("button", { name: "05", exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "05", exact: true }).click();
     await expect(page.locator('[data-testid="syntax-example"]')).toContainText("Example 05");
   });
 

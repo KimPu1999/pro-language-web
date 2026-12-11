@@ -5,6 +5,8 @@ import type { CourseDetail, CourseLearning, Lesson, LessonQuiz, Module, Programm
 
 const contentRoot = path.resolve(process.cwd(), "content/courses");
 type CatalogCourse = (typeof catalog.courses)[number] & { title_mm?: string; description_mm?: string; short_description_mm?: string; outcomes?: string[]; outcomes_mm?: string[]; requirements?: string[]; requirements_mm?: string[] };
+type CourseModulesSource = { modules: Array<Record<string, any>> };
+type SyntaxIndexItem = Record<string, any> & { content_file: string; slug: string; id: string };
 const slugify = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 function courseRecord(slug: string): CatalogCourse | null {
@@ -43,6 +45,11 @@ export function getAllStaticExampleParams(): Array<{ slug: string; exampleSlug: 
 
 function readJson<T>(file: string): T {
   return JSON.parse(fs.readFileSync(file, "utf8")) as T;
+}
+
+function readCourseModules(slug: string): CourseModulesSource | null {
+  const file = path.join(contentRoot, slug, "modules.json");
+  return fs.existsSync(file) ? readJson<CourseModulesSource>(file) : null;
 }
 
 function toProgrammingExample(record: Record<string, any>): ProgrammingExample {
@@ -168,53 +175,61 @@ function toSyntaxReference(record: Record<string, any>): SyntaxReference {
 export function getStaticSyntaxCatalog(slug: string): SyntaxReference[] {
   const course = courseRecord(slug);
   if (!course) return [];
-  const file = path.join(contentRoot, slug, "syntax", "index.json");
-  if (!fs.existsSync(file)) return [];
-  const index = readJson<{ items: Array<{ content_file: string }> }>(file);
-  return index.items.map(item => {
-    const record = readJson<Record<string, any>>(path.join(contentRoot, slug, item.content_file));
+  return readSyntaxIndexItems(slug).map(item => {
+    const record = readJson<Record<string, any>>(syntaxReferencePath(slug, item));
     return toSyntaxReference(record);
   });
 }
 
 export function getStaticSyntaxIndex(slug: string): SyntaxReference[] {
-  const course = courseRecord(slug);
-  if (!course) return [];
-  const file = path.join(contentRoot, slug, "syntax", "index.json");
-  if (!fs.existsSync(file)) return [];
-  const index = readJson<{ items: Array<Record<string, any>> }>(file);
-  return index.items.map(item => ({ ...item, examples: [] })) as unknown as SyntaxReference[];
+  return readSyntaxIndexItems(slug).map(item => ({ ...item, examples: [] })) as unknown as SyntaxReference[];
 }
 
 export function getStaticSyntaxReference(courseSlug: string, referenceSlug: string): SyntaxReference | null {
-  return getStaticSyntaxCatalog(courseSlug).find(item => item.slug === referenceSlug || item.id === referenceSlug) ?? null;
+  const item = readSyntaxIndexItems(courseSlug).find(entry => entry.slug === referenceSlug || entry.id === referenceSlug);
+  if (!item) return null;
+  return toSyntaxReference(readJson<Record<string, any>>(syntaxReferencePath(courseSlug, item)));
 }
 
 export function getStaticLessonSyntaxReferences(courseSlug: string, lesson: Lesson): SyntaxReference[] {
-  const catalogItems = getStaticSyntaxCatalog(courseSlug);
+  const indexItems = readSyntaxIndexItems(courseSlug);
+  const load = (item: SyntaxIndexItem) => toSyntaxReference(readJson<Record<string, any>>(syntaxReferencePath(courseSlug, item)));
   const ids = new Set(lesson.syntax_reference_ids ?? []);
-  const explicit = catalogItems.filter(item => ids.has(item.id));
+  const explicit = indexItems.filter(item => ids.has(item.id)).map(load);
   if (explicit.length) return explicit;
-  if (!catalogItems.length) return [];
+  if (!indexItems.length) return [];
 
   // Some published lessons contain authored syntax sections but predate the
   // exported reference IDs. Keep those lessons useful by selecting the most
   // relevant static records from the same course instead of showing a dead end.
   const words = `${lesson.title} ${lesson.slug}`.toLowerCase().split(/[^a-z0-9]+/).filter(word => word.length > 2);
-  const ranked = catalogItems.map((item, index) => {
-    const haystack = `${item.title} ${item.description} ${item.category}`.toLowerCase();
+  const ranked = indexItems.map((item, index) => {
+    const haystack = `${item.title ?? ""} ${item.description ?? ""} ${item.category ?? ""}`.toLowerCase();
     const score = words.reduce((total, word) => total + (haystack.includes(word) ? 1 : 0), 0);
     return { item, score, index };
   }).sort((a, b) => b.score - a.score || a.index - b.index);
-  return ranked.slice(0, ranked[0].score > 0 ? 2 : 1).map(entry => entry.item);
+  return ranked.slice(0, ranked[0].score > 0 ? 2 : 1).map(entry => load(entry.item));
 }
 
 export function getAllStaticSyntaxRoutes(): Array<{ slug: string; syntaxSlug: string }> {
-  return (catalog.courses as CatalogCourse[]).filter(course => course.published).flatMap(course => getStaticSyntaxCatalog(course.slug).map(item => ({ slug: course.slug, syntaxSlug: item.slug })));
+  return (catalog.courses as CatalogCourse[]).filter(course => course.published).flatMap(course => readSyntaxIndexItems(course.slug).map(item => ({ slug: course.slug, syntaxSlug: item.slug })));
 }
 
 export function getAllStaticSyntaxReferenceParams(): Array<{ slug: string; referenceSlug: string }> {
-  return publishedCourseSlugs().flatMap(slug => getStaticSyntaxCatalog(slug).map(item => ({ slug, referenceSlug: item.slug })));
+  return publishedCourseSlugs().flatMap(slug => readSyntaxIndexItems(slug).map(item => ({ slug, referenceSlug: item.slug })));
+}
+
+function readSyntaxIndexItems(slug: string): SyntaxIndexItem[] {
+  const course = courseRecord(slug);
+  if (!course) return [];
+  const file = path.join(contentRoot, slug, "syntax", "index.json");
+  if (!fs.existsSync(file)) return [];
+  return readJson<{ items: SyntaxIndexItem[] }>(file).items ?? [];
+}
+
+function syntaxReferencePath(courseSlug: string, item: SyntaxIndexItem): string {
+  const relativePath = item.content_file.replace(/^[/\\]+/, "");
+  return path.join(contentRoot, courseSlug, relativePath.startsWith("syntax/") ? relativePath : path.join("syntax", relativePath));
 }
 
 function baseCourse(course: CatalogCourse) {
@@ -254,7 +269,8 @@ export function getStaticCourseDetail(slug: string): CourseDetail | null {
   const course = courseRecord(slug);
   if (!course) return null;
   const courseDir = path.join(contentRoot, slug);
-  const source = readJson<{ modules: Array<Record<string, any>> }>(path.join(courseDir, "modules.json"));
+  const source = readCourseModules(slug);
+  if (!source) return null;
   const lessonExamplesFile = path.join(courseDir, "examples", "lesson-examples.json");
   const lessonExamples = fs.existsSync(lessonExamplesFile)
     ? readJson<{ lessons: Record<string, Record<string, any>[]> }>(lessonExamplesFile).lessons
@@ -287,13 +303,14 @@ export function getStaticCourseExamples(slug: string): ProgrammingExample[] {
 }
 
 export function getStaticCourseLearning(slug: string): CourseLearning | null {
-  const detail = getStaticCourseDetail(slug);
-  if (!detail) return null;
+  const course = courseRecord(slug);
+  const source = readCourseModules(slug);
+  if (!course || !source) return null;
   return {
-    ...detail,
-    modules: detail.modules.map(module => ({
+    ...baseCourse(course),
+    modules: source.modules.map(module => ({
       id: module.id,
-      slug: module.slug,
+      slug: module.slug ?? slugify(module.title),
       title: module.title,
       title_mm: module.title_mm,
       order_index: module.order_index,
@@ -301,16 +318,22 @@ export function getStaticCourseLearning(slug: string): CourseLearning | null {
       description_mm: module.description_mm,
       learning_objectives: module.learning_objectives,
       learning_objectives_mm: module.learning_objectives_mm,
-      lessons: module.lessons.map(lesson => ({ id: lesson.id, title: lesson.title, title_mm: lesson.title_mm, slug: lesson.slug, order_index: lesson.order_index, duration_minutes: lesson.duration_minutes ?? 30 })),
+      lessons: (module.lessons ?? []).map((lesson: Record<string, any>) => ({ id: lesson.id, title: lesson.title, title_mm: lesson.title_mm, slug: lesson.slug, order_index: lesson.order_index, duration_minutes: lesson.duration_minutes ?? 30 })),
     })),
   };
 }
 
 export function getStaticLesson(courseSlug: string, lessonSlug: string): { course: CourseLearning; lesson: Lesson } | null {
-  const detail = getStaticCourseDetail(courseSlug);
-  if (!detail) return null;
-  const lesson = detail.modules.flatMap(module => module.lessons).find(item => item.slug === lessonSlug);
-  if (!lesson) return null;
   const course = getStaticCourseLearning(courseSlug);
-  return course ? { course, lesson } : null;
+  const source = readCourseModules(courseSlug);
+  if (!course || !source) return null;
+  const lessonMeta = source.modules.flatMap(module => module.lessons ?? []).find(lesson => lesson.slug === lessonSlug);
+  if (!lessonMeta?.content_file) return null;
+  const lessonRecord = readJson<Record<string, any>>(path.join(contentRoot, courseSlug, lessonMeta.content_file));
+  const examplesFile = path.join(contentRoot, courseSlug, "examples", "lesson-examples.json");
+  const lessonExamples = fs.existsSync(examplesFile)
+    ? readJson<{ lessons: Record<string, Record<string, any>[]> }>(examplesFile).lessons
+    : {};
+  const examples = (lessonExamples[lessonRecord.id] ?? lessonExamples[lessonRecord.slug])?.map(toProgrammingExample);
+  return { course, lesson: toLesson(lessonRecord, examples) };
 }

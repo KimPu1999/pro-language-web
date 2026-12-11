@@ -4,9 +4,9 @@ import { ArrowDown, ArrowUp, Check, CircleCheck, Search, X } from "lucide-react"
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import type { CourseLearning, CourseProgress, LearningModule, LessonSummary } from "@/lib/types";
-import { api } from "@/lib/api";
 import { ModuleIcon, LessonIcon } from "@/components/curriculum-icons";
 import { useI18n } from "@/lib/i18n";
+import { getLocalCourseProgress } from "@/lib/local-learning-progress";
 
 type SelectorKind = "module" | "lesson";
 type OpenSelector = SelectorKind | null;
@@ -102,7 +102,7 @@ function moduleSavedLesson(progress: CourseProgress | null, module: LearningModu
 export function LearningNavigation({ courseSlug, course, currentModuleId, currentLessonId, mode = "lesson" }: { courseSlug: string; course: CourseLearning; currentModuleId: string; currentLessonId?: string; mode?: "lesson" | "module" }) {
   const router = useRouter();
   const { localized, t } = useI18n();
-  const [progress, setProgress] = useState<CourseProgress | null>(null);
+  const [progress, setProgress] = useState<CourseProgress>(() => getLocalCourseProgress(courseSlug, course));
   const [openSelector, setOpenSelector] = useState<OpenSelector>(null);
   const currentModule = course.modules.find(module => module.id === currentModuleId) ?? course.modules[0];
   const currentLesson = currentModule?.lessons.find(lesson => lesson.id === currentLessonId);
@@ -116,7 +116,12 @@ export function LearningNavigation({ courseSlug, course, currentModuleId, curren
     const status = progressLesson(progress, lesson.id);
     return { id: lesson.id, label: localized(lesson.title, lesson.title_mm), searchText: `${lesson.title} ${lesson.title_mm ?? ""}`, secondary: `${t("lesson")} ${lesson.order_index} · ${lesson.duration_minutes ?? 30} min`, icon: <LessonIcon title={lesson.title} completed={Boolean(status?.completed)} size={16} />, completed: Boolean(status?.completed), current: lesson.id === currentLessonId };
   }), [currentLessonId, currentModule?.lessons, localized, progress, t]);
-  useEffect(() => { let active = true; api.courseProgress(courseSlug).then(value => { if (active) setProgress(value); }).catch(() => { if (active) setProgress(null); }); return () => { active = false; }; }, [courseSlug]);
+  useEffect(() => {
+    const refresh = () => setProgress(getLocalCourseProgress(courseSlug, course));
+    refresh();
+    window.addEventListener("cm:learning-progress-changed", refresh);
+    return () => window.removeEventListener("cm:learning-progress-changed", refresh);
+  }, [course, courseSlug]);
 
   function navigateModule(moduleId: string) {
     const selectedModule = course.modules.find(item => item.id === moduleId);

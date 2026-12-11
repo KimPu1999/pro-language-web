@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { api } from "@/lib/api";
 import type { CourseProgress, LearningModule } from "@/lib/types";
+import { getLocalCourseProgress } from "@/lib/local-learning-progress";
 
 function ProgressBar({ value, label }: { value: number; label: string }) {
   return (
@@ -25,10 +25,11 @@ export function LearningSidebar({ courseSlug, courseTitle, modules, currentLesso
   const [openModules, setOpenModules] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
-    let active = true;
-    api.courseProgress(courseSlug).then(value => { if (active) setProgress(value); }).catch(() => { if (active) setProgress(null); });
-    return () => { active = false; };
-  }, [courseSlug]);
+    const refresh = () => setProgress(getLocalCourseProgress(courseSlug, { title: courseTitle, modules }));
+    refresh();
+    window.addEventListener("cm:learning-progress-changed", refresh);
+    return () => window.removeEventListener("cm:learning-progress-changed", refresh);
+  }, [courseSlug, courseTitle, modules]);
 
   useEffect(() => {
     setOpenModules(current => {

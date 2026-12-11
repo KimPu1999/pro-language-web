@@ -2,6 +2,12 @@
 
 Date: 2026-12-09
 
+> Historical report notice: this document describes the pre-consolidation
+> migration state. The current active application is `frontend/`, and the
+> former `apps/platform` and `apps/admin` trees have since been removed. See
+> [the current frontend performance report](../FINAL_FRONTEND_PERFORMANCE_REPORT.md)
+> for authoritative final-state verification.
+
 ## Decision
 
 Backend source removal completed: `backend/` is removed from the active repository. The active public app is `apps/platform`, a frontend-only Next.js application. The backend-removal decision is GO; the full production acceptance decision remains NO-GO for the documented content and browser-verification limitations in [FINAL_GO_NO_GO.md](FINAL_GO_NO_GO.md).

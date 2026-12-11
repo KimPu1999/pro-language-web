@@ -26,7 +26,7 @@ test.describe("shared learning navigation", () => {
     await expect(page).toHaveURL(/\/courses\/python\/learn\/01-what-is-python$/);
     await page.getByRole("button", { name: "MM" }).click();
     await expect(page).toHaveURL(/\/courses\/python\/learn\/01-what-is-python$/);
-    await page.getByRole("button", { name: "EN" }).click();
+    await page.getByRole("button", { name: "EN", exact: true }).click();
     await page.goto("/courses/c-programming/learn/01-what-is-programming");
     await expect(page).toHaveURL(/\/courses\/c-programming\/learn\/01-what-is-programming$/);
   });

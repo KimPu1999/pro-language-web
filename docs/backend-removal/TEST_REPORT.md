@@ -1,5 +1,9 @@
 # Test Report
 
+> Historical test snapshot. Commands now run from `frontend/`; see
+> [FINAL_FRONTEND_PERFORMANCE_REPORT.md](../FINAL_FRONTEND_PERFORMANCE_REPORT.md)
+> for current results.
+
 All commands ran from `apps/platform` after backend removal.
 
 | Command | Result |

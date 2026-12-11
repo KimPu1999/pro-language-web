@@ -72,3 +72,5 @@ Do not place secrets in `NEXT_PUBLIC_*` variables. Verify the production build, 
 - The build reports a Next.js workspace-root warning because the repository contains multiple lockfiles.
 
 See [docs/backend-removal/FINAL_BACKEND_REMOVAL_REPORT.md](docs/backend-removal/FINAL_BACKEND_REMOVAL_REPORT.md) for the final removal evidence and [docs/backend-removal/FINAL_GO_NO_GO.md](docs/backend-removal/FINAL_GO_NO_GO.md) for the release decision.
+
+For the current frontend-only performance, API cleanup, content-integrity, responsive, and production-build results, see [docs/FINAL_FRONTEND_PERFORMANCE_REPORT.md](docs/FINAL_FRONTEND_PERFORMANCE_REPORT.md).

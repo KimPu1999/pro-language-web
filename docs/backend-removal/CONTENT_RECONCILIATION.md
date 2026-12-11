@@ -1,5 +1,8 @@
 # Content Reconciliation
 
+> Historical migration snapshot. The current authoritative content and build
+> counts are in [FINAL_FRONTEND_PERFORMANCE_REPORT.md](../FINAL_FRONTEND_PERFORMANCE_REPORT.md).
+
 The authorized PostgreSQL export and the frontend static export were compared by stable IDs and normalized content payloads.
 
 | Record | Original database | Public source export | Final static platform |

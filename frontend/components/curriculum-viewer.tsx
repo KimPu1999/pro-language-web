@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import type { CourseProgress, Module } from "@/lib/types";
-import { api } from "@/lib/api";
+import { getLocalCourseProgress } from "@/lib/local-learning-progress";
 import { ModuleIcon, LessonIcon } from "@/components/curriculum-icons";
 import { useCurriculumPreferences, type CurriculumGridColumns, type CurriculumPageSize, type CurriculumSort, type CurriculumViewMode } from "@/hooks/use-curriculum-preferences";
 import { LocalizedText } from "@/components/localized-course-heading";
@@ -50,10 +50,9 @@ function moduleStats(progress: CourseProgress | null, module: CurriculumModule) 
 function matchesStatus(status: Exclude<StatusFilter, "all">, filter: StatusFilter) { return filter === "all" || status === filter; }
 function statusLabel(status: Exclude<StatusFilter, "all">) { return status === "completed" ? "Completed" : status === "in-progress" ? "In progress" : "Not started"; }
 
-export function CourseProgressSummary({ courseSlug }: { courseSlug: string }) {
-  const [progress, setProgress] = useState<CourseProgress | null>(null);
-  useEffect(() => { let active = true; api.courseProgress(courseSlug).then(value => { if (active) setProgress(value); }).catch(() => { if (active) setProgress(null); }); return () => { active = false; }; }, [courseSlug]);
-  if (!progress) return null;
+export function CourseProgressSummary({ courseSlug, modules, courseTitle }: { courseSlug: string; modules: CurriculumModule[]; courseTitle: string }) {
+  const [progress, setProgress] = useState<CourseProgress>(() => getLocalCourseProgress(courseSlug, { title: courseTitle, modules }));
+  useEffect(() => { const refresh = () => setProgress(getLocalCourseProgress(courseSlug, { title: courseTitle, modules })); refresh(); window.addEventListener("cm:learning-progress-changed", refresh); return () => window.removeEventListener("cm:learning-progress-changed", refresh); }, [courseSlug, courseTitle, modules]);
   return <div className="mt-5 max-w-xl rounded-xl border border-line bg-surface p-4"><div className="flex items-center justify-between gap-3 text-xs"><span className="font-semibold text-text">Course progress</span><span className="text-muted">{progress.completed_lessons}/{progress.total_lessons} lessons · {Math.round(progress.progress_percent)}%</span></div><div className="mt-2 h-2 overflow-hidden rounded-full bg-surface-secondary"><div className="h-full rounded-full bg-success transition-all" style={{ width: `${Math.min(100, Math.max(0, progress.progress_percent))}%` }} /></div></div>;
 }
 
@@ -117,11 +116,12 @@ export function ModuleCurriculum({ courseSlug, module }: { courseSlug: string; m
 function CurriculumCollection({ scope, courseSlug, modules, module }: { scope: "modules" | "lessons"; courseSlug: string; modules?: CurriculumModule[]; module?: CurriculumModule }) {
   const items: CurriculumItem[] = (scope === "modules" ? modules : module?.lessons) ?? [];
   const { preferences, ready, updatePreferences, resetPreferences } = useCurriculumPreferences(scope === "modules" ? "course-detail" : "module-detail");
-  const [progress, setProgress] = useState<CourseProgress | null>(null);
+  const localModules = useMemo(() => scope === "modules" ? modules ?? [] : module ? [module] : [], [module, modules, scope]);
+  const [progress, setProgress] = useState<CourseProgress>(() => getLocalCourseProgress(courseSlug, { title: courseSlug, modules: localModules }));
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<StatusFilter>("all");
   const [page, setPage] = useState(1);
-  useEffect(() => { let active = true; api.courseProgress(courseSlug).then(value => { if (active) setProgress(value); }).catch(() => { if (active) setProgress(null); }); return () => { active = false; }; }, [courseSlug]);
+  useEffect(() => { const refresh = () => setProgress(getLocalCourseProgress(courseSlug, { title: courseSlug, modules: localModules })); refresh(); window.addEventListener("cm:learning-progress-changed", refresh); return () => window.removeEventListener("cm:learning-progress-changed", refresh); }, [courseSlug, localModules]);
   const filtered = useFilteredItems<CurriculumItem>(items, scope, progress, query, status, preferences.sortBy);
   const pages = Math.max(1, Math.ceil(filtered.length / preferences.pageSize));
   useEffect(() => { setPage(1); }, [query, status, preferences.sortBy, preferences.pageSize]);

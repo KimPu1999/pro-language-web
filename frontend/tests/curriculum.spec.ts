@@ -21,11 +21,12 @@ test.describe("dedicated curriculum views", () => {
     await page.getByRole("combobox", { name: "Progress filter" }).selectOption("completed");
     await expect(page.getByRole("heading", { name: "No matching modules" })).toBeVisible();
     await page.getByRole("region", { name: "modules curriculum controls" }).getByRole("button", { name: "Clear filters" }).click();
-    await page.getByRole("button", { name: "3 columns" }).click();
-    await page.getByRole("button", { name: "Table view" }).click();
+    const curriculumControls = page.getByRole("region", { name: "modules curriculum controls" });
+    await curriculumControls.getByRole("button", { name: "3 columns" }).click();
+    await curriculumControls.getByRole("button", { name: "Table view" }).click();
     await expect(page.getByRole("table")).toBeVisible();
     await page.reload();
-    await expect(page.getByRole("button", { name: "Table view" })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("region", { name: "modules curriculum controls" }).getByRole("button", { name: "Table view" })).toHaveAttribute("aria-pressed", "true");
     const moduleLink = page.locator('a[href="/courses/c-programming/modules/01-introduction-to-programming-c"]').first();
     await expect(moduleLink).toBeVisible();
     await moduleLink.click();

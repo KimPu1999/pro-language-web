@@ -1,5 +1,8 @@
 # Production Build Report
 
+> Historical migration snapshot. The current build generated 11,973 pages from
+> `frontend/`; see [FINAL_FRONTEND_PERFORMANCE_REPORT.md](../FINAL_FRONTEND_PERFORMANCE_REPORT.md).
+
 `npm run build` passed after `npm ci` and after removal of `backend/`.
 
 - Next.js: 15.5.29

@@ -1,6 +1,9 @@
 # Frontend-only Verification
 
-The public `apps/platform` production server started successfully from `.next` without the backend directory or database credentials. The active runtime audit returned no backend references. Port 8000 had no FastAPI listener during verification; the PostgreSQL service was not modified.
+Historical verification: the public pre-consolidation app started successfully
+from `.next` without the backend directory or database credentials. The active
+frontend is now `frontend/`; see [the current frontend performance report](../FINAL_FRONTEND_PERFORMANCE_REPORT.md)
+for final runtime and build evidence.
 
 Verified frontend-only areas:
 

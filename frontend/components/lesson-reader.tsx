@@ -1,16 +1,16 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { BookOpen, Bookmark, CheckCircle2, ClipboardCheck, Code2, FileCode, ListChecks } from "lucide-react";
-import { api, lessonQuizApi } from "@/lib/api";
-import type { CourseProgress, Lesson, LessonQuiz, ProgrammingExample, SyntaxReference } from "@/lib/types";
+import { lessonQuizApi } from "@/lib/api";
+import type { CourseLearning, CourseProgress, Lesson, LessonQuiz, ProgrammingExample, SyntaxReference } from "@/lib/types";
 import { csrf } from "@/components/auth-form";
 import { LessonContent, CodeSample, parseLessonContent } from "@/components/lesson-content";
 import { LessonAppearance } from "@/components/lesson-appearance";
 import { LessonNotes } from "@/components/notebook-page";
 import { useI18n } from "@/lib/i18n";
-import { getLocalLessonState, saveLocalLessonState } from "@/lib/local-learning-progress";
+import { getLocalCourseProgress, getLocalLessonState, saveLocalLessonState } from "@/lib/local-learning-progress";
 
 const InteractiveLoading = () => <div className="mt-6 rounded-xl border border-line bg-surface p-5 text-sm text-muted" role="status">Loading practice tools…</div>;
 const HtmlPlayground = dynamic(() => import("@/components/html-playground").then(module => module.HtmlPlayground), { ssr: false, loading: InteractiveLoading });
@@ -105,7 +105,7 @@ function ProgressBar({ value }: { value: number }) {
   );
 }
 
-export function LessonReader({ lesson, syntaxReferences: initialSyntaxReferences, courseId, courseSlug }: { lesson: Lesson; syntaxReferences?: SyntaxReference[]; courseId: string; courseSlug: string; courseTitle: string; moduleTitle?: string; modulePosition?: number }) {
+export function LessonReader({ lesson, syntaxReferences: initialSyntaxReferences, course, courseId, courseSlug }: { lesson: Lesson; syntaxReferences?: SyntaxReference[]; course: CourseLearning; courseId: string; courseSlug: string; courseTitle: string; moduleTitle?: string; modulePosition?: number }) {
   const { locale, t, localized } = useI18n();
   const [activeTab, setActiveTab] = useState<LessonTab>("learn");
   const [exampleIndex, setExampleIndex] = useState(0);
@@ -128,7 +128,6 @@ export function LessonReader({ lesson, syntaxReferences: initialSyntaxReferences
   const lessonContent = locale === "my" && !showEnglishFallback
     ? (hasBurmese ? lesson.content_mm ?? "" : lesson.content_en)
     : localized(lesson.content_en, null);
-  const visitedLesson = useRef<string | null>(null);
   const authoredBlocks = useMemo(() => parseLessonContent(lessonContent), [lessonContent]);
   const sectionNames = useMemo(() => new Set(authoredBlocks.map(block => block.section)), [authoredBlocks]);
   const hasSyntaxContent = syntaxSectionNames.some(section => sectionNames.has(section)) || /\bsyntax\b/i.test(lessonContent);
@@ -153,56 +152,31 @@ export function LessonReader({ lesson, syntaxReferences: initialSyntaxReferences
     const localState = getLocalLessonState(courseSlug, lesson.id);
     setCompleted(localState.completed);
     setBookmarked(localState.bookmarked);
-    let active = true;
-    lessonQuizApi.get(lesson.id).then(value => { if (active) setQuiz(value ?? lesson.quiz ?? null); }).catch(() => { if (active) setQuiz(lesson.quiz ?? null); }).finally(() => { if (active) setQuizLoading(false); });
-    return () => { active = false; };
+    setQuiz(lesson.quiz ?? null);
+    setQuizLoading(false);
   }, [courseSlug, lesson.id, lesson.quiz]);
 
   useEffect(() => {
     const localState = getLocalLessonState(courseSlug, lesson.id);
-    let active = true;
-    api.courseProgress(courseSlug)
-      .then(value => {
-        if (!active) return;
-        setProgress(value);
-        setCompleted(localState.completed || value.lessons.find(item => item.lesson_id === lesson.id)?.completed === true);
-      })
-      .catch(() => { if (active) setProgress(null); });
-    if (visitedLesson.current !== lesson.id) {
-      visitedLesson.current = lesson.id;
-      saveLocalLessonState(courseSlug, lesson.id, { lastVisitedAt: new Date().toISOString() });
-      api.visitLesson(lesson.id, csrf()).catch(() => { /* Anonymous visitors and non-enrolled students simply do not record a visit. */ });
-    }
-    return () => { active = false; };
-  }, [courseSlug, lesson.id]);
+    setProgress(getLocalCourseProgress(courseSlug, course));
+    setCompleted(localState.completed);
+    saveLocalLessonState(courseSlug, lesson.id, { lastVisitedAt: new Date().toISOString() });
+  }, [course, courseSlug, lesson.id]);
 
   async function complete() {
     setMessage("");
     const nextCompleted = !completed;
-    try {
-      await api.progress(lesson.id, nextCompleted, csrf());
-      setCompleted(nextCompleted);
-      saveLocalLessonState(courseSlug, lesson.id, { completed: nextCompleted });
-      setMessage(t(nextCompleted ? "lessonMarked" : "lessonReopened"));
-      api.courseProgress(courseSlug).then(setProgress).catch(() => {});
-    } catch {
-      setCompleted(nextCompleted);
-      saveLocalLessonState(courseSlug, lesson.id, { completed: nextCompleted });
-      setMessage(t("localProgressSaved"));
-    }
+    setCompleted(nextCompleted);
+    saveLocalLessonState(courseSlug, lesson.id, { completed: nextCompleted });
+    setProgress(getLocalCourseProgress(courseSlug, course));
+    setMessage(t("localProgressSaved"));
   }
   async function toggleBookmark() {
     setMessage("");
-    try {
-      const result = await api.bookmark(lesson.id, csrf());
-      setBookmarked(result.bookmarked);
-      saveLocalLessonState(courseSlug, lesson.id, { bookmarked: result.bookmarked });
-    } catch {
-      const nextBookmarked = !bookmarked;
-      setBookmarked(nextBookmarked);
-      saveLocalLessonState(courseSlug, lesson.id, { bookmarked: nextBookmarked });
-      setMessage(t("localBookmarkSaved"));
-    }
+    const nextBookmarked = !bookmarked;
+    setBookmarked(nextBookmarked);
+    saveLocalLessonState(courseSlug, lesson.id, { bookmarked: nextBookmarked });
+    setMessage(t("localBookmarkSaved"));
   }
 
   const allAnswered = Boolean(quiz && Object.keys(answers).length === quiz.questions.length);
