@@ -11,6 +11,36 @@ function courseRecord(slug: string): CatalogCourse | null {
   return (catalog.courses as CatalogCourse[]).find(course => course.published && course.slug === slug) ?? null;
 }
 
+function publishedCourseSlugs(): string[] {
+  return (catalog.courses as CatalogCourse[]).filter(course => course.published).map(course => course.slug);
+}
+
+export function getAllStaticCourseParams(): Array<{ slug: string }> {
+  return publishedCourseSlugs().map(slug => ({ slug }));
+}
+
+export function getAllStaticModuleParams(): Array<{ slug: string; moduleSlug: string }> {
+  return publishedCourseSlugs().flatMap(slug => {
+    const source = readJson<{ modules: Array<Record<string, any>> }>(path.join(contentRoot, slug, "modules.json"));
+    return source.modules.map(module => ({ slug, moduleSlug: module.slug ?? slugify(module.title) }));
+  });
+}
+
+export function getAllStaticLessonParams(): Array<{ slug: string; lessonSlug: string }> {
+  return publishedCourseSlugs().flatMap(slug => {
+    const source = readJson<{ modules: Array<{ lessons?: Array<Record<string, any>> }> }>(path.join(contentRoot, slug, "modules.json"));
+    return source.modules.flatMap(module => (module.lessons ?? []).map(lesson => ({ slug, lessonSlug: lesson.slug })));
+  });
+}
+
+export function getAllStaticExampleParams(): Array<{ slug: string; exampleSlug: string }> {
+  return publishedCourseSlugs().flatMap(slug => {
+    const file = path.join(contentRoot, slug, "examples", "course-examples.json");
+    if (!fs.existsSync(file)) return [];
+    return readJson<Array<{ slug: string }>>(file).map(example => ({ slug, exampleSlug: example.slug }));
+  });
+}
+
 function readJson<T>(file: string): T {
   return JSON.parse(fs.readFileSync(file, "utf8")) as T;
 }
@@ -181,6 +211,10 @@ export function getStaticLessonSyntaxReferences(courseSlug: string, lesson: Less
 
 export function getAllStaticSyntaxRoutes(): Array<{ slug: string; syntaxSlug: string }> {
   return (catalog.courses as CatalogCourse[]).filter(course => course.published).flatMap(course => getStaticSyntaxCatalog(course.slug).map(item => ({ slug: course.slug, syntaxSlug: item.slug })));
+}
+
+export function getAllStaticSyntaxReferenceParams(): Array<{ slug: string; referenceSlug: string }> {
+  return publishedCourseSlugs().flatMap(slug => getStaticSyntaxCatalog(slug).map(item => ({ slug, referenceSlug: item.slug })));
 }
 
 function baseCourse(course: CatalogCourse) {

@@ -1,6 +1,9 @@
 import { notFound } from "next/navigation";
 import { CourseExamplePage } from "@/components/course-example-page";
-import { getStaticCourseDetail, getStaticCourseExamples } from "@/lib/static-course-content";
+import { getAllStaticExampleParams, getStaticCourseDetail, getStaticCourseExamples } from "@/lib/static-course-content";
+
+export function generateStaticParams() { return getAllStaticExampleParams(); }
+export const dynamicParams = false;
 
 export default async function CourseExampleDetailPage({ params }: { params: Promise<{ slug: string; exampleSlug: string }> }) {
   const { slug, exampleSlug } = await params;

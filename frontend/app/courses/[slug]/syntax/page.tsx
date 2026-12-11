@@ -1,6 +1,9 @@
 import { notFound } from "next/navigation";
 import { SyntaxReferenceLibrary } from "@/components/syntax-reference-library";
-import { getStaticCourseDetail, getStaticSyntaxIndex } from "@/lib/static-course-content";
+import { getAllStaticCourseParams, getStaticCourseDetail, getStaticSyntaxIndex } from "@/lib/static-course-content";
+
+export function generateStaticParams() { return getAllStaticCourseParams(); }
+export const dynamicParams = false;
 
 export default async function CourseSyntaxPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

@@ -1,6 +1,6 @@
-import { LessonPageContent } from "@/components/lesson-page";
+import { redirect } from "next/navigation";
 
 export default async function LessonPage({ params }: { params: Promise<{ courseSlug: string; lessonSlug: string }> }) {
   const { courseSlug, lessonSlug } = await params;
-  return <LessonPageContent courseSlug={courseSlug} lessonSlug={lessonSlug}/>;
+  redirect(`/courses/${courseSlug}/learn/${lessonSlug}`);
 }

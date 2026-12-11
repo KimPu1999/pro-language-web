@@ -8,5 +8,10 @@ const nextConfig: NextConfig = {
   // The frontend is the intended Next.js workspace. This avoids accidentally
   // selecting an unrelated lockfile from /Users/kimpu as the tracing root.
   outputFileTracingRoot: process.cwd(),
+  // Course JSON is consumed while generating the published lesson pages. Do
+  // not copy the 317 MB source tree into Netlify's runtime function bundle.
+  outputFileTracingExcludes: {
+    "/*": ["./content/courses/**/*"],
+  },
 };
 export default nextConfig;

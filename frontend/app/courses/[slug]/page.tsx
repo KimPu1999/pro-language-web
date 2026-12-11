@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, BookOpen, Clock } from "lucide-react";
-import { getStaticCourseDetail, getStaticCourseExamples, getStaticSyntaxIndex } from "@/lib/static-course-content";
+import { getAllStaticCourseParams, getStaticCourseDetail, getStaticCourseExamples, getStaticSyntaxIndex } from "@/lib/static-course-content";
 import { StartLearningButton } from "@/components/start-learning-button";
 import { CourseCurriculum, CourseProgressSummary, type CurriculumModule } from "@/components/curriculum-viewer";
 import { ModuleIcon } from "@/components/curriculum-icons";
@@ -9,6 +9,9 @@ import { SyntaxReferenceLibrary } from "@/components/syntax-reference-library";
 import { TechnologyNavigation } from "@/components/technology-navigation";
 import { CourseExamples } from "@/components/course-examples";
 import { LocalizedCourseHeading } from "@/components/localized-course-heading";
+
+export function generateStaticParams() { return getAllStaticCourseParams(); }
+export const dynamicParams = false;
 
 export default async function CoursePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

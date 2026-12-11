@@ -1,12 +1,15 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, BookOpen } from "lucide-react";
-import { getStaticCourseDetail, getStaticCourseLearning } from "@/lib/static-course-content";
+import { getAllStaticModuleParams, getStaticCourseDetail, getStaticCourseLearning } from "@/lib/static-course-content";
 import { TechnologyNavigation } from "@/components/technology-navigation";
 import { ModuleCurriculum, type CurriculumModule } from "@/components/curriculum-viewer";
 import { ModuleIcon } from "@/components/curriculum-icons";
 import { LearningNavigation } from "@/components/learning/learning-navigation";
 import { LocalizedModuleHeading } from "@/components/localized-course-heading";
+
+export function generateStaticParams() { return getAllStaticModuleParams(); }
+export const dynamicParams = false;
 
 export default async function ModulePage({ params }: { params: Promise<{ slug: string; moduleSlug: string }> }) {
   const { slug, moduleSlug } = await params;
