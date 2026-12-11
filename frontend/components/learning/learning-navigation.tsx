@@ -110,7 +110,7 @@ export function LearningNavigation({ courseSlug, course, currentModuleId, curren
     const stats = moduleProgress(progress, module);
     const completed = Boolean(stats && module.lessons.length > 0 && stats.completed >= module.lessons.length);
     const status = stats ? `${stats.completed}/${module.lessons.length} ${t("lessons")}` : `${module.lessons.length} ${t("lessons")}`;
-    return { id: module.id, label: localized(module.title, module.title_mm), secondary: `${status}${stats ? ` · ${Math.round(stats.percent)}%` : ""}`, searchText: `${module.title} ${module.title_mm ?? ""} ${module.description ?? ""} ${module.description_mm ?? ""} ${module.learning_objectives ?? ""} ${module.learning_objectives_mm ?? ""}`, icon: <ModuleIcon title={module.title} size={17} />, completed, current: module.id === currentModule?.id };
+    return { id: module.id, label: localized(module.title, module.title_mm), secondary: `${status}${stats ? ` · ${Math.round(stats.percent)}%` : ""}`, searchText: `${module.title} ${module.title_mm ?? ""} ${module.description ?? ""} ${module.description_mm ?? ""} ${module.learning_objectives ?? ""} ${module.learning_objectives_mm ?? ""}`, icon: <ModuleIcon title={module.title} size={17} compact />, completed, current: module.id === currentModule?.id };
   }), [course.modules, currentModule?.id, localized, progress, t]);
   const lessonOptions = useMemo<SelectorOption[]>(() => (currentModule?.lessons ?? []).map(lesson => {
     const status = progressLesson(progress, lesson.id);
