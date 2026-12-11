@@ -20,4 +20,14 @@ test.describe("shared learning navigation", () => {
     await page.keyboard.press("Escape");
     await expect(page.getByRole("combobox", { name: "Current lesson" })).toHaveAttribute("aria-expanded", "false");
   });
+
+  test("keeps the selected lesson while switching English and Burmese across courses", async ({ page }) => {
+    await page.goto("/courses/python/learn/01-what-is-python");
+    await expect(page).toHaveURL(/\/courses\/python\/learn\/01-what-is-python$/);
+    await page.getByRole("button", { name: "MM" }).click();
+    await expect(page).toHaveURL(/\/courses\/python\/learn\/01-what-is-python$/);
+    await page.getByRole("button", { name: "EN" }).click();
+    await page.goto("/courses/c-programming/learn/01-what-is-programming");
+    await expect(page).toHaveURL(/\/courses\/c-programming\/learn\/01-what-is-programming$/);
+  });
 });
