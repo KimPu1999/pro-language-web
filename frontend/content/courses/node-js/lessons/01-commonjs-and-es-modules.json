@@ -1,0 +1,148 @@
+{
+  "code_examples": [
+    {
+      "code": "import { readFile } from 'node:fs/promises';\nexport const health = { ok: true };",
+      "description": "Safe Node.js example for local study; the Academy does not execute arbitrary code.",
+      "filename": "js",
+      "id": "5d3e0bec-f499-483f-a723-d9cb38ce8025",
+      "language": "js",
+      "lesson_id": "777e30a0-ed81-4f5e-b38d-4432fcda2f49",
+      "position": 1,
+      "title": "CommonJS and ES Modules example"
+    },
+    {
+      "code": "Verify contract, status, error path, authorization, logs, metrics, and rollback evidence.",
+      "description": "Safe verification checklist for a Node.js lesson.",
+      "filename": "verification.txt",
+      "id": "84800496-cd6e-4ffd-884b-a6bef0b60dbd",
+      "language": "text",
+      "lesson_id": "777e30a0-ed81-4f5e-b38d-4432fcda2f49",
+      "position": 2,
+      "title": "CommonJS and ES Modules verification"
+    }
+  ],
+  "content_en": "Introduction\nCommonJS and ES Modules introduces require, import, exports, module boundaries, and interoperability in a safe Node.js backend workflow.\n\nLearning objectives\n- Explain require, import, exports, module boundaries, and interoperability and its place in an API service.\n- Select explicit runtime, module, async, and HTTP boundaries.\n- Validate input, handle errors, and keep secrets server-side.\n\nPrerequisites\nComplete Module 1 lesson 4 first.\n\nNode.js architecture explanation\nbrowser -> HTTP server -> route/service boundary -> database or external API -> response\n\nDetailed theory\nNode supports CommonJS and ES Modules. Choose one convention per project, configure it explicitly, and avoid mixing module assumptions without understanding package type and import behavior.\n\nJavaScript/TypeScript example (js)\nimport { readFile } from 'node:fs/promises';\nexport const health = { ok: true };\n\nExpected terminal/API output\nThe exact version and port may differ locally. Verify the documented response and inspect errors without exposing secrets.\n\nStep-by-step implementation\n1. Define the request and response contract.\n2. Keep asynchronous work explicit and bounded.\n3. Validate external input before filesystem, database, or network work.\n4. Return safe errors and log server-side diagnostic context.\n5. Add an automated test and verify authorization for protected data.\n\nArchitecture diagram\nclient -> Node.js runtime -> router -> service -> repository -> PostgreSQL/MongoDB\n\nCommon errors\n- Blocking the event loop with long synchronous work.\n- Mixing CommonJS and ES Module assumptions.\n- Forgetting to await a promise or handle rejection.\n- Trusting a client-supplied user ID or path.\n\nTroubleshooting\nCheck the Node version, package type, lockfile, import path, port ownership, response status, server logs, and smallest reproducible example. Never paste credentials into logs or client code.\n\nBest practices\n- Prefer supported LTS releases, lockfiles, structured errors, validation, least privilege, and bounded concurrency.\n- Keep configuration server-only and make health checks deterministic.\n- Use semantic HTTP statuses, accessible documentation, tests, and observable request IDs.\n\nSecurity considerations\nExamples and playground output are predefined or simulated. The Academy does not execute arbitrary Node.js, JavaScript, or shell code, access host files, or provide an unrestricted URL proxy. Never commit tokens or database credentials.\n\nHands-on exercise\nConvert a small utility from module.exports to named ES module exports and document the package type.\n\nQuiz\nES Module named export ကို import လုပ်ရာတွင် ဘာသုံးသနည်း?\nOptions: import { name } from 'module' | SELECT name | CSS @use only\nCorrect answer: import { name } from 'module'\nExplanation: Named exports are imported with an import binding.\n\nMini project\nCreate a local, disposable health-and-courses API plan with an explicit route table, validation rules, safe error shape, and tests. Run commands only on your own machine.\n\nSummary\nYou can now reason about require, import, exports, module boundaries, and interoperability using runtime, async, HTTP, data, and security boundaries.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nCommonJS နှင့် ES Modules နှစ်မျိုးလုံးရှိသည်။ Project တစ်ခုတွင် convention တစ်ခုကို ရှင်းလင်းစွာ configure လုပ်ပါ။\n\n\n## Detailed theory\nNode supports CommonJS and ES Modules. Choose one convention per project, configure it explicitly, and avoid mixing module assumptions without understanding package type and import behavior.\n\n## Core concepts\nRuntime behavior, explicit contracts, validation, authorization, observability, and recovery are the core concepts for this lesson.\n\n## Syntax and usage\n```javascript\nimport { readFile } from 'node:fs/promises';\nexport const health = { ok: true };\n```\n\n## Expected output\nInspect the response, order, status, or runtime result and verify it against the contract. Timing can vary by environment.\n\n## Line-by-line explanation\nRead imports and declarations first, trace the input through the Node.js boundary, and compare the result with the expectation. Change one value at a time.\n\n## Common mistakes\n- Forgetting to await promises or trusting client-controlled values.\n- Leaking secrets, stack traces, SQL, or personal data.\n- Blocking the event loop or retrying non-idempotent operations blindly.\n\n## Best practices\n- Use LTS versions, lockfiles, schemas, parameterized queries, least privilege, tests, request IDs, and health checks.\n- Define timeouts, rate limits, redaction, monitoring, and rollback criteria.\n\n## Practical exercises\nConvert a small utility from module.exports to named ES module exports and document the package type.\n\n## Homework\nWrite an implementation note with runtime versions, contract, observed behavior, test evidence, security boundary, and recovery plan.\n\n## Related references\n- Node.js documentation: https://nodejs.org/docs/latest/api/\n- Express documentation: https://expressjs.com/\n- OWASP API Security: https://owasp.org/www-project-api-security/\n\n## Key takeaways\nReliable Node.js services make contracts, failures, permissions, tests, and observability visible.\n",
+  "content_file": "lessons/01-commonjs-and-es-modules.json",
+  "content_mm": "CommonJS and ES Modules ကို Node.js၊ JavaScript/TypeScript နှင့် backend architecture အဖြစ် လေ့လာပါမည်။\n\nရည်ရွယ်ချက်\nဒီ lesson ပြီးလျှင် Node.js 26 LTS baseline နှင့် Express 5 ကို အသုံးပြု၍ Node.js၊ JavaScript/TypeScript နှင့် backend architecture ကို ရှင်းပြ၊ ဒီဇိုင်း၊ test နှင့် production limitation များကို သတ်မှတ်နိုင်ရမည်။ Node.js 24 LTS compatibility ကို လိုအပ်သလို သီးခြားစစ်ပါ။\n\nလိုအပ်ချက်နှင့် runtime\nNode.js supported security-patched LTS၊ npm/pnpm/yarn တစ်ခု၊ TypeScript strict mode နှင့် lockfile ကို အသုံးပြုပါ။ Current Academy frontend ကို automatic upgrade မလုပ်ပါနှင့်။ Native TypeScript type stripping သည် type-checking မအစားထိုးဘဲ transformation အားလုံးကို မထောက်ပံ့ကြောင်း မှတ်သားပါ။ CommonJS နှင့် ES Modules execution context ကွာခြားမှုကို official docs ဖြင့် စစ်ပါ။\n\nRuntime architecture\nJavaScript call stack၊ V8 heap၊ libuv event loop၊ OS asynchronous I/O နှင့် thread pool တို့ ပူးပေါင်းအလုပ်လုပ်သည်။ Async သည် CPU-heavy work ကို အလိုအလျောက် non-blocking မလုပ်ပါ။ process.nextTick()၊ microtask၊ setImmediate() နှင့် setTimeout() order ကို context မပါဘဲ universal rule အဖြစ် မသင်ပါနှင့်။ CPU-heavy task အတွက် Worker Threads/child process ကို စဉ်းစားပြီး graceful shutdown လုပ်ပါ။\n\nSyntax/API reference\nသက်ဆိုင်ရာ node: module၊ Express 5 API၊ HTTP method၊ request/response၊ error code၊ environment variable နှင့် npm command ကို official reference နှင့် ချိတ်ဆက်လေ့လာပါ။ Parameters၊ optional defaults၊ return value၊ events၊ exceptions နှင့် stability status ကို example အလိုက် စစ်ပါ။ import { readFile } from \"node:fs/promises\";\n\nconst text = await readFile(\"./notes.txt\", \"utf8\");\nconsole.log(text);\n\nExpected output and verification\nTerminal output သို့မဟုတ် HTTP response သည် deterministic educational simulation ဖြစ်နိုင်သည်။ Node.js example ကို execute မလုပ်ထားလျှင် result ကို claim မလုပ်ပါနှင့်။ Typecheck၊ lint၊ unit/integration test၊ API contract၊ request ID နှင့် build ကို evidence ဖြင့် မှတ်တမ်းတင်ပါ။ Academy page သည် arbitrary JavaScript execution၊ remote Node service၊ real credentials သို့မဟုတ် production database မခေါ်ပါ။\n\nDatabase/API/security\nSQL/NoSQL input ကို parameterized query နှင့် runtime validation ဖြင့် စစ်ပါ။ Database connection ကို pool မှ acquire/release လုပ်ပြီး transaction statements ကို same connection သုံးပါ။ Password plain text မသိမ်းပါနှင့်။ JWT signature/algorithm/issuer/audience/expiry ကို စစ်ပါ။ CORS သည် authentication မဟုတ်ပါ။ Secure cookies၊ TLS certificate verification၊ request size/timeouts၊ rate limit၊ Helmet/CSP၊ secret rotation၊ audit log နှင့် least privilege သုံးပါ။ node:vm သို့မဟုတ် Permission Model ကို untrusted code sandbox အဖြစ် မယူဆပါနှင့်။ Client-supplied userId/tenantId ကို authorization မဖြစ်စေပါ။\n\nPerformance and reliability\nEvent loop delay၊ p95/p99 latency၊ heap၊ GC၊ backpressure၊ query plan၊ connection pool၊ Redis cache နှင့် graceful shutdown ကို measurable environment ဖြင့်သာ ပြောပါ။ Fabricated benchmark မလုပ်ပါနှင့်။ Queue delivery သည် at-least-once ဖြစ်နိုင်သောကြောင့် idempotency၊ retry၊ dead-letter concept နှင့် duplicate processing ကို ဒီဇိုင်းလုပ်ပါ။\n\nလေ့ကျင့်ခန်း၊ homework နှင့် အမှားများ\n1. Synthetic request သုံးမျိုးအတွက် validation၊ success၊ error၊ timeout နှင့် unauthorized response ရေးပါ။\n2. Event loop သို့မဟုတ် middleware lifecycle diagram ရေးပြီး blocking operation တစ်ခုကို ဖယ်ရှားပါ။\n3. Database transaction၊ audit log၊ rate limit နှင့် test database cleanup plan ရေးပါ။\nHomework အနေဖြင့် folder structure၊ dependencies၊ environment variables၊ API contract၊ expected terminal/HTTP output နှင့် rollback/troubleshooting note တင်ပြပါ။\nCommon errors များမှာ unhandled rejection၊ missing await၊ event loop blocking၊ unsafe shell execution၊ unbounded body/file၊ leaked pool connection၊ production stack trace နှင့် missing authz ဖြစ်သည်။\n\nအနှစ်ချုပ်\nCommonJS and ES Modules ကို secure Node.js backend အဖြစ် typed contract၊ observable behavior၊ testable boundary နှင့် production-aware operations ဖြင့် တည်ဆောက်နိုင်ပါပြီ။",
+  "course_id": "7e411a0f-2209-4d9c-afb0-384a60397f22",
+  "course_slug": "node-js",
+  "description": "require, import, exports, module boundaries, and interoperability",
+  "duration_minutes": 45,
+  "exercises": [
+    {
+      "id": "777e30a0-ed81-4f5e-b38d-4432fcda2f49-exercise-1",
+      "title": "CommonJS and ES Modules exercise 1",
+      "title_mm": "CommonJS and ES Modules လေ့ကျင့်ခန်း 1",
+      "instructions": "Implement and review exercise 1 for CommonJS and ES Modules in a disposable Node.js project.",
+      "instructions_mm": "Disposable Node.js project ထဲတွင် CommonJS and ES Modules အတွက် လေ့ကျင့်ခန်း 1 ကို implement လုပ်ပြီး validation၊ error handling၊ security နှင့် tests ရေးပါ။",
+      "expected_result": "Typed, observable and testable behavior with no production credentials.",
+      "expected_result_mm": "Typed၊ observable၊ testable behavior ဖြစ်ပြီး production credential မပါရပါ။"
+    },
+    {
+      "id": "777e30a0-ed81-4f5e-b38d-4432fcda2f49-exercise-2",
+      "title": "CommonJS and ES Modules exercise 2",
+      "title_mm": "CommonJS and ES Modules လေ့ကျင့်ခန်း 2",
+      "instructions": "Implement and review exercise 2 for CommonJS and ES Modules in a disposable Node.js project.",
+      "instructions_mm": "Disposable Node.js project ထဲတွင် CommonJS and ES Modules အတွက် လေ့ကျင့်ခန်း 2 ကို implement လုပ်ပြီး validation၊ error handling၊ security နှင့် tests ရေးပါ။",
+      "expected_result": "Typed, observable and testable behavior with no production credentials.",
+      "expected_result_mm": "Typed၊ observable၊ testable behavior ဖြစ်ပြီး production credential မပါရပါ။"
+    },
+    {
+      "id": "777e30a0-ed81-4f5e-b38d-4432fcda2f49-exercise-3",
+      "title": "CommonJS and ES Modules exercise 3",
+      "title_mm": "CommonJS and ES Modules လေ့ကျင့်ခန်း 3",
+      "instructions": "Implement and review exercise 3 for CommonJS and ES Modules in a disposable Node.js project.",
+      "instructions_mm": "Disposable Node.js project ထဲတွင် CommonJS and ES Modules အတွက် လေ့ကျင့်ခန်း 3 ကို implement လုပ်ပြီး validation၊ error handling၊ security နှင့် tests ရေးပါ။",
+      "expected_result": "Typed, observable and testable behavior with no production credentials.",
+      "expected_result_mm": "Typed၊ observable၊ testable behavior ဖြစ်ပြီး production credential မပါရပါ။"
+    }
+  ],
+  "id": "777e30a0-ed81-4f5e-b38d-4432fcda2f49",
+  "module_id": "d02190c5-0a4c-4473-9f3f-80749924084c",
+  "order_index": 5,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review async behavior, validation, authorization, resource limits and operational evidence before retrying.",
+    "id": "9f94d857-8b2b-45e4-917c-7c3b24841089",
+    "questions": [
+      {
+        "explanation": "Named exports are imported with an import binding.",
+        "id": "0096af47-476b-4646-8bd8-42343a9b8e0c",
+        "options": [
+          "import { name } from 'module'",
+          "SELECT name",
+          "CSS @use only"
+        ],
+        "position": 1,
+        "prompt": "ES Module named export ကို import လုပ်ရာတွင် ဘာသုံးသနည်း?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "CommonJS and ES Modules အတွက် လုံခြုံပြီးမှန်ကန်သော practice က ဘာလဲ?",
+        "options_mm": [
+          "Input validation၊ least privilege နှင့် testable error handling သုံးခြင်း",
+          "Secret ကို source code ထဲ commit လုပ်ခြင်း",
+          "Client input ကို အတည်ပြုချက်မရှိဘဲ ယုံခြင်း"
+        ],
+        "explanation_mm": "Backend boundary တွင် validation နှင့် authorization ပြန်စစ်ရမည်။"
+      },
+      {
+        "explanation": "The playground is predefined and simulated.",
+        "id": "bdcce423-6480-43aa-88c6-66496614836e",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes arbitrary student Node.js code on the production host.",
+        "question_type": "true_false",
+        "prompt_mm": "CommonJS and ES Modules အတွက် လုံခြုံပြီးမှန်ကန်သော practice က ဘာလဲ?",
+        "options_mm": [
+          "Input validation၊ least privilege နှင့် testable error handling သုံးခြင်း",
+          "Secret ကို source code ထဲ commit လုပ်ခြင်း",
+          "Client input ကို အတည်ပြုချက်မရှိဘဲ ယုံခြင်း"
+        ],
+        "explanation_mm": "Client input ကို server-side trust boundary မှာ စစ်ဆေးရမည်။"
+      },
+      {
+        "explanation": "Credentials and authorization must remain on the server.",
+        "id": "78ec5c2c-ef86-499d-bebf-f86045cefe41",
+        "options": [
+          "Server-only configuration and server-side authorization",
+          "A hidden client button",
+          "A URL query parameter"
+        ],
+        "position": 3,
+        "prompt": "Which boundary protects a private database credential?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "CommonJS and ES Modules အတွက် လုံခြုံပြီးမှန်ကန်သော practice က ဘာလဲ?",
+        "options_mm": [
+          "Input validation၊ least privilege နှင့် testable error handling သုံးခြင်း",
+          "Secret ကို source code ထဲ commit လုပ်ခြင်း",
+          "Client input ကို အတည်ပြုချက်မရှိဘဲ ယုံခြင်း"
+        ],
+        "explanation_mm": "Client input ကို server-side trust boundary မှာ စစ်ဆေးရမည်။"
+      }
+    ],
+    "title": "CommonJS and ES Modules knowledge check",
+    "explanation_mm": "Async behavior၊ validation၊ authorization၊ resource limits နှင့် evidence ကို ပြန်စစ်ပါ။"
+  },
+  "slug": "01-commonjs-and-es-modules",
+  "syntax_reference_ids": [
+    "syntax-node-js-1",
+    "syntax-node-js-2",
+    "syntax-node-js-3",
+    "syntax-node-js-4",
+    "syntax-node-js-5"
+  ],
+  "title": "CommonJS and ES Modules",
+  "translation": {
+    "english_available": true,
+    "english_length": 5195,
+    "myanmar_available": true,
+    "myanmar_length": 3944,
+    "myanmar_complete": true,
+    "translation_method": "authored-burmese-technical-explanation"
+  },
+  "title_mm": "CommonJS and ES Modules — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "Node.js၊ JavaScript/TypeScript နှင့် backend architecture ကို CommonJS and ES Modules မှတစ်ဆင့် လက်တွေ့ရှင်းပြထားသည်။",
+  "prerequisites_mm": "JavaScript၊ HTTP၊ command line နှင့် အရင် module ၏ အခြေခံများကို လေ့လာထားပါ။"
+}

@@ -1,0 +1,176 @@
+{
+  "code_examples": [
+    {
+      "code": "type Course = { id: string; title: string };\n\nconst course: Course = { id: '1', title: 'TypeScript' };\nconsole.log(course);",
+      "description": "Read-only TypeScript example with local placeholders; hosted arbitrary runtime execution is disabled.",
+      "filename": "main.ts",
+      "id": "9a563514-05d9-40c8-b761-4c492599d0e5",
+      "language": "typescript",
+      "lesson_id": "4737d36e-9686-49f9-bf92-7a22835cb989",
+      "position": 1,
+      "title": "REST APIs & Backend Types: Professional TypeScript project — typescript example"
+    },
+    {
+      "code": "Verify strict compiler settings, runtime validation, emitted JavaScript, tests, API authorization, dependencies, and performance evidence.",
+      "description": "Read-only TypeScript example with local placeholders; hosted arbitrary runtime execution is disabled.",
+      "filename": "verification.txt",
+      "id": "e2e1941f-662e-4d53-8327-911be18bfa6c",
+      "language": "text",
+      "lesson_id": "4737d36e-9686-49f9-bf92-7a22835cb989",
+      "position": 2,
+      "title": "REST APIs & Backend Types: Professional TypeScript project — text example"
+    }
+  ],
+  "content_en": "# REST APIs & Backend Types: Professional TypeScript project\n\n## Introduction\nThis lesson develops a portfolio-ready TypeScript project applying rest apis & backend types using strict TypeScript and JavaScript runtime boundaries.\n\n## Learning objectives\n- Explain the type-system, compiler, module, framework, or runtime boundary involved.\n- Build a typed example with useful contracts and no unnecessary `any` or unsafe assertion.\n- Verify runtime input, emitted JavaScript, tests, security, and maintainability evidence.\n\n## Prerequisites\nComplete Module 1 and earlier TypeScript lessons. Use a disposable project, pinned compiler/runtime versions, and synthetic data.\n\n## Detailed theory\nA portfolio-ready typescript project applying is reliable only when static contracts, runtime validation, module configuration, emitted JavaScript, dependency versions, and ownership are explicit. TypeScript annotations and interfaces are erased at runtime; JSON, network, user, and database data still need validation. Strict mode improves compile-time evidence but does not replace tests or authorization.\n\n## TypeScript example\n```typescript\ntype CourseResponse = { id: string; title: string };\n\nasync function loadCourse(id: string): Promise<CourseResponse> {\n  const response = await fetch(`/api/courses/${id}`);\n  if (!response.ok) throw new Error('Request failed');\n  return (await response.json()) as CourseResponse;\n}\n```\n\n## Step-by-step workflow\n1. Define the public type contract and identify what the runtime actually receives.\n2. Enable strict compiler checks and use inference for obvious local values.\n3. Prefer `unknown` at unvalidated boundaries, narrow with guards, and validate schemas before use.\n4. Keep modules small, imports explicit, async errors handled, and API data separate from UI assumptions.\n5. Run `tsc --noEmit`, tests, lint, build, and inspect emitted JavaScript or declarations.\n6. Review secrets, dependencies, authorization, bundle/runtime behavior, performance, and rollback before release.\n\n## Expected result\nThe example should type-check and produce an inspectable deterministic result in an approved local environment. Verify runtime behavior, invalid input, emitted output, and assumptions rather than copying compiler output blindly.\n\n## Common mistakes\n- Using `any` or assertions to silence an error, assuming types validate JSON, or ignoring `strictNullChecks`.\n- Mixing incompatible module/target settings, publishing declarations that do not match JavaScript, or hiding async errors.\n- Trusting client types for authorization, exposing secrets in browser bundles, or using unvalidated data in dangerous sinks.\n- Writing type-level complexity that makes the public API unreadable or slows the compiler without evidence.\n\n## Testing, security, and production\nUse strict mode, schema/runtime validation, focused type tests, behavioral tests, linting, lockfiles, dependency review, safe API boundaries, server-side authorization, source maps policy, bundle checks, and documented migration/rollback evidence. Measure build and runtime performance before optimizing.\n\n## Practical exercise\nDesign an isolated rest apis & backend types experiment with a type contract, runtime boundary, expected output, invalid-input case, compiler/test command, security control, and limitation.\n\n## Mini project\nBuild a typed TypeScript feature for React, Node.js, or a library with strict configuration, runtime validation, tests, safe API contracts, dependency notes, and a production build report.\n\n## Summary\nYou can now apply a portfolio-ready TypeScript project applying rest apis & backend types with explicit static, runtime, security, testing, and release boundaries.\n",
+  "content_file": "lessons/28-rest-apis-backend-types-professional-typescript-project.json",
+  "content_mm": "မိတ်ဆက်\n\nREST APIs & Backend Types: Professional TypeScript project ကို typed frontend/backend integration၊ API contract နှင့် runtime boundary အဖြစ် မြန်မာလို လေ့လာမည်။ TypeScript keyword၊ identifier၊ package၊ import၊ compiler option၊ file path၊ API endpoint နဲ့ source code ကို မဘာသာပြန်ဘဲ surrounding explanation ကို သဘာဝကျသော Myanmar Unicode ဖြင့် ရှင်းပြထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- typed frontend/backend integration၊ API contract နှင့် runtime boundary ၏ syntax၊ type rule၊ runtime behavior နှင့် compile-time boundary ကို ရှင်းပြနိုင်ရန်။\n- Inference၊ annotation၊ narrowing၊ generic contract နှင့် error diagnostic ကို ခွဲခြားနိုင်ရန်။\n- JavaScript runtime၊ library type၊ validation၊ security၊ testing နှင့် deployment boundary ကို သတ်မှတ်နိုင်ရန်။\n\nVersion နှင့် compiler workflow\n\nTypeScript 5.9 နှင့် 6.0 release notes ကို version-aware baseline အဖြစ် ထားပြီး project lockfile နှင့် runtime compatibility ကို အမြဲ verify လုပ်ရမည်။ `tsc` သည် type checking/emit tool ဖြစ်ပြီး runtime validation မဟုတ်ပါ။ strict mode၊ module၊ moduleResolution၊ target၊ lib၊ jsx၊ declaration၊ sourceMap၊ noUncheckedIndexedAccess နှင့် exactOptionalPropertyTypes တို့ကို project goal အလိုက် သတ်မှတ်ပါ။\n\nCore theory\n\ntyped frontend/backend integration၊ API contract နှင့် runtime boundary ကို source code → type checker → emitted JavaScript/declaration → runtime ဟူသော flow ဖြင့် နားလည်ပါ။ TypeScript type များသည် runtime တွင် ပျောက်သွားနိုင်သောကြောင့် unknown input ကို schema validation ဖြင့် စစ်ပြီးမှ domain type အဖြစ် သုံးပါ။ Any သည် type safety ကို ဖျက်နိုင်ပြီး unknown သည် narrowing လိုအပ်သော safe boundary ဖြစ်သည်။ Never သည် မဖြစ်နိုင်သော branch/error path ကို ဖော်ပြနိုင်သည်။\n\nSyntax နှင့် code walkthrough\n\n```ts\nasync function loadJson<T>(url: string): Promise<T> {\n  const response = await fetch(url);\n  if (!response.ok) throw new Error(\"Request failed\");\n  return (await response.json()) as T;\n}\n```\n\nဤ code သည် static educational example ဖြစ်ပြီး platform တွင် arbitrary TypeScript execute ထားသည်ဟု မဆိုလိုပါ။\n\nအဆင့်လိုက်ရှင်းလင်းချက်\n\n၁။ Input value နှင့် compile-time type ကို ခွဲပါ။ ၂။ Generic/type parameter နှင့် constraint ကို စစ်ပါ။ ၃။ Union ဖြစ်ပါက discriminant သို့မဟုတ် type guard ဖြင့် narrow လုပ်ပါ။ ၄။ Runtime boundary တွင် validation/error handling ထည့်ပါ။ ၅။ tsc၊ tests နှင့် actual runtime ကို သီးခြားမှတ်တမ်းတင်ပါ။\n\nExpected output နှင့် error explanation\n\nCompiler pass ဖြစ်ခြင်းသည် runtime success မဟုတ်ပါ။ Type error တွင် diagnostic message၊ source location၊ expected/actual type နှင့် smallest fix ကို ရှင်းပြပါ။ API/JSON/user input တွင် malformed data၊ null၊ timeout၊ partial response နှင့် dependency failure ကို စမ်းပါ။\n\nSecurity နှင့် best practices\n\nUser input၊ JSON၊ environment variable နှင့် API response ကို type assertion တစ်ခုတည်းနဲ့ မယုံပါနှင့်။ Runtime schema validation၊ parameterized database query၊ server-side authorization၊ secret မထည့်သော client bundle၊ safe DOM rendering၊ dependency audit၊ error redaction နှင့် HTTPS သုံးပါ။ TypeScript type သည် authentication/authorization ကို အစားမထိုးပါ။\n\nCommon mistakes\n\n`as` ကို validation အစားသုံးခြင်း၊ any အလွန်အကျွံသုံးခြင်း၊ optional property နှင့် undefined မခွဲခြားခြင်း၊ array index ကို အမြဲရှိသည်ထင်ခြင်း၊ enum/runtime output ကို မစစ်ခြင်း၊ declaration file မကိုက်ခြင်း၊ module interop မကိုက်ခြင်း၊ compiler pass ကို production readiness ထင်ခြင်းတို့ကို ရှောင်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းများ\n\n1. REST APIs & Backend Types: Professional TypeScript project အတွက် typed example တစ်ခုရေးပြီး input၊ output၊ error path နှင့် runtime validation ကို ရှင်းပြပါ။\n2. any ကို unknown သို့ ပြောင်းပြီး type guard သို့မဟုတ် schema validation ထည့်ပါ။\n3. Strict compiler option တစ်ခုဖွင့်ပြီး ထွက်လာသော diagnostic ကို ပြင်ပါ။\n4. Unit test၊ integration test နှင့် malformed input case တစ်ခုစီ သတ်မှတ်ပါ။\n5. TypeScript၊ runtime၊ package နှင့် deployment version များကို မှတ်တမ်းတင်ပါ။\n\nအနှစ်ချုပ်\n\nREST APIs & Backend Types: Professional TypeScript project ပြီးဆုံးသောအခါ typed frontend/backend integration၊ API contract နှင့် runtime boundary ကို syntax မှတ်သားမှုတစ်ခုအဖြစ်မဟုတ်ဘဲ type safety၊ runtime correctness၊ security၊ testing နှင့် maintainable architecture အားလုံးပါဝင်သော engineering decision အဖြစ် အသုံးချနိုင်ရမည်။",
+  "course_id": "d7136c36-9700-4527-a449-75065f542d29",
+  "course_slug": "typescript",
+  "description": "a portfolio-ready TypeScript project applying rest apis & backend types",
+  "duration_minutes": 35,
+  "exercises": [
+    {
+      "id": "4737d36e-9686-49f9-bf92-7a22835cb989-exercise-1",
+      "title": "REST APIs & Backend Types: Professional TypeScript project TypeScript exercise 1",
+      "title_mm": "REST APIs & Backend Types: Professional TypeScript project TypeScript လေ့ကျင့်ခန်း 1",
+      "instructions": "Implement exercise 1 for REST APIs & Backend Types: Professional TypeScript project with strict types, runtime boundary, tests and documented assumptions.",
+      "instructions_mm": "REST APIs & Backend Types: Professional TypeScript project အတွက် strict types၊ runtime boundary၊ tests နှင့် assumptions ပါသော လေ့ကျင့်ခန်း 1 ကို ရေးပါ။",
+      "expected_result": "A reviewable typed implementation with compiler and runtime limitations documented.",
+      "expected_result_mm": "Review လုပ်နိုင်သော typed implementation နှင့် compiler/runtime limitation မှတ်တမ်း ရရမည်။"
+    },
+    {
+      "id": "4737d36e-9686-49f9-bf92-7a22835cb989-exercise-2",
+      "title": "REST APIs & Backend Types: Professional TypeScript project TypeScript exercise 2",
+      "title_mm": "REST APIs & Backend Types: Professional TypeScript project TypeScript လေ့ကျင့်ခန်း 2",
+      "instructions": "Implement exercise 2 for REST APIs & Backend Types: Professional TypeScript project with strict types, runtime boundary, tests and documented assumptions.",
+      "instructions_mm": "REST APIs & Backend Types: Professional TypeScript project အတွက် strict types၊ runtime boundary၊ tests နှင့် assumptions ပါသော လေ့ကျင့်ခန်း 2 ကို ရေးပါ။",
+      "expected_result": "A reviewable typed implementation with compiler and runtime limitations documented.",
+      "expected_result_mm": "Review လုပ်နိုင်သော typed implementation နှင့် compiler/runtime limitation မှတ်တမ်း ရရမည်။"
+    },
+    {
+      "id": "4737d36e-9686-49f9-bf92-7a22835cb989-exercise-3",
+      "title": "REST APIs & Backend Types: Professional TypeScript project TypeScript exercise 3",
+      "title_mm": "REST APIs & Backend Types: Professional TypeScript project TypeScript လေ့ကျင့်ခန်း 3",
+      "instructions": "Implement exercise 3 for REST APIs & Backend Types: Professional TypeScript project with strict types, runtime boundary, tests and documented assumptions.",
+      "instructions_mm": "REST APIs & Backend Types: Professional TypeScript project အတွက် strict types၊ runtime boundary၊ tests နှင့် assumptions ပါသော လေ့ကျင့်ခန်း 3 ကို ရေးပါ။",
+      "expected_result": "A reviewable typed implementation with compiler and runtime limitations documented.",
+      "expected_result_mm": "Review လုပ်နိုင်သော typed implementation နှင့် compiler/runtime limitation မှတ်တမ်း ရရမည်။"
+    }
+  ],
+  "id": "4737d36e-9686-49f9-bf92-7a22835cb989",
+  "module_id": "4127098f-d24b-4633-b0db-64853a4b9212",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review static types, runtime validation, compiler behavior, tests, security, and production boundaries.",
+    "id": "0a322cb9-6804-43f7-8d07-e6d0614cac6d",
+    "questions": [
+      {
+        "explanation": "Professional TypeScript makes compile-time and runtime boundaries visible.",
+        "id": "4898a61b-afbd-47e8-9530-d66fd52aea76",
+        "options": [
+          "Static contract, runtime validation, tests, security, owner, and rollback",
+          "Only a successful type-check",
+          "A secret in a public bundle"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping rest apis & backend types?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "REST APIs & Backend Types: Professional TypeScript project အတွက် မှန်ကန်သော TypeScript practice က ဘာလဲ?",
+        "options_mm": [
+          "Strict type checking၊ unknown boundary၊ runtime validation နှင့် tests သုံးခြင်း",
+          "as assertion တစ်ခုတည်းနဲ့ untrusted JSON ကို ယုံခြင်း",
+          "TypeScript compile pass ဖြစ်သည်နှင့် authorization ပြီးပြီထင်ခြင်း"
+        ],
+        "explanation_mm": "TypeScript type သည် compile-time အကူအညီဖြစ်ပြီး runtime input၊ security နှင့် production evidence ကို သီးခြားစစ်ရသည်။"
+      },
+      {
+        "explanation": "Types are erased; external data needs runtime validation.",
+        "id": "8a9ab185-dd7a-4f9d-9213-0b2b68aab55a",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a TypeScript annotation validates arbitrary JSON at runtime.",
+        "question_type": "true_false",
+        "prompt_mm": "REST APIs & Backend Types: Professional TypeScript project အတွက် မှန်ကန်သော TypeScript practice က ဘာလဲ?",
+        "options_mm": [
+          "Strict type checking၊ unknown boundary၊ runtime validation နှင့် tests သုံးခြင်း",
+          "as assertion တစ်ခုတည်းနဲ့ untrusted JSON ကို ယုံခြင်း",
+          "TypeScript compile pass ဖြစ်သည်နှင့် authorization ပြီးပြီထင်ခြင်း"
+        ],
+        "explanation_mm": "TypeScript type သည် compile-time အကူအညီဖြစ်ပြီး runtime input၊ security နှင့် production evidence ကို သီးခြားစစ်ရသည်။"
+      },
+      {
+        "explanation": "Static and runtime evidence must work together.",
+        "id": "a69525e1-1e5a-4588-8d5f-5d0f839bf917",
+        "options": [
+          "Strict checks, unknown at untrusted boundaries, runtime validation, tests, and reviewed dependencies",
+          "Use any everywhere and skip tests",
+          "Ignore compiler diagnostics"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves TypeScript reliability?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "REST APIs & Backend Types: Professional TypeScript project အတွက် မှန်ကန်သော TypeScript practice က ဘာလဲ?",
+        "options_mm": [
+          "Strict type checking၊ unknown boundary၊ runtime validation နှင့် tests သုံးခြင်း",
+          "as assertion တစ်ခုတည်းနဲ့ untrusted JSON ကို ယုံခြင်း",
+          "TypeScript compile pass ဖြစ်သည်နှင့် authorization ပြီးပြီထင်ခြင်း"
+        ],
+        "explanation_mm": "TypeScript type သည် compile-time အကူအညီဖြစ်ပြီး runtime input၊ security နှင့် production evidence ကို သီးခြားစစ်ရသည်။"
+      },
+      {
+        "explanation": "Types alone do not validate network data or authorize actions.",
+        "id": "73a29643-1309-4d81-8d44-af15e7764a9f",
+        "options": [
+          "Validated input/output schemas, safe errors, authorization, and versioned contracts",
+          "Trust client types and expose secrets",
+          "Assertions without runtime checks"
+        ],
+        "position": 4,
+        "prompt": "What should a typed API boundary include?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "REST APIs & Backend Types: Professional TypeScript project အတွက် မှန်ကန်သော TypeScript practice က ဘာလဲ?",
+        "options_mm": [
+          "Strict type checking၊ unknown boundary၊ runtime validation နှင့် tests သုံးခြင်း",
+          "as assertion တစ်ခုတည်းနဲ့ untrusted JSON ကို ယုံခြင်း",
+          "TypeScript compile pass ဖြစ်သည်နှင့် authorization ပြီးပြီထင်ခြင်း"
+        ],
+        "explanation_mm": "TypeScript type သည် compile-time အကူအညီဖြစ်ပြီး runtime input၊ security နှင့် production evidence ကို သီးခြားစစ်ရသည်။"
+      }
+    ],
+    "title": "REST APIs & Backend Types: Professional TypeScript project knowledge check",
+    "title_mm": "REST APIs & Backend Types: Professional TypeScript project — မြန်မာနားလည်မှု စစ်ဆေးခြင်း",
+    "explanation_mm": "Compile-time type safety၊ runtime validation၊ API contract၊ security နှင့် testing ကို အတူစဉ်းစားပါ။"
+  },
+  "slug": "28-rest-apis-backend-types-professional-typescript-project",
+  "syntax_reference_ids": [],
+  "title": "REST APIs & Backend Types: Professional TypeScript project",
+  "translation": {
+    "english_available": true,
+    "english_length": 3698,
+    "myanmar_available": true,
+    "myanmar_length": 4213,
+    "myanmar_complete": true,
+    "translation_method": "authored-burmese-typescript-content"
+  },
+  "title_mm": "REST APIs & Backend Types: Professional TypeScript project — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "REST APIs & Backend Types: Professional TypeScript project ကို typed frontend/backend integration၊ API contract နှင့် runtime boundary အဖြစ် ရှင်းပြထားသည်။",
+  "typescript_version": "TypeScript 5.9/6.0 version-aware; verify compiler/runtime/framework versions per project",
+  "platform_notes_mm": "Academy သည် frontend-only learning platform ဖြစ်ပြီး arbitrary TypeScript/JavaScript ကို execute ထားသည်ဟု မဆိုလိုပါ။ Compiler output၊ runtime output နှင့် browser/network result ကို သီးခြား verify လုပ်ရမည်။",
+  "official_references": [
+    "https://www.typescriptlang.org/docs/handbook/",
+    "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-9.html",
+    "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html",
+    "https://www.typescriptlang.org/tsconfig/",
+    "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+    "https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html",
+    "https://react.dev/learn/typescript",
+    "https://nodejs.org/docs/latest/api/",
+    "https://typescript-eslint.io/",
+    "https://zod.dev/"
+  ],
+  "prerequisites_mm": "JavaScript၊ HTML/CSS၊ terminal နှင့် ယခင် type concepts များကို သိထားပါ။"
+}

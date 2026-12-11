@@ -1,9 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
-import catalog from "../../apps/platform/content/courses/index.json";
+import catalog from "../content/courses/index.json";
 import type { CourseDetail, CourseLearning, Lesson, LessonQuiz, Module, ProgrammingExample, SyntaxReference } from "./types";
 
-const contentRoot = path.resolve(process.cwd(), "../apps/platform/content/courses");
+const contentRoot = path.resolve(process.cwd(), "content/courses");
 type CatalogCourse = (typeof catalog.courses)[number] & { title_mm?: string; description_mm?: string; short_description_mm?: string; outcomes?: string[]; outcomes_mm?: string[]; requirements?: string[]; requirements_mm?: string[] };
 const slugify = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 

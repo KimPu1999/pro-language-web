@@ -1,0 +1,144 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    FILE *file = fopen(\"notes.txt\", \"w\");\n    if (file == NULL) return 1;\n    fputs(\"C notes\\n\", file);\n    fclose(file);\n    puts(\"saved\");\n    return 0;\n}",
+      "description": "Expected output:\nsaved\n\nLine-by-line explanation:\nThe stream is checked, written, closed, and then the program reports success.",
+      "filename": "main.c",
+      "id": "1cd89e60-2d3e-44e1-9eb5-08e5e935cfbc",
+      "language": "c",
+      "lesson_id": "469e4761-38c2-4e97-9110-f5fcee778e22",
+      "position": 1,
+      "title": "Opening and Writing Files — complete example",
+      "title_mm": "File ဖွင့်ခြင်းနှင့် ရေးခြင်း — code ဥပမာ 1",
+      "description_mm": "ဤ code သည် File ဖွင့်ခြင်းနှင့် ရေးခြင်း ၏ အဓိက rule ကို ပြသည်။ header၊ variable၊ control flow နှင့် expected output ကို line-by-line စစ်ဆေးပါ။"
+    }
+  ],
+  "content_en": "Introduction\nstdio FILE streams represent files. fopen can fail, so check its return before writing. Choose a mode deliberately: w creates or truncates, a appends, and r reads. Close every successfully opened stream even when the example is small.\n\nLearning objectives\n- Explain opening and writing files using correct C terminology.\n- Read, modify, compile, and test a complete portable C11 program.\n- Predict output and identify a boundary or failure case.\n\nPrerequisites\nComplete the earlier lessons in Module 15 and use a compiler with -std=c11 -Wall -Wextra -Wpedantic.\n\nDetailed theory and syntax\nstdio FILE streams represent files. fopen can fail, so check its return before writing. Choose a mode deliberately: w creates or truncates, a appends, and r reads. Close every successfully opened stream even when the example is small.\n\nThe syntax in this lesson is shown by the complete program below. Prefer explicit names, checked return values, bounded storage, and one responsibility per function.\n\nComplete C example\n```c\n#include <stdio.h>\n\nint main(void) {\n    FILE *file = fopen(\"notes.txt\", \"w\");\n    if (file == NULL) return 1;\n    fputs(\"C notes\\n\", file);\n    fclose(file);\n    puts(\"saved\");\n    return 0;\n}\n```\n\nExpected output\n```text\nsaved\n```\n\nLine-by-line explanation\nThe stream is checked, written, closed, and then the program reports success. The include lines declare the standard operations used by the example; main controls execution; each statement has a deliberate role; and return 0 reports success.\n\nCommon beginner mistakes\n- Ignoring compiler warnings or changing many lines before retesting.\n- Using an object outside its lifetime or outside an array's valid bounds.\n- Assuming input, allocation, or file operations cannot fail.\n- Copying an example without explaining its assumptions and expected output.\n\nPractice exercises\n1. Re-type and compile the example, then change one input or constant and predict the new output.\n2. Explain the boundary or failure case implied by opening and writing files and write a test for it.\n3. Add one clear comment explaining why the program is safe and rerun the strict compiler command.\n\nMyanmar explanation\nFILE stream ဖြင့် file ဖွင့်ရာတွင် fopen result ကို စစ်ပါ။ `w` သည် create/truncate၊ `a` သည် append၊ `r` သည် read ဖြစ်သည်။\n\nSummary\nYou practiced opening and writing files with a complete C example, expected output, testing guidance, and a safety-focused explanation.\n\nNext lesson\nReading Files with Bounded Buffers\n",
+  "content_file": "lessons/15-opening-and-writing-files.json",
+  "content_mm": "မိတ်ဆက်\n\nFile ဖွင့်ခြင်းနှင့် ရေးခြင်း ကို လေ့လာရာတွင် C ၏ keyword၊ function name၊ operator နှင့် source code syntax များကို မပြောင်းလဲဘဲ အဓိပ္ပာယ်နှင့် အသုံးချရမည့်အခြေအနေကို နားလည်ရမည်။ File ဖွင့်ခြင်းနှင့် ရေးခြင်း တွင် file resource ကို fopen() ဖြင့် ဖွင့်ပြီး mode ကို ရွေးချယ်ရသည်။ fopen() သည် NULL ပြန်နိုင်သောကြောင့် အသုံးမပြုမီ စစ်ဆေးရမည်။ ဖတ်ခြင်း၊ ရေးခြင်းပြီးလျှင် fclose() ဖြင့် ပိတ်ရပြီး path၊ permission နှင့် I/O error များကို မျှော်လင့်ထားရသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- File ဖွင့်ခြင်းနှင့် ရေးခြင်း ၏ အဓိကသဘောတရားကို မြန်မာလို ရှင်းပြနိုင်ရန်။\n- Input၊ processing နှင့် output ဆက်နွယ်မှုကို code ဖြင့် ခွဲခြမ်းနိုင်ရန်။\n- C11 compiler ၏ diagnostic နှင့် expected behavior ကို evidence အဖြစ် အသုံးပြုနိုင်ရန်။\n\nကြိုတင်လိုအပ်ချက်များ\n\nC source file ကို ဖတ်နိုင်ခြင်း၊ terminal command အခြေခံသုံးနိုင်ခြင်းနှင့် int၊ char၊ function တို့၏ အခြေခံအဓိပ္ပာယ်ကို သိရှိထားခြင်း လိုအပ်သည်။ မသိသေးပါက ယခင်အခန်းမှ သက်ဆိုင်ရာ lesson ကို အရင်ဖတ်ပါ။\n\nအသေးစိတ်သီအိုရီနှင့် လက်တွေ့အခြေအနေ\n\nFile ဖွင့်ခြင်းနှင့် ရေးခြင်း တွင် file resource ကို fopen() ဖြင့် ဖွင့်ပြီး mode ကို ရွေးချယ်ရသည်။ fopen() သည် NULL ပြန်နိုင်သောကြောင့် အသုံးမပြုမီ စစ်ဆေးရမည်။ ဖတ်ခြင်း၊ ရေးခြင်းပြီးလျှင် fclose() ဖြင့် ပိတ်ရပြီး path၊ permission နှင့် I/O error များကို မျှော်လင့်ထားရသည်။\n\nSyntax နှင့် အသုံးပြုပုံ\n\nFile ဖွင့်ခြင်းနှင့် ရေးခြင်း ကို code ထဲတွင် အသုံးပြုရာ၌ declaration၊ input၊ transformation နှင့် output အဆင့်များကို သီးခြားစဉ်းစားပါ။ header လိုအပ်ပါက ထည့်ပါ။ return value ရှိသော function ကို အသုံးပြုလျှင် type ကို ကိုက်ညီစွာ သတ်မှတ်ပြီး error path ကိုလည်း စီမံပါ။\n\nပြီးပြည့်စုံသော C နမူနာ\n\n```c\n#include <stdio.h>\n\nint main(void) {\n    FILE *file = fopen(\"notes.txt\", \"w\");\n    if (file == NULL) return 1;\n    fputs(\"C notes\\n\", file);\n    fclose(file);\n    puts(\"saved\");\n    return 0;\n}\n```\n\nမျှော်မှန်းရလဒ်\n\nဤ code ကို သင်အသုံးပြုသော C11 toolchain ဖြင့် compile/run လုပ်လျှင် Expected output:\nsaved\n\nLine-by-line explanation:\nThe stream is checked, written, closed, and then the program reports success. ကို အခြေခံသော result ရမည်။ Static content မှာ run ပြီးကြောင်း မဆိုလိုပါ။ ကိုယ်တိုင် compiler version နှင့် command ကို မှတ်တမ်းတင်ပါ။\n\nလိုင်းလိုက် ရှင်းလင်းချက်\n\nheader သည် library declaration များကို compiler သိစေသည်။ main() သည် program entry point ဖြစ်သည်။ variable များသည် input သို့မဟုတ် အလယ်အလတ် data ကို သိမ်းပြီး statement တစ်ခုချင်းစီက File ဖွင့်ခြင်းနှင့် ရေးခြင်း ၏ rule ကို အကောင်အထည်ဖော်သည်။ output ကို expected result နှင့် နှိုင်းယှဉ်ပြီး return value နှင့် resource cleanup ကို စစ်ဆေးပါ။\n\nအဖြစ်များသော အမှားများ\n\n- C keyword နှင့် identifier ကို ရောထွေးခြင်း။\n- type၊ format specifier သို့မဟုတ် array boundary မကိုက်ခြင်း။\n- input/error path ကို မစစ်ခြင်း။\n- warning ကို ဖုံးကွယ်ပြီး output တစ်ခုတည်းကို မှန်ကန်သည်ဟု ယူဆခြင်း။\n- pointer၊ file သို့မဟုတ် allocated memory ကို cleanup မလုပ်ခြင်း။\n\nအကောင်းဆုံး လုပ်ထုံးလုပ်နည်းများ\n\nသေးငယ်သော code ဖြင့် စတင်ပါ။ -std=c11 -Wall -Wextra -Wpedantic ဖြင့် compile လုပ်ပါ။ input၊ expected output၊ compiler version နှင့် actual result ကို မှတ်တမ်းတင်ပါ။ ပြောင်းလဲမှုတစ်ခုစီပြီးတိုင်း test case တစ်ခုနှင့် ပြန်စစ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းများ\n\n1. File ဖွင့်ခြင်းနှင့် ရေးခြင်း ကို အသုံးပြုထားသော code ထဲမှ variable နှင့် control flow ကို line-by-line ရှင်းပြပါ။\n2. input သို့မဟုတ် value တစ်ခုကို ပြောင်းပြီး output ကို အရင်ခန့်မှန်းပါ။\n3. boundary input နှင့် invalid input တစ်ခုစီအတွက် test case ရေးပါ။\n4. compiler warning ထွက်လျှင် အကြောင်းရင်းကို ပြင်ပြီး မူရင်းနှင့် ပြင်ပြီးရလဒ်ကို နှိုင်းယှဉ်ပါ။\n\nQuiz ပြန်လည်သုံးသပ်ရန်\n\nFile ဖွင့်ခြင်းနှင့် ရေးခြင်း ၏ definition၊ syntax၊ input/output၊ error case နှင့် best practice ကို ကိုယ်ပိုင်စကားဖြင့် ပြန်ရှင်းပြပါ။ အဖြေကို မှတ်သားပြီး code ကို မကြည့်ဘဲ နမူနာအသစ်တစ်ခု ရေးကြည့်ပါ။\n\nအနှစ်ချုပ်\n\nFile ဖွင့်ခြင်းနှင့် ရေးခြင်း ၏ သဘောတရား၊ C11 syntax နှင့် လက်တွေ့စစ်ဆေးနည်းကို လေ့လာပြီးဖြစ်သည်။ နောက်သင်ခန်းစာသို့ မရွှေ့မီ code ကို ကိုယ်တိုင်ပြောင်း၊ compile၊ စစ်ဆေးပြီး result ကို မှတ်တမ်းတင်ပါ။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "stdio FILE streams represent files. fopen can fail, so check its return before writing. Choose a mode deliberately: w creates or truncates, a appends, and r reads. Close every successfully opened stream even when the example is small.",
+  "duration_minutes": 30,
+  "exercises": [
+    {
+      "id": "469e4761-38c2-4e97-9110-f5fcee778e22-exercise-1",
+      "lesson_id": "469e4761-38c2-4e97-9110-f5fcee778e22",
+      "slug": "15-opening-and-writing-files-explain",
+      "title": "File ဖွင့်ခြင်းနှင့် ရေးခြင်း ကို ရှင်းပြပါ",
+      "title_mm": "File ဖွင့်ခြင်းနှင့် ရေးခြင်း ကို ရှင်းပြပါ",
+      "description_en": "Explain the rule used by Opening and Writing Files and connect it to the supplied C example.",
+      "description_mm": "File ဖွင့်ခြင်းနှင့် ရေးခြင်း ၏ rule ကို C example နှင့် ချိတ်ဆက်၍ မြန်မာလို ရှင်းပြပါ။",
+      "difficulty": "beginner",
+      "language": "c",
+      "starter_code": "#include <stdio.h>\n\nint main(void) {\n    FILE *file = fopen(\"notes.txt\", \"w\");\n    if (file == NULL) return 1;\n    fputs(\"C notes\\n\", file);\n    fclose(file);\n    puts(\"saved\");\n    return 0;\n}",
+      "tests": []
+    },
+    {
+      "id": "469e4761-38c2-4e97-9110-f5fcee778e22-exercise-2",
+      "lesson_id": "469e4761-38c2-4e97-9110-f5fcee778e22",
+      "slug": "15-opening-and-writing-files-variation",
+      "title": "Opening and Writing Files variation",
+      "title_mm": "File ဖွင့်ခြင်းနှင့် ရေးခြင်း ကို ပြောင်းလဲစမ်းသပ်ခြင်း",
+      "description_en": "Change one input or boundary value, predict the result, and record the evidence.",
+      "description_mm": "input သို့မဟုတ် boundary value တစ်ခုကို ပြောင်းပြီး result ကို အရင်ခန့်မှန်းကာ compiler evidence နှင့် မှတ်တမ်းတင်ပါ။",
+      "difficulty": "intermediate",
+      "language": "c",
+      "starter_code": "#include <stdio.h>\n\nint main(void) {\n    FILE *file = fopen(\"notes.txt\", \"w\");\n    if (file == NULL) return 1;\n    fputs(\"C notes\\n\", file);\n    fclose(file);\n    puts(\"saved\");\n    return 0;\n}",
+      "tests": []
+    },
+    {
+      "id": "469e4761-38c2-4e97-9110-f5fcee778e22-exercise-3",
+      "lesson_id": "469e4761-38c2-4e97-9110-f5fcee778e22",
+      "slug": "15-opening-and-writing-files-review",
+      "title": "Opening and Writing Files review",
+      "title_mm": "File ဖွင့်ခြင်းနှင့် ရေးခြင်း စစ်ဆေးခြင်း",
+      "description_en": "Add a boundary test and explain one common mistake and its correction.",
+      "description_mm": "boundary test တစ်ခုထည့်ပြီး အဖြစ်များသောအမှားတစ်ခုနှင့် ပြင်ဆင်နည်းကို ရှင်းပြပါ။",
+      "difficulty": "advanced",
+      "language": "c",
+      "starter_code": "#include <stdio.h>\n\nint main(void) {\n    FILE *file = fopen(\"notes.txt\", \"w\");\n    if (file == NULL) return 1;\n    fputs(\"C notes\\n\", file);\n    fclose(file);\n    puts(\"saved\");\n    return 0;\n}",
+      "tests": []
+    }
+  ],
+  "id": "469e4761-38c2-4e97-9110-f5fcee778e22",
+  "module_id": "4f2da113-6b63-46de-9d7f-2260b6ec5f83",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the answer explanations and compile the example again before retrying.",
+    "id": "eff24e2b-f7fc-4dda-a91e-5bf4d873ee90",
+    "questions": [
+      {
+        "explanation": "writing and closing a file safely is the focus of this lesson.",
+        "id": "8a7cf57f-05dd-4115-8438-e0a29b110002",
+        "options": [
+          "writing and closing a file safely",
+          "Writing through a NULL FILE pointer",
+          "Ignoring program output"
+        ],
+        "position": 1,
+        "prompt": "Which idea is central to opening and writing files?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "မေးခွန်း 1: File ဖွင့်ခြင်းနှင့် ရေးခြင်း ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဂ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
+      },
+      {
+        "explanation": "The expected output is shown before the program runs so it can be checked after compilation.",
+        "id": "f329e00d-2262-4cd8-9243-93ff708382db",
+        "options": [
+          "saved",
+          "No output",
+          "A compiler command"
+        ],
+        "position": 2,
+        "prompt": "What does this lesson's example print?",
+        "question_type": "code_output",
+        "prompt_mm": "မေးခွန်း 2: File ဖွင့်ခြင်းနှင့် ရေးခြင်း ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဂ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
+      },
+      {
+        "explanation": "Warnings provide useful feedback while learning and maintaining C code.",
+        "id": "d3b73d31-938b-4671-8928-764987d903ce",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: The example should be compiled with warnings enabled.",
+        "question_type": "true_false",
+        "prompt_mm": "မေးခွန်း 3: File ဖွင့်ခြင်းနှင့် ရေးခြင်း ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
+      }
+    ],
+    "title": "Module 15 review: Opening and Writing Files",
+    "title_mm": "ပြန်လည်လေ့ကျင့်ရန် Quiz — File ဖွင့်ခြင်းနှင့် ရေးခြင်း",
+    "explanation_mm": "မေးခွန်းတိုင်းကို အရင်စဉ်းစားဖြေပြီး အဖြေရှင်းလင်းချက်နှင့် သင်ခန်းစာကို ပြန်လည်ဖတ်ပါ။"
+  },
+  "slug": "15-opening-and-writing-files",
+  "syntax_reference_ids": [],
+  "title": "Opening and Writing Files",
+  "translation": {
+    "english_available": true,
+    "english_length": 2496,
+    "myanmar_available": true,
+    "myanmar_length": 3902,
+    "myanmar_complete": true
+  },
+  "title_mm": "File ဖွင့်ခြင်းနှင့် ရေးခြင်း",
+  "description_mm": "ဤသင်ခန်းစာသည် File ဖွင့်ခြင်းနှင့် ရေးခြင်း ကို C11 အခြေအနေတွင် သင်ကြားပေးသည်။ File ဖွင့်ခြင်းနှင့် ရေးခြင်း တွင် file resource ကို fopen() ဖြင့် ဖွင့်ပြီး mode ကို ရွေးချယ်ရသည်။ fopen() သည် NULL ပြန်နိုင်သောကြောင့် အသုံးမပြုမီ စစ်ဆေးရမည်။ ဖတ်ခြင်း၊ ရေးခြင်းပြီးလျှင် fclose() ဖြင့် ပိတ်ရပြီး path၊ permission နှင့် I/O error များကို မျှော်လင့်ထားရသည်။"
+}

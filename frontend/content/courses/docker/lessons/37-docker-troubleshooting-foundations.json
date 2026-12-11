@@ -1,0 +1,143 @@
+{
+  "code_examples": [
+    {
+      "code": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nUSER 10001\nCMD [\"python\", \"-m\", \"app\"]",
+      "description": "Read-only Docker configuration. Run only in a disposable local context; the platform does not execute it.",
+      "filename": "Dockerfile",
+      "id": "e362e01f-ea5a-4a1c-8d93-2731cda74f35",
+      "language": "dockerfile",
+      "lesson_id": "0b68fe98-528b-44d3-b31e-ebbf49d8da71",
+      "position": 1,
+      "title": "Docker Troubleshooting: Foundations — Dockerfile"
+    },
+    {
+      "code": "services:\n  app:\n    build: .\n    read_only: true\n    user: \"10001:10001\"\n    environment:\n      APP_ENV: local\n",
+      "description": "Read-only Docker configuration. Run only in a disposable local context; the platform does not execute it.",
+      "filename": "compose.yaml",
+      "id": "6e7953fc-81aa-4a0a-8461-2e141bd9b849",
+      "language": "yaml",
+      "lesson_id": "0b68fe98-528b-44d3-b31e-ebbf49d8da71",
+      "position": 2,
+      "title": "Docker Troubleshooting: Foundations — compose.yaml"
+    }
+  ],
+  "content_en": "# Docker Troubleshooting: Foundations\n\n## Introduction\nThis lesson covers docker troubleshooting, resources, boundaries, and core concepts through a safe, local-first Docker workflow.\n\n## Learning objectives\n- Explain the container, image, daemon, network, storage, or delivery boundary.\n- Read configuration before running it and predict its resource effects.\n- Apply least privilege, reproducibility, cleanup, and supply-chain review.\n\n## Prerequisites\nComplete the earlier Docker modules and use a disposable local Docker context.\n\n## Architecture\nCLI -> Docker API -> daemon -> image/container/network/volume\nRegistry <-> reviewed image artifact\n\n## Detailed theory\nThis lesson applies docker troubleshooting, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.\n\n## Dockerfile example\n```dockerfile\nFROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nUSER 10001\nCMD [\"python\", \"-m\", \"app\"]\n```\n\n## Compose or CLI example\n```yaml\nservices:\n  app:\n    build: .\n    read_only: true\n    user: \"10001:10001\"\n    environment:\n      APP_ENV: local\n\n```\n\n## Expected output\nA local review should identify the image inputs, runtime user, configuration, health or log signal, and cleanup boundary. CodeMaster Academy displays examples and never executes learner Docker commands.\n\n## Line-by-line explanation\nThe base image supplies a reviewed runtime. Dependency installation is separated for cache clarity. The application is copied only after the dependency layer, and the process runs as a numeric non-root user. Compose settings make local resource and environment behavior visible.\n\n## Troubleshooting\nCheck `docker context show`, `docker info`, `docker ps --all`, and `docker logs <name>` in a disposable context. Inspect before deleting. Read the first useful error and confirm the active image tag or digest.\n\n## Security considerations\nDo not commit secrets, mount the host socket or filesystem by default, use privileged mode casually, or publish unnecessary ports. Prefer non-root users, read-only filesystems, resource limits, maintained base images, scanning, signing, and digest pinning where appropriate.\n\n## Practice exercise\nCreate a local README and configuration for docker troubleshooting, resources, boundaries, and core concepts. Record inputs, ports, volumes, environment variables, health checks, expected output, failure behavior, cleanup, and rollback. Use synthetic values only.\n\n## Common mistakes\n- Treating a mutable tag as an immutable release.\n- Including `.git`, virtual environments, secrets, or build artifacts in the context.\n- Assuming restart policy replaces health checks and observability.\n- Running broad prune or destructive commands in a shared environment.\n\n## Best practices\nBuild once and promote the same reviewed artifact. Keep containers focused, logs on stdout/stderr, configuration externalized, and operational ownership documented.\n\n## Summary\nYou can now apply docker troubleshooting, resources, boundaries, and core concepts while keeping container boundaries, security, and cleanup explicit.\n",
+  "content_file": "lessons/37-docker-troubleshooting-foundations.json",
+  "content_mm": "မိတ်ဆက်\n\nDocker Troubleshooting: Foundations — မြန်မာလို လေ့လာခြင်း သည် container troubleshooting နှင့် incident response ကို Docker Engine/CLI၊ image၊ container၊ network၊ storage နှင့် production boundary တို့နှင့် ချိတ်ဆက်ပြီး သင်ပေးသော lesson ဖြစ်သည်။ Command၊ Dockerfile keyword၊ YAML key၊ image tag၊ environment variable နှင့် file path များကို မူရင်းအတိုင်းထားပြီး concept၊ verification နှင့် troubleshooting ကို မြန်မာလို ရှင်းပြထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- container troubleshooting နှင့် incident response ၏ component၊ lifecycle နှင့် security boundary ကို ရှင်းပြနိုင်ရန်။\n- Docker command၊ Dockerfile သို့မဟုတ် Compose YAML ကို scope မှန်ကန်စွာ ဖတ်/ရေးနိုင်ရန်။\n- Image၊ container၊ network၊ volume၊ secret နှင့် resource usage ကို စစ်ဆေးနိုင်ရန်။\n- Reproducible၊ minimal၊ observable နှင့် secure container workflow တည်ဆောက်နိုင်ရန်။\n\nPrerequisites နှင့် compatibility\n\nCommand line၊ Linux process၊ HTTP နှင့် versioned configuration အခြေခံကို နားလည်ထားပါ။ macOS/Windows တွင် Docker Desktop/VM boundary၊ WSL2 နှင့် architecture (amd64/arm64) ကို မှတ်တမ်းတင်ပါ။ Linux တွင် Docker Engine/CLI/Compose plugin version ကို စစ်ပြီး Docker Engine၊ Compose၊ BuildKit နှင့် Buildx compatibility ကို တစ်နေရာတည်းတွင် သတ်မှတ်ပါ။\n\nCore theory နှင့် terminology\n\ncontainer troubleshooting နှင့် incident response ကို image (immutable layers)၊ container (running process)၊ daemon၊ CLI၊ registry၊ context၊ namespace၊ cgroup၊ volume၊ bridge/overlay network၊ healthcheck၊ secret နှင့် supply-chain provenance တို့နှင့် ချိတ်ဆက်နားလည်ရမည်။ Container သည် VM အပြည့်မဟုတ်ဘဲ host kernel ကို share လုပ်နိုင်သော process isolation ဖြစ်သောကြောင့် isolation/security claim ကို မလွန်ကဲစွာ မပြောပါနှင့်။\n\nDocker command/Dockerfile/Compose reference\n\n```bash\ndocker version\ndocker run --rm hello-world\n```\n\nCommand နှင့် configuration syntax ကို မဘာသာပြန်ပါနှင့်။ Local disposable project၊ test registry သို့မဟုတ် authorized environment တွင်သာ run ပါ။ Command တစ်ခုမတိုင်မီ context၊ image source၊ volume path၊ network effect၊ secret handling၊ cleanup နှင့် rollback ကို စစ်ပါ။ Static example သည် platform တွင် execute လုပ်ထားသည်ဟု မဆိုလိုပါ။\n\nExpected output နှင့် verification\n\nExpected output သည် version information၊ image metadata၊ container status၊ port binding၊ network endpoint၊ volume mount၊ health status၊ log line သို့မဟုတ် scan report ဖြစ်နိုင်သည်။ (၁) Docker/Compose version စစ်ပါ။ (၂) Context နှင့် target အတည်ပြုပါ။ (၃) Config lint/inspect လုပ်ပါ။ (၄) Container status/log/health ကို စစ်ပါ။ (၅) Resource/secret/security evidence နှင့် cleanup ကို မှတ်တမ်းတင်ပါ။\n\nReal-world DevOps scenario\n\ncontainer troubleshooting နှင့် incident response ကို team service တစ်ခုတွင် အသုံးပြုရမည်ဟု ယူဆပါ။ Build context ကို ကန့်သတ်၊ image ကို pinned base tag ဖြင့် build၊ non-root user သုံး၊ secret ကို image layer ထဲ မထည့်၊ healthcheck/logging ထားပြီး deployment environment တွင် immutable artifact အဖြစ် promote လုပ်ပါ။\n\nSecurity and best practices\n\nMinimal trusted base image၊ multi-stage build၊ non-root container၊ read-only filesystem၊ dropped capabilities၊ resource limit၊ pinned dependency၊ vulnerability scan၊ SBOM၊ image signing၊ private registry policy၊ secret manager၊ network segmentation နှင့် backup ကို အသုံးပြုပါ။ Docker socket ကို မလိုအပ်ဘဲ container ထဲ မmount ပါနှင့်။\n\nCommon mistakes နှင့် troubleshooting\n\nlatest tag အပေါ်မူတည်ခြင်း၊ secret ကို Dockerfile ARG/ENV ထဲထည့်ခြင်း၊ build context ကြီးခြင်း၊ container ကို background process တစ်ခုမထားခြင်း၊ host port conflict၊ permission/volume ownership မှားခြင်း၊ healthcheck မရှိခြင်း၊ log မကြည့်ခြင်း၊ Compose variable မဖြည့်ခြင်းနှင့် architecture မကိုက်ခြင်းတို့ကို ရှောင်ပါ။ Error ဖြစ်လျှင် docker context၊ image inspect၊ container logs၊ events၊ network inspect၊ mount၊ disk၊ port၊ architecture နှင့် daemon status ကို စစ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းနှင့် homework\n\n1. container troubleshooting နှင့် incident response အတွက် disposable local project နှင့် explicit scope သတ်မှတ်ပါ။\n2. Command/Dockerfile/Compose config တစ်ခုရေးပြီး config၊ image၊ status၊ log နှင့် health ကို စစ်ပါ။\n3. Non-root၊ resource limit၊ secret redaction နှင့် cleanup step ထည့်ပါ။\n4. Failure case တစ်ခု (port၊ permission၊ dependency၊ healthcheck သို့မဟုတ် architecture) ကို troubleshoot လုပ်ပါ။\n5. Homework အဖြစ် build evidence၊ security note၊ rollback plan နှင့် version matrix ရေးပါ။\n\nQuiz နှင့် answer explanation\n\nမှန်ကန်သောအဖြေရွေးရာတွင် image နှင့် container ခွဲခြားမှု၊ immutable artifact၊ context၊ volume၊ network၊ secret၊ non-root၊ scan နှင့် rollback ကို စဉ်းစားပါ။ Command သိရုံမက side effect နှင့် cleanup ကိုပါ ထည့်သွင်းစဉ်းစားရမည်။\n\nအနှစ်ချုပ်\n\nDocker Troubleshooting: Foundations — မြန်မာလို လေ့လာခြင်း ပြီးဆုံးသောအခါ container troubleshooting နှင့် incident response ကို command မှတ်သားခြင်းမျှမဟုတ်ဘဲ build၊ run၊ network၊ storage၊ security၊ observability နှင့် production lifecycle အဖြစ် ရှင်းပြနိုင်ရမည်။\n\nReferences\n\nDocker Engine/CLI/Compose/Buildx official documentation၊ Docker Desktop system requirements၊ OCI image specification၊ Kubernetes documentation၊ OWASP Docker guidance နှင့် သက်ဆိုင်ရာ registry documentation ကို version နှင့် platform အလိုက် ဖတ်ရှုပါ။",
+  "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+  "course_slug": "docker",
+  "description": "This lesson applies docker troubleshooting, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+  "duration_minutes": 40,
+  "exercises": [
+    {
+      "id": "0b68fe98-528b-44d3-b31e-ebbf49d8da71-exercise-1",
+      "title": "Docker Troubleshooting: Foundations exercise 1",
+      "description": "Practice Docker Troubleshooting: Foundations in a disposable Docker environment.",
+      "title_mm": "Docker Troubleshooting: Foundations Docker လေ့ကျင့်ခန်း 1",
+      "description_mm": "Docker Troubleshooting: Foundations ကို disposable local container workflow ဖြင့် လက်တွေ့လေ့ကျင့်ပါ။",
+      "instructions_mm": "Version/context၊ command/config၊ expected output၊ security check၊ logs နှင့် cleanup ကို အရင်ရေးပါ။",
+      "expected_result_mm": "Container/image/config behavior နှင့် troubleshooting evidence ကို ရှင်းပြနိုင်ရမည်။",
+      "safety_notes_mm": "Production daemon၊ real secret၊ host socket နှင့် sensitive volume မသုံးပါနှင့်။"
+    },
+    {
+      "id": "0b68fe98-528b-44d3-b31e-ebbf49d8da71-exercise-2",
+      "title": "Docker Troubleshooting: Foundations exercise 2",
+      "description": "Practice Docker Troubleshooting: Foundations in a disposable Docker environment.",
+      "title_mm": "Docker Troubleshooting: Foundations Docker လေ့ကျင့်ခန်း 2",
+      "description_mm": "Docker Troubleshooting: Foundations ကို disposable local container workflow ဖြင့် လက်တွေ့လေ့ကျင့်ပါ။",
+      "instructions_mm": "Version/context၊ command/config၊ expected output၊ security check၊ logs နှင့် cleanup ကို အရင်ရေးပါ။",
+      "expected_result_mm": "Container/image/config behavior နှင့် troubleshooting evidence ကို ရှင်းပြနိုင်ရမည်။",
+      "safety_notes_mm": "Production daemon၊ real secret၊ host socket နှင့် sensitive volume မသုံးပါနှင့်။"
+    },
+    {
+      "id": "0b68fe98-528b-44d3-b31e-ebbf49d8da71-exercise-3",
+      "title": "Docker Troubleshooting: Foundations exercise 3",
+      "description": "Practice Docker Troubleshooting: Foundations in a disposable Docker environment.",
+      "title_mm": "Docker Troubleshooting: Foundations Docker လေ့ကျင့်ခန်း 3",
+      "description_mm": "Docker Troubleshooting: Foundations ကို disposable local container workflow ဖြင့် လက်တွေ့လေ့ကျင့်ပါ။",
+      "instructions_mm": "Version/context၊ command/config၊ expected output၊ security check၊ logs နှင့် cleanup ကို အရင်ရေးပါ။",
+      "expected_result_mm": "Container/image/config behavior နှင့် troubleshooting evidence ကို ရှင်းပြနိုင်ရမည်။",
+      "safety_notes_mm": "Production daemon၊ real secret၊ host socket နှင့် sensitive volume မသုံးပါနှင့်။"
+    }
+  ],
+  "id": "0b68fe98-528b-44d3-b31e-ebbf49d8da71",
+  "module_id": "96546251-24eb-4006-8b59-f954e8f57caa",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review reproducibility, security, resource boundaries, observability, and cleanup.",
+    "id": "972aef19-b924-437c-8dc8-94b544c44562",
+    "questions": [
+      {
+        "explanation": "Container workflows need an observable contract and safe recovery path.",
+        "id": "44e2ee95-0cb7-4b71-b00a-501455abc352",
+        "options": [
+          "Inputs, resources, privileges, and cleanup",
+          "Only a mutable tag",
+          "A host root password"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when applying docker troubleshooting, resources, boundaries, and core concepts?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "What should be explicit when applying docker troubleshooting, resources, boundaries, and core concepts? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Inputs, resources, privileges, and cleanup — မြန်မာလို ရွေးချယ်မှု",
+          "Only a mutable tag — မြန်မာလို ရွေးချယ်မှု",
+          "A host root password — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Container workflows need an observable contract and safe recovery path. Version၊ security boundary၊ side effect နှင့် cleanup ကိုလည်း စဉ်းစားပါ။"
+      },
+      {
+        "explanation": "Tags can move; digests identify exact content.",
+        "id": "e6c3d517-68e9-4c6a-8265-27fe191a0366",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a Docker tag alone proves the exact image content.",
+        "question_type": "true_false",
+        "prompt_mm": "True or false: a Docker tag alone proves the exact image content. — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "True — မြန်မာလို ရွေးချယ်မှု",
+          "False — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Tags can move; digests identify exact content. Version၊ security boundary၊ side effect နှင့် cleanup ကိုလည်း စဉ်းစားပါ။"
+      },
+      {
+        "explanation": "Least privilege limits the impact of a compromised process.",
+        "id": "3eacad96-ecbe-4151-b623-f1b3cbf1ae38",
+        "options": [
+          "Non-root execution and least privilege",
+          "Privileged mode by default",
+          "Mounting the host filesystem"
+        ],
+        "position": 3,
+        "prompt": "Which practice reduces container blast radius?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Which practice reduces container blast radius? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Non-root execution and least privilege — မြန်မာလို ရွေးချယ်မှု",
+          "Privileged mode by default — မြန်မာလို ရွေးချယ်မှု",
+          "Mounting the host filesystem — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Least privilege limits the impact of a compromised process. Version၊ security boundary၊ side effect နှင့် cleanup ကိုလည်း စဉ်းစားပါ။"
+      }
+    ],
+    "title": "Docker Troubleshooting: Foundations knowledge check",
+    "title_mm": "Docker Troubleshooting: Foundations knowledge check",
+    "explanation_mm": "Image၊ container၊ context၊ network၊ storage၊ security နှင့် cleanup ကို ပြန်လည်စစ်ဆေးပါ။"
+  },
+  "slug": "37-docker-troubleshooting-foundations",
+  "syntax_reference_ids": [],
+  "title": "Docker Troubleshooting: Foundations",
+  "translation": {
+    "english_available": true,
+    "english_length": 3352,
+    "myanmar_available": true,
+    "myanmar_length": 5115,
+    "myanmar_complete": true
+  },
+  "title_mm": "Docker Troubleshooting: Foundations — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "This lesson applies docker troubleshooting, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path. — container troubleshooting နှင့် incident response ကို မြန်မာလို လေ့လာပြီး container workflow နှင့် ချိတ်ဆက်ပါ။"
+}

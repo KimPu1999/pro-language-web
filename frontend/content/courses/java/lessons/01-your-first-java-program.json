@@ -1,0 +1,152 @@
+{
+  "code_examples": [
+    {
+      "code": "public class Main {\n    public static void main(String[] args) {\n        String name = \"CodeMaster\";\n        System.out.println(\"Welcome, \" + name + \"!\");\n    }\n}",
+      "description": "Read-only example. Copy it to a local Java 25 LTS environment to compile safely.",
+      "filename": "Main.java",
+      "id": "308d1aa6-85ca-4877-944c-dab68008017c",
+      "language": "java",
+      "lesson_id": "d6e0eb51-ee33-46af-a435-32015af2fd7d",
+      "position": 1,
+      "title": "Your First Java Program example"
+    }
+  ],
+  "content_en": "Introduction\nYour First Java Program introduces classes, main, and console output using Modern Java targeting Java 25 LTS.\n\nLearning objectives\n- Explain classes, main, and console output in your own words.\n- Read and write type-safe Java with predictable behavior.\n- Identify compatibility, error handling, and resource boundaries.\n\nPrerequisites\nNo Java experience is required. Examples target Java 25 LTS.\n\nDetailed theory\nA Java application starts from a class containing a main method. Java statements end with semicolons and blocks use braces. The filename must match a public class name, so Main.java contains public class Main. The examples target Java 25 LTS and use standard language or library features. Check both javac and java versions before compiling; build tools should declare a compatible toolchain rather than relying on an undocumented local JDK.\n\nJava syntax\npublic static void main(String[] args) { ... }\n\nCode example\n```java\npublic class Main {\n    public static void main(String[] args) {\n        String name = \"CodeMaster\";\n        System.out.println(\"Welcome, \" + name + \"!\");\n    }\n}\n```\n\nExpected output\nCompile examples locally with Java 25 LTS using `javac Main.java` and run with `java Main`. Examples involving packages, build tools, databases, or Spring require the matching project structure and dependencies.\n\nLine-by-line explanation\nImports provide the APIs used by the example. Declarations establish typed state, the central statement performs one focused operation, and the final statement exposes a result. Read compiler diagnostics from the first reported source line and fix the smallest cause first.\n\nCommon mistakes\n- Using the wrong JDK, filename, package path, or language level.\n- Forgetting null handling, resource cleanup, or thread shutdown.\n- Catching broad exceptions and hiding the root cause.\n- Building SQL with string concatenation or placing credentials in source code.\n\nBest practices\nPrefer immutable values, records for simple data, try-with-resources, parameterized SQL, explicit exception handling, tests, clear package boundaries, and a declared Java 25 toolchain. Keep secrets in environment or secret-management systems.\n\nPractice exercises\n- Easy: reproduce the example and change one input.\n- Medium: add validation and a useful error path.\n- Challenge: refactor the behavior into a tested method with clear types.\nHints: identify types, inputs, state changes, outputs, and failure cases first.\nGuided solution: compile the smallest program, read the first diagnostic, test the normal path, then test an invalid path.\n\nSummary\nYou can now explain classes, main, and console output, write modern Java, predict output, and choose safer boundaries for real applications.\n\nNext lesson\nContinue with the next lesson.\n\nMyanmar explanation\nJava program သည် main method မှ စတင်ပြီး class နှင့် braces ကို အသုံးပြုသည်။\n",
+  "content_file": "lessons/01-your-first-java-program.json",
+  "content_mm": "မိတ်ဆက်\n\nYour First Java Program ကို Java 25 language၊ type system၊ OOP နှင့် maintainable enterprise code အဖြစ် Java 25 LTS baseline နဲ့ လေ့လာမည်။ Java keyword၊ class name၊ method name၊ package path၊ annotation၊ Maven coordinate၊ SQL၊ JSON key၊ API path နဲ့ configuration key များကို မပြောင်းဘဲ Burmese explanation၊ version boundary၊ security guidance နဲ့ verification ကို ဖြည့်စွက်ထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- Java 25 language၊ type system၊ OOP နှင့် maintainable enterprise code ၏ syntax၊ API contract၊ lifecycle နဲ့ type rules ကို ရှင်းပြနိုင်ရန်။\n- Compile-time behavior၊ runtime behavior၊ exception boundary နဲ့ expected output ကို ခွဲခြားနိုင်ရန်။\n- Java source ကို Java 25-compatible project ထဲတွင် compile/test လုပ်နိုင်ရန်။\n- Security၊ performance၊ concurrency နဲ့ portability trade-off ကို မှတ်တမ်းတင်နိုင်ရန်။\n\nVersion နှင့် compatibility\n\nCourse baseline သည် Java SE/JDK 25 ဖြစ်သည်။ Java 25 တွင် module import declarations၊ compact source files/instance main methods နဲ့ flexible constructor bodies တို့ permanent ဖြစ်ပြီး primitive types in patterns, instanceof, and switch သည် preview ဖြစ်သည်။ Preview code ကို ordinary production examples ထဲ မရောပါနှင့်။ Local toolchain version၊ OS၊ architecture၊ Maven/Gradle၊ Spring Boot နဲ့ driver compatibility ကို သီးခြားစစ်ပါ။\n\nCore theory နှင့် terminology\n\nJava 25 language၊ type system၊ OOP နှင့် maintainable enterprise code ကို source code၊ bytecode၊ class file၊ JVM၊ classpath/module path၊ object lifecycle၊ type system၊ exception၊ thread၊ transaction နဲ့ observable behavior တို့နဲ့ ချိတ်ဆက်နားလည်ပါ။ Java သည် pass-by-value ဖြစ်ပြီး reference value ကို copy လုပ်ပေးခြင်းဖြစ်သည်။ Financial calculation တွင် double/float မသုံးဘဲ BigDecimal သို့မဟုတ် integer minor units သုံးပါ။\n\nSyntax/API reference\n\n```java\njava --version\njavac --version\njshell --version\njavac --release 25 Hello.java\njava Hello\n```\n\nClass၊ constructor၊ method၊ field၊ parameter၊ return type၊ checked exception၊ thread-safety၊ introduced version၊ preview status နဲ့ deprecation ကို official JLS/API docs နဲ့ စစ်ပါ။ Code block သည် static educational content ဖြစ်ပြီး platform က arbitrary Java code execute လုပ်ထားသည်ဟု မဆိုလိုပါ။\n\nExpected output နှင့် verification\n\nJava 25 toolchain ရှိပါက `javac --release 25 Main.java`၊ `java Main`၊ `mvnw test` သို့မဟုတ် `gradlew test` ဖြင့် စစ်ပါ။ Preview အတွက် `javac --enable-preview --release 25 Main.java` နှင့် `java --enable-preview Main` ကို သီးခြားသုံးပါ။ Thread scheduling၊ timestamps၊ generated IDs နဲ့ environment path များကို deterministic exact output ဟု မယူဆပါနှင့်။\n\nReal-world use case\n\nJava 25 language၊ type system၊ OOP နှင့် maintainable enterprise code ကို Student၊ Product၊ Order၊ Inventory သို့မဟုတ် multi-tenant service ထဲတွင် အသုံးချမည်ဟု ယူဆပါ။ Validation၊ authorization၊ timeout၊ transaction၊ cleanup၊ logging နဲ့ rollback ကို သတ်မှတ်ပါ။ Spring Boot/JDBC/Redis/Kafka examples များသည် third-party/runtime dependency ဖြစ်ပြီး frontend course page ပေါ်တွင် local content အဖြစ်သာ ပြသပါသည်။\n\nSecurity နှင့် best practices\n\nParameterized SQL သုံးပါ။ Password plaintext မသိမ်းပါနှင့်။ TLS certificate validation မပိတ်ပါနှင့်။ Secrets များကို source/log/image ထဲ မထည့်ပါနှင့်။ Reflection ကို encapsulation bypass အဖြစ် မသုံးပါနှင့်။ Executor shutdown၊ interruption၊ timeouts၊ bounded queues နဲ့ resource cleanup လုပ်ပါ။ Error response မှာ stack trace၊ SQL detail၊ token နဲ့ personal data မထုတ်ပါနှင့်။\n\nCommon mistakes နှင့် troubleshooting\n\nJDK version မကိုက်ခြင်း၊ classpath/module path မှားခြင်း၊ static/instance context ရောခြင်း၊ equals မသုံးဘဲ reference comparison လုပ်ခြင်း၊ raw type သုံးခြင်း၊ HashMap order ကို အာမခံခြင်း၊ stream ကို နှစ်ကြိမ်သုံးခြင်း၊ InterruptedException မထိန်းခြင်း၊ lock order မတည်ခြင်း၊ JDBC resource မပိတ်ခြင်းနဲ့ preview flag မသုံးခြင်းတို့ကို ရှောင်ပါ။ Error ဖြစ်လျှင် exact Java version၊ command၊ compiler output၊ dependency tree၊ smallest reproduction နဲ့ test result ကို မှတ်တမ်းတင်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းနှင့် homework\n\n1. Your First Java Program အတွက် Java 25 source example တစ်ခုရေးပြီး type၊ API၊ output နဲ့ exception path ရေးပါ။\n2. Beginner၊ intermediate နဲ့ edge-case version သုံးခုလုပ်ပါ။\n3. Intentional compile/runtime failure တစ်ခုကို error explanation နဲ့ ပြင်ပါ။\n4. Test၊ security၊ performance၊ thread-safety နဲ့ cleanup checklist ပြုလုပ်ပါ။\n5. Preview feature ဖြစ်ပါက stable alternative နှင့် flag requirement ကို မှတ်တမ်းတင်ပါ။\n\nQuiz နှင့် answer explanation\n\nJava 25 language၊ type system၊ OOP နှင့် maintainable enterprise code အတွက် syntax သိရုံမက type safety၊ version compatibility၊ exception၊ resource lifecycle၊ security နဲ့ verification evidence ကိုပါ စဉ်းစားပါ။ Preview API ကို stable API ဟု မယူဆပါနှင့်။\n\nအနှစ်ချုပ်\n\nYour First Java Program ပြီးဆုံးသောအခါ Java code ကို ဖတ်နိုင်ခြင်းသာမက language rule၊ Java SE API၊ enterprise boundary၊ security risk၊ test strategy နဲ့ Java 25 compatibility ကိုပါ ရှင်းပြနိုင်ရမည်။\n\nOfficial references\n\nhttps://docs.oracle.com/javase/specs/jls/se25/html/index.html\nhttps://docs.oracle.com/en/java/javase/25/docs/api/\nhttps://docs.oracle.com/en/java/javase/25/language/index.html\nhttps://docs.spring.io/spring-boot/system-requirements.html\nhttps://docs.junit.org/",
+  "course_id": "e8ad4314-496a-426d-acb0-fa6b56b06996",
+  "course_slug": "java",
+  "description": "A Java application starts from a class containing a main method. Java statements end with semicolons and blocks use braces. The filename must match a public class name, so Main.java contains public class Main.",
+  "duration_minutes": 30,
+  "exercises": [
+    {
+      "id": "d6e0eb51-ee33-46af-a435-32015af2fd7d-exercise-1",
+      "title": "Your First Java Program exercise 1",
+      "description": "Practice Your First Java Program locally.",
+      "title_mm": "Your First Java Program လေ့ကျင့်ခန်း 1",
+      "description_mm": "Your First Java Program ကို local Java 25 project ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Source ရေး၊ format လုပ်၊ compile/test command run လုပ်ပြီး error/output evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct behavior၊ edge cases၊ version note၊ security consideration နဲ့ reproducible check ပါရမည်။",
+      "safety_notes_mm": "Real credentials၊ production database၊ unbounded thread၊ insecure TLS နဲ့ destructive migration မသုံးပါနှင့်။"
+    },
+    {
+      "id": "d6e0eb51-ee33-46af-a435-32015af2fd7d-exercise-2",
+      "title": "Your First Java Program exercise 2",
+      "description": "Practice Your First Java Program locally.",
+      "title_mm": "Your First Java Program လေ့ကျင့်ခန်း 2",
+      "description_mm": "Your First Java Program ကို local Java 25 project ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Source ရေး၊ format လုပ်၊ compile/test command run လုပ်ပြီး error/output evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct behavior၊ edge cases၊ version note၊ security consideration နဲ့ reproducible check ပါရမည်။",
+      "safety_notes_mm": "Real credentials၊ production database၊ unbounded thread၊ insecure TLS နဲ့ destructive migration မသုံးပါနှင့်။"
+    },
+    {
+      "id": "d6e0eb51-ee33-46af-a435-32015af2fd7d-exercise-3",
+      "title": "Your First Java Program exercise 3",
+      "description": "Practice Your First Java Program locally.",
+      "title_mm": "Your First Java Program လေ့ကျင့်ခန်း 3",
+      "description_mm": "Your First Java Program ကို local Java 25 project ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Source ရေး၊ format လုပ်၊ compile/test command run လုပ်ပြီး error/output evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct behavior၊ edge cases၊ version note၊ security consideration နဲ့ reproducible check ပါရမည်။",
+      "safety_notes_mm": "Real credentials၊ production database၊ unbounded thread၊ insecure TLS နဲ့ destructive migration မသုံးပါနှင့်။"
+    }
+  ],
+  "id": "d6e0eb51-ee33-46af-a435-32015af2fd7d",
+  "module_id": "603bfc37-18ff-410d-9d50-a498ca3cfe59",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the explanations and retry after studying missed concepts.",
+    "id": "97972ac4-e599-4bfc-b9f5-b9f0c5c20538",
+    "questions": [
+      {
+        "explanation": "Java's type system and explicit resource boundaries make behavior easier to verify.",
+        "id": "dbd38515-26c7-48b2-8734-485316dc72a6",
+        "options": [
+          "Use explicit types and resource-safe code",
+          "Ignore compiler diagnostics",
+          "Put secrets in source"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports classes, main, and console output?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Which practice best supports classes, main, and console output? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Use explicit types and resource-safe code — မြန်မာလိုရွေးချယ်မှု",
+          "Ignore compiler diagnostics — မြန်မာလိုရွေးချယ်မှု",
+          "Put secrets in source — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Java's type system and explicit resource boundaries make behavior easier to verify. Type safety၊ exception၊ security နဲ့ version compatibility ကိုပါ စဉ်းစားပါ။"
+      },
+      {
+        "explanation": "A public class name and source filename must match for the normal javac workflow.",
+        "id": "79cdde37-7168-49dc-aa30-1aad1b3f02d9",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: Java source with a public class must use the matching filename.",
+        "question_type": "true_false",
+        "prompt_mm": "True or false: Java source with a public class must use the matching filename. — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "True — မြန်မာလိုရွေးချယ်မှု",
+          "False — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "A public class name and source filename must match for the normal javac workflow. Type safety၊ exception၊ security နဲ့ version compatibility ကိုပါ စဉ်းစားပါ။"
+      },
+      {
+        "explanation": "Prepared statements separate SQL instructions from values.",
+        "id": "48960f0e-9347-46d9-9356-4367dfe78e11",
+        "options": [
+          "Prepared statements",
+          "SQL string concatenation",
+          "Trust all input"
+        ],
+        "position": 3,
+        "prompt": "Which database pattern is recommended?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Which database pattern is recommended? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Prepared statements — မြန်မာလိုရွေးချယ်မှု",
+          "SQL string concatenation — မြန်မာလိုရွေးချယ်မှု",
+          "Trust all input — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Prepared statements separate SQL instructions from values. Type safety၊ exception၊ security နဲ့ version compatibility ကိုပါ စဉ်းစားပါ။"
+      },
+      {
+        "explanation": "Explicit handling preserves useful context for users and maintainers.",
+        "id": "f7954ec0-bf9b-4fa0-a13b-2299bf290682",
+        "options": [
+          "Handle them explicitly",
+          "Catch everything silently",
+          "Ignore compiler and runtime diagnostics"
+        ],
+        "position": 4,
+        "prompt": "What should reliable Java code do with expected failures?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "What should reliable Java code do with expected failures? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Handle them explicitly — မြန်မာလိုရွေးချယ်မှု",
+          "Catch everything silently — မြန်မာလိုရွေးချယ်မှု",
+          "Ignore compiler and runtime diagnostics — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Explicit handling preserves useful context for users and maintainers. Type safety၊ exception၊ security နဲ့ version compatibility ကိုပါ စဉ်းစားပါ။"
+      }
+    ],
+    "title": "Your First Java Program knowledge check",
+    "title_mm": "Your First Java Program knowledge check",
+    "explanation_mm": "Java syntax၊ type safety၊ exception၊ security နဲ့ version compatibility ကို ပြန်လည်စစ်ဆေးပါ။"
+  },
+  "slug": "01-your-first-java-program",
+  "syntax_reference_ids": [],
+  "title": "Your First Java Program",
+  "translation": {
+    "english_available": true,
+    "english_length": 2880,
+    "myanmar_available": true,
+    "myanmar_length": 5154,
+    "myanmar_complete": true
+  },
+  "title_mm": "Your First Java Program — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "A Java application starts from a class containing a main method. Java statements end with semicolons and blocks use braces. The filename must match a public class name, so Main.java contains public class Main. — Java 25 language၊ type system၊ OOP နှင့် maintainable enterprise code ကို မြန်မာလို လေ့လာပါ။"
+}

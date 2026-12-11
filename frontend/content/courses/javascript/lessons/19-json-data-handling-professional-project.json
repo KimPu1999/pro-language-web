@@ -1,0 +1,162 @@
+{
+  "code_examples": [
+    {
+      "code": "const example = { topic: \"JavaScript\", ready: true };\nconsole.log(example.topic, example.ready);",
+      "description": "Read-only JavaScript example with placeholder data. The Academy does not execute code on its host.",
+      "filename": "app.js",
+      "id": "5e833f2d-206b-4b8e-b7cc-172b71a6481f",
+      "language": "javascript",
+      "lesson_id": "f891d8c3-43a2-446a-a411-910c8e2a620a",
+      "position": 1,
+      "title": "JSON & Data Handling: Professional project — javascript example"
+    },
+    {
+      "code": "<!doctype html>\n<html lang=\"en\"><body><main id=\"output\"></main><script src=\"app.js\" defer></script></body></html>",
+      "description": "Read-only JavaScript example with placeholder data. The Academy does not execute code on its host.",
+      "filename": "index.html",
+      "id": "00bcb20b-8b3e-4f0f-8554-030c82cd24ac",
+      "language": "html",
+      "lesson_id": "f891d8c3-43a2-446a-a411-910c8e2a620a",
+      "position": 2,
+      "title": "JSON & Data Handling: Professional project — html example"
+    }
+  ],
+  "content_en": "Introduction\nJSON & Data Handling: Professional project develops a portfolio-ready web feature applying json & data handling through a small, reviewable Modern JavaScript feature.\n\nLearning objectives\n- Explain the JavaScript language, browser API, and data boundaries involved.\n- Implement a focused feature with predictable state, validation, and failure behavior.\n- Identify asynchronous, DOM, dependency, security, accessibility, and performance risks.\n\nPrerequisites\nComplete Module 1 and the earlier JavaScript lessons. Use an isolated project with placeholder data.\n\nCore model\ninput -> validation -> state/transform -> browser or service boundary -> output -> test evidence\n\nDetailed theory\nModern JavaScript combines language features with host APIs such as the DOM, storage, fetch, and performance tools. Keep those boundaries explicit. A successful render, response, or assertion proves only the configured path; validate untrusted data and test meaningful failure states separately.\n\nStep-by-step workflow\n1. Confirm the runtime, browser support, module loading mode, and input contract.\n2. Read the smallest relevant function and test before changing behavior.\n3. Implement one focused change with const-first bindings and explicit error handling.\n4. Check keyboard behavior, network status, rejected promises, unsafe markup, and performance where relevant.\n5. Record assumptions, security impact, accessibility evidence, and recovery or rollback steps.\n\nCode example\n```javascript\nconst example = { topic: \"JavaScript\", ready: true };\nconsole.log(example.topic, example.ready);\n```\n\nExpected result\nYou should be able to explain the inputs, transformations, outputs, browser boundary, failure behavior, and test evidence. The Academy displays examples and does not execute untrusted JavaScript on its application host.\n\nTroubleshooting\nRead the first console error, inspect the DOM and network response, confirm script loading order, check `response.ok`, and reproduce the smallest failing function. Preserve the original error before changing multiple variables.\n\nSecurity considerations\nNever place private credentials in frontend source. Validate form and API data, use `textContent` for untrusted text, avoid unsafe dynamic HTML, configure appropriate browser policies, and treat storage, URLs, and third-party scripts as security boundaries.\n\nPractice exercise\nDesign a small json & data handling feature with a user flow, input contract, normal and failure states, accessibility checks, test cases, and performance or security notes. Use placeholder data only.\n\nCommon mistakes\n- Creating globals, confusing language features with browser APIs, or mutating shared state unexpectedly.\n- Trusting JSON, form values, URLs, or API responses without validation.\n- Ignoring rejected promises, non-OK HTTP responses, keyboard access, or cleanup.\n- Using `innerHTML` with untrusted content or exposing secrets in browser code.\n\nBest practices\nUse strict equality, const-first bindings, small pure functions, safe DOM APIs, explicit HTTP status checks, handled promise rejection, focused tests, and measured performance improvements.\n\nSummary\nYou can now apply professional project to json & data handling as a secure, testable, accessible, and maintainable JavaScript workflow.\n",
+  "content_file": "lessons/19-json-data-handling-professional-project.json",
+  "content_mm": "မိတ်ဆက်\n\nJSON & Data Handling: Professional project ကို security၊ testing၊ performance၊ tooling နှင့် maintainable application architecture အဖြစ် ECMAScript 2025 baseline နဲ့ လေ့လာမည်။ JavaScript keyword၊ built-in name၊ browser API၊ Node.js API၊ module specifier၊ filename၊ command၊ JSON key နဲ့ configuration key များကို မပြောင်းဘဲ Burmese explanation၊ runtime boundary၊ security guidance နဲ့ verification ကို ဖြည့်စွက်ထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- security၊ testing၊ performance၊ tooling နှင့် maintainable application architecture ၏ syntax၊ parameter၊ return value၊ side effect နဲ့ runtime behavior ကို ရှင်းပြနိုင်ရန်။\n- ECMAScript language feature၊ browser API နဲ့ Node.js-specific API ကို ခွဲခြားနိုင်ရန်။\n- Modern JavaScript code ကို safe DOM/API usage၊ async error handling နဲ့ tests ဖြင့် စစ်နိုင်ရန်။\n- Security၊ performance၊ accessibility နဲ့ maintainability trade-off ကို မှတ်တမ်းတင်နိုင်ရန်။\n\nVersion နှင့် runtime boundaries\n\nCourse language baseline သည် ECMAScript 2025 stable snapshot ဖြစ်သည်။ TC39 living specification သည် future/draft changes ပါနိုင်သောကြောင့် Stage proposal ကို universally supported syntax ဟု မသင်ပါနှင့်။ Browser APIs သည် browser/version အလိုက်ကွာနိုင်ပြီး Node.js APIs သည် browser JavaScript မဟုတ်ပါ။ Platform က arbitrary learner code execute လုပ်မည်မဟုတ်ပါ။\n\nCore theory နှင့် terminology\n\nsecurity၊ testing၊ performance၊ tooling နှင့် maintainable application architecture ကို lexical scope၊ closure၊ object/reference value၊ event loop၊ task/microtask၊ Promise၊ DOM၊ HTTP၊ storage၊ module graph နဲ့ security boundary တို့နဲ့ ချိတ်ဆက်နားလည်ပါ။ == နှင့် === ကို ရည်ရွယ်ချက်မရှိဘဲ မရောပါနှင့်။ User input ကို innerHTML ထဲ တိုက်ရိုက်မထည့်ဘဲ textContent သို့မဟုတ် sanitizer ကို သုံးပါ။\n\nSyntax/API reference\n\n```javascript\nconst message = \"Hello, JavaScript\";\nconsole.log(message);\n```\n\nSyntax၊ parameter၊ return value၊ thrown error၊ browser compatibility နဲ့ Node-specific availability ကို official ECMAScript/MDN/runtime docs နဲ့ စစ်ပါ။ Example သည် static educational content ဖြစ်ပြီး arbitrary code execute လုပ်ထားသည်ဟု မဆိုလိုပါ။\n\nExpected output နှင့် verification\n\nSyntax example များကို node --check file.js၊ browser DevTools သို့မဟုတ် project test runner ဖြင့် စစ်ပါ။ Async output၊ network response၊ clock၊ random value နဲ့ event order များကို fixed output ဟု မကတိပြုပါနှင့်။ Fetch/API example များတွင် status check၊ AbortController၊ JSON error handling နဲ့ CORS boundary ကို စစ်ပါ။\n\nReal-world use case\n\nsecurity၊ testing၊ performance၊ tooling နှင့် maintainable application architecture ကို Todo၊ Expense၊ Weather၊ Inventory၊ Dashboard သို့မဟုတ် POS UI ထဲတွင် အသုံးချပါ။ UI state၊ validation၊ loading/error/empty states၊ API data၊ storage privacy နဲ့ accessibility ကို အတူသတ်မှတ်ပါ။ API key၊ password၊ token နဲ့ private endpoint ကို frontend source ထဲ မထည့်ပါနှင့်။\n\nSecurity နှင့် best practices\n\nSafe DOM API၊ output encoding၊ CSP၊ CORS understanding၊ input validation၊ dependency audit၊ secure token handling၊ prototype pollution prevention၊ same-origin policy နဲ့ storage risk ကို သင်ပါ။ eval၊ unsafe innerHTML၊ inline event handlers၊ javascript: URL၊ untrusted postMessage၊ exposed secrets နဲ့ arbitrary third-party scripts ကို ရှောင်ပါ။\n\nCommon mistakes နှင့် troubleshooting\n\nvar ကို scope မရှင်းဘဲသုံးခြင်း၊ this context မှားခြင်း၊ Promise rejection မဖမ်းခြင်း၊ forEach ထဲ await ထည့်ခြင်း၊ event listener cleanup မလုပ်ခြင်း၊ stale closure၊ mutation side effect၊ CORS ကို client code ဖြင့် ဖြေရှင်းနိုင်သည်ဟု ယူဆခြင်း၊ storage ထဲ secret သိမ်းခြင်းနဲ့ infinite loop ဖြစ်ခြင်းတို့ကို ရှောင်ပါ။ Error ဖြစ်ရင် browser console၊ network status၊ stack trace၊ source map၊ runtime version၊ smallest reproduction နဲ့ test result ကို မှတ်တမ်းတင်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းနှင့် homework\n\n1. JSON & Data Handling: Professional project အတွက် modern JavaScript example တစ်ခုရေးပြီး input၊ output၊ side effect နဲ့ error path ရေးပါ။\n2. Beginner၊ intermediate နဲ့ edge-case version သုံးခုလုပ်ပါ။\n3. Intentional runtime failure တစ်ခုကို explanation နဲ့ ပြင်ပါ။\n4. DOM/API example တွင် safe text insertion၊ validation၊ cleanup နဲ့ accessibility checklist ပြုလုပ်ပါ။\n5. ECMAScript feature၊ browser API သို့မဟုတ် Node.js API ဖြစ်ကြောင်း source နဲ့အတူ မှတ်တမ်းတင်ပါ။\n\nQuiz နှင့် answer explanation\n\nsecurity၊ testing၊ performance၊ tooling နှင့် maintainable application architecture အတွက် syntax သိရုံမက runtime၊ async ordering၊ browser/Node boundary၊ security၊ accessibility နဲ့ test evidence ကိုပါ စဉ်းစားပါ။ Experimental proposal ကို stable feature ဟု မယူဆပါနှင့်။\n\nအနှစ်ချုပ်\n\nJSON & Data Handling: Professional project ပြီးဆုံးသောအခါ JavaScript ကို syntax အလွတ်မှတ်ထားခြင်းမဟုတ်ဘဲ ECMAScript semantics၊ browser/Node APIs၊ asynchronous behavior၊ secure UI integration နဲ့ production workflow အဖြစ် ရှင်းပြနိုင်ရမည်။\n\nOfficial references\n\nhttps://tc39.es/ecma262/2025/\nhttps://tc39.es/ecma262/\nhttps://developer.mozilla.org/en-US/docs/Web/JavaScript\nhttps://developer.mozilla.org/en-US/docs/Web/API\nhttps://nodejs.org/api/",
+  "course_id": "237d095c-ae0f-48ab-b96f-35e435069948",
+  "course_slug": "javascript",
+  "description": "a portfolio-ready web feature applying json & data handling",
+  "duration_minutes": 40,
+  "exercises": [
+    {
+      "id": "f891d8c3-43a2-446a-a411-910c8e2a620a-exercise-1",
+      "title": "JSON & Data Handling: Professional project exercise 1",
+      "description": "Practice JSON & Data Handling: Professional project locally.",
+      "title_mm": "JSON & Data Handling: Professional project လေ့ကျင့်ခန်း 1",
+      "description_mm": "JSON & Data Handling: Professional project ကို local JavaScript project ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Source ရေး၊ lint/test သို့မဟုတ် node syntax check/browser DevTools ဖြင့် စစ်ပြီး evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct behavior၊ edge cases၊ security/accessibility note နဲ့ reproducible check ပါရမည်။",
+      "safety_notes_mm": "Real credentials/API keys၊ untrusted external scripts၊ unsafe innerHTML၊ uncontrolled network call နဲ့ infinite loop မသုံးပါနှင့်။"
+    },
+    {
+      "id": "f891d8c3-43a2-446a-a411-910c8e2a620a-exercise-2",
+      "title": "JSON & Data Handling: Professional project exercise 2",
+      "description": "Practice JSON & Data Handling: Professional project locally.",
+      "title_mm": "JSON & Data Handling: Professional project လေ့ကျင့်ခန်း 2",
+      "description_mm": "JSON & Data Handling: Professional project ကို local JavaScript project ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Source ရေး၊ lint/test သို့မဟုတ် node syntax check/browser DevTools ဖြင့် စစ်ပြီး evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct behavior၊ edge cases၊ security/accessibility note နဲ့ reproducible check ပါရမည်။",
+      "safety_notes_mm": "Real credentials/API keys၊ untrusted external scripts၊ unsafe innerHTML၊ uncontrolled network call နဲ့ infinite loop မသုံးပါနှင့်။"
+    },
+    {
+      "id": "f891d8c3-43a2-446a-a411-910c8e2a620a-exercise-3",
+      "title": "JSON & Data Handling: Professional project exercise 3",
+      "description": "Practice JSON & Data Handling: Professional project locally.",
+      "title_mm": "JSON & Data Handling: Professional project လေ့ကျင့်ခန်း 3",
+      "description_mm": "JSON & Data Handling: Professional project ကို local JavaScript project ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Source ရေး၊ lint/test သို့မဟုတ် node syntax check/browser DevTools ဖြင့် စစ်ပြီး evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct behavior၊ edge cases၊ security/accessibility note နဲ့ reproducible check ပါရမည်။",
+      "safety_notes_mm": "Real credentials/API keys၊ untrusted external scripts၊ unsafe innerHTML၊ uncontrolled network call နဲ့ infinite loop မသုံးပါနှင့်။"
+    }
+  ],
+  "id": "f891d8c3-43a2-446a-a411-910c8e2a620a",
+  "module_id": "e0907120-0bc7-4cbe-afe4-e10a0db1c622",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review JavaScript boundaries, validation, security, errors, and tests.",
+    "id": "72258afa-f10d-4681-8f16-51957311fba3",
+    "questions": [
+      {
+        "explanation": "Visible boundaries make JavaScript behavior easier to review.",
+        "id": "87b47c94-911e-489d-9a2e-554616f67e22",
+        "options": [
+          "Inputs, state, errors, browser boundaries, and tests",
+          "Only the button color",
+          "A private token in frontend code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing professional project?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "What should be explicit when implementing professional project? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Inputs, state, errors, browser boundaries, and tests — မြန်မာလိုရွေးချယ်မှု",
+          "Only the button color — မြန်မာလိုရွေးချယ်မှု",
+          "A private token in frontend code — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Visible boundaries make JavaScript behavior easier to review. Runtime၊ async behavior၊ security နဲ့ browser/Node boundary ကိုပါ စဉ်းစားပါ။"
+      },
+      {
+        "explanation": "Rendering proves only the configured path; security and accessibility need separate checks.",
+        "id": "c0cce086-a13a-46a2-8338-5b185a83b5a5",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful render proves that every security and accessibility risk is resolved.",
+        "question_type": "true_false",
+        "prompt_mm": "True or false: a successful render proves that every security and accessibility risk is resolved. — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "True — မြန်မာလိုရွေးချယ်မှု",
+          "False — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Rendering proves only the configured path; security and accessibility need separate checks. Runtime၊ async behavior၊ security နဲ့ browser/Node boundary ကိုပါ စဉ်းစားပါ။"
+      },
+      {
+        "explanation": "Safe DOM APIs and validation reduce injection and data-boundary risks.",
+        "id": "7f2ca961-2bd3-4bc3-80ff-0d29147a4720",
+        "options": [
+          "Use textContent and validate input",
+          "Insert it directly with innerHTML",
+          "Trust all API responses"
+        ],
+        "position": 3,
+        "prompt": "Which practice is safest for untrusted text?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Which practice is safest for untrusted text? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Use textContent and validate input — မြန်မာလိုရွေးချယ်မှု",
+          "Insert it directly with innerHTML — မြန်မာလိုရွေးချယ်မှု",
+          "Trust all API responses — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Safe DOM APIs and validation reduce injection and data-boundary risks. Runtime၊ async behavior၊ security နဲ့ browser/Node boundary ကိုပါ စဉ်းစားပါ။"
+      },
+      {
+        "explanation": "Reliable web applications make failure behavior explicit.",
+        "id": "719a4dff-2195-4d77-8636-2b637cbf3a95",
+        "options": [
+          "Rejected promises and non-OK responses",
+          "Only the happy path",
+          "No errors"
+        ],
+        "position": 4,
+        "prompt": "What should asynchronous code handle?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "What should asynchronous code handle? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Rejected promises and non-OK responses — မြန်မာလိုရွေးချယ်မှု",
+          "Only the happy path — မြန်မာလိုရွေးချယ်မှု",
+          "No errors — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Reliable web applications make failure behavior explicit. Runtime၊ async behavior၊ security နဲ့ browser/Node boundary ကိုပါ စဉ်းစားပါ။"
+      }
+    ],
+    "title": "JSON & Data Handling: Professional project knowledge check",
+    "title_mm": "JSON & Data Handling: Professional project knowledge check",
+    "explanation_mm": "JavaScript syntax၊ runtime၊ async၊ browser security နဲ့ verification ကို ပြန်လည်စစ်ဆေးပါ။"
+  },
+  "slug": "19-json-data-handling-professional-project",
+  "syntax_reference_ids": [],
+  "title": "JSON & Data Handling: Professional project",
+  "translation": {
+    "english_available": true,
+    "english_length": 3290,
+    "myanmar_available": true,
+    "myanmar_length": 4963,
+    "myanmar_complete": true
+  },
+  "title_mm": "JSON & Data Handling: Professional project — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "a portfolio-ready web feature applying json & data handling — security၊ testing၊ performance၊ tooling နှင့် maintainable application architecture ကို မြန်မာလို လေ့လာပါ।"
+}

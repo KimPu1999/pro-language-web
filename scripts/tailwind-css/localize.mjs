@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const root = path.join(repo, "apps/platform/content/courses/tailwind-css");
+const root = path.join(repo, "frontend/content/courses/tailwind-css");
 const docs = path.join(repo, "docs/tailwind-css-myanmar");
 const reports = path.join(repo, "reports/tailwind-css-myanmar");
 const read = f => JSON.parse(fs.readFileSync(f, "utf8"));

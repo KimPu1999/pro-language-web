@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-const root = path.resolve(fileURLToPath(new URL("../..", import.meta.url))); const manifestPath = path.join(root, "apps/platform/public/offline/manifest.json");
+const root = path.resolve(fileURLToPath(new URL("../..", import.meta.url))); const manifestPath = path.join(root, "frontend/public/offline/manifest.json");
 if (!fs.existsSync(manifestPath)) { console.error("Missing offline manifest. Run npm run content:generate-offline first."); process.exit(1); }
 const value = JSON.parse(fs.readFileSync(manifestPath, "utf8")); const errors = [];
 if (value.schemaVersion !== 1 || !Array.isArray(value.courses)) errors.push("invalid manifest envelope");

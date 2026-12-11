@@ -1,0 +1,163 @@
+{
+  "code_examples": [
+    {
+      "code": "SELECT id, title, published FROM courses WHERE published = $1 ORDER BY title, id LIMIT 20;",
+      "description": "Safe PostgreSQL example with placeholders and synthetic data; the Academy does not execute it against production.",
+      "filename": "query.sql",
+      "id": "80ca2256-2b36-4af3-b78e-0ebd23394967",
+      "language": "sql",
+      "lesson_id": "63f22b73-a65a-43b1-b717-0fc3d2519e71",
+      "position": 1,
+      "title": "INSERT, UPDATE & DELETE: Guided SQL workflow — sql example"
+    },
+    {
+      "code": "Verify database identity, role, scope, columns, counts, query plan, permissions, and rollback/restore evidence.",
+      "description": "Safe PostgreSQL example with placeholders and synthetic data; the Academy does not execute it against production.",
+      "filename": "verification.txt",
+      "id": "c6d7717a-c641-4c10-84c0-68206d9e344c",
+      "language": "text",
+      "lesson_id": "63f22b73-a65a-43b1-b717-0fc3d2519e71",
+      "position": 2,
+      "title": "INSERT, UPDATE & DELETE: Guided SQL workflow — text example"
+    }
+  ],
+  "content_en": "# INSERT, UPDATE & DELETE: Guided SQL workflow\n\n## Introduction\nThis lesson develops a parameterized and verified workflow for practicing insert, update & delete through safe, reproducible PostgreSQL practice.\n\n## Learning objectives\n- Explain the schema, SQL, transaction, security, performance, or operations boundary involved.\n- Write a precise, parameterized workflow with explicit expected results.\n- Verify correctness, permissions, performance, backup, and recovery evidence.\n\n## Prerequisites\nComplete Module 1 and earlier PostgreSQL lessons. Use the Academy simulator or an approved disposable database with synthetic data.\n\n## Detailed theory\nA parameterized and verified workflow for practicing requires an explicit data contract, types, constraints, ownership, access pattern, transaction boundary, and recovery plan. SQL syntax alone does not prove correctness: the target database, role, search path, isolation behavior, query plan, and result scope must be verified. Separate schema migrations, application authorization, operational monitoring, and backup responsibilities.\n\n## PostgreSQL example\n```sql\nSELECT id, title, published\nFROM courses\nWHERE published = $1\nORDER BY title ASC, id ASC\nLIMIT 20;\n```\n\n## Step-by-step workflow\n1. Confirm `current_database()`, role, schema, migration version, and approved scope.\n2. Inspect a small dataset with explicit columns and check constraints and indexes.\n3. Apply a parameterized, bounded query or transaction using synthetic data.\n4. Verify rows, affected-row counts, constraints, locks, EXPLAIN output, logs, or backup evidence.\n5. Commit only after review, or roll back and document cleanup and restore evidence.\n\n## Expected result\nThe example should produce a small, inspectable result related to a parameterized and verified workflow for practicing insert, update & delete. Exact rows and plans vary by PostgreSQL version and dataset; verify identity, columns, counts, order, warnings, and transaction state instead of assuming success.\n\n## Common mistakes\n- Running DDL, UPDATE, or DELETE against the wrong database or schema.\n- Omitting a precise WHERE clause or deterministic ORDER BY.\n- Adding indexes without checking selectivity, write cost, and EXPLAIN output.\n- Treating application validation as a replacement for database constraints or RLS.\n- Declaring backup, replication, or recovery success without a tested restore.\n\n## Troubleshooting\nCheck connection identity, `search_path`, SQL mode and types, constraints, role grants, locks, transaction state, pool limits, WAL/replication state, and the smallest reproducible query. Use EXPLAIN for query shape and redacted logs for operational failures.\n\n## Security, performance, and recovery\nUse parameterized statements, least-privilege roles, TLS, secret managers, RLS where appropriate, bounded pagination, measured indexes, redacted logs, encrypted backups, restore drills, and documented recovery objectives. Never place credentials in frontend code or source control.\n\n## Practical exercise\nDesign a disposable insert, update & delete workflow with a schema/query contract, expected result, verification evidence, security control, performance signal, and rollback or restore plan.\n\n## Mini project\nBuild a course database with normalized tables, constraints, migrations, safe CRUD, joins, transactions, indexes, an application integration, roles/RLS, backup evidence, monitoring, and a documented restore procedure.\n\n## Summary\nYou can now apply a parameterized and verified workflow for practicing insert, update & delete with explicit PostgreSQL schema, SQL, security, performance, and recovery boundaries.\n",
+  "content_file": "lessons/10-insert-update-delete-guided-sql-workflow.json",
+  "content_mm": "INSERT, UPDATE & DELETE: Guided SQL workflow ကို PostgreSQL 18 architecture၊ SQL နှင့် relational database foundations အဖြစ် လေ့လာပါမည်။\n\nVersion နှင့် ရည်ရွယ်ချက်\nPostgreSQL 18 primary baseline ဖြစ်ပြီး PostgreSQL 19 နှင့် supported versions ကို compatibility context အဖြစ် ထားပါသည်။ SQL keyword၊ function၊ table/column identifier၊ psql command နှင့် configuration syntax ကို မဘာသာပြန်ပါနှင့်။ ဒီ lesson ပြီးလျှင် schema၊ typed query၊ transaction၊ security နှင့် performance evidence ဖြင့် ရှင်းပြနိုင်ရမည်။\n\nArchitecture နှင့် schema\nClient/application → connection pool → PostgreSQL session → planner/executor → shared buffers/storage/WAL ဟု ခွဲခြားပါ။ Database၊ schema၊ role၊ table၊ index၊ constraint နှင့် extension boundary များ မတူပါ။ PostgreSQL-specific behavior ကို SQL standard နှင့် ခွဲခြားမှတ်သားပါ။\n\nSQL/reference example\nCREATE TABLE students (id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, name text NOT NULL, created_at timestamptz NOT NULL DEFAULT now());\nParameters၊ return/result၊ NULL behavior၊ type cast၊ transaction state၊ error code နှင့် required privilege ကို official PostgreSQL 18 docs ဖြင့် စစ်ပါ။\n\nSample dataset နှင့် expected output\nSynthetic customers/orders/students data ကို သုံးပြီး expected rows၊ affected rows၊ invariant နှင့် EXPLAIN plan ကိုသာ မှတ်တမ်းတင်ပါ။ EXPLAIN ANALYZE သည် statement ကို execute လုပ်နိုင်သောကြောင့် UPDATE/DELETE နှင့် production table တွင် မသုံးပါနှင့်။ Actual database run မရှိလျှင် fabricated row count၊ latency သို့မဟုတ် benchmark မရေးပါနှင့်။\n\nSecurity\nParameterized queries၊ least-privilege roles၊ TLS၊ search_path သတိထားမှု၊ RLS policy၊ tenant context၊ secret environment၊ encrypted backup နှင့် private network သုံးပါ။ Client-supplied tenant/user/price ကို authorization အဖြစ် မယုံပါနှင့်။ PostgreSQL role၊ database၊ schema privilege ကို တစ်ဆင့်ချင်း စစ်ပါ။\n\nPerformance နှင့် reliability\nB-tree/GiST/GIN/BRIN၊ composite/partial/expression index၊ statistics၊ VACUUM/autovacuum၊ bloat၊ partition၊ pool size၊ lock၊ deadlock၊ WAL၊ replication lag နှင့် PITR ကို measured environment ဖြင့်သာ ပြောပါ။ Cache သည် source of truth မဟုတ်ပါ။ Money အတွက် DECIMAL/numeric သုံးပြီး float မသုံးပါနှင့်။\n\nလေ့ကျင့်ခန်းနှင့် homework\n1. Disposable database ထဲတွင် schema၊ constraints၊ seed data နှင့် migration ရေးပါ။\n2. Positive/negative query၊ NULL case၊ permission denial၊ transaction rollback နှင့် pagination test လုပ်ပါ။\n3. Query plan၊ index rationale၊ backup/restore evidence နှင့် cleanup plan ရေးပါ။\nHomework အနေဖြင့် ERD၊ SQL၊ expected output၊ security checklist၊ operational runbook နှင့် Burmese summary တင်ပြပါ။\nCommon errors များမှာ missing WHERE၊ wrong join cardinality၊ NULL logic၊ SQL injection၊ wrong transaction connection၊ long transaction၊ deadlock၊ stale statistics၊ overprivileged role၊ untested restore နှင့် public port ဖြစ်သည်။\n\nအနှစ်ချုပ်\nINSERT, UPDATE & DELETE: Guided SQL workflow ကို PostgreSQL 18 database development/administration အဖြစ် schema၊ query၊ integrity၊ security၊ performance နှင့် recovery ကို ချိတ်ဆက်ပြီး တည်ဆောက်နိုင်ပါပြီ။",
+  "course_id": "e52a6353-b5be-44c1-90b7-e085d1d0a1e9",
+  "course_slug": "postgresql",
+  "description": "a parameterized and verified workflow for practicing insert, update & delete",
+  "duration_minutes": 50,
+  "exercises": [
+    {
+      "id": "63f22b73-a65a-43b1-b717-0fc3d2519e71-exercise-1",
+      "title": "INSERT, UPDATE & DELETE: Guided SQL workflow SQL exercise 1",
+      "title_mm": "INSERT, UPDATE & DELETE: Guided SQL workflow SQL လေ့ကျင့်ခန်း 1",
+      "instructions": "Implement and review exercise 1 for INSERT, UPDATE & DELETE: Guided SQL workflow in a disposable PostgreSQL database.",
+      "instructions_mm": "Disposable PostgreSQL database ထဲတွင် INSERT, UPDATE & DELETE: Guided SQL workflow SQL လေ့ကျင့်ခန်း 1 ကို implement လုပ်ပြီး result၊ permission၊ performance နှင့် cleanup ရေးပါ။",
+      "expected_result": "Correct typed query behavior with reviewed filters and no production mutation.",
+      "expected_result_mm": "မှန်ကန်သော typed query result ရပြီး reviewed filter ပါရမည်။ Production mutation မပါရပါ။"
+    },
+    {
+      "id": "63f22b73-a65a-43b1-b717-0fc3d2519e71-exercise-2",
+      "title": "INSERT, UPDATE & DELETE: Guided SQL workflow SQL exercise 2",
+      "title_mm": "INSERT, UPDATE & DELETE: Guided SQL workflow SQL လေ့ကျင့်ခန်း 2",
+      "instructions": "Implement and review exercise 2 for INSERT, UPDATE & DELETE: Guided SQL workflow in a disposable PostgreSQL database.",
+      "instructions_mm": "Disposable PostgreSQL database ထဲတွင် INSERT, UPDATE & DELETE: Guided SQL workflow SQL လေ့ကျင့်ခန်း 2 ကို implement လုပ်ပြီး result၊ permission၊ performance နှင့် cleanup ရေးပါ။",
+      "expected_result": "Correct typed query behavior with reviewed filters and no production mutation.",
+      "expected_result_mm": "မှန်ကန်သော typed query result ရပြီး reviewed filter ပါရမည်။ Production mutation မပါရပါ။"
+    },
+    {
+      "id": "63f22b73-a65a-43b1-b717-0fc3d2519e71-exercise-3",
+      "title": "INSERT, UPDATE & DELETE: Guided SQL workflow SQL exercise 3",
+      "title_mm": "INSERT, UPDATE & DELETE: Guided SQL workflow SQL လေ့ကျင့်ခန်း 3",
+      "instructions": "Implement and review exercise 3 for INSERT, UPDATE & DELETE: Guided SQL workflow in a disposable PostgreSQL database.",
+      "instructions_mm": "Disposable PostgreSQL database ထဲတွင် INSERT, UPDATE & DELETE: Guided SQL workflow SQL လေ့ကျင့်ခန်း 3 ကို implement လုပ်ပြီး result၊ permission၊ performance နှင့် cleanup ရေးပါ။",
+      "expected_result": "Correct typed query behavior with reviewed filters and no production mutation.",
+      "expected_result_mm": "မှန်ကန်သော typed query result ရပြီး reviewed filter ပါရမည်။ Production mutation မပါရပါ။"
+    }
+  ],
+  "id": "63f22b73-a65a-43b1-b717-0fc3d2519e71",
+  "module_id": "0e5f8d24-04f2-4fad-8715-8cb0564ecf44",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Connect SQL semantics to schema integrity, NULL behavior, transactions, privileges and query planning.",
+    "id": "c887412f-5167-475f-99b1-47ee796c6f54",
+    "questions": [
+      {
+        "explanation": "Reliable PostgreSQL work makes data and operational boundaries visible.",
+        "id": "4e334ab8-2875-494f-a16b-4e8747f3a202",
+        "options": [
+          "Target, role, schema/query contract, security, evidence, and recovery",
+          "Only the database color",
+          "A credential in frontend code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before applying insert, update & delete?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "INSERT, UPDATE & DELETE: Guided SQL workflow အတွက် မှန်ကန်ပြီး safe ဖြစ်သော PostgreSQL practice က ဘာလဲ?",
+        "options_mm": [
+          "Parameterized query၊ constraints၊ least privilege နှင့် rollback သုံးခြင်း",
+          "Production table တွင် reviewed filter မရှိဘဲ UPDATE လုပ်ခြင်း",
+          "Client tenant ID ကို authorization အဖြစ် ယုံခြင်း"
+        ],
+        "explanation_mm": "Database safety သည် query၊ schema၊ privilege နှင့် transaction အားလုံးပေါ် မူတည်သည်။"
+      },
+      {
+        "explanation": "Permissions, backup, monitoring, and restore tests need separate evidence.",
+        "id": "0068600f-f212-4d16-9536-6493176746d5",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful SQL command proves backup and authorization are fully handled.",
+        "question_type": "true_false",
+        "prompt_mm": "INSERT, UPDATE & DELETE: Guided SQL workflow အတွက် မှန်ကန်ပြီး safe ဖြစ်သော PostgreSQL practice က ဘာလဲ?",
+        "options_mm": [
+          "Parameterized query၊ constraints၊ least privilege နှင့် rollback သုံးခြင်း",
+          "Production table တွင် reviewed filter မရှိဘဲ UPDATE လုပ်ခြင်း",
+          "Client tenant ID ကို authorization အဖြစ် ယုံခြင်း"
+        ],
+        "explanation_mm": "Client input ကို database authorization အဖြစ် မယုံရပါ။"
+      },
+      {
+        "explanation": "Scoped server-side query construction reduces injection and data exposure.",
+        "id": "499e48c5-1942-4493-9ef2-348b6016c504",
+        "options": [
+          "Parameterized values, least privilege, bounded results, and verified scope",
+          "String concatenation and SELECT *",
+          "An unrestricted DELETE"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a PostgreSQL application query?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "INSERT, UPDATE & DELETE: Guided SQL workflow အတွက် မှန်ကန်ပြီး safe ဖြစ်သော PostgreSQL practice က ဘာလဲ?",
+        "options_mm": [
+          "Parameterized query၊ constraints၊ least privilege နှင့် rollback သုံးခြင်း",
+          "Production table တွင် reviewed filter မရှိဘဲ UPDATE လုပ်ခြင်း",
+          "Client tenant ID ကို authorization အဖြစ် ယုံခြင်း"
+        ],
+        "explanation_mm": "Client input ကို database authorization အဖြစ် မယုံရပါ။"
+      }
+    ],
+    "title": "INSERT, UPDATE & DELETE: Guided SQL workflow knowledge check",
+    "explanation_mm": "SQL semantics ကို schema integrity၊ NULL behavior၊ transaction၊ privilege နှင့် query planning နှင့် ချိတ်ဆက်ပါ။"
+  },
+  "slug": "10-insert-update-delete-guided-sql-workflow",
+  "syntax_reference_ids": [
+    "syntax-postgresql-1",
+    "syntax-postgresql-2",
+    "syntax-postgresql-3",
+    "syntax-postgresql-4",
+    "syntax-postgresql-5"
+  ],
+  "title": "INSERT, UPDATE & DELETE: Guided SQL workflow",
+  "translation": {
+    "english_available": true,
+    "english_length": 3644,
+    "myanmar_available": true,
+    "myanmar_length": 3026,
+    "myanmar_complete": true,
+    "translation_method": "authored-burmese-postgresql-technical-explanation"
+  },
+  "title_mm": "INSERT, UPDATE & DELETE: Guided SQL workflow — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "PostgreSQL 18 architecture၊ SQL နှင့် relational database foundations နှင့် ဆက်စပ်သော INSERT, UPDATE & DELETE: Guided SQL workflow ကို PostgreSQL 18 အဖြစ် လက်တွေ့ရှင်းပြထားသည်။",
+  "postgresql_version": "PostgreSQL 18 primary; PostgreSQL 19 compatibility context",
+  "sample_database_mm": "Disposable PostgreSQL database၊ synthetic schema နှင့် seed rows ကို အသုံးပြုပါ။",
+  "sql_safety_mm": "Parameterized query၊ reviewed WHERE၊ transaction/rollback၊ least privilege နှင့် cleanup plan မရှိလျှင် destructive SQL မလုပ်ပါနှင့်။",
+  "official_references": [
+    "https://www.postgresql.org/docs/18/",
+    "https://www.postgresql.org/docs/18/sql.html",
+    "https://www.postgresql.org/docs/18/functions.html",
+    "https://www.postgresql.org/docs/18/plpgsql.html",
+    "https://www.postgresql.org/docs/18/admin.html",
+    "https://www.postgresql.org/docs/18/backup.html",
+    "https://www.postgresql.org/docs/18/high-availability.html",
+    "https://postgis.net/documentation/",
+    "https://github.com/pgvector/pgvector",
+    "https://docs.docker.com/"
+  ],
+  "prerequisites_mm": "SQL၊ relational database၊ command line နှင့် အရင် module ၏ အခြေခံများကို လေ့လာထားပါ။"
+}

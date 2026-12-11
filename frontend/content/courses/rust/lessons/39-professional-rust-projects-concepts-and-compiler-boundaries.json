@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "#[derive(Debug)]\nstruct ResultRow { value: String }\n\nfn main() {\n    println!(\"{:?}\", ResultRow { value: String::from(\"safe demo\") });\n}",
+      "description": "Safe Rust example with local placeholders; the Academy does not compile arbitrary student code.",
+      "filename": "main.rs",
+      "id": "c1915d19-2cf0-4bd2-a55b-e9caa0cf29f5",
+      "language": "rust",
+      "lesson_id": "e7b13f0e-80d0-4ca8-a254-4a7541da2fdf",
+      "position": 1,
+      "title": "Professional Rust Projects: Concepts and compiler boundaries — rust example"
+    },
+    {
+      "code": "Verify ownership, Result/Option handling, tests, dependency lockfile, input validation, resource limits, secrets, and rollback evidence.",
+      "description": "Safe Rust example with local placeholders; the Academy does not compile arbitrary student code.",
+      "filename": "verification.txt",
+      "id": "d2493442-3813-48b6-840f-aac81119ae29",
+      "language": "text",
+      "lesson_id": "e7b13f0e-80d0-4ca8-a254-4a7541da2fdf",
+      "position": 2,
+      "title": "Professional Rust Projects: Concepts and compiler boundaries — text example"
+    }
+  ],
+  "content_en": "# Professional Rust Projects: Concepts and compiler boundaries\n\n## Introduction\nThis lesson develops the type, ownership, memory, and systems concepts behind professional rust projects through a safe, reproducible Cargo workflow.\n\n## Learning objectives\n- Explain the type, ownership, compiler, concurrency, or systems boundary involved.\n- Build a small typed Rust example with explicit `Result`/`Option` and cleanup behavior.\n- Verify compiler diagnostics, tests, security, performance, and deployment evidence.\n\n## Prerequisites\nComplete Module 1 and earlier Rust lessons. Use a disposable Cargo project, a pinned toolchain, and approved local or isolated execution.\n\n## Detailed theory\nThe type, ownership, memory, and systems concepts behind is reliable only when ownership, borrowing, lifetimes, error boundaries, resource cleanup, dependency versions, input validation, and operational ownership are explicit. Rust memory safety does not automatically provide authentication, authorization, business correctness, or safe dependency choices. Keep secrets and untrusted execution outside production services.\n\n## Rust example\n```rust\n#[derive(Debug)]\nstruct Lesson { title: String }\n\nfn main() {\n    let lesson = Lesson { title: String::from(\"Rust systems\") };\n    println!(\"{lesson:?}\");\n}\n```\n\n## Step-by-step workflow\n1. Define types, ownership, input/output contracts, failure cases, and resource lifetime.\n2. Implement the smallest safe version with `Result`, `Option`, and explicit validation.\n3. Run `cargo fmt`, `cargo check`, `cargo clippy`, and focused tests; read the first diagnostic.\n4. Test concurrency, cancellation, timeouts, malformed input, permissions, and cleanup where relevant.\n5. Review dependencies, lockfile, unsafe/FFI boundaries, memory/latency budget, and observability.\n6. Check reproducible builds, secrets, deployment, monitoring, staged rollout, and rollback before release.\n\n## Expected result\nThe example should compile in an approved local or isolated environment and produce an inspectable typed result. Verify errors, ownership, resource cleanup, and assumptions rather than copying output blindly.\n\n## Common compiler and systems mistakes\n- Moving a value unexpectedly, overlapping mutable and immutable borrows, or hiding a lifetime problem.\n- Ignoring `Result`/`Option`, panicking on untrusted input, or using unbounded memory/work.\n- Treating memory safety as authorization or exposing secrets through logs and configuration.\n- Using `unsafe`, FFI, dependencies, or async tasks without a reviewed boundary and cleanup plan.\n\n## Safety, performance, and operations\nUse safe Rust by default, reviewed minimal unsafe blocks, pinned dependencies, `cargo audit`, tests, timeouts, cancellation, least privilege, TLS, redacted logs, metrics, resource limits, backups, and rollback triggers. Measure before optimizing.\n\n## Practical exercise\nDesign an isolated professional rust projects experiment with a type/error contract, expected result, compiler checks, security control, resource budget, test matrix, and rollback plan.\n\n## Mini project\nBuild a small Cargo service or CLI with typed input, explicit errors, tests, structured logs, dependency checks, and a production deployment checklist.\n\n## Summary\nYou can now apply the type, ownership, memory, and systems concepts behind professional rust projects with explicit compiler, memory, safety, security, and operational boundaries.\n",
+  "content_file": "lessons/39-professional-rust-projects-concepts-and-compiler-boundaries.json",
+  "content_mm": "Professional Rust Projects: Concepts and compiler boundaries\n\nဤသင်ခန်းစာတွင် Professional Rust Projects အတွက် the type, ownership, memory, and systems concepts behind ကို Rust/Cargo workflow ဖြင့် လေ့လာမည်။ Type၊ ownership၊ borrowing၊ error handling၊ test၊ dependency၊ security၊ resource limit နှင့် deployment ကို ရှင်းလင်းစွာ သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nDisposable Cargo project ဖြင့် feature တစ်ခုတည်ဆောက်ပြီး expected result၊ compiler checks၊ security control၊ test matrix၊ resource budget နှင့် rollback plan ထည့်ပါ။",
+  "course_id": "dc7a23fe-70ea-46b3-aa05-f0f05b688c25",
+  "course_slug": "rust",
+  "description": "the type, ownership, memory, and systems concepts behind professional rust projects",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "e7b13f0e-80d0-4ca8-a254-4a7541da2fdf",
+  "module_id": "52bd68a5-0e52-48bf-b1a8-239c1147b817",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Rust types, ownership, errors, compiler checks, security, concurrency, and deployment boundaries.",
+    "id": "41ef2eb0-f2d2-4e4d-bc60-8123bacbdc40",
+    "questions": [
+      {
+        "explanation": "Professional Rust work makes compiler, runtime, and operational boundaries visible.",
+        "id": "f6006817-0cd1-40a0-8492-4519fd44f024",
+        "options": [
+          "Type/error contract, ownership, security, tests, owner, and rollback",
+          "Only a successful compile",
+          "A secret in source code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping professional rust projects?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Memory safety and access authorization are different boundaries.",
+        "id": "85e78b71-cec8-432a-8198-5dbd2b6926ab",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: Rust's borrow checker replaces authentication and authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Reproducible systems need explicit toolchain, dependency, and test evidence.",
+        "id": "f5dd88eb-03fe-419e-be57-b31da188afb2",
+        "options": [
+          "Pinned toolchain/dependencies, lockfile, fmt, clippy, tests, and versioned builds",
+          "Ignoring compiler warnings and committing credentials",
+          "Changing production dependencies without review"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves Rust reproducibility?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Rust safety helps, but service boundaries still need application and operational controls.",
+        "id": "444e0b79-24b6-41e2-af52-23b7dffda52a",
+        "options": [
+          "Input validation, timeouts, authorization, safe errors, metrics, and cleanup",
+          "Unbounded work and secrets in logs",
+          "Unsafe code everywhere"
+        ],
+        "position": 4,
+        "prompt": "What belongs at a Rust service boundary?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Professional Rust Projects: Concepts and compiler boundaries knowledge check"
+  },
+  "slug": "39-professional-rust-projects-concepts-and-compiler-boundaries",
+  "syntax_reference_ids": [],
+  "title": "Professional Rust Projects: Concepts and compiler boundaries",
+  "translation": {
+    "english_available": true,
+    "english_length": 3426,
+    "myanmar_available": true,
+    "myanmar_length": 525
+  }
+}

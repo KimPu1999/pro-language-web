@@ -1,0 +1,148 @@
+{
+  "code_examples": [
+    {
+      "code": "const users = [{name: 'A'}, {name: 'B'}];\nconsole.log(users.map(user => user.name));\n",
+      "description": "Safe Node.js example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "service.mjs",
+      "id": "66f79b1e-31fa-4db2-ad30-9d8843d0c0f8",
+      "language": "javascript",
+      "lesson_id": "29b3b60f-e1a6-427a-9cc0-415e70189fe2",
+      "position": 1,
+      "title": "Arrays and Objects — javascript example"
+    },
+    {
+      "code": "Verify contract, status, error path, authorization, logs, metrics, and rollback evidence.",
+      "description": "Safe Node.js example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "verification.txt",
+      "id": "2a0d8e59-54b7-4917-913c-07143e3d5776",
+      "language": "text",
+      "lesson_id": "29b3b60f-e1a6-427a-9cc0-415e70189fe2",
+      "position": 2,
+      "title": "Arrays and Objects — text example"
+    }
+  ],
+  "content_en": "# Arrays and Objects\n\n## Introduction\nThis lesson develops data transformation with arrays, objects, and immutability as part of a secure, observable Node.js service.\n\n## Prerequisites\nComplete the preceding lesson in Module 2; use a supported Node.js LTS version and a project lockfile.\n\n## Learning objectives\n- Explain data transformation with arrays, objects, and immutability in a real Node.js application.\n- Build or inspect a bounded example with explicit inputs and outputs.\n- Identify async, data, security, testing, and operational risks.\n\n## Detailed theory\nArrays and Objects is useful only when its input contract, failure behavior, ownership, and runtime boundary are explicit. Keep credentials server-side, validate untrusted input, and separate tests from production data. A successful response is not proof that an API is secure or reliable.\n\n## Main concepts\nRuntime version, module boundary, request/response contract, timeout, cancellation, validation, authorization, structured errors, observability, and rollback are the core concepts.\n\n## Syntax / API / command\n```javascript\nconst users = [{name: 'A'}, {name: 'B'}];\nconsole.log(users.map(user => user.name));\n```\n\n## Practical examples\n### Example 1 — inspect\nRun the safe example in an isolated local project and inspect its type, order, status, or schema.\n\n### Example 2 — extend\nChange one input or option, predict the result, and record the observed behavior. Add timeout or validation where the boundary is untrusted.\n\n### Example 3 — verify\nAdd an assertion, HTTP contract check, error-path test, or structured log field. Compare with the stated expectation.\n\n## Dataset and reproducibility notes\nUse synthetic records and local fixtures. Record Node.js version, package-lock version, command, input contract, expected output, and limitation. Never put tokens, database passwords, or personal data in examples or logs.\n\n## Expected output\nThe example should produce a small inspectable result related to data transformation with arrays, objects, and immutability. Exact ordering or timing can vary; verify the contract, status, error behavior, and resource boundary instead of inventing a performance claim.\n\n## Line-by-line explanation\n1. The first lines import or define a bounded input.\n2. The central operation applies data transformation with arrays, objects, and immutability without accessing host secrets or unrestricted files.\n3. The final statement prints or asserts a result that should be compared with the expectation.\n\n## Common mistakes\n- Forgetting to await promises or handling only the happy path.\n- Trusting client IDs, paths, headers, or query values without validation.\n- Leaking stack traces, tokens, SQL text, or personal data into responses/logs.\n- Blocking the event loop or retrying a non-idempotent operation blindly.\n\n## Best practices\n- Use supported LTS releases, lockfiles, schemas, parameterized queries, least privilege, and focused tests.\n- Define timeouts, rate limits, request IDs, metrics, health checks, and rollback criteria.\n- Keep configuration and secrets server-only; return stable error envelopes.\n\n## Security considerations\nThe Academy displays safe examples and does not execute arbitrary Node.js or shell code, access host files, or provide an unrestricted proxy. Apply authentication, authorization, input validation, redaction, and dependency review at every trust boundary.\n\n## Exercises\n1. Reproduce the example with synthetic input.\n2. Add one boundary or error case and predict the result before running it.\n3. Write one test and one security risk for this lesson.\n\n## Practical exercises\nBuild a small local service component for data transformation with arrays, objects, and immutability. Include a contract, validation rule, expected response/error, focused test, and one limitation.\n\n## Homework\nWrite an implementation note with runtime/package versions, route or function contract, observed behavior, test evidence, and rollback or recovery plan.\n\n## Quiz\n1. What protects a private credential? Server-only configuration and server-side authorization.\n2. True or false: a 200 response alone proves production safety. False.\n3. What improves reproducibility? Versioned dependencies, deterministic fixtures, tests, and documented assumptions.\n\n## Mini project\nExtend a local courses API with safe validation, structured errors, authorization, tests, request IDs, health checks, and a deployment note. Do not connect private production data.\n\n## Summary\nYou can now apply data transformation with arrays, objects, and immutability with explicit runtime, async, data, security, and operational boundaries.\n\n## Key takeaways\nReliable Node.js services make contracts, failures, permissions, tests, and observability visible.\n\n## References\n- Node.js documentation: https://nodejs.org/docs/latest/api/\n- Express documentation: https://expressjs.com/\n- OWASP API Security: https://owasp.org/www-project-api-security/\n\n## Next lesson\nErrors and Input Validation\n",
+  "content_file": "lessons/02-arrays-and-objects.json",
+  "content_mm": "Arrays and Objects ကို Node.js၊ JavaScript/TypeScript နှင့် backend architecture အဖြစ် လေ့လာပါမည်။\n\nရည်ရွယ်ချက်\nဒီ lesson ပြီးလျှင် Node.js 26 LTS baseline နှင့် Express 5 ကို အသုံးပြု၍ Node.js၊ JavaScript/TypeScript နှင့် backend architecture ကို ရှင်းပြ၊ ဒီဇိုင်း၊ test နှင့် production limitation များကို သတ်မှတ်နိုင်ရမည်။ Node.js 24 LTS compatibility ကို လိုအပ်သလို သီးခြားစစ်ပါ။\n\nလိုအပ်ချက်နှင့် runtime\nNode.js supported security-patched LTS၊ npm/pnpm/yarn တစ်ခု၊ TypeScript strict mode နှင့် lockfile ကို အသုံးပြုပါ။ Current Academy frontend ကို automatic upgrade မလုပ်ပါနှင့်။ Native TypeScript type stripping သည် type-checking မအစားထိုးဘဲ transformation အားလုံးကို မထောက်ပံ့ကြောင်း မှတ်သားပါ။ CommonJS နှင့် ES Modules execution context ကွာခြားမှုကို official docs ဖြင့် စစ်ပါ။\n\nRuntime architecture\nJavaScript call stack၊ V8 heap၊ libuv event loop၊ OS asynchronous I/O နှင့် thread pool တို့ ပူးပေါင်းအလုပ်လုပ်သည်။ Async သည် CPU-heavy work ကို အလိုအလျောက် non-blocking မလုပ်ပါ။ process.nextTick()၊ microtask၊ setImmediate() နှင့် setTimeout() order ကို context မပါဘဲ universal rule အဖြစ် မသင်ပါနှင့်။ CPU-heavy task အတွက် Worker Threads/child process ကို စဉ်းစားပြီး graceful shutdown လုပ်ပါ။\n\nSyntax/API reference\nသက်ဆိုင်ရာ node: module၊ Express 5 API၊ HTTP method၊ request/response၊ error code၊ environment variable နှင့် npm command ကို official reference နှင့် ချိတ်ဆက်လေ့လာပါ။ Parameters၊ optional defaults၊ return value၊ events၊ exceptions နှင့် stability status ကို example အလိုက် စစ်ပါ။ import { readFile } from \"node:fs/promises\";\n\nconst text = await readFile(\"./notes.txt\", \"utf8\");\nconsole.log(text);\n\nExpected output and verification\nTerminal output သို့မဟုတ် HTTP response သည် deterministic educational simulation ဖြစ်နိုင်သည်။ Node.js example ကို execute မလုပ်ထားလျှင် result ကို claim မလုပ်ပါနှင့်။ Typecheck၊ lint၊ unit/integration test၊ API contract၊ request ID နှင့် build ကို evidence ဖြင့် မှတ်တမ်းတင်ပါ။ Academy page သည် arbitrary JavaScript execution၊ remote Node service၊ real credentials သို့မဟုတ် production database မခေါ်ပါ။\n\nDatabase/API/security\nSQL/NoSQL input ကို parameterized query နှင့် runtime validation ဖြင့် စစ်ပါ။ Database connection ကို pool မှ acquire/release လုပ်ပြီး transaction statements ကို same connection သုံးပါ။ Password plain text မသိမ်းပါနှင့်။ JWT signature/algorithm/issuer/audience/expiry ကို စစ်ပါ။ CORS သည် authentication မဟုတ်ပါ။ Secure cookies၊ TLS certificate verification၊ request size/timeouts၊ rate limit၊ Helmet/CSP၊ secret rotation၊ audit log နှင့် least privilege သုံးပါ။ node:vm သို့မဟုတ် Permission Model ကို untrusted code sandbox အဖြစ် မယူဆပါနှင့်။ Client-supplied userId/tenantId ကို authorization မဖြစ်စေပါ။\n\nPerformance and reliability\nEvent loop delay၊ p95/p99 latency၊ heap၊ GC၊ backpressure၊ query plan၊ connection pool၊ Redis cache နှင့် graceful shutdown ကို measurable environment ဖြင့်သာ ပြောပါ။ Fabricated benchmark မလုပ်ပါနှင့်။ Queue delivery သည် at-least-once ဖြစ်နိုင်သောကြောင့် idempotency၊ retry၊ dead-letter concept နှင့် duplicate processing ကို ဒီဇိုင်းလုပ်ပါ။\n\nလေ့ကျင့်ခန်း၊ homework နှင့် အမှားများ\n1. Synthetic request သုံးမျိုးအတွက် validation၊ success၊ error၊ timeout နှင့် unauthorized response ရေးပါ။\n2. Event loop သို့မဟုတ် middleware lifecycle diagram ရေးပြီး blocking operation တစ်ခုကို ဖယ်ရှားပါ။\n3. Database transaction၊ audit log၊ rate limit နှင့် test database cleanup plan ရေးပါ။\nHomework အနေဖြင့် folder structure၊ dependencies၊ environment variables၊ API contract၊ expected terminal/HTTP output နှင့် rollback/troubleshooting note တင်ပြပါ။\nCommon errors များမှာ unhandled rejection၊ missing await၊ event loop blocking၊ unsafe shell execution၊ unbounded body/file၊ leaked pool connection၊ production stack trace နှင့် missing authz ဖြစ်သည်။\n\nအနှစ်ချုပ်\nArrays and Objects ကို secure Node.js backend အဖြစ် typed contract၊ observable behavior၊ testable boundary နှင့် production-aware operations ဖြင့် တည်ဆောက်နိုင်ပါပြီ။",
+  "course_id": "7e411a0f-2209-4d9c-afb0-384a60397f22",
+  "course_slug": "node-js",
+  "description": "data transformation with arrays, objects, and immutability",
+  "duration_minutes": 50,
+  "exercises": [
+    {
+      "id": "29b3b60f-e1a6-427a-9cc0-415e70189fe2-exercise-1",
+      "title": "Arrays and Objects exercise 1",
+      "title_mm": "Arrays and Objects လေ့ကျင့်ခန်း 1",
+      "instructions": "Implement and review exercise 1 for Arrays and Objects in a disposable Node.js project.",
+      "instructions_mm": "Disposable Node.js project ထဲတွင် Arrays and Objects အတွက် လေ့ကျင့်ခန်း 1 ကို implement လုပ်ပြီး validation၊ error handling၊ security နှင့် tests ရေးပါ။",
+      "expected_result": "Typed, observable and testable behavior with no production credentials.",
+      "expected_result_mm": "Typed၊ observable၊ testable behavior ဖြစ်ပြီး production credential မပါရပါ။"
+    },
+    {
+      "id": "29b3b60f-e1a6-427a-9cc0-415e70189fe2-exercise-2",
+      "title": "Arrays and Objects exercise 2",
+      "title_mm": "Arrays and Objects လေ့ကျင့်ခန်း 2",
+      "instructions": "Implement and review exercise 2 for Arrays and Objects in a disposable Node.js project.",
+      "instructions_mm": "Disposable Node.js project ထဲတွင် Arrays and Objects အတွက် လေ့ကျင့်ခန်း 2 ကို implement လုပ်ပြီး validation၊ error handling၊ security နှင့် tests ရေးပါ။",
+      "expected_result": "Typed, observable and testable behavior with no production credentials.",
+      "expected_result_mm": "Typed၊ observable၊ testable behavior ဖြစ်ပြီး production credential မပါရပါ။"
+    },
+    {
+      "id": "29b3b60f-e1a6-427a-9cc0-415e70189fe2-exercise-3",
+      "title": "Arrays and Objects exercise 3",
+      "title_mm": "Arrays and Objects လေ့ကျင့်ခန်း 3",
+      "instructions": "Implement and review exercise 3 for Arrays and Objects in a disposable Node.js project.",
+      "instructions_mm": "Disposable Node.js project ထဲတွင် Arrays and Objects အတွက် လေ့ကျင့်ခန်း 3 ကို implement လုပ်ပြီး validation၊ error handling၊ security နှင့် tests ရေးပါ။",
+      "expected_result": "Typed, observable and testable behavior with no production credentials.",
+      "expected_result_mm": "Typed၊ observable၊ testable behavior ဖြစ်ပြီး production credential မပါရပါ။"
+    }
+  ],
+  "id": "29b3b60f-e1a6-427a-9cc0-415e70189fe2",
+  "module_id": "a79e4bf2-bc3d-4285-9bb4-19c7aaacbf5f",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review async behavior, validation, authorization, resource limits and operational evidence before retrying.",
+    "id": "187561ec-2c1b-4931-867d-ffb9190afaa5",
+    "questions": [
+      {
+        "explanation": "Reliable services make contracts and trust boundaries explicit.",
+        "id": "ec28e553-9389-45f3-b915-c2e94c6aff8e",
+        "options": [
+          "Validate inputs, document the contract, and verify the result",
+          "Trust every client value",
+          "Hide all failures"
+        ],
+        "position": 1,
+        "prompt": "Which practice supports a bounded implementation with validation and error handling?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Arrays and Objects အတွက် လုံခြုံပြီးမှန်ကန်သော practice က ဘာလဲ?",
+        "options_mm": [
+          "Input validation၊ least privilege နှင့် testable error handling သုံးခြင်း",
+          "Secret ကို source code ထဲ commit လုပ်ခြင်း",
+          "Client input ကို အတည်ပြုချက်မရှိဘဲ ယုံခြင်း"
+        ],
+        "explanation_mm": "Backend boundary တွင် validation နှင့် authorization ပြန်စစ်ရမည်။"
+      },
+      {
+        "explanation": "Authorization, tests, monitoring, and recovery need separate evidence.",
+        "id": "cf5d0f10-7f23-4a2a-aded-890dc495acf9",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a 200 response alone proves production safety.",
+        "question_type": "true_false",
+        "prompt_mm": "Arrays and Objects အတွက် လုံခြုံပြီးမှန်ကန်သော practice က ဘာလဲ?",
+        "options_mm": [
+          "Input validation၊ least privilege နှင့် testable error handling သုံးခြင်း",
+          "Secret ကို source code ထဲ commit လုပ်ခြင်း",
+          "Client input ကို အတည်ပြုချက်မရှိဘဲ ယုံခြင်း"
+        ],
+        "explanation_mm": "Client input ကို server-side trust boundary မှာ စစ်ဆေးရမည်။"
+      },
+      {
+        "explanation": "Credentials must not be exposed to clients or logs.",
+        "id": "fbad4515-0232-4440-860e-9133aab3e7d4",
+        "options": [
+          "Server-only configuration",
+          "Browser source",
+          "URL query string"
+        ],
+        "position": 3,
+        "prompt": "Where should a database credential remain?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Arrays and Objects အတွက် လုံခြုံပြီးမှန်ကန်သော practice က ဘာလဲ?",
+        "options_mm": [
+          "Input validation၊ least privilege နှင့် testable error handling သုံးခြင်း",
+          "Secret ကို source code ထဲ commit လုပ်ခြင်း",
+          "Client input ကို အတည်ပြုချက်မရှိဘဲ ယုံခြင်း"
+        ],
+        "explanation_mm": "Client input ကို server-side trust boundary မှာ စစ်ဆေးရမည်။"
+      }
+    ],
+    "title": "Arrays and Objects knowledge check",
+    "explanation_mm": "Async behavior၊ validation၊ authorization၊ resource limits နှင့် evidence ကို ပြန်စစ်ပါ။"
+  },
+  "slug": "02-arrays-and-objects",
+  "syntax_reference_ids": [
+    "syntax-node-js-1",
+    "syntax-node-js-2",
+    "syntax-node-js-3",
+    "syntax-node-js-4",
+    "syntax-node-js-5"
+  ],
+  "title": "Arrays and Objects",
+  "translation": {
+    "english_available": true,
+    "english_length": 4994,
+    "myanmar_available": true,
+    "myanmar_length": 3934,
+    "myanmar_complete": true,
+    "translation_method": "authored-burmese-technical-explanation"
+  },
+  "title_mm": "Arrays and Objects — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "Node.js၊ JavaScript/TypeScript နှင့် backend architecture ကို Arrays and Objects မှတစ်ဆင့် လက်တွေ့ရှင်းပြထားသည်။",
+  "prerequisites_mm": "JavaScript၊ HTTP၊ command line နှင့် အရင် module ၏ အခြေခံများကို လေ့လာထားပါ။"
+}

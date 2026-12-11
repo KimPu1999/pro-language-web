@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../..");
-const contentRoot = path.join(root, "apps/platform/content/courses");
+const contentRoot = path.join(root, "frontend/content/courses");
 const index = JSON.parse(fs.readFileSync(path.join(contentRoot, "index.json"), "utf8"));
 const baseUrl = process.env.ROUTE_AUDIT_BASE_URL ?? "http://127.0.0.1:3100";
 const staticPages = ["/", "/courses", "/skills", "/learning-paths", "/projects", "/exercises", "/quizzes", "/practice", "/playground", "/challenges", "/interview", "/roadmaps", "/visualizers", "/glossary", "/dashboard", "/bookmarks", "/notes", "/downloads", "/portfolio", "/resume", "/certificates", "/achievements", "/goals", "/settings", "/about", "/contact", "/privacy", "/terms", "/community", "/careers", "/tools", "/offline", "/search", "/admin", "/admin/dashboard", "/admin/courses", "/admin/modules", "/admin/lessons", "/admin/exercises", "/admin/quizzes", "/admin/projects", "/admin/media", "/admin/translations", "/admin/pages", "/admin/navigation", "/admin/curriculum", "/admin/drafts", "/admin/validation", "/admin/publishing", "/admin/settings", "/admin/content-coverage"];

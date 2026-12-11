@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-const root = path.resolve("apps/platform/content/courses/go");
+const root = path.resolve("frontend/content/courses/go");
 const read = p => JSON.parse(fs.readFileSync(p, "utf8"));
 const mm = value => /[က-႟]/.test(String(value ?? ""));
 const course = read(path.join(root, "course.json")); const modulesData = read(path.join(root, "modules.json")); const examples = read(path.join(root, "examples/lesson-examples.json")); const syntax = read(path.join(root, "syntax/index.json"));

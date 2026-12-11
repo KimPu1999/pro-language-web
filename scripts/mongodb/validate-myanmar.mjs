@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const root = path.resolve("apps/platform/content/courses/mongodb");
+const root = path.resolve("frontend/content/courses/mongodb");
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 const mm = (value) => /[က-႟]/.test(String(value ?? ""));
 const course = read(path.join(root, "course.json"));

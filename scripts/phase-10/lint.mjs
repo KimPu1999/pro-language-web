@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const root = path.resolve(process.cwd(), "../..");
-const sourceDirs = ["apps/platform/app", "apps/platform/components", "apps/platform/lib"];
+const sourceDirs = ["frontend/app", "frontend/components", "frontend/lib"];
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => entry.isDirectory() ? walk(path.join(dir, entry.name)) : [path.join(dir, entry.name)]);
 const files = sourceDirs.flatMap((dir) => walk(path.join(root, dir))).filter((file) => /\.(ts|tsx|mjs)$/.test(file));
 const violations = [];

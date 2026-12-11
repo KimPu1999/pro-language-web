@@ -1,0 +1,162 @@
+{
+  "code_examples": [
+    {
+      "code": "db.courses.find({ published: true }, { title: 1, slug: 1 }).sort({ title: 1 }).limit(10)",
+      "description": "Safe MongoDB example with synthetic placeholders. The Academy does not execute it against production or student databases.",
+      "filename": "query.js",
+      "id": "7acab574-1044-42cb-8909-552367180650",
+      "language": "javascript",
+      "lesson_id": "1e9146f8-7769-4d2b-91d2-eb6f6e517fc3",
+      "position": 1,
+      "title": "MongoDB with React Applications: Security, performance, and recovery — javascript example"
+    },
+    {
+      "code": "{\"_id\":\"placeholder\",\"status\":\"sample\",\"source\":\"synthetic\"}",
+      "description": "Safe MongoDB example with synthetic placeholders. The Academy does not execute it against production or student databases.",
+      "filename": "document.json",
+      "id": "1332f05c-a39d-4d6a-b8b8-d3be2057c448",
+      "language": "json",
+      "lesson_id": "1e9146f8-7769-4d2b-91d2-eb6f6e517fc3",
+      "position": 2,
+      "title": "MongoDB with React Applications: Security, performance, and recovery — json example"
+    }
+  ],
+  "content_en": "# MongoDB with React Applications: Security, performance, and recovery\n\n## Introduction\nThis lesson develops validation, indexes, permissions, monitoring, and recovery for mongodb with react applications through safe, reproducible MongoDB practice.\n\n## Learning objectives\n- Explain the document, query, consistency, security, or operations boundary involved.\n- Design a precise, validated operation around an application access pattern.\n- Verify results with evidence and describe performance, privacy, and recovery limits.\n\n## Prerequisites\nComplete Module 1 and the earlier MongoDB lessons. Use the isolated Academy playground or an approved disposable database with synthetic data.\n\n## Core model\napplication/API -> server-side driver -> authorized database -> collection -> BSON document -> query plan/index -> verified result\n\n## Detailed theory\nMongoDB is flexible, but reliable document design still requires explicit fields, types, validation, cardinality, access patterns, indexes, consistency expectations, and ownership. A successful command or returned document proves only the configured scope. Treat query input, credentials, network access, backups, and recovery as server-side boundaries.\n\n## mongosh or driver example\n```javascript\ndb.courses.find({ published: true }, { title: 1, slug: 1 }).sort({ title: 1 }).limit(10)\n```\n\n## Step-by-step workflow\n1. Select the approved database and inspect a small sample of documents.\n2. Confirm collection, field paths, BSON types, authorization, and expected result count.\n3. Apply a precise, allowlisted operation with projection, limits, and deterministic ordering where appropriate.\n4. Verify returned documents, write counts, indexes, logs, and latency before declaring success.\n5. Reset disposable data or record backup and rollback evidence for real environments.\n\n## Data and reproducibility notes\nUse synthetic or approved public data only. Document the schema/validation contract, source and license, indexes, query shape, driver/server versions, sample size, expected cardinality, and known limitations.\n\n## Expected result\nThe example should return a small, inspectable result related to validation, indexes, permissions, monitoring, and recovery for mongodb with react applications. Exact identifiers and formatting vary by server and driver version; verify fields, counts, order, and write outcomes instead of inventing output.\n\n## Common mistakes\n- Using an empty update or delete filter.\n- Treating flexible schema as a reason to skip validation and data modeling.\n- Exposing unrestricted operators, collection names, sort keys, or credentials to a client.\n- Adding indexes without measuring access patterns or checking write and storage cost.\n- Declaring success without checking write results, logs, backup state, or recovery behavior.\n\n## Security, performance, and recovery\nUse server-side authentication, TLS, least-privilege RBAC, schema validation, query allowlists, projection, rate limits, redacted logs, tested backups, and audit evidence. Keep credentials out of browser code and examples. Use explain plans and measured workload data before changing indexes or topology.\n\n## Practical exercise\nDesign a disposable mongodb with react applications workflow with a document contract, precise query or write, expected result, verification step, security control, performance signal, and rollback plan. Use placeholders only.\n\n## Mini project\nBuild a virtual course catalog with documents, CRUD, validation, indexes, aggregation or transactions where appropriate, a server-side API boundary, error handling, backup note, and cleanup procedure.\n\n## Summary\nYou can now apply security, performance, and recovery to mongodb with react applications with explicit document design, verified queries, and operational safeguards.\n",
+  "content_file": "lessons/29-mongodb-with-react-applications-security-performance-and-recovery.json",
+  "content_mm": "မိတ်ဆက်\n\nMongoDB with React Applications: Security, performance, and recovery ကို indexes၊ query plans၊ profiling နှင့် performance engineering အဖြစ် MongoDB development workflow ထဲတွင် လေ့လာမည်။ MongoDB command၊ BSON type၊ field name၊ operator၊ collection၊ index၊ connection string၊ driver method နှင့် source code ကို မပြောင်းဘဲ Burmese explanation၊ data model၊ output၊ performance၊ security နှင့် cleanup boundary ကို ဖြည့်စွက်ထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- indexes၊ query plans၊ profiling နှင့် performance engineering ၏ syntax၊ parameters၊ return values၊ data shape နှင့် limitations ကို ရှင်းပြနိုင်ရန်။\n- MongoDB Query Language၊ aggregation expression၊ mongosh method၊ database command နှင့် driver API ကို ခွဲခြားနိုင်ရန်။\n- Schema design၊ indexes၊ transactions၊ replication၊ sharding၊ backup နှင့် monitoring trade-off ကို အသုံးချနိုင်ရန်။\n- Input validation၊ tenant isolation၊ credential protection၊ query allowlist နှင့် safe recovery ကို သတ်မှတ်နိုင်ရန်။\n\nPrerequisites နှင့် version boundary\n\nSelected MongoDB Server၊ mongosh၊ driver၊ Atlas tier၊ deployment type နှင့် OS compatibility ကို official documentation ဖြင့် စစ်ပါ။ Atlas/Search/Vector Search feature များသည် self-managed deployment တိုင်းတွင် အတူတူမဟုတ်ပါ။ Async Python examples အသစ်များတွင် supported PyMongo Async API ကို ဦးစားပေးပြီး Motor ကို migration/legacy context အဖြစ်သာ ရှင်းပြပါ။\n\nDatabase architecture နှင့် data model\n\nindexes၊ query plans၊ profiling နှင့် performance engineering ကို database၊ collection၊ document၊ BSON၊ ObjectId၊ access pattern၊ embedded/reference relationship၊ atomic single-document update၊ index၊ session၊ replica set၊ shard နှင့် backup boundary တို့နဲ့ ချိတ်ဆက်နားလည်ပါ။ MongoDB သည် schema design မလိုသော database မဟုတ်ပါ။ Unbounded arrays၊ document growth နှင့် BSON document size limit ကို အမြဲစစ်ပါ။\n\nSyntax/API reference\n\n```javascript\ndb.orders.createIndex({ customerId: 1, createdAt: -1 })\ndb.orders.find({ customerId: \"c1\" }).sort({ createdAt: -1 }).explain(\"executionStats\")\n```\n\nRequired parameters၊ optional options၊ BSON type၊ return/result fields၊ matchedCount/modifiedCount/upsertedId၊ cursor behavior၊ error code၊ index use၊ driver version နှင့် deployment requirement ကို စစ်ပါ။ Code block သည် static educational content ဖြစ်ပြီး website က database command execute လုပ်ထားသည်ဟု မဆိုလိုပါ။\n\nSample data နှင့် expected output\n\nSample database/document များကို synthetic data ဖြင့် သတ်မှတ်ပါ။ Query output သည် sort order၊ ObjectId၊ date၊ index၊ data state နှင့် deployment အပေါ် မူတည်နိုင်သဖြင့် exact output အစား expected fields/count/invariant ကို verify လုပ်ပါ။ Financial values တွင် Decimal128 သို့မဟုတ် integer minor units သုံးပြီး ordinary floating point ကို default မလုပ်ပါနှင့်။\n\nStep-by-step verification\n\n၁။ Sample database နှင့် deterministic identifiers ပြင်ဆင်ပါ။ ၂။ Read-only find/count/explain လုပ်ပါ။ ၃။ Schema/index/permission/backup plan စစ်ပါ။ ၄။ Query/update/aggregate ကို isolated database တွင် run ပါ။ ၅။ matched/modified/deleted/upserted result၊ explain plan၊ logs နှင့် error code စစ်ပါ။ ၆။ Test database cleanup သို့မဟုတ် restore verification လုပ်ပါ။\n\nReal-world use case\n\nindexes၊ query plans၊ profiling နှင့် performance engineering ကို student၊ catalog၊ inventory၊ order၊ blog၊ SaaS tenant၊ real-time dashboard၊ search၊ analytics သို့မဟုတ် API backend ထဲတွင် အသုံးချပါ။ Frontend မှာ MongoDB credentials မထည့်ပါနှင့်။ Server-side connection pool ကို reuse လုပ်ပြီး request တစ်ခုချင်း connection အသစ် မဖန်တီးပါနှင့်။\n\nSecurity နှင့် best practices\n\nAuthentication၊ SCRAM/X.509၊ RBAC၊ least privilege၊ private network၊ TLS၊ Key Vault/secret manager၊ input schema validation၊ MongoDB operator allowlist၊ tenant filter၊ safe logging၊ patching၊ encrypted backup နှင့် audit logging သုံးပါ။ Port 27017 ကို public မဖွင့်ပါနှင့်။ TLS/authentication ကို troubleshooting အတွက် မပိတ်ပါနှင့်။ Client object ကို query filter အဖြစ် တိုက်ရိုက်မပေးပါနှင့်။\n\nPerformance နှင့် common errors\n\nCOLLSCAN၊ missing compound index၊ wrong equality-sort-range order၊ large skip pagination၊ unbounded array၊ N+1 query၊ over-indexing၊ slow aggregation၊ scatter-gather၊ replication lag၊ transaction retry၊ duplicate key၊ ObjectId/string mismatch၊ null/missing field ရောထွေးခြင်း၊ stale connection နှင့် schema migration error များကို explain၊ profiler၊ logs၊ stats နှင့် benchmark dataset ဖြင့် စစ်ပါ။ Benchmark result မဖန်တီးပါနှင့်။\n\nလက်တွေ့လေ့ကျင့်ခန်းနှင့် homework\n\n1. MongoDB with React Applications: Security, performance, and recovery အတွက် sample database/document dataset တစ်ခုရေးပါ။\n2. Basic၊ intermediate နှင့် boundary-case query/example သုံးခုလုပ်ပါ။\n3. Intentional validation/index/error mistake တစ်ခုကို isolated database တွင် ပြန်ပြင်ပါ။\n4. Security၊ performance၊ backup၊ recovery နှင့် cleanup checklist ပြုလုပ်ပါ။\n5. Node/Python/Java/PHP example ဖြစ်ပါက connection lifecycle၊ environment variable နှင့် tests ကို မှတ်တမ်းတင်ပါ။\n\nQuiz နှင့် answer explanation\n\nindexes၊ query plans၊ profiling နှင့် performance engineering အတွက် method syntax မှတ်မိရုံမက data model၊ atomicity၊ index plan၊ permission၊ backup၊ deployment compatibility နှင့် safe cleanup ကိုပါ စဉ်းစားပါ။ Simulated query output သည် actual execution result မဟုတ်ပါ။\n\nအနှစ်ချုပ်\n\nMongoDB with React Applications: Security, performance, and recovery ပြီးဆုံးသောအခါ MongoDB query ရေးနိုင်ခြင်းသာမက schema၊ BSON၊ performance၊ security၊ consistency၊ availability၊ recovery နှင့် application integration ကိုပါ ရှင်းပြနိုင်ရမည်။\n\nOfficial references\n\nhttps://www.mongodb.com/docs/manual/\nhttps://www.mongodb.com/docs/mongodb-shell/\nhttps://www.mongodb.com/docs/drivers/\nhttps://www.mongodb.com/docs/drivers/node/current/\nhttps://www.mongodb.com/docs/languages/python/pymongo-driver/current/\nhttps://www.mongodb.com/docs/atlas/\nhttps://www.mongodb.com/docs/manual/security/\nhttps://www.mongodb.com/docs/manual/aggregation/",
+  "course_id": "b32920f2-bf00-4a7e-8582-9a470922ef7c",
+  "course_slug": "mongodb",
+  "description": "validation, indexes, permissions, monitoring, and recovery for mongodb with react applications",
+  "duration_minutes": 45,
+  "exercises": [
+    {
+      "id": "1e9146f8-7769-4d2b-91d2-eb6f6e517fc3-exercise-1",
+      "title": "MongoDB with React Applications: Security, performance, and recovery exercise 1",
+      "description": "Practice MongoDB with React Applications: Security, performance, and recovery in an isolated MongoDB lab.",
+      "title_mm": "MongoDB with React Applications: Security, performance, and recovery လေ့ကျင့်ခန်း 1",
+      "description_mm": "MongoDB with React Applications: Security, performance, and recovery ကို isolated MongoDB database သို့မဟုတ် deterministic sample data ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Sample documents၊ command/query၊ expected fields/count၊ index/permission၊ error path နှင့် cleanup evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct query/data model၊ output invariant၊ performance/security note၊ rollback သို့မဟုတ် restore plan ပါရမည်။",
+      "safety_notes_mm": "Production database၊ real credentials၊ public 27017၊ arbitrary client filter၊ destructive drop/restore၊ untrusted query/operator နှင့် sensitive change events မသုံးပါနှင့်။"
+    },
+    {
+      "id": "1e9146f8-7769-4d2b-91d2-eb6f6e517fc3-exercise-2",
+      "title": "MongoDB with React Applications: Security, performance, and recovery exercise 2",
+      "description": "Practice MongoDB with React Applications: Security, performance, and recovery in an isolated MongoDB lab.",
+      "title_mm": "MongoDB with React Applications: Security, performance, and recovery လေ့ကျင့်ခန်း 2",
+      "description_mm": "MongoDB with React Applications: Security, performance, and recovery ကို isolated MongoDB database သို့မဟုတ် deterministic sample data ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Sample documents၊ command/query၊ expected fields/count၊ index/permission၊ error path နှင့် cleanup evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct query/data model၊ output invariant၊ performance/security note၊ rollback သို့မဟုတ် restore plan ပါရမည်။",
+      "safety_notes_mm": "Production database၊ real credentials၊ public 27017၊ arbitrary client filter၊ destructive drop/restore၊ untrusted query/operator နှင့် sensitive change events မသုံးပါနှင့်။"
+    },
+    {
+      "id": "1e9146f8-7769-4d2b-91d2-eb6f6e517fc3-exercise-3",
+      "title": "MongoDB with React Applications: Security, performance, and recovery exercise 3",
+      "description": "Practice MongoDB with React Applications: Security, performance, and recovery in an isolated MongoDB lab.",
+      "title_mm": "MongoDB with React Applications: Security, performance, and recovery လေ့ကျင့်ခန်း 3",
+      "description_mm": "MongoDB with React Applications: Security, performance, and recovery ကို isolated MongoDB database သို့မဟုတ် deterministic sample data ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Sample documents၊ command/query၊ expected fields/count၊ index/permission၊ error path နှင့် cleanup evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct query/data model၊ output invariant၊ performance/security note၊ rollback သို့မဟုတ် restore plan ပါရမည်။",
+      "safety_notes_mm": "Production database၊ real credentials၊ public 27017၊ arbitrary client filter၊ destructive drop/restore၊ untrusted query/operator နှင့် sensitive change events မသုံးပါနှင့်။"
+    }
+  ],
+  "id": "1e9146f8-7769-4d2b-91d2-eb6f6e517fc3",
+  "module_id": "c07aff06-ee7e-43d9-bd0f-419861fe443c",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review document design, precise queries, security, performance, and recovery.",
+    "id": "efc608ca-571d-4b22-8536-539586cc8c2b",
+    "questions": [
+      {
+        "explanation": "Reliable MongoDB work makes data and operational boundaries visible.",
+        "id": "a3291f02-762d-433a-b87a-0d32913e8cd2",
+        "options": [
+          "Document contract, scope, BSON types, security, evidence, and recovery",
+          "Only the collection color",
+          "A credential in browser code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before applying security, performance, and recovery?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "What should be explicit before applying security, performance, and recovery? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Document contract, scope, BSON types, security, evidence, and recovery — မြန်မာလိုရွေးချယ်မှု",
+          "Only the collection color — မြန်မာလိုရွေးချယ်မှု",
+          "A credential in browser code — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Reliable MongoDB work makes data and operational boundaries visible. Data modeling၊ indexes၊ security၊ consistency နှင့် recovery ကိုပါ စဉ်းစားပါ။"
+      },
+      {
+        "explanation": "Validation, authorization, monitoring, backups, and recovery need separate evidence.",
+        "id": "a1f40023-0983-4b42-83a0-2c8ff4fe6193",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful MongoDB command proves that data integrity and security are fully handled.",
+        "question_type": "true_false",
+        "prompt_mm": "True or false: a successful MongoDB command proves that data integrity and security are fully handled. — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "True — မြန်မာလိုရွေးချယ်မှု",
+          "False — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Validation, authorization, monitoring, backups, and recovery need separate evidence. Data modeling၊ indexes၊ security၊ consistency နှင့် recovery ကိုပါ စဉ်းစားပါ။"
+      },
+      {
+        "explanation": "Scoped server-side query construction reduces abuse and data exposure.",
+        "id": "d511a329-3e08-4578-8942-68156d53ff71",
+        "options": [
+          "Allowlist fields/operators, validate input, and use server-side credentials",
+          "Accept every operator from the browser",
+          "Use empty filters for convenience"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a MongoDB API?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Which practice protects a MongoDB API? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Allowlist fields/operators, validate input, and use server-side credentials — မြန်မာလိုရွေးချယ်မှု",
+          "Accept every operator from the browser — မြန်မာလိုရွေးချယ်မှု",
+          "Use empty filters for convenience — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Scoped server-side query construction reduces abuse and data exposure. Data modeling၊ indexes၊ security၊ consistency နှင့် recovery ကိုပါ စဉ်းစားပါ။"
+      },
+      {
+        "explanation": "Indexes improve selected reads while adding write and storage cost.",
+        "id": "a19d5539-2bae-4f29-81cb-9623e69fef11",
+        "options": [
+          "After measuring an access pattern and checking its trade-offs",
+          "For every field automatically",
+          "Without checking writes or storage"
+        ],
+        "position": 4,
+        "prompt": "When should an index be added?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "When should an index be added? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "After measuring an access pattern and checking its trade-offs — မြန်မာလိုရွေးချယ်မှု",
+          "For every field automatically — မြန်မာလိုရွေးချယ်မှု",
+          "Without checking writes or storage — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Indexes improve selected reads while adding write and storage cost. Data modeling၊ indexes၊ security၊ consistency နှင့် recovery ကိုပါ စဉ်းစားပါ။"
+      }
+    ],
+    "title": "MongoDB with React Applications: Security, performance, and recovery knowledge check",
+    "title_mm": "MongoDB with React Applications: Security, performance, and recovery knowledge check — မြန်မာလို",
+    "explanation_mm": "Query syntax၊ schema၊ indexes၊ security၊ consistency နှင့် recovery ကို ပြန်လည်စစ်ဆေးပါ။"
+  },
+  "slug": "29-mongodb-with-react-applications-security-performance-and-recovery",
+  "syntax_reference_ids": [],
+  "title": "MongoDB with React Applications: Security, performance, and recovery",
+  "translation": {
+    "english_available": true,
+    "english_length": 3803,
+    "myanmar_available": true,
+    "myanmar_length": 5829,
+    "myanmar_complete": true
+  },
+  "title_mm": "MongoDB with React Applications: Security, performance, and recovery — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "validation, indexes, permissions, monitoring, and recovery for mongodb with react applications — indexes၊ query plans၊ profiling နှင့် performance engineering ကို မြန်မာလို လေ့လာပါ။"
+}

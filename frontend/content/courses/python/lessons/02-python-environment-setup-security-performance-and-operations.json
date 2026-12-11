@@ -1,0 +1,160 @@
+{
+  "code_examples": [
+    {
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Result:\n    value: str\n\nprint(Result('safe Python example'))",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "main.py",
+      "id": "3234f281-d309-417b-acd0-266cee0e6672",
+      "language": "python",
+      "lesson_id": "a36be52e-52a0-4bbd-a086-c1900e175b44",
+      "position": 1,
+      "title": "Python Environment Setup: Security, performance, and operations — python example"
+    },
+    {
+      "code": "Verify inputs, return types, normal and error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python 3 example with synthetic data and placeholders; the Academy does not execute arbitrary code.",
+      "filename": "verification.txt",
+      "id": "f79749d5-94d1-4167-96bd-77d7cf2a493c",
+      "language": "text",
+      "lesson_id": "a36be52e-52a0-4bbd-a086-c1900e175b44",
+      "position": 2,
+      "title": "Python Environment Setup: Security, performance, and operations — text example"
+    }
+  ],
+  "content_en": "Introduction\nPython Environment Setup: Security, performance, and operations introduces safe inputs, resource use, observability, and deployment concerns for python environment setup through a deterministic Modern Python 3 example.\n\nLearning objectives\n- Explain safe inputs, resource use, observability, and deployment concerns for python environment setup in your own words.\n- Write readable Python and predict its behavior.\n- Validate inputs and identify the correct failure boundary.\n\nPrerequisites\nComplete the earlier Python lesson in Module 1.\n\nDetailed theory\nsafe inputs, resource use, observability, and deployment concerns for python environment setup requires explicit inputs, types, failure handling, tests, and safe resource boundaries. Use the standard library first, isolate dependencies, and keep secrets out of source code. Python's standard library provides strong building blocks, but production code still needs explicit validation, tests, dependency control, and secure handling of files, network data, and credentials.\n\nPython syntax\nfrom typing import TypeVar\nT = TypeVar('T')\n\nCode example\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass Result:\n    value: str\n\nprint(Result('validated Python result'))\n```\n\nExpected output\nRun the example locally with Python 3. The example is deterministic where it prints output; filesystem, network, and browser examples require the matching local environment and should be reviewed before execution.\n\nLine-by-line explanation\nThe imports provide only the APIs used by the example. The declarations establish input or state, the central expression performs one focused operation, and the final statement exposes a result. Read the traceback from the exception type to the source line when behavior differs.\n\nCommon mistakes\n- Mixing tabs and spaces or using a variable before assigning it.\n- Mutating shared data unexpectedly or assuming input has the correct type.\n- Catching every exception and hiding the real failure.\n- Opening files, building SQL, or calling APIs without safe boundaries.\n\nBest practices\nUse four-space indentation, type hints where helpful, context managers for resources, parameterized SQL, explicit exception handling, environment-based configuration, tests, and small functions. Never put private credentials in source code.\n\nPractice exercises\n- Easy: reproduce the example and change one input.\n- Medium: validate a bad input and return a useful error.\n- Challenge: refactor the behavior into a tested function with a type hint.\nHints: identify inputs, transformations, outputs, and failure cases first.\nGuided solution: implement the smallest valid function, test the normal path, test an invalid path, then connect it to files or services.\n\nSummary\nYou can now explain safe inputs, resource use, observability, and deployment concerns for python environment setup, write modern Python, predict output, and choose safer boundaries for real programs.\n\nNext lesson\nContinue to the next Python lesson.\n\nMyanmar explanation\nPython feature ကို validation၊ testing၊ security နှင့် maintainability အမြင်ဖြင့် လေ့လာပါမည်။\n",
+  "content_file": "lessons/02-python-environment-setup-security-performance-and-operations.json",
+  "content_mm": "Python Environment Setup: Security, performance, and operations ကို secure Python၊ testing၊ observability၊ performance နှင့် deployment အဖြစ် လေ့လာပါမည်။\n\nVersion နှင့် ရည်ရွယ်ချက်\nPython 3.14 primary baseline ဖြစ်ပြီး supported Python 3.x versions ကို compatibility context အဖြစ် စစ်ပါ။ Python keyword၊ built-in name၊ package name၊ file path နှင့် source code ကို မဘာသာပြန်ပါနှင့်။ ဒီ lesson ပြီးလျှင် type၊ exception၊ test၊ security နှင့် performance ကို ရှင်းပြနိုင်ရမည်။\n\nသီအိုရီ\nSource code → interpreter/bytecode → runtime object model → standard library/external dependency → output ဟု ခွဲခြားပါ။ Virtual environment၊ dependency lock၊ input validation၊ resource cleanup နှင့် deterministic tests ကို သုံးပါ။\n\nSyntax/code example\ndef greet(name: str) -> str:\n    return f\"Hello, {name}\"\n\nprint(greet(\"Ada\"))\nParameters၊ return value၊ exceptions၊ required package/import နှင့် Python version ကို official docs ဖြင့် စစ်ပါ။ Runnable example၊ illustrative snippet နှင့် external-service example ကို သီးခြား label လုပ်ပါ။\n\nExpected output နှင့် verification\nStandalone example ကို isolated local environment ရှိမှသာ execute လုပ်ပြီး output ကို မှတ်တမ်းတင်ပါ။ Network၊ database၊ file write သို့မဟုတ် subprocess example ကို safe fixture နှင့် temp directory သုံးပါ။ Academy page သည် Python runtime သို့မဟုတ် code execution service မလိုဘဲ load ရမည်။\n\nSecurity\nSecrets ကို environment variables သို့မဟုတ် secret manager မှသာ ဖတ်ပါ။ User input ကို validate လုပ်ပြီး pickle၊ eval၊ exec၊ unsafe YAML၊ shell concatenation နှင့် path traversal ကို ရှောင်ပါ။ Password ကို plain text မသိမ်းပါနှင့်။ FastAPI တွင် authz၊ request limits၊ CORS၊ TLS၊ rate limiting နှင့် safe error response သုံးပါ။\n\nPerformance\nAlgorithm complexity၊ memory၊ iterator/generator၊ async I/O၊ thread/process trade-off၊ connection pool နှင့် measured benchmark ကို ခွဲခြားပြောပါ။ Async သည် CPU-heavy work ကို အလိုအလျောက် non-blocking မလုပ်ပါ။ Fabricated benchmark မရေးပါနှင့်။\n\nလေ့ကျင့်ခန်းနှင့် homework\n1. Valid၊ invalid၊ empty နှင့် exception input အတွက် tests ရေးပါ။\n2. Type annotation၊ error handling၊ logging နှင့် cleanup ထည့်ပါ။\n3. External dependency လိုအပ်မှု၊ expected output၊ security limitation နှင့် deployment note ရေးပါ။\nHomework အနေဖြင့် project structure၊ virtual environment၊ dependency command၊ test case နှင့် Burmese summary တင်ပြပါ။\nCommon errors များမှာ mutable default၊ missing await၊ swallowed exception၊ path encoding၊ leaked file/socket၊ unsafe deserialization၊ hard-coded secret နှင့် unbounded concurrency ဖြစ်သည်။\n\nအနှစ်ချုပ်\nPython Environment Setup: Security, performance, and operations ကို Python 3.14 application အဖြစ် typed၊ testable၊ secure၊ maintainable နှင့် production-aware နည်းလမ်းဖြင့် တည်ဆောက်နိုင်ပါပြီ။",
+  "course_id": "53caa9ca-7dbb-41b0-baeb-0741012cd77a",
+  "course_slug": "python",
+  "description": "safe inputs, resource use, observability, and deployment concerns for python environment setup",
+  "duration_minutes": 30,
+  "exercises": [
+    {
+      "id": "a36be52e-52a0-4bbd-a086-c1900e175b44-exercise-1",
+      "title": "Python Environment Setup: Security, performance, and operations Python exercise 1",
+      "title_mm": "Python Environment Setup: Security, performance, and operations Python လေ့ကျင့်ခန်း 1",
+      "instructions": "Implement and test exercise 1 for Python Environment Setup: Security, performance, and operations in an isolated virtual environment.",
+      "instructions_mm": "Isolated virtual environment ထဲတွင် Python Environment Setup: Security, performance, and operations လေ့ကျင့်ခန်း 1 ကို implement လုပ်ပြီး type၊ error handling၊ security နှင့် tests ရေးပါ။",
+      "expected_result": "Typed, testable behavior with no real credential or unsafe external side effect.",
+      "expected_result_mm": "Typed၊ testable behavior ဖြစ်ပြီး real credential သို့မဟုတ် unsafe external side effect မပါရပါ။"
+    },
+    {
+      "id": "a36be52e-52a0-4bbd-a086-c1900e175b44-exercise-2",
+      "title": "Python Environment Setup: Security, performance, and operations Python exercise 2",
+      "title_mm": "Python Environment Setup: Security, performance, and operations Python လေ့ကျင့်ခန်း 2",
+      "instructions": "Implement and test exercise 2 for Python Environment Setup: Security, performance, and operations in an isolated virtual environment.",
+      "instructions_mm": "Isolated virtual environment ထဲတွင် Python Environment Setup: Security, performance, and operations လေ့ကျင့်ခန်း 2 ကို implement လုပ်ပြီး type၊ error handling၊ security နှင့် tests ရေးပါ။",
+      "expected_result": "Typed, testable behavior with no real credential or unsafe external side effect.",
+      "expected_result_mm": "Typed၊ testable behavior ဖြစ်ပြီး real credential သို့မဟုတ် unsafe external side effect မပါရပါ။"
+    },
+    {
+      "id": "a36be52e-52a0-4bbd-a086-c1900e175b44-exercise-3",
+      "title": "Python Environment Setup: Security, performance, and operations Python exercise 3",
+      "title_mm": "Python Environment Setup: Security, performance, and operations Python လေ့ကျင့်ခန်း 3",
+      "instructions": "Implement and test exercise 3 for Python Environment Setup: Security, performance, and operations in an isolated virtual environment.",
+      "instructions_mm": "Isolated virtual environment ထဲတွင် Python Environment Setup: Security, performance, and operations လေ့ကျင့်ခန်း 3 ကို implement လုပ်ပြီး type၊ error handling၊ security နှင့် tests ရေးပါ။",
+      "expected_result": "Typed, testable behavior with no real credential or unsafe external side effect.",
+      "expected_result_mm": "Typed၊ testable behavior ဖြစ်ပြီး real credential သို့မဟုတ် unsafe external side effect မပါရပါ။"
+    }
+  ],
+  "id": "a36be52e-52a0-4bbd-a086-c1900e175b44",
+  "module_id": "bd26e5e9-84d8-4de2-a41f-ad721ae53e7a",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Connect Python behavior to types, exceptions, resource lifecycle, security and tests.",
+    "id": "dd294b51-6ea3-49e2-b2b8-81400d30130a",
+    "questions": [
+      {
+        "explanation": "Clear boundaries and validation make Python programs easier to test and maintain.",
+        "id": "2e284591-d9cd-45ba-bdc8-a4cd45b9c4bc",
+        "options": [
+          "Use explicit validation and readable Python",
+          "Catch every error silently",
+          "Put secrets in source code"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports Python Environment Setup?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Python Environment Setup: Security, performance, and operations အတွက် မှန်ကန်ပြီး safe ဖြစ်သော Python practice က ဘာလဲ?",
+        "options_mm": [
+          "Type hints၊ validation၊ context manager နှင့် tests သုံးခြင်း",
+          "Secret ကို source code ထဲ hard-code လုပ်ခြင်း",
+          "User input ကို validate မလုပ်ဘဲ eval လုပ်ခြင်း"
+        ],
+        "explanation_mm": "Python code တွင် type၊ input၊ exception နှင့် resource cleanup ကို စစ်ရမည်။"
+      },
+      {
+        "explanation": "Indentation defines blocks in Python.",
+        "id": "e79d44c4-0e60-4771-8ef8-d177e78e37e2",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: indentation is part of Python syntax.",
+        "question_type": "true_false",
+        "prompt_mm": "Python Environment Setup: Security, performance, and operations အတွက် မှန်ကန်ပြီး safe ဖြစ်သော Python practice က ဘာလဲ?",
+        "options_mm": [
+          "Type hints၊ validation၊ context manager နှင့် tests သုံးခြင်း",
+          "Secret ကို source code ထဲ hard-code လုပ်ခြင်း",
+          "User input ကို validate မလုပ်ဘဲ eval လုပ်ခြင်း"
+        ],
+        "explanation_mm": "Untrusted input နှင့် secret ကို safe boundary ဖြင့် handle လုပ်ရမည်။"
+      },
+      {
+        "explanation": "Parameterized queries keep values separate from SQL instructions.",
+        "id": "b525e4b7-94da-48a0-b7d9-e396b50c78e1",
+        "options": [
+          "Use parameterized queries",
+          "Build SQL with string concatenation",
+          "Trust every input"
+        ],
+        "position": 3,
+        "prompt": "Which pattern is recommended for database values?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Python Environment Setup: Security, performance, and operations အတွက် မှန်ကန်ပြီး safe ဖြစ်သော Python practice က ဘာလဲ?",
+        "options_mm": [
+          "Type hints၊ validation၊ context manager နှင့် tests သုံးခြင်း",
+          "Secret ကို source code ထဲ hard-code လုပ်ခြင်း",
+          "User input ကို validate မလုပ်ဘဲ eval လုပ်ခြင်း"
+        ],
+        "explanation_mm": "Untrusted input နှင့် secret ကို safe boundary ဖြင့် handle လုပ်ရမည်။"
+      }
+    ],
+    "title": "Python Environment Setup: Security, performance, and operations knowledge check",
+    "explanation_mm": "Python behavior ကို types၊ exceptions၊ resource lifecycle၊ security နှင့် tests နှင့် ချိတ်ဆက်ပါ။"
+  },
+  "slug": "02-python-environment-setup-security-performance-and-operations",
+  "syntax_reference_ids": [
+    "syntax-python-1",
+    "syntax-python-2",
+    "syntax-python-3",
+    "syntax-python-4",
+    "syntax-python-5"
+  ],
+  "title": "Python Environment Setup: Security, performance, and operations",
+  "translation": {
+    "english_available": true,
+    "english_length": 3119,
+    "myanmar_available": true,
+    "myanmar_length": 2714,
+    "myanmar_complete": true,
+    "translation_method": "authored-burmese-python-technical-explanation"
+  },
+  "title_mm": "Python Environment Setup: Security, performance, and operations — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "secure Python၊ testing၊ observability၊ performance နှင့် deployment နှင့် ဆက်စပ်သော Python Environment Setup: Security, performance, and operations ကို Python 3.14 အဖြစ် လက်တွေ့ရှင်းပြထားသည်။",
+  "python_version": "Python 3.14 primary; supported Python 3.x compatibility declared per example",
+  "prerequisites_mm": "Python၊ programming၊ command line နှင့် အရင် module ၏ အခြေခံများကို လေ့လာထားပါ။",
+  "official_references": [
+    "https://docs.python.org/3/",
+    "https://docs.python.org/3/tutorial/",
+    "https://docs.python.org/3/library/",
+    "https://docs.python.org/3/library/typing.html",
+    "https://docs.python.org/3/library/asyncio.html",
+    "https://docs.python.org/3/library/secrets.html",
+    "https://fastapi.tiangolo.com/",
+    "https://docs.pytest.org/",
+    "https://docs.docker.com/"
+  ]
+}

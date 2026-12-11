@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const root = path.join(repo, "apps/platform/content/courses/owasp-top-10");
+const root = path.join(repo, "frontend/content/courses/owasp-top-10");
 const docs = path.join(repo, "docs/owasp-2025-burmese");
 const reports = path.join(repo, "reports/owasp-2025-burmese");
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));

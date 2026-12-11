@@ -1,0 +1,146 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nstatic int add(int left, int right) {\n    return left + right;\n}\n\nint main(void) {\n    int total = add(4, 5);\n    printf(\"total=%d\\n\", total);\n    return 0;\n}",
+      "description": "Expected output:\ntotal=9\n\nLine-by-line explanation:\nSet a breakpoint in main, step over the call to add, or step into add to inspect its parameters. After the return, inspect total before printf displays it.",
+      "filename": "main.c",
+      "id": "a6ee9a12-96d9-4ba3-bac0-9a22f6865030",
+      "language": "c",
+      "lesson_id": "2e192c77-adb2-4688-a8df-3c1702652ab1",
+      "position": 1,
+      "title": "Debugging C Programs — complete example",
+      "title_mm": "C Program ကို Debug လုပ်ခြင်း — code ဥပမာ 1",
+      "description_mm": "ဤ code သည် C Program ကို Debug လုပ်ခြင်း ၏ အဓိက rule ကို ပြသည်။ header၊ variable၊ control flow နှင့် expected output ကို line-by-line စစ်ဆေးပါ။"
+    }
+  ],
+  "content_en": "Introduction\nDebugging is a disciplined process of finding why observed behavior differs from the intended behavior. Compile with debug symbols using `-g`, set a breakpoint at a useful line, step over a statement without entering called functions, step into a function when its internals matter, inspect variables, and read the call stack to see how execution arrived there. GDB and the VS Code debugger provide these operations. A debugger does not replace tests: reproduce the issue, form a hypothesis, inspect evidence, make a small fix, and rerun the test.\n\nLearning objectives\n- Explain the role of the tools used to develop C programs.\n- Follow the setup and verification steps for the relevant operating system.\n- Compile, run, diagnose, and debug a small portable C program.\n\nPrerequisites\nComplete Module 1 and have access to a supported computer account where you can create a project folder. No administrator access is required for the source-code exercises.\n\nTechnical definitions\nA source file is human-readable C text. A compiler translates it. A linker combines object code and libraries. PATH is the list of directories a shell searches for commands. A debugger is a tool that pauses execution and exposes program state.\n\nStep-by-step setup\nCompile with `gcc -std=c11 -Wall -Wextra -Wpedantic -g debug.c -o debug`. In GDB, start with `gdb ./debug`, set a breakpoint with `break main`, run with `run`, step with `next`, inspect with `print total`, and leave with `quit`. In VS Code, create a launch configuration through the C/C++ extension and select the executable produced by the task. Never hardcode a path that only exists on one computer.\n\nPortable VS Code workspace examples\nThese are valid JSON examples. They use the compiler name available on the current machine and workspace variables instead of a personal absolute path. On Windows, select the matching executable name in the debugger configuration.\n\n```json\n{\n  \"version\": \"2.0.0\",\n  \"tasks\": [\n    {\n      \"label\": \"build current C file\",\n      \"type\": \"shell\",\n      \"command\": \"gcc\",\n      \"args\": [\"-std=c11\", \"-Wall\", \"-Wextra\", \"-Wpedantic\", \"${file}\", \"-o\", \"${fileDirname}/${fileBasenameNoExtension}\"],\n      \"group\": {\"kind\": \"build\", \"isDefault\": true},\n      \"problemMatcher\": [\"$gcc\"]\n    }\n  ]\n}\n```\n\n```json\n{\n  \"version\": \"0.2.0\",\n  \"configurations\": [\n    {\n      \"name\": \"Debug current C program\",\n      \"type\": \"cppdbg\",\n      \"request\": \"launch\",\n      \"program\": \"${fileDirname}/${fileBasenameNoExtension}\",\n      \"cwd\": \"${fileDirname}\",\n      \"stopAtEntry\": false,\n      \"MIMode\": \"gdb\",\n      \"externalConsole\": false\n    }\n  ]\n}\n```\n\nComplete C example\n```c\n#include <stdio.h>\n\nstatic int add(int left, int right) {\n    return left + right;\n}\n\nint main(void) {\n    int total = add(4, 5);\n    printf(\"total=%d\\n\", total);\n    return 0;\n}\n```\n\nExpected output\n```text\ntotal=9\n```\n\nLine-by-line explanation\nSet a breakpoint in main, step over the call to add, or step into add to inspect its parameters. After the return, inspect total before printf displays it. The example stays portable C11 so you can compare toolchains across Windows, macOS, and Linux.\n\nTroubleshooting\nIf a breakpoint is not hit, check that the executable was rebuilt with -g and that the source matches the executable. If a variable is optimized away, use a debug build and inspect it while it is in scope. If the program crashes, capture the call stack and reproduce with the smallest input that still fails.\n\nCommon beginner mistakes\n- Running a compiler command from a different directory than the source file.\n- Copying an operating-system command into another operating system without adapting it.\n- Ignoring the first compiler diagnostic or hiding warnings instead of fixing the cause.\n- Using a hardcoded path from someone else's computer.\n\nExercises\n1. Build with -g, use GDB or VS Code to stop at main, inspect total after add returns, step through printf, and record the call stack while paused.\n2. Repeat the verification command and write down the exact version reported by your toolchain.\n3. Change one safe line in the C example, predict the output, then rebuild with -std=c11 -Wall -Wextra -Wpedantic.\n\nMyanmar explanation\nDebugging သည် မျှော်မှန်းရလဒ်နှင့် အမှန်တကယ်ရလဒ် မတူသောအကြောင်းရင်းကို အထောက်အထားဖြင့် ရှာဖွေခြင်း ဖြစ်သည်။ `-g` ဖြင့် debug symbols ထည့်ပြီး breakpoint၊ step over၊ step into၊ variable inspection နှင့် call stack ကို အသုံးပြုပါ။ Debugger သည် test များကို အစားထိုးမည့်အရာ မဟုတ်ပါ။\n\nSummary\nYou practiced debugging c programs and can verify the toolchain, interpret its output, and choose a safe next troubleshooting step.\n",
+  "content_file": "lessons/02-debugging-c-programs.json",
+  "content_mm": "မိတ်ဆက်\n\nC Program ကို Debug လုပ်ခြင်း ကို လေ့လာရာတွင် C ၏ keyword၊ function name၊ operator နှင့် source code syntax များကို မပြောင်းလဲဘဲ အဓိပ္ပာယ်နှင့် အသုံးချရမည့်အခြေအနေကို နားလည်ရမည်။ C Program ကို Debug လုပ်ခြင်း တွင် source code သည် preprocessing၊ compilation၊ assembly နှင့် linking အဆင့်များဖြင့် executable ဖြစ်လာပုံကို လေ့လာသည်။ compiler diagnostic ကို အချက်အလက်အဖြစ် ဖတ်ပြီး warning ကို ဖုံးကွယ်မည့်အစား အရင်းခံအကြောင်းကို ပြင်ရမည်။ ပြန်လည်စမ်းသပ်နိုင်ရန် command၊ compiler version နှင့် input ကို မှတ်တမ်းတင်ပါ။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- C Program ကို Debug လုပ်ခြင်း ၏ အဓိကသဘောတရားကို မြန်မာလို ရှင်းပြနိုင်ရန်။\n- Input၊ processing နှင့် output ဆက်နွယ်မှုကို code ဖြင့် ခွဲခြမ်းနိုင်ရန်။\n- C11 compiler ၏ diagnostic နှင့် expected behavior ကို evidence အဖြစ် အသုံးပြုနိုင်ရန်။\n\nကြိုတင်လိုအပ်ချက်များ\n\nC source file ကို ဖတ်နိုင်ခြင်း၊ terminal command အခြေခံသုံးနိုင်ခြင်းနှင့် int၊ char၊ function တို့၏ အခြေခံအဓိပ္ပာယ်ကို သိရှိထားခြင်း လိုအပ်သည်။ မသိသေးပါက ယခင်အခန်းမှ သက်ဆိုင်ရာ lesson ကို အရင်ဖတ်ပါ။\n\nအသေးစိတ်သီအိုရီနှင့် လက်တွေ့အခြေအနေ\n\nC Program ကို Debug လုပ်ခြင်း တွင် source code သည် preprocessing၊ compilation၊ assembly နှင့် linking အဆင့်များဖြင့် executable ဖြစ်လာပုံကို လေ့လာသည်။ compiler diagnostic ကို အချက်အလက်အဖြစ် ဖတ်ပြီး warning ကို ဖုံးကွယ်မည့်အစား အရင်းခံအကြောင်းကို ပြင်ရမည်။ ပြန်လည်စမ်းသပ်နိုင်ရန် command၊ compiler version နှင့် input ကို မှတ်တမ်းတင်ပါ။\n\nSyntax နှင့် အသုံးပြုပုံ\n\nC Program ကို Debug လုပ်ခြင်း ကို code ထဲတွင် အသုံးပြုရာ၌ declaration၊ input၊ transformation နှင့် output အဆင့်များကို သီးခြားစဉ်းစားပါ။ header လိုအပ်ပါက ထည့်ပါ။ return value ရှိသော function ကို အသုံးပြုလျှင် type ကို ကိုက်ညီစွာ သတ်မှတ်ပြီး error path ကိုလည်း စီမံပါ။\n\nပြီးပြည့်စုံသော C နမူနာ\n\n```c\n#include <stdio.h>\n\nstatic int add(int left, int right) {\n    return left + right;\n}\n\nint main(void) {\n    int total = add(4, 5);\n    printf(\"total=%d\\n\", total);\n    return 0;\n}\n```\n\nမျှော်မှန်းရလဒ်\n\nဤ code ကို သင်အသုံးပြုသော C11 toolchain ဖြင့် compile/run လုပ်လျှင် Expected output:\ntotal=9\n\nLine-by-line explanation:\nSet a breakpoint in main, step over the call to add, or step into add to inspect its parameters. After the return, inspect total before printf displays it. ကို အခြေခံသော result ရမည်။ Static content မှာ run ပြီးကြောင်း မဆိုလိုပါ။ ကိုယ်တိုင် compiler version နှင့် command ကို မှတ်တမ်းတင်ပါ။\n\nလိုင်းလိုက် ရှင်းလင်းချက်\n\nheader သည် library declaration များကို compiler သိစေသည်။ main() သည် program entry point ဖြစ်သည်။ variable များသည် input သို့မဟုတ် အလယ်အလတ် data ကို သိမ်းပြီး statement တစ်ခုချင်းစီက C Program ကို Debug လုပ်ခြင်း ၏ rule ကို အကောင်အထည်ဖော်သည်။ output ကို expected result နှင့် နှိုင်းယှဉ်ပြီး return value နှင့် resource cleanup ကို စစ်ဆေးပါ။\n\nအဖြစ်များသော အမှားများ\n\n- C keyword နှင့် identifier ကို ရောထွေးခြင်း။\n- type၊ format specifier သို့မဟုတ် array boundary မကိုက်ခြင်း။\n- input/error path ကို မစစ်ခြင်း။\n- warning ကို ဖုံးကွယ်ပြီး output တစ်ခုတည်းကို မှန်ကန်သည်ဟု ယူဆခြင်း။\n- pointer၊ file သို့မဟုတ် allocated memory ကို cleanup မလုပ်ခြင်း။\n\nအကောင်းဆုံး လုပ်ထုံးလုပ်နည်းများ\n\nသေးငယ်သော code ဖြင့် စတင်ပါ။ -std=c11 -Wall -Wextra -Wpedantic ဖြင့် compile လုပ်ပါ။ input၊ expected output၊ compiler version နှင့် actual result ကို မှတ်တမ်းတင်ပါ။ ပြောင်းလဲမှုတစ်ခုစီပြီးတိုင်း test case တစ်ခုနှင့် ပြန်စစ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းများ\n\n1. C Program ကို Debug လုပ်ခြင်း ကို အသုံးပြုထားသော code ထဲမှ variable နှင့် control flow ကို line-by-line ရှင်းပြပါ။\n2. input သို့မဟုတ် value တစ်ခုကို ပြောင်းပြီး output ကို အရင်ခန့်မှန်းပါ။\n3. boundary input နှင့် invalid input တစ်ခုစီအတွက် test case ရေးပါ။\n4. compiler warning ထွက်လျှင် အကြောင်းရင်းကို ပြင်ပြီး မူရင်းနှင့် ပြင်ပြီးရလဒ်ကို နှိုင်းယှဉ်ပါ။\n\nQuiz ပြန်လည်သုံးသပ်ရန်\n\nC Program ကို Debug လုပ်ခြင်း ၏ definition၊ syntax၊ input/output၊ error case နှင့် best practice ကို ကိုယ်ပိုင်စကားဖြင့် ပြန်ရှင်းပြပါ။ အဖြေကို မှတ်သားပြီး code ကို မကြည့်ဘဲ နမူနာအသစ်တစ်ခု ရေးကြည့်ပါ။\n\nအနှစ်ချုပ်\n\nC Program ကို Debug လုပ်ခြင်း ၏ သဘောတရား၊ C11 syntax နှင့် လက်တွေ့စစ်ဆေးနည်းကို လေ့လာပြီးဖြစ်သည်။ နောက်သင်ခန်းစာသို့ မရွှေ့မီ code ကို ကိုယ်တိုင်ပြောင်း၊ compile၊ စစ်ဆေးပြီး result ကို မှတ်တမ်းတင်ပါ။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "Debugging is a disciplined process of finding why observed behavior differs from the intended behavior. Compile with debug symbols using `-g`, set a breakpoint at a useful line, step over a statement without entering called functions, step ",
+  "duration_minutes": 30,
+  "exercises": [
+    {
+      "id": "2e192c77-adb2-4688-a8df-3c1702652ab1-exercise-1",
+      "lesson_id": "2e192c77-adb2-4688-a8df-3c1702652ab1",
+      "slug": "02-debugging-c-programs-explain",
+      "title": "C Program ကို Debug လုပ်ခြင်း ကို ရှင်းပြပါ",
+      "title_mm": "C Program ကို Debug လုပ်ခြင်း ကို ရှင်းပြပါ",
+      "description_en": "Explain the rule used by Debugging C Programs and connect it to the supplied C example.",
+      "description_mm": "C Program ကို Debug လုပ်ခြင်း ၏ rule ကို C example နှင့် ချိတ်ဆက်၍ မြန်မာလို ရှင်းပြပါ။",
+      "difficulty": "beginner",
+      "language": "c",
+      "starter_code": "#include <stdio.h>\n\nstatic int add(int left, int right) {\n    return left + right;\n}\n\nint main(void) {\n    int total = add(4, 5);\n    printf(\"total=%d\\n\", total);\n    return 0;\n}",
+      "tests": []
+    },
+    {
+      "id": "2e192c77-adb2-4688-a8df-3c1702652ab1-exercise-2",
+      "lesson_id": "2e192c77-adb2-4688-a8df-3c1702652ab1",
+      "slug": "02-debugging-c-programs-variation",
+      "title": "Debugging C Programs variation",
+      "title_mm": "C Program ကို Debug လုပ်ခြင်း ကို ပြောင်းလဲစမ်းသပ်ခြင်း",
+      "description_en": "Change one input or boundary value, predict the result, and record the evidence.",
+      "description_mm": "input သို့မဟုတ် boundary value တစ်ခုကို ပြောင်းပြီး result ကို အရင်ခန့်မှန်းကာ compiler evidence နှင့် မှတ်တမ်းတင်ပါ။",
+      "difficulty": "intermediate",
+      "language": "c",
+      "starter_code": "#include <stdio.h>\n\nstatic int add(int left, int right) {\n    return left + right;\n}\n\nint main(void) {\n    int total = add(4, 5);\n    printf(\"total=%d\\n\", total);\n    return 0;\n}",
+      "tests": []
+    },
+    {
+      "id": "2e192c77-adb2-4688-a8df-3c1702652ab1-exercise-3",
+      "lesson_id": "2e192c77-adb2-4688-a8df-3c1702652ab1",
+      "slug": "02-debugging-c-programs-review",
+      "title": "Debugging C Programs review",
+      "title_mm": "C Program ကို Debug လုပ်ခြင်း စစ်ဆေးခြင်း",
+      "description_en": "Add a boundary test and explain one common mistake and its correction.",
+      "description_mm": "boundary test တစ်ခုထည့်ပြီး အဖြစ်များသောအမှားတစ်ခုနှင့် ပြင်ဆင်နည်းကို ရှင်းပြပါ။",
+      "difficulty": "advanced",
+      "language": "c",
+      "starter_code": "#include <stdio.h>\n\nstatic int add(int left, int right) {\n    return left + right;\n}\n\nint main(void) {\n    int total = add(4, 5);\n    printf(\"total=%d\\n\", total);\n    return 0;\n}",
+      "tests": []
+    }
+  ],
+  "id": "2e192c77-adb2-4688-a8df-3c1702652ab1",
+  "module_id": "d776a345-97fd-426b-a3f2-67edcb3b672e",
+  "order_index": 8,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the commands and diagnostics, then retry after completing the exercise.",
+    "id": "6e4bc522-1ec9-4e15-9d31-b8e47cfb56fd",
+    "questions": [
+      {
+        "explanation": "Debuggers use symbols to map machine instructions back to source information.",
+        "id": "01c0dc96-8c93-4fcb-9fa3-cb530b564a0c",
+        "options": [
+          "-g",
+          "-o",
+          "-std"
+        ],
+        "position": 1,
+        "prompt": "Which flag includes debug symbols?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "မေးခွန်း 1: C Program ကို Debug လုပ်ခြင်း ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဂ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
+      },
+      {
+        "explanation": "Step into is useful when inspecting the function's internal execution.",
+        "id": "0287f5c0-b6f2-4b4e-9b39-6a876c9085c5",
+        "options": [
+          "Enters a called function",
+          "Deletes a breakpoint",
+          "Reinstalls GCC"
+        ],
+        "position": 2,
+        "prompt": "What does step into do?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "မေးခွန်း 2: C Program ကို Debug လုပ်ခြင်း ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဂ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
+      },
+      {
+        "explanation": "Those artifacts help explain and reproduce the failure.",
+        "id": "2c1ac0d5-e644-4484-907f-7d0e475188fd",
+        "options": [
+          "A reproducible input and call stack",
+          "Only a screenshot of the desktop",
+          "The password"
+        ],
+        "position": 3,
+        "prompt": "What should be preserved after a crash?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "မေးခွန်း 3: C Program ကို Debug လုပ်ခြင်း ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဂ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
+      }
+    ],
+    "title": "Review quiz: Debugging C Programs",
+    "title_mm": "ပြန်လည်လေ့ကျင့်ရန် Quiz — C Program ကို Debug လုပ်ခြင်း",
+    "explanation_mm": "မေးခွန်းတိုင်းကို အရင်စဉ်းစားဖြေပြီး အဖြေရှင်းလင်းချက်နှင့် သင်ခန်းစာကို ပြန်လည်ဖတ်ပါ။"
+  },
+  "slug": "02-debugging-c-programs",
+  "syntax_reference_ids": [],
+  "title": "Debugging C Programs",
+  "translation": {
+    "english_available": true,
+    "english_length": 4633,
+    "myanmar_available": true,
+    "myanmar_length": 4091,
+    "myanmar_complete": true
+  },
+  "title_mm": "C Program ကို Debug လုပ်ခြင်း",
+  "description_mm": "ဤသင်ခန်းစာသည် C Program ကို Debug လုပ်ခြင်း ကို C11 အခြေအနေတွင် သင်ကြားပေးသည်။ C Program ကို Debug လုပ်ခြင်း တွင် source code သည် preprocessing၊ compilation၊ assembly နှင့် linking အဆင့်များဖြင့် executable ဖြစ်လာပုံကို လေ့လာသည်။ compiler diagnostic ကို အချက်အလက်အဖြစ် ဖတ်ပြီး warning ကို ဖုံးကွယ်မည့်အစား အရင်းခံအကြောင်းကို ပြင်ရမည်။ ပြန်လည်စမ်းသပ်နိုင်ရန် command၊ compiler version နှင့် input ကို မှတ်တမ်းတင်ပါ။"
+}

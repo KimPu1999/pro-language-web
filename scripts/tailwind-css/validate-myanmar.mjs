@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const root = path.join(repo, "apps/platform/content/courses/tailwind-css");
+const root = path.join(repo, "frontend/content/courses/tailwind-css");
 const read = f => JSON.parse(fs.readFileSync(f, "utf8")); const mm = v => /[က-႟]/.test(String(v ?? "")); const errors = []; const need = (ok, msg) => { if (!ok) errors.push(msg); };
 const course = read(path.join(root, "course.json")); const modules = read(path.join(root, "modules.json")); const examples = read(path.join(root, "examples/lesson-examples.json")); const projects = read(path.join(root, "examples/course-examples.json")); const syntax = read(path.join(root, "syntax/index.json")); const ids = new Set(); const lessons = [];
 need(mm(course.title_mm) && mm(course.description_mm) && Array.isArray(course.outcomes_mm), "course Myanmar metadata missing");

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 const repo = path.resolve(new URL(".", import.meta.url).pathname, "../..");
-const root = path.join(repo, "apps/platform/content/courses/react-native");
+const root = path.join(repo, "frontend/content/courses/react-native");
 const errors = []; const read = (file) => JSON.parse(fs.readFileSync(file, "utf8")); const mm = (v) => /[က-႟]/.test(String(v ?? "")); const need = (ok, message) => { if (!ok) errors.push(message); };
 const course = read(path.join(root, "course.json")); need(mm(course.title_mm) && mm(course.description_mm) && Array.isArray(course.outcomes_mm), "course Myanmar metadata missing");
 const modules = read(path.join(root, "modules.json")); const entries = []; const ids = new Set(); for (const module of modules.modules ?? []) { need(mm(module.title_mm) && mm(module.description_mm) && mm(module.learning_objectives_mm), `${module.id}: module Myanmar fields missing`); need(!ids.has(module.id), `${module.id}: duplicate module id`); ids.add(module.id); for (const entry of module.lessons ?? []) { need(!ids.has(entry.id), `${entry.id}: duplicate lesson id`); ids.add(entry.id); entries.push({ module, entry }); } }

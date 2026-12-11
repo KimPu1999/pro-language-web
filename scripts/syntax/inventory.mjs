@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = fileURLToPath(new URL("../../apps/platform/content/courses/", import.meta.url));
+const root = fileURLToPath(new URL("../../frontend/content/courses/", import.meta.url));
 const reportDir = fileURLToPath(new URL("../../reports/syntax/", import.meta.url));
 const catalog = JSON.parse(fs.readFileSync(path.join(root, "index.json"), "utf8"));
 const published = catalog.courses.filter(item => item.published);
@@ -26,7 +26,7 @@ const inventory = published.map(course => {
 });
 const result = {
   generated_at: new Date().toISOString(),
-  source: "apps/platform/content/courses/index.json and each published course syntax/index.json",
+  source: "frontend/content/courses/index.json and each published course syntax/index.json",
   policy: "Inventory reports the installed published records; it does not claim unlimited third-party ecosystem coverage.",
   courses: inventory,
   totals: {

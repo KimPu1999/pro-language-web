@@ -1,0 +1,144 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int age = 20;\n    int has_id = 1;\n    int allowed = age >= 18 && has_id != 0;\n    printf(\"allowed=%d\\n\", allowed);\n    return 0;\n}",
+      "description": "Expected output:\nallowed=1\n\nLine-by-line explanation:\nBoth conditions are true, so logical AND produces 1.",
+      "filename": "main.c",
+      "id": "d3976c4a-7983-4803-9b63-c9c9adba0e7f",
+      "language": "c",
+      "lesson_id": "c66a0ac5-0e4d-4dff-8848-39f997b56b99",
+      "position": 1,
+      "title": "Comparison and Logical Expressions — complete example",
+      "title_mm": "Comparison နှင့် Logical Expression များ — code ဥပမာ 1",
+      "description_mm": "ဤ code သည် Comparison နှင့် Logical Expression များ ၏ အဓိက rule ကို ပြသည်။ header၊ variable၊ control flow နှင့် expected output ကို line-by-line စစ်ဆေးပါ။"
+    }
+  ],
+  "content_en": "Introduction\nComparisons produce an int value of 1 for true or 0 for false. Combine conditions with &&, ||, and !. The operators short-circuit: && stops when the left side is false, while || stops when the left side is true. Use parentheses when they make a condition easier to audit.\n\nLearning objectives\n- Explain comparison and logical expressions using correct C terminology.\n- Read, modify, compile, and test a complete portable C11 program.\n- Predict output and identify a boundary or failure case.\n\nPrerequisites\nComplete the earlier lessons in Module 6 and use a compiler with -std=c11 -Wall -Wextra -Wpedantic.\n\nDetailed theory and syntax\nComparisons produce an int value of 1 for true or 0 for false. Combine conditions with &&, ||, and !. The operators short-circuit: && stops when the left side is false, while || stops when the left side is true. Use parentheses when they make a condition easier to audit.\n\nThe syntax in this lesson is shown by the complete program below. Prefer explicit names, checked return values, bounded storage, and one responsibility per function.\n\nComplete C example\n```c\n#include <stdio.h>\n\nint main(void) {\n    int age = 20;\n    int has_id = 1;\n    int allowed = age >= 18 && has_id != 0;\n    printf(\"allowed=%d\\n\", allowed);\n    return 0;\n}\n```\n\nExpected output\n```text\nallowed=1\n```\n\nLine-by-line explanation\nBoth conditions are true, so logical AND produces 1. The include lines declare the standard operations used by the example; main controls execution; each statement has a deliberate role; and return 0 reports success.\n\nCommon beginner mistakes\n- Ignoring compiler warnings or changing many lines before retesting.\n- Using an object outside its lifetime or outside an array's valid bounds.\n- Assuming input, allocation, or file operations cannot fail.\n- Copying an example without explaining its assumptions and expected output.\n\nPractice exercises\n1. Re-type and compile the example, then change one input or constant and predict the new output.\n2. Explain the boundary or failure case implied by comparison and logical expressions and write a test for it.\n3. Add one clear comment explaining why the program is safe and rerun the strict compiler command.\n\nMyanmar explanation\nComparison များသည် true အတွက် 1 နှင့် false အတွက် 0 ထုတ်ပေးသည်။ `&&`, `||`, `!` ဖြင့် condition များကို ပေါင်းစပ်နိုင်သည်။\n\nSummary\nYou practiced comparison and logical expressions with a complete C example, expected output, testing guidance, and a safety-focused explanation.\n\nNext lesson\nAssignment, Increment, and Conditional Expressions\n",
+  "content_file": "lessons/06-comparison-and-logical-expressions.json",
+  "content_mm": "မိတ်ဆက်\n\nComparison နှင့် Logical Expression များ ကို လေ့လာရာတွင် C ၏ keyword၊ function name၊ operator နှင့် source code syntax များကို မပြောင်းလဲဘဲ အဓိပ္ပာယ်နှင့် အသုံးချရမည့်အခြေအနေကို နားလည်ရမည်။ Comparison နှင့် Logical Expression များ တွင် operand များကို operator ဖြင့် ပေါင်းစပ်ပြီး value ထုတ်ယူပုံကို လေ့လာသည်။ integer division သည် fractional part ကို ဖြတ်နိုင်ပြီး precedence နှင့် associativity မရှင်းလင်းလျှင် parentheses ထည့်သင့်သည်။ increment နှင့် assignment တွင် side effect များကို expression တစ်ကြောင်းထဲ မရောနှောသင့်ပါ။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- Comparison နှင့် Logical Expression များ ၏ အဓိကသဘောတရားကို မြန်မာလို ရှင်းပြနိုင်ရန်။\n- Input၊ processing နှင့် output ဆက်နွယ်မှုကို code ဖြင့် ခွဲခြမ်းနိုင်ရန်။\n- C11 compiler ၏ diagnostic နှင့် expected behavior ကို evidence အဖြစ် အသုံးပြုနိုင်ရန်။\n\nကြိုတင်လိုအပ်ချက်များ\n\nC source file ကို ဖတ်နိုင်ခြင်း၊ terminal command အခြေခံသုံးနိုင်ခြင်းနှင့် int၊ char၊ function တို့၏ အခြေခံအဓိပ္ပာယ်ကို သိရှိထားခြင်း လိုအပ်သည်။ မသိသေးပါက ယခင်အခန်းမှ သက်ဆိုင်ရာ lesson ကို အရင်ဖတ်ပါ။\n\nအသေးစိတ်သီအိုရီနှင့် လက်တွေ့အခြေအနေ\n\nComparison နှင့် Logical Expression များ တွင် operand များကို operator ဖြင့် ပေါင်းစပ်ပြီး value ထုတ်ယူပုံကို လေ့လာသည်။ integer division သည် fractional part ကို ဖြတ်နိုင်ပြီး precedence နှင့် associativity မရှင်းလင်းလျှင် parentheses ထည့်သင့်သည်။ increment နှင့် assignment တွင် side effect များကို expression တစ်ကြောင်းထဲ မရောနှောသင့်ပါ။\n\nSyntax နှင့် အသုံးပြုပုံ\n\nComparison နှင့် Logical Expression များ ကို code ထဲတွင် အသုံးပြုရာ၌ declaration၊ input၊ transformation နှင့် output အဆင့်များကို သီးခြားစဉ်းစားပါ။ header လိုအပ်ပါက ထည့်ပါ။ return value ရှိသော function ကို အသုံးပြုလျှင် type ကို ကိုက်ညီစွာ သတ်မှတ်ပြီး error path ကိုလည်း စီမံပါ။\n\nပြီးပြည့်စုံသော C နမူနာ\n\n```c\n#include <stdio.h>\n\nint main(void) {\n    int age = 20;\n    int has_id = 1;\n    int allowed = age >= 18 && has_id != 0;\n    printf(\"allowed=%d\\n\", allowed);\n    return 0;\n}\n```\n\nမျှော်မှန်းရလဒ်\n\nဤ code ကို သင်အသုံးပြုသော C11 toolchain ဖြင့် compile/run လုပ်လျှင် Expected output:\nallowed=1\n\nLine-by-line explanation:\nBoth conditions are true, so logical AND produces 1. ကို အခြေခံသော result ရမည်။ Static content မှာ run ပြီးကြောင်း မဆိုလိုပါ။ ကိုယ်တိုင် compiler version နှင့် command ကို မှတ်တမ်းတင်ပါ။\n\nလိုင်းလိုက် ရှင်းလင်းချက်\n\nheader သည် library declaration များကို compiler သိစေသည်။ main() သည် program entry point ဖြစ်သည်။ variable များသည် input သို့မဟုတ် အလယ်အလတ် data ကို သိမ်းပြီး statement တစ်ခုချင်းစီက Comparison နှင့် Logical Expression များ ၏ rule ကို အကောင်အထည်ဖော်သည်။ output ကို expected result နှင့် နှိုင်းယှဉ်ပြီး return value နှင့် resource cleanup ကို စစ်ဆေးပါ။\n\nအဖြစ်များသော အမှားများ\n\n- C keyword နှင့် identifier ကို ရောထွေးခြင်း။\n- type၊ format specifier သို့မဟုတ် array boundary မကိုက်ခြင်း။\n- input/error path ကို မစစ်ခြင်း။\n- warning ကို ဖုံးကွယ်ပြီး output တစ်ခုတည်းကို မှန်ကန်သည်ဟု ယူဆခြင်း။\n- pointer၊ file သို့မဟုတ် allocated memory ကို cleanup မလုပ်ခြင်း။\n\nအကောင်းဆုံး လုပ်ထုံးလုပ်နည်းများ\n\nသေးငယ်သော code ဖြင့် စတင်ပါ။ -std=c11 -Wall -Wextra -Wpedantic ဖြင့် compile လုပ်ပါ။ input၊ expected output၊ compiler version နှင့် actual result ကို မှတ်တမ်းတင်ပါ။ ပြောင်းလဲမှုတစ်ခုစီပြီးတိုင်း test case တစ်ခုနှင့် ပြန်စစ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းများ\n\n1. Comparison နှင့် Logical Expression များ ကို အသုံးပြုထားသော code ထဲမှ variable နှင့် control flow ကို line-by-line ရှင်းပြပါ။\n2. input သို့မဟုတ် value တစ်ခုကို ပြောင်းပြီး output ကို အရင်ခန့်မှန်းပါ။\n3. boundary input နှင့် invalid input တစ်ခုစီအတွက် test case ရေးပါ။\n4. compiler warning ထွက်လျှင် အကြောင်းရင်းကို ပြင်ပြီး မူရင်းနှင့် ပြင်ပြီးရလဒ်ကို နှိုင်းယှဉ်ပါ။\n\nQuiz ပြန်လည်သုံးသပ်ရန်\n\nComparison နှင့် Logical Expression များ ၏ definition၊ syntax၊ input/output၊ error case နှင့် best practice ကို ကိုယ်ပိုင်စကားဖြင့် ပြန်ရှင်းပြပါ။ အဖြေကို မှတ်သားပြီး code ကို မကြည့်ဘဲ နမူနာအသစ်တစ်ခု ရေးကြည့်ပါ။\n\nအနှစ်ချုပ်\n\nComparison နှင့် Logical Expression များ ၏ သဘောတရား၊ C11 syntax နှင့် လက်တွေ့စစ်ဆေးနည်းကို လေ့လာပြီးဖြစ်သည်။ နောက်သင်ခန်းစာသို့ မရွှေ့မီ code ကို ကိုယ်တိုင်ပြောင်း၊ compile၊ စစ်ဆေးပြီး result ကို မှတ်တမ်းတင်ပါ။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "Comparisons produce an int value of 1 for true or 0 for false. Combine conditions with &&, ||, and !. The operators short-circuit: && stops when the left side is false, while || stops when the left side is true. Use parentheses when they ma",
+  "duration_minutes": 30,
+  "exercises": [
+    {
+      "id": "c66a0ac5-0e4d-4dff-8848-39f997b56b99-exercise-1",
+      "lesson_id": "c66a0ac5-0e4d-4dff-8848-39f997b56b99",
+      "slug": "06-comparison-and-logical-expressions-explain",
+      "title": "Comparison နှင့် Logical Expression များ ကို ရှင်းပြပါ",
+      "title_mm": "Comparison နှင့် Logical Expression များ ကို ရှင်းပြပါ",
+      "description_en": "Explain the rule used by Comparison and Logical Expressions and connect it to the supplied C example.",
+      "description_mm": "Comparison နှင့် Logical Expression များ ၏ rule ကို C example နှင့် ချိတ်ဆက်၍ မြန်မာလို ရှင်းပြပါ။",
+      "difficulty": "beginner",
+      "language": "c",
+      "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int age = 20;\n    int has_id = 1;\n    int allowed = age >= 18 && has_id != 0;\n    printf(\"allowed=%d\\n\", allowed);\n    return 0;\n}",
+      "tests": []
+    },
+    {
+      "id": "c66a0ac5-0e4d-4dff-8848-39f997b56b99-exercise-2",
+      "lesson_id": "c66a0ac5-0e4d-4dff-8848-39f997b56b99",
+      "slug": "06-comparison-and-logical-expressions-variation",
+      "title": "Comparison and Logical Expressions variation",
+      "title_mm": "Comparison နှင့် Logical Expression များ ကို ပြောင်းလဲစမ်းသပ်ခြင်း",
+      "description_en": "Change one input or boundary value, predict the result, and record the evidence.",
+      "description_mm": "input သို့မဟုတ် boundary value တစ်ခုကို ပြောင်းပြီး result ကို အရင်ခန့်မှန်းကာ compiler evidence နှင့် မှတ်တမ်းတင်ပါ။",
+      "difficulty": "intermediate",
+      "language": "c",
+      "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int age = 20;\n    int has_id = 1;\n    int allowed = age >= 18 && has_id != 0;\n    printf(\"allowed=%d\\n\", allowed);\n    return 0;\n}",
+      "tests": []
+    },
+    {
+      "id": "c66a0ac5-0e4d-4dff-8848-39f997b56b99-exercise-3",
+      "lesson_id": "c66a0ac5-0e4d-4dff-8848-39f997b56b99",
+      "slug": "06-comparison-and-logical-expressions-review",
+      "title": "Comparison and Logical Expressions review",
+      "title_mm": "Comparison နှင့် Logical Expression များ စစ်ဆေးခြင်း",
+      "description_en": "Add a boundary test and explain one common mistake and its correction.",
+      "description_mm": "boundary test တစ်ခုထည့်ပြီး အဖြစ်များသောအမှားတစ်ခုနှင့် ပြင်ဆင်နည်းကို ရှင်းပြပါ။",
+      "difficulty": "advanced",
+      "language": "c",
+      "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int age = 20;\n    int has_id = 1;\n    int allowed = age >= 18 && has_id != 0;\n    printf(\"allowed=%d\\n\", allowed);\n    return 0;\n}",
+      "tests": []
+    }
+  ],
+  "id": "c66a0ac5-0e4d-4dff-8848-39f997b56b99",
+  "module_id": "a281abc6-e608-4891-9ebe-8d72ac60421f",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the answer explanations and compile the example again before retrying.",
+    "id": "e3041c82-e036-4049-a7ff-57747942334d",
+    "questions": [
+      {
+        "explanation": "combining conditions safely is the focus of this lesson.",
+        "id": "5c0df7b6-f51a-4faa-ae0c-e2518d125088",
+        "options": [
+          "combining conditions safely",
+          "Using = when == was intended",
+          "Ignoring program output"
+        ],
+        "position": 1,
+        "prompt": "Which idea is central to comparison and logical expressions?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "မေးခွန်း 1: Comparison နှင့် Logical Expression များ ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဂ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
+      },
+      {
+        "explanation": "The expected output is shown before the program runs so it can be checked after compilation.",
+        "id": "dd760325-f382-46af-911a-a6e54c1cd52a",
+        "options": [
+          "allowed=1",
+          "No output",
+          "A compiler command"
+        ],
+        "position": 2,
+        "prompt": "What does this lesson's example print?",
+        "question_type": "code_output",
+        "prompt_mm": "မေးခွန်း 2: Comparison နှင့် Logical Expression များ ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဂ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
+      },
+      {
+        "explanation": "Warnings provide useful feedback while learning and maintaining C code.",
+        "id": "b4d6b8e8-a658-4d01-8680-c4393cc8297b",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 3,
+        "prompt": "True or false: The example should be compiled with warnings enabled.",
+        "question_type": "true_false",
+        "prompt_mm": "မေးခွန်း 3: Comparison နှင့် Logical Expression များ ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
+      }
+    ],
+    "title": "Module 6 review: Comparison and Logical Expressions",
+    "title_mm": "ပြန်လည်လေ့ကျင့်ရန် Quiz — Comparison နှင့် Logical Expression များ",
+    "explanation_mm": "မေးခွန်းတိုင်းကို အရင်စဉ်းစားဖြေပြီး အဖြေရှင်းလင်းချက်နှင့် သင်ခန်းစာကို ပြန်လည်ဖတ်ပါ။"
+  },
+  "slug": "06-comparison-and-logical-expressions",
+  "syntax_reference_ids": [],
+  "title": "Comparison and Logical Expressions",
+  "translation": {
+    "english_available": true,
+    "english_length": 2570,
+    "myanmar_available": true,
+    "myanmar_length": 4066,
+    "myanmar_complete": true
+  },
+  "title_mm": "Comparison နှင့် Logical Expression များ",
+  "description_mm": "ဤသင်ခန်းစာသည် Comparison နှင့် Logical Expression များ ကို C11 အခြေအနေတွင် သင်ကြားပေးသည်။ Comparison နှင့် Logical Expression များ တွင် operand များကို operator ဖြင့် ပေါင်းစပ်ပြီး value ထုတ်ယူပုံကို လေ့လာသည်။ integer division သည် fractional part ကို ဖြတ်နိုင်ပြီး precedence နှင့် associativity မရှင်းလင်းလျှင် parentheses ထည့်သင့်သည်။ increment နှင့် assignment တွင် side effect များကို expression တစ်ကြောင်းထဲ မရောနှောသင့်ပါ။"
+}

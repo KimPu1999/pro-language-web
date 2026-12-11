@@ -1,0 +1,181 @@
+{
+  "code_examples": [
+    {
+      "code": "redis-server --version\nredis-cli ping",
+      "description": "Safe Redis example for local study; the Academy does not execute student commands.",
+      "filename": "bash",
+      "id": "29d41ae9-4f5e-48b0-acc8-1004f6ee3019",
+      "language": "bash",
+      "lesson_id": "73b331c5-3d1d-4937-ae88-2cba5c5f759d",
+      "position": 1,
+      "title": "Installing Redis Safely command example"
+    },
+    {
+      "code": "Verify key namespace, type, value/stream reply, TTL, payload bound, ACL, memory, monitoring, and recovery evidence.",
+      "description": "Safe Redis verification checklist.",
+      "filename": "verification.txt",
+      "id": "3d1d0cf1-ebb9-42a8-88b7-dc1392de487e",
+      "language": "text",
+      "lesson_id": "73b331c5-3d1d-4937-ae88-2cba5c5f759d",
+      "position": 2,
+      "title": "Installing Redis Safely verification"
+    }
+  ],
+  "content_en": "Introduction\nInstalling Redis Safely introduces local development, versions, disposable data, and protected configuration through safe, reproducible Redis practice.\n\nLearning objectives\n- Explain local development, versions, disposable data, and protected configuration and select an appropriate Redis boundary.\n- Read command replies and verify state changes deliberately.\n- Keep credentials, production infrastructure, and untrusted commands outside the learning sandbox.\n\nPrerequisites\nComplete Module 1 lesson 1 first.\n\nRedis architecture diagram\napplication -> authenticated client -> Redis data structure -> optional persistence/replication\n                         |-> cache miss -> authoritative PostgreSQL/service\n\nDetailed theory\nUse a supported local or containerized Redis version and keep practice data disposable. Production Redis needs network isolation, authentication, TLS where appropriate, ACLs, backups, monitoring, and a tested recovery plan. Never put credentials in frontend code.\n\nRedis command example (bash)\nredis-server --version\nredis-cli ping\n\nExpected command output\nExact replies vary by Redis version and client. Verify the value, type, affected count, and TTL rather than assuming a command succeeded.\n\nStep-by-step implementation\n1. Use an isolated local namespace or the Academy's deterministic simulator.\n2. Inspect the initial state and choose a bounded key/data structure.\n3. Execute the command sequence and record expected replies.\n4. Verify type, value, membership, score, or TTL.\n5. Reset disposable state and document failure, expiry, and recovery behavior.\n\nInteractive visualizer\nUse the Redis playground, cache simulator, TTL visualizer, Pub/Sub lab, Streams lab, and architecture explorer. They are deterministic simulations and never execute commands against platform Redis.\n\nCommon errors\n- Running unbounded KEYS or large scans in a production instance.\n- Using a command against the wrong Redis data type.\n- Treating TTL as authorization or durable persistence.\n- Storing secrets or unbounded user input in keys and values.\n\nTroubleshooting\nCheck command spelling, data type, key namespace, TTL units, ACL permissions, connection target, memory policy, and the smallest reproducible sequence. Reset the simulator when the practice state is unclear.\n\nBest practices\n- Use namespaced keys, bounded payloads, explicit TTLs, least privilege, TLS where appropriate, metrics, backups, and tested recovery.\n- Keep PostgreSQL or another authoritative service as the source of truth when durability and relational integrity are required.\n\nSecurity considerations\nThe Academy provides predefined command simulations only. It does not evaluate arbitrary student commands, expose credentials, connect to platform Redis, access a student's local Redis, or provide unrestricted filesystem/network access.\n\nHands-on exercise\nWrite a local setup checklist that includes version verification, a disposable namespace, and cleanup.\n\nQuiz\nRedis installation ကို ဘယ်နေရာမှာ စမ်းသင့်သနည်း?\nOptions: An isolated local or disposable environment | The platform production server | A public browser URL with credentials\nCorrect answer: An isolated local or disposable environment\nExplanation: Practice environments must not share platform infrastructure.\n\nMini project\nBuild an isolated course-cache simulation with namespaced keys, cache hit/miss metrics, TTL expiry, invalidation, a reset action, and a short PostgreSQL source-of-truth note.\n\nSummary\nYou can now reason about local development, versions, disposable data, and protected configuration with explicit data, expiry, security, and operational boundaries.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nRedis ကို local သို့မဟုတ် disposable container ဖြင့် လေ့လာပြီး production တွင် network isolation၊ ACL၊ TLS၊ backup နှင့် recovery plan လိုအပ်သည်။\n",
+  "content_file": "lessons/01-installing-redis-safely.json",
+  "content_mm": "Installing Redis Safely ကို professional Redis engineering အဖြစ် လေ့လာပါမည်။\n\nVersion နှင့် feature boundary\nRedis 8.2+ compatibility နှင့် current Redis 8.x official command docs ကို baseline အဖြစ်သုံးပါမည်။ Redis Open Source core၊ Redis Stack/data services၊ Redis Software/Enterprise နှင့် cloud-managed service ကို သီးခြားခွဲပါ။ JSON၊ Search၊ vector၊ time-series နှင့် probabilistic commands များ၏ availability သည် distribution၊ module/package နှင့် deployment အလိုက်ကွာနိုင်သဖြင့် command version/source ကို စစ်ပါ။ License၊ managed-service pricing နှင့် enterprise-only feature ကို open-source core ဟု မဖော်ပြပါနှင့်။\n\nData structure နှင့် command contract\nRedis key-value model တွင် String၊ Hash၊ List၊ Set၊ Sorted Set၊ Stream၊ Bitmap၊ HyperLogLog နှင့် Geospatial data type တို့ရှိသည်။ Command syntax၊ arguments၊ return value၊ error response၊ time complexity၊ memory impact နှင့် key naming ကို အတူရေးပါ။ SCAN သည် production keyspace အတွက် KEYS ထက်သင့်တော်သော်လည်း consistent snapshot မဟုတ်ပြီး duplicate ပြန်နိုင်သည်။ Blocking command သည် connection ကို စောင့်စေသောကြောင့် dedicated connection/pool လိုနိုင်သည်။\n\nCommand example\nSET app:status ready EX 60\nGET app:status\n\nAtomicity၊ cache နှင့် messaging\nMULTI/EXEC သည် command queue ကို atomic execution အဖြစ်လုပ်ပေးနိုင်သော်လည်း SQL transaction လို general rollback မပေးပါ။ WATCH သည် optimistic concurrency ဖြစ်သည်။ Pipelining သည် round-trip လျှော့ရန်ဖြစ်ပြီး transaction မဟုတ်ပါ။ Lua/Redis Functions သည် server-side atomic script boundary ဖြစ်သည်။ Pub/Sub သည် durable replay မပေးပါ။ Streams consumer group သည် pending/redelivery ရှိနိုင်သဖြင့် consumer ကို idempotent ပြုလုပ်ပါ။\n\nDurability၊ distribution နှင့် operations\nRDB၊ AOF၊ replication၊ Sentinel နှင့် Cluster သည် durability/availability/sharding ပြဿနာကို မတူညီစွာ ဖြေရှင်းသည်။ Replication acknowledgment သည် strong consistency သို့မဟုတ် failover data loss မရှိကြောင်း မအာမခံပါ။ Independent backup၊ restore drill၊ RPO/RTO၊ failover test၊ memory budget၊ hot-key၊ large-key၊ latency၊ slowlog နှင့် capacity plan ပါရမည်။ Cluster တွင် hash slot၊ hash tag၊ MOVED/ASK နှင့် cross-slot limitation ကို client-aware အဖြစ် ရှင်းပြပါ။\n\nSecurity\nProtected mode၊ network bind၊ TLS၊ ACL user၊ command/key/channel permission၊ secret rotation၊ least privilege၊ client timeout နှင့် audit log သုံးပါ။ Redis lock ကို financial/inventory correctness အတွက် တစ်ခုတည်းသော authority မထားပါနှင့်။ Lua/EVAL၊ CONFIG၊ DEBUG နှင့် destructive commands ကို admin boundary ဖြင့် ကန့်သတ်ပါ။\n\nလေ့ကျင့်ခန်းနှင့် quiz\n1. Key namespace၊ data type၊ command contract၊ complexity နှင့် TTL ပါသော data model ရေးပါ။\n2. Cache miss၊ stampede၊ invalidation၊ retry၊ duplicate message နှင့် idempotency case တစ်ခုစီ စမ်းသပ်ပုံရေးပါ။\n3. Persistence၊ backup၊ ACL/TLS၊ monitoring၊ failover၊ restore နှင့် rollback runbook ပြုလုပ်ပါ။\nExpected output သည် authored/static expectation ဖြစ်ပြီး local Redis server မ run ထားလျှင် actual output ဟု မဆိုပါနှင့်။\n\nAcademy limitation\nဤစာမျက်နှာသည် frontend-only learning content ဖြစ်ပြီး Redis server၊ network၊ Docker၊ cluster၊ cloud service သို့မဟုတ် arbitrary command execution ကို မလုပ်ပါ။ Real credentials၊ production keyspace နှင့် destructive commands မသုံးပါ။\n\nအနှစ်ချုပ်\nInstalling Redis Safely ကို Redis 8.x version-aware၊ secure၊ observable၊ failure-aware နှင့် production-ready workflow အဖြစ် တည်ဆောက်နိုင်ပါပြီ။",
+  "course_id": "6c2899af-5ae7-4b68-a140-94c391b0ac60",
+  "course_slug": "redis",
+  "description": "local development, versions, disposable data, and protected configuration",
+  "duration_minutes": 55,
+  "exercises": [
+    {
+      "id": "73b331c5-3d1d-4937-ae88-2cba5c5f759d-exercise-1",
+      "title": "Installing Redis Safely Redis exercise 1",
+      "title_mm": "Installing Redis Safely Redis လေ့ကျင့်ခန်း 1",
+      "instructions": "Implement exercise 1 for Installing Redis Safely with command contract, expected return, complexity, safety and verification notes.",
+      "instructions_mm": "Installing Redis Safely အတွက် command syntax၊ return value၊ time complexity၊ memory/security limitation နှင့် verification note ပါသော လေ့ကျင့်ခန်း 1 ကို ရေးပါ။",
+      "expected_result": "A reviewable static Redis design with documented expected CLI/application behavior; live server execution is verified separately.",
+      "expected_result_mm": "Review လုပ်နိုင်သော static Redis design၊ expected CLI/application behavior နှင့် version limitation ရရမည်။ Live Redis server result ကို သီးခြားမှတ်တမ်းတင်ရမည်။"
+    },
+    {
+      "id": "73b331c5-3d1d-4937-ae88-2cba5c5f759d-exercise-2",
+      "title": "Installing Redis Safely Redis exercise 2",
+      "title_mm": "Installing Redis Safely Redis လေ့ကျင့်ခန်း 2",
+      "instructions": "Implement exercise 2 for Installing Redis Safely with command contract, expected return, complexity, safety and verification notes.",
+      "instructions_mm": "Installing Redis Safely အတွက် command syntax၊ return value၊ time complexity၊ memory/security limitation နှင့် verification note ပါသော လေ့ကျင့်ခန်း 2 ကို ရေးပါ။",
+      "expected_result": "A reviewable static Redis design with documented expected CLI/application behavior; live server execution is verified separately.",
+      "expected_result_mm": "Review လုပ်နိုင်သော static Redis design၊ expected CLI/application behavior နှင့် version limitation ရရမည်။ Live Redis server result ကို သီးခြားမှတ်တမ်းတင်ရမည်။"
+    },
+    {
+      "id": "73b331c5-3d1d-4937-ae88-2cba5c5f759d-exercise-3",
+      "title": "Installing Redis Safely Redis exercise 3",
+      "title_mm": "Installing Redis Safely Redis လေ့ကျင့်ခန်း 3",
+      "instructions": "Implement exercise 3 for Installing Redis Safely with command contract, expected return, complexity, safety and verification notes.",
+      "instructions_mm": "Installing Redis Safely အတွက် command syntax၊ return value၊ time complexity၊ memory/security limitation နှင့် verification note ပါသော လေ့ကျင့်ခန်း 3 ကို ရေးပါ။",
+      "expected_result": "A reviewable static Redis design with documented expected CLI/application behavior; live server execution is verified separately.",
+      "expected_result_mm": "Review လုပ်နိုင်သော static Redis design၊ expected CLI/application behavior နှင့် version limitation ရရမည်။ Live Redis server result ကို သီးခြားမှတ်တမ်းတင်ရမည်။"
+    }
+  ],
+  "id": "73b331c5-3d1d-4937-ae88-2cba5c5f759d",
+  "module_id": "e0c0dcb7-fdf8-47a4-8745-bb06d1b5d62b",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Redis boundaries, types, TTL, security, and operational behavior before retrying.",
+    "id": "43e30ecd-3b88-4546-b745-2ff32ca5bc9b",
+    "questions": [
+      {
+        "explanation": "Practice environments must not share platform infrastructure.",
+        "id": "ad9c26f6-1cab-4f2e-89d3-55dd031a1db1",
+        "options": [
+          "An isolated local or disposable environment",
+          "The platform production server",
+          "A public browser URL with credentials"
+        ],
+        "position": 1,
+        "prompt": "Redis installation ကို ဘယ်နေရာမှာ စမ်းသင့်သနည်း?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Installing Redis Safely အတွက် မှန်ကန်သော Redis engineering practice က ဘာလဲ?",
+        "options_mm": [
+          "Version-aware command၊ complexity၊ idempotency၊ ACL/security နှင့် backup/test evidence သုံးခြင်း",
+          "Production keyspace တွင် KEYS ကို အမြဲသုံးပြီး backup မလုပ်ခြင်း",
+          "Redis lock/replication တစ်ခုတည်းကို strong correctness အဖြစ် ယုံခြင်း"
+        ],
+        "explanation_mm": "Command behavior၊ version၊ failure၊ security နှင့် operations evidence ကို ပေါင်းစပ်စစ်ဆေးရမည်။"
+      },
+      {
+        "explanation": "Expiration controls lifetime; server-side authentication and authorization protect access.",
+        "id": "770f60c9-d167-4439-82da-e5c9040dc3e8",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a TTL is an authorization boundary.",
+        "question_type": "true_false",
+        "prompt_mm": "Installing Redis Safely အတွက် မှန်ကန်သော Redis engineering practice က ဘာလဲ?",
+        "options_mm": [
+          "Version-aware command၊ complexity၊ idempotency၊ ACL/security နှင့် backup/test evidence သုံးခြင်း",
+          "Production keyspace တွင် KEYS ကို အမြဲသုံးပြီး backup မလုပ်ခြင်း",
+          "Redis lock/replication တစ်ခုတည်းကို strong correctness အဖြစ် ယုံခြင်း"
+        ],
+        "explanation_mm": "Redis feature တစ်ခုတည်းသည် durable replay၊ strong consistency၊ backup သို့မဟုတ် business correctness ကို အစားမထိုးနိုင်ပါ။"
+      },
+      {
+        "explanation": "The learning tools never connect student commands to platform infrastructure.",
+        "id": "01aff51f-b5e8-4eca-8518-d1555df90221",
+        "options": [
+          "An isolated simulator or disposable local environment",
+          "Platform production Redis",
+          "An arbitrary public endpoint"
+        ],
+        "position": 3,
+        "prompt": "Where should practice commands run?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Installing Redis Safely အတွက် မှန်ကန်သော Redis engineering practice က ဘာလဲ?",
+        "options_mm": [
+          "Version-aware command၊ complexity၊ idempotency၊ ACL/security နှင့် backup/test evidence သုံးခြင်း",
+          "Production keyspace တွင် KEYS ကို အမြဲသုံးပြီး backup မလုပ်ခြင်း",
+          "Redis lock/replication တစ်ခုတည်းကို strong correctness အဖြစ် ယုံခြင်း"
+        ],
+        "explanation_mm": "Redis feature တစ်ခုတည်းသည် durable replay၊ strong consistency၊ backup သို့မဟုတ် business correctness ကို အစားမထိုးနိုင်ပါ။"
+      },
+      {
+        "explanation": "Redis systems need reproducible data, security, performance, and operations evidence.",
+        "id": "a690801e-1f7a-4805-b263-66c8598a8e90",
+        "options": [
+          "Type/TTL checks, bounded data, ACLs, metrics, persistence, and recovery evidence",
+          "Only a copied command",
+          "A credential committed to source"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional Redis workflow?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Installing Redis Safely အတွက် မှန်ကန်သော Redis engineering practice က ဘာလဲ?",
+        "options_mm": [
+          "Version-aware command၊ complexity၊ idempotency၊ ACL/security နှင့် backup/test evidence သုံးခြင်း",
+          "Production keyspace တွင် KEYS ကို အမြဲသုံးပြီး backup မလုပ်ခြင်း",
+          "Redis lock/replication တစ်ခုတည်းကို strong correctness အဖြစ် ယုံခြင်း"
+        ],
+        "explanation_mm": "Redis feature တစ်ခုတည်းသည် durable replay၊ strong consistency၊ backup သို့မဟုတ် business correctness ကို အစားမထိုးနိုင်ပါ။"
+      }
+    ],
+    "title": "Installing Redis Safely knowledge check",
+    "title_mm": "Installing Redis Safely knowledge check — မြန်မာမေးခွန်း",
+    "explanation_mm": "Redis command contract၊ atomicity၊ durability၊ security၊ failure mode နှင့် evidence-based performance ကို အတူတကွ စဉ်းစားပါ။"
+  },
+  "slug": "01-installing-redis-safely",
+  "syntax_reference_ids": [
+    "syntax-redis-1",
+    "syntax-redis-2",
+    "syntax-redis-3",
+    "syntax-redis-4",
+    "syntax-redis-5"
+  ],
+  "title": "Installing Redis Safely",
+  "translation": {
+    "english_available": true,
+    "english_length": 3861,
+    "myanmar_available": true,
+    "myanmar_length": 3333,
+    "myanmar_complete": true,
+    "translation_method": "authored-burmese-redis-explanation"
+  },
+  "title_mm": "Installing Redis Safely — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "professional Redis engineering ကို Installing Redis Safely အဖြစ် Redis 8.x version-aware workflow ဖြင့် ရှင်းပြထားသည်။",
+  "redis_version": "Redis 8.2+ compatibility; current Redis 8.x docs; feature/distribution availability must be verified",
+  "platform_notes_mm": "Redis Open Source core၊ Redis Stack၊ Redis Software/Enterprise၊ managed cloud service နှင့် client library version ကွာခြားမှုများကို သီးခြား verify လုပ်ရမည်။",
+  "official_references": [
+    "https://redis.io/docs/latest/",
+    "https://redis.io/docs/latest/commands/",
+    "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+    "https://redis.io/downloads/",
+    "https://redis.io/docs/latest/develop/data-types/",
+    "https://redis.io/resources/clients/",
+    "https://redis.io/docs/latest/operate/oss_and_stack/management/security/",
+    "https://redis.io/docs/latest/operate/oss_and_stack/management/scaling/",
+    "https://redis.io/docs/latest/develop/data-types/streams/"
+  ],
+  "prerequisites_mm": "Command line၊ basic programming၊ HTTP နှင့် key-value data model အခြေခံများကို သိထားပါ။"
+}

@@ -1,0 +1,187 @@
+{
+  "code_examples": [
+    {
+      "code": "name: reviewable-workflow\non: [push, pull_request]\njobs:\n  checks:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: echo 'Example only: implementing deploying with approvals and rollback evidence with repeatable workflow boundaries'",
+      "description": "Read-only configuration example. The platform never executes learner workflow or shell content.",
+      "filename": "workflow.yml",
+      "id": "20244754-5415-4939-a838-fbc5565026a6",
+      "language": "yaml",
+      "lesson_id": "ae02037b-6f95-4459-a364-c9168bec5877",
+      "position": 1,
+      "title": "AWS Application Delivery: Implementation — example 1",
+      "title_mm": "AWS Application Delivery: Implementation — မြန်မာလို လေ့လာခြင်း — configuration နမူနာ 1",
+      "description_mm": "AWS Application Delivery: Implementation — မြန်မာလို လေ့လာခြင်း ၏ yaml source ကို stage၊ variables၊ artifact၊ permission နှင့် verification ဖြင့် ဖတ်ရှုပါ။"
+    },
+    {
+      "code": "# Example 2: review implementing deploying with approvals and rollback evidence with repeatable workflow boundaries\n# Read-only configuration sketch; validate in a disposable repository.",
+      "description": "Read-only configuration example. The platform never executes learner workflow or shell content.",
+      "filename": "workflow.yml",
+      "id": "57693368-e2db-48d8-9770-913d3a7307a4",
+      "language": "yaml",
+      "lesson_id": "ae02037b-6f95-4459-a364-c9168bec5877",
+      "position": 2,
+      "title": "AWS Application Delivery: Implementation — example 2",
+      "title_mm": "AWS Application Delivery: Implementation — မြန်မာလို လေ့လာခြင်း — configuration နမူနာ 2",
+      "description_mm": "AWS Application Delivery: Implementation — မြန်မာလို လေ့လာခြင်း ၏ yaml source ကို stage၊ variables၊ artifact၊ permission နှင့် verification ဖြင့် ဖတ်ရှုပါ။"
+    },
+    {
+      "code": "# Example 3: review implementing deploying with approvals and rollback evidence with repeatable workflow boundaries\n# Read-only configuration sketch; validate in a disposable repository.",
+      "description": "Read-only configuration example. The platform never executes learner workflow or shell content.",
+      "filename": "workflow.yml",
+      "id": "1463f2ad-1201-4f45-b6ed-25f512aa4341",
+      "language": "yaml",
+      "lesson_id": "ae02037b-6f95-4459-a364-c9168bec5877",
+      "position": 3,
+      "title": "AWS Application Delivery: Implementation — example 3",
+      "title_mm": "AWS Application Delivery: Implementation — မြန်မာလို လေ့လာခြင်း — configuration နမူနာ 3",
+      "description_mm": "AWS Application Delivery: Implementation — မြန်မာလို လေ့လာခြင်း ၏ yaml source ကို stage၊ variables၊ artifact၊ permission နှင့် verification ဖြင့် ဖတ်ရှုပါ။"
+    }
+  ],
+  "content_en": "Introduction\nAWS Application Delivery: Implementation introduces implementing deploying with approvals and rollback evidence with repeatable workflow boundaries through a theory-first, read-only workflow. CodeMaster Academy displays configuration examples but never executes learner YAML, Bash, Docker, Kubernetes, Terraform, or cloud commands.\n\nLearning objectives\n- Explain implementing deploying with approvals and rollback evidence with repeatable workflow boundaries and its role in a delivery system.\n- Identify inputs, outputs, dependencies, failure behavior, and evidence.\n- Apply least privilege, secret protection, and rollback thinking.\n\nPrerequisites\nComplete the earlier lessons in Module 21.\n\nPipeline diagram\nsource -> lint -> test -> build -> security scan -> package -> publish -> staging -> approval -> production -> verify -> rollback\n\nTheory\nThis lesson applies implementing deploying with approvals and rollback evidence with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.\n\nYAML or script example\n```yaml\nname: reviewable-workflow\non: [push, pull_request]\njobs:\n  checks:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: echo 'Example only: implementing deploying with approvals and rollback evidence with repeatable workflow boundaries'\n```\nThis is a read-only example. Pin third-party actions to reviewed immutable references for production, and do not place secrets in source control.\n\nLine-by-line explanation\n- The trigger or input starts a bounded workflow.\n- Each job should have a clear dependency and least-privilege permission.\n- Outputs should be traceable artifacts or reviewable logs.\n- A failure must stop or route to an explicit recovery path.\n\nCLI commands\nUse local documentation and a disposable repository for commands. The platform does not execute untrusted scripts or contact external services.\n\nExpected logs/output\nExample only: a successful check reports its status and an artifact identifier; a failed check reports the stage and exit code. No displayed output is live.\n\nHands-on lab\nModel implementing deploying with approvals and rollback evidence with repeatable workflow boundaries using a local README and a simulated pipeline. Record the trigger, stage dependencies, artifact, approval gate, verification signal, and rollback action.\n\nVerification steps\n1. Confirm the workflow is syntactically valid with the relevant official tool locally.\n2. Check permissions and secret references.\n3. Trace one success and one failure path.\n4. Confirm the cleanup and rollback procedure.\n\nTroubleshooting\nRead the first failing stage, preserve logs, verify the working directory and dependency versions, then reproduce locally. Retry only idempotent steps; do not hide a failure with `|| true`.\n\nSecurity considerations\nUse least-privilege runner permissions, OIDC or short-lived credentials, protected environments, pinned dependencies, secret scanning, and redacted logs. Untrusted pull requests must not access privileged secrets.\n\nCost considerations\nHosted runners, artifact storage, registries, cloud services, and observability can incur charges. Review quotas, retention, concurrency, and cloud pricing before enabling a real pipeline.\n\nCleanup instructions\nThis lesson creates no external resource. Remove local containers, temporary artifacts, test credentials, and disposable branches after practice. Never delete shared production resources from a learning exercise.\n\nCommon mistakes\n- Treating a green unit test as proof of production readiness.\n- Giving every job administrator permissions.\n- Running untrusted pull-request code with deployment secrets.\n- Retrying non-idempotent deployment steps without review.\n\nBest practices\nKeep workflows small, observable, reproducible, reviewable, and reversible. Document ownership, artifact provenance, approval policy, and rollback signals.\n\nPractice exercises\n- Easy: label each pipeline stage and its output.\n- Medium: repair a workflow with an excessive permission and missing test dependency.\n- Challenge: design parallel test jobs followed by one protected deployment gate.\n\nQuiz\n1. What should protect production deployment? A policy-based approval and verification gate.\n2. True or false: pipeline simulation is an actual provider run. False.\n3. What should never be committed? Credentials and long-lived secrets.\n\nMini project\nCreate a local pipeline decision record for AWS Application Delivery: Implementation with a diagram, sample configuration, security controls, cost risks, and rollback procedure.\n\nSummary\nYou can now reason about implementing deploying with approvals and rollback evidence with repeatable workflow boundaries as a verifiable delivery system instead of a collection of commands.\n\nNext lesson\nContinue to the next lesson in this module.",
+  "content_file": "lessons/22-aws-application-delivery-implementation.json",
+  "content_mm": "မိတ်ဆက်\n\nAWS Application Delivery: Implementation — မြန်မာလို လေ့လာခြင်း သည် AWS deployment၊ IAM၊ artifact၊ rollback နှင့် cost ကို reproducible automation၊ versioned configuration၊ security gate၊ artifact traceability၊ deployment safety နှင့် operational feedback တို့နှင့် ချိတ်ဆက်ပြီး သင်ပေးသော သင်ခန်းစာဖြစ်သည်။ Command name၊ YAML key၊ environment variable နှင့် identifier များကို မပြောင်းဘဲ surrounding explanation ကို မြန်မာလို ရှင်းပြထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- AWS deployment၊ IAM၊ artifact၊ rollback နှင့် cost ကို pipeline stage၊ owner၊ input/output နှင့် failure boundary ဖြင့် ရှင်းပြနိုင်ရန်။\n- Command/configuration syntax ကို ဖတ်ပြီး safe၊ repeatable နှင့် auditable workflow တည်ဆောက်နိုင်ရန်။\n- Test၊ security scan၊ artifact၊ approval၊ deployment၊ rollback နှင့် observability ကို ချိတ်ဆက်နိုင်ရန်။\n- Secret၊ permission၊ cost နှင့် incident response risk ကို production မတိုင်မီ စစ်နိုင်ရန်။\n\nTool/version နှင့် scope\n\nTool version၊ runner image၊ action/plugin၊ Docker base image၊ Kubernetes API၊ Terraform provider နှင့် cloud region ကို repository configuration မှ source of truth အဖြစ် မှတ်တမ်းတင်ပါ။ Learn-Coding website သည် DevOps runtime မလိုအပ်ဘဲ static educational content နှင့် browser-only visualization ကို ထိန်းသိမ်းထားသည်။\n\nDevOps theory နှင့် architecture\n\nAWS deployment၊ IAM၊ artifact၊ rollback နှင့် cost ကို commit/change → validation/test → build → artifact → security/approval → deploy → observe → rollback/feedback flow ဖြင့် စဉ်းစားပါ။ Pipeline သည် command စုတစ်ခုမဟုတ်ဘဲ immutable artifact၊ least-privilege identity၊ environment boundary၊ evidence နှင့် recovery plan ပါသော delivery system ဖြစ်သည်။\n\nCommand/configuration syntax\n\n```yaml\n#!/usr/bin/env bash\nset -euo pipefail\necho pipeline-step-1\n```\n\nဤ snippet သည် educational configuration ဖြစ်ပြီး live runner/cloud/cluster တွင် run ထားသည်ဟု မဆိုလိုပါ။ YAML indentation၊ shell quoting၊ secret interpolation နှင့် tool version ကို local isolated project တွင် စစ်ပါ။\n\nStep-by-step implementation\n\n၁။ Trigger၊ branch/environment scope နှင့် required approval ကို သတ်မှတ်ပါ။\n၂။ Runner/toolchain/container image version ကို pin လုပ်ပါ။\n၃။ Dependency install၊ lint၊ test နှင့် security scan ကို run ပါ။\n၄။ Immutable artifact တည်ဆောက်ပြီး checksum/metadata ဖြင့် trace လုပ်ပါ။\n၅။ Deploy၊ health check၊ approval နှင့် rollback ကို သီးခြားစီစဉ်ပါ။\n\nExpected result နှင့် evidence\n\nExpected result သည် AWS deployment၊ IAM၊ artifact၊ rollback နှင့် cost ၏ contract နှင့် ကိုက်ညီသော pipeline status၊ artifact၊ deployment state သို့မဟုတ် alert ဖြစ်ရမည်။ Sample log ကို live result ဟု မယူဆပါနှင့်။ Commit SHA၊ tool version၊ environment၊ redacted log၊ artifact digest နှင့် reviewer decision ကို evidence အဖြစ် သိမ်းပါ။\n\nSecurity၊ cost နှင့် reliability\n\nOIDC/temporary identity၊ least privilege၊ secret store၊ masked logs၊ pinned action/image၊ dependency lock၊ scanning၊ protected environment၊ runner minute၊ artifact storage၊ log retention၊ timeout၊ retry၊ health check နှင့် rollback ကို အတူစဉ်းစားပါ။ Secret ကို YAML၊ Dockerfile၊ log သို့မဟုတ် browser storage ထဲ မထည့်ပါနှင့်။\n\nTroubleshooting နှင့် common mistakes\n\nPipeline fail ဖြစ်လျှင် trigger/branch၊ permission၊ runner image၊ variable/secret scope၊ YAML indentation၊ dependency lock၊ network၊ artifact path၊ health check နှင့် quota ကို အဆင့်လိုက်စစ်ပါ။ Unpinned image၊ secret echo၊ artifact မသိမ်းခြင်း၊ test မအောင်ဘဲ deploy ခွင့်ပြုခြင်း၊ production credential သုံးခြင်းနှင့် rollback မစမ်းခြင်းတို့ကို ရှောင်ပါ။\n\nProfessional best practices\n\nSmall stages၊ clear ownership၊ idempotent command၊ immutable artifact၊ least privilege၊ policy-as-code၊ quality gate၊ structured logs၊ metrics/alerts၊ approval၊ runbook နှင့် post-deploy verification ကို တစ်သမတ်တည်းထားပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းများ\n\n1. AWS deployment၊ IAM၊ artifact၊ rollback နှင့် cost အတွက် pipeline stages၊ owner၊ input/output နှင့် failure mode ကို diagram ဆွဲပါ။\n2. Configuration ထဲမှ secret၊ permission၊ version pin နှင့် environment boundary ကို အမှတ်အသားပြုပါ။\n3. Test/security/artifact quality gates သုံးခု ထည့်ပါ။\n4. Deployment failure အတွက် detection၊ rollback၊ communication နှင့် recovery ကို ရေးပါ။\n5. Tool version၊ evidence၊ cost estimate နှင့် cleanup checklist ကို မှတ်တမ်းတင်ပါ။\n\nအနှစ်ချုပ်\n\nAWS Application Delivery: Implementation — မြန်မာလို လေ့လာခြင်း ပြီးဆုံးသောအခါ AWS deployment၊ IAM၊ artifact၊ rollback နှင့် cost ကို command/configuration အဖြစ်သာမက secure၊ observable၊ reproducible နှင့် recoverable delivery system အဖြစ် ရှင်းပြနိုင်ရမည်။",
+  "course_id": "76fafc5f-13ec-4b94-b2f3-ba048d13b643",
+  "course_slug": "ci-cd",
+  "description": "This lesson applies implementing deploying with approvals and rollback evidence with repeatable workflow boundaries. Define the input, output, permissions, evidence, approval boundary, and recovery path before connecting a real provider or production environment.",
+  "duration_minutes": 45,
+  "exercises": [
+    {
+      "id": "ae02037b-6f95-4459-a364-c9168bec5877-mm-exercise-1",
+      "lesson_id": "ae02037b-6f95-4459-a364-c9168bec5877",
+      "slug": "22-aws-application-delivery-implementation-mm-exercise-1",
+      "title": "AWS Application Delivery: Implementation exercise 1",
+      "title_mm": "AWS Application Delivery: Implementation — မြန်မာလို လေ့လာခြင်း လေ့ကျင့်ခန်း 1",
+      "description_en": "Design and review a safe CI/CD implementation for AWS Application Delivery: Implementation.",
+      "description_mm": "AWS Application Delivery: Implementation — မြန်မာလို လေ့လာခြင်း အတွက် pipeline/configuration၊ test/security gate၊ artifact evidence၊ deployment verification၊ rollback နှင့် cost checklist ကို ပြည့်စုံစွာ ရေးပါ။",
+      "difficulty": "beginner",
+      "language": "devops",
+      "starter_code": "name: reviewable-workflow\non: [push, pull_request]\njobs:\n  checks:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: echo 'Example only: implementing deploying with approvals and rollback evidence with repeatable workflow boundaries'",
+      "tests": []
+    },
+    {
+      "id": "ae02037b-6f95-4459-a364-c9168bec5877-mm-exercise-2",
+      "lesson_id": "ae02037b-6f95-4459-a364-c9168bec5877",
+      "slug": "22-aws-application-delivery-implementation-mm-exercise-2",
+      "title": "AWS Application Delivery: Implementation exercise 2",
+      "title_mm": "AWS Application Delivery: Implementation — မြန်မာလို လေ့လာခြင်း လေ့ကျင့်ခန်း 2",
+      "description_en": "Design and review a safe CI/CD implementation for AWS Application Delivery: Implementation.",
+      "description_mm": "AWS Application Delivery: Implementation — မြန်မာလို လေ့လာခြင်း အတွက် pipeline/configuration၊ test/security gate၊ artifact evidence၊ deployment verification၊ rollback နှင့် cost checklist ကို ပြည့်စုံစွာ ရေးပါ။",
+      "difficulty": "intermediate",
+      "language": "devops",
+      "starter_code": "name: reviewable-workflow\non: [push, pull_request]\njobs:\n  checks:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: echo 'Example only: implementing deploying with approvals and rollback evidence with repeatable workflow boundaries'",
+      "tests": []
+    },
+    {
+      "id": "ae02037b-6f95-4459-a364-c9168bec5877-mm-exercise-3",
+      "lesson_id": "ae02037b-6f95-4459-a364-c9168bec5877",
+      "slug": "22-aws-application-delivery-implementation-mm-exercise-3",
+      "title": "AWS Application Delivery: Implementation exercise 3",
+      "title_mm": "AWS Application Delivery: Implementation — မြန်မာလို လေ့လာခြင်း လေ့ကျင့်ခန်း 3",
+      "description_en": "Design and review a safe CI/CD implementation for AWS Application Delivery: Implementation.",
+      "description_mm": "AWS Application Delivery: Implementation — မြန်မာလို လေ့လာခြင်း အတွက် pipeline/configuration၊ test/security gate၊ artifact evidence၊ deployment verification၊ rollback နှင့် cost checklist ကို ပြည့်စုံစွာ ရေးပါ။",
+      "difficulty": "advanced",
+      "language": "devops",
+      "starter_code": "name: reviewable-workflow\non: [push, pull_request]\njobs:\n  checks:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: echo 'Example only: implementing deploying with approvals and rollback evidence with repeatable workflow boundaries'",
+      "tests": []
+    }
+  ],
+  "id": "ae02037b-6f95-4459-a364-c9168bec5877",
+  "module_id": "e6026b43-d98f-4f27-83d1-d68784b3bf58",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review stage contracts, identity, secrets, evidence, cost, and rollback.",
+    "id": "53ec8036-a752-4716-bc49-e97f40c78e46",
+    "questions": [
+      {
+        "explanation": "A stage needs a contract and evidence that can be inspected.",
+        "id": "df31b83f-9756-4bcd-8a5f-2964b6b2fa15",
+        "options": [
+          "Explicit input, output, and evidence",
+          "Only a green icon",
+          "A shared root credential"
+        ],
+        "position": 1,
+        "prompt": "What makes a implementing deploying with approvals and rollback evidence with repeatable workflow boundaries stage reviewable?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "AWS Application Delivery: Implementation — မြန်မာလို လေ့လာခြင်း နှင့် ပတ်သက်၍ — What makes a implementing deploying with approvals and rollback evidence with repeatable workflow boundaries stage reviewable?",
+        "options_mm": [
+          "Explicit input, output, and evidence (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "Only a green icon (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "A shared root credential (မြန်မာလို ပြန်စဉ်းစားရန်)"
+        ],
+        "explanation_mm": "ရွေးချယ်မှုကို A stage needs a contract and evidence that can be inspected. နှင့် ချိတ်ဆက်ပြီး configuration၊ permission၊ failure နှင့် evidence ကို ပြန်စစ်ပါ။"
+      },
+      {
+        "explanation": "The simulator models deterministic state transitions only.",
+        "id": "669b9646-8ce2-44f1-b43e-2a2a88ecae41",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a simulated pipeline is an actual provider run.",
+        "question_type": "multiple_choice",
+        "prompt_mm": "AWS Application Delivery: Implementation — မြန်မာလို လေ့လာခြင်း နှင့် ပတ်သက်၍ — True or false: a simulated pipeline is an actual provider run.",
+        "options_mm": [
+          "True (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "False (မြန်မာလို ပြန်စဉ်းစားရန်)"
+        ],
+        "explanation_mm": "ရွေးချယ်မှုကို The simulator models deterministic state transitions only. နှင့် ချိတ်ဆက်ပြီး configuration၊ permission၊ failure နှင့် evidence ကို ပြန်စစ်ပါ။"
+      },
+      {
+        "explanation": "Short-lived access reduces exposure and supports auditable trust.",
+        "id": "ae5d77ed-f986-419b-bce4-d28ac133944d",
+        "options": [
+          "Short-lived identity or OIDC",
+          "A key committed to YAML",
+          "A shared root password"
+        ],
+        "position": 3,
+        "prompt": "Which credential pattern is preferred for cloud delivery?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "AWS Application Delivery: Implementation — မြန်မာလို လေ့လာခြင်း နှင့် ပတ်သက်၍ — Which credential pattern is preferred for cloud delivery?",
+        "options_mm": [
+          "Short-lived identity or OIDC (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "A key committed to YAML (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "A shared root password (မြန်မာလို ပြန်စဉ်းစားရန်)"
+        ],
+        "explanation_mm": "ရွေးချယ်မှုကို Short-lived access reduces exposure and supports auditable trust. နှင့် ချိတ်ဆက်ပြီး configuration၊ permission၊ failure နှင့် evidence ကို ပြန်စစ်ပါ။"
+      },
+      {
+        "explanation": "Failure handling must be explicit and proportionate.",
+        "id": "27d7b534-7c89-4d01-8408-bb96fd6e8c06",
+        "options": [
+          "A tested rollback or recovery path",
+          "An ignored error",
+          "An automatic destructive retry"
+        ],
+        "position": 4,
+        "prompt": "What should a failed deployment have?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "AWS Application Delivery: Implementation — မြန်မာလို လေ့လာခြင်း နှင့် ပတ်သက်၍ — What should a failed deployment have?",
+        "options_mm": [
+          "A tested rollback or recovery path (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "An ignored error (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "An automatic destructive retry (မြန်မာလို ပြန်စဉ်းစားရန်)"
+        ],
+        "explanation_mm": "ရွေးချယ်မှုကို Failure handling must be explicit and proportionate. နှင့် ချိတ်ဆက်ပြီး configuration၊ permission၊ failure နှင့် evidence ကို ပြန်စစ်ပါ။"
+      }
+    ],
+    "title": "AWS Application Delivery: Implementation knowledge check",
+    "title_mm": "AWS Application Delivery: Implementation — မြန်မာလို လေ့လာခြင်း — နားလည်မှု စစ်ဆေးခြင်း",
+    "explanation_mm": "အဖြေကိုရွေးပြီး pipeline stage၊ security၊ artifact၊ deployment၊ rollback နှင့် observability အကြောင်းပြချက်ကို ပြန်ရှင်းပြပါ။"
+  },
+  "slug": "22-aws-application-delivery-implementation",
+  "syntax_reference_ids": [],
+  "title": "AWS Application Delivery: Implementation",
+  "translation": {
+    "english_available": true,
+    "english_length": 4935,
+    "myanmar_available": true,
+    "myanmar_length": 4477,
+    "myanmar_complete": true
+  },
+  "title_mm": "AWS Application Delivery: Implementation — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "AWS Application Delivery: Implementation — မြန်မာလို လေ့လာခြင်း သည် AWS deployment၊ IAM၊ artifact၊ rollback နှင့် cost ကို command/configuration၊ pipeline stage၊ security၊ cost နှင့် verification ဖြင့် ရှင်းပြသည်။"
+}

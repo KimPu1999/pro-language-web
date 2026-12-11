@@ -1,4 +1,4 @@
-import catalog from "../../apps/platform/content/courses/index.json";
+import catalog from "../content/courses/index.json";
 import type { Course, Language, Paginated } from "./types";
 
 type CatalogCourse = (typeof catalog.courses)[number] & { title_mm?: string; description_mm?: string; short_description_mm?: string; outcomes?: string[]; outcomes_mm?: string[]; requirements?: string[]; requirements_mm?: string[] };

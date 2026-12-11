@@ -3,8 +3,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const root = path.join(repoRoot, "apps/platform/content/courses/aws");
-const catalogFile = path.join(repoRoot, "apps/platform/content/courses/index.json");
+const root = path.join(repoRoot, "frontend/content/courses/aws");
+const catalogFile = path.join(repoRoot, "frontend/content/courses/index.json");
 const docsRoot = path.join(repoRoot, "docs/aws-myanmar-localization");
 const reportsRoot = path.join(repoRoot, "reports/aws-myanmar");
 const read = file => JSON.parse(fs.readFileSync(file, "utf8"));

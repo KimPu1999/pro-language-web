@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const root = path.join(repo, "apps/platform/content/courses/next-js");
+const root = path.join(repo, "frontend/content/courses/next-js");
 const docs = path.join(repo, "docs/nextjs-burmese");
 const reports = path.join(repo, "reports/nextjs-burmese");
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));

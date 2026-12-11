@@ -12,7 +12,7 @@ def classify(path: str) -> str:
     return "B: browser-local or review"
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(); parser.add_argument("--root", type=Path, default=Path("apps/platform")); parser.add_argument("--legacy", type=Path, default=Path("frontend")); parser.add_argument("--output", type=Path, required=True); args = parser.parse_args()
+    parser = argparse.ArgumentParser(); parser.add_argument("--root", type=Path, default=Path("frontend")); parser.add_argument("--legacy", type=Path, default=Path("frontend")); parser.add_argument("--output", type=Path, required=True); args = parser.parse_args()
     rows = {}
     for root in (args.root, args.legacy):
         for file in (*root.rglob("*.ts"), *root.rglob("*.tsx")):

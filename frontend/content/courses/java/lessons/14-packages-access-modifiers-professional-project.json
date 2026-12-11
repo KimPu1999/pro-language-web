@@ -1,0 +1,162 @@
+{
+  "code_examples": [
+    {
+      "code": "record LessonExample(String topic) {}\nvar example = new LessonExample(\"Java\");\nSystem.out.println(example.topic());",
+      "description": "Read-only Java example for a local Java 25 LTS project; the Academy does not execute code.",
+      "filename": "Main.java",
+      "id": "f740e022-6253-4bd5-af45-5e2182d901fa",
+      "language": "java",
+      "lesson_id": "40ea9b12-ec95-447a-99e7-9c7fa44e0450",
+      "position": 1,
+      "title": "Packages & Access Modifiers: Professional project — java example"
+    },
+    {
+      "code": "format -> test -> inspect dependencies -> review secrets -> document rollback",
+      "description": "Read-only Java example for a local Java 25 LTS project; the Academy does not execute code.",
+      "filename": "review-checklist.txt",
+      "id": "b166a68b-3fea-4113-a2a2-d518b40d53ec",
+      "language": "text",
+      "lesson_id": "40ea9b12-ec95-447a-99e7-9c7fa44e0450",
+      "position": 2,
+      "title": "Packages & Access Modifiers: Professional project — text example"
+    }
+  ],
+  "content_en": "Introduction\nPackages & Access Modifiers: Professional project develops a portfolio-ready Java project applying packages & access modifiers using Modern Java targeting Java 25 LTS.\n\nLearning objectives\n- Explain the Java language, API, build, and runtime boundaries involved.\n- Implement a focused change with explicit types, errors, tests, and resource ownership.\n- Identify compatibility, dependency, concurrency, input-validation, and secret-handling risks.\n\nPrerequisites\nComplete Module 1 and the earlier Java lessons. Use an isolated Java 25 LTS project with placeholder configuration.\n\nCore model\nsource -> package/class -> compiler and dependencies -> tests -> artifact -> runtime evidence\n\nDetailed theory\nJava's type system, standard library, build tools, and testing conventions support maintainable applications when boundaries are explicit. Treat toolchain version, module dependencies, thread lifetime, database connections, HTTP input, configuration, logs, and deployment artifacts as part of the application contract. A successful compile or test proves only its configured scope.\n\nStep-by-step workflow\n1. Confirm the JDK version, project structure, package name, language level, and dependency source.\n2. Read the smallest relevant class and test before changing behavior.\n3. Implement one focused change with explicit failure handling and bounded resource use.\n4. Run formatting, focused tests, the full test suite, and static checks before review.\n5. Record security impact, compatibility assumptions, observability, rollback, and ownership.\n\nCode example\n```java\nrecord LessonExample(String topic) {}\nvar example = new LessonExample(\"Java\");\nSystem.out.println(example.topic());\n```\n\nExpected result\nYou should be able to explain the types, inputs, outputs, failure behavior, test evidence, and recovery path. Examples are read-only learning content and are not executed by the Academy.\n\nTroubleshooting\nCheck `java --version`, `javac --version`, package paths, dependency resolution, the first compiler diagnostic, test isolation, and resource shutdown. Preserve the original error before changing multiple variables.\n\nSecurity considerations\nNever hardcode credentials, trust unvalidated input, build SQL with string concatenation, expose stack traces, or log sensitive data. Use parameterized queries, context-appropriate validation, least-privilege identities, secure configuration, and redacted logs.\n\nPractice exercise\nDesign a small packages & access modifiers project with a package boundary, focused API, test plan, failure cases, compatibility note, and rollback procedure. Use placeholder data only.\n\nCommon mistakes\n- Using the wrong JDK, filename, package path, or dependency version.\n- Ignoring returned failures, leaking resources, or sharing mutable state without a contract.\n- Treating a green test as proof of overall security or production readiness.\n- Committing credentials or unreviewed generated artifacts.\n\nBest practices\nPrefer immutable values, cohesive classes, records for simple data, try-with-resources, prepared statements, explicit exceptions, tests, declared toolchains, and documented operational ownership.\n\nSummary\nYou can now apply professional project to packages & access modifiers as a typed, tested, secure, and maintainable Java workflow.\n",
+  "content_file": "lessons/14-packages-access-modifiers-professional-project.json",
+  "content_mm": "မိတ်ဆက်\n\nPackages & Access Modifiers: Professional project ကို build tools၊ testing၊ debugging နှင့် reproducible project workflow အဖြစ် Java 25 LTS baseline နဲ့ လေ့လာမည်။ Java keyword၊ class name၊ method name၊ package path၊ annotation၊ Maven coordinate၊ SQL၊ JSON key၊ API path နဲ့ configuration key များကို မပြောင်းဘဲ Burmese explanation၊ version boundary၊ security guidance နဲ့ verification ကို ဖြည့်စွက်ထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- build tools၊ testing၊ debugging နှင့် reproducible project workflow ၏ syntax၊ API contract၊ lifecycle နဲ့ type rules ကို ရှင်းပြနိုင်ရန်။\n- Compile-time behavior၊ runtime behavior၊ exception boundary နဲ့ expected output ကို ခွဲခြားနိုင်ရန်။\n- Java source ကို Java 25-compatible project ထဲတွင် compile/test လုပ်နိုင်ရန်။\n- Security၊ performance၊ concurrency နဲ့ portability trade-off ကို မှတ်တမ်းတင်နိုင်ရန်။\n\nVersion နှင့် compatibility\n\nCourse baseline သည် Java SE/JDK 25 ဖြစ်သည်။ Java 25 တွင် module import declarations၊ compact source files/instance main methods နဲ့ flexible constructor bodies တို့ permanent ဖြစ်ပြီး primitive types in patterns, instanceof, and switch သည် preview ဖြစ်သည်။ Preview code ကို ordinary production examples ထဲ မရောပါနှင့်။ Local toolchain version၊ OS၊ architecture၊ Maven/Gradle၊ Spring Boot နဲ့ driver compatibility ကို သီးခြားစစ်ပါ။\n\nCore theory နှင့် terminology\n\nbuild tools၊ testing၊ debugging နှင့် reproducible project workflow ကို source code၊ bytecode၊ class file၊ JVM၊ classpath/module path၊ object lifecycle၊ type system၊ exception၊ thread၊ transaction နဲ့ observable behavior တို့နဲ့ ချိတ်ဆက်နားလည်ပါ။ Java သည် pass-by-value ဖြစ်ပြီး reference value ကို copy လုပ်ပေးခြင်းဖြစ်သည်။ Financial calculation တွင် double/float မသုံးဘဲ BigDecimal သို့မဟုတ် integer minor units သုံးပါ။\n\nSyntax/API reference\n\n```java\npublic final class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, Java 25\");\n    }\n}\n```\n\nClass၊ constructor၊ method၊ field၊ parameter၊ return type၊ checked exception၊ thread-safety၊ introduced version၊ preview status နဲ့ deprecation ကို official JLS/API docs နဲ့ စစ်ပါ။ Code block သည် static educational content ဖြစ်ပြီး platform က arbitrary Java code execute လုပ်ထားသည်ဟု မဆိုလိုပါ။\n\nExpected output နှင့် verification\n\nJava 25 toolchain ရှိပါက `javac --release 25 Main.java`၊ `java Main`၊ `mvnw test` သို့မဟုတ် `gradlew test` ဖြင့် စစ်ပါ။ Preview အတွက် `javac --enable-preview --release 25 Main.java` နှင့် `java --enable-preview Main` ကို သီးခြားသုံးပါ။ Thread scheduling၊ timestamps၊ generated IDs နဲ့ environment path များကို deterministic exact output ဟု မယူဆပါနှင့်။\n\nReal-world use case\n\nbuild tools၊ testing၊ debugging နှင့် reproducible project workflow ကို Student၊ Product၊ Order၊ Inventory သို့မဟုတ် multi-tenant service ထဲတွင် အသုံးချမည်ဟု ယူဆပါ။ Validation၊ authorization၊ timeout၊ transaction၊ cleanup၊ logging နဲ့ rollback ကို သတ်မှတ်ပါ။ Spring Boot/JDBC/Redis/Kafka examples များသည် third-party/runtime dependency ဖြစ်ပြီး frontend course page ပေါ်တွင် local content အဖြစ်သာ ပြသပါသည်။\n\nSecurity နှင့် best practices\n\nParameterized SQL သုံးပါ။ Password plaintext မသိမ်းပါနှင့်။ TLS certificate validation မပိတ်ပါနှင့်။ Secrets များကို source/log/image ထဲ မထည့်ပါနှင့်။ Reflection ကို encapsulation bypass အဖြစ် မသုံးပါနှင့်။ Executor shutdown၊ interruption၊ timeouts၊ bounded queues နဲ့ resource cleanup လုပ်ပါ။ Error response မှာ stack trace၊ SQL detail၊ token နဲ့ personal data မထုတ်ပါနှင့်။\n\nCommon mistakes နှင့် troubleshooting\n\nJDK version မကိုက်ခြင်း၊ classpath/module path မှားခြင်း၊ static/instance context ရောခြင်း၊ equals မသုံးဘဲ reference comparison လုပ်ခြင်း၊ raw type သုံးခြင်း၊ HashMap order ကို အာမခံခြင်း၊ stream ကို နှစ်ကြိမ်သုံးခြင်း၊ InterruptedException မထိန်းခြင်း၊ lock order မတည်ခြင်း၊ JDBC resource မပိတ်ခြင်းနဲ့ preview flag မသုံးခြင်းတို့ကို ရှောင်ပါ။ Error ဖြစ်လျှင် exact Java version၊ command၊ compiler output၊ dependency tree၊ smallest reproduction နဲ့ test result ကို မှတ်တမ်းတင်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းနှင့် homework\n\n1. Packages & Access Modifiers: Professional project အတွက် Java 25 source example တစ်ခုရေးပြီး type၊ API၊ output နဲ့ exception path ရေးပါ။\n2. Beginner၊ intermediate နဲ့ edge-case version သုံးခုလုပ်ပါ။\n3. Intentional compile/runtime failure တစ်ခုကို error explanation နဲ့ ပြင်ပါ။\n4. Test၊ security၊ performance၊ thread-safety နဲ့ cleanup checklist ပြုလုပ်ပါ။\n5. Preview feature ဖြစ်ပါက stable alternative နှင့် flag requirement ကို မှတ်တမ်းတင်ပါ။\n\nQuiz နှင့် answer explanation\n\nbuild tools၊ testing၊ debugging နှင့် reproducible project workflow အတွက် syntax သိရုံမက type safety၊ version compatibility၊ exception၊ resource lifecycle၊ security နဲ့ verification evidence ကိုပါ စဉ်းစားပါ။ Preview API ကို stable API ဟု မယူဆပါနှင့်။\n\nအနှစ်ချုပ်\n\nPackages & Access Modifiers: Professional project ပြီးဆုံးသောအခါ Java code ကို ဖတ်နိုင်ခြင်းသာမက language rule၊ Java SE API၊ enterprise boundary၊ security risk၊ test strategy နဲ့ Java 25 compatibility ကိုပါ ရှင်းပြနိုင်ရမည်။\n\nOfficial references\n\nhttps://docs.oracle.com/javase/specs/jls/se25/html/index.html\nhttps://docs.oracle.com/en/java/javase/25/docs/api/\nhttps://docs.oracle.com/en/java/javase/25/language/index.html\nhttps://docs.spring.io/spring-boot/system-requirements.html\nhttps://docs.junit.org/",
+  "course_id": "e8ad4314-496a-426d-acb0-fa6b56b06996",
+  "course_slug": "java",
+  "description": "a portfolio-ready Java project applying packages & access modifiers",
+  "duration_minutes": 40,
+  "exercises": [
+    {
+      "id": "40ea9b12-ec95-447a-99e7-9c7fa44e0450-exercise-1",
+      "title": "Packages & Access Modifiers: Professional project exercise 1",
+      "description": "Practice Packages & Access Modifiers: Professional project locally.",
+      "title_mm": "Packages & Access Modifiers: Professional project လေ့ကျင့်ခန်း 1",
+      "description_mm": "Packages & Access Modifiers: Professional project ကို local Java 25 project ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Source ရေး၊ format လုပ်၊ compile/test command run လုပ်ပြီး error/output evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct behavior၊ edge cases၊ version note၊ security consideration နဲ့ reproducible check ပါရမည်။",
+      "safety_notes_mm": "Real credentials၊ production database၊ unbounded thread၊ insecure TLS နဲ့ destructive migration မသုံးပါနှင့်။"
+    },
+    {
+      "id": "40ea9b12-ec95-447a-99e7-9c7fa44e0450-exercise-2",
+      "title": "Packages & Access Modifiers: Professional project exercise 2",
+      "description": "Practice Packages & Access Modifiers: Professional project locally.",
+      "title_mm": "Packages & Access Modifiers: Professional project လေ့ကျင့်ခန်း 2",
+      "description_mm": "Packages & Access Modifiers: Professional project ကို local Java 25 project ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Source ရေး၊ format လုပ်၊ compile/test command run လုပ်ပြီး error/output evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct behavior၊ edge cases၊ version note၊ security consideration နဲ့ reproducible check ပါရမည်။",
+      "safety_notes_mm": "Real credentials၊ production database၊ unbounded thread၊ insecure TLS နဲ့ destructive migration မသုံးပါနှင့်။"
+    },
+    {
+      "id": "40ea9b12-ec95-447a-99e7-9c7fa44e0450-exercise-3",
+      "title": "Packages & Access Modifiers: Professional project exercise 3",
+      "description": "Practice Packages & Access Modifiers: Professional project locally.",
+      "title_mm": "Packages & Access Modifiers: Professional project လေ့ကျင့်ခန်း 3",
+      "description_mm": "Packages & Access Modifiers: Professional project ကို local Java 25 project ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Source ရေး၊ format လုပ်၊ compile/test command run လုပ်ပြီး error/output evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct behavior၊ edge cases၊ version note၊ security consideration နဲ့ reproducible check ပါရမည်။",
+      "safety_notes_mm": "Real credentials၊ production database၊ unbounded thread၊ insecure TLS နဲ့ destructive migration မသုံးပါနှင့်။"
+    }
+  ],
+  "id": "40ea9b12-ec95-447a-99e7-9c7fa44e0450",
+  "module_id": "5d2e5a0d-5e3d-4722-894a-94d87ee5e3d9",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Java types, failure handling, tests, security, and resource ownership.",
+    "id": "c41d4a8d-2433-4bc5-8b20-c68c9a281e76",
+    "questions": [
+      {
+        "explanation": "Explicit boundaries make Java behavior reviewable.",
+        "id": "dbc45637-ed91-4a18-bcee-0c5bbbcaad09",
+        "options": [
+          "Types, inputs, errors, tests, and resource ownership",
+          "Only the class color",
+          "A credential in source code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit when implementing professional project?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "What should be explicit when implementing professional project? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Types, inputs, errors, tests, and resource ownership — မြန်မာလိုရွေးချယ်မှု",
+          "Only the class color — မြန်မာလိုရွေးချယ်မှု",
+          "A credential in source code — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Explicit boundaries make Java behavior reviewable. Type safety၊ exception၊ security နဲ့ version compatibility ကိုပါ စဉ်းစားပါ။"
+      },
+      {
+        "explanation": "Compilation proves syntax and type checks; tests, review, security, and operations need separate evidence.",
+        "id": "b11f44c1-3bbe-4269-90ae-98cc02b9de7e",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful Java compile proves that a service is secure and production-ready.",
+        "question_type": "true_false",
+        "prompt_mm": "True or false: a successful Java compile proves that a service is secure and production-ready. — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "True — မြန်မာလိုရွေးချယ်မှု",
+          "False — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Compilation proves syntax and type checks; tests, review, security, and operations need separate evidence. Type safety၊ exception၊ security နဲ့ version compatibility ကိုပါ စဉ်းစားပါ။"
+      },
+      {
+        "explanation": "These patterns reduce injection risk and make resource ownership visible.",
+        "id": "4c95b4b1-54b8-426a-a54d-d4b8b67392f6",
+        "options": [
+          "Prepared statements and try-with-resources",
+          "SQL string concatenation and leaked connections",
+          "Trust all external input"
+        ],
+        "position": 3,
+        "prompt": "Which practice is recommended for Java database code?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Which practice is recommended for Java database code? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Prepared statements and try-with-resources — မြန်မာလိုရွေးချယ်မှု",
+          "SQL string concatenation and leaked connections — မြန်မာလိုရွေးချယ်မှု",
+          "Trust all external input — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "These patterns reduce injection risk and make resource ownership visible. Type safety၊ exception၊ security နဲ့ version compatibility ကိုပါ စဉ်းစားပါ။"
+      },
+      {
+        "explanation": "Clear boundaries and repeatable builds support reliable maintenance.",
+        "id": "dab25693-1ae1-4f89-bbaf-d2cbffbfe22f",
+        "options": [
+          "Focused classes, tests, explicit errors, and a declared toolchain",
+          "Broad silent catches and hidden configuration",
+          "Ignoring dependency versions"
+        ],
+        "position": 4,
+        "prompt": "What improves maintainability?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "What improves maintainability? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Focused classes, tests, explicit errors, and a declared toolchain — မြန်မာလိုရွေးချယ်မှု",
+          "Broad silent catches and hidden configuration — မြန်မာလိုရွေးချယ်မှု",
+          "Ignoring dependency versions — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Clear boundaries and repeatable builds support reliable maintenance. Type safety၊ exception၊ security နဲ့ version compatibility ကိုပါ စဉ်းစားပါ။"
+      }
+    ],
+    "title": "Packages & Access Modifiers: Professional project knowledge check",
+    "title_mm": "Packages & Access Modifiers: Professional project knowledge check",
+    "explanation_mm": "Java syntax၊ type safety၊ exception၊ security နဲ့ version compatibility ကို ပြန်လည်စစ်ဆေးပါ။"
+  },
+  "slug": "14-packages-access-modifiers-professional-project",
+  "syntax_reference_ids": [],
+  "title": "Packages & Access Modifiers: Professional project",
+  "translation": {
+    "english_available": true,
+    "english_length": 3302,
+    "myanmar_available": true,
+    "myanmar_length": 5258,
+    "myanmar_complete": true
+  },
+  "title_mm": "Packages & Access Modifiers: Professional project — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "a portfolio-ready Java project applying packages & access modifiers — build tools၊ testing၊ debugging နှင့် reproducible project workflow ကို မြန်မာလို လေ့လာပါ။"
+}

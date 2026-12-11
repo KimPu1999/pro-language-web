@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { metadataForFamily } from "./reference-metadata.mjs";
 
-const root = fileURLToPath(new URL("../../apps/platform/content/courses/", import.meta.url));
+const root = fileURLToPath(new URL("../../frontend/content/courses/", import.meta.url));
 const catalog = JSON.parse(fs.readFileSync(path.join(root, "index.json"), "utf8"));
 const levels = ["beginner", "intermediate", "advanced", "professional", "professional"];
 

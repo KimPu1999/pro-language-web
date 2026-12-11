@@ -1,0 +1,162 @@
+{
+  "code_examples": [
+    {
+      "code": "az account show\naz group list --output table\n# Use the local simulator and document owner, region, tags, budget, and cleanup",
+      "description": "Safe Azure example with placeholders. Review scope, identity, cost, and cleanup; the Academy does not execute it.",
+      "filename": "azure-workflow.azcli",
+      "id": "ff809f06-32c5-453f-b5db-92c84fc8c42e",
+      "language": "azure-cli",
+      "lesson_id": "a3a4855e-5201-4d42-9e67-bca97ba1ac43",
+      "position": 1,
+      "title": "Azure Cosmos DB: Professional project — azure-cli example"
+    },
+    {
+      "code": "[azure-training]\n\tenvironment = disposable-lab\n\tpolicy = inspect-approve-verify\n\tidentity = managed-or-least-privilege",
+      "description": "Safe Azure example with placeholders. Review scope, identity, cost, and cleanup; the Academy does not execute it.",
+      "filename": "azure-lab.ini",
+      "id": "bb1d02f3-b5fe-47ee-ad4b-5b411880a0ba",
+      "language": "ini",
+      "lesson_id": "a3a4855e-5201-4d42-9e67-bca97ba1ac43",
+      "position": 2,
+      "title": "Azure Cosmos DB: Professional project — ini example"
+    }
+  ],
+  "content_en": "Introduction\nAzure Cosmos DB: Professional project develops a portfolio-ready Azure cloud or DevOps project applying azure cosmos db through safe, review-first Azure administration.\n\nLearning objectives\n- Explain the Azure service, resource, identity, network, cost, or delivery boundary involved.\n- Inspect scope and evidence before creating, changing, or deleting cloud state.\n- Design a workflow with least privilege, monitoring, governance, and recovery.\n\nPrerequisites\nComplete Module 1 and the earlier Azure lessons. Use the local educational simulator or a disposable, approved subscription with budget and expiry controls.\n\nCore model\ntenant -> subscription -> resource group -> resource -> identity/policy/network dependencies -> logs/metrics -> recovery\n\nDetailed theory\nAzure administration is scoped state management. Resources have dependencies, identities, policies, regions, quotas, lifecycle, and cost. A successful deployment or healthy portal blade proves only a configured condition. Verify authorization, service health, network exposure, billing impact, data protection, and rollback evidence separately.\n\nStep-by-step workflow\n1. Confirm tenant, subscription, resource group, region, identity, policy, and approved change scope.\n2. Inspect current resources, tags, activity history, dependencies, quotas, security alerts, and estimated cost.\n3. Prepare a least-privilege, versioned change using Bicep, Terraform, CLI, or a reviewed portal action.\n4. Run what-if or a dry-run where available, review the plan, then apply only with approved access.\n5. Verify health, logs, metrics, data protection, cost signals, and a tested recovery path.\n\nAzure CLI or IaC example\n```bash\naz account show\naz group list --output table\n# Use the local simulator and document owner, region, tags, budget, and cleanup\n```\n\nConfiguration example\n```ini\n[azure-training]\n\tenvironment = disposable-lab\n\tpolicy = inspect-approve-verify\n\tidentity = managed-or-least-privilege\n```\n\nExpected result\nYou should be able to explain which Azure resource changed, under which subscription and identity, what evidence supports success, what it costs, and how to recover. The Academy simulator never connects to a real Azure account or creates billable resources.\n\nTroubleshooting\nCheck `az account show`, subscription context, resource group, region support, RBAC, policy, quota, activity history, deployment output, service health, logs, and billing scope. Preserve evidence before changing shared infrastructure.\n\nSecurity and cost considerations\nUse managed identities, least-privilege RBAC, private connectivity where appropriate, Key Vault or an approved secret manager, encryption, policy, budgets, tags, expiry, and cleanup. Never expose tokens, passwords, signing keys, or customer data.\n\nPractice exercise\nDesign a disposable azure cosmos db workflow with a scope statement, architecture diagram, pre-change evidence, what-if or review step, health check, cost guard, monitoring signal, and rollback plan. Use placeholders only.\n\nCommon mistakes\n- Operating in the wrong tenant, subscription, region, resource group, or identity.\n- Creating public endpoints or broad RBAC assignments without a reviewed need.\n- Assuming a service, region, SKU, or quota is available or permanently free.\n- Applying infrastructure changes without a plan, approval, health check, or cleanup record.\n\nBest practices\nUse versioned IaC, policy-as-code, managed identities, protected deployments, private-by-default networking, budgets, observability, backups, change records, and explicit ownership.\n\nSummary\nYou can now apply professional project to azure cosmos db as a governed Azure state transition with evidence, cost awareness, and recovery.\n",
+  "content_file": "lessons/24-azure-cosmos-db-professional-project.json",
+  "content_mm": "မိတ်ဆက်\n\nAzure Cosmos DB: Professional project ကို Azure storage၊ database၊ backup နှင့် data resilience အဖြစ် Azure cloud workflow ထဲတွင် လေ့လာမည်။ Azure service name၊ CLI command၊ PowerShell cmdlet၊ Bicep resource၊ Terraform block၊ KQL operator၊ YAML key၊ resource ID နှင့် source code ကို မပြောင်းဘဲ Burmese explanation၊ permission၊ cost၊ cleanup နှင့် verification boundary ကို ဖြည့်စွက်ထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- Azure storage၊ database၊ backup နှင့် data resilience ၏ architecture၊ parameters၊ scope၊ output၊ dependency နှင့် failure mode ကို ရှင်းပြနိုင်ရန်။\n- Azure Portal၊ Azure CLI၊ Az PowerShell၊ Bicep၊ Terraform၊ Azure DevOps နှင့် GitHub Actions ကို ခွဲခြားအသုံးပြုနိုင်ရန်။\n- Identity၊ RBAC၊ network isolation၊ secret handling၊ observability၊ cost နှင့် rollback ကို သတ်မှတ်နိုင်ရန်။\n- Simulated/static lab နှင့် live Azure deployment ကို မရောထွေးဘဲ evidence-based verification လုပ်နိုင်ရန်။\n\nPrerequisites နှင့် service boundary\n\nAzure subscription၊ region၊ SKU၊ quota၊ license၊ tenant permission နှင့် provider availability သည် အခြေအနေအလိုက် ကွာနိုင်သည်။ Beginner lab ကို static/simulated workflow သို့မဟုတ် disposable low-cost resource group အဖြစ် သတ်မှတ်ပါ။ Microsoft Entra administrative roles နှင့် Azure resource RBAC roles မတူပါ။ Azure service names၊ preview/deprecated status၊ API version နှင့် pricing ကို official Microsoft Learn ဖြင့် ပြန်စစ်ပါ။\n\nAzure service overview နှင့် architecture\n\nAzure storage၊ database၊ backup နှင့် data resilience ကို tenant၊ management group၊ subscription၊ resource group၊ resource၊ identity၊ network၊ data plane/control plane၊ region/zone နှင့် shared-responsibility boundary တို့နဲ့ ချိတ်ဆက်နားလည်ပါ။ Small application architecture နှင့် enterprise landing zone ကို မတူညီသော complexity/cost/trade-off အဖြစ် ရှင်းပြပါ။ Architecture diagram များသည် illustrative ဖြစ်ပြီး live topology မဟုတ်ပါ။\n\nPortal၊ CLI၊ PowerShell နှင့် syntax reference\n\n```bash\naz group list --query \"[].name\" --output tsv\n```\n\nPortal instruction တွင် exact menu/region/SKU ကို version အလိုက် စစ်ပါ။ CLI/PowerShell output သည် subscription၊ permission၊ region နှင့် resource state အပေါ် မူတည်ပါသည်။ Bicep/Terraform/YAML/KQL sample များသည် static code ဖြစ်ပြီး website က Azure resource create/deploy မလုပ်ပါ။\n\nParameters၊ output၊ cost နှင့် cleanup\n\nRequired parameters၊ optional parameters၊ output format၊ role/permission၊ extension/provider requirement၊ region၊ selected SKU၊ runtime duration၊ estimated cost assumption နှင့် cleanup ကို အရင်ရေးပါ။ Budget alert သည် Azure spending အားလုံးကို အလိုအလျောက်မရပ်စေပါ။ Resource group၊ disks၊ public IP၊ snapshots၊ logs၊ registry၊ database backup နှင့် egress residual cost ကို cleanup ပြီးနောက် ပြန်စစ်ပါ။\n\nStep-by-step verification\n\n၁။ Target subscription/tenant/context ကို read-only command ဖြင့် စစ်ပါ။ ၂။ Resource name/tag/region/SKU/cost estimate ရေးပါ။ ၃။ Least-privilege identity နှင့် network boundary သတ်မှတ်ပါ။ ၄။ what-if/plan/dry-run သို့မဟုတ် simulated output ဖြင့် change review လုပ်ပါ။ ၅။ Live resource ရှိပါက logs၊ deployment status၊ health၊ cost နှင့် rollback စစ်ပါ။ ၆။ Resource cleanup နှင့် residual-cost verification လုပ်ပါ။\n\nReal-world use case\n\nAzure storage၊ database၊ backup နှင့် data resilience ကို web app၊ API၊ database၊ container၊ Kubernetes၊ data platform၊ CI/CD၊ monitoring သို့မဟုတ် enterprise landing zone ထဲတွင် အသုံးချပါ။ Production deployment သည် approval၊ policy၊ security review၊ backup၊ rollback နှင့် change record လိုအပ်သည်။\n\nSecurity နှင့် responsible cloud operations\n\nLeast privilege၊ managed identities၊ workload identity federation၊ Key Vault၊ private endpoints၊ NSG၊ Firewall၊ MFA၊ Conditional Access၊ secure service connections၊ OIDC၊ secret rotation၊ TLS verification၊ Defender/Sentinel၊ audit logs နှင့် backup protection သုံးပါ။ Owner permission ကို default မပေးပါနှင့်။ Credentials၊ client secrets၊ access tokens နှင့် private keys ကို website/source ထဲ မထည့်ပါနှင့်။\n\nCommon errors နှင့် troubleshooting\n\nWrong tenant/subscription၊ insufficient RBAC၊ region/SKU unavailable၊ quota၊ provider not registered၊ name collision၊ policy denial၊ API version mismatch၊ deprecated service၊ NSG/route/DNS failure၊ Terraform state conflict၊ pipeline secret၊ KQL table mismatch နှင့် unexpected cost တို့ကို context၊ activity log၊ deployment operation၊ az account show၊ Get-AzContext၊ what-if/plan နှင့် official docs ဖြင့် စစ်ပါ။ TLS/security controls ကို troubleshooting အတွက် မပိတ်ပါနှင့်။\n\nလက်တွေ့လေ့ကျင့်ခန်းနှင့် homework\n\n1. Azure Cosmos DB: Professional project ကို static/sample lab သို့မဟုတ် authorized disposable subscription တွင် basic၊ intermediate နှင့် failure-path သုံးမျိုး လေ့ကျင့်ပါ။\n2. Tenant/subscription/region/SKU/permission/cost assumption ရေးပါ။\n3. Bicep/Terraform/YAML/KQL/CLI example ကို validation command သို့မဟုတ် dry-run ဖြင့် စစ်ပါ။\n4. Backup၊ rollback၊ security၊ cleanup နှင့် residual-cost checklist ပြုလုပ်ပါ။\n5. Live Azure access မရှိပါက simulated/unverified ဟု မှတ်တမ်းတင်ပါ။\n\nQuiz နှင့် answer explanation\n\nAzure storage၊ database၊ backup နှင့် data resilience အတွက် command syntax သိရုံမက scope၊ identity၊ licensing၊ cost၊ region၊ service lifecycle၊ security၊ observability နှင့် rollback ကိုပါ စဉ်းစားပါ။ Simulated output သည် live Azure result မဟုတ်ပါ။\n\nအနှစ်ချုပ်\n\nAzure Cosmos DB: Professional project ပြီးဆုံးသောအခါ Azure service ကို သုံးနိုင်ခြင်းသာမက architecture၊ governance၊ permission၊ cost၊ security၊ automation နှင့် operational evidence ကိုပါ ရှင်းပြနိုင်ရမည်။\n\nOfficial references\n\nhttps://learn.microsoft.com/azure/\nhttps://learn.microsoft.com/cli/azure/\nhttps://learn.microsoft.com/powershell/azure/\nhttps://learn.microsoft.com/azure/azure-resource-manager/bicep/\nhttps://registry.terraform.io/providers/hashicorp/azurerm/latest/docs\nhttps://learn.microsoft.com/azure/devops/\nhttps://learn.microsoft.com/azure/azure-monitor/\nhttps://learn.microsoft.com/azure/data-explorer/kusto/query/",
+  "course_id": "95d5bf28-2d32-4255-bd54-f5bd95dda05d",
+  "course_slug": "microsoft-azure",
+  "description": "a portfolio-ready Azure cloud or DevOps project applying azure cosmos db",
+  "duration_minutes": 45,
+  "exercises": [
+    {
+      "id": "a3a4855e-5201-4d42-9e67-bca97ba1ac43-exercise-1",
+      "title": "Azure Cosmos DB: Professional project exercise 1",
+      "description": "Practice Azure Cosmos DB: Professional project in a safe Azure lab.",
+      "title_mm": "Azure Cosmos DB: Professional project လေ့ကျင့်ခန်း 1",
+      "description_mm": "Azure Cosmos DB: Professional project ကို static သို့မဟုတ် authorized disposable Azure lab ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Context၊ region၊ SKU၊ permission၊ cost assumption၊ dry-run/what-if/plan၊ output နှင့် cleanup evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct architecture/configuration၊ security note၊ estimated cost၊ rollback နှင့် resource cleanup ပါရမည်။",
+      "safety_notes_mm": "Real credentials၊ broad Owner role၊ public database၊ unreviewed apply/deploy၊ paid resource၊ production deletion နှင့် firewall lockout မလုပ်ပါနှင့်။"
+    },
+    {
+      "id": "a3a4855e-5201-4d42-9e67-bca97ba1ac43-exercise-2",
+      "title": "Azure Cosmos DB: Professional project exercise 2",
+      "description": "Practice Azure Cosmos DB: Professional project in a safe Azure lab.",
+      "title_mm": "Azure Cosmos DB: Professional project လေ့ကျင့်ခန်း 2",
+      "description_mm": "Azure Cosmos DB: Professional project ကို static သို့မဟုတ် authorized disposable Azure lab ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Context၊ region၊ SKU၊ permission၊ cost assumption၊ dry-run/what-if/plan၊ output နှင့် cleanup evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct architecture/configuration၊ security note၊ estimated cost၊ rollback နှင့် resource cleanup ပါရမည်။",
+      "safety_notes_mm": "Real credentials၊ broad Owner role၊ public database၊ unreviewed apply/deploy၊ paid resource၊ production deletion နှင့် firewall lockout မလုပ်ပါနှင့်။"
+    },
+    {
+      "id": "a3a4855e-5201-4d42-9e67-bca97ba1ac43-exercise-3",
+      "title": "Azure Cosmos DB: Professional project exercise 3",
+      "description": "Practice Azure Cosmos DB: Professional project in a safe Azure lab.",
+      "title_mm": "Azure Cosmos DB: Professional project လေ့ကျင့်ခန်း 3",
+      "description_mm": "Azure Cosmos DB: Professional project ကို static သို့မဟုတ် authorized disposable Azure lab ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Context၊ region၊ SKU၊ permission၊ cost assumption၊ dry-run/what-if/plan၊ output နှင့် cleanup evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct architecture/configuration၊ security note၊ estimated cost၊ rollback နှင့် resource cleanup ပါရမည်။",
+      "safety_notes_mm": "Real credentials၊ broad Owner role၊ public database၊ unreviewed apply/deploy၊ paid resource၊ production deletion နှင့် firewall lockout မလုပ်ပါနှင့်။"
+    }
+  ],
+  "id": "a3a4855e-5201-4d42-9e67-bca97ba1ac43",
+  "module_id": "807dc887-5de3-4f3f-a13e-7e8a77d1c3e5",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Azure scope, identity, security, cost, governance, and recovery.",
+    "id": "ceabc25c-1682-4951-b87e-3d307275a6e3",
+    "questions": [
+      {
+        "explanation": "Cloud changes are safe only when ownership and recovery are visible.",
+        "id": "77ebb276-bf2e-4260-94e2-2a242e6d524a",
+        "options": [
+          "Tenant, subscription, identity, scope, cost, evidence, and recovery",
+          "Only the portal color",
+          "A token in a script"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before applying professional project?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "What should be explicit before applying professional project? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Tenant, subscription, identity, scope, cost, evidence, and recovery — မြန်မာလိုရွေးချယ်မှု",
+          "Only the portal color — မြန်မာလိုရွေးချယ်မှု",
+          "A token in a script — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Cloud changes are safe only when ownership and recovery are visible. Identity၊ cost၊ security၊ region နှင့် cleanup boundary ကိုပါ စဉ်းစားပါ။"
+      },
+      {
+        "explanation": "Deployment success does not replace security review, monitoring, governance, or cost controls.",
+        "id": "077288e2-14eb-4b0c-a68c-454fb62c9567",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a successful Azure deployment proves that the architecture is secure and cost-safe.",
+        "question_type": "true_false",
+        "prompt_mm": "True or false: a successful Azure deployment proves that the architecture is secure and cost-safe. — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "True — မြန်မာလိုရွေးချယ်မှု",
+          "False — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Deployment success does not replace security review, monitoring, governance, or cost controls. Identity၊ cost၊ security၊ region နှင့် cleanup boundary ကိုပါ စဉ်းစားပါ။"
+      },
+      {
+        "explanation": "Scoped identities reduce accidental and credential exposure risk.",
+        "id": "aacff96c-93d6-4001-b30d-18676737d3f6",
+        "options": [
+          "Least-privilege RBAC and managed identities",
+          "Broad Owner access for every user",
+          "Secrets in source control"
+        ],
+        "position": 3,
+        "prompt": "Which Azure security practice is recommended?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Which Azure security practice is recommended? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Least-privilege RBAC and managed identities — မြန်မာလိုရွေးချယ်မှု",
+          "Broad Owner access for every user — မြန်မာလိုရွေးချယ်မှု",
+          "Secrets in source control — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Scoped identities reduce accidental and credential exposure risk. Identity၊ cost၊ security၊ region နှင့် cleanup boundary ကိုပါ စဉ်းစားပါ။"
+      },
+      {
+        "explanation": "Lifecycle and cost controls belong in the lab design.",
+        "id": "70632959-83ce-49ec-9198-7b54cbdced27",
+        "options": [
+          "Budget, expiry, tags, verification, and cleanup",
+          "Unlimited resources without monitoring",
+          "A shared production subscription"
+        ],
+        "position": 4,
+        "prompt": "What should a disposable lab include?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "What should a disposable lab include? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Budget, expiry, tags, verification, and cleanup — မြန်မာလိုရွေးချယ်မှု",
+          "Unlimited resources without monitoring — မြန်မာလိုရွေးချယ်မှု",
+          "A shared production subscription — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Lifecycle and cost controls belong in the lab design. Identity၊ cost၊ security၊ region နှင့် cleanup boundary ကိုပါ စဉ်းစားပါ။"
+      }
+    ],
+    "title": "Azure Cosmos DB: Professional project knowledge check",
+    "title_mm": "Azure Cosmos DB: Professional project knowledge check — မြန်မာလို",
+    "explanation_mm": "Azure context၊ permission၊ cost၊ security၊ cleanup နှင့် verification ကို ပြန်လည်စစ်ဆေးပါ။"
+  },
+  "slug": "24-azure-cosmos-db-professional-project",
+  "syntax_reference_ids": [],
+  "title": "Azure Cosmos DB: Professional project",
+  "translation": {
+    "english_available": true,
+    "english_length": 3725,
+    "myanmar_available": true,
+    "myanmar_length": 5868,
+    "myanmar_complete": true
+  },
+  "title_mm": "Azure Cosmos DB: Professional project — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "a portfolio-ready Azure cloud or DevOps project applying azure cosmos db — Azure storage၊ database၊ backup နှင့် data resilience ကို မြန်မာလို လေ့လာပါ။"
+}

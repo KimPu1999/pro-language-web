@@ -1,0 +1,1838 @@
+{
+  "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+  "course_slug": "docker",
+  "modules": [
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Introduction to Docker ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "2ef5d7e1-7a3c-4d20-9d95-9d25661ff9c9",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- secure Docker workflow နှင့် production DevOps architecture ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/01-what-docker-is-and-why-it-exists.json",
+          "description": "container packaging and reproducible application environments",
+          "id": "facf2635-7000-4f37-a52d-c17624374ef6",
+          "order_index": 1,
+          "slug": "01-what-docker-is-and-why-it-exists",
+          "title": "What Docker Is and Why It Exists"
+        },
+        {
+          "content_file": "lessons/01-containers-vs-virtual-machines.json",
+          "description": "isolation boundaries, images, kernels, and resource trade-offs",
+          "id": "7c7103a7-a160-487d-822b-dcb39719da4d",
+          "order_index": 2,
+          "slug": "01-containers-vs-virtual-machines",
+          "title": "Containers vs Virtual Machines"
+        },
+        {
+          "content_file": "lessons/01-install-docker-and-verify-the-engine.json",
+          "description": "safe local installation, contexts, and daemon access",
+          "id": "e9add89d-88d4-40ec-b44d-c5be06da1816",
+          "order_index": 3,
+          "slug": "01-install-docker-and-verify-the-engine",
+          "title": "Install Docker and Verify the Engine"
+        },
+        {
+          "content_file": "lessons/01-docker-engine-architecture.json",
+          "description": "CLI, daemon, images, containers, and registries",
+          "id": "04f2d3c5-d710-4f6e-80c5-1979599d6cb7",
+          "order_index": 4,
+          "slug": "01-docker-engine-architecture",
+          "title": "Docker Engine Architecture"
+        },
+        {
+          "content_file": "lessons/01-docker-cli-fundamentals.json",
+          "description": "safe inspection, explicit names, and repeatable commands",
+          "id": "bc934939-f52b-469a-abe3-2971d68cd0ec",
+          "order_index": 5,
+          "slug": "01-docker-cli-fundamentals",
+          "title": "Docker CLI Fundamentals"
+        },
+        {
+          "content_file": "lessons/01-container-lifecycle.json",
+          "description": "create, start, stop, restart, logs, and removal",
+          "id": "5d91fc5e-dac0-4b45-acc6-93c1c6e9011c",
+          "order_index": 6,
+          "slug": "01-container-lifecycle",
+          "title": "Container Lifecycle"
+        },
+        {
+          "content_file": "lessons/01-write-a-secure-first-dockerfile.json",
+          "description": "Dockerfile instructions, layers, non-root users, and build context",
+          "id": "13f3146d-feae-4fbb-bb3c-54bbc339ee79",
+          "order_index": 7,
+          "slug": "01-write-a-secure-first-dockerfile",
+          "title": "Write a Secure First Dockerfile"
+        },
+        {
+          "content_file": "lessons/01-docker-build-run-and-clean-up.json",
+          "description": "build context, cache, health expectations, and a first container lab",
+          "id": "5ab89ae6-c884-4d53-b9d9-a491546b29de",
+          "order_index": 8,
+          "slug": "01-docker-build-run-and-clean-up",
+          "title": "Docker Build, Run, and Clean Up"
+        }
+      ],
+      "order_index": 1,
+      "title": "Introduction to Docker",
+      "title_mm": "Introduction to Docker — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Containers vs Virtual Machines ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "70f24a5c-8dc2-4d7e-aef1-5c9814389909",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- container lifecycle၊ process isolation နှင့် resource boundary ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/02-containers-vs-virtual-machines-foundations.json",
+          "description": "This lesson applies containers vs virtual machines, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "801fb48b-4961-4234-9fa7-a82dd21b46b7",
+          "order_index": 1,
+          "slug": "02-containers-vs-virtual-machines-foundations",
+          "title": "Containers vs Virtual Machines: Foundations"
+        },
+        {
+          "content_file": "lessons/02-containers-vs-virtual-machines-implementation.json",
+          "description": "This lesson applies implementing containers vs virtual machines with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "a45e03cd-eb38-4d64-9bbf-89246c1622e2",
+          "order_index": 2,
+          "slug": "02-containers-vs-virtual-machines-implementation",
+          "title": "Containers vs Virtual Machines: Implementation"
+        },
+        {
+          "content_file": "lessons/02-containers-vs-virtual-machines-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for containers vs virtual machines. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "dda67c4b-e978-487a-a41b-73e73a8781a6",
+          "order_index": 3,
+          "slug": "02-containers-vs-virtual-machines-security-and-operations",
+          "title": "Containers vs Virtual Machines: Security and Operations"
+        },
+        {
+          "content_file": "lessons/02-containers-vs-virtual-machines-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for containers vs virtual machines. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "e175af90-c14c-4324-be32-53aa0f29c9e2",
+          "order_index": 4,
+          "slug": "02-containers-vs-virtual-machines-production-practice",
+          "title": "Containers vs Virtual Machines: Production Practice"
+        }
+      ],
+      "order_index": 2,
+      "title": "Containers vs Virtual Machines",
+      "title_mm": "Containers vs Virtual Machines — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Docker Installation & Setup ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "003a664a-e8f4-4e98-a766-fe1f0c33a74f",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- Docker installation၊ context နှင့် platform compatibility ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/03-docker-installation-setup-foundations.json",
+          "description": "This lesson applies docker installation & setup, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "259182ed-ca5f-476c-8d84-12ffab09a8f1",
+          "order_index": 1,
+          "slug": "03-docker-installation-setup-foundations",
+          "title": "Docker Installation & Setup: Foundations"
+        },
+        {
+          "content_file": "lessons/03-docker-installation-setup-implementation.json",
+          "description": "This lesson applies implementing docker installation & setup with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "8887de80-4c8a-4990-9a1b-0d107da0c5bc",
+          "order_index": 2,
+          "slug": "03-docker-installation-setup-implementation",
+          "title": "Docker Installation & Setup: Implementation"
+        },
+        {
+          "content_file": "lessons/03-docker-installation-setup-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for docker installation & setup. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "eddc7624-5928-48be-81f1-c139e7e7754f",
+          "order_index": 3,
+          "slug": "03-docker-installation-setup-security-and-operations",
+          "title": "Docker Installation & Setup: Security and Operations"
+        },
+        {
+          "content_file": "lessons/03-docker-installation-setup-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for docker installation & setup. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "21c81d53-537a-4c58-a320-3a4d6ea599fd",
+          "order_index": 4,
+          "slug": "03-docker-installation-setup-production-practice",
+          "title": "Docker Installation & Setup: Production Practice"
+        }
+      ],
+      "order_index": 3,
+      "title": "Docker Installation & Setup",
+      "title_mm": "Docker Installation & Setup — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Docker Architecture ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "7cbbbb3f-6f82-4bdd-a8cb-47f0c4608540",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- Docker daemon၊ CLI၊ image၊ container နှင့် registry architecture ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/04-docker-architecture-foundations.json",
+          "description": "This lesson applies docker architecture, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "f27dd383-afc6-4a30-83be-dcc5ef938c1f",
+          "order_index": 1,
+          "slug": "04-docker-architecture-foundations",
+          "title": "Docker Architecture: Foundations"
+        },
+        {
+          "content_file": "lessons/04-docker-architecture-implementation.json",
+          "description": "This lesson applies implementing docker architecture with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "eb8eda28-18d1-4487-827c-743dd37bd2c9",
+          "order_index": 2,
+          "slug": "04-docker-architecture-implementation",
+          "title": "Docker Architecture: Implementation"
+        },
+        {
+          "content_file": "lessons/04-docker-architecture-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for docker architecture. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "e168c80c-d010-4f08-a725-5ca7e111904d",
+          "order_index": 3,
+          "slug": "04-docker-architecture-security-and-operations",
+          "title": "Docker Architecture: Security and Operations"
+        },
+        {
+          "content_file": "lessons/04-docker-architecture-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for docker architecture. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "f48e9a5a-4ea6-403c-a770-4d00e19a224d",
+          "order_index": 4,
+          "slug": "04-docker-architecture-production-practice",
+          "title": "Docker Architecture: Production Practice"
+        }
+      ],
+      "order_index": 4,
+      "title": "Docker Architecture",
+      "title_mm": "Docker Architecture — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Docker CLI Fundamentals ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "0a6329d3-aafa-48fb-b888-fdf75ead813a",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- secure Docker workflow နှင့် production DevOps architecture ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/05-docker-cli-fundamentals-foundations.json",
+          "description": "This lesson applies docker cli fundamentals, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "fb7a85c7-9b04-43af-b160-c30cc47e1c65",
+          "order_index": 1,
+          "slug": "05-docker-cli-fundamentals-foundations",
+          "title": "Docker CLI Fundamentals: Foundations"
+        },
+        {
+          "content_file": "lessons/05-docker-cli-fundamentals-implementation.json",
+          "description": "This lesson applies implementing docker cli fundamentals with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "eed8bbb6-e4de-4975-87ff-5f386181d571",
+          "order_index": 2,
+          "slug": "05-docker-cli-fundamentals-implementation",
+          "title": "Docker CLI Fundamentals: Implementation"
+        },
+        {
+          "content_file": "lessons/05-docker-cli-fundamentals-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for docker cli fundamentals. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "f20c0f9d-3377-42e3-b5d3-888029e3d75b",
+          "order_index": 3,
+          "slug": "05-docker-cli-fundamentals-security-and-operations",
+          "title": "Docker CLI Fundamentals: Security and Operations"
+        },
+        {
+          "content_file": "lessons/05-docker-cli-fundamentals-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for docker cli fundamentals. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "6aa6a957-2927-46c5-9ad2-e6cc75c65d8c",
+          "order_index": 4,
+          "slug": "05-docker-cli-fundamentals-production-practice",
+          "title": "Docker CLI Fundamentals: Production Practice"
+        }
+      ],
+      "order_index": 5,
+      "title": "Docker CLI Fundamentals",
+      "title_mm": "Docker CLI Fundamentals — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Container Lifecycle ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "decce213-9303-46b7-97d6-7ec5e4cd227b",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- container lifecycle၊ process isolation နှင့် resource boundary ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/06-container-lifecycle-foundations.json",
+          "description": "This lesson applies container lifecycle, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "b62639b4-2a2c-4cfa-8407-d577dcbaa2db",
+          "order_index": 1,
+          "slug": "06-container-lifecycle-foundations",
+          "title": "Container Lifecycle: Foundations"
+        },
+        {
+          "content_file": "lessons/06-container-lifecycle-implementation.json",
+          "description": "This lesson applies implementing container lifecycle with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "74f63742-f4df-476a-8f20-ea2c406c7a6b",
+          "order_index": 2,
+          "slug": "06-container-lifecycle-implementation",
+          "title": "Container Lifecycle: Implementation"
+        },
+        {
+          "content_file": "lessons/06-container-lifecycle-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for container lifecycle. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "c617bab7-9773-47fb-9c07-32bf595662b7",
+          "order_index": 3,
+          "slug": "06-container-lifecycle-security-and-operations",
+          "title": "Container Lifecycle: Security and Operations"
+        },
+        {
+          "content_file": "lessons/06-container-lifecycle-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for container lifecycle. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "c60a7096-0028-4c42-8d65-1536f842e661",
+          "order_index": 4,
+          "slug": "06-container-lifecycle-production-practice",
+          "title": "Container Lifecycle: Production Practice"
+        }
+      ],
+      "order_index": 6,
+      "title": "Container Lifecycle",
+      "title_mm": "Container Lifecycle — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Docker Images ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "4311753b-f0c7-4d92-9a27-b29b31e7dac4",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- Docker image၊ layer၊ tag နှင့် build cache ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/07-docker-images-foundations.json",
+          "description": "This lesson applies docker images, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "7ccc4ed1-9b89-4653-9b05-7b3b807c0ea2",
+          "order_index": 1,
+          "slug": "07-docker-images-foundations",
+          "title": "Docker Images: Foundations"
+        },
+        {
+          "content_file": "lessons/07-docker-images-implementation.json",
+          "description": "This lesson applies implementing docker images with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "0d06d0a4-7277-4f11-bfd2-c2fd01d6a10b",
+          "order_index": 2,
+          "slug": "07-docker-images-implementation",
+          "title": "Docker Images: Implementation"
+        },
+        {
+          "content_file": "lessons/07-docker-images-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for docker images. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "0d1c3855-b3f2-4c18-8d60-8fd5bcce2027",
+          "order_index": 3,
+          "slug": "07-docker-images-security-and-operations",
+          "title": "Docker Images: Security and Operations"
+        },
+        {
+          "content_file": "lessons/07-docker-images-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for docker images. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "86f7e3b5-2957-457f-ae7f-06b8f34d89a0",
+          "order_index": 4,
+          "slug": "07-docker-images-production-practice",
+          "title": "Docker Images: Production Practice"
+        }
+      ],
+      "order_index": 7,
+      "title": "Docker Images",
+      "title_mm": "Docker Images — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Dockerfile Fundamentals ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "f1dbc940-4728-43f5-9b77-059c61f7169e",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- Dockerfile instruction၊ build နှင့် multi-stage image ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/08-dockerfile-fundamentals-foundations.json",
+          "description": "This lesson applies dockerfile fundamentals, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "32a7b4bb-ef7c-4067-b503-1c874be9fb24",
+          "order_index": 1,
+          "slug": "08-dockerfile-fundamentals-foundations",
+          "title": "Dockerfile Fundamentals: Foundations"
+        },
+        {
+          "content_file": "lessons/08-dockerfile-fundamentals-implementation.json",
+          "description": "This lesson applies implementing dockerfile fundamentals with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "c761d742-3331-4055-b9e1-53a610ceaa75",
+          "order_index": 2,
+          "slug": "08-dockerfile-fundamentals-implementation",
+          "title": "Dockerfile Fundamentals: Implementation"
+        },
+        {
+          "content_file": "lessons/08-dockerfile-fundamentals-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for dockerfile fundamentals. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "ef7087d4-f4d8-4189-a80a-9568b54d79f5",
+          "order_index": 3,
+          "slug": "08-dockerfile-fundamentals-security-and-operations",
+          "title": "Dockerfile Fundamentals: Security and Operations"
+        },
+        {
+          "content_file": "lessons/08-dockerfile-fundamentals-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for dockerfile fundamentals. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "ef3b35a2-2a69-46d9-b8bd-6d7a4755232f",
+          "order_index": 4,
+          "slug": "08-dockerfile-fundamentals-production-practice",
+          "title": "Dockerfile Fundamentals: Production Practice"
+        }
+      ],
+      "order_index": 8,
+      "title": "Dockerfile Fundamentals",
+      "title_mm": "Dockerfile Fundamentals — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Advanced Dockerfile ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "544f8551-71a5-4a63-b147-aac69f01435c",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- Dockerfile instruction၊ build နှင့် multi-stage image ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/09-advanced-dockerfile-foundations.json",
+          "description": "This lesson applies advanced dockerfile, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "e1bdc053-1174-4bf9-9310-360adaed1dd5",
+          "order_index": 1,
+          "slug": "09-advanced-dockerfile-foundations",
+          "title": "Advanced Dockerfile: Foundations"
+        },
+        {
+          "content_file": "lessons/09-advanced-dockerfile-implementation.json",
+          "description": "This lesson applies implementing advanced dockerfile with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "bfb11214-f06f-4efc-aea0-044d2af675c4",
+          "order_index": 2,
+          "slug": "09-advanced-dockerfile-implementation",
+          "title": "Advanced Dockerfile: Implementation"
+        },
+        {
+          "content_file": "lessons/09-advanced-dockerfile-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for advanced dockerfile. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "9161d37c-fda9-44d9-8ac9-15ab4c908e44",
+          "order_index": 3,
+          "slug": "09-advanced-dockerfile-security-and-operations",
+          "title": "Advanced Dockerfile: Security and Operations"
+        },
+        {
+          "content_file": "lessons/09-advanced-dockerfile-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for advanced dockerfile. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "b88282a6-97cf-452f-bc60-9979ec92c55b",
+          "order_index": 4,
+          "slug": "09-advanced-dockerfile-production-practice",
+          "title": "Advanced Dockerfile: Production Practice"
+        }
+      ],
+      "order_index": 9,
+      "title": "Advanced Dockerfile",
+      "title_mm": "Advanced Dockerfile — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Docker Build & BuildKit ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "acfb88e7-de33-42cc-a523-c82b77ed1ac2",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- secure Docker workflow နှင့် production DevOps architecture ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/10-docker-build-buildkit-foundations.json",
+          "description": "This lesson applies docker build & buildkit, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "a384968d-d406-4949-9307-feaa7b4251b7",
+          "order_index": 1,
+          "slug": "10-docker-build-buildkit-foundations",
+          "title": "Docker Build & BuildKit: Foundations"
+        },
+        {
+          "content_file": "lessons/10-docker-build-buildkit-implementation.json",
+          "description": "This lesson applies implementing docker build & buildkit with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "f54b8a43-9b66-434a-aaca-e580391d26d1",
+          "order_index": 2,
+          "slug": "10-docker-build-buildkit-implementation",
+          "title": "Docker Build & BuildKit: Implementation"
+        },
+        {
+          "content_file": "lessons/10-docker-build-buildkit-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for docker build & buildkit. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "10b6d342-fdb1-4eac-b998-e96f06a4ee6e",
+          "order_index": 3,
+          "slug": "10-docker-build-buildkit-security-and-operations",
+          "title": "Docker Build & BuildKit: Security and Operations"
+        },
+        {
+          "content_file": "lessons/10-docker-build-buildkit-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for docker build & buildkit. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "6cb4868d-ba97-46c8-9acc-ce76aae2045e",
+          "order_index": 4,
+          "slug": "10-docker-build-buildkit-production-practice",
+          "title": "Docker Build & BuildKit: Production Practice"
+        }
+      ],
+      "order_index": 10,
+      "title": "Docker Build & BuildKit",
+      "title_mm": "Docker Build & BuildKit — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Multi-Stage Builds ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "5328ecd3-537f-46fc-a42f-ffcf25ec9018",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- secure Docker workflow နှင့် production DevOps architecture ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/11-multi-stage-builds-foundations.json",
+          "description": "This lesson applies multi-stage builds, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "b2a398fe-b643-40e3-8d4d-5066101b97d0",
+          "order_index": 1,
+          "slug": "11-multi-stage-builds-foundations",
+          "title": "Multi-Stage Builds: Foundations"
+        },
+        {
+          "content_file": "lessons/11-multi-stage-builds-implementation.json",
+          "description": "This lesson applies implementing multi-stage builds with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "368104fe-2b4a-4e0e-9553-8e7d7f6ee51b",
+          "order_index": 2,
+          "slug": "11-multi-stage-builds-implementation",
+          "title": "Multi-Stage Builds: Implementation"
+        },
+        {
+          "content_file": "lessons/11-multi-stage-builds-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for multi-stage builds. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "00718d84-d795-4b6c-8b6a-c4883c9771c5",
+          "order_index": 3,
+          "slug": "11-multi-stage-builds-security-and-operations",
+          "title": "Multi-Stage Builds: Security and Operations"
+        },
+        {
+          "content_file": "lessons/11-multi-stage-builds-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for multi-stage builds. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "d09e49a2-bc8a-41f5-8171-f5422133466b",
+          "order_index": 4,
+          "slug": "11-multi-stage-builds-production-practice",
+          "title": "Multi-Stage Builds: Production Practice"
+        }
+      ],
+      "order_index": 11,
+      "title": "Multi-Stage Builds",
+      "title_mm": "Multi-Stage Builds — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Docker Networking Fundamentals ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "3b1e6ea6-80bf-4bf0-b8eb-1155e4ad9d04",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- container network၊ DNS၊ bridge နှင့် service discovery ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/12-docker-networking-fundamentals-foundations.json",
+          "description": "This lesson applies docker networking fundamentals, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "8c0fa05c-268d-4500-bc54-adcd47b1fedc",
+          "order_index": 1,
+          "slug": "12-docker-networking-fundamentals-foundations",
+          "title": "Docker Networking Fundamentals: Foundations"
+        },
+        {
+          "content_file": "lessons/12-docker-networking-fundamentals-implementation.json",
+          "description": "This lesson applies implementing docker networking fundamentals with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "e170ea31-9bc0-4839-8f44-0c957a8aaf45",
+          "order_index": 2,
+          "slug": "12-docker-networking-fundamentals-implementation",
+          "title": "Docker Networking Fundamentals: Implementation"
+        },
+        {
+          "content_file": "lessons/12-docker-networking-fundamentals-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for docker networking fundamentals. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "0a5ee1bd-9dd6-4033-8c1e-14ab596784ad",
+          "order_index": 3,
+          "slug": "12-docker-networking-fundamentals-security-and-operations",
+          "title": "Docker Networking Fundamentals: Security and Operations"
+        },
+        {
+          "content_file": "lessons/12-docker-networking-fundamentals-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for docker networking fundamentals. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "17175314-2bc4-4223-887e-9da2f98b57f9",
+          "order_index": 4,
+          "slug": "12-docker-networking-fundamentals-production-practice",
+          "title": "Docker Networking Fundamentals: Production Practice"
+        }
+      ],
+      "order_index": 12,
+      "title": "Docker Networking Fundamentals",
+      "title_mm": "Docker Networking Fundamentals — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Advanced Container Networking ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "a5a7308f-eaa3-4211-871a-aa872808038b",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- container lifecycle၊ process isolation နှင့် resource boundary ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/13-advanced-container-networking-foundations.json",
+          "description": "This lesson applies advanced container networking, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "4c4d5cde-ffc3-4f30-8dba-189fd5e2c7e4",
+          "order_index": 1,
+          "slug": "13-advanced-container-networking-foundations",
+          "title": "Advanced Container Networking: Foundations"
+        },
+        {
+          "content_file": "lessons/13-advanced-container-networking-implementation.json",
+          "description": "This lesson applies implementing advanced container networking with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "d726906b-181e-4e01-9ab8-312096a2cdb1",
+          "order_index": 2,
+          "slug": "13-advanced-container-networking-implementation",
+          "title": "Advanced Container Networking: Implementation"
+        },
+        {
+          "content_file": "lessons/13-advanced-container-networking-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for advanced container networking. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "0f870893-8369-4c09-911f-557d04eefca8",
+          "order_index": 3,
+          "slug": "13-advanced-container-networking-security-and-operations",
+          "title": "Advanced Container Networking: Security and Operations"
+        },
+        {
+          "content_file": "lessons/13-advanced-container-networking-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for advanced container networking. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "36e8179c-889c-4415-b6bc-951bb704f02d",
+          "order_index": 4,
+          "slug": "13-advanced-container-networking-production-practice",
+          "title": "Advanced Container Networking: Production Practice"
+        }
+      ],
+      "order_index": 13,
+      "title": "Advanced Container Networking",
+      "title_mm": "Advanced Container Networking — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Docker Volumes ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "eccb843d-0c78-4121-bc28-d820afb09fac",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- volume၊ bind mount၊ tmpfs နှင့် storage ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/14-docker-volumes-foundations.json",
+          "description": "This lesson applies docker volumes, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "49852580-9c16-4882-93f3-95538638b271",
+          "order_index": 1,
+          "slug": "14-docker-volumes-foundations",
+          "title": "Docker Volumes: Foundations"
+        },
+        {
+          "content_file": "lessons/14-docker-volumes-implementation.json",
+          "description": "This lesson applies implementing docker volumes with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "a362670c-4dd2-4f74-a3bc-21986750db6b",
+          "order_index": 2,
+          "slug": "14-docker-volumes-implementation",
+          "title": "Docker Volumes: Implementation"
+        },
+        {
+          "content_file": "lessons/14-docker-volumes-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for docker volumes. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "9bf9999c-216e-4aa1-bbec-c3a4d4f6701e",
+          "order_index": 3,
+          "slug": "14-docker-volumes-security-and-operations",
+          "title": "Docker Volumes: Security and Operations"
+        },
+        {
+          "content_file": "lessons/14-docker-volumes-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for docker volumes. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "0d50613d-a4d7-479d-a2ca-6558e6d8aa6b",
+          "order_index": 4,
+          "slug": "14-docker-volumes-production-practice",
+          "title": "Docker Volumes: Production Practice"
+        }
+      ],
+      "order_index": 14,
+      "title": "Docker Volumes",
+      "title_mm": "Docker Volumes — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Bind Mounts & Storage ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "feb1794d-de38-4e74-a51a-2bc98fdb5c8e",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- secure Docker workflow နှင့် production DevOps architecture ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/15-bind-mounts-storage-foundations.json",
+          "description": "This lesson applies bind mounts & storage, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "60099556-4d08-475e-88e5-2db80c5430da",
+          "order_index": 1,
+          "slug": "15-bind-mounts-storage-foundations",
+          "title": "Bind Mounts & Storage: Foundations"
+        },
+        {
+          "content_file": "lessons/15-bind-mounts-storage-implementation.json",
+          "description": "This lesson applies implementing bind mounts & storage with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "b022008c-1daf-41c8-b566-6c0d0827b932",
+          "order_index": 2,
+          "slug": "15-bind-mounts-storage-implementation",
+          "title": "Bind Mounts & Storage: Implementation"
+        },
+        {
+          "content_file": "lessons/15-bind-mounts-storage-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for bind mounts & storage. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "6c7e8642-b986-4f40-8314-ae4f2fae254d",
+          "order_index": 3,
+          "slug": "15-bind-mounts-storage-security-and-operations",
+          "title": "Bind Mounts & Storage: Security and Operations"
+        },
+        {
+          "content_file": "lessons/15-bind-mounts-storage-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for bind mounts & storage. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "27c15e1d-f2ea-482a-9c2d-36931e8e069a",
+          "order_index": 4,
+          "slug": "15-bind-mounts-storage-production-practice",
+          "title": "Bind Mounts & Storage: Production Practice"
+        }
+      ],
+      "order_index": 15,
+      "title": "Bind Mounts & Storage",
+      "title_mm": "Bind Mounts & Storage — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Environment Variables & Configuration ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "8b94aad3-3e8a-469f-924a-491247e053c8",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- secure Docker workflow နှင့် production DevOps architecture ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/16-environment-variables-configuration-foundations.json",
+          "description": "This lesson applies environment variables & configuration, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "060404a9-da5a-43e5-8ed3-2a18271ec033",
+          "order_index": 1,
+          "slug": "16-environment-variables-configuration-foundations",
+          "title": "Environment Variables & Configuration: Foundations"
+        },
+        {
+          "content_file": "lessons/16-environment-variables-configuration-implementation.json",
+          "description": "This lesson applies implementing environment variables & configuration with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "286fc254-30e9-4fd0-bc42-c01d8f5ad47d",
+          "order_index": 2,
+          "slug": "16-environment-variables-configuration-implementation",
+          "title": "Environment Variables & Configuration: Implementation"
+        },
+        {
+          "content_file": "lessons/16-environment-variables-configuration-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for environment variables & configuration. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "1ce8ca97-7778-4372-86e2-c95b4e86b5ea",
+          "order_index": 3,
+          "slug": "16-environment-variables-configuration-security-and-operations",
+          "title": "Environment Variables & Configuration: Security and Operations"
+        },
+        {
+          "content_file": "lessons/16-environment-variables-configuration-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for environment variables & configuration. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "3e8c2d92-db38-4da7-80d7-40be5adb51f2",
+          "order_index": 4,
+          "slug": "16-environment-variables-configuration-production-practice",
+          "title": "Environment Variables & Configuration: Production Practice"
+        }
+      ],
+      "order_index": 16,
+      "title": "Environment Variables & Configuration",
+      "title_mm": "Environment Variables & Configuration — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Docker Compose Fundamentals ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "9e5932de-2e1d-4be6-a06d-96e6c0ebe91d",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- Docker Compose YAML၊ multi-container service နှင့် secrets ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/17-docker-compose-fundamentals-foundations.json",
+          "description": "This lesson applies docker compose fundamentals, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "6ecd4ec1-2aab-45a6-a1c4-120d1409188e",
+          "order_index": 1,
+          "slug": "17-docker-compose-fundamentals-foundations",
+          "title": "Docker Compose Fundamentals: Foundations"
+        },
+        {
+          "content_file": "lessons/17-docker-compose-fundamentals-implementation.json",
+          "description": "This lesson applies implementing docker compose fundamentals with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "13b4d7f6-1a48-40a4-9482-ad05241f1a08",
+          "order_index": 2,
+          "slug": "17-docker-compose-fundamentals-implementation",
+          "title": "Docker Compose Fundamentals: Implementation"
+        },
+        {
+          "content_file": "lessons/17-docker-compose-fundamentals-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for docker compose fundamentals. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "8ce8bc71-432f-474d-8840-0d9735b79e59",
+          "order_index": 3,
+          "slug": "17-docker-compose-fundamentals-security-and-operations",
+          "title": "Docker Compose Fundamentals: Security and Operations"
+        },
+        {
+          "content_file": "lessons/17-docker-compose-fundamentals-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for docker compose fundamentals. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "50684d5f-0c77-412f-bd2d-92ec92037b92",
+          "order_index": 4,
+          "slug": "17-docker-compose-fundamentals-production-practice",
+          "title": "Docker Compose Fundamentals: Production Practice"
+        }
+      ],
+      "order_index": 17,
+      "title": "Docker Compose Fundamentals",
+      "title_mm": "Docker Compose Fundamentals — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Advanced Docker Compose ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "33054ce0-2aa4-4abb-9336-b867b575500b",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- Docker Compose YAML၊ multi-container service နှင့် secrets ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/18-advanced-docker-compose-foundations.json",
+          "description": "This lesson applies advanced docker compose, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "5d596ef9-a92e-4d63-a56f-f64b6e4505ee",
+          "order_index": 1,
+          "slug": "18-advanced-docker-compose-foundations",
+          "title": "Advanced Docker Compose: Foundations"
+        },
+        {
+          "content_file": "lessons/18-advanced-docker-compose-implementation.json",
+          "description": "This lesson applies implementing advanced docker compose with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "179ff956-17e8-48ae-9914-42b20e09d7c6",
+          "order_index": 2,
+          "slug": "18-advanced-docker-compose-implementation",
+          "title": "Advanced Docker Compose: Implementation"
+        },
+        {
+          "content_file": "lessons/18-advanced-docker-compose-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for advanced docker compose. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "29dcdbfe-074e-4977-b09e-95306e072d88",
+          "order_index": 3,
+          "slug": "18-advanced-docker-compose-security-and-operations",
+          "title": "Advanced Docker Compose: Security and Operations"
+        },
+        {
+          "content_file": "lessons/18-advanced-docker-compose-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for advanced docker compose. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "e8143a4b-d626-400a-89fd-83fccbb4bd26",
+          "order_index": 4,
+          "slug": "18-advanced-docker-compose-production-practice",
+          "title": "Advanced Docker Compose: Production Practice"
+        }
+      ],
+      "order_index": 18,
+      "title": "Advanced Docker Compose",
+      "title_mm": "Advanced Docker Compose — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Dockerizing Python Applications ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "feaad789-b27d-4415-bd4a-70b7de733f1b",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- Python/Django application container ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/19-dockerizing-python-applications-foundations.json",
+          "description": "This lesson applies dockerizing python applications, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "fbc4643e-5306-4690-a47a-7a1a5aebeb34",
+          "order_index": 1,
+          "slug": "19-dockerizing-python-applications-foundations",
+          "title": "Dockerizing Python Applications: Foundations"
+        },
+        {
+          "content_file": "lessons/19-dockerizing-python-applications-implementation.json",
+          "description": "This lesson applies implementing dockerizing python applications with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "13e36707-d553-499c-a139-f0312ad54629",
+          "order_index": 2,
+          "slug": "19-dockerizing-python-applications-implementation",
+          "title": "Dockerizing Python Applications: Implementation"
+        },
+        {
+          "content_file": "lessons/19-dockerizing-python-applications-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for dockerizing python applications. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "e7814520-270b-4df0-970f-54ebf1145945",
+          "order_index": 3,
+          "slug": "19-dockerizing-python-applications-security-and-operations",
+          "title": "Dockerizing Python Applications: Security and Operations"
+        },
+        {
+          "content_file": "lessons/19-dockerizing-python-applications-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for dockerizing python applications. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "be313a6f-ce2d-4741-af67-9f32fccff805",
+          "order_index": 4,
+          "slug": "19-dockerizing-python-applications-production-practice",
+          "title": "Dockerizing Python Applications: Production Practice"
+        }
+      ],
+      "order_index": 19,
+      "title": "Dockerizing Python Applications",
+      "title_mm": "Dockerizing Python Applications — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Dockerizing Django Applications ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "30e19916-8ed5-44c5-8288-c801680dbf80",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- secure Docker workflow နှင့် production DevOps architecture ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/20-dockerizing-django-applications-foundations.json",
+          "description": "This lesson applies dockerizing django applications, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "3b6b5c07-e3e9-4a4a-a5e5-2f7183208114",
+          "order_index": 1,
+          "slug": "20-dockerizing-django-applications-foundations",
+          "title": "Dockerizing Django Applications: Foundations"
+        },
+        {
+          "content_file": "lessons/20-dockerizing-django-applications-implementation.json",
+          "description": "This lesson applies implementing dockerizing django applications with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "942c77ed-3164-4003-9943-0a5fda0eea7c",
+          "order_index": 2,
+          "slug": "20-dockerizing-django-applications-implementation",
+          "title": "Dockerizing Django Applications: Implementation"
+        },
+        {
+          "content_file": "lessons/20-dockerizing-django-applications-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for dockerizing django applications. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "f9106b65-1a1a-4aee-9c9b-e7d8849e746c",
+          "order_index": 3,
+          "slug": "20-dockerizing-django-applications-security-and-operations",
+          "title": "Dockerizing Django Applications: Security and Operations"
+        },
+        {
+          "content_file": "lessons/20-dockerizing-django-applications-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for dockerizing django applications. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "fc262aab-a8c8-4d8f-ba2e-eba0e5aa63fd",
+          "order_index": 4,
+          "slug": "20-dockerizing-django-applications-production-practice",
+          "title": "Dockerizing Django Applications: Production Practice"
+        }
+      ],
+      "order_index": 20,
+      "title": "Dockerizing Django Applications",
+      "title_mm": "Dockerizing Django Applications — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Dockerizing Node.js & React ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "ef9d04d1-8721-47ec-8d55-ba269ff5a828",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- Node.js/React/Next.js container ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/21-dockerizing-node-js-react-foundations.json",
+          "description": "This lesson applies dockerizing node.js & react, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "575c65e0-6ee0-4dcc-85aa-0674f4dc70a0",
+          "order_index": 1,
+          "slug": "21-dockerizing-node-js-react-foundations",
+          "title": "Dockerizing Node.js & React: Foundations"
+        },
+        {
+          "content_file": "lessons/21-dockerizing-node-js-react-implementation.json",
+          "description": "This lesson applies implementing dockerizing node.js & react with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "762530c0-7538-4331-bf4e-a3afce5486cf",
+          "order_index": 2,
+          "slug": "21-dockerizing-node-js-react-implementation",
+          "title": "Dockerizing Node.js & React: Implementation"
+        },
+        {
+          "content_file": "lessons/21-dockerizing-node-js-react-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for dockerizing node.js & react. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "d88fdc12-ebd7-425b-82e0-b2790c1431d4",
+          "order_index": 3,
+          "slug": "21-dockerizing-node-js-react-security-and-operations",
+          "title": "Dockerizing Node.js & React: Security and Operations"
+        },
+        {
+          "content_file": "lessons/21-dockerizing-node-js-react-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for dockerizing node.js & react. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "a2f8a0e1-cb2f-4aa3-a03e-ac69ce9dc153",
+          "order_index": 4,
+          "slug": "21-dockerizing-node-js-react-production-practice",
+          "title": "Dockerizing Node.js & React: Production Practice"
+        }
+      ],
+      "order_index": 21,
+      "title": "Dockerizing Node.js & React",
+      "title_mm": "Dockerizing Node.js & React — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Dockerizing Laravel & PHP ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "2e7d6c55-8db5-4077-8ea0-9f3ff221415e",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- secure Docker workflow နှင့် production DevOps architecture ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/22-dockerizing-laravel-php-foundations.json",
+          "description": "This lesson applies dockerizing laravel & php, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "ff40b00f-75ca-4397-b869-131c0320053a",
+          "order_index": 1,
+          "slug": "22-dockerizing-laravel-php-foundations",
+          "title": "Dockerizing Laravel & PHP: Foundations"
+        },
+        {
+          "content_file": "lessons/22-dockerizing-laravel-php-implementation.json",
+          "description": "This lesson applies implementing dockerizing laravel & php with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "46cb3109-bbcc-4116-8ced-baca9b9cf1f9",
+          "order_index": 2,
+          "slug": "22-dockerizing-laravel-php-implementation",
+          "title": "Dockerizing Laravel & PHP: Implementation"
+        },
+        {
+          "content_file": "lessons/22-dockerizing-laravel-php-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for dockerizing laravel & php. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "50bb9460-d701-4e3f-bafb-a3a18cd95184",
+          "order_index": 3,
+          "slug": "22-dockerizing-laravel-php-security-and-operations",
+          "title": "Dockerizing Laravel & PHP: Security and Operations"
+        },
+        {
+          "content_file": "lessons/22-dockerizing-laravel-php-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for dockerizing laravel & php. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "bf29fd98-8122-4646-b22f-6b32796681d5",
+          "order_index": 4,
+          "slug": "22-dockerizing-laravel-php-production-practice",
+          "title": "Dockerizing Laravel & PHP: Production Practice"
+        }
+      ],
+      "order_index": 22,
+      "title": "Dockerizing Laravel & PHP",
+      "title_mm": "Dockerizing Laravel & PHP — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Docker Hub & Registries ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "983d1b68-80e7-4adf-b515-e7e6850664ac",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- secure Docker workflow နှင့် production DevOps architecture ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/23-docker-hub-registries-foundations.json",
+          "description": "This lesson applies docker hub & registries, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "e9bd1367-dc8a-4701-b161-52e9668332e1",
+          "order_index": 1,
+          "slug": "23-docker-hub-registries-foundations",
+          "title": "Docker Hub & Registries: Foundations"
+        },
+        {
+          "content_file": "lessons/23-docker-hub-registries-implementation.json",
+          "description": "This lesson applies implementing docker hub & registries with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "ef2370da-d3d6-447d-8e35-bbff88bf8863",
+          "order_index": 2,
+          "slug": "23-docker-hub-registries-implementation",
+          "title": "Docker Hub & Registries: Implementation"
+        },
+        {
+          "content_file": "lessons/23-docker-hub-registries-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for docker hub & registries. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "ca9ebb91-a59b-47f2-8e10-3bb035ff4899",
+          "order_index": 3,
+          "slug": "23-docker-hub-registries-security-and-operations",
+          "title": "Docker Hub & Registries: Security and Operations"
+        },
+        {
+          "content_file": "lessons/23-docker-hub-registries-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for docker hub & registries. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "4af2b4fc-1f02-4232-9f28-17b23f4bc1c9",
+          "order_index": 4,
+          "slug": "23-docker-hub-registries-production-practice",
+          "title": "Docker Hub & Registries: Production Practice"
+        }
+      ],
+      "order_index": 23,
+      "title": "Docker Hub & Registries",
+      "title_mm": "Docker Hub & Registries — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Image Versioning & Publishing ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "c8793dc0-abad-4581-861f-099d3bd4a4d6",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- Docker image၊ layer၊ tag နှင့် build cache ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/24-image-versioning-publishing-foundations.json",
+          "description": "This lesson applies image versioning & publishing, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "30f84fae-2f81-43dc-be3a-6bcc7dca0c50",
+          "order_index": 1,
+          "slug": "24-image-versioning-publishing-foundations",
+          "title": "Image Versioning & Publishing: Foundations"
+        },
+        {
+          "content_file": "lessons/24-image-versioning-publishing-implementation.json",
+          "description": "This lesson applies implementing image versioning & publishing with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "195436a3-aa09-4189-a582-96939157713e",
+          "order_index": 2,
+          "slug": "24-image-versioning-publishing-implementation",
+          "title": "Image Versioning & Publishing: Implementation"
+        },
+        {
+          "content_file": "lessons/24-image-versioning-publishing-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for image versioning & publishing. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "d9992f3c-956a-4b5a-8374-74e20e090c29",
+          "order_index": 3,
+          "slug": "24-image-versioning-publishing-security-and-operations",
+          "title": "Image Versioning & Publishing: Security and Operations"
+        },
+        {
+          "content_file": "lessons/24-image-versioning-publishing-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for image versioning & publishing. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "c4b53f9c-fae8-43ca-bba4-15a156fc888d",
+          "order_index": 4,
+          "slug": "24-image-versioning-publishing-production-practice",
+          "title": "Image Versioning & Publishing: Production Practice"
+        }
+      ],
+      "order_index": 24,
+      "title": "Image Versioning & Publishing",
+      "title_mm": "Image Versioning & Publishing — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Docker Security Fundamentals ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "cd6f82fb-e8ea-4b4a-8406-ac4071559a56",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- container security၊ rootless mode၊ capabilities နှင့် supply chain ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/25-docker-security-fundamentals-foundations.json",
+          "description": "This lesson applies docker security fundamentals, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "875a5284-bba3-44ec-ad85-f86c4d982d13",
+          "order_index": 1,
+          "slug": "25-docker-security-fundamentals-foundations",
+          "title": "Docker Security Fundamentals: Foundations"
+        },
+        {
+          "content_file": "lessons/25-docker-security-fundamentals-implementation.json",
+          "description": "This lesson applies implementing docker security fundamentals with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "d8841406-5819-4a44-8bc8-64fcd51c7395",
+          "order_index": 2,
+          "slug": "25-docker-security-fundamentals-implementation",
+          "title": "Docker Security Fundamentals: Implementation"
+        },
+        {
+          "content_file": "lessons/25-docker-security-fundamentals-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for docker security fundamentals. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "483e6c1e-c963-4844-b1c8-ac0db2692c93",
+          "order_index": 3,
+          "slug": "25-docker-security-fundamentals-security-and-operations",
+          "title": "Docker Security Fundamentals: Security and Operations"
+        },
+        {
+          "content_file": "lessons/25-docker-security-fundamentals-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for docker security fundamentals. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "83253ff4-75b0-4b26-885e-c6cdf067111f",
+          "order_index": 4,
+          "slug": "25-docker-security-fundamentals-production-practice",
+          "title": "Docker Security Fundamentals: Production Practice"
+        }
+      ],
+      "order_index": 25,
+      "title": "Docker Security Fundamentals",
+      "title_mm": "Docker Security Fundamentals — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Image Scanning & Supply Chain ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "130484c5-d870-4584-a9ce-e1ce63b382ab",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- Docker image၊ layer၊ tag နှင့် build cache ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/26-image-scanning-supply-chain-foundations.json",
+          "description": "This lesson applies image scanning & supply chain, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "56b2726a-2180-4cae-95da-bad580bc9ba4",
+          "order_index": 1,
+          "slug": "26-image-scanning-supply-chain-foundations",
+          "title": "Image Scanning & Supply Chain: Foundations"
+        },
+        {
+          "content_file": "lessons/26-image-scanning-supply-chain-implementation.json",
+          "description": "This lesson applies implementing image scanning & supply chain with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "6f64f87b-41c7-48ab-96e6-a8b375afe211",
+          "order_index": 2,
+          "slug": "26-image-scanning-supply-chain-implementation",
+          "title": "Image Scanning & Supply Chain: Implementation"
+        },
+        {
+          "content_file": "lessons/26-image-scanning-supply-chain-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for image scanning & supply chain. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "16edde8b-1dfa-4642-a1b7-d6f5aaee2207",
+          "order_index": 3,
+          "slug": "26-image-scanning-supply-chain-security-and-operations",
+          "title": "Image Scanning & Supply Chain: Security and Operations"
+        },
+        {
+          "content_file": "lessons/26-image-scanning-supply-chain-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for image scanning & supply chain. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "1dc3eacb-43d4-4090-a566-518b4f563ccd",
+          "order_index": 4,
+          "slug": "26-image-scanning-supply-chain-production-practice",
+          "title": "Image Scanning & Supply Chain: Production Practice"
+        }
+      ],
+      "order_index": 26,
+      "title": "Image Scanning & Supply Chain",
+      "title_mm": "Image Scanning & Supply Chain — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Secrets & Runtime Security ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "906750ab-7fa9-456f-ad1b-8070dcc4ac94",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- container security၊ rootless mode၊ capabilities နှင့် supply chain ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/27-secrets-runtime-security-foundations.json",
+          "description": "This lesson applies secrets & runtime security, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "79c021e5-a05f-4937-9911-64707b5efcc2",
+          "order_index": 1,
+          "slug": "27-secrets-runtime-security-foundations",
+          "title": "Secrets & Runtime Security: Foundations"
+        },
+        {
+          "content_file": "lessons/27-secrets-runtime-security-implementation.json",
+          "description": "This lesson applies implementing secrets & runtime security with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "04e3a1fe-ca9d-451a-b720-6cf41854fc07",
+          "order_index": 2,
+          "slug": "27-secrets-runtime-security-implementation",
+          "title": "Secrets & Runtime Security: Implementation"
+        },
+        {
+          "content_file": "lessons/27-secrets-runtime-security-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for secrets & runtime security. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "23d98463-9dad-4da0-95c9-ce2e156cedf8",
+          "order_index": 3,
+          "slug": "27-secrets-runtime-security-security-and-operations",
+          "title": "Secrets & Runtime Security: Security and Operations"
+        },
+        {
+          "content_file": "lessons/27-secrets-runtime-security-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for secrets & runtime security. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "1ea90037-7ac5-4011-9c02-0c3968ffa3eb",
+          "order_index": 4,
+          "slug": "27-secrets-runtime-security-production-practice",
+          "title": "Secrets & Runtime Security: Production Practice"
+        }
+      ],
+      "order_index": 27,
+      "title": "Secrets & Runtime Security",
+      "title_mm": "Secrets & Runtime Security — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Rootless Docker & Hardening ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "86a9f952-8d92-43c6-8660-5ce6968eea73",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- secure Docker workflow နှင့် production DevOps architecture ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/28-rootless-docker-hardening-foundations.json",
+          "description": "This lesson applies rootless docker & hardening, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "4ecb989d-3f77-4651-8531-4b6a83d442fd",
+          "order_index": 1,
+          "slug": "28-rootless-docker-hardening-foundations",
+          "title": "Rootless Docker & Hardening: Foundations"
+        },
+        {
+          "content_file": "lessons/28-rootless-docker-hardening-implementation.json",
+          "description": "This lesson applies implementing rootless docker & hardening with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "7d436a69-3386-4d0b-8505-e2a9e30f33cd",
+          "order_index": 2,
+          "slug": "28-rootless-docker-hardening-implementation",
+          "title": "Rootless Docker & Hardening: Implementation"
+        },
+        {
+          "content_file": "lessons/28-rootless-docker-hardening-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for rootless docker & hardening. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "beda5ee3-1c3b-472c-ad47-8f943fadb790",
+          "order_index": 3,
+          "slug": "28-rootless-docker-hardening-security-and-operations",
+          "title": "Rootless Docker & Hardening: Security and Operations"
+        },
+        {
+          "content_file": "lessons/28-rootless-docker-hardening-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for rootless docker & hardening. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "af6b0c24-f424-4564-a896-f07dfdf2f80a",
+          "order_index": 4,
+          "slug": "28-rootless-docker-hardening-production-practice",
+          "title": "Rootless Docker & Hardening: Production Practice"
+        }
+      ],
+      "order_index": 28,
+      "title": "Rootless Docker & Hardening",
+      "title_mm": "Rootless Docker & Hardening — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Container Logs & Monitoring ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "7c775a27-0547-482b-9fc6-f94e6b43845f",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- container lifecycle၊ process isolation နှင့် resource boundary ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/29-container-logs-monitoring-foundations.json",
+          "description": "This lesson applies container logs & monitoring, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "c3d686d0-6824-45c3-b21f-dff7e37beb07",
+          "order_index": 1,
+          "slug": "29-container-logs-monitoring-foundations",
+          "title": "Container Logs & Monitoring: Foundations"
+        },
+        {
+          "content_file": "lessons/29-container-logs-monitoring-implementation.json",
+          "description": "This lesson applies implementing container logs & monitoring with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "0da4cbbc-7b08-452d-8748-1ef32b5aba0a",
+          "order_index": 2,
+          "slug": "29-container-logs-monitoring-implementation",
+          "title": "Container Logs & Monitoring: Implementation"
+        },
+        {
+          "content_file": "lessons/29-container-logs-monitoring-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for container logs & monitoring. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "f8b46d92-204b-4e7f-b3f0-4bcc99a9222d",
+          "order_index": 3,
+          "slug": "29-container-logs-monitoring-security-and-operations",
+          "title": "Container Logs & Monitoring: Security and Operations"
+        },
+        {
+          "content_file": "lessons/29-container-logs-monitoring-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for container logs & monitoring. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "1be1a411-fb23-455c-a144-09a6a64b4d28",
+          "order_index": 4,
+          "slug": "29-container-logs-monitoring-production-practice",
+          "title": "Container Logs & Monitoring: Production Practice"
+        }
+      ],
+      "order_index": 29,
+      "title": "Container Logs & Monitoring",
+      "title_mm": "Container Logs & Monitoring — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Container Resource Management ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "0b8107b3-ab79-4a75-82bb-ecc89252c075",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- container lifecycle၊ process isolation နှင့် resource boundary ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/30-container-resource-management-foundations.json",
+          "description": "This lesson applies container resource management, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "720f9137-b536-4997-b320-ffad0a3dd3be",
+          "order_index": 1,
+          "slug": "30-container-resource-management-foundations",
+          "title": "Container Resource Management: Foundations"
+        },
+        {
+          "content_file": "lessons/30-container-resource-management-implementation.json",
+          "description": "This lesson applies implementing container resource management with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "0511e478-ef2e-43c8-a910-2960d808adeb",
+          "order_index": 2,
+          "slug": "30-container-resource-management-implementation",
+          "title": "Container Resource Management: Implementation"
+        },
+        {
+          "content_file": "lessons/30-container-resource-management-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for container resource management. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "aeccd1b0-ecc9-44bb-a101-4c1af3369c40",
+          "order_index": 3,
+          "slug": "30-container-resource-management-security-and-operations",
+          "title": "Container Resource Management: Security and Operations"
+        },
+        {
+          "content_file": "lessons/30-container-resource-management-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for container resource management. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "6bbb078f-2c7e-40fb-abea-0ee8dc87b152",
+          "order_index": 4,
+          "slug": "30-container-resource-management-production-practice",
+          "title": "Container Resource Management: Production Practice"
+        }
+      ],
+      "order_index": 30,
+      "title": "Container Resource Management",
+      "title_mm": "Container Resource Management — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Docker Performance Optimization ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "2b21a3c9-1988-4618-8be9-6f0a9e750c91",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- container performance နှင့် resource optimization ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/31-docker-performance-optimization-foundations.json",
+          "description": "This lesson applies docker performance optimization, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "2433fc7d-546a-421b-ae0b-2d9bcbc2813e",
+          "order_index": 1,
+          "slug": "31-docker-performance-optimization-foundations",
+          "title": "Docker Performance Optimization: Foundations"
+        },
+        {
+          "content_file": "lessons/31-docker-performance-optimization-implementation.json",
+          "description": "This lesson applies implementing docker performance optimization with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "a2001fb7-029a-4749-be50-2d4f98b59fa0",
+          "order_index": 2,
+          "slug": "31-docker-performance-optimization-implementation",
+          "title": "Docker Performance Optimization: Implementation"
+        },
+        {
+          "content_file": "lessons/31-docker-performance-optimization-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for docker performance optimization. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "c8bb6f66-95fc-4b7f-a527-5f9260e349fa",
+          "order_index": 3,
+          "slug": "31-docker-performance-optimization-security-and-operations",
+          "title": "Docker Performance Optimization: Security and Operations"
+        },
+        {
+          "content_file": "lessons/31-docker-performance-optimization-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for docker performance optimization. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "3814c0de-20f5-49b3-9c14-7c8953cdd610",
+          "order_index": 4,
+          "slug": "31-docker-performance-optimization-production-practice",
+          "title": "Docker Performance Optimization: Production Practice"
+        }
+      ],
+      "order_index": 31,
+      "title": "Docker Performance Optimization",
+      "title_mm": "Docker Performance Optimization — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Backup & Recovery ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "f945bca0-8356-4e12-a317-44ab969e1cc0",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- backup၊ recovery နှင့် production resilience ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/32-backup-recovery-foundations.json",
+          "description": "This lesson applies backup & recovery, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "20352fb9-85d9-4888-86bb-24eca5312686",
+          "order_index": 1,
+          "slug": "32-backup-recovery-foundations",
+          "title": "Backup & Recovery: Foundations"
+        },
+        {
+          "content_file": "lessons/32-backup-recovery-implementation.json",
+          "description": "This lesson applies implementing backup & recovery with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "ac4b5425-b299-4953-9d93-fdb9dee4a052",
+          "order_index": 2,
+          "slug": "32-backup-recovery-implementation",
+          "title": "Backup & Recovery: Implementation"
+        },
+        {
+          "content_file": "lessons/32-backup-recovery-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for backup & recovery. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "a9917c21-972e-4ef6-a963-cf03bd5d093c",
+          "order_index": 3,
+          "slug": "32-backup-recovery-security-and-operations",
+          "title": "Backup & Recovery: Security and Operations"
+        },
+        {
+          "content_file": "lessons/32-backup-recovery-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for backup & recovery. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "04ccaa04-689c-440b-904a-4ff6320f342d",
+          "order_index": 4,
+          "slug": "32-backup-recovery-production-practice",
+          "title": "Backup & Recovery: Production Practice"
+        }
+      ],
+      "order_index": 32,
+      "title": "Backup & Recovery",
+      "title_mm": "Backup & Recovery — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Docker in Production ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "48664629-480b-4ace-baff-c2614d32e3ed",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- secure Docker workflow နှင့် production DevOps architecture ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/33-docker-in-production-foundations.json",
+          "description": "This lesson applies docker in production, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "fde7ad91-f5e0-496d-a120-ed84dab813d9",
+          "order_index": 1,
+          "slug": "33-docker-in-production-foundations",
+          "title": "Docker in Production: Foundations"
+        },
+        {
+          "content_file": "lessons/33-docker-in-production-implementation.json",
+          "description": "This lesson applies implementing docker in production with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "a3b91663-e8b3-4594-9a88-ae336517a33b",
+          "order_index": 2,
+          "slug": "33-docker-in-production-implementation",
+          "title": "Docker in Production: Implementation"
+        },
+        {
+          "content_file": "lessons/33-docker-in-production-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for docker in production. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "b4fc1f5b-3ebd-49dc-974b-97d09b19c532",
+          "order_index": 3,
+          "slug": "33-docker-in-production-security-and-operations",
+          "title": "Docker in Production: Security and Operations"
+        },
+        {
+          "content_file": "lessons/33-docker-in-production-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for docker in production. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "92483c33-2dae-43dd-b22e-5d5bfb049719",
+          "order_index": 4,
+          "slug": "33-docker-in-production-production-practice",
+          "title": "Docker in Production: Production Practice"
+        }
+      ],
+      "order_index": 33,
+      "title": "Docker in Production",
+      "title_mm": "Docker in Production — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Docker CI/CD Pipelines ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "06b1b1cd-de62-4fbb-9fd0-713cb65e3fbc",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- Docker CI/CD၊ automated testing နှင့် release ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/34-docker-ci-cd-pipelines-foundations.json",
+          "description": "This lesson applies docker ci/cd pipelines, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "ed1f3c0d-8f2d-48b1-b481-d173ede17d31",
+          "order_index": 1,
+          "slug": "34-docker-ci-cd-pipelines-foundations",
+          "title": "Docker CI/CD Pipelines: Foundations"
+        },
+        {
+          "content_file": "lessons/34-docker-ci-cd-pipelines-implementation.json",
+          "description": "This lesson applies implementing docker ci/cd pipelines with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "107bd8fd-8579-4625-a121-daa85e6c6b4c",
+          "order_index": 2,
+          "slug": "34-docker-ci-cd-pipelines-implementation",
+          "title": "Docker CI/CD Pipelines: Implementation"
+        },
+        {
+          "content_file": "lessons/34-docker-ci-cd-pipelines-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for docker ci/cd pipelines. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "55469211-065a-4640-becc-e4353d234ef7",
+          "order_index": 3,
+          "slug": "34-docker-ci-cd-pipelines-security-and-operations",
+          "title": "Docker CI/CD Pipelines: Security and Operations"
+        },
+        {
+          "content_file": "lessons/34-docker-ci-cd-pipelines-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for docker ci/cd pipelines. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "9aa8a3fe-7fab-4187-b1b4-df346955311a",
+          "order_index": 4,
+          "slug": "34-docker-ci-cd-pipelines-production-practice",
+          "title": "Docker CI/CD Pipelines: Production Practice"
+        }
+      ],
+      "order_index": 34,
+      "title": "Docker CI/CD Pipelines",
+      "title_mm": "Docker CI/CD Pipelines — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Cloud Container Deployment ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "18bc1067-a99c-48c1-a656-4a195c399ca7",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- container lifecycle၊ process isolation နှင့် resource boundary ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/35-cloud-container-deployment-foundations.json",
+          "description": "This lesson applies cloud container deployment, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "de9d315a-c5d8-41f9-8b75-f5b437ce5d7e",
+          "order_index": 1,
+          "slug": "35-cloud-container-deployment-foundations",
+          "title": "Cloud Container Deployment: Foundations"
+        },
+        {
+          "content_file": "lessons/35-cloud-container-deployment-implementation.json",
+          "description": "This lesson applies implementing cloud container deployment with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "bf492ed3-2911-4794-a54b-52d0c1b4367b",
+          "order_index": 2,
+          "slug": "35-cloud-container-deployment-implementation",
+          "title": "Cloud Container Deployment: Implementation"
+        },
+        {
+          "content_file": "lessons/35-cloud-container-deployment-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for cloud container deployment. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "17ed01a8-053a-48b8-8f2f-f7f51e3bcbfb",
+          "order_index": 3,
+          "slug": "35-cloud-container-deployment-security-and-operations",
+          "title": "Cloud Container Deployment: Security and Operations"
+        },
+        {
+          "content_file": "lessons/35-cloud-container-deployment-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for cloud container deployment. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "3a12497e-1f0d-46c6-b477-d183ec7de042",
+          "order_index": 4,
+          "slug": "35-cloud-container-deployment-production-practice",
+          "title": "Cloud Container Deployment: Production Practice"
+        }
+      ],
+      "order_index": 35,
+      "title": "Cloud Container Deployment",
+      "title_mm": "Cloud Container Deployment — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Docker & Kubernetes Fundamentals ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "31a7056d-9ecb-46fb-9c93-7f98755b04e8",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- Docker နှင့် Kubernetes integration ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/36-docker-kubernetes-fundamentals-foundations.json",
+          "description": "This lesson applies docker & kubernetes fundamentals, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "b66bac1c-20ab-44b5-96cf-44b5ad5a403a",
+          "order_index": 1,
+          "slug": "36-docker-kubernetes-fundamentals-foundations",
+          "title": "Docker & Kubernetes Fundamentals: Foundations"
+        },
+        {
+          "content_file": "lessons/36-docker-kubernetes-fundamentals-implementation.json",
+          "description": "This lesson applies implementing docker & kubernetes fundamentals with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "885158e3-8e13-4f72-8be3-874596ed4d7a",
+          "order_index": 2,
+          "slug": "36-docker-kubernetes-fundamentals-implementation",
+          "title": "Docker & Kubernetes Fundamentals: Implementation"
+        },
+        {
+          "content_file": "lessons/36-docker-kubernetes-fundamentals-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for docker & kubernetes fundamentals. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "e4206fcf-8661-4e43-a482-e028594c67ce",
+          "order_index": 3,
+          "slug": "36-docker-kubernetes-fundamentals-security-and-operations",
+          "title": "Docker & Kubernetes Fundamentals: Security and Operations"
+        },
+        {
+          "content_file": "lessons/36-docker-kubernetes-fundamentals-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for docker & kubernetes fundamentals. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "bf66547d-dda8-4c8e-9244-fac84ac8d875",
+          "order_index": 4,
+          "slug": "36-docker-kubernetes-fundamentals-production-practice",
+          "title": "Docker & Kubernetes Fundamentals: Production Practice"
+        }
+      ],
+      "order_index": 36,
+      "title": "Docker & Kubernetes Fundamentals",
+      "title_mm": "Docker & Kubernetes Fundamentals — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Docker Troubleshooting ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "96546251-24eb-4006-8b59-f954e8f57caa",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- container troubleshooting နှင့် incident response ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/37-docker-troubleshooting-foundations.json",
+          "description": "This lesson applies docker troubleshooting, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "0b68fe98-528b-44d3-b31e-ebbf49d8da71",
+          "order_index": 1,
+          "slug": "37-docker-troubleshooting-foundations",
+          "title": "Docker Troubleshooting: Foundations"
+        },
+        {
+          "content_file": "lessons/37-docker-troubleshooting-implementation.json",
+          "description": "This lesson applies implementing docker troubleshooting with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "90adec3b-5e14-4377-9c62-2ceb55e70698",
+          "order_index": 2,
+          "slug": "37-docker-troubleshooting-implementation",
+          "title": "Docker Troubleshooting: Implementation"
+        },
+        {
+          "content_file": "lessons/37-docker-troubleshooting-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for docker troubleshooting. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "fc2a9dd4-aba3-4dc2-83b7-17ca7981440f",
+          "order_index": 3,
+          "slug": "37-docker-troubleshooting-security-and-operations",
+          "title": "Docker Troubleshooting: Security and Operations"
+        },
+        {
+          "content_file": "lessons/37-docker-troubleshooting-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for docker troubleshooting. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "509a30b3-c3ae-4115-8dd3-8fc1d17b13ce",
+          "order_index": 4,
+          "slug": "37-docker-troubleshooting-production-practice",
+          "title": "Docker Troubleshooting: Production Practice"
+        }
+      ],
+      "order_index": 37,
+      "title": "Docker Troubleshooting",
+      "title_mm": "Docker Troubleshooting — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Professional Docker Architecture ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "5f5fbaa3-2d4d-471c-8419-86faae0c66dc",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- Docker daemon၊ CLI၊ image၊ container နှင့် registry architecture ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/38-professional-docker-architecture-foundations.json",
+          "description": "This lesson applies professional docker architecture, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "f10596f5-88fa-46d9-ab4a-2b0465873fb1",
+          "order_index": 1,
+          "slug": "38-professional-docker-architecture-foundations",
+          "title": "Professional Docker Architecture: Foundations"
+        },
+        {
+          "content_file": "lessons/38-professional-docker-architecture-implementation.json",
+          "description": "This lesson applies implementing professional docker architecture with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "5892861e-d423-4ff8-a201-3ea7987274c1",
+          "order_index": 2,
+          "slug": "38-professional-docker-architecture-implementation",
+          "title": "Professional Docker Architecture: Implementation"
+        },
+        {
+          "content_file": "lessons/38-professional-docker-architecture-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for professional docker architecture. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "dad7c7f7-2677-4e47-81f2-c4b5c66622e0",
+          "order_index": 3,
+          "slug": "38-professional-docker-architecture-security-and-operations",
+          "title": "Professional Docker Architecture: Security and Operations"
+        },
+        {
+          "content_file": "lessons/38-professional-docker-architecture-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for professional docker architecture. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "95ac5a23-b6ae-4916-9c86-b71b66a1b35d",
+          "order_index": 4,
+          "slug": "38-professional-docker-architecture-production-practice",
+          "title": "Professional Docker Architecture: Production Practice"
+        }
+      ],
+      "order_index": 38,
+      "title": "Professional Docker Architecture",
+      "title_mm": "Professional Docker Architecture — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Real-World Docker Projects ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "6ad4efef-8b12-4881-8b4a-64516badf4e8",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- secure Docker workflow နှင့် production DevOps architecture ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/39-real-world-docker-projects-foundations.json",
+          "description": "This lesson applies real-world docker projects, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "65390660-6c1b-4c8c-8d67-53eba5169466",
+          "order_index": 1,
+          "slug": "39-real-world-docker-projects-foundations",
+          "title": "Real-World Docker Projects: Foundations"
+        },
+        {
+          "content_file": "lessons/39-real-world-docker-projects-implementation.json",
+          "description": "This lesson applies implementing real-world docker projects with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "5401442e-cb85-4b11-8328-8a03239e82e0",
+          "order_index": 2,
+          "slug": "39-real-world-docker-projects-implementation",
+          "title": "Real-World Docker Projects: Implementation"
+        },
+        {
+          "content_file": "lessons/39-real-world-docker-projects-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for real-world docker projects. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "fb02ef3d-636f-420f-a7c9-e87ec8f51a59",
+          "order_index": 3,
+          "slug": "39-real-world-docker-projects-security-and-operations",
+          "title": "Real-World Docker Projects: Security and Operations"
+        },
+        {
+          "content_file": "lessons/39-real-world-docker-projects-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for real-world docker projects. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "0757be4f-b1e9-419a-9a31-1c35337fe28c",
+          "order_index": 4,
+          "slug": "39-real-world-docker-projects-production-practice",
+          "title": "Real-World Docker Projects: Production Practice"
+        }
+      ],
+      "order_index": 39,
+      "title": "Real-World Docker Projects",
+      "title_mm": "Real-World Docker Projects — မြန်မာလို လေ့လာခြင်း"
+    },
+    {
+      "course_id": "3712c294-b4bf-4fd2-964a-014ec4cc26a0",
+      "description": "",
+      "description_mm": "Final Docker Capstone & Assessment ၏ container architecture၊ command/config၊ security နှင့် production practice ကို မြန်မာလို လေ့လာပါ။",
+      "id": "877b8123-1d8c-4650-a43a-5693fa0f78b1",
+      "learning_objectives": "",
+      "learning_objectives_mm": "- secure Docker workflow နှင့် production DevOps architecture ကို ရှင်းပြနိုင်ရန်။\n- Image/container/config side effect နှင့် verification evidence ကို စစ်နိုင်ရန်။\n- Secure၊ reproducible နှင့် observable workflow တည်ဆောက်နိုင်ရန်။",
+      "lessons": [
+        {
+          "content_file": "lessons/40-final-docker-capstone-assessment-foundations.json",
+          "description": "This lesson applies final docker capstone & assessment, resources, boundaries, and core concepts. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "a0b8c3a2-8cef-4933-bd28-7fe63354a190",
+          "order_index": 1,
+          "slug": "40-final-docker-capstone-assessment-foundations",
+          "title": "Final Docker Capstone & Assessment: Foundations"
+        },
+        {
+          "content_file": "lessons/40-final-docker-capstone-assessment-implementation.json",
+          "description": "This lesson applies implementing final docker capstone & assessment with reproducible container workflows. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "cde69cfd-2b1e-4d4d-8c4e-bd584337be6e",
+          "order_index": 2,
+          "slug": "40-final-docker-capstone-assessment-implementation",
+          "title": "Final Docker Capstone & Assessment: Implementation"
+        },
+        {
+          "content_file": "lessons/40-final-docker-capstone-assessment-security-and-operations.json",
+          "description": "This lesson applies security, troubleshooting, and observability for final docker capstone & assessment. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "a586fb91-d160-4d16-9754-b73f01cba086",
+          "order_index": 3,
+          "slug": "40-final-docker-capstone-assessment-security-and-operations",
+          "title": "Final Docker Capstone & Assessment: Security and Operations"
+        },
+        {
+          "content_file": "lessons/40-final-docker-capstone-assessment-production-practice.json",
+          "description": "This lesson applies testing, delivery, recovery, and maintenance for final docker capstone & assessment. Identify the image, container, daemon, network, volume, registry, or release boundary involved. Use a narrow build context, pinned dependencies, non-root execution, explicit health behavior, bounded resources, and a documented cleanup or rollback path.",
+          "id": "39ae9612-b4df-45e4-b1a3-96efcad9488f",
+          "order_index": 4,
+          "slug": "40-final-docker-capstone-assessment-production-practice",
+          "title": "Final Docker Capstone & Assessment: Production Practice"
+        }
+      ],
+      "order_index": 40,
+      "title": "Final Docker Capstone & Assessment",
+      "title_mm": "Final Docker Capstone & Assessment — မြန်မာလို လေ့လာခြင်း"
+    }
+  ]
+}

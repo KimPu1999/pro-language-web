@@ -1,0 +1,181 @@
+{
+  "code_examples": [
+    {
+      "code": "client -> Redis server -> data structure\n                  |-> RDB/AOF persistence\n                  |-> replication or cluster",
+      "description": "Safe Redis example for local study; the Academy does not execute student commands.",
+      "filename": "text",
+      "id": "ed587325-bccb-42b2-b46e-fa9f2def2514",
+      "language": "text",
+      "lesson_id": "8a39ec3d-a96a-454e-a4a7-3b603ca1471a",
+      "position": 1,
+      "title": "Redis Architecture command example"
+    },
+    {
+      "code": "Verify key namespace, type, value/stream reply, TTL, payload bound, ACL, memory, monitoring, and recovery evidence.",
+      "description": "Safe Redis verification checklist.",
+      "filename": "verification.txt",
+      "id": "c5b265df-efe0-4fba-abcd-3aacb12af8f4",
+      "language": "text",
+      "lesson_id": "8a39ec3d-a96a-454e-a4a7-3b603ca1471a",
+      "position": 2,
+      "title": "Redis Architecture verification"
+    }
+  ],
+  "content_en": "Introduction\nRedis Architecture introduces clients, server event loop, data structures, persistence, and boundaries through safe, reproducible Redis practice.\n\nLearning objectives\n- Explain clients, server event loop, data structures, persistence, and boundaries and select an appropriate Redis boundary.\n- Read command replies and verify state changes deliberately.\n- Keep credentials, production infrastructure, and untrusted commands outside the learning sandbox.\n\nPrerequisites\nComplete Module 1 lesson 3 first.\n\nRedis architecture diagram\napplication -> authenticated client -> Redis data structure -> optional persistence/replication\n                         |-> cache miss -> authoritative PostgreSQL/service\n\nDetailed theory\nA Redis deployment includes clients, a server process, memory data structures, optional persistence, replication or clustering, and operational controls. Request paths and failure modes should be explicit: cache misses, reconnects, failover, stale data, and memory pressure all need application behavior.\n\nRedis command example (text)\nclient -> Redis server -> data structure\n                  |-> RDB/AOF persistence\n                  |-> replication or cluster\n\nExpected command output\nExact replies vary by Redis version and client. Verify the value, type, affected count, and TTL rather than assuming a command succeeded.\n\nStep-by-step implementation\n1. Use an isolated local namespace or the Academy's deterministic simulator.\n2. Inspect the initial state and choose a bounded key/data structure.\n3. Execute the command sequence and record expected replies.\n4. Verify type, value, membership, score, or TTL.\n5. Reset disposable state and document failure, expiry, and recovery behavior.\n\nInteractive visualizer\nUse the Redis playground, cache simulator, TTL visualizer, Pub/Sub lab, Streams lab, and architecture explorer. They are deterministic simulations and never execute commands against platform Redis.\n\nCommon errors\n- Running unbounded KEYS or large scans in a production instance.\n- Using a command against the wrong Redis data type.\n- Treating TTL as authorization or durable persistence.\n- Storing secrets or unbounded user input in keys and values.\n\nTroubleshooting\nCheck command spelling, data type, key namespace, TTL units, ACL permissions, connection target, memory policy, and the smallest reproducible sequence. Reset the simulator when the practice state is unclear.\n\nBest practices\n- Use namespaced keys, bounded payloads, explicit TTLs, least privilege, TLS where appropriate, metrics, backups, and tested recovery.\n- Keep PostgreSQL or another authoritative service as the source of truth when durability and relational integrity are required.\n\nSecurity considerations\nThe Academy provides predefined command simulations only. It does not evaluate arbitrary student commands, expose credentials, connect to platform Redis, access a student's local Redis, or provide unrestricted filesystem/network access.\n\nHands-on exercise\nDraw a request path for a cache read, including a database fallback and invalidation event.\n\nQuiz\nRedis ကို architecture တွင် ဘယ်လိုထားသင့်သနည်း?\nOptions: As an explicit dependency with failure behavior | As a hidden source of truth | Without memory limits\nCorrect answer: As an explicit dependency with failure behavior\nExplanation: Operational behavior must be designed around cache failure, stale data, and memory pressure.\n\nMini project\nBuild an isolated course-cache simulation with namespaced keys, cache hit/miss metrics, TTL expiry, invalidation, a reset action, and a short PostgreSQL source-of-truth note.\n\nSummary\nYou can now reason about clients, server event loop, data structures, persistence, and boundaries with explicit data, expiry, security, and operational boundaries.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nRedis architecture တွင် client၊ server၊ memory data structure၊ persistence၊ replication/cluster နှင့် operational controls ပါဝင်သည်။ Failure mode များကို ကြိုတင်သတ်မှတ်ပါ။\n",
+  "content_file": "lessons/01-redis-architecture.json",
+  "content_mm": "Redis Architecture ကို professional Redis engineering အဖြစ် လေ့လာပါမည်။\n\nVersion နှင့် feature boundary\nRedis 8.2+ compatibility နှင့် current Redis 8.x official command docs ကို baseline အဖြစ်သုံးပါမည်။ Redis Open Source core၊ Redis Stack/data services၊ Redis Software/Enterprise နှင့် cloud-managed service ကို သီးခြားခွဲပါ။ JSON၊ Search၊ vector၊ time-series နှင့် probabilistic commands များ၏ availability သည် distribution၊ module/package နှင့် deployment အလိုက်ကွာနိုင်သဖြင့် command version/source ကို စစ်ပါ။ License၊ managed-service pricing နှင့် enterprise-only feature ကို open-source core ဟု မဖော်ပြပါနှင့်။\n\nData structure နှင့် command contract\nRedis key-value model တွင် String၊ Hash၊ List၊ Set၊ Sorted Set၊ Stream၊ Bitmap၊ HyperLogLog နှင့် Geospatial data type တို့ရှိသည်။ Command syntax၊ arguments၊ return value၊ error response၊ time complexity၊ memory impact နှင့် key naming ကို အတူရေးပါ။ SCAN သည် production keyspace အတွက် KEYS ထက်သင့်တော်သော်လည်း consistent snapshot မဟုတ်ပြီး duplicate ပြန်နိုင်သည်။ Blocking command သည် connection ကို စောင့်စေသောကြောင့် dedicated connection/pool လိုနိုင်သည်။\n\nCommand example\nSET app:status ready EX 60\nGET app:status\n\nAtomicity၊ cache နှင့် messaging\nMULTI/EXEC သည် command queue ကို atomic execution အဖြစ်လုပ်ပေးနိုင်သော်လည်း SQL transaction လို general rollback မပေးပါ။ WATCH သည် optimistic concurrency ဖြစ်သည်။ Pipelining သည် round-trip လျှော့ရန်ဖြစ်ပြီး transaction မဟုတ်ပါ။ Lua/Redis Functions သည် server-side atomic script boundary ဖြစ်သည်။ Pub/Sub သည် durable replay မပေးပါ။ Streams consumer group သည် pending/redelivery ရှိနိုင်သဖြင့် consumer ကို idempotent ပြုလုပ်ပါ။\n\nDurability၊ distribution နှင့် operations\nRDB၊ AOF၊ replication၊ Sentinel နှင့် Cluster သည် durability/availability/sharding ပြဿနာကို မတူညီစွာ ဖြေရှင်းသည်။ Replication acknowledgment သည် strong consistency သို့မဟုတ် failover data loss မရှိကြောင်း မအာမခံပါ။ Independent backup၊ restore drill၊ RPO/RTO၊ failover test၊ memory budget၊ hot-key၊ large-key၊ latency၊ slowlog နှင့် capacity plan ပါရမည်။ Cluster တွင် hash slot၊ hash tag၊ MOVED/ASK နှင့် cross-slot limitation ကို client-aware အဖြစ် ရှင်းပြပါ။\n\nSecurity\nProtected mode၊ network bind၊ TLS၊ ACL user၊ command/key/channel permission၊ secret rotation၊ least privilege၊ client timeout နှင့် audit log သုံးပါ။ Redis lock ကို financial/inventory correctness အတွက် တစ်ခုတည်းသော authority မထားပါနှင့်။ Lua/EVAL၊ CONFIG၊ DEBUG နှင့် destructive commands ကို admin boundary ဖြင့် ကန့်သတ်ပါ။\n\nလေ့ကျင့်ခန်းနှင့် quiz\n1. Key namespace၊ data type၊ command contract၊ complexity နှင့် TTL ပါသော data model ရေးပါ။\n2. Cache miss၊ stampede၊ invalidation၊ retry၊ duplicate message နှင့် idempotency case တစ်ခုစီ စမ်းသပ်ပုံရေးပါ။\n3. Persistence၊ backup၊ ACL/TLS၊ monitoring၊ failover၊ restore နှင့် rollback runbook ပြုလုပ်ပါ။\nExpected output သည် authored/static expectation ဖြစ်ပြီး local Redis server မ run ထားလျှင် actual output ဟု မဆိုပါနှင့်။\n\nAcademy limitation\nဤစာမျက်နှာသည် frontend-only learning content ဖြစ်ပြီး Redis server၊ network၊ Docker၊ cluster၊ cloud service သို့မဟုတ် arbitrary command execution ကို မလုပ်ပါ။ Real credentials၊ production keyspace နှင့် destructive commands မသုံးပါ။\n\nအနှစ်ချုပ်\nRedis Architecture ကို Redis 8.x version-aware၊ secure၊ observable၊ failure-aware နှင့် production-ready workflow အဖြစ် တည်ဆောက်နိုင်ပါပြီ။",
+  "course_id": "6c2899af-5ae7-4b68-a140-94c391b0ac60",
+  "course_slug": "redis",
+  "description": "clients, server event loop, data structures, persistence, and boundaries",
+  "duration_minutes": 55,
+  "exercises": [
+    {
+      "id": "8a39ec3d-a96a-454e-a4a7-3b603ca1471a-exercise-1",
+      "title": "Redis Architecture Redis exercise 1",
+      "title_mm": "Redis Architecture Redis လေ့ကျင့်ခန်း 1",
+      "instructions": "Implement exercise 1 for Redis Architecture with command contract, expected return, complexity, safety and verification notes.",
+      "instructions_mm": "Redis Architecture အတွက် command syntax၊ return value၊ time complexity၊ memory/security limitation နှင့် verification note ပါသော လေ့ကျင့်ခန်း 1 ကို ရေးပါ။",
+      "expected_result": "A reviewable static Redis design with documented expected CLI/application behavior; live server execution is verified separately.",
+      "expected_result_mm": "Review လုပ်နိုင်သော static Redis design၊ expected CLI/application behavior နှင့် version limitation ရရမည်။ Live Redis server result ကို သီးခြားမှတ်တမ်းတင်ရမည်။"
+    },
+    {
+      "id": "8a39ec3d-a96a-454e-a4a7-3b603ca1471a-exercise-2",
+      "title": "Redis Architecture Redis exercise 2",
+      "title_mm": "Redis Architecture Redis လေ့ကျင့်ခန်း 2",
+      "instructions": "Implement exercise 2 for Redis Architecture with command contract, expected return, complexity, safety and verification notes.",
+      "instructions_mm": "Redis Architecture အတွက် command syntax၊ return value၊ time complexity၊ memory/security limitation နှင့် verification note ပါသော လေ့ကျင့်ခန်း 2 ကို ရေးပါ။",
+      "expected_result": "A reviewable static Redis design with documented expected CLI/application behavior; live server execution is verified separately.",
+      "expected_result_mm": "Review လုပ်နိုင်သော static Redis design၊ expected CLI/application behavior နှင့် version limitation ရရမည်။ Live Redis server result ကို သီးခြားမှတ်တမ်းတင်ရမည်။"
+    },
+    {
+      "id": "8a39ec3d-a96a-454e-a4a7-3b603ca1471a-exercise-3",
+      "title": "Redis Architecture Redis exercise 3",
+      "title_mm": "Redis Architecture Redis လေ့ကျင့်ခန်း 3",
+      "instructions": "Implement exercise 3 for Redis Architecture with command contract, expected return, complexity, safety and verification notes.",
+      "instructions_mm": "Redis Architecture အတွက် command syntax၊ return value၊ time complexity၊ memory/security limitation နှင့် verification note ပါသော လေ့ကျင့်ခန်း 3 ကို ရေးပါ။",
+      "expected_result": "A reviewable static Redis design with documented expected CLI/application behavior; live server execution is verified separately.",
+      "expected_result_mm": "Review လုပ်နိုင်သော static Redis design၊ expected CLI/application behavior နှင့် version limitation ရရမည်။ Live Redis server result ကို သီးခြားမှတ်တမ်းတင်ရမည်။"
+    }
+  ],
+  "id": "8a39ec3d-a96a-454e-a4a7-3b603ca1471a",
+  "module_id": "e0c0dcb7-fdf8-47a4-8745-bb06d1b5d62b",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Redis boundaries, types, TTL, security, and operational behavior before retrying.",
+    "id": "3ed985d8-3e95-4a3f-8da2-6c91f1c7d541",
+    "questions": [
+      {
+        "explanation": "Operational behavior must be designed around cache failure, stale data, and memory pressure.",
+        "id": "77ff9982-c7b2-4c1b-81aa-95d1a303ccea",
+        "options": [
+          "As an explicit dependency with failure behavior",
+          "As a hidden source of truth",
+          "Without memory limits"
+        ],
+        "position": 1,
+        "prompt": "Redis ကို architecture တွင် ဘယ်လိုထားသင့်သနည်း?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Redis Architecture အတွက် မှန်ကန်သော Redis engineering practice က ဘာလဲ?",
+        "options_mm": [
+          "Version-aware command၊ complexity၊ idempotency၊ ACL/security နှင့် backup/test evidence သုံးခြင်း",
+          "Production keyspace တွင် KEYS ကို အမြဲသုံးပြီး backup မလုပ်ခြင်း",
+          "Redis lock/replication တစ်ခုတည်းကို strong correctness အဖြစ် ယုံခြင်း"
+        ],
+        "explanation_mm": "Command behavior၊ version၊ failure၊ security နှင့် operations evidence ကို ပေါင်းစပ်စစ်ဆေးရမည်။"
+      },
+      {
+        "explanation": "Expiration controls lifetime; server-side authentication and authorization protect access.",
+        "id": "eaa2365c-9062-42e7-ae56-67cc469f26e1",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a TTL is an authorization boundary.",
+        "question_type": "true_false",
+        "prompt_mm": "Redis Architecture အတွက် မှန်ကန်သော Redis engineering practice က ဘာလဲ?",
+        "options_mm": [
+          "Version-aware command၊ complexity၊ idempotency၊ ACL/security နှင့် backup/test evidence သုံးခြင်း",
+          "Production keyspace တွင် KEYS ကို အမြဲသုံးပြီး backup မလုပ်ခြင်း",
+          "Redis lock/replication တစ်ခုတည်းကို strong correctness အဖြစ် ယုံခြင်း"
+        ],
+        "explanation_mm": "Redis feature တစ်ခုတည်းသည် durable replay၊ strong consistency၊ backup သို့မဟုတ် business correctness ကို အစားမထိုးနိုင်ပါ။"
+      },
+      {
+        "explanation": "The learning tools never connect student commands to platform infrastructure.",
+        "id": "d759b197-c51e-41fc-83b5-11959e9c2423",
+        "options": [
+          "An isolated simulator or disposable local environment",
+          "Platform production Redis",
+          "An arbitrary public endpoint"
+        ],
+        "position": 3,
+        "prompt": "Where should practice commands run?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Redis Architecture အတွက် မှန်ကန်သော Redis engineering practice က ဘာလဲ?",
+        "options_mm": [
+          "Version-aware command၊ complexity၊ idempotency၊ ACL/security နှင့် backup/test evidence သုံးခြင်း",
+          "Production keyspace တွင် KEYS ကို အမြဲသုံးပြီး backup မလုပ်ခြင်း",
+          "Redis lock/replication တစ်ခုတည်းကို strong correctness အဖြစ် ယုံခြင်း"
+        ],
+        "explanation_mm": "Redis feature တစ်ခုတည်းသည် durable replay၊ strong consistency၊ backup သို့မဟုတ် business correctness ကို အစားမထိုးနိုင်ပါ။"
+      },
+      {
+        "explanation": "Redis systems need reproducible data, security, performance, and operations evidence.",
+        "id": "cae14702-60ce-4c77-98af-f9a9f2e0a910",
+        "options": [
+          "Type/TTL checks, bounded data, ACLs, metrics, persistence, and recovery evidence",
+          "Only a copied command",
+          "A credential committed to source"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional Redis workflow?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Redis Architecture အတွက် မှန်ကန်သော Redis engineering practice က ဘာလဲ?",
+        "options_mm": [
+          "Version-aware command၊ complexity၊ idempotency၊ ACL/security နှင့် backup/test evidence သုံးခြင်း",
+          "Production keyspace တွင် KEYS ကို အမြဲသုံးပြီး backup မလုပ်ခြင်း",
+          "Redis lock/replication တစ်ခုတည်းကို strong correctness အဖြစ် ယုံခြင်း"
+        ],
+        "explanation_mm": "Redis feature တစ်ခုတည်းသည် durable replay၊ strong consistency၊ backup သို့မဟုတ် business correctness ကို အစားမထိုးနိုင်ပါ။"
+      }
+    ],
+    "title": "Redis Architecture knowledge check",
+    "title_mm": "Redis Architecture knowledge check — မြန်မာမေးခွန်း",
+    "explanation_mm": "Redis command contract၊ atomicity၊ durability၊ security၊ failure mode နှင့် evidence-based performance ကို အတူတကွ စဉ်းစားပါ။"
+  },
+  "slug": "01-redis-architecture",
+  "syntax_reference_ids": [
+    "syntax-redis-1",
+    "syntax-redis-2",
+    "syntax-redis-3",
+    "syntax-redis-4",
+    "syntax-redis-5"
+  ],
+  "title": "Redis Architecture",
+  "translation": {
+    "english_available": true,
+    "english_length": 4018,
+    "myanmar_available": true,
+    "myanmar_length": 3323,
+    "myanmar_complete": true,
+    "translation_method": "authored-burmese-redis-explanation"
+  },
+  "title_mm": "Redis Architecture — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "professional Redis engineering ကို Redis Architecture အဖြစ် Redis 8.x version-aware workflow ဖြင့် ရှင်းပြထားသည်။",
+  "redis_version": "Redis 8.2+ compatibility; current Redis 8.x docs; feature/distribution availability must be verified",
+  "platform_notes_mm": "Redis Open Source core၊ Redis Stack၊ Redis Software/Enterprise၊ managed cloud service နှင့် client library version ကွာခြားမှုများကို သီးခြား verify လုပ်ရမည်။",
+  "official_references": [
+    "https://redis.io/docs/latest/",
+    "https://redis.io/docs/latest/commands/",
+    "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+    "https://redis.io/downloads/",
+    "https://redis.io/docs/latest/develop/data-types/",
+    "https://redis.io/resources/clients/",
+    "https://redis.io/docs/latest/operate/oss_and_stack/management/security/",
+    "https://redis.io/docs/latest/operate/oss_and_stack/management/scaling/",
+    "https://redis.io/docs/latest/develop/data-types/streams/"
+  ],
+  "prerequisites_mm": "Command line၊ basic programming၊ HTTP နှင့် key-value data model အခြေခံများကို သိထားပါ။"
+}

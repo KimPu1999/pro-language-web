@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const root = path.join(repoRoot, "apps/platform/content/courses/cybersecurity-fundamentals");
+const root = path.join(repoRoot, "frontend/content/courses/cybersecurity-fundamentals");
 const docsRoot = path.join(repoRoot, "docs/cybersecurity-fundamentals-myanmar");
 const reportsRoot = path.join(repoRoot, "reports/cybersecurity-fundamentals-myanmar");
 const read = file => JSON.parse(fs.readFileSync(file, "utf8"));

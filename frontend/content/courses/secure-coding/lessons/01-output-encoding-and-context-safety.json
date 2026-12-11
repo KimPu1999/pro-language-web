@@ -1,0 +1,193 @@
+{
+  "code_examples": [
+    {
+      "code": "# Safe HTML template output\n{{ user_display_name }}\n\n# Never build JavaScript or SQL by string concatenation",
+      "description": "Static security example for authorized study; the Academy does not execute vulnerable code.",
+      "filename": "template",
+      "id": "c85318ce-04cd-48f4-b99f-0903ad20553d",
+      "language": "template",
+      "lesson_id": "ab0db59e-2863-420d-8d6f-682c98b5a2dc",
+      "position": 1,
+      "title": "Output Encoding and Context Safety secure example"
+    },
+    {
+      "code": "Verify input boundary, exact output context, authentication, object authorization, secrets, dependencies, regression evidence, logging, and residual risk.",
+      "description": "Static secure coding verification checklist.",
+      "filename": "verification.txt",
+      "id": "77fe5e3f-9925-42b2-9ab1-42f8eacb16bc",
+      "language": "text",
+      "lesson_id": "ab0db59e-2863-420d-8d6f-682c98b5a2dc",
+      "position": 2,
+      "title": "Output Encoding and Context Safety verification"
+    }
+  ],
+  "content_en": "Introduction\nOutput Encoding and Context Safety introduces HTML, URL, JavaScript, SQL, and JSON contexts through authorized, synthetic security practice.\n\nLearning objectives\n- Explain HTML, URL, JavaScript, SQL, and JSON contexts, the trust boundary, and the likely failure mode.\n- Compare insecure and secure patterns without executing an attack.\n- Produce a mitigation, verification step, and security checklist item.\n\nPrerequisites\nComplete Module 1 lesson 4 first.\n\nSecure architecture diagram\nbrowser/client -> authenticated API -> validation/authorization -> safe service/database -> audit evidence\n\nDetailed theory\nOutput encoding must match the destination context. HTML escaping does not make a string safe for JavaScript, URLs, SQL, or shell commands. Prefer framework auto-escaping, structured serializers, safe DOM APIs, and parameterized database statements. Avoid dangerous bypasses such as raw HTML rendering unless content is reviewed and sanitized for that exact context.\n\nInsecure pattern (static educational example)\n# Safe HTML template output\n{{ user_display_name }}\n\n# Never build JavaScript or SQL by string concatenation\n\nRoot cause analysis\nThe risk appears when untrusted data, identity, or control flow crosses a boundary without a context-appropriate control. Review the source, sink, assumptions, impact, and missing evidence.\n\nSecure implementation guidance\nUse typed contracts, allowlists, context-specific encoding, parameterized queries, server-side authorization, safe errors, least privilege, secure secrets, and regression tests. Keep all vulnerable examples isolated and non-executable.\n\nExpected secure behavior\nMalformed input is rejected, unauthorized access is denied without unnecessary disclosure, data remains separate from commands or markup, and logs contain useful evidence without secrets.\n\nStep-by-step implementation\n1. Identify assets, actors, entry points, trust boundaries, and dangerous sinks.\n2. Reproduce the issue only with synthetic data in an authorized local diagram or static simulator.\n3. Apply the smallest appropriate mitigation at the server boundary.\n4. Add positive, negative, authorization, and regression tests.\n5. Review dependencies, secrets, logging, deployment, and recovery assumptions.\n\nInteractive visualizer\nUse the secure code playground, vulnerability lab, threat modeling, code review, checklist, and labs. They are educational simulations, not comprehensive security verification or public attack tools.\n\nCommon mistakes\n- Treating client validation or hidden UI as authorization.\n- Using one encoder for every output context.\n- Concatenating SQL, shell, HTML, or JavaScript with untrusted values.\n- Logging passwords, tokens, or sensitive personal data.\n- Claiming a heuristic check proves an application is secure.\n\nTroubleshooting\nCheck the exact context, identity and object scope, validation order, error behavior, dependency version, test fixture, and evidence. Keep findings reproducible and scoped to the authorized synthetic lab.\n\nBest practices\n- Deny by default, minimize privileges, use secure framework defaults, rotate secrets, patch dependencies, log security events safely, and test both allow and deny paths.\n- Document residual risk and route real findings through an authorized disclosure or incident process.\n\nSecurity checklist\nInput boundary ✓  Output context ✓  Authentication ✓  Authorization ✓  Secrets ✓  Dependencies ✓  Regression evidence ✓\n\nHands-on exercise\nClassify three output locations and select the correct encoding or structured API for each.\n\nQuiz\nHTML escaping သည် ဘာကိုမအာမခံသနည်း?\nOptions: Safety in every other context | HTML text safety when correctly applied | A password hash\nCorrect answer: Safety in every other context\nExplanation: Encoding must match the destination context.\n\nMini project\nBuild a synthetic secure endpoint review: map the trust boundary, show an insecure static snippet, write the secure version, define an authorization and validation test, and document limitations.\n\nSummary\nYou can now reason about HTML, URL, JavaScript, SQL, and JSON contexts with vulnerability cause, mitigation, evidence, and scope in view.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nOutput encoding သည် destination context နှင့်ကိုက်ညီရမည်။ HTML escaping သည် JavaScript၊ URL၊ SQL သို့မဟုတ် shell အတွက် အလိုအလျောက်မလုံခြုံပါ။\n",
+  "content_file": "lessons/01-output-encoding-and-context-safety.json",
+  "content_mm": "Output Encoding and Context Safety ကို injection prevention၊ validation၊ encoding နှင့် safe data handling အဖြစ် လေ့လာပါမည်။\n\nDefensive security boundary\nဒီ lesson သည် defensive software development၊ authorized testing၊ remediation နှင့် responsible security engineering အတွက်ဖြစ်သည်။ Public target scanning၊ credential theft၊ persistence၊ destructive payload၊ malware၊ exploit chain သို့မဟုတ် unauthorized access မသင်ပါ။ Threat model၊ security requirement၊ asset၊ trust boundary၊ CWE/OWASP mapping၊ control၊ test နှင့် residual risk ကို အတူရေးပါ။\n\nSecurity framework\nOWASP Top 10:2025၊ ASVS၊ Cheat Sheet၊ API Security၊ MASVS၊ WSTG၊ NIST SSDF၊ MITRE CWE၊ CVE/CVSS၊ CERT၊ CIS၊ SLSA၊ SPDX နှင့် CycloneDX ကို awareness/guidance/verification requirement အဖြစ် သီးခြားခွဲပါ။ Course project သည် formal certification မဟုတ်ပါ။\n\nSecure example\nelement.textContent = untrustedValue;\n\nRoot cause နှင့် control\nInput validation၊ sanitization၊ output encoding နှင့် parameterized query သည် ပြဿနာတစ်ခုတည်း မဟုတ်ပါ။ Context-specific encoding၊ runtime schema validation၊ authorization at object/function level၊ secure defaults၊ least privilege၊ fail securely၊ rate limit၊ timeout၊ resource limit၊ safe error message၊ redacted structured log နှင့် audit evidence ထည့်ပါ။ Client-side validation၊ hidden button၊ CORS သို့မဟုတ် frontend route guard ကို security boundary မယူဆပါနှင့်။\n\nIdentity၊ crypto နှင့် secrets\nPassword အတွက် Argon2id/bcrypt/PBKDF2 နှင့် maintained library သုံးပါ။ MD5/SHA-1 ကို password storage အတွက် မသုံးပါနှင့်။ Base64 သည် encoding ဖြစ်ပြီး encryption မဟုတ်ပါ။ Custom crypto မရေးပါနှင့်။ AES-GCM၊ HMAC၊ TLS၊ key rotation၊ secure cookie HttpOnly/Secure/SameSite၊ token expiry/revocation နှင့် PKCE/WebAuthn boundary ကို official library ဖြင့် စစ်ပါ။\n\nTesting နှင့် operations\nNegative test၊ authorization matrix၊ tenant isolation၊ file upload၊ secret scan၊ SAST/DAST/SCA၊ dependency update၊ SBOM၊ container scan၊ regression၊ fuzz/property test၊ monitoring၊ alert၊ incident runbook နှင့် release gate ထည့်ပါ။ Vulnerability severity ကို CVSS တစ်ခုတည်းမဟုတ်ဘဲ business impact/exploitability နှင့် တွဲစဉ်းစားပါ။\n\nလေ့ကျင့်ခန်းနှင့် quiz\n1. Data-flow diagram၊ trust boundary၊ threat၊ CWE၊ control နှင့် verification test ရေးပါ။\n2. Unsafe pattern ကို minimal non-operational example အဖြစ် ခွဲခြားပြီး secure implementation ဖြင့် ပြင်ပါ။\n3. Security regression၊ dependency/SBOM၊ secret handling၊ rollback နှင့် responsible disclosure checklist ပြုလုပ်ပါ။\nActual exploit သို့မဟုတ် public target မစမ်းပါနှင့်။\n\nAcademy limitation\nဤစာမျက်နှာသည် frontend-only learning content ဖြစ်ပြီး arbitrary exploit code၊ public scanning၊ credential access၊ real secret၊ privileged tool execution သို့မဟုတ် live attack မလုပ်ပါ။ Security recommendation သည် certification/guarantee မဟုတ်ဘဲ local authorized verification လိုအပ်သည်။\n\nအနှစ်ချုပ်\nOutput Encoding and Context Safety ကို threat-informed၊ least-privilege၊ testable၊ observable နှင့် responsible secure software engineering workflow အဖြစ် တည်ဆောက်နိုင်ပါပြီ။",
+  "course_id": "ae4f7cb9-456d-42d1-94ec-2a4284381ff4",
+  "course_slug": "secure-coding",
+  "description": "HTML, URL, JavaScript, SQL, and JSON contexts",
+  "duration_minutes": 55,
+  "exercises": [
+    {
+      "id": "ab0db59e-2863-420d-8d6f-682c98b5a2dc-exercise-1",
+      "title": "Output Encoding and Context Safety secure coding exercise 1",
+      "title_mm": "Output Encoding and Context Safety secure coding လေ့ကျင့်ခန်း 1",
+      "instructions": "Implement exercise 1 for Output Encoding and Context Safety in an authorized local application with threat, control, negative test and remediation evidence.",
+      "instructions_mm": "Authorized local application ထဲတွင် Output Encoding and Context Safety လေ့ကျင့်ခန်း 1 ကို threat၊ control၊ negative test နှင့် remediation evidence ပါအောင် ရေးပါ။",
+      "expected_result": "A secure defensive implementation with documented limitations; no public target, real secret or destructive action.",
+      "expected_result_mm": "လုံခြုံသော defensive implementation၊ limitation နှင့် test evidence ရရမည်။ Public target၊ real secret နှင့် destructive action မပါရပါ။"
+    },
+    {
+      "id": "ab0db59e-2863-420d-8d6f-682c98b5a2dc-exercise-2",
+      "title": "Output Encoding and Context Safety secure coding exercise 2",
+      "title_mm": "Output Encoding and Context Safety secure coding လေ့ကျင့်ခန်း 2",
+      "instructions": "Implement exercise 2 for Output Encoding and Context Safety in an authorized local application with threat, control, negative test and remediation evidence.",
+      "instructions_mm": "Authorized local application ထဲတွင် Output Encoding and Context Safety လေ့ကျင့်ခန်း 2 ကို threat၊ control၊ negative test နှင့် remediation evidence ပါအောင် ရေးပါ။",
+      "expected_result": "A secure defensive implementation with documented limitations; no public target, real secret or destructive action.",
+      "expected_result_mm": "လုံခြုံသော defensive implementation၊ limitation နှင့် test evidence ရရမည်။ Public target၊ real secret နှင့် destructive action မပါရပါ။"
+    },
+    {
+      "id": "ab0db59e-2863-420d-8d6f-682c98b5a2dc-exercise-3",
+      "title": "Output Encoding and Context Safety secure coding exercise 3",
+      "title_mm": "Output Encoding and Context Safety secure coding လေ့ကျင့်ခန်း 3",
+      "instructions": "Implement exercise 3 for Output Encoding and Context Safety in an authorized local application with threat, control, negative test and remediation evidence.",
+      "instructions_mm": "Authorized local application ထဲတွင် Output Encoding and Context Safety လေ့ကျင့်ခန်း 3 ကို threat၊ control၊ negative test နှင့် remediation evidence ပါအောင် ရေးပါ။",
+      "expected_result": "A secure defensive implementation with documented limitations; no public target, real secret or destructive action.",
+      "expected_result_mm": "လုံခြုံသော defensive implementation၊ limitation နှင့် test evidence ရရမည်။ Public target၊ real secret နှင့် destructive action မပါရပါ။"
+    }
+  ],
+  "id": "ab0db59e-2863-420d-8d6f-682c98b5a2dc",
+  "module_id": "f3433f55-58c3-4b04-8829-8b9b0444c019",
+  "order_index": 5,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the trust boundary, secure fix, verification evidence, and remaining scope before retrying.",
+    "id": "2cc66c47-a1be-418a-b768-330a849cd3cc",
+    "questions": [
+      {
+        "explanation": "Encoding must match the destination context.",
+        "id": "8ddcd644-3cb7-4ff3-9bcc-c0214b9b1ca1",
+        "options": [
+          "Safety in every other context",
+          "HTML text safety when correctly applied",
+          "A password hash"
+        ],
+        "position": 1,
+        "prompt": "HTML escaping သည် ဘာကိုမအာမခံသနည်း?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Output Encoding and Context Safety အတွက် မှန်ကန်ပြီး defensive ဖြစ်သော security practice က ဘာလဲ?",
+        "options_mm": [
+          "Threat model၊ least privilege၊ maintained library၊ negative test နှင့် remediation evidence သုံးခြင်း",
+          "Client-side check တစ်ခုတည်းကို authorization အဖြစ် ယုံခြင်း",
+          "Public target ကို ခွင့်ပြုချက်မရှိဘဲ scan/exploit လုပ်ခြင်း"
+        ],
+        "explanation_mm": "Secure coding သည် root cause၊ control၊ test၊ monitoring နှင့် limitation ကို ပေါင်းစပ်ရသည်။"
+      },
+      {
+        "explanation": "Clients are untrusted; authorization must be enforced server-side for each object and action.",
+        "id": "61928fab-743f-4815-8db0-f2f3f4782f9e",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: client-side validation replaces server-side authorization.",
+        "question_type": "true_false",
+        "prompt_mm": "Output Encoding and Context Safety အတွက် မှန်ကန်ပြီး defensive ဖြစ်သော security practice က ဘာလဲ?",
+        "options_mm": [
+          "Threat model၊ least privilege၊ maintained library၊ negative test နှင့် remediation evidence သုံးခြင်း",
+          "Client-side check တစ်ခုတည်းကို authorization အဖြစ် ယုံခြင်း",
+          "Public target ကို ခွင့်ပြုချက်မရှိဘဲ scan/exploit လုပ်ခြင်း"
+        ],
+        "explanation_mm": "Unauthorized testing သည် course boundary အပြင်ဘက်ဖြစ်ပြီး client-only control သည် security boundary မဟုတ်ပါ။"
+      },
+      {
+        "explanation": "Training must not target public or production systems.",
+        "id": "c9fa1c60-288f-40e5-a67f-14f6119c5941",
+        "options": [
+          "An authorized isolated synthetic lab",
+          "A public target",
+          "Production infrastructure"
+        ],
+        "position": 3,
+        "prompt": "Where should vulnerability exercises run?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Output Encoding and Context Safety အတွက် မှန်ကန်ပြီး defensive ဖြစ်သော security practice က ဘာလဲ?",
+        "options_mm": [
+          "Threat model၊ least privilege၊ maintained library၊ negative test နှင့် remediation evidence သုံးခြင်း",
+          "Client-side check တစ်ခုတည်းကို authorization အဖြစ် ယုံခြင်း",
+          "Public target ကို ခွင့်ပြုချက်မရှိဘဲ scan/exploit လုပ်ခြင်း"
+        ],
+        "explanation_mm": "Unauthorized testing သည် course boundary အပြင်ဘက်ဖြစ်ပြီး client-only control သည် security boundary မဟုတ်ပါ။"
+      },
+      {
+        "explanation": "Secure releases need reproducible, scoped, tested, and observable evidence.",
+        "id": "eda1d7fe-85ee-4317-bb4d-f44976dcaa84",
+        "options": [
+          "Threat model, context-specific controls, tests, dependency review, monitoring, and rollback evidence",
+          "Only a scanner screenshot",
+          "A credential committed to source"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional secure coding release?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Output Encoding and Context Safety အတွက် မှန်ကန်ပြီး defensive ဖြစ်သော security practice က ဘာလဲ?",
+        "options_mm": [
+          "Threat model၊ least privilege၊ maintained library၊ negative test နှင့် remediation evidence သုံးခြင်း",
+          "Client-side check တစ်ခုတည်းကို authorization အဖြစ် ယုံခြင်း",
+          "Public target ကို ခွင့်ပြုချက်မရှိဘဲ scan/exploit လုပ်ခြင်း"
+        ],
+        "explanation_mm": "Unauthorized testing သည် course boundary အပြင်ဘက်ဖြစ်ပြီး client-only control သည် security boundary မဟုတ်ပါ။"
+      }
+    ],
+    "title": "Output Encoding and Context Safety knowledge check",
+    "title_mm": "Output Encoding and Context Safety knowledge check — မြန်မာမေးခွန်း",
+    "explanation_mm": "Root cause၊ security boundary၊ least privilege၊ test evidence နှင့် responsible disclosure ကို အတူတကွ စဉ်းစားပါ။"
+  },
+  "slug": "01-output-encoding-and-context-safety",
+  "syntax_reference_ids": [
+    "syntax-secure-coding-1",
+    "syntax-secure-coding-2",
+    "syntax-secure-coding-3",
+    "syntax-secure-coding-4",
+    "syntax-secure-coding-5"
+  ],
+  "title": "Output Encoding and Context Safety",
+  "translation": {
+    "english_available": true,
+    "english_length": 4378,
+    "myanmar_available": true,
+    "myanmar_length": 2997,
+    "myanmar_complete": true,
+    "translation_method": "authored-burmese-defensive-secure-coding"
+  },
+  "title_mm": "Output Encoding and Context Safety — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "injection prevention၊ validation၊ encoding နှင့် safe data handling ကို Output Encoding and Context Safety အဖြစ် defensive secure coding workflow ဖြင့် ရှင်းပြထားသည်။",
+  "security_version": "OWASP Top 10:2025; ASVS/API Security/MASVS/WSTG/NIST SSDF/CWE/CVSS versions must be verified per official source",
+  "security_metadata": {
+    "category": "injection prevention၊ validation၊ encoding နှင့် safe data handling",
+    "cwe": "Map the concrete weakness; do not invent a finding",
+    "owasp": "Map applicable OWASP control/reference",
+    "execution": "authorized local/disposable only",
+    "certification": "not a formal certification"
+  },
+  "platform_notes_mm": "Language၊ framework၊ browser၊ container၊ cloud နှင့် CI/CD security control များသည် version/configuration အလိုက်ကွာနိုင်သဖြင့် official docs နှင့် local evidence ဖြင့် verify လုပ်ရမည်။",
+  "official_references": [
+    "https://top10.owasp.org/",
+    "https://owasp.org/www-project-application-security-verification-standard/",
+    "https://cheatsheetseries.owasp.org/",
+    "https://owasp.org/API-Security/",
+    "https://mas.owasp.org/MASVS/",
+    "https://owasp.org/www-project-web-security-testing-guide/",
+    "https://csrc.nist.gov/projects/ssdf",
+    "https://cwe.mitre.org/top25/",
+    "https://www.first.org/cvss/",
+    "https://wiki.sei.cmu.edu/confluence/display/seccode",
+    "https://slsa.dev/",
+    "https://spdx.dev/",
+    "https://cyclonedx.org/",
+    "https://www.cisecurity.org/cis-benchmarks"
+  ],
+  "prerequisites_mm": "Programming၊ web/API၊ authentication နှင့် command line အခြေခံများကို သိထားပါ။ Security labs ကို authorized disposable environment တွင်သာ လုပ်ပါ။"
+}

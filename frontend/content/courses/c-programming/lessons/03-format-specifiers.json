@@ -1,0 +1,190 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int age = 21;\n    double height = 1.68;\n    char grade = 'A';\n    const char *name = \"Mya\";\n\n    printf(\"%s is %d years old.\\n\", name, age);\n    printf(\"Height: %.2f m\\n\", height);\n    printf(\"Grade: %c\\n\", grade);\n    printf(\"Progress: 100%%\\n\");\n    printf(\"|%5d|%-5d|%05d|\\n\", 42, 42, 42);\n    return 0;\n}\n",
+      "description": "Expected output:\nMya is 21 years old.\nHeight: 1.68 m\nGrade: A\nProgress: 100%\n|   42|42   |00042|\n\nLine-by-line explanation:\nThe first printf uses %s for the string and %d for the integer. The second uses %.2f for a double with exactly two digits after the decimal point. The third uses %c for a single character. The fourth uses %% to print a literal percent sign; it does not consume an argument. The final printf shows three integer field formats: %5d right-aligns 42 in a width of five, %-5d left-aligns it, and %05d pads with zeros. All conversions match their arguments.",
+      "filename": "main.c",
+      "id": "e8839c3d-df37-40c3-9fa2-0fc294e59ece",
+      "language": "c",
+      "lesson_id": "482b1a37-d118-4062-9cc8-cba88c357f12",
+      "position": 1,
+      "title": "Format Specifiers — complete example",
+      "title_mm": "Format Specifier များ — code ဥပမာ 1",
+      "description_mm": "ဤ code သည် Format Specifier များ ၏ အဓိက rule ကို ပြသည်။ header၊ variable၊ control flow နှင့် expected output ကို line-by-line စစ်ဆေးပါ။"
+    }
+  ],
+  "content_en": "Introduction\nFormat specifiers are the small codes inside a printf format string that tell the function how to display the next argument. Using the right specifier produces readable output; using the wrong one can produce warnings, nonsense, or undefined behavior. This lesson covers %d, %f, %c, %s, and %%, plus width and precision.\n\nLearning objectives\n- Match %d, %f, %c, %s, and %% with the correct kinds of values.\n- Control field width and decimal precision in output.\n- Explain why a format specifier must be type-compatible with its argument.\n- Print a literal percent sign without a conversion.\n\nPrerequisites\nLesson 06 and confidence with printf calls.\n\nDetailed theory\nThe conversion specification begins with % and ends with a conversion character. %d or %i displays a signed int as a decimal integer. %f displays a double (and a float after default argument promotion) in decimal notation. %c displays one char. %s displays a string, which is a sequence of characters ending in a null character. %% does not consume an argument; it prints one literal percent sign.\n\nA format specifier is a promise about the argument's type. If you pass an int to %f, printf will try to read a floating-point value from storage that actually contains an int. The C standard does not define a useful result for that mismatch. Compilers with -Wall and -Wextra often diagnose it, but you must still read and fix the warning. Do not use a cast to silence a format warning unless you truly understand the conversion you are asking for.\n\nWidth and precision add control. In %5d, the 5 is a minimum field width: the value is right-aligned in a field of at least five characters. In %-5d, the minus sign left-aligns it. In %05d, zeros pad the field. In %.2f, the .2 is precision: two digits after the decimal point for a floating-point value. In %8.3f, the field is at least eight characters wide and the value has three digits after the decimal point. For strings, %.3s prints at most three characters.\n\nThe percent sign has special meaning in a format string, so to print 100% you write 100%%. Writing a lone % at the end of a format string is invalid because the compiler and printf expect a conversion character after it.\n\nBe deliberate about types. An int is a whole number, a double is a floating-point number, a char is one character, and a string is a sequence of characters. Choose the specifier that matches the value you actually have, not the appearance you want.\n\nVisual explanation\n%8.3f\n | | |\n | | +-- conversion: floating point\n | +---- precision: three digits after the decimal point\n +------ minimum field width: eight characters\n\n%d  int       42\n%f  double    3.140000 (default six decimals)\n%c  char      A\n%s  string    Ada\n%%  no value  %\n\nKey definitions\n- Format specifier: a conversion specification beginning with % in a formatted output string.\n- Field width: the minimum number of characters used for one formatted value.\n- Precision: the number of digits after the decimal point for floating-point output, or a maximum character count for strings.\n- Type compatibility: the requirement that the argument type matches what the conversion expects.\n- Default argument promotion: the automatic conversion of float arguments to double in a variadic call such as printf.\n\nSyntax example\n```c\nprintf(\"%d\\n\", 42);\nprintf(\"%.2f\\n\", 3.14159);\nprintf(\"%c\\n\", 'A');\nprintf(\"%s\\n\", \"Ada\");\nprintf(\"%5d|%-5d|%05d\\n\", 42, 42, 42);\nprintf(\"100%% complete\\n\");\n```\n\nComplete C program — printing each common type correctly\n```c\n#include <stdio.h>\n\nint main(void) {\n    int age = 21;\n    double height = 1.68;\n    char grade = 'A';\n    const char *name = \"Mya\";\n\n    printf(\"%s is %d years old.\\n\", name, age);\n    printf(\"Height: %.2f m\\n\", height);\n    printf(\"Grade: %c\\n\", grade);\n    printf(\"Progress: 100%%\\n\");\n    printf(\"|%5d|%-5d|%05d|\\n\", 42, 42, 42);\n    return 0;\n}\n```\n\nExpected output\n```text\nMya is 21 years old.\nHeight: 1.68 m\nGrade: A\nProgress: 100%\n|   42|42   |00042|\n```\n\nLine-by-line explanation\nThe first printf uses %s for the string and %d for the integer. The second uses %.2f for a double with exactly two digits after the decimal point. The third uses %c for a single character. The fourth uses %% to print a literal percent sign; it does not consume an argument. The final printf shows three integer field formats: %5d right-aligns 42 in a width of five, %-5d left-aligns it, and %05d pads with zeros. All conversions match their arguments.\n\nCommon mistakes\n- Using %d for a double or %f for an int.\n- Forgetting to double %% when a literal percent sign is required.\n- Assuming %f always prints two decimal places; its default is six.\n- Passing a character string to %c or a single char to %s.\n- Supplying the wrong number of arguments for the format string.\n\nPractice exercises\n1. Print 3.14159 rounded visually to two decimal places.\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"%.2f\\n\", 3.14159);\n    return 0;\n}\n```\n   Why it works: The precision .2 limits floating-point output to two digits after the decimal point.\n\n2. Print the number 7 in a field of width 3, both right-aligned and zero-padded.\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"|%3d|%03d|\\n\", 7, 7);\n    return 0;\n}\n```\n   Why it works: %3d right-aligns in three characters; %03d uses zeros as padding.\n\n3. Fix printf(\"Discount: 20%\\n\"); so it prints a literal percent sign.\n   Solution:\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"Discount: 20%%\\n\");\n    return 0;\n}\n```\n   Why it works: A literal percent sign is written as %% in the format string.\n\n4. Explain why printf(\"%d\\n\", 2.5); is unsafe.\n   Solution:\n```c\nprintf(\"%.1f\\n\", 2.5);\n```\n   Why it works: The %d conversion expects an int, but 2.5 is a double. The corrected call uses a floating-point conversion.\n\nSummary\nUse %d for int, %f for double, %c for char, %s for strings, and %% for a literal percent sign. Width and precision improve readability, but type compatibility is mandatory.\n\nNext lesson\nLesson 08 shows how the compiler and linker turn these source files into a running program.\n",
+  "content_file": "lessons/03-format-specifiers.json",
+  "content_mm": "မိတ်ဆက်\n\nFormat Specifier များ ကို လေ့လာရာတွင် C ၏ keyword၊ function name၊ operator နှင့် source code syntax များကို မပြောင်းလဲဘဲ အဓိပ္ပာယ်နှင့် အသုံးချရမည့်အခြေအနေကို နားလည်ရမည်။ Format Specifier များ ကို C11 အခြေအနေတွင် အခြေခံသဘောတရားမှ လက်တွေ့အသုံးချမှုအထိ လေ့လာသည်။ source code ထဲရှိ C keyword၊ function name၊ format specifier နှင့် operator များကို မပြောင်းလဲဘဲ ၎င်းတို့၏ အဓိပ္ပာယ်နှင့် အသုံးပြုရမည့်အခြေအနေကို မြန်မာလို နားလည်ရမည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- Format Specifier များ ၏ အဓိကသဘောတရားကို မြန်မာလို ရှင်းပြနိုင်ရန်။\n- Input၊ processing နှင့် output ဆက်နွယ်မှုကို code ဖြင့် ခွဲခြမ်းနိုင်ရန်။\n- C11 compiler ၏ diagnostic နှင့် expected behavior ကို evidence အဖြစ် အသုံးပြုနိုင်ရန်။\n\nကြိုတင်လိုအပ်ချက်များ\n\nC source file ကို ဖတ်နိုင်ခြင်း၊ terminal command အခြေခံသုံးနိုင်ခြင်းနှင့် int၊ char၊ function တို့၏ အခြေခံအဓိပ္ပာယ်ကို သိရှိထားခြင်း လိုအပ်သည်။ မသိသေးပါက ယခင်အခန်းမှ သက်ဆိုင်ရာ lesson ကို အရင်ဖတ်ပါ။\n\nအသေးစိတ်သီအိုရီနှင့် လက်တွေ့အခြေအနေ\n\nFormat Specifier များ ကို C11 အခြေအနေတွင် အခြေခံသဘောတရားမှ လက်တွေ့အသုံးချမှုအထိ လေ့လာသည်။ source code ထဲရှိ C keyword၊ function name၊ format specifier နှင့် operator များကို မပြောင်းလဲဘဲ ၎င်းတို့၏ အဓိပ္ပာယ်နှင့် အသုံးပြုရမည့်အခြေအနေကို မြန်မာလို နားလည်ရမည်။\n\nSyntax နှင့် အသုံးပြုပုံ\n\nFormat Specifier များ ကို code ထဲတွင် အသုံးပြုရာ၌ declaration၊ input၊ transformation နှင့် output အဆင့်များကို သီးခြားစဉ်းစားပါ။ header လိုအပ်ပါက ထည့်ပါ။ return value ရှိသော function ကို အသုံးပြုလျှင် type ကို ကိုက်ညီစွာ သတ်မှတ်ပြီး error path ကိုလည်း စီမံပါ။\n\nပြီးပြည့်စုံသော C နမူနာ\n\n```c\n#include <stdio.h>\n\nint main(void) {\n    int age = 21;\n    double height = 1.68;\n    char grade = 'A';\n    const char *name = \"Mya\";\n\n    printf(\"%s is %d years old.\\n\", name, age);\n    printf(\"Height: %.2f m\\n\", height);\n    printf(\"Grade: %c\\n\", grade);\n    printf(\"Progress: 100%%\\n\");\n    printf(\"|%5d|%-5d|%05d|\\n\", 42, 42, 42);\n    return 0;\n}\n\n```\n\nမျှော်မှန်းရလဒ်\n\nဤ code ကို သင်အသုံးပြုသော C11 toolchain ဖြင့် compile/run လုပ်လျှင် Expected output:\nMya is 21 years old.\nHeight: 1.68 m\nGrade: A\nProgress: 100%\n|   42|42   |00042|\n\nLine-by-line explanation:\nThe first printf uses %s for the string and %d for the integer. The second uses %.2f for a double with exactly two digits after the decimal point. The third uses %c for a single character. The fourth uses %% to print a literal percent sign; it does not consume an argument. The final printf shows three integer field formats: %5d right-aligns 42 in a width of five, %-5d left-aligns it, and %05d pads with zeros. All conversions match their arguments. ကို အခြေခံသော result ရမည်။ Static content မှာ run ပြီးကြောင်း မဆိုလိုပါ။ ကိုယ်တိုင် compiler version နှင့် command ကို မှတ်တမ်းတင်ပါ။\n\nလိုင်းလိုက် ရှင်းလင်းချက်\n\nheader သည် library declaration များကို compiler သိစေသည်။ main() သည် program entry point ဖြစ်သည်။ variable များသည် input သို့မဟုတ် အလယ်အလတ် data ကို သိမ်းပြီး statement တစ်ခုချင်းစီက Format Specifier များ ၏ rule ကို အကောင်အထည်ဖော်သည်။ output ကို expected result နှင့် နှိုင်းယှဉ်ပြီး return value နှင့် resource cleanup ကို စစ်ဆေးပါ။\n\nအဖြစ်များသော အမှားများ\n\n- C keyword နှင့် identifier ကို ရောထွေးခြင်း။\n- type၊ format specifier သို့မဟုတ် array boundary မကိုက်ခြင်း။\n- input/error path ကို မစစ်ခြင်း။\n- warning ကို ဖုံးကွယ်ပြီး output တစ်ခုတည်းကို မှန်ကန်သည်ဟု ယူဆခြင်း။\n- pointer၊ file သို့မဟုတ် allocated memory ကို cleanup မလုပ်ခြင်း။\n\nအကောင်းဆုံး လုပ်ထုံးလုပ်နည်းများ\n\nသေးငယ်သော code ဖြင့် စတင်ပါ။ -std=c11 -Wall -Wextra -Wpedantic ဖြင့် compile လုပ်ပါ။ input၊ expected output၊ compiler version နှင့် actual result ကို မှတ်တမ်းတင်ပါ။ ပြောင်းလဲမှုတစ်ခုစီပြီးတိုင်း test case တစ်ခုနှင့် ပြန်စစ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းများ\n\n1. Format Specifier များ ကို အသုံးပြုထားသော code ထဲမှ variable နှင့် control flow ကို line-by-line ရှင်းပြပါ။\n2. input သို့မဟုတ် value တစ်ခုကို ပြောင်းပြီး output ကို အရင်ခန့်မှန်းပါ။\n3. boundary input နှင့် invalid input တစ်ခုစီအတွက် test case ရေးပါ။\n4. compiler warning ထွက်လျှင် အကြောင်းရင်းကို ပြင်ပြီး မူရင်းနှင့် ပြင်ပြီးရလဒ်ကို နှိုင်းယှဉ်ပါ။\n\nQuiz ပြန်လည်သုံးသပ်ရန်\n\nFormat Specifier များ ၏ definition၊ syntax၊ input/output၊ error case နှင့် best practice ကို ကိုယ်ပိုင်စကားဖြင့် ပြန်ရှင်းပြပါ။ အဖြေကို မှတ်သားပြီး code ကို မကြည့်ဘဲ နမူနာအသစ်တစ်ခု ရေးကြည့်ပါ။\n\nအနှစ်ချုပ်\n\nFormat Specifier များ ၏ သဘောတရား၊ C11 syntax နှင့် လက်တွေ့စစ်ဆေးနည်းကို လေ့လာပြီးဖြစ်သည်။ နောက်သင်ခန်းစာသို့ မရွှေ့မီ code ကို ကိုယ်တိုင်ပြောင်း၊ compile၊ စစ်ဆေးပြီး result ကို မှတ်တမ်းတင်ပါ။",
+  "course_id": "997de703-8603-4c14-9330-954593cea048",
+  "course_slug": "c-programming",
+  "description": "Format specifiers are the small codes inside a printf format string that tell the function how to display the next argument. Using the right specifier produces readable output; using the wrong one can produce warnings, nonsense, or undefine",
+  "duration_minutes": 35,
+  "exercises": [
+    {
+      "id": "482b1a37-d118-4062-9cc8-cba88c357f12-exercise-1",
+      "lesson_id": "482b1a37-d118-4062-9cc8-cba88c357f12",
+      "slug": "03-format-specifiers-explain",
+      "title": "Format Specifier များ ကို ရှင်းပြပါ",
+      "title_mm": "Format Specifier များ ကို ရှင်းပြပါ",
+      "description_en": "Explain the rule used by Format Specifiers and connect it to the supplied C example.",
+      "description_mm": "Format Specifier များ ၏ rule ကို C example နှင့် ချိတ်ဆက်၍ မြန်မာလို ရှင်းပြပါ။",
+      "difficulty": "beginner",
+      "language": "c",
+      "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int age = 21;\n    double height = 1.68;\n    char grade = 'A';\n    const char *name = \"Mya\";\n\n    printf(\"%s is %d years old.\\n\", name, age);\n    printf(\"Height: %.2f m\\n\", height);\n    printf(\"Grade: %c\\n\", grade);\n    printf(\"Progress: 100%%\\n\");\n    printf(\"|%5d|%-5d|%05d|\\n\", 42, 42, 42);\n    return 0;\n}\n",
+      "tests": []
+    },
+    {
+      "id": "482b1a37-d118-4062-9cc8-cba88c357f12-exercise-2",
+      "lesson_id": "482b1a37-d118-4062-9cc8-cba88c357f12",
+      "slug": "03-format-specifiers-variation",
+      "title": "Format Specifiers variation",
+      "title_mm": "Format Specifier များ ကို ပြောင်းလဲစမ်းသပ်ခြင်း",
+      "description_en": "Change one input or boundary value, predict the result, and record the evidence.",
+      "description_mm": "input သို့မဟုတ် boundary value တစ်ခုကို ပြောင်းပြီး result ကို အရင်ခန့်မှန်းကာ compiler evidence နှင့် မှတ်တမ်းတင်ပါ။",
+      "difficulty": "intermediate",
+      "language": "c",
+      "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int age = 21;\n    double height = 1.68;\n    char grade = 'A';\n    const char *name = \"Mya\";\n\n    printf(\"%s is %d years old.\\n\", name, age);\n    printf(\"Height: %.2f m\\n\", height);\n    printf(\"Grade: %c\\n\", grade);\n    printf(\"Progress: 100%%\\n\");\n    printf(\"|%5d|%-5d|%05d|\\n\", 42, 42, 42);\n    return 0;\n}\n",
+      "tests": []
+    },
+    {
+      "id": "482b1a37-d118-4062-9cc8-cba88c357f12-exercise-3",
+      "lesson_id": "482b1a37-d118-4062-9cc8-cba88c357f12",
+      "slug": "03-format-specifiers-review",
+      "title": "Format Specifiers review",
+      "title_mm": "Format Specifier များ စစ်ဆေးခြင်း",
+      "description_en": "Add a boundary test and explain one common mistake and its correction.",
+      "description_mm": "boundary test တစ်ခုထည့်ပြီး အဖြစ်များသောအမှားတစ်ခုနှင့် ပြင်ဆင်နည်းကို ရှင်းပြပါ။",
+      "difficulty": "advanced",
+      "language": "c",
+      "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int age = 21;\n    double height = 1.68;\n    char grade = 'A';\n    const char *name = \"Mya\";\n\n    printf(\"%s is %d years old.\\n\", name, age);\n    printf(\"Height: %.2f m\\n\", height);\n    printf(\"Grade: %c\\n\", grade);\n    printf(\"Progress: 100%%\\n\");\n    printf(\"|%5d|%-5d|%05d|\\n\", 42, 42, 42);\n    return 0;\n}\n",
+      "tests": []
+    }
+  ],
+  "id": "482b1a37-d118-4062-9cc8-cba88c357f12",
+  "module_id": "b8f6bc69-e005-4618-bcce-e97bb4e91c43",
+  "order_index": 7,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Read each answer explanation, revisit the relevant section, and compile the example again before retrying.",
+    "id": "92aac51c-1182-4e55-a688-786df4f2eafe",
+    "questions": [
+      {
+        "explanation": "The .2 precision controls the digits after the decimal point for a floating-point conversion.",
+        "id": "6f221738-9503-41cf-8056-472b9d2b1a56",
+        "options": [
+          "%.2f",
+          "%2d",
+          "%c",
+          "%s"
+        ],
+        "position": 1,
+        "prompt": "Which specifier prints a double with two digits after the decimal point?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "မေးခွန်း 1: Format Specifier များ ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဂ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဃ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
+      },
+      {
+        "explanation": "%s consumes a pointer to a null-terminated string.",
+        "id": "3ccc5830-08e7-4fc1-97b9-456ac2fac092",
+        "options": [
+          "%s",
+          "%c",
+          "%d",
+          "%f"
+        ],
+        "position": 2,
+        "prompt": "Which specifier prints a string?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "မေးခွန်း 2: Format Specifier များ ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဂ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဃ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
+      },
+      {
+        "explanation": "The precision .2 rounds the displayed value to two digits after the decimal point.",
+        "id": "b4679c9f-68ef-4b6d-b1dd-735d64e49b70",
+        "options": [
+          "3.14",
+          "3.14159",
+          "3.1",
+          "3"
+        ],
+        "position": 3,
+        "prompt": "What is the output of printf(\"%.2f\\n\", 3.14159); ?",
+        "question_type": "code_output",
+        "prompt_mm": "မေးခွန်း 3: Format Specifier များ ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဂ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဃ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
+      },
+      {
+        "explanation": "%% is the conversion that prints one percent sign without consuming an argument.",
+        "id": "e9888ab6-39b2-40c2-8b37-cc9eb4ae116e",
+        "options": [
+          "printf(\"100%%\\n\");",
+          "printf(\"100%\\n\");",
+          "printf(\"100%s\\n\");",
+          "printf(\"100%c\\n\");"
+        ],
+        "position": 4,
+        "prompt": "Which call correctly prints a literal percent sign?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "မေးခွန်း 4: Format Specifier များ ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဂ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ဃ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
+      },
+      {
+        "explanation": "The format and argument types must be compatible; a mismatch has undefined behavior.",
+        "id": "05833103-f65c-4a43-96db-9daeb0804d03",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 5,
+        "prompt": "True or false: using %d with a double has a guaranteed, portable result.",
+        "question_type": "true_false",
+        "prompt_mm": "မေးခွန်း 5: Format Specifier များ ၏ အဓိကစည်းမျဉ်းကို နားလည်ကြောင်း ပြသမည့် အဖြေကို ရွေးပါ။",
+        "options_mm": [
+          "ရွေးချယ်စရာ က — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ",
+          "ရွေးချယ်စရာ ခ — C သင်ခန်းစာအရ ဆက်စပ်သော အဖြေ"
+        ],
+        "explanation_mm": "မှန်ကန်သောအဖြေသည် သင်ခန်းစာတွင် ရှင်းပြထားသော rule နှင့် input/output ဆက်နွယ်မှုကို အခြေခံသည်။"
+      }
+    ],
+    "title": "Module 3 review: Format Specifiers",
+    "title_mm": "ပြန်လည်လေ့ကျင့်ရန် Quiz — Format Specifier များ",
+    "explanation_mm": "မေးခွန်းတိုင်းကို အရင်စဉ်းစားဖြေပြီး အဖြေရှင်းလင်းချက်နှင့် သင်ခန်းစာကို ပြန်လည်ဖတ်ပါ။"
+  },
+  "slug": "03-format-specifiers",
+  "syntax_reference_ids": [],
+  "title": "Format Specifiers",
+  "translation": {
+    "english_available": true,
+    "english_length": 6111,
+    "myanmar_available": true,
+    "myanmar_length": 4419,
+    "myanmar_complete": true
+  },
+  "title_mm": "Format Specifier များ",
+  "description_mm": "ဤသင်ခန်းစာသည် Format Specifier များ ကို C11 အခြေအနေတွင် သင်ကြားပေးသည်။ Format Specifier များ ကို C11 အခြေအနေတွင် အခြေခံသဘောတရားမှ လက်တွေ့အသုံးချမှုအထိ လေ့လာသည်။ source code ထဲရှိ C keyword၊ function name၊ format specifier နှင့် operator များကို မပြောင်းလဲဘဲ ၎င်းတို့၏ အဓိပ္ပာယ်နှင့် အသုံးပြုရမည့်အခြေအနေကို မြန်မာလို နားလည်ရမည်။"
+}

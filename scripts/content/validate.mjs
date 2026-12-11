@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = fileURLToPath(new URL("../../apps/platform/content/courses/", import.meta.url));
+const root = fileURLToPath(new URL("../../frontend/content/courses/", import.meta.url));
 const errors = [];
 const courses = [];
 const modules = [];

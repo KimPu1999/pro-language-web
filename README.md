@@ -1,17 +1,17 @@
 # CodeMaster Academy
 
-CodeMaster Academy is a frontend-only programming learning platform. Published course content is bundled in `apps/platform/content`; learner progress, notes, bookmarks, exercise drafts, offline downloads, and Admin Studio drafts stay in browser storage.
+CodeMaster Academy is a frontend-only programming learning platform. Published course content is bundled in `frontend/content`; learner progress, notes, bookmarks, exercise drafts, offline downloads, and Admin Studio drafts stay in browser storage.
 
 ## Architecture
 
 - Next.js 15, React 19, TypeScript, Tailwind CSS.
-- Static course/module/lesson repositories under `apps/platform/lib/static-content`.
+- Static course/module/lesson repositories under `frontend/lib/static-content`.
 - Browser-only learner state in LocalStorage and IndexedDB.
-- Local Admin Studio under `apps/platform/app/admin`.
+- Local Admin Studio under `frontend/app/admin`.
 - PWA/offline packages generated from the published static content.
 - No required FastAPI, PostgreSQL, Redis, Docker service, API proxy, or online authentication.
 
-The obsolete `backend/` source has been removed. The older `frontend/` and `apps/admin/` trees remain as historical migration material only; they are not started by the public platform and are not part of the Vercel deployment. The active application has no API, database, Redis, Docker, or online-authentication dependency.
+The obsolete `backend/` source has been removed. The older `frontend/` and `frontend/` trees remain as historical migration material only; they are not started by the public platform and are not part of the Vercel deployment. The active application has no API, database, Redis, Docker, or online-authentication dependency.
 
 ## Requirements and quick start
 
@@ -19,7 +19,7 @@ The obsolete `backend/` source has been removed. The older `frontend/` and `apps
 - npm 10+
 
 ```bash
-cd apps/platform
+cd frontend
 npm ci
 npm run dev
 ```
@@ -29,7 +29,7 @@ Open `http://localhost:3000`. No database or backend process is required.
 ## Verification commands
 
 ```bash
-cd apps/platform
+cd frontend
 npm run typecheck
 npm run content:validate
 npm run content:audit
@@ -44,7 +44,7 @@ npm run build
 
 ## Content workflow
 
-Published content lives in `apps/platform/content/courses`. Course and lesson routes read the generated indexes and preserve stable course/module/lesson IDs. Use the local Admin Studio to create drafts, revisions, validation reports, backups, and JSON publishing packages. A browser cannot commit or push a Git change; review exported packages before publishing them through Git.
+Published content lives in `frontend/content/courses`. Course and lesson routes read the generated indexes and preserve stable course/module/lesson IDs. Use the local Admin Studio to create drafts, revisions, validation reports, backups, and JSON publishing packages. A browser cannot commit or push a Git change; review exported packages before publishing them through Git.
 
 ## Local learner data and recovery
 
@@ -52,7 +52,7 @@ The learner workspace is intentionally local and is not a secure online account.
 
 ## Deployment
 
-The intended deployment is the `apps/platform` Next.js app on Vercel. Set only:
+The intended deployment is the `frontend` Next.js app on Vercel. Set only:
 
 ```env
 NEXT_PUBLIC_APP_NAME=CodeMaster Academy

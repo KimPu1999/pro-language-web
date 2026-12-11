@@ -1,0 +1,133 @@
+{
+  "code_examples": [
+    {
+      "code": "class WelcomeScreen extends StatelessWidget {\n  const WelcomeScreen({super.key});\n\n  @override\n  Widget build(BuildContext context) {\n    return Padding(\n      padding: const EdgeInsets.all(24),\n      child: Column(\n        crossAxisAlignment: CrossAxisAlignment.start,\n        children: const [Text('Welcome'), SizedBox(height: 8), Text('Keep learning')],\n      ),\n    );\n  }\n}",
+      "description": "Read-only Flutter/Dart example. Run only in your own local project; the Academy does not execute learner code.",
+      "filename": "lib/screens/welcome_screen.dart",
+      "id": "98ca424b-4717-4205-880e-428c2a50cc60",
+      "language": "dart",
+      "lesson_id": "5d2675d4-bbab-43b5-b3de-92698a03caed",
+      "position": 1,
+      "title": "Widget Trees and BuildContext example"
+    }
+  ],
+  "content_en": "Introduction\nWidget Trees and BuildContext introduces composition, context lookup, and readable screen structure through a production-minded Flutter workflow.\n\nLearning objectives\n- Explain composition, context lookup, and readable screen structure in your own words.\n- Build a small, readable Dart/Flutter example.\n- Identify widget, state, responsive layout, and security boundaries.\n\nPrerequisites\nComplete Module 1 lesson 4 first.\n\nFlutter architecture explanation\nUser interaction → widget tree → state change → rebuild → platform/rendering output\n\nComplete theory\nFlutter UI is a tree: parent widgets provide layout constraints and inherited configuration to children. BuildContext identifies a widget's location in that tree and can access theme, media queries, localization, or providers above it. Avoid using a context after a widget is disposed and keep large build methods split into meaningful widgets.\n\nStep-by-step Dart example\n1. Create or open the file shown below.\n2. Run it on your own local emulator/device or review the widget tree.\n3. Change one property and observe the expected UI.\n4. Verify narrow layout, dark mode, and accessibility behavior.\n\nFile path and folder structure\n```text\nlib/screens/welcome_screen.dart\n```\n\nCode\n```dart\nclass WelcomeScreen extends StatelessWidget {\n  const WelcomeScreen({super.key});\n\n  @override\n  Widget build(BuildContext context) {\n    return Padding(\n      padding: const EdgeInsets.all(24),\n      child: Column(\n        crossAxisAlignment: CrossAxisAlignment.start,\n        children: const [Text('Welcome'), SizedBox(height: 8), Text('Keep learning')],\n      ),\n    );\n  }\n}\n```\n\nCommands\nUse `flutter pub get`, `flutter analyze`, and `flutter test` in your local project. The Academy does not execute learner Flutter/Dart code.\n\nExpected UI/output\nThe example should render a predictable local widget state or print the described value. Verify behavior on a real target rather than treating a browser simulation as Flutter execution.\n\nWidget tree explanation\nThe root widget owns app configuration, screen widgets compose layout, and leaf widgets render text or controls. State should live at the smallest scope that owns the behavior; shared state should use a deliberate architecture.\n\nCommon errors\n- Flutter SDK or device setup is incomplete.\n- A Row/Column overflows at a narrow width.\n- State changes without setState or a chosen state-management solution.\n- Client validation is mistaken for backend authorization.\n\nTroubleshooting\nRun `flutter doctor`, `flutter analyze`, and the smallest relevant test. Inspect the widget tree, check constraints, verify controller lifecycle, and reproduce on a narrow target with larger text.\n\nBest practices\n- Keep screens composable, use theme tokens, dispose controllers, and model loading/error/empty states explicitly.\n- Treat client code as untrusted and keep server-owned permissions on FastAPI.\n- Prefer typed models, secure storage, retries with limits, and tests around state transitions.\n\nSecurity considerations\nNever embed PostgreSQL credentials, Firebase service-account keys, or long-lived secrets in a Flutter client. Use authenticated backend APIs, secure token storage, certificate/platform guidance where appropriate, and server-side authorization.\n\nHands-on exercise\nDraw the tree Padding → Column → Text/SizedBox/Text. Then move the Column into a reusable WelcomeContent widget.\n\nQuiz\nBuildContext က ဘာကိုကိုယ်စားပြုသနည်း?\nOptions: A widget's location in the tree | A database password | A compiled APK only\n\nMini project\nBuild a small Learning Welcome screen with a theme, responsive widget tree, one validated form, explicit loading/error states, and a test plan. Document which data must come from a FastAPI backend.\n\nSummary\nYou can now reason about composition, context lookup, and readable screen structure as a widget and application boundary rather than a collection of visual snippets.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nFlutter UI သည် parent-child widget tree ဖြစ်သည်။ Parent က layout constraint ပေးပြီး BuildContext က tree ထဲမှ widget location ကို ကိုယ်စားပြုသည်။ Theme၊ MediaQuery နှင့် localization ကို context မှ ရနိုင်သည်။\n\nSafety note\nDo not retain a context beyond its widget lifecycle or use it for authorization decisions.\n",
+  "content_file": "lessons/01-widget-trees-and-buildcontext.json",
+  "content_mm": "မိတ်ဆက်\n\nWidget Trees and BuildContext — မြန်မာလို လေ့လာခြင်း သည် Flutter widget tree၊ Element tree နှင့် Render tree ကို supported Flutter SDK နှင့် bundled Dart SDK၊ widget lifecycle၊ platform boundary နှင့် production application practice တို့နှင့် ချိတ်ဆက်ပြီး သင်ပေးသော lesson ဖြစ်သည်။ Dart code၊ widget/class name၊ package name၊ method၊ JSON key၊ API path နှင့် configuration key များကို မူရင်းအတိုင်းထားပြီး UI architecture၊ state၊ accessibility နှင့် troubleshooting ကို မြန်မာလို ရှင်းပြထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- Flutter widget tree၊ Element tree နှင့် Render tree ၏ responsibility၊ lifecycle နှင့် compatibility ကို ရှင်းပြနိုင်ရန်။\n- Widget tree၊ state၊ layout constraint၊ data/API၊ platform နှင့် release boundary ကို စစ်နိုင်ရန်။\n- Validation၊ accessibility၊ security၊ testing နှင့် performance risk ကို ခွဲခြားနိုင်ရန်။\n- Responsive၊ testable၊ maintainable နှင့် secure Flutter application တည်ဆောက်နိုင်ရန်။\n\nPrerequisites နှင့် SDK compatibility\n\nDart၊ command line၊ basic programming နှင့် UI အယူအဆကို နားလည်ထားပါ။ Flutter SDK version၊ bundled Dart version၊ Android SDK/Gradle/Java၊ Xcode/iOS target၊ platform support နှင့် package versions ကို project lock file နှင့်အတူ စစ်ပါ။ Current Flutter/Xcode သည် အဟောင်း macOS ကို အမြဲ support မလုပ်နိုင်ကြောင်း သတိပြုပါ။\n\nCore theory နှင့် terminology\n\nFlutter widget tree၊ Element tree နှင့် Render tree ကို declarative UI၊ widget tree၊ Element/Render tree၊ constraints၊ build၊ state၊ lifecycle၊ async data၊ repository၊ platform channel၊ permission၊ accessibility နှင့် release artifact တို့နှင့် ချိတ်ဆက်နားလည်ရမည်။ Widget rebuild သည် UI အားလုံးကို အမြဲပြန်ဖန်တီးသည်ဟု မယူဆဘဲ state boundary နှင့် key behavior ကို စစ်ပါ။\n\nFlutter/Dart widget reference\n\n```dart\nclass Greeting extends StatelessWidget {\n  const Greeting({super.key});\n\n  @override\n  Widget build(BuildContext context) => const Text(\"Hello\");\n}\n```\n\nExecutable Dart/Flutter code၊ widget name၊ method၊ package၊ API path နှင့် JSON key ကို မဘာသာပြန်ပါနှင့်။ Code example တွင် lifecycle၊ null safety၊ async cleanup၊ error state၊ loading state၊ accessibility label နှင့် responsive behavior ကို စစ်ပါ။ Static example သည် platform တွင် execute လုပ်ထားသည်ဟု မဆိုလိုပါ။\n\nUI state နှင့် expected result\n\nExpected result သည် widget tree၊ layout၊ navigation route၊ loading/success/error state၊ API model၊ local data၊ test assertion သို့မဟုတ် release output ဖြစ်နိုင်သည်။ Small/large screen၊ text scale၊ dark mode၊ keyboard၊ offline၊ permission denied နှင့် network failure state ကို သီးခြားစစ်ပါ။\n\nStep-by-step verification\n\n(၁) Flutter/Dart/Android/iOS/package version စစ်ပါ။ (၂) Screen state၊ data contract နှင့် platform permission သတ်မှတ်ပါ။ (၃) Widget/component သေးငယ်စွာ တည်ဆောက်ပါ။ (၄) Analyzer၊ formatter၊ unit/widget test ဖြင့် စစ်ပါ။ (၅) DevTools performance၊ accessibility၊ error state၊ cleanup နှင့် release configuration ကို review လုပ်ပါ။\n\nReal-world mobile scenario\n\nFlutter widget tree၊ Element tree နှင့် Render tree ကို production mobile app တစ်ခုတွင် အသုံးပြုရမည်ဟု ယူဆပါ။ User flow၊ loading/error/offline state၊ analytics/privacy၊ permission၊ API retry၊ local cache၊ state ownership နှင့် platform differences ကို အရင်သတ်မှတ်ပါ။ Personal data၊ token နှင့် secret ကို source code သို့မဟုတ် log ထဲ မထည့်ပါနှင့်။\n\nSecurity and best practices\n\nSecure token storage၊ TLS၊ certificate/permission policy၊ input validation၊ least privilege၊ obfuscated/release config၊ dependency review၊ privacy minimization၊ accessible semantics၊ error redaction၊ offline data protection နှင့် tested recovery ကို အသုံးပြုပါ။ API authorization ကို Flutter UI မှသာ မယုံကြည်ဘဲ server-side enforcement လိုအပ်သည်။\n\nCommon mistakes နှင့် troubleshooting\n\nBuild context အပြင်သုံးခြင်း၊ setState ပြီးနောက် disposed widget ကို update လုပ်ခြင်း၊ unbounded ListView၊ missing key၊ async race၊ provider scope မှားခြင်း၊ API response မvalidateခြင်း၊ permission မကိုင်တွယ်ခြင်း၊ memory leak၊ jank၊ platform config မကိုက်ခြင်းနှင့် test flaky ဖြစ်ခြင်းတို့ကို ရှောင်ပါ။ Error ဖြစ်လျှင် analyzer၊ stack trace၊ widget tree၊ constraints၊ lifecycle၊ package lock၊ platform log နှင့် minimal reproduction ကို စစ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းနှင့် homework\n\n1. Flutter widget tree၊ Element tree နှင့် Render tree အတွက် screen၊ state၊ data contract နှင့် error state ရေးပါ။\n2. Minimal Flutter implementation နှင့် test တစ်ခု တည်ဆောက်ပါ။\n3. Empty၊ loading၊ failure၊ offline၊ permission denied သို့မဟုတ် small-screen case တစ်ခုကို handle လုပ်ပါ။\n4. Accessibility၊ performance၊ security နှင့် release checklist ထည့်ပါ။\n5. Homework အဖြစ် package/SDK versions၊ limitation၊ screenshot/behavior note နှင့် next improvement ရေးပါ။\n\nQuiz နှင့် answer explanation\n\nမှန်ကန်သောအဖြေရွေးရာတွင် widget/state lifecycle သိရုံမက constraints၊ async behavior၊ accessibility၊ security၊ platform difference၊ testing နှင့် release risk ကို စဉ်းစားပါ။ UI ပေါ်တွင် ဖျောက်ထားခြင်းသည် authorization မဟုတ်ကြောင်း သတိပြုပါ။\n\nအနှစ်ချုပ်\n\nWidget Trees and BuildContext — မြန်မာလို လေ့လာခြင်း ပြီးဆုံးသောအခါ Flutter widget tree၊ Element tree နှင့် Render tree ကို widget syntax မှတ်သားခြင်းမျှမဟုတ်ဘဲ state၊ layout၊ data၊ platform၊ testing၊ security နှင့် production trade-off အဖြစ် ရှင်းပြနိုင်ရမည်။\n\nReferences\n\nFlutter/Dart official documentation၊ Material/Cupertino guidance၊ Android/iOS platform requirements၊ package documentation၊ DevTools နှင့် OWASP mobile security guidance ကို version နှင့်အတူ ဖတ်ရှုပါ။",
+  "course_id": "42c1f71a-63ba-45ac-b306-079275e2fe30",
+  "course_slug": "flutter",
+  "description": "composition, context lookup, and readable screen structure",
+  "duration_minutes": 35,
+  "exercises": [
+    {
+      "id": "5d2675d4-bbab-43b5-b3de-92698a03caed-exercise-1",
+      "title": "Widget Trees and BuildContext exercise 1",
+      "description": "Practice Widget Trees and BuildContext in a local Flutter project.",
+      "title_mm": "Widget Trees and BuildContext Flutter လေ့ကျင့်ခန်း 1",
+      "description_mm": "Widget Trees and BuildContext ကို safe local Flutter project ဖြင့် လက်တွေ့လေ့ကျင့်ပါ။",
+      "instructions_mm": "SDK/package version၊ screen state၊ expected UI၊ error path၊ test နှင့် accessibility check ကို အရင်ရေးပါ။",
+      "expected_result_mm": "UI behavior၊ state transition၊ test evidence နှင့် platform/security note ကို ရှင်းပြနိုင်ရမည်။",
+      "safety_notes_mm": "Real secret၊ personal data၊ production token နှင့် unnecessary device permission မသုံးပါနှင့်။"
+    },
+    {
+      "id": "5d2675d4-bbab-43b5-b3de-92698a03caed-exercise-2",
+      "title": "Widget Trees and BuildContext exercise 2",
+      "description": "Practice Widget Trees and BuildContext in a local Flutter project.",
+      "title_mm": "Widget Trees and BuildContext Flutter လေ့ကျင့်ခန်း 2",
+      "description_mm": "Widget Trees and BuildContext ကို safe local Flutter project ဖြင့် လက်တွေ့လေ့ကျင့်ပါ။",
+      "instructions_mm": "SDK/package version၊ screen state၊ expected UI၊ error path၊ test နှင့် accessibility check ကို အရင်ရေးပါ။",
+      "expected_result_mm": "UI behavior၊ state transition၊ test evidence နှင့် platform/security note ကို ရှင်းပြနိုင်ရမည်။",
+      "safety_notes_mm": "Real secret၊ personal data၊ production token နှင့် unnecessary device permission မသုံးပါနှင့်။"
+    },
+    {
+      "id": "5d2675d4-bbab-43b5-b3de-92698a03caed-exercise-3",
+      "title": "Widget Trees and BuildContext exercise 3",
+      "description": "Practice Widget Trees and BuildContext in a local Flutter project.",
+      "title_mm": "Widget Trees and BuildContext Flutter လေ့ကျင့်ခန်း 3",
+      "description_mm": "Widget Trees and BuildContext ကို safe local Flutter project ဖြင့် လက်တွေ့လေ့ကျင့်ပါ။",
+      "instructions_mm": "SDK/package version၊ screen state၊ expected UI၊ error path၊ test နှင့် accessibility check ကို အရင်ရေးပါ။",
+      "expected_result_mm": "UI behavior၊ state transition၊ test evidence နှင့် platform/security note ကို ရှင်းပြနိုင်ရမည်။",
+      "safety_notes_mm": "Real secret၊ personal data၊ production token နှင့် unnecessary device permission မသုံးပါနှင့်။"
+    }
+  ],
+  "id": "5d2675d4-bbab-43b5-b3de-92698a03caed",
+  "module_id": "7500bac4-f63d-4250-9454-85d76812918f",
+  "order_index": 5,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the widget tree and retry after explaining the state and security boundary.",
+    "id": "1fc59eb0-458a-46b3-a981-44bbc45c2044",
+    "questions": [
+      {
+        "explanation": "BuildContext provides access to the widget's position and inherited information.",
+        "id": "9341045a-0661-4c71-a4a8-45dbe5fd55d7",
+        "options": [
+          "A widget's location in the tree",
+          "A database password",
+          "A compiled APK only"
+        ],
+        "position": 1,
+        "prompt": "BuildContext က ဘာကိုကိုယ်စားပြုသနည်း?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "BuildContext က ဘာကိုကိုယ်စားပြုသနည်း? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "A widget's location in the tree — မြန်မာလို ရွေးချယ်မှု",
+          "A database password — မြန်မာလို ရွေးချယ်မှု",
+          "A compiled APK only — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "BuildContext provides access to the widget's position and inherited information. Lifecycle၊ accessibility၊ platform difference နှင့် testing ကိုလည်း စဉ်းစားပါ။"
+      },
+      {
+        "explanation": "Examples are displayed as read-only learning content.",
+        "id": "378cbfe8-6b1d-41d2-b69e-6b474b5aea6e",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes student Flutter code on its application host.",
+        "question_type": "true_false",
+        "prompt_mm": "True or false: the Academy executes student Flutter code on its application host. — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "True — မြန်မာလို ရွေးချယ်မှု",
+          "False — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Examples are displayed as read-only learning content. Lifecycle၊ accessibility၊ platform difference နှင့် testing ကိုလည်း စဉ်းစားပါ။"
+      },
+      {
+        "explanation": "Client code is inspectable; sensitive access decisions belong to the backend.",
+        "id": "2f89ad3a-767d-4f0a-8208-2dff1ee4ea17",
+        "options": [
+          "Keep secrets out of the client and authorize on the server",
+          "Embed a PostgreSQL password",
+          "Trust client validation alone"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects a Flutter application?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Which practice protects a Flutter application? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Keep secrets out of the client and authorize on the server — မြန်မာလို ရွေးချယ်မှု",
+          "Embed a PostgreSQL password — မြန်မာလို ရွေးချယ်မှု",
+          "Trust client validation alone — မြန်မာလို ရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Client code is inspectable; sensitive access decisions belong to the backend. Lifecycle၊ accessibility၊ platform difference နှင့် testing ကိုလည်း စဉ်းစားပါ။"
+      }
+    ],
+    "title": "Widget Trees and BuildContext knowledge check",
+    "title_mm": "Widget Trees and BuildContext knowledge check",
+    "explanation_mm": "Widget/state lifecycle၊ layout၊ API၊ permission၊ testing နှင့် release risk ကို ပြန်လည်စစ်ဆေးပါ။"
+  },
+  "slug": "01-widget-trees-and-buildcontext",
+  "syntax_reference_ids": [],
+  "title": "Widget Trees and BuildContext",
+  "translation": {
+    "english_available": true,
+    "english_length": 4307,
+    "myanmar_available": true,
+    "myanmar_length": 5380,
+    "myanmar_complete": true
+  },
+  "title_mm": "Widget Trees and BuildContext — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "composition, context lookup, and readable screen structure — Flutter widget tree၊ Element tree နှင့် Render tree ကို မြန်မာလို လေ့လာပြီး app lifecycle နှင့် ချိတ်ဆက်ပါ။"
+}

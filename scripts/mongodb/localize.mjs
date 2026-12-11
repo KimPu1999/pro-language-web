@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const root = path.join(repo, "apps/platform/content/courses/mongodb");
+const root = path.join(repo, "frontend/content/courses/mongodb");
 const docs = path.join(repo, "docs/mongodb-myanmar");
 const reports = path.join(repo, "reports/mongodb-myanmar");
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));

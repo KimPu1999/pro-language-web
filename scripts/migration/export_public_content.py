@@ -3,7 +3,7 @@
 
 Run from backend/ so the explicit backend/.env source is used:
   PYTHONPATH=. .venv/bin/python ../scripts/migration/export_public_content.py \
-    --output ../apps/platform/content --report-dir ../migration/reports
+    --output ../frontend/content --report-dir ../migration/reports
 """
 from __future__ import annotations
 

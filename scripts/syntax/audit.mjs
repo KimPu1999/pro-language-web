@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = fileURLToPath(new URL("../../apps/platform/content/courses/", import.meta.url));
+const root = fileURLToPath(new URL("../../frontend/content/courses/", import.meta.url));
 const reports = fileURLToPath(new URL("../../reports/syntax/", import.meta.url));
 const catalog = JSON.parse(fs.readFileSync(path.join(root, "index.json"), "utf8"));
 const coverage = [];

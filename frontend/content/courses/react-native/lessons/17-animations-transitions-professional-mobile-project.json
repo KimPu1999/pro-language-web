@@ -1,0 +1,182 @@
+{
+  "code_examples": [
+    {
+      "code": "type Props = { label: string };\n\nexport function Action({ label }: Props) {\n  return <Text accessibilityRole=\"button\">{label}</Text>;\n}",
+      "description": "Safe React Native example with local placeholders; the Academy does not execute arbitrary mobile code.",
+      "filename": "App.tsx",
+      "id": "75f132ab-2c35-4482-af1c-833939338484",
+      "language": "tsx",
+      "lesson_id": "6ff2ef41-af5e-4d03-81cf-97db881a1767",
+      "position": 1,
+      "title": "Animations & Transitions: Professional mobile project — tsx example"
+    },
+    {
+      "code": "Verify component state, accessibility, platform behavior, API authorization, privacy, performance, and rollback evidence.",
+      "description": "Safe React Native example with local placeholders; the Academy does not execute arbitrary mobile code.",
+      "filename": "verification.txt",
+      "id": "b9bfee0d-d17f-4dfc-9b1b-6b42ab7d96a8",
+      "language": "text",
+      "lesson_id": "6ff2ef41-af5e-4d03-81cf-97db881a1767",
+      "position": 2,
+      "title": "Animations & Transitions: Professional mobile project — text example"
+    }
+  ],
+  "content_en": "# Animations & Transitions: Professional mobile project\n\n## Introduction\nThis lesson develops a portfolio-ready Android and iOS project applying animations & transitions in a production-minded React Native and Expo workflow.\n\n## Learning objectives\n- Explain the mobile, component, navigation, state, or platform boundary involved.\n- Build a typed, accessible, responsive Android and iOS example with explicit assumptions.\n- Verify behavior, privacy, performance, permissions, and release evidence.\n\n## Prerequisites\nComplete Module 1 and earlier React Native lessons. Use a disposable Expo project, pinned dependencies, and approved local emulators or devices.\n\n## Detailed theory\nA portfolio-ready android and ios project applying is reliable only when screen contracts, state transitions, API authorization, platform differences, accessibility, offline behavior, and release ownership are explicit. A web preview or client route guard does not prove native runtime behavior or server authorization. Keep secrets, signing keys, and private data outside source control.\n\n## React Native example\n```tsx\ntype ScreenState = { status: 'idle' | 'loading' | 'success' | 'error' };\n\nconst state: ScreenState = { status: 'idle' };\nconsole.log(state);\n```\n\n## Step-by-step workflow\n1. Define typed props, screen state, navigation parameters, and the backend contract.\n2. Build accessible UI with stable keys, safe areas, responsive StyleSheet rules, and explicit loading/error/empty states.\n3. Validate API responses and enforce authentication and object authorization on the server.\n4. Test Android and iOS differences, narrow and large screens, light/dark mode, dynamic text, offline mode, and permissions.\n5. Measure startup, render, list, network, memory, and battery behavior before optimizing.\n6. Check build configuration, secrets, signing, monitoring, staged rollout, and rollback before release.\n\n## Expected result\nThe example should produce an inspectable mobile state, navigation, API, or platform result. Verify labels, types, route boundaries, response handling, permissions, and assumptions on an approved local environment.\n\n## Common mistakes\n- Treating browser preview, local state, or route parameters as proof of native behavior or authorization.\n- Hard-coding dimensions, ignoring safe areas, dynamic text, keyboard behavior, or platform lifecycle.\n- Storing tokens, API keys, or signing credentials in source code or unprotected storage.\n- Requesting broad permissions, logging private data, or shipping without offline and error states.\n\n## Testing, security, and release\nUse linting, unit/component tests, typed API contracts, redacted logs, HTTPS, secure storage, least-privilege permissions, dependency audits, crash monitoring, performance budgets, staged rollout, and documented rollback triggers. Keep native configuration and signing credentials in controlled build systems.\n\n## Practical exercise\nDesign an isolated animations & transitions feature with a screen contract, accessibility checklist, API authorization boundary, platform verification matrix, privacy control, performance budget, and rollback plan.\n\n## Mini project\nBuild a small Expo feature with typed components, navigation, authenticated API loading, offline retry, accessible labels, Android/iOS notes, tests, monitoring, and a release checklist.\n\n## Summary\nYou can now apply a portfolio-ready Android and iOS project applying animations & transitions with explicit component, device, backend, security, and release boundaries.\n",
+  "content_file": "lessons/17-animations-transitions-professional-mobile-project.json",
+  "content_mm": "Animations & Transitions: Professional mobile project ကို React Native mobile application engineering အဖြစ် လေ့လာပါမည်။\n\nVersion နှင့် project boundary\nReact Native 0.82 ကို primary baseline၊ React 19 ကို UI/runtime baseline အဖြစ် သတ်မှတ်ထားပါသည်။ Expo SDK၊ Node.js၊ TypeScript၊ Android Gradle/SDK၊ Kotlin၊ iOS deployment target နှင့် Xcode version များသည် project တစ်ခုချင်းစီ၏ lockfile နှင့် official documentation အတိုင်း သီးခြား verify လုပ်ရမည်။ Expo managed workflow၊ prebuild/development build နှင့် bare native project သည် တူညီသည်ဟု မယူဆပါနှင့်။ Expo Go တွင် မရသော native module သည် development build သို့မဟုတ် native project လိုနိုင်သည်။\n\nအခြေခံအယူအဆ\nReact component tree က native Android/iOS view များကို declarative အနေဖြင့် ဖော်ပြသည်။ Props သည် parent မှ child သို့ read-only data၊ state သည် local mutable UI state၊ server state သည် remote cache၊ persistent storage သည် app restart နောက်တစ်ကြိမ် ပြန်ရနိုင်သော data ဖြစ်သည်။ JSX/TSX၊ JavaScript identifier၊ TypeScript type၊ component name၊ prop name၊ command နှင့် API name များကို valid syntax အဖြစ် မဘာသာပြန်ပါနှင့်။\n\nCode example\nimport { View, Text, Pressable } from 'react-native';\n\nexport function Screen() {\n  return <View accessibilityLabel=\"mobile screen\"><Text>{title}</Text><Pressable onPress={() => {}}><Text>Continue</Text></Pressable></View>;\n}\n\nPlatform နှင့် architecture\nAndroid နှင့် iOS တွင် safe area၊ back behavior၊ keyboard၊ permission၊ lifecycle၊ notification၊ file system၊ background execution နှင့် accessibility ကွာခြားနိုင်သည်။ New Architecture တွင် Fabric၊ TurboModules၊ JSI နှင့် Hermes အကြောင်းကို platform support နှင့် version notes ဖြင့် ခွဲပြပါ။ Metro သည် bundle/asset pipeline ဖြစ်ပြီး image/font asset ကို explicit ထည့်ရသည်။\n\nData၊ security နှင့် privacy\nNetwork request တွင် loading၊ success၊ empty၊ offline၊ timeout နှင့် error state ထည့်ပါ။ Access/refresh token ကို plain AsyncStorage သို့မဟုတ် bundle ထဲ မထားပါနှင့်၊ sensitive credential အတွက် SecureStore/keychain/keystore နှင့် server-side authorization သုံးပါ။ HTTPS၊ input validation၊ response schema validation၊ least-privilege permission၊ consent၊ logout cleanup နှင့် secret rotation လိုအပ်သည်။ Client route guard သည် authorization မဟုတ်ပါ။\n\nPerformance နှင့် quality\nFlatList virtualization၊ stable key၊ image size၊ unnecessary render၊ JS thread/native boundary နှင့် memory cleanup ကို profile လုပ်ပြီးမှ optimize လုပ်ပါ။ useMemo/useCallback ကို အတိုင်းအတာမရှိဘဲ ထည့်ခြင်းသည် default best practice မဟုတ်ပါ။ Benchmark၊ latency၊ memory သို့မဟုတ် battery claim ကို run မထားလျှင် fabricated number မရေးပါနှင့်။\n\nလေ့ကျင့်ခန်းနှင့် quiz\n1. Android/iOS behavior matrix တစ်ခုရေးပြီး managed၊ development build နှင့် bare boundary ကို မှတ်တမ်းတင်ပါ။\n2. Loading/error/offline/accessibility state ပါသော typed screen တစ်ခု design လုပ်ပါ။\n3. Permission၊ secure storage၊ backend authorization နှင့် test/rollback evidence ပါသော release checklist ပြုလုပ်ပါ။\nမေးခွန်းဖြေရာတွင် native runtime အမှန်တကယ်စမ်းသပ်ထားခြင်းနှင့် authored/static expectation ကို သီးခြားရေးပါ။\n\nAcademy limitation\nဤစာမျက်နှာသည် frontend-only learning content ဖြစ်ပြီး arbitrary code မ run ပါ၊ iOS/Android permission မတောင်းပါ၊ real camera/location/notification/API ကို မသုံးပါ၊ signing credential မသိမ်းပါ။ Native behavior၊ device build၊ App Store/Play Store release ကို local emulator/device နှင့် official toolchain ဖြင့် ထပ်မံ verify ရမည်။\n\nအနှစ်ချုပ်\nAnimations & Transitions: Professional mobile project ကို React Native 0.89၊ React 19.3 နှင့် platform-aware production boundary အတွင်း typed၊ accessible၊ secure၊ measurable workflow ဖြင့် တည်ဆောက်နိုင်ပါပြီ။",
+  "course_id": "9dcbbde4-e2ba-4d25-8aaf-85782171b15e",
+  "course_slug": "react-native",
+  "description": "a portfolio-ready Android and iOS project applying animations & transitions",
+  "duration_minutes": 55,
+  "exercises": [
+    {
+      "id": "6ff2ef41-af5e-4d03-81cf-97db881a1767-exercise-1",
+      "title": "Animations & Transitions: Professional mobile project mobile exercise 1",
+      "title_mm": "Animations & Transitions: Professional mobile project mobile လေ့ကျင့်ခန်း 1",
+      "instructions": "Implement exercise 1 for Animations & Transitions: Professional mobile project with typed UI, explicit states, tests, and documented platform assumptions.",
+      "instructions_mm": "Animations & Transitions: Professional mobile project အတွက် typed UI၊ loading/error/offline state၊ accessibility နှင့် Android/iOS assumptions ပါသော လေ့ကျင့်ခန်း 1 ကို ရေးပါ။",
+      "expected_result": "A reviewable static React Native implementation with documented expected behavior; native execution is verified separately.",
+      "expected_result_mm": "Review လုပ်နိုင်သော static React Native implementation၊ expected behavior နှင့် platform limitation ရရမည်။ Native runtime result ကို သီးခြားမှတ်တမ်းတင်ရမည်။"
+    },
+    {
+      "id": "6ff2ef41-af5e-4d03-81cf-97db881a1767-exercise-2",
+      "title": "Animations & Transitions: Professional mobile project mobile exercise 2",
+      "title_mm": "Animations & Transitions: Professional mobile project mobile လေ့ကျင့်ခန်း 2",
+      "instructions": "Implement exercise 2 for Animations & Transitions: Professional mobile project with typed UI, explicit states, tests, and documented platform assumptions.",
+      "instructions_mm": "Animations & Transitions: Professional mobile project အတွက် typed UI၊ loading/error/offline state၊ accessibility နှင့် Android/iOS assumptions ပါသော လေ့ကျင့်ခန်း 2 ကို ရေးပါ။",
+      "expected_result": "A reviewable static React Native implementation with documented expected behavior; native execution is verified separately.",
+      "expected_result_mm": "Review လုပ်နိုင်သော static React Native implementation၊ expected behavior နှင့် platform limitation ရရမည်။ Native runtime result ကို သီးခြားမှတ်တမ်းတင်ရမည်။"
+    },
+    {
+      "id": "6ff2ef41-af5e-4d03-81cf-97db881a1767-exercise-3",
+      "title": "Animations & Transitions: Professional mobile project mobile exercise 3",
+      "title_mm": "Animations & Transitions: Professional mobile project mobile လေ့ကျင့်ခန်း 3",
+      "instructions": "Implement exercise 3 for Animations & Transitions: Professional mobile project with typed UI, explicit states, tests, and documented platform assumptions.",
+      "instructions_mm": "Animations & Transitions: Professional mobile project အတွက် typed UI၊ loading/error/offline state၊ accessibility နှင့် Android/iOS assumptions ပါသော လေ့ကျင့်ခန်း 3 ကို ရေးပါ။",
+      "expected_result": "A reviewable static React Native implementation with documented expected behavior; native execution is verified separately.",
+      "expected_result_mm": "Review လုပ်နိုင်သော static React Native implementation၊ expected behavior နှင့် platform limitation ရရမည်။ Native runtime result ကို သီးခြားမှတ်တမ်းတင်ရမည်။"
+    }
+  ],
+  "id": "6ff2ef41-af5e-4d03-81cf-97db881a1767",
+  "module_id": "7b7b35d4-23a9-4cc2-9b40-16761032ab25",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review mobile boundaries, accessibility, authorization, platform verification, performance, and release safety.",
+    "id": "88dedba6-26b9-4d90-9f7d-6f32b374b49d",
+    "questions": [
+      {
+        "explanation": "Professional mobile work makes UX, backend, platform, and release boundaries visible.",
+        "id": "dc9a250f-d2f0-4ab1-aa13-b707613c7313",
+        "options": [
+          "Screen contract, API authorization, platform behavior, safety, owner, and rollback",
+          "Only a browser screenshot",
+          "A signing key in source code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping animations & transitions?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Animations & Transitions: Professional mobile project အတွက် မှန်ကန်သော mobile engineering practice က ဘာလဲ?",
+        "options_mm": [
+          "Typed UI၊ platform notes၊ secure boundary နှင့် explicit test evidence သုံးခြင်း",
+          "Secret ကို source ထဲထည့်ပြီး browser preview တစ်ခုတည်းကို ယုံခြင်း",
+          "Client route guard ကို server authorization အစား သုံးခြင်း"
+        ],
+        "explanation_mm": "Typed contract၊ platform difference၊ security boundary နှင့် verification evidence ကို ပေါင်းစပ်စစ်ဆေးရမည်။"
+      },
+      {
+        "explanation": "Permissions, lifecycle, device APIs, performance, and layout still need platform verification.",
+        "id": "dc40390a-bace-4ab3-8913-b0f94b10dc2e",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a web preview proves identical Android and iOS runtime behavior.",
+        "question_type": "true_false",
+        "prompt_mm": "Animations & Transitions: Professional mobile project အတွက် မှန်ကန်သော mobile engineering practice က ဘာလဲ?",
+        "options_mm": [
+          "Typed UI၊ platform notes၊ secure boundary နှင့် explicit test evidence သုံးခြင်း",
+          "Secret ကို source ထဲထည့်ပြီး browser preview တစ်ခုတည်းကို ယုံခြင်း",
+          "Client route guard ကို server authorization အစား သုံးခြင်း"
+        ],
+        "explanation_mm": "Browser/static content သည် native runtime သို့မဟုတ် server authorization ကို အစားမထိုးနိုင်ပါ။"
+      },
+      {
+        "explanation": "Reproducible builds need explicit dependencies, configuration, and evidence.",
+        "id": "3ec5884e-ff04-4946-b063-3b13376e2e85",
+        "options": [
+          "Pinned dependencies, checked configuration, tests, and versioned builds",
+          "Manual unrecorded edits on a production device",
+          "Committing signing credentials"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves mobile release reproducibility?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Animations & Transitions: Professional mobile project အတွက် မှန်ကန်သော mobile engineering practice က ဘာလဲ?",
+        "options_mm": [
+          "Typed UI၊ platform notes၊ secure boundary နှင့် explicit test evidence သုံးခြင်း",
+          "Secret ကို source ထဲထည့်ပြီး browser preview တစ်ခုတည်းကို ယုံခြင်း",
+          "Client route guard ကို server authorization အစား သုံးခြင်း"
+        ],
+        "explanation_mm": "Browser/static content သည် native runtime သို့မဟုတ် server authorization ကို အစားမထိုးနိုင်ပါ။"
+      },
+      {
+        "explanation": "Client controls improve UX but cannot authorize protected data.",
+        "id": "72de8055-da0a-498a-bdb9-c9eb70d2750f",
+        "options": [
+          "Server-side authentication and object authorization",
+          "A hidden tab or client route guard",
+          "A user ID supplied by the client"
+        ],
+        "position": 4,
+        "prompt": "What is the correct authorization boundary for a mobile resource?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Animations & Transitions: Professional mobile project အတွက် မှန်ကန်သော mobile engineering practice က ဘာလဲ?",
+        "options_mm": [
+          "Typed UI၊ platform notes၊ secure boundary နှင့် explicit test evidence သုံးခြင်း",
+          "Secret ကို source ထဲထည့်ပြီး browser preview တစ်ခုတည်းကို ယုံခြင်း",
+          "Client route guard ကို server authorization အစား သုံးခြင်း"
+        ],
+        "explanation_mm": "Browser/static content သည် native runtime သို့မဟုတ် server authorization ကို အစားမထိုးနိုင်ပါ။"
+      }
+    ],
+    "title": "Animations & Transitions: Professional mobile project knowledge check",
+    "title_mm": "Animations & Transitions: Professional mobile project knowledge check — မြန်မာမေးခွန်း",
+    "explanation_mm": "Native platform boundary၊ secure storage၊ backend authorization၊ accessibility နှင့် evidence-based performance ကို အတူတကွ စဉ်းစားပါ။"
+  },
+  "slug": "17-animations-transitions-professional-mobile-project",
+  "syntax_reference_ids": [
+    "syntax-react-native-1",
+    "syntax-react-native-2",
+    "syntax-react-native-3",
+    "syntax-react-native-4",
+    "syntax-react-native-5"
+  ],
+  "title": "Animations & Transitions: Professional mobile project",
+  "translation": {
+    "english_available": true,
+    "english_length": 3520,
+    "myanmar_available": true,
+    "myanmar_length": 3578,
+    "myanmar_complete": true,
+    "translation_method": "authored-burmese-react-native-explanation"
+  },
+  "title_mm": "Animations & Transitions: Professional mobile project — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "React Native mobile application engineering ကို Animations & Transitions: Professional mobile project အဖြစ် ရှင်းပြထားပြီး React Native 0.89/React 19.3 နှင့် platform boundary ကို ထည့်သွင်းထားသည်။",
+  "react_native_version": "React Native 0.89 primary; React 19.3; Expo/CLI version declared per project",
+  "platform_notes_mm": "Android နှင့် iOS permission၊ safe area၊ keyboard၊ lifecycle၊ back navigation၊ notification နှင့် native build ကွာခြားမှုများကို local emulator/device ဖြင့် ထပ်မံစမ်းသပ်ရမည်။",
+  "official_references": [
+    "https://reactnative.dev/docs/getting-started",
+    "https://reactnative.dev/releases/overview",
+    "https://reactnative.dev/docs/components-and-apis",
+    "https://reactnative.dev/architecture/overview",
+    "https://docs.expo.dev/",
+    "https://react.dev/",
+    "https://reactnavigation.org/docs/getting-started",
+    "https://callstack.github.io/react-native-testing-library/",
+    "https://jestjs.io/docs/getting-started",
+    "https://docs.expo.dev/build/introduction/"
+  ],
+  "prerequisites_mm": "JavaScript/React၊ TypeScript နှင့် command line အခြေခံများကို သိထားပါ။ ယခင် module ၏ component/state concept များကို ပြန်လည်လေ့လာပါ။"
+}

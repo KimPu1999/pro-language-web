@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const root = path.join(repo, "apps/platform/content/courses/python-for-ai");
+const root = path.join(repo, "frontend/content/courses/python-for-ai");
 const docs = path.join(repo, "docs/python-ai-burmese");
 const reports = path.join(repo, "reports/python-ai-burmese");
 const read = (f) => JSON.parse(fs.readFileSync(f, "utf8"));

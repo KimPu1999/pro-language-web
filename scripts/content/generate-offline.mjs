@@ -4,8 +4,8 @@ import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const projectRoot = path.resolve(fileURLToPath(new URL("../..", import.meta.url)));
-const coursesRoot = path.join(projectRoot, "apps/platform/content/courses");
-const outputPath = path.join(projectRoot, "apps/platform/public/offline/manifest.json");
+const coursesRoot = path.join(projectRoot, "frontend/content/courses");
+const outputPath = path.join(projectRoot, "frontend/public/offline/manifest.json");
 const courses = [];
 for (const slug of fs.readdirSync(coursesRoot).sort()) {
   const dir = path.join(coursesRoot, slug); const coursePath = path.join(dir, "course.json"); const modulesPath = path.join(dir, "modules.json");

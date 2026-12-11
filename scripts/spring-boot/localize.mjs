@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const root = path.join(repo, "apps/platform/content/courses/spring-boot");
+const root = path.join(repo, "frontend/content/courses/spring-boot");
 const docs = path.join(repo, "docs/spring-boot-myanmar");
 const reports = path.join(repo, "reports/spring-boot-myanmar");
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));

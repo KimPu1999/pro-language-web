@@ -1,0 +1,241 @@
+{
+  "code_examples": [
+    {
+      "code": "amount = 125\nif amount >= 100:\n    discount = amount * 0.10\nelse:\n    discount = 0\nprint(amount - discount)",
+      "description": "Verified primary example for design-to-code translation. Expected output: 112.5",
+      "filename": "main.py",
+      "id": "9c98640a-9359-4b63-aa16-97954afd9564",
+      "language": "python",
+      "lesson_id": "890a3472-bb45-45e5-bafc-b4fe9686ccd7",
+      "position": 1,
+      "title": "Converting Pseudocode and Flowcharts into Python — Python",
+      "title_mm": "Converting Pseudocode and Flowcharts into Python — မြန်မာလို လေ့လာခြင်း — implementation နမူနာ 1",
+      "description_mm": "Converting Pseudocode and Flowcharts into Python — မြန်မာလို လေ့လာခြင်း ၏ python source ကို input၊ state၊ output နှင့် local verification ဖြင့် ဖတ်ရှုပါ။"
+    }
+  ],
+  "content_en": "# Converting Pseudocode and Flowcharts into Python\n\n## Description\nThis lesson teaches Preserving behavior while translating input, output, branches, loops, and functions. The representation is deliberately separated from Python syntax so that a learner can inspect the contract, state changes, and termination before implementation.\n\n## Prerequisites\nComplete Algorithms Module 01. You should be able to name an input, output, constraint, and correctness condition.\n\n## Learning objectives\n- Define and represent design-to-code translation precisely.\n- Write unambiguous pseudocode using the course notation.\n- Read the flowchart and predict every reachable path.\n- Translate the design into Python and verify the expected result.\n- Explain the invariant, termination argument, edge cases, and complexity.\n\n## Introduction and theory\nAn algorithm design is a contract plus a sequence of state transitions. Pseudocode communicates those transitions without committing to Python, C++, Java, or another language. A flowchart makes the same transitions visible: terminals mark lifecycle boundaries, rectangles perform work, parallelograms transfer data, diamonds select a branch, and arrows define control flow. For design-to-code translation, the important design question is not the appearance of the diagram but whether every valid input reaches the correct postcondition.\n\nUse the following notation consistently: `BEGIN` and `END` delimit execution; `INPUT` reads a value; `OUTPUT` displays a result; `<-` assigns a value; `IF / ELSE / END IF` selects a path; and `WHILE / END WHILE` repeats while a condition is true. A condition must be testable, every loop must make progress, and every branch must converge or terminate intentionally.\n\n## Problem statement\nApply design-to-code translation to the sample contract represented by this lesson. The implementation must return the stated result, preserve the input unless mutation is explicitly allowed, and terminate for every valid sample.\n\n## Input, output, and constraints\n- Input: the values shown in the worked Python example.\n- Output: `112.5` for the sample.\n- Constraints: values are finite and valid for the stated operation; empty collections and boundary conditions must be tested separately.\n- The expected output is exact; do not change executable code or output formatting when translating the design.\n\n## Pseudocode\n```text\nBEGIN\n  INPUT the values required by the contract\n  INITIALIZE the state used by design-to-code translation\n  APPLY each transition in the documented order\n  CHECK the branch or loop condition before continuing\n  OUTPUT the result\nEND\n```\n\nThe pseudocode is a design artifact, not a directly executable program. Replace vague verbs such as “handle it” with a concrete assignment, comparison, procedure call, or output action.\n\n## Flowchart\n```mermaid\nflowchart TD\n  A([Start]) --> B[/Input amount/] --> C{amount >= 100?}\n  C -- Yes --> D[discount = amount * 0.10]\n  C -- No --> E[discount = 0]\n  D --> F[final = amount - discount]\n  E --> F --> G[/Output final/] --> H([End])\n```\n\nRead arrows from `Start` to `End`. A diamond must label all outgoing paths. In a loop, identify the update that eventually makes the condition false. The diagram above is maintainable Mermaid source, not a screenshot; the visualizer can expose the same state transitions step by step.\n\n## Working Python example\n```python\namount = 125\nif amount >= 100:\n    discount = amount * 0.10\nelse:\n    discount = 0\nprint(amount - discount)\n```\n\nExpected output:\n```text\n112.5\n```\n\n## Step-by-step trace\n1. Establish the input values and the precondition.\n2. Initialize the state named in the pseudocode.\n3. Evaluate the first process or decision exactly once.\n4. Follow the arrow selected by the condition; record each changed variable.\n5. Continue until the loop condition is false or the final output is reached.\n6. Compare the observed result with `112.5` and the postcondition.\n\nFor a real trace, record `step`, variable values, condition result, action, and output. Never record a state that the Python program cannot produce.\n\n## Correctness reasoning\nThe input contract establishes the precondition. Each process preserves the meaning of the state, and each decision chooses a path whose condition is explicit. For iterative designs, the invariant is that the processed prefix/state already satisfies the intended partial result; the update enlarges that processed state. The loop terminates because its counter, index, or remaining work moves toward a finite bound. At termination, the invariant plus the exit condition establishes the postcondition and therefore the reported result.\n\n## Complexity\nThis sample performs a constant number of arithmetic and branch operations, so it is O(1) time and O(1) auxiliary space. When you generalize the design to a list or repeated input, recount the transitions: a traversal is O(n), a nested traversal can be O(n²), and a helper call contributes its own cost. Do not copy the sample bound into a generalized algorithm without analyzing the changed input size.\n\n## Edge cases and validation\nTest the smallest valid input, empty input where the contract permits it, boundary values around every decision, duplicate values for collection operations, invalid input, and the largest stated size. For loops, test zero iterations and one iteration. For functions, test missing or empty arguments and verify that the return contract remains clear.\n\n## Common mistakes\n- Treating pseudocode as if it had one universal executable syntax.\n- Drawing a decision without labeling True and False paths.\n- Updating a loop variable after the wrong branch or not updating it at all.\n- Changing the meaning of `<-` assignment into an equality comparison.\n- Claiming an output without running the exact Python sample.\n- Hiding an input assumption, such as sortedness, inside the diagram.\n\n## Best practices\nName states after their meaning, keep one action per process box, write the postcondition before the implementation, use a trace table for non-trivial paths, and keep the diagram, pseudocode, code, and expected output synchronized. Prefer small functions and tests that cover every branch.\n\n## Guided exercises\n1. Mark the input, output, process, decision, and terminal in the diagram.\n2. Rewrite the pseudocode using explicit `INPUT`, `OUTPUT`, and assignment statements.\n3. Add one boundary test and predict its trace before running Python.\n4. Explain the invariant in one sentence and identify the termination measure.\n\n## Independent exercises\n- Easy: complete the missing pseudocode action for design-to-code translation.\n- Medium: create a second valid input and a five-row trace table.\n- Hard: change one constraint, update the flowchart and Python code, and justify the new complexity.\n\n## Homework\nBuild a small design-to-code translation worksheet with a problem statement, one Mermaid flowchart, language-independent pseudocode, a Python implementation, three test cases, expected outputs, and a paragraph explaining correctness and termination.\n\n## Quiz\nUse the topic-specific knowledge check attached to this lesson. Answer keys remain private to the reviewable assessment records.\n\n## Summary\nYou can now represent design-to-code translation with a contract, pseudocode, a labeled flowchart, a deterministic Python implementation, a trace, and a correctness/complexity explanation.\n\n## Further reading\n- CP-Algorithms, algorithmic techniques: https://cp-algorithms.com/\n- Python control flow documentation: https://docs.python.org/3/tutorial/controlflow.html\n",
+  "content_file": "lessons/02-converting-pseudocode-and-flowcharts-into-python.json",
+  "content_mm": "မိတ်ဆက်\n\nConverting Pseudocode and Flowcharts into Python — မြန်မာလို လေ့လာခြင်း သည် network flow၊ matching နှင့် residual graph ကို problem statement၊ input/output contract၊ pseudocode၊ implementation၊ dry run၊ correctness နှင့် complexity တို့ကို အစဉ်လိုက် ချိတ်ဆက်ပြီး သင်ပေးသော သင်ခန်းစာဖြစ်သည်။ Algorithm name၊ mathematical notation နှင့် source code identifier များကို မပြောင်းလဲဘဲ သဘောတရားကို မြန်မာလို ရှင်းပြထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- network flow၊ matching နှင့် residual graph ကို problem အလိုက် ရွေးချယ်ရသည့် အကြောင်းရင်းကို ရှင်းပြနိုင်ရန်။\n- Input constraints၊ precondition၊ output contract နှင့် edge case ကို သတ်မှတ်နိုင်ရန်။\n- Pseudocode ကို executable code နှင့် ခွဲခြားဖတ်နိုင်ရန်။\n- Correctness invariant၊ termination နှင့် time/space complexity ကို အကြောင်းပြနိုင်ရန်။\n\nProblem statement နှင့် mathematical foundation\n\nProblem ကို algorithm မစရေးမီ input size၊ value range၊ ordering၊ duplicate၊ mutation နှင့် output format ကို သတ်မှတ်ပါ။ Algorithm မှန်ကန်မှုဆိုသည်မှာ valid input တိုင်းအတွက် သတ်မှတ်ထားသော output contract ကို ပြည့်မီခြင်းဖြစ်သည်။ Big O သည် exact runtime မဟုတ်ဘဲ input size ကြီးလာသောအခါ growth rate ကို ဖော်ပြခြင်းဖြစ်ပြီး dominant term ကို အဓိကထားပါ။\n\nPreconditions နှင့် algorithm definition\n\nnetwork flow၊ matching နှင့် residual graph အတွက် precondition၊ loop invariant/state၊ progress measure နှင့် termination condition ကို ရေးပါ။ Sorted input လိုအပ်သော algorithm တွင် sorted မဟုတ်သော input ကို ထည့်လျှင် correctness ပျက်နိုင်သည်။ Duplicate၊ empty input၊ single element၊ maximum/minimum value နှင့် disconnected graph ကဲ့သို့ edge case များကို အရင်စဉ်းစားပါ။\n\nPseudocode\n\n```text\nSTART\n  INPUT values, target, and constraints\n  INITIALIZE state and invariant\n  WHILE the stopping condition is false\n    UPDATE one state according to the rule\n    PRESERVE the invariant\n  OUTPUT the result\nEND\n```\n\nPseudocode သည် programming language မဟုတ်ပါ။ `INPUT`၊ `OUTPUT`၊ `IF`၊ `FOR`၊ `WHILE` နှင့် `RETURN` များသည် algorithm step ကို ရှင်းပြရန် သုံးသော convention များဖြစ်သည်။\n\nSource code နှင့် syntax template\n\n```python\ndef solve(values):\n    # Keep the invariant explicit before choosing an optimization.\n    state = values[:]\n    for index in range(len(state)):\n        state[index] = state[index]\n    return state\n\nprint(solve([3, 1, 2]))\n```\n\nဤ source သည် educational template ဖြစ်ပြီး website အတွင်း execute လုပ်ထားသည်ဟု မဆိုလိုပါ။ Python/C++/Java တစ်ခုချင်းစီ၏ index၊ type၊ library နှင့် input parsing ကို ကိုယ်ပိုင် isolated environment တွင် စစ်ဆေးပါ။\n\nအဆင့်လိုက် dry run\n\nဥပမာ input ကို row တစ်ကြောင်းချင်းရေးပြီး index၊ current value၊ comparison၊ state update နှင့် output ကို မှတ်ပါ။ Loop တစ်ကြိမ်ပြီးတိုင်း invariant မှန်နေသလား စစ်ပါ။ Search တွင် target မတွေ့ခြင်း၊ sort တွင် swap မလိုခြင်း၊ recursion တွင် base case ရောက်ခြင်း၊ graph တွင် visited set ရှိခြင်းတို့ကို သီးခြားပြပါ။\n\nCorrectness နှင့် termination\n\nCorrectness proof တွင် initialization၊ maintenance နှင့် termination ကို ရှင်းပြပါ။ State တစ်ခုချင်းစီသည် valid problem state ဖြစ်နေကြောင်း ပြပြီး loop သို့မဟုတ် recursion သည် base case/finite progress ကြောင့် ရပ်တန့်မည်ဟု သတ်မှတ်ပါ။ Counterexample တစ်ခုရှာနိုင်လျှင် algorithm သို့မဟုတ် precondition ကို ပြန်ပြင်ပါ။\n\nComplexity analysis\n\nဤသင်ခန်းစာအတွက် ကြိုတင်စဉ်းစားရန် complexity သည် O(n²) ဖြစ်နိုင်သော်လည်း exact result သည် implementation နှင့် input constraint ပေါ်မူတည်သည်။ Time complexity တွင် loop iterations၊ comparisons၊ recursion branches နှင့် heap/queue operations ကို ရေတွက်ပါ။ Space complexity တွင် input storage၊ auxiliary array၊ visited set၊ DP table နှင့် call stack ကို သီးခြားဖော်ပြပါ။\n\nInteractive visualizer guidance\n\nVisualizer ရှိပါက input size ကို သေးငယ်စွာထားပြီး step၊ comparison၊ swap၊ queue၊ stack၊ visited node သို့မဟုတ် DP state ပြောင်းလဲမှုကို ကြည့်ပါ။ Visualization သည် algorithm ၏ mental model အတွက်သာ ဖြစ်ပြီး formal correctness proof သို့မဟုတ် benchmark အစားထိုးမဟုတ်ပါ။ Responsive layout တွင် control များမပျက်၊ code/table မထွက်စေရန် စစ်ပါ။\n\nအဖြစ်များသော အမှားများ\n\nPrecondition မစစ်ဘဲ binary search သုံးခြင်း၊ index boundary တစ်ခုလွတ်ခြင်း၊ recursion base case မပါခြင်း၊ visited node မမှတ်ခြင်း၊ DP state ကို မသတ်မှတ်ဘဲ code ရေးခြင်း၊ Big O ကို exact seconds ဟု ယူဆခြင်း၊ space complexity တွင် call stack/temporary storage မတွက်ခြင်းနှင့် sample trace ကို proof ဟု ယူဆခြင်းတို့ကို ရှောင်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းများ\n\n1. network flow၊ matching နှင့် residual graph အတွက် input၊ output၊ constraints နှင့် edge cases ကို ရေးပါ။\n2. Pseudocode ကို executable language တစ်ခုသို့ ပြောင်းပြီး variable တစ်ခုချင်းရှင်းပြပါ။\n3. Input သုံးမျိုးအတွက် dry run table ပြုလုပ်ပါ။\n4. Correctness invariant နှင့် termination argument ကို ရေးပါ။\n5. Time/space complexity ကို alternative algorithm တစ်ခုနှင့် နှိုင်းယှဉ်ပါ။\n\nအနှစ်ချုပ်\n\nConverting Pseudocode and Flowcharts into Python — မြန်မာလို လေ့လာခြင်း ပြီးဆုံးသောအခါ algorithm ကို code အဖြစ်သာမက problem contract၊ proof idea၊ trace၊ complexity၊ edge case နှင့် visual explanation အားလုံးဖြင့် သုံးသပ်နိုင်ရမည်။",
+  "course_id": "05078316-e071-4821-b8f8-e1a5614c4993",
+  "course_slug": "algorithms",
+  "description": "Preserving behavior while translating input, output, branches, loops, and functions",
+  "duration_minutes": 90,
+  "exercises": [
+    {
+      "id": "890a3472-bb45-45e5-bafc-b4fe9686ccd7-mm-exercise-1",
+      "lesson_id": "890a3472-bb45-45e5-bafc-b4fe9686ccd7",
+      "slug": "02-converting-pseudocode-and-flowcharts-into-python-mm-exercise-1",
+      "title": "Converting Pseudocode and Flowcharts into Python exercise 1",
+      "title_mm": "Converting Pseudocode and Flowcharts into Python — မြန်မာလို လေ့လာခြင်း လေ့ကျင့်ခန်း 1",
+      "description_en": "Practice Converting Pseudocode and Flowcharts into Python with a problem statement, trace, and complexity argument.",
+      "description_mm": "Converting Pseudocode and Flowcharts into Python — မြန်မာလို လေ့လာခြင်း အတွက် problem contract၊ pseudocode၊ dry run၊ correctness နှင့် complexity ကို ပြည့်စုံစွာ ရေးပါ။",
+      "difficulty": "beginner",
+      "language": "algorithm",
+      "starter_code": "amount = 125\nif amount >= 100:\n    discount = amount * 0.10\nelse:\n    discount = 0\nprint(amount - discount)",
+      "tests": []
+    },
+    {
+      "id": "890a3472-bb45-45e5-bafc-b4fe9686ccd7-mm-exercise-2",
+      "lesson_id": "890a3472-bb45-45e5-bafc-b4fe9686ccd7",
+      "slug": "02-converting-pseudocode-and-flowcharts-into-python-mm-exercise-2",
+      "title": "Converting Pseudocode and Flowcharts into Python exercise 2",
+      "title_mm": "Converting Pseudocode and Flowcharts into Python — မြန်မာလို လေ့လာခြင်း လေ့ကျင့်ခန်း 2",
+      "description_en": "Practice Converting Pseudocode and Flowcharts into Python with a problem statement, trace, and complexity argument.",
+      "description_mm": "Converting Pseudocode and Flowcharts into Python — မြန်မာလို လေ့လာခြင်း အတွက် problem contract၊ pseudocode၊ dry run၊ correctness နှင့် complexity ကို ပြည့်စုံစွာ ရေးပါ။",
+      "difficulty": "intermediate",
+      "language": "algorithm",
+      "starter_code": "amount = 125\nif amount >= 100:\n    discount = amount * 0.10\nelse:\n    discount = 0\nprint(amount - discount)",
+      "tests": []
+    },
+    {
+      "id": "890a3472-bb45-45e5-bafc-b4fe9686ccd7-mm-exercise-3",
+      "lesson_id": "890a3472-bb45-45e5-bafc-b4fe9686ccd7",
+      "slug": "02-converting-pseudocode-and-flowcharts-into-python-mm-exercise-3",
+      "title": "Converting Pseudocode and Flowcharts into Python exercise 3",
+      "title_mm": "Converting Pseudocode and Flowcharts into Python — မြန်မာလို လေ့လာခြင်း လေ့ကျင့်ခန်း 3",
+      "description_en": "Practice Converting Pseudocode and Flowcharts into Python with a problem statement, trace, and complexity argument.",
+      "description_mm": "Converting Pseudocode and Flowcharts into Python — မြန်မာလို လေ့လာခြင်း အတွက် problem contract၊ pseudocode၊ dry run၊ correctness နှင့် complexity ကို ပြည့်စုံစွာ ရေးပါ။",
+      "difficulty": "advanced",
+      "language": "algorithm",
+      "starter_code": "amount = 125\nif amount >= 100:\n    discount = amount * 0.10\nelse:\n    discount = 0\nprint(amount - discount)",
+      "tests": []
+    }
+  ],
+  "id": "890a3472-bb45-45e5-bafc-b4fe9686ccd7",
+  "module_id": "57e10716-b293-47a8-8a42-1aab2a7d9cde",
+  "order_index": 10,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the representation, trace, branch/loop behavior, and correctness argument before retrying missed questions.",
+    "id": "46af67d5-b52d-4d3f-bf1e-b789b3ae4710",
+    "questions": [
+      {
+        "explanation": "Pseudocode is a language-independent design artifact.",
+        "id": "151cee3c-a5a6-4d32-a1d5-383bd2eb2ba4",
+        "options": [
+          "Communicate logic before language syntax",
+          "Execute directly in Python",
+          "Replace all tests"
+        ],
+        "position": 1,
+        "prompt": "What is the primary purpose of pseudocode for design-to-code translation?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Converting Pseudocode and Flowcharts into Python — မြန်မာလို လေ့လာခြင်း နှင့် ပတ်သက်၍ — What is the primary purpose of pseudocode for design-to-code translation?",
+        "options_mm": [
+          "Communicate logic before language syntax (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "Execute directly in Python (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "Replace all tests (မြန်မာလို ပြန်စဉ်းစားရန်)"
+        ],
+        "explanation_mm": "ရွေးချယ်မှုကို Pseudocode is a language-independent design artifact. နှင့် ချိတ်ဆက်ပြီး algorithm state နှင့် complexity ကို ပြန်စစ်ပါ။"
+      },
+      {
+        "explanation": "A diamond represents a branch condition.",
+        "id": "9a7ef77f-b7cc-46b1-8ecb-d8481a03a1e3",
+        "options": [
+          "Diamond",
+          "Rectangle",
+          "Parallelogram"
+        ],
+        "position": 2,
+        "prompt": "Which flowchart shape represents a decision?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Converting Pseudocode and Flowcharts into Python — မြန်မာလို လေ့လာခြင်း နှင့် ပတ်သက်၍ — Which flowchart shape represents a decision?",
+        "options_mm": [
+          "Diamond (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "Rectangle (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "Parallelogram (မြန်မာလို ပြန်စဉ်းစားရန်)"
+        ],
+        "explanation_mm": "ရွေးချယ်မှုကို A diamond represents a branch condition. နှင့် ချိတ်ဆက်ပြီး algorithm state နှင့် complexity ကို ပြန်စစ်ပါ။"
+      },
+      {
+        "explanation": "Without progress, a valid input can loop forever.",
+        "id": "18357bbc-2986-405e-b58e-6d9dfa7868c0",
+        "options": [
+          "A progress update toward an exit",
+          "A decorative arrow",
+          "A hidden answer"
+        ],
+        "position": 3,
+        "prompt": "What must every terminating loop have?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Converting Pseudocode and Flowcharts into Python — မြန်မာလို လေ့လာခြင်း နှင့် ပတ်သက်၍ — What must every terminating loop have?",
+        "options_mm": [
+          "A progress update toward an exit (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "A decorative arrow (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "A hidden answer (မြန်မာလို ပြန်စဉ်းစားရန်)"
+        ],
+        "explanation_mm": "ရွေးချယ်မှုကို Without progress, a valid input can loop forever. နှင့် ချိတ်ဆက်ပြီး algorithm state နှင့် complexity ကို ပြန်စစ်ပါ။"
+      },
+      {
+        "explanation": "A trace records the actual execution state.",
+        "id": "be090d09-e3a0-46fb-a4ba-99dfce047554",
+        "options": [
+          "State, condition, action, and output",
+          "Only the final color",
+          "A random expected value"
+        ],
+        "position": 4,
+        "prompt": "Which item belongs in a trace table?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Converting Pseudocode and Flowcharts into Python — မြန်မာလို လေ့လာခြင်း နှင့် ပတ်သက်၍ — Which item belongs in a trace table?",
+        "options_mm": [
+          "State, condition, action, and output (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "Only the final color (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "A random expected value (မြန်မာလို ပြန်စဉ်းစားရန်)"
+        ],
+        "explanation_mm": "ရွေးချယ်မှုကို A trace records the actual execution state. နှင့် ချိတ်ဆက်ပြီး algorithm state နှင့် complexity ကို ပြန်စစ်ပါ။"
+      },
+      {
+        "explanation": "Preconditions define valid starting assumptions.",
+        "id": "f7dfa984-4bcd-4df1-a60b-e27fac94bec8",
+        "options": [
+          "What must be true before execution",
+          "The final printed line only",
+          "A diagram color"
+        ],
+        "position": 5,
+        "prompt": "What does a precondition describe?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Converting Pseudocode and Flowcharts into Python — မြန်မာလို လေ့လာခြင်း နှင့် ပတ်သက်၍ — What does a precondition describe?",
+        "options_mm": [
+          "What must be true before execution (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "The final printed line only (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "A diagram color (မြန်မာလို ပြန်စဉ်းစားရန်)"
+        ],
+        "explanation_mm": "ရွေးချယ်မှုကို Preconditions define valid starting assumptions. နှင့် ချိတ်ဆက်ပြီး algorithm state နှင့် complexity ကို ပြန်စစ်ပါ။"
+      },
+      {
+        "explanation": "True and False paths must be unambiguous.",
+        "id": "6b1df123-ad1b-494d-81f4-d35a9a743eab",
+        "options": [
+          "To make every reachable path explicit",
+          "To make code executable as-is",
+          "To avoid writing tests"
+        ],
+        "position": 6,
+        "prompt": "Why label both decision branches?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Converting Pseudocode and Flowcharts into Python — မြန်မာလို လေ့လာခြင်း နှင့် ပတ်သက်၍ — Why label both decision branches?",
+        "options_mm": [
+          "To make every reachable path explicit (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "To make code executable as-is (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "To avoid writing tests (မြန်မာလို ပြန်စဉ်းစားရန်)"
+        ],
+        "explanation_mm": "ရွေးချယ်မှုကို True and False paths must be unambiguous. နှင့် ချိတ်ဆက်ပြီး algorithm state နှင့် complexity ကို ပြန်စစ်ပါ။"
+      },
+      {
+        "explanation": "Together they establish the postcondition.",
+        "id": "176a0a7c-0f24-480a-a55e-b7f2be538d6d",
+        "options": [
+          "The invariant plus the exit condition",
+          "A screenshot",
+          "The number of comments"
+        ],
+        "position": 7,
+        "prompt": "What establishes correctness at loop termination?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Converting Pseudocode and Flowcharts into Python — မြန်မာလို လေ့လာခြင်း နှင့် ပတ်သက်၍ — What establishes correctness at loop termination?",
+        "options_mm": [
+          "The invariant plus the exit condition (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "A screenshot (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "The number of comments (မြန်မာလို ပြန်စဉ်းစားရန်)"
+        ],
+        "explanation_mm": "ရွေးချယ်မှုကို Together they establish the postcondition. နှင့် ချိတ်ဆက်ပြီး algorithm state နှင့် complexity ကို ပြန်စစ်ပါ။"
+      },
+      {
+        "explanation": "Boundary cases expose incorrect conditions and assumptions.",
+        "id": "ccae96eb-50ac-4058-9611-68523b84682d",
+        "options": [
+          "Boundary and empty cases when allowed",
+          "Only one typical case",
+          "No input at all"
+        ],
+        "position": 8,
+        "prompt": "Which test is especially important for design-to-code translation?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Converting Pseudocode and Flowcharts into Python — မြန်မာလို လေ့လာခြင်း နှင့် ပတ်သက်၍ — Which test is especially important for design-to-code translation?",
+        "options_mm": [
+          "Boundary and empty cases when allowed (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "Only one typical case (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "No input at all (မြန်မာလို ပြန်စဉ်းစားရန်)"
+        ],
+        "explanation_mm": "ရွေးချယ်မှုကို Boundary cases expose incorrect conditions and assumptions. နှင့် ချိတ်ဆက်ပြီး algorithm state နှင့် complexity ကို ပြန်စစ်ပါ။"
+      }
+    ],
+    "title": "Converting Pseudocode and Flowcharts into Python knowledge check",
+    "title_mm": "Converting Pseudocode and Flowcharts into Python — မြန်မာလို လေ့လာခြင်း — နားလည်မှု စစ်ဆေးခြင်း",
+    "explanation_mm": "အဖြေကိုရွေးပြီး invariant၊ correctness၊ complexity နှင့် edge case အကြောင်းပြချက်ကို မြန်မာလို ပြန်ရှင်းပြပါ။"
+  },
+  "slug": "02-converting-pseudocode-and-flowcharts-into-python",
+  "syntax_reference_ids": [],
+  "title": "Converting Pseudocode and Flowcharts into Python",
+  "translation": {
+    "english_available": true,
+    "english_length": 7574,
+    "myanmar_available": true,
+    "myanmar_length": 4961,
+    "myanmar_complete": true
+  },
+  "title_mm": "Converting Pseudocode and Flowcharts into Python — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "Converting Pseudocode and Flowcharts into Python — မြန်မာလို လေ့လာခြင်း သည် network flow၊ matching နှင့် residual graph ကို problem၊ pseudocode၊ dry run နှင့် complexity ဖြင့် ရှင်းပြသည်။"
+}

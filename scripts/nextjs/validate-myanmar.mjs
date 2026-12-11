@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const repo = path.resolve(new URL(".", import.meta.url).pathname, "../..");
-const root = path.join(repo, "apps/platform/content/courses/next-js");
+const root = path.join(repo, "frontend/content/courses/next-js");
 const errors = [];
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 const mm = (value) => /[က-႟]/.test(String(value ?? ""));

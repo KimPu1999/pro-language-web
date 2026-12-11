@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const root = path.join(repo, "apps/platform/content/courses/kotlin");
+const root = path.join(repo, "frontend/content/courses/kotlin");
 const docs = path.join(repo, "docs/kotlin-myanmar");
 const reports = path.join(repo, "reports/kotlin-myanmar");
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));

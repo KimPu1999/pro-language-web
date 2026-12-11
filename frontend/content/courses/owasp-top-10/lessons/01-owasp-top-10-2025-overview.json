@@ -1,0 +1,154 @@
+{
+  "code_examples": [
+    {
+      "code": "A01 Broken Access Control\nA02 Security Misconfiguration\nA03 Software Supply Chain Failures\nA04 Cryptographic Failures\nA05 Injection\nA06 Insecure Design\nA07 Authentication Failures\nA08 Software or Data Integrity Failures\nA09 Security Logging and Alerting Failures\nA10 Mishandling of Exceptional Conditions",
+      "description": "Safe synthetic security example; the Academy does not execute arbitrary code or attack live targets.",
+      "filename": "text",
+      "id": "197f3392-428d-474d-ac11-b0ed5c17e36d",
+      "language": "text",
+      "lesson_id": "7517bf2b-065f-43bc-b1be-f46c1732e53e",
+      "position": 1,
+      "title": "OWASP Top 10:2025 Overview defensive example"
+    }
+  ],
+  "content_en": "Introduction\nOWASP Top 10:2025 Overview introduces the 2025 awareness categories and how they differ from historical lists with an authorized, defensive learning scope.\n\nLearning objectives\n- Explain the 2025 awareness categories and how they differ from historical lists and connect it to a security control.\n- Identify root cause, risk, impact, detection, and remediation.\n- Separate client hints from server-side security decisions.\n\nPrerequisites\nComplete Module 1 lesson 5 first.\n\nOfficial reference\nOWASP Top 10:2025: https://top10.owasp.org/2025/\nThis lesson uses the 2025 categories and explicitly distinguishes them from historical 2021 names.\n\nDetailed theory\nOWASP Top 10:2025 is an awareness document, not a complete security standard. The 2025 list uses updated category names and must be distinguished from the 2021 list. Always read the official category guidance and apply it to the application's context.\n\nSecurity architecture diagram\nasset -> entry point -> trust boundary -> control -> telemetry -> response\n\nRoot cause, risk, and impact\nRoot cause is the design or implementation decision that permits the weakness. Risk depends on likelihood, exposure, and impact. Impact can include unauthorized data access, integrity loss, service disruption, privacy harm, and recovery cost; validate claims with evidence.\n\nSafe scenario\nA synthetic Academy API receives a request from one student for another student's progress. The server derives the authenticated identity, checks ownership, records a redacted decision, and returns a safe denial.\n\nVulnerable concept and secure example (text)\nA01 Broken Access Control\nA02 Security Misconfiguration\nA03 Software Supply Chain Failures\nA04 Cryptographic Failures\nA05 Injection\nA06 Insecure Design\nA07 Authentication Failures\nA08 Software or Data Integrity Failures\nA09 Security Logging and Alerting Failures\nA10 Mishandling of Exceptional Conditions\n\nSecure prevention guidance\nUse server-side authorization, validation, least privilege, safe defaults, parameterized queries, secure session handling, dependency review, redacted structured logs, and tested recovery. Do not rely on hidden UI controls.\n\nDetection guidance\nAdd deterministic tests, structured security events without secrets, anomaly review, dependency checks, and explicit owner/action/resource evidence. A tool result is not automatically a confirmed vulnerability.\n\nRemediation checklist\n1. Confirm scope and authorization.\n2. Reproduce only with synthetic data in an isolated environment.\n3. Fix the server-side control and add a regression test.\n4. Review logs, privacy, and related endpoints.\n5. Record residual risk, owner, verification, and recovery.\n\nHands-on exercise\nCreate a mapping table that labels a finding as 2025 category, historical 2021 category, or context-dependent.\n\nQuiz\nOWASP Top 10:2025 တွင် A03 ၏အမည်က ဘာလဲ?\nOptions: Software Supply Chain Failures | Sensitive Data Exposure | Broken Authentication\nCorrect answer: Software Supply Chain Failures\nExplanation: A03:2025 is Software Supply Chain Failures.\n\nInteractive visualizer\nUse the OWASP visualizer to step through identity, policy, validation, telemetry, and remediation. It is a conceptual simulation and does not attack a live target.\n\nMini project\nWrite a defensive review for OWASP Top 10:2025 Overview: asset, trust boundaries, root cause, impact, secure fix, detection evidence, test cases, cleanup, and responsible-disclosure path.\n\nCommon errors\n- Treating client-side hiding as access control.\n- Testing public or unauthorized systems.\n- Collecting real credentials or sensitive personal data.\n- Publishing exploit details before owner coordination.\n\nTroubleshooting\nCheck the local scope, synthetic inputs, server logs, response status, validation schema, authorization policy, dependency versions, and redaction. Stop if an action could affect a system outside the approved lab.\n\nBest practices\nUse least privilege, secure defaults, explicit ownership, reproducible tests, privacy minimization, clear evidence, and responsible disclosure. Keep security controls close to the server boundary.\n\nSecurity ethics\nOnly test systems you own or have explicit permission to assess. The Academy never scans public targets, collects credentials, executes arbitrary code, or provides an unrestricted proxy.\n\nSummary\nYou can now analyze the 2025 awareness categories and how they differ from historical lists by root cause, risk, impact, prevention, detection, and remediation.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nOWASP Top 10:2025 သည် awareness document ဖြစ်ပြီး complete security standard မဟုတ်ပါ။ 2025 category name များကို 2021 နှင့် မရောပါနှင့်။\n",
+  "content_file": "lessons/01-owasp-top-10-2025-overview.json",
+  "content_mm": "OWASP Top 10:2025 Overview ကို defensive application security အဖြစ် လေ့လာပါမည်။\n\nOWASP mapping\nဤ lesson သည် Cross-category security fundamentals နှင့် ဆက်စပ်သည်။ OWASP Top 10:2025 ကို current standard အဖြစ် သုံးပြီး OWASP Top 10:2021 ကို historical comparison အဖြစ်သာ သတ်မှတ်ပါ။ SSRF ကို 2025 Broken Access Control context အတွင်း server-side authorization၊ destination allowlist နှင့် network boundary ဖြင့် ရှင်းပြပါမည်။ OWASP ASVS 5.0.0၊ WSTG 4.2 နှင့် API Security Top 10:2023 သည် supporting references ဖြစ်သည်။\n\nရည်ရွယ်ချက်နှင့် root cause\nTrust boundary မှာ input၊ identity၊ tenant၊ configuration၊ dependency၊ key၊ log သို့မဟုတ် failure ကို မစစ်ဆေးခြင်းသည် vulnerability root cause ဖြစ်နိုင်သည်။ Business impact သည် data exposure၊ unauthorized action၊ integrity loss၊ downtime၊ compliance/incident cost ဖြစ်နိုင်သော်လည်း synthetic lab evidence မရှိလျှင် severity/score ကို မဖန်တီးပါနှင့်။ Applicable CWE/CVE/CVSS ကို official source ဖြင့် အတည်ပြုပါ။\n\nSecure architecture\nBrowser/client → authenticated boundary → server authorization → validated service → least-privilege data store → protected logs/alerts ဟု ခွဲခြားပါ။ Hidden UI သည် authorization မဟုတ်ပါ။ userId၊ tenantId၊ role သို့မဟုတ် payment status ကို client ကပို့လာခြင်းကို trust မလုပ်ပါနှင့်။ Deny-by-default၊ fail-closed၊ resource ownership၊ transaction integrity၊ rate limit နှင့် audit evidence သုံးပါ။\n\nDefensive implementation example\nconst finding = { category: \"A10:2025\", severity: \"review\", evidence: \"synthetic\" };\nconsole.log(\"authorized defensive check\", finding);\nဤ code သည် illustrative defensive snippet ဖြစ်ပြီး exploit payload၊ credential၊ public target၊ arbitrary scanner သို့မဟုတ် data extraction မပါပါ။ Required imports၊ dependency versions နှင့် configuration ကို isolated lab တွင်သာ သုံးပါ။\n\nVerification and remediation\n1. Authorized scope၊ synthetic fixtures၊ cleanup နှင့် stop condition သတ်မှတ်ပါ။\n2. Positive နဲ့ negative authorization/validation/error tests ရေးပါ။\n3. Finding ကို category၊ CWE၊ root cause၊ impact၊ remediation၊ owner၊ regression test နှင့် retest status ဖြင့် မှတ်တမ်းတင်ပါ။\n4. SAST/SCA/secret scan/SBOM/DAST ကို local sample repository သို့မဟုတ် disposable container တွင်သာ run ပါ။ Active scan ကို အလိုအလျောက် မလုပ်ပါနှင့်။\n5. Actual verification မရှိလျှင် passed၊ compliant၊ secure သို့မဟုတ် CVSS score အဖြစ် မရေးပါနှင့်။\n\nSecurity controls\nSecrets၊ password၊ token၊ private key၊ payment card၊ raw request body ကို log မလုပ်ပါနှင့်။ TLS verification မပိတ်ပါနှင့်။ CSP/CORS/CSRF၊ secure cookies၊ input schema validation၊ parameterized query၊ safe deserialization၊ webhook signature/replay protection၊ request limits၊ timeout၊ retry budget၊ transaction rollback နှင့် graceful degradation ကို application requirement အလိုက် သုံးပါ။ node:vm သို့မဟုတ် untrusted code ကို sandbox ဟု မယူဆပါနှင့်။\n\nလေ့ကျင့်ခန်းနှင့် homework\n1. Synthetic application တစ်ခုအတွက် trust boundary၊ data flow၊ threat/abuse case နှင့် deny-by-default rule ရေးပါ။\n2. Allowed request နှင့် rejected request နှစ်မျိုးအတွက် regression tests ရေးပါ။\n3. CWE/ASVS traceability row တစ်ခု၊ remediation note တစ်ခုနှင့် retest evidence template ဖြည့်ပါ။\nHomework အနေဖြင့် OWASP 2021 နှင့် 2025 mapping၊ security control limitation၊ cleanup plan နှင့် production limitation ကို မြန်မာလို ရှင်းပြပါ။\n\nအနှစ်ချုပ်\nOWASP Top 10:2025 Overview ကို OWASP Top 10:2025၊ ASVS verification နှင့် authorized defensive testing ဖြင့် secure-by-design၊ testable၊ auditable application control အဖြစ် တည်ဆောက်နိုင်ပါပြီ။",
+  "course_id": "a31de619-f918-44f5-b50a-70a8a33d0468",
+  "course_slug": "owasp-top-10",
+  "description": "the 2025 awareness categories and how they differ from historical lists",
+  "duration_minutes": 50,
+  "exercises": [
+    {
+      "id": "7517bf2b-065f-43bc-b1be-f46c1732e53e-exercise-1",
+      "title": "OWASP Top 10:2025 Overview defensive exercise 1",
+      "title_mm": "OWASP Top 10:2025 Overview defensive လေ့ကျင့်ခန်း 1",
+      "instructions": "Review and remediate a synthetic Cross-category security fundamentals scenario with bounded evidence.",
+      "instructions_mm": "Synthetic Cross-category security fundamentals scenario ကို authorized scope ထဲတွင် review လုပ်ပြီး remediation၊ negative test နှင့် cleanup evidence ရေးပါ။",
+      "expected_result": "A documented defensive control and regression test; no exploit or real target.",
+      "expected_result_mm": "Defensive control၊ regression test နှင့် evidence ရရမည်။ Exploit၊ real target သို့မဟုတ် credential မပါရပါ။"
+    },
+    {
+      "id": "7517bf2b-065f-43bc-b1be-f46c1732e53e-exercise-2",
+      "title": "OWASP Top 10:2025 Overview defensive exercise 2",
+      "title_mm": "OWASP Top 10:2025 Overview defensive လေ့ကျင့်ခန်း 2",
+      "instructions": "Review and remediate a synthetic Cross-category security fundamentals scenario with bounded evidence.",
+      "instructions_mm": "Synthetic Cross-category security fundamentals scenario ကို authorized scope ထဲတွင် review လုပ်ပြီး remediation၊ negative test နှင့် cleanup evidence ရေးပါ။",
+      "expected_result": "A documented defensive control and regression test; no exploit or real target.",
+      "expected_result_mm": "Defensive control၊ regression test နှင့် evidence ရရမည်။ Exploit၊ real target သို့မဟုတ် credential မပါရပါ။"
+    },
+    {
+      "id": "7517bf2b-065f-43bc-b1be-f46c1732e53e-exercise-3",
+      "title": "OWASP Top 10:2025 Overview defensive exercise 3",
+      "title_mm": "OWASP Top 10:2025 Overview defensive လေ့ကျင့်ခန်း 3",
+      "instructions": "Review and remediate a synthetic Cross-category security fundamentals scenario with bounded evidence.",
+      "instructions_mm": "Synthetic Cross-category security fundamentals scenario ကို authorized scope ထဲတွင် review လုပ်ပြီး remediation၊ negative test နှင့် cleanup evidence ရေးပါ။",
+      "expected_result": "A documented defensive control and regression test; no exploit or real target.",
+      "expected_result_mm": "Defensive control၊ regression test နှင့် evidence ရရမည်။ Exploit၊ real target သို့မဟုတ် credential မပါရပါ။"
+    }
+  ],
+  "id": "7517bf2b-065f-43bc-b1be-f46c1732e53e",
+  "module_id": "c7a1447f-b683-4b9c-8676-6a0f6e4b7706",
+  "order_index": 6,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Map the risk to the current OWASP category, then choose a server-side control and negative regression test.",
+    "id": "9bb0ff2e-9ed0-4a64-aee5-2fce5c0bc119",
+    "questions": [
+      {
+        "explanation": "A03:2025 is Software Supply Chain Failures.",
+        "id": "70134268-524a-40ee-a8ce-630e4d6b5066",
+        "options": [
+          "Software Supply Chain Failures",
+          "Sensitive Data Exposure",
+          "Broken Authentication"
+        ],
+        "position": 1,
+        "prompt": "OWASP Top 10:2025 တွင် A03 ၏အမည်က ဘာလဲ?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Cross-category security fundamentals အတွက် မှန်ကန်သော defensive practice က ဘာလဲ?",
+        "options_mm": [
+          "Authorized synthetic test၊ server-side control နှင့် regression test သုံးခြင်း",
+          "Hidden UI ကို authorization အဖြစ် ယုံခြင်း",
+          "Real target ကို permission မရှိဘဲ scan လုပ်ခြင်း"
+        ],
+        "explanation_mm": "Security testing သည် authorized scope နှင့် defensive remediation အတွင်းသာ ဖြစ်ရမည်။"
+      },
+      {
+        "explanation": "Authorization must be enforced server-side for the action and resource.",
+        "id": "786a485d-ffe2-4493-afef-7ad8bf293362",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden client button is sufficient authorization.",
+        "question_type": "true_false",
+        "prompt_mm": "Cross-category security fundamentals အတွက် မှန်ကန်သော defensive practice က ဘာလဲ?",
+        "options_mm": [
+          "Authorized synthetic test၊ server-side control နှင့် regression test သုံးခြင်း",
+          "Hidden UI ကို authorization အဖြစ် ယုံခြင်း",
+          "Real target ကို permission မရှိဘဲ scan လုပ်ခြင်း"
+        ],
+        "explanation_mm": "UI၊ client input သို့မဟုတ် public target ကို trust မလုပ်ရပါ။"
+      },
+      {
+        "explanation": "Defensive testing must be authorized and bounded.",
+        "id": "988a7964-88ea-4421-b7c2-cf5e8628ebca",
+        "options": [
+          "Explicit scope and authorization",
+          "A copied production token",
+          "An unknown public target"
+        ],
+        "position": 3,
+        "prompt": "Which practice is required before a security lab?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Cross-category security fundamentals အတွက် မှန်ကန်သော defensive practice က ဘာလဲ?",
+        "options_mm": [
+          "Authorized synthetic test၊ server-side control နှင့် regression test သုံးခြင်း",
+          "Hidden UI ကို authorization အဖြစ် ယုံခြင်း",
+          "Real target ကို permission မရှိဘဲ scan လုပ်ခြင်း"
+        ],
+        "explanation_mm": "UI၊ client input သို့မဟုတ် public target ကို trust မလုပ်ရပါ။"
+      }
+    ],
+    "title": "OWASP Top 10:2025 Overview knowledge check",
+    "explanation_mm": "Risk ကို current OWASP category နှင့် map လုပ်ပြီး server-side control နှင့် negative regression test ကို ရွေးပါ။"
+  },
+  "slug": "01-owasp-top-10-2025-overview",
+  "syntax_reference_ids": [
+    "syntax-owasp-top-10-1",
+    "syntax-owasp-top-10-2",
+    "syntax-owasp-top-10-3",
+    "syntax-owasp-top-10-4",
+    "syntax-owasp-top-10-5"
+  ],
+  "title": "OWASP Top 10:2025 Overview",
+  "translation": {
+    "english_available": true,
+    "english_length": 4692,
+    "myanmar_available": true,
+    "myanmar_length": 3473,
+    "myanmar_complete": true,
+    "translation_method": "authored-burmese-defensive-security-explanation"
+  },
+  "title_mm": "OWASP Top 10:2025 Overview — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "Cross-category security fundamentals နှင့် ဆက်စပ်သော OWASP Top 10:2025 Overview ကို defensive security အဖြစ် ရှင်းပြထားသည်။",
+  "owasp_category": "Cross-category security fundamentals",
+  "owasp_edition": "2025",
+  "owasp_legacy_note_mm": "2021 edition ကို historical context အဖြစ်သာ ဖော်ပြပြီး 2025 category numbering ကို current standard အဖြစ် သုံးသည်။",
+  "cwe_references": [
+    "CWE-284",
+    "CWE-20"
+  ],
+  "asvs_references": [
+    "ASVS 5.0.0 — verify exact requirement identifier from official release"
+  ],
+  "security_metadata_mm": {
+    "root_cause": "Trust boundary၊ validation၊ authorization သို့မဟုတ် failure handling မလုံလောက်ခြင်း။",
+    "business_impact": "Synthetic evidence ရှိမှသာ impact/severity ကို သတ်မှတ်ရန်။",
+    "remediation": "Deny-by-default၊ least privilege၊ validation၊ safe defaults၊ audit evidence နှင့် regression test ထည့်ရန်။",
+    "authorized_scope": "Local synthetic application/disposable lab only."
+  },
+  "prerequisites_mm": "HTTP၊ programming နှင့် security fundamentals အခြေခံများကို လေ့လာထားပါ။ Active testing သည် explicit authorized scope ရှိမှသာ လုပ်ပါ။"
+}

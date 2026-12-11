@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const root = path.join(repo, "apps/platform/content/courses/spring-boot");
+const root = path.join(repo, "frontend/content/courses/spring-boot");
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 const hasMm = (value) => /[က-႟]/.test(String(value ?? ""));
 const errors = [];

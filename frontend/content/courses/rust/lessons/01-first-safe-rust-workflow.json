@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "cargo fmt\ncargo check\ncargo test\ncargo clippy",
+      "description": "Safe Rust example for local study; the Academy does not compile arbitrary student code.",
+      "filename": "bash",
+      "id": "23b314c7-cf69-4c5f-b37b-e1892392d364",
+      "language": "bash",
+      "lesson_id": "10f4e825-eff9-403e-bce9-52ec2481b80a",
+      "position": 1,
+      "title": "First Safe Rust Workflow example"
+    },
+    {
+      "code": "Verify ownership, Result/Option handling, tests, dependency lockfile, input validation, resource limits, secrets, and rollback evidence.",
+      "description": "Safe Rust verification checklist.",
+      "filename": "verification.txt",
+      "id": "c804d7e9-bfab-48da-a04c-1cd5f21af38d",
+      "language": "text",
+      "lesson_id": "10f4e825-eff9-403e-bce9-52ec2481b80a",
+      "position": 2,
+      "title": "First Safe Rust Workflow verification"
+    }
+  ],
+  "content_en": "Introduction\nFirst Safe Rust Workflow introduces testing, compiler diagnostics, Result boundaries, and cleanup through safe, reproducible Rust practice.\n\nLearning objectives\n- Explain testing, compiler diagnostics, Result boundaries, and cleanup and its compiler/runtime boundary.\n- Read Rust code, compiler output, and ownership state deliberately.\n- Keep untrusted code, credentials, and production services outside the learning sandbox.\n\nPrerequisites\nComplete Module 1 lesson 7 first.\n\nMemory architecture diagram\nsource -> rustc/Cargo -> executable -> stack/heap/resource ownership -> OS/network/database boundary\n\nDetailed theory\nA professional workflow formats code, reads the first compiler diagnostic, checks types, runs tests, and reviews Clippy suggestions. Handle Result and Option explicitly, keep dependencies reviewed, and isolate experiments. The playground provides predefined examples and simulated output rather than arbitrary compilation.\n\nRust code example (bash)\ncargo fmt\ncargo check\ncargo test\ncargo clippy\n\nExpected compiler output\nExact formatting varies by Rust toolchain. Verify warnings, errors, exit status, and program output rather than assuming compilation succeeded.\n\nStep-by-step implementation\n1. Work in a disposable local Cargo project.\n2. Start with explicit types and the smallest function or ownership example.\n3. Run cargo fmt, cargo check, cargo test, and inspect the first diagnostic.\n4. Verify ownership, borrowing, Result/Option, and boundary behavior.\n5. Review dependencies, permissions, secrets, and cleanup before publishing.\n\nInteractive visualizer\nUse the Rust playground, ownership visualizer, memory visualizer, Cargo explorer, concurrency lab, and labs. They are educational simulations and do not compile arbitrary student programs on the Academy host.\n\nCommon compiler errors\n- Use of a moved value.\n- Cannot borrow as mutable while borrowed as immutable.\n- Missing type or lifetime information.\n- Unhandled Result/Option or dependency/toolchain mismatch.\n\nTroubleshooting\nCheck rustup toolchain, Cargo.toml, lockfile, module paths, the first compiler diagnostic, ownership scope, lifetimes, feature flags, and the smallest reproducible example. Reset the simulator when its state is unclear.\n\nBest practices\n- Prefer safe Rust, explicit error handling, least-privilege dependencies, deterministic tests, reviewed lockfiles, and measured performance changes.\n- Keep secrets server-side, validate external input, use TLS, and authorize every resource access in backend services.\n\nSecurity considerations\nThe Academy displays predefined Rust examples and simulations only. It does not compile arbitrary uploads, expose credentials or internal services, access local files, or execute Rust programs on the production host.\n\nHands-on exercise\nCreate a tiny typed CLI workflow with one test, one expected compiler error, and a cleanup note.\n\nQuiz\nRust code quality workflow တွင် ဘာတွေပါသနည်း?\nOptions: cargo fmt, check, test, and reviewed diagnostics | Only a screenshot | Compiling untrusted code on production\nCorrect answer: cargo fmt, check, test, and reviewed diagnostics\nExplanation: Repeatable local and CI checks make compiler and behavior evidence reviewable.\n\nMini project\nBuild a small typed Cargo CLI that prints a course summary, handles a Result-based parse error, includes one unit test, and documents ownership and cleanup decisions.\n\nSummary\nYou can now reason about testing, compiler diagnostics, Result boundaries, and cleanup with compiler, memory, safety, and production boundaries in view.\n\nNext lesson\nNext: open the Rust playground and ownership visualizer.\n\nMyanmar explanation\nProfessional Rust workflow တွင် fmt၊ check၊ test၊ clippy နှင့် compiler diagnostic ကိုစနစ်တကျစစ်သည်။ Result/Option ကို explicit handle လုပ်ပါ။\n",
+  "content_file": "lessons/01-first-safe-rust-workflow.json",
+  "content_mm": "First Safe Rust Workflow\n\nProfessional Rust workflow တွင် fmt၊ check၊ test၊ clippy နှင့် compiler diagnostic ကိုစနစ်တကျစစ်သည်။ Result/Option ကို explicit handle လုပ်ပါ။\n\nလေ့ကျင့်ခန်း\nCreate a tiny typed CLI workflow with one test, one expected compiler error, and a cleanup note.",
+  "course_id": "dc7a23fe-70ea-46b3-aa05-f0f05b688c25",
+  "course_slug": "rust",
+  "description": "testing, compiler diagnostics, Result boundaries, and cleanup",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "10f4e825-eff9-403e-bce9-52ec2481b80a",
+  "module_id": "affb4704-b73d-4001-af46-180169a0b642",
+  "order_index": 8,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Rust types, ownership, borrowing, compiler diagnostics, and safe boundaries before retrying.",
+    "id": "db8e7c3b-f893-4612-a89d-af9729d8c2c4",
+    "questions": [
+      {
+        "explanation": "Repeatable local and CI checks make compiler and behavior evidence reviewable.",
+        "id": "2e4ad3e5-da0b-4a6c-9173-8c98ae4dc76f",
+        "options": [
+          "cargo fmt, check, test, and reviewed diagnostics",
+          "Only a screenshot",
+          "Compiling untrusted code on production"
+        ],
+        "position": 1,
+        "prompt": "Rust code quality workflow တွင် ဘာတွေပါသနည်း?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Memory safety and access authorization are different boundaries.",
+        "id": "bc90bbf8-8fe0-46bb-b817-d0a37df0673b",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: Rust's borrow checker replaces server-side authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "The Academy does not compile untrusted student code on production infrastructure.",
+        "id": "942f31f1-c4bf-4e7f-8d00-e3f7c59fb9bc",
+        "options": [
+          "A disposable local project or isolated sandbox",
+          "The Academy production host",
+          "An arbitrary internal service"
+        ],
+        "position": 3,
+        "prompt": "Where should practice Rust programs be compiled?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Rust releases need reproducible, safe, tested, and observable evidence.",
+        "id": "9198f91a-6753-4800-bddc-071e204bcf20",
+        "options": [
+          "Compiler checks, tests, dependency review, secure configuration, monitoring, and rollback evidence",
+          "Only a successful local run",
+          "A credential committed to source"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional Rust release?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "First Safe Rust Workflow knowledge check"
+  },
+  "slug": "01-first-safe-rust-workflow",
+  "syntax_reference_ids": [],
+  "title": "First Safe Rust Workflow",
+  "translation": {
+    "english_available": true,
+    "english_length": 3798,
+    "myanmar_available": true,
+    "myanmar_length": 279
+  }
+}

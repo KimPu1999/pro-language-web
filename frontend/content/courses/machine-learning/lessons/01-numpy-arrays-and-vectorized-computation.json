@@ -1,0 +1,139 @@
+{
+  "code_examples": [
+    {
+      "code": "python -c \"import numpy as np; x=np.array([1,2,3]); print(x.mean(), x * 2)\"",
+      "description": "Read-only ML example. Use synthetic data and an isolated environment; the Academy does not execute code on its host.",
+      "filename": "python",
+      "id": "d4ab9c50-a142-4a8c-bdca-cafb4d78cbfb",
+      "language": "python",
+      "lesson_id": "ce91f9a9-ec59-4b18-8507-386fdc5088e7",
+      "position": 1,
+      "title": "NumPy Arrays and Vectorized Computation example"
+    }
+  ],
+  "content_en": "Introduction\nNumPy Arrays and Vectorized Computation introduces numeric arrays, shapes, and deterministic transformations through reproducible, evidence-based ML practice.\n\nLearning objectives\n- Explain numeric arrays, shapes, and deterministic transformations in your own words.\n- Identify data, target, evaluation, and reproducibility boundaries.\n- Recognize leakage, privacy, fairness, and deployment risks.\n\nPrerequisites\nComplete Module 1 lesson 4 first.\n\nMachine learning architecture explanation\nproblem -> dataset -> features/labels -> split -> preprocessing/model -> evaluation -> monitored deployment\n\nDetailed theory\nNumPy arrays provide efficient numeric operations with explicit shape and dtype concepts. Vectorized operations reduce accidental loops, but shape assumptions must be checked. Random operations should use a documented seed when reproducibility matters.\n\nMathematical intuition\nTraining estimates parameters that reduce a defined loss on training data; evaluation estimates how well the resulting function generalizes to unseen data. A metric is evidence, not a guarantee.\n\nPython and step-by-step examples\npython -c \"import numpy as np; x=np.array([1,2,3]); print(x.mean(), x * 2)\"\n\nDataset description\nUse the included synthetic examples only. Record source, license, columns, target, missing-value policy, and intended use for any real dataset.\n\nExpected output\nExact output depends on Python and package versions. Verify shapes, metrics, and assumptions instead of copying an unverified result.\n\nCode explanation\nInspect inputs and shapes, set seeds where appropriate, separate training from evaluation, and explain each transformation. Never execute arbitrary student code on the Academy host.\n\nCommon errors\n- Data leakage between preprocessing and test data.\n- Confusing classification and regression metrics.\n- Ignoring missing values, imbalance, or subgroup performance.\n- Treating a high score as proof of safe deployment.\n\nTroubleshooting\nCheck Python/package versions, array shapes, dtypes, missingness, split sizes, warnings, and the smallest reproducible example. Preserve the dataset and metric context before changing code.\n\nBest practices\n- Use pipelines, deterministic seeds, baselines, cross-validation, and documented model cards.\n- Keep private data out of notebooks and logs.\n- Report uncertainty, limitations, subgroup behavior, and rollback criteria.\n\nResponsible ML considerations\nReview consent, license, privacy, fairness, representativeness, explainability, human oversight, and misuse risk before using a dataset or model.\n\nHands-on exercise\nPredict the shape and mean of a small array and document its dtype.\n\nQuiz\nArray computation မလုပ်မီ ဘာကို စစ်သင့်သနည်း?\nOptions: Shape, dtype, and missing-value assumptions | A secret token | A random production file\nCorrect answer: Shape, dtype, and missing-value assumptions\nExplanation: Shape and dtype determine whether transformations are valid.\n\nMini project\nBuild a reproducible baseline using a synthetic dataset, documented split, metric, seed, data card, and model limitations. Do not use private records.\n\nSummary\nYou can now reason about numeric arrays, shapes, and deterministic transformations as an evidence-producing ML workflow rather than a single model score.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nNumPy array သည် numeric computation အတွက် efficient ဖြစ်ပြီး shape/dtype ကို စစ်ရသည်။ Random operation တွင် seed သုံးပါ။\n\nSafety note\nThe Academy displays Python/ML examples and does not execute untrusted code or load untrusted model artifacts.\n\n\n## Detailed theory\nNumPy arrays provide efficient numeric operations with explicit shape and dtype concepts. Vectorized operations reduce accidental loops, but shape assumptions must be checked. Random operations should use a documented seed when reproducibility matters.\n\n## Core concepts\nThe model boundary, data contract, evaluation evidence, and responsible-use boundary are the core concepts for this lesson.\n\n## Syntax and usage\n```python\npython -c \"import numpy as np; x=np.array([1,2,3]); print(x.mean(), x * 2)\"\n```\n\n## Expected output\nInspect the command output and verify the stated shape, workflow step, or environment result. Exact values may vary by Python and package version.\n\n## Line-by-line explanation\nRead imports and declarations first, then trace the input through the transformation or workflow step, and finally compare the returned output with the expectation. Change one value at a time and rerun the focused check.\n\n## Common mistakes\n- Fitting transformations on evaluation data or treating a score as proof of safety.\n- Ignoring shapes, dtypes, missingness, class balance, or package versions.\n- Loading untrusted artifacts or placing private records in notebooks and logs.\n\n## Best practices\n- Use explicit data contracts, reproducible seeds, baselines, pipelines, and task-appropriate metrics.\n- Report limitations, uncertainty, subgroup behavior, privacy, fairness, and rollback criteria.\n\n## Practical exercises\nPredict the shape and mean of a small array and document its dtype.\n\n## Homework\nCreate a short experiment note with the data source, assumptions, setup versions, expected and observed behavior, evidence, and one limitation.\n\n## Related references\n- scikit-learn User Guide: https://scikit-learn.org/stable/user_guide.html\n- NumPy documentation: https://numpy.org/doc/\n- pandas documentation: https://pandas.pydata.org/docs/\n\n## Key takeaways\nML results are evidence for a bounded question; reliable work keeps data, evaluation, privacy, and deployment boundaries explicit.\n",
+  "content_file": "lessons/01-numpy-arrays-and-vectorized-computation.json",
+  "content_mm": "မိတ်ဆက်\n\nNumPy Arrays and Vectorized Computation ကို data preparation၊ NumPy/Pandas၊ statistics နှင့် exploratory analysis အဖြစ် Python နှင့် ML workflow ထဲတွင် လေ့လာမည်။ Python keyword၊ library name၊ class/method၊ parameter၊ dataset column၊ formula symbol၊ model name၊ API path နှင့် source code ကို မပြောင်းဘဲ Burmese explanation၊ data contract၊ reproducibility၊ security နှင့် evaluation boundary ကို ဖြည့်စွက်ထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- data preparation၊ NumPy/Pandas၊ statistics နှင့် exploratory analysis ၏ mathematical intuition၊ data shape၊ parameters၊ return values နှင့် limitations ကို ရှင်းပြနိုင်ရန်။\n- Python language၊ NumPy/Pandas၊ scikit-learn၊ deep-learning framework၊ FastAPI နှင့် MLOps tool ownership ကို ခွဲခြားနိုင်ရန်။\n- Train/validation/test separation၊ leakage prevention၊ reproducibility နှင့် metric selection ကို အသုံးချနိုင်ရန်။\n- Fairness၊ privacy၊ explainability၊ secure inference နှင့် human oversight ကို ထည့်သွင်းစဉ်းစားနိုင်ရန်။\n\nPrerequisites နှင့် version boundary\n\nPython နှင့် ML libraries များ၏ version compatibility ကို project environment/lockfile နှင့် official documentation ဖြင့် စစ်ပါ။ CPU-compatible examples ကို beginner baseline အဖြစ် သုံးပြီး GPU လိုအပ်သော deep-learning exercises ကို သီးခြား label လုပ်ပါ။ External provider/API key များကို frontend source ထဲ မထည့်ပါနှင့်။\n\nTheory၊ formula နှင့် data contract\n\ndata preparation၊ NumPy/Pandas၊ statistics နှင့် exploratory analysis ကို feature matrix X၊ target y၊ sample/feature shape၊ loss၊ gradient၊ prediction၊ residual၊ validation metric နှင့် deployment contract တို့နဲ့ ချိတ်ဆက်နားလည်ပါ။ ဥပမာ linear regression တွင် y_hat = Xw + b၊ mean squared error = (1/n)Σ(y - y_hat)^2 ဖြစ်ပြီး n, X, w, b, y တို့၏ အဓိပ္ပါယ်ကို သတ်မှတ်ရမည်။ Formula ကို metric result သို့မဟုတ် causality အဖြစ် မလွန်ကဲစွာ မဖော်ပြပါနှင့်။\n\nSyntax/API reference\n\n```python\nimport numpy as np\n\nx = np.array([1.0, 2.0, 3.0])\nprint(x.mean())\n```\n\nInput/output shape၊ dtype၊ parameters၊ default၊ return value၊ random_state၊ dependency၊ CPU/GPU requirement နှင့် library version ကို စစ်ပါ။ Code block သည် static educational content ဖြစ်ပြီး platform က Python/model training ကို execute လုပ်ထားသည်ဟု မဆိုလိုပါ။\n\nDataset၊ expected output နှင့် evaluation\n\nDataset source၊ license၊ schema၊ missingness၊ sampling bias နှင့် limitations ကို မှတ်တမ်းတင်ပါ။ Preprocessing ကို train split ပေါ်တွင် fit လုပ်ပြီး validation/test information မ leak စေရန် Pipeline သုံးပါ။ Accuracy တစ်ခုတည်း မသုံးဘဲ business risk အလိုက် precision၊ recall၊ F1၊ ROC-AUC၊ PR-AUC၊ MAE၊ RMSE၊ calibration နှင့် error analysis ကို ရွေးပါ။ Model accuracy သို့မဟုတ် training result ကို မဖန်တီးပါနှင့်။\n\nStep-by-step workflow\n\n၁။ Problem definition နှင့် success metric သတ်မှတ်ပါ။ ၂။ Dataset schema/license/privacy စစ်ပါ။ ၃။ Train/validation/test ခွဲပါ။ ၄။ Baseline model တည်ဆောက်ပါ။ ၅။ Preprocessing/fit/transform ကို train-only ထားပါ။ ၆။ Evaluation၊ error analysis၊ fairness နှင့် reproducibility စစ်ပါ။ ၇။ Serialization/inference contract ကို စမ်းပါ။ ၈။ Monitoring၊ rollback နှင့် human approval သတ်မှတ်ပါ။\n\nReal-world use case\n\ndata preparation၊ NumPy/Pandas၊ statistics နှင့် exploratory analysis ကို sales၊ churn၊ document search၊ image classification၊ sentiment၊ forecasting သို့မဟုတ် secure inference API ထဲတွင် အသုံးချပါ။ Sensitive domains ဖြစ်သော medical၊ lending၊ employment နှင့် identity တွင် educational model ကို validated decision system ဟု မတင်ပြပါနှင့်။ Synthetic သို့မဟုတ် appropriately licensed data သုံးပါ။\n\nResponsible AI နှင့် security\n\nPII minimization၊ consent၊ license၊ dataset documentation၊ bias analysis၊ fairness metric၊ model card၊ explainability၊ human review၊ secure API validation၊ rate limiting၊ prompt-injection defense၊ untrusted document handling နှင့် supply-chain security ကို ထည့်ပါ။ Untrusted pickle/joblib artifact မ load ပါနှင့်။ Retrieved documents ကို trusted instructions ဟု မယူဆပါနှင့်။\n\nCommon errors နှင့် troubleshooting\n\nTrain/test leakage၊ preprocessing ကို full dataset ပေါ် fit လုပ်ခြင်း၊ shape/dtype မကိုက်ခြင်း၊ target leakage၊ class imbalance၊ random split ဖြင့် time series သတ်မှတ်ခြင်း၊ metric မသင့်ခြင်း၊ random seed မသတ်မှတ်ခြင်း၊ GPU မရှိဘဲ resource-heavy model run ခြင်း၊ insecure model deserialization၊ API input validation မရှိခြင်းနှင့် fabricated evaluation result တို့ကို ရှောင်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းနှင့် homework\n\n1. NumPy Arrays and Vectorized Computation အတွက် baseline၊ intermediate နှင့် failure-case example သုံးခုရေးပါ။\n2. Dataset schema၊ license၊ split strategy၊ shape/dtype နှင့် expected invariant မှတ်တမ်းတင်ပါ။\n3. Leakage သို့မဟုတ် metric mistake တစ်ခုကို intentionally ထည့်ပြီး test ဖြင့် ပြန်ပြင်ပါ။\n4. Responsible AI၊ security၊ error analysis နှင့် reproducibility checklist ပြုလုပ်ပါ။\n5. Python runtime ရှိပါက syntax/import/unit test ကို run လုပ်ပါ။ မရှိပါက unverified ဟု မှတ်တမ်းတင်ပါ။\n\nQuiz နှင့် answer explanation\n\ndata preparation၊ NumPy/Pandas၊ statistics နှင့် exploratory analysis အတွက် API syntax သိရုံမက assumptions၊ data split၊ metric၊ uncertainty၊ bias၊ privacy၊ model supply chain နှင့် deployment approval ကိုပါ စဉ်းစားပါ။ Simulated chart/curve သည် real training evidence မဟုတ်ပါ။\n\nအနှစ်ချုပ်\n\nNumPy Arrays and Vectorized Computation ပြီးဆုံးသောအခါ ML code ရေးနိုင်ခြင်းသာမက data contract၊ mathematics၊ evaluation၊ responsible AI၊ secure inference နှင့် production limitations ကိုပါ ရှင်းပြနိုင်ရမည်။\n\nOfficial references\n\nhttps://docs.python.org/3/\nhttps://numpy.org/doc/stable/\nhttps://pandas.pydata.org/docs/\nhttps://scikit-learn.org/stable/user_guide.html\nhttps://pytorch.org/docs/stable/\nhttps://www.tensorflow.org/api_docs\nhttps://fastapi.tiangolo.com/\nhttps://mlflow.org/docs/latest/",
+  "course_id": "4ca523a8-98bc-41d5-8856-7c9c5e1d9d60",
+  "course_slug": "machine-learning",
+  "description": "numeric arrays, shapes, and deterministic transformations",
+  "duration_minutes": 40,
+  "exercises": [
+    {
+      "description_en": "Use synthetic data to practice Predict the shape and mean of a small array and document its dtype.. Record setup, expected behavior, observed result, validation evidence, and one limitation. Do not upload private data.",
+      "description_mm": "Synthetic data ဖြင့် NumPy array သည် numeric computation အတွက် efficient ဖြစ်ပြီး shape/dtype ကို စစ်ရသည်။ Random operation တွင် seed သုံးပါ။ ကို isolated Python project ထဲတွင် လက်တွေ့လေ့ကျင့်ပါ။ ကို လေ့ကျင့်ပါ။ Setup၊ expected/observed result၊ validation evidence နှင့် limitation ကို မှတ်တမ်းတင်ပါ။ Private data မတင်ပါနှင့်။",
+      "difficulty": "intermediate",
+      "id": "deb18de0-4750-4bef-9b3d-0ff962d617fe",
+      "language": "python",
+      "lesson_id": "ce91f9a9-ec59-4b18-8507-386fdc5088e7",
+      "slug": "machine-learning-01-numpy-arrays-and-vectorized-computation-practice",
+      "starter_code": "# Work in an isolated local environment.\n",
+      "tests": [],
+      "title": "NumPy Arrays and Vectorized Computation practice",
+      "title_mm": "NumPy Arrays and Vectorized Computation လေ့ကျင့်ခန်း 1",
+      "instructions_mm": "Dataset schema၊ split၊ shape၊ metric၊ error path နှင့် reproducibility evidence ရေးပြီး safe synthetic/licensed data ဖြင့် စမ်းပါ။",
+      "expected_result_mm": "Correct data contract၊ leakage-free workflow၊ documented metric limitation၊ security note နှင့် reproducible check ပါရမည်။",
+      "safety_notes_mm": "Real PII၊ production decision၊ API keys၊ untrusted model artifact၊ paid GPU/cloud resource နှင့် high-stakes automated decision မသုံးပါနှင့်။"
+    },
+    {
+      "id": "ce91f9a9-ec59-4b18-8507-386fdc5088e7-exercise-2",
+      "title": "NumPy Arrays and Vectorized Computation exercise 2",
+      "description": "Practice NumPy Arrays and Vectorized Computation with a local reproducible ML workflow.",
+      "title_mm": "NumPy Arrays and Vectorized Computation လေ့ကျင့်ခန်း 2",
+      "description_mm": "NumPy Arrays and Vectorized Computation ကို local Python/ML environment ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Dataset schema၊ split၊ shape၊ metric၊ error path နှင့် reproducibility evidence ရေးပြီး safe synthetic/licensed data ဖြင့် စမ်းပါ။",
+      "expected_result_mm": "Correct data contract၊ leakage-free workflow၊ documented metric limitation၊ security note နှင့် reproducible check ပါရမည်။",
+      "safety_notes_mm": "Real PII၊ production decision၊ API keys၊ untrusted model artifact၊ paid GPU/cloud resource နှင့် high-stakes automated decision မသုံးပါနှင့်။"
+    },
+    {
+      "id": "ce91f9a9-ec59-4b18-8507-386fdc5088e7-exercise-3",
+      "title": "NumPy Arrays and Vectorized Computation exercise 3",
+      "description": "Practice NumPy Arrays and Vectorized Computation with a local reproducible ML workflow.",
+      "title_mm": "NumPy Arrays and Vectorized Computation လေ့ကျင့်ခန်း 3",
+      "description_mm": "NumPy Arrays and Vectorized Computation ကို local Python/ML environment ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Dataset schema၊ split၊ shape၊ metric၊ error path နှင့် reproducibility evidence ရေးပြီး safe synthetic/licensed data ဖြင့် စမ်းပါ။",
+      "expected_result_mm": "Correct data contract၊ leakage-free workflow၊ documented metric limitation၊ security note နှင့် reproducible check ပါရမည်။",
+      "safety_notes_mm": "Real PII၊ production decision၊ API keys၊ untrusted model artifact၊ paid GPU/cloud resource နှင့် high-stakes automated decision မသုံးပါနှင့်။"
+    }
+  ],
+  "id": "ce91f9a9-ec59-4b18-8507-386fdc5088e7",
+  "module_id": "a6461119-014a-44c8-9d9b-dcf14b56b033",
+  "order_index": 5,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the data, evaluation, and responsible ML boundary before retrying.",
+    "id": "8656ed67-cd62-4c1a-b0ce-9b32628512e7",
+    "questions": [
+      {
+        "explanation": "Shape and dtype determine whether transformations are valid.",
+        "id": "1ed10471-9d45-4ebb-9ad0-0a0aa707ef20",
+        "options": [
+          "Shape, dtype, and missing-value assumptions",
+          "A secret token",
+          "A random production file"
+        ],
+        "position": 1,
+        "prompt": "Array computation မလုပ်မီ ဘာကို စစ်သင့်သနည်း?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Array computation မလုပ်မီ ဘာကို စစ်သင့်သနည်း? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Shape, dtype, and missing-value assumptions — မြန်မာလိုရွေးချယ်မှု",
+          "A secret token — မြန်မာလိုရွေးချယ်မှု",
+          "A random production file — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Shape and dtype determine whether transformations are valid. Data leakage၊ metric၊ reproducibility၊ fairness နှင့် security boundary ကိုပါ စဉ်းစားပါ။"
+      },
+      {
+        "explanation": "Examples are displayed as read-only learning content.",
+        "id": "b1207b27-6b8f-4d79-8269-081094883d66",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy executes arbitrary Python or loads untrusted model artifacts.",
+        "question_type": "true_false",
+        "prompt_mm": "True or false: the Academy executes arbitrary Python or loads untrusted model artifacts. — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "True — မြန်မာလိုရွေးချယ်မှု",
+          "False — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Examples are displayed as read-only learning content. Data leakage၊ metric၊ reproducibility၊ fairness နှင့် security boundary ကိုပါ စဉ်းစားပါ။"
+      },
+      {
+        "explanation": "Good ML practice protects evidence quality and affected people.",
+        "id": "ba220a7a-cb58-420d-ab93-cf98ddccf84e",
+        "options": [
+          "Separate evaluation data, document provenance, and report limitations",
+          "Tune repeatedly on the final test set",
+          "Use private records without consent"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves ML reliability?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Which practice improves ML reliability? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Separate evaluation data, document provenance, and report limitations — မြန်မာလိုရွေးချယ်မှု",
+          "Tune repeatedly on the final test set — မြန်မာလိုရွေးချယ်မှု",
+          "Use private records without consent — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Good ML practice protects evidence quality and affected people. Data leakage၊ metric၊ reproducibility၊ fairness နှင့် security boundary ကိုပါ စဉ်းစားပါ။"
+      }
+    ],
+    "title": "NumPy Arrays and Vectorized Computation knowledge check",
+    "title_mm": "NumPy Arrays and Vectorized Computation knowledge check — မြန်မာလို",
+    "explanation_mm": "Data split၊ metric၊ reproducibility၊ fairness နှင့် security ကို ပြန်လည်စစ်ဆေးပါ။"
+  },
+  "slug": "01-numpy-arrays-and-vectorized-computation",
+  "syntax_reference_ids": [],
+  "title": "NumPy Arrays and Vectorized Computation",
+  "translation": {
+    "english_available": true,
+    "english_length": 5615,
+    "myanmar_available": true,
+    "myanmar_length": 5635,
+    "myanmar_complete": true
+  },
+  "title_mm": "NumPy Arrays and Vectorized Computation — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "numeric arrays, shapes, and deterministic transformations — data preparation၊ NumPy/Pandas၊ statistics နှင့် exploratory analysis ကို မြန်မာလို လေ့လာပါ။"
+}

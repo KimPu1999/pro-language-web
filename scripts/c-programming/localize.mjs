@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const root = path.resolve("apps/platform/content/courses/c-programming");
+const root = path.resolve("frontend/content/courses/c-programming");
 const unicode = /[\u1000-\u109f]/;
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 const write = (file, value) => fs.writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`);
@@ -388,7 +388,7 @@ syntaxIndex.items = syntaxIndex.items.map((item) => {
 });
 write(syntaxIndexFile, syntaxIndex);
 
-const catalogFile = path.resolve(process.cwd(), "apps/platform/content/courses/index.json");
+const catalogFile = path.resolve(process.cwd(), "frontend/content/courses/index.json");
 const catalog = read(catalogFile);
 const catalogCourse = catalog.courses.find((item) => item.slug === course.slug);
 if (catalogCourse) {

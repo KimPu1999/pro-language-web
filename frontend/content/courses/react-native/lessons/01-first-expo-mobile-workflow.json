@@ -1,0 +1,182 @@
+{
+  "code_examples": [
+    {
+      "code": "npx expo start\nnpm run lint\nnpx expo-doctor",
+      "description": "Safe React Native example for local study; the Academy does not execute arbitrary mobile code.",
+      "filename": "bash",
+      "id": "f7433d9f-5077-41ce-8d7e-1edbbade1d7a",
+      "language": "bash",
+      "lesson_id": "6493442d-ca7a-411d-867f-2cd3cac39780",
+      "position": 1,
+      "title": "First Expo Mobile Workflow example"
+    },
+    {
+      "code": "Verify component state, accessibility, platform behavior, API authorization, privacy, performance, and rollback evidence.",
+      "description": "Safe React Native verification checklist.",
+      "filename": "verification.txt",
+      "id": "cefd7e61-a954-45d5-86a8-e01a8ebb6648",
+      "language": "text",
+      "lesson_id": "6493442d-ca7a-411d-867f-2cd3cac39780",
+      "position": 2,
+      "title": "First Expo Mobile Workflow verification"
+    }
+  ],
+  "content_en": "Introduction\nFirst Expo Mobile Workflow introduces component tree, navigation, API boundary, device verification, and release safety through a safe React Native and Expo workflow.\n\nLearning objectives\n- Explain component tree, navigation, API boundary, device verification, and release safety and its role in a mobile application.\n- Design typed, accessible, responsive Android/iOS UI boundaries.\n- Separate client interaction from secure backend authorization and private data.\n\nPrerequisites\nComplete Module 1 lesson 8 first.\n\nMobile architecture diagram\nscreen -> component tree -> state/event -> navigation/API -> FastAPI authorization -> platform services\n\nDetailed theory\nA professional workflow combines a small component tree, typed data, accessible mobile UI, explicit state, navigation, API authorization, device testing, linting, and build checks. Browser or web previews are conceptual and do not prove native behavior.\n\nTSX example (bash)\nnpx expo start\nnpm run lint\nnpx expo-doctor\n\nAndroid/iOS considerations\nDevice sizes, safe areas, keyboard behavior, permissions, lifecycle, accessibility, network availability, and platform APIs vary. Verify on approved local devices or emulators and keep platform-specific code explicit.\n\nExpected mobile UI\nThe Academy preview is conceptual. Verify component hierarchy, touch labels, loading/error/empty states, orientation, text scaling, and platform behavior locally.\n\nStep-by-step implementation\n1. Define a typed screen and component contract.\n2. Compose native primitives with responsive StyleSheet rules.\n3. Model state, touch events, navigation, loading, and errors explicitly.\n4. Fetch only through an authenticated server API and validate response data.\n5. Test narrow/large, light/dark, Android/iOS, offline, and accessibility states.\n6. Review permissions, secure storage, signing, and cleanup before release.\n\nInteractive visualizer\nUse the React Native visualizers to step through component tree, device preview, navigation, and platform boundaries. They are simulations, not native Android/iOS runtimes.\n\nCommon errors\n- Treating a web preview as proof of native behavior.\n- Hard-coding dimensions or ignoring safe areas and dynamic text.\n- Storing tokens in plain AsyncStorage or source code.\n- Treating client route guards as server authorization.\n\nTroubleshooting\nCheck Expo/React Native versions, device logs, route file names, safe-area behavior, permissions, network state, response shape, and platform-specific differences. Use a disposable local project and never paste signing credentials into source.\n\nBest practices\n- Use typed props, accessible Pressable labels, secure storage, HTTPS, backend authorization, explicit offline/error states, stable list keys, and measured performance changes.\n- Keep permission requests contextual and minimal, document platform differences, and test release builds separately from development.\n\nSecurity considerations\nThe Academy uses predefined TSX examples and simulated device output. It does not evaluate arbitrary student code in a privileged context, expose cookies or internal APIs, access native devices, or store signing keys. Mobile guards never replace server-side authorization.\n\nHands-on exercise\nPlan a small Expo course screen with a stack route, secure API loader, retry state, dark mode, and Android/iOS verification checklist.\n\nQuiz\nNative release မလုပ်မီ ဘာကိုစစ်သင့်သနည်း?\nOptions: Build configuration, permissions, tests, and platform behavior | Only a browser screenshot | A committed signing key\nCorrect answer: Build configuration, permissions, tests, and platform behavior\nExplanation: Native builds require platform-aware verification and secure release handling.\n\nMini project\nBuild a small Expo course screen with a typed card, stack route, secure API-loading plan, offline state, accessibility labels, light/dark preview, and Android/iOS verification checklist.\n\nSummary\nYou can now reason about component tree, navigation, API boundary, device verification, and release safety using component, device, navigation, API, and security boundaries.\n\nNext lesson\nNext: open the device preview and navigation lab.\n\nMyanmar explanation\nProfessional mobile workflow တွင် component၊ typed data၊ accessibility၊ navigation၊ API authorization၊ device test နှင့် build checks ပါဝင်သည်။ Web preview သည် native behavior အာမခံချက်မဟုတ်ပါ။\n",
+  "content_file": "lessons/01-first-expo-mobile-workflow.json",
+  "content_mm": "First Expo Mobile Workflow ကို Expo၊ Metro၊ development build နှင့် reproducible project setup အဖြစ် လေ့လာပါမည်။\n\nVersion နှင့် project boundary\nReact Native 0.82 ကို primary baseline၊ React 19 ကို UI/runtime baseline အဖြစ် သတ်မှတ်ထားပါသည်။ Expo SDK၊ Node.js၊ TypeScript၊ Android Gradle/SDK၊ Kotlin၊ iOS deployment target နှင့် Xcode version များသည် project တစ်ခုချင်းစီ၏ lockfile နှင့် official documentation အတိုင်း သီးခြား verify လုပ်ရမည်။ Expo managed workflow၊ prebuild/development build နှင့် bare native project သည် တူညီသည်ဟု မယူဆပါနှင့်။ Expo Go တွင် မရသော native module သည် development build သို့မဟုတ် native project လိုနိုင်သည်။\n\nအခြေခံအယူအဆ\nReact component tree က native Android/iOS view များကို declarative အနေဖြင့် ဖော်ပြသည်။ Props သည် parent မှ child သို့ read-only data၊ state သည် local mutable UI state၊ server state သည် remote cache၊ persistent storage သည် app restart နောက်တစ်ကြိမ် ပြန်ရနိုင်သော data ဖြစ်သည်။ JSX/TSX၊ JavaScript identifier၊ TypeScript type၊ component name၊ prop name၊ command နှင့် API name များကို valid syntax အဖြစ် မဘာသာပြန်ပါနှင့်။\n\nCode example\nimport { View, Text, Pressable } from 'react-native';\n\nexport function Screen() {\n  return <View accessibilityLabel=\"mobile screen\"><Text>{title}</Text><Pressable onPress={() => {}}><Text>Continue</Text></Pressable></View>;\n}\n\nPlatform နှင့် architecture\nAndroid နှင့် iOS တွင် safe area၊ back behavior၊ keyboard၊ permission၊ lifecycle၊ notification၊ file system၊ background execution နှင့် accessibility ကွာခြားနိုင်သည်။ New Architecture တွင် Fabric၊ TurboModules၊ JSI နှင့် Hermes အကြောင်းကို platform support နှင့် version notes ဖြင့် ခွဲပြပါ။ Metro သည် bundle/asset pipeline ဖြစ်ပြီး image/font asset ကို explicit ထည့်ရသည်။\n\nData၊ security နှင့် privacy\nNetwork request တွင် loading၊ success၊ empty၊ offline၊ timeout နှင့် error state ထည့်ပါ။ Access/refresh token ကို plain AsyncStorage သို့မဟုတ် bundle ထဲ မထားပါနှင့်၊ sensitive credential အတွက် SecureStore/keychain/keystore နှင့် server-side authorization သုံးပါ။ HTTPS၊ input validation၊ response schema validation၊ least-privilege permission၊ consent၊ logout cleanup နှင့် secret rotation လိုအပ်သည်။ Client route guard သည် authorization မဟုတ်ပါ။\n\nPerformance နှင့် quality\nFlatList virtualization၊ stable key၊ image size၊ unnecessary render၊ JS thread/native boundary နှင့် memory cleanup ကို profile လုပ်ပြီးမှ optimize လုပ်ပါ။ useMemo/useCallback ကို အတိုင်းအတာမရှိဘဲ ထည့်ခြင်းသည် default best practice မဟုတ်ပါ။ Benchmark၊ latency၊ memory သို့မဟုတ် battery claim ကို run မထားလျှင် fabricated number မရေးပါနှင့်။\n\nလေ့ကျင့်ခန်းနှင့် quiz\n1. Android/iOS behavior matrix တစ်ခုရေးပြီး managed၊ development build နှင့် bare boundary ကို မှတ်တမ်းတင်ပါ။\n2. Loading/error/offline/accessibility state ပါသော typed screen တစ်ခု design လုပ်ပါ။\n3. Permission၊ secure storage၊ backend authorization နှင့် test/rollback evidence ပါသော release checklist ပြုလုပ်ပါ။\nမေးခွန်းဖြေရာတွင် native runtime အမှန်တကယ်စမ်းသပ်ထားခြင်းနှင့် authored/static expectation ကို သီးခြားရေးပါ။\n\nAcademy limitation\nဤစာမျက်နှာသည် frontend-only learning content ဖြစ်ပြီး arbitrary code မ run ပါ၊ iOS/Android permission မတောင်းပါ၊ real camera/location/notification/API ကို မသုံးပါ၊ signing credential မသိမ်းပါ။ Native behavior၊ device build၊ App Store/Play Store release ကို local emulator/device နှင့် official toolchain ဖြင့် ထပ်မံ verify ရမည်။\n\nအနှစ်ချုပ်\nFirst Expo Mobile Workflow ကို React Native 0.89၊ React 19.3 နှင့် platform-aware production boundary အတွင်း typed၊ accessible၊ secure၊ measurable workflow ဖြင့် တည်ဆောက်နိုင်ပါပြီ။",
+  "course_id": "9dcbbde4-e2ba-4d25-8aaf-85782171b15e",
+  "course_slug": "react-native",
+  "description": "component tree, navigation, API boundary, device verification, and release safety",
+  "duration_minutes": 55,
+  "exercises": [
+    {
+      "id": "6493442d-ca7a-411d-867f-2cd3cac39780-exercise-1",
+      "title": "First Expo Mobile Workflow mobile exercise 1",
+      "title_mm": "First Expo Mobile Workflow mobile လေ့ကျင့်ခန်း 1",
+      "instructions": "Implement exercise 1 for First Expo Mobile Workflow with typed UI, explicit states, tests, and documented platform assumptions.",
+      "instructions_mm": "First Expo Mobile Workflow အတွက် typed UI၊ loading/error/offline state၊ accessibility နှင့် Android/iOS assumptions ပါသော လေ့ကျင့်ခန်း 1 ကို ရေးပါ။",
+      "expected_result": "A reviewable static React Native implementation with documented expected behavior; native execution is verified separately.",
+      "expected_result_mm": "Review လုပ်နိုင်သော static React Native implementation၊ expected behavior နှင့် platform limitation ရရမည်။ Native runtime result ကို သီးခြားမှတ်တမ်းတင်ရမည်။"
+    },
+    {
+      "id": "6493442d-ca7a-411d-867f-2cd3cac39780-exercise-2",
+      "title": "First Expo Mobile Workflow mobile exercise 2",
+      "title_mm": "First Expo Mobile Workflow mobile လေ့ကျင့်ခန်း 2",
+      "instructions": "Implement exercise 2 for First Expo Mobile Workflow with typed UI, explicit states, tests, and documented platform assumptions.",
+      "instructions_mm": "First Expo Mobile Workflow အတွက် typed UI၊ loading/error/offline state၊ accessibility နှင့် Android/iOS assumptions ပါသော လေ့ကျင့်ခန်း 2 ကို ရေးပါ။",
+      "expected_result": "A reviewable static React Native implementation with documented expected behavior; native execution is verified separately.",
+      "expected_result_mm": "Review လုပ်နိုင်သော static React Native implementation၊ expected behavior နှင့် platform limitation ရရမည်။ Native runtime result ကို သီးခြားမှတ်တမ်းတင်ရမည်။"
+    },
+    {
+      "id": "6493442d-ca7a-411d-867f-2cd3cac39780-exercise-3",
+      "title": "First Expo Mobile Workflow mobile exercise 3",
+      "title_mm": "First Expo Mobile Workflow mobile လေ့ကျင့်ခန်း 3",
+      "instructions": "Implement exercise 3 for First Expo Mobile Workflow with typed UI, explicit states, tests, and documented platform assumptions.",
+      "instructions_mm": "First Expo Mobile Workflow အတွက် typed UI၊ loading/error/offline state၊ accessibility နှင့် Android/iOS assumptions ပါသော လေ့ကျင့်ခန်း 3 ကို ရေးပါ။",
+      "expected_result": "A reviewable static React Native implementation with documented expected behavior; native execution is verified separately.",
+      "expected_result_mm": "Review လုပ်နိုင်သော static React Native implementation၊ expected behavior နှင့် platform limitation ရရမည်။ Native runtime result ကို သီးခြားမှတ်တမ်းတင်ရမည်။"
+    }
+  ],
+  "id": "6493442d-ca7a-411d-867f-2cd3cac39780",
+  "module_id": "cefdfa02-9f65-40c5-aedd-3139e4a05f88",
+  "order_index": 9,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review device boundaries, state, navigation, secure storage, backend authorization, and platform verification before retrying.",
+    "id": "2d20e005-0d55-41f5-842d-2fcbc24a3cd8",
+    "questions": [
+      {
+        "explanation": "Native builds require platform-aware verification and secure release handling.",
+        "id": "51be750e-075b-49bf-a5ec-dc5a972ec22e",
+        "options": [
+          "Build configuration, permissions, tests, and platform behavior",
+          "Only a browser screenshot",
+          "A committed signing key"
+        ],
+        "position": 1,
+        "prompt": "Native release မလုပ်မီ ဘာကိုစစ်သင့်သနည်း?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "First Expo Mobile Workflow အတွက် မှန်ကန်သော mobile engineering practice က ဘာလဲ?",
+        "options_mm": [
+          "Typed UI၊ platform notes၊ secure boundary နှင့် explicit test evidence သုံးခြင်း",
+          "Secret ကို source ထဲထည့်ပြီး browser preview တစ်ခုတည်းကို ယုံခြင်း",
+          "Client route guard ကို server authorization အစား သုံးခြင်း"
+        ],
+        "explanation_mm": "Typed contract၊ platform difference၊ security boundary နှင့် verification evidence ကို ပေါင်းစပ်စစ်ဆေးရမည်။"
+      },
+      {
+        "explanation": "Platform APIs, permissions, lifecycle, and device behavior still require local verification.",
+        "id": "fcb66210-2b32-4939-8e14-e13a60b569c6",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a browser preview proves identical Android and iOS runtime behavior.",
+        "question_type": "true_false",
+        "prompt_mm": "First Expo Mobile Workflow အတွက် မှန်ကန်သော mobile engineering practice က ဘာလဲ?",
+        "options_mm": [
+          "Typed UI၊ platform notes၊ secure boundary နှင့် explicit test evidence သုံးခြင်း",
+          "Secret ကို source ထဲထည့်ပြီး browser preview တစ်ခုတည်းကို ယုံခြင်း",
+          "Client route guard ကို server authorization အစား သုံးခြင်း"
+        ],
+        "explanation_mm": "Browser/static content သည် native runtime သို့မဟုတ် server authorization ကို အစားမထိုးနိုင်ပါ။"
+      },
+      {
+        "explanation": "Client navigation is not the authorization boundary.",
+        "id": "e3a449bb-e062-458d-9d07-72b3b55b8cfc",
+        "options": [
+          "Server-side authentication and object authorization",
+          "A hidden tab",
+          "Plain client storage only"
+        ],
+        "position": 3,
+        "prompt": "Which boundary protects a mobile course resource?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "First Expo Mobile Workflow အတွက် မှန်ကန်သော mobile engineering practice က ဘာလဲ?",
+        "options_mm": [
+          "Typed UI၊ platform notes၊ secure boundary နှင့် explicit test evidence သုံးခြင်း",
+          "Secret ကို source ထဲထည့်ပြီး browser preview တစ်ခုတည်းကို ယုံခြင်း",
+          "Client route guard ကို server authorization အစား သုံးခြင်း"
+        ],
+        "explanation_mm": "Browser/static content သည် native runtime သို့မဟုတ် server authorization ကို အစားမထိုးနိုင်ပါ။"
+      },
+      {
+        "explanation": "Mobile releases need reproducible, secure, platform-aware evidence.",
+        "id": "76ef6886-34cb-4aeb-ad58-8c1dc671590a",
+        "options": [
+          "Tests, platform checks, secure configuration, monitoring, and rollback evidence",
+          "Only a browser screenshot",
+          "A credential committed to source"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional React Native release?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "First Expo Mobile Workflow အတွက် မှန်ကန်သော mobile engineering practice က ဘာလဲ?",
+        "options_mm": [
+          "Typed UI၊ platform notes၊ secure boundary နှင့် explicit test evidence သုံးခြင်း",
+          "Secret ကို source ထဲထည့်ပြီး browser preview တစ်ခုတည်းကို ယုံခြင်း",
+          "Client route guard ကို server authorization အစား သုံးခြင်း"
+        ],
+        "explanation_mm": "Browser/static content သည် native runtime သို့မဟုတ် server authorization ကို အစားမထိုးနိုင်ပါ။"
+      }
+    ],
+    "title": "First Expo Mobile Workflow knowledge check",
+    "title_mm": "First Expo Mobile Workflow knowledge check — မြန်မာမေးခွန်း",
+    "explanation_mm": "Native platform boundary၊ secure storage၊ backend authorization၊ accessibility နှင့် evidence-based performance ကို အတူတကွ စဉ်းစားပါ။"
+  },
+  "slug": "01-first-expo-mobile-workflow",
+  "syntax_reference_ids": [
+    "syntax-react-native-1",
+    "syntax-react-native-2",
+    "syntax-react-native-3",
+    "syntax-react-native-4",
+    "syntax-react-native-5"
+  ],
+  "title": "First Expo Mobile Workflow",
+  "translation": {
+    "english_available": true,
+    "english_length": 4367,
+    "myanmar_available": true,
+    "myanmar_length": 3544,
+    "myanmar_complete": true,
+    "translation_method": "authored-burmese-react-native-explanation"
+  },
+  "title_mm": "First Expo Mobile Workflow — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "Expo၊ Metro၊ development build နှင့် reproducible project setup ကို First Expo Mobile Workflow အဖြစ် ရှင်းပြထားပြီး React Native 0.89/React 19.3 နှင့် platform boundary ကို ထည့်သွင်းထားသည်။",
+  "react_native_version": "React Native 0.89 primary; React 19.3; Expo/CLI version declared per project",
+  "platform_notes_mm": "Android နှင့် iOS permission၊ safe area၊ keyboard၊ lifecycle၊ back navigation၊ notification နှင့် native build ကွာခြားမှုများကို local emulator/device ဖြင့် ထပ်မံစမ်းသပ်ရမည်။",
+  "official_references": [
+    "https://reactnative.dev/docs/getting-started",
+    "https://reactnative.dev/releases/overview",
+    "https://reactnative.dev/docs/components-and-apis",
+    "https://reactnative.dev/architecture/overview",
+    "https://docs.expo.dev/",
+    "https://react.dev/",
+    "https://reactnavigation.org/docs/getting-started",
+    "https://callstack.github.io/react-native-testing-library/",
+    "https://jestjs.io/docs/getting-started",
+    "https://docs.expo.dev/build/introduction/"
+  ],
+  "prerequisites_mm": "JavaScript/React၊ TypeScript နှင့် command line အခြေခံများကို သိထားပါ။ ယခင် module ၏ component/state concept များကို ပြန်လည်လေ့လာပါ။"
+}

@@ -1,0 +1,193 @@
+{
+  "code_examples": [
+    {
+      "code": "# Insecure: trust a request value\nuser_id = request.query_params[\"user_id\"]\n\n# Secure boundary: authenticate and authorize server-side\nuser = current_user(request)\nresource = load_owned_resource(user.id)",
+      "description": "Static security example for authorized study; the Academy does not execute vulnerable code.",
+      "filename": "python",
+      "id": "b31d1536-d36c-4ca0-a652-379312ef96b5",
+      "language": "python",
+      "lesson_id": "a842de1f-de46-4395-8b1a-3536ef240090",
+      "position": 1,
+      "title": "What Secure Coding Means secure example"
+    },
+    {
+      "code": "Verify input boundary, exact output context, authentication, object authorization, secrets, dependencies, regression evidence, logging, and residual risk.",
+      "description": "Static secure coding verification checklist.",
+      "filename": "verification.txt",
+      "id": "e3fa3f34-44ed-431a-b2bc-6af6055fb0a8",
+      "language": "text",
+      "lesson_id": "a842de1f-de46-4395-8b1a-3536ef240090",
+      "position": 2,
+      "title": "What Secure Coding Means verification"
+    }
+  ],
+  "content_en": "Introduction\nWhat Secure Coding Means introduces security properties, trust boundaries, and secure defaults through authorized, synthetic security practice.\n\nLearning objectives\n- Explain security properties, trust boundaries, and secure defaults, the trust boundary, and the likely failure mode.\n- Compare insecure and secure patterns without executing an attack.\n- Produce a mitigation, verification step, and security checklist item.\n\nPrerequisites\nNo security experience is required; basic web/backend concepts help.\n\nSecure architecture diagram\nbrowser/client -> authenticated API -> validation/authorization -> safe service/database -> audit evidence\n\nDetailed theory\nSecure coding reduces the likelihood and impact of vulnerabilities by treating input, identity, authorization, output, dependencies, and operational failures as explicit boundaries. It is not a single scanner or framework setting. The server must authenticate the current principal and authorize each object access; client-supplied ids are data, not proof.\n\nInsecure pattern (static educational example)\n# Insecure: trust a request value\nuser_id = request.query_params[\"user_id\"]\n\n# Secure boundary: authenticate and authorize server-side\nuser = current_user(request)\nresource = load_owned_resource(user.id)\n\nRoot cause analysis\nThe risk appears when untrusted data, identity, or control flow crosses a boundary without a context-appropriate control. Review the source, sink, assumptions, impact, and missing evidence.\n\nSecure implementation guidance\nUse typed contracts, allowlists, context-specific encoding, parameterized queries, server-side authorization, safe errors, least privilege, secure secrets, and regression tests. Keep all vulnerable examples isolated and non-executable.\n\nExpected secure behavior\nMalformed input is rejected, unauthorized access is denied without unnecessary disclosure, data remains separate from commands or markup, and logs contain useful evidence without secrets.\n\nStep-by-step implementation\n1. Identify assets, actors, entry points, trust boundaries, and dangerous sinks.\n2. Reproduce the issue only with synthetic data in an authorized local diagram or static simulator.\n3. Apply the smallest appropriate mitigation at the server boundary.\n4. Add positive, negative, authorization, and regression tests.\n5. Review dependencies, secrets, logging, deployment, and recovery assumptions.\n\nInteractive visualizer\nUse the secure code playground, vulnerability lab, threat modeling, code review, checklist, and labs. They are educational simulations, not comprehensive security verification or public attack tools.\n\nCommon mistakes\n- Treating client validation or hidden UI as authorization.\n- Using one encoder for every output context.\n- Concatenating SQL, shell, HTML, or JavaScript with untrusted values.\n- Logging passwords, tokens, or sensitive personal data.\n- Claiming a heuristic check proves an application is secure.\n\nTroubleshooting\nCheck the exact context, identity and object scope, validation order, error behavior, dependency version, test fixture, and evidence. Keep findings reproducible and scoped to the authorized synthetic lab.\n\nBest practices\n- Deny by default, minimize privileges, use secure framework defaults, rotate secrets, patch dependencies, log security events safely, and test both allow and deny paths.\n- Document residual risk and route real findings through an authorized disclosure or incident process.\n\nSecurity checklist\nInput boundary ✓  Output context ✓  Authentication ✓  Authorization ✓  Secrets ✓  Dependencies ✓  Regression evidence ✓\n\nHands-on exercise\nIdentify the trust boundaries in a course details request and write one security property for each boundary.\n\nQuiz\nSecure coding ၏ အဓိကရည်ရွယ်ချက်က ဘာလဲ?\nOptions: Protect data and behavior at explicit trust boundaries | Hide every error from developers | Trust all browser input\nCorrect answer: Protect data and behavior at explicit trust boundaries\nExplanation: Security is a set of verified properties across boundaries, not one tool.\n\nMini project\nBuild a synthetic secure endpoint review: map the trust boundary, show an insecure static snippet, write the secure version, define an authorization and validation test, and document limitations.\n\nSummary\nYou can now reason about security properties, trust boundaries, and secure defaults with vulnerability cause, mitigation, evidence, and scope in view.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nSecure coding သည် input၊ identity၊ authorization၊ output၊ dependency နှင့် failure boundary များကို explicit သတ်မှတ်ပြီး vulnerability risk ကိုလျှော့ချပေးသည်။ Client id သည် authorization proof မဟုတ်ပါ။\n",
+  "content_file": "lessons/01-what-secure-coding-means.json",
+  "content_mm": "What Secure Coding Means ကို defensive secure software development အဖြစ် လေ့လာပါမည်။\n\nDefensive security boundary\nဒီ lesson သည် defensive software development၊ authorized testing၊ remediation နှင့် responsible security engineering အတွက်ဖြစ်သည်။ Public target scanning၊ credential theft၊ persistence၊ destructive payload၊ malware၊ exploit chain သို့မဟုတ် unauthorized access မသင်ပါ။ Threat model၊ security requirement၊ asset၊ trust boundary၊ CWE/OWASP mapping၊ control၊ test နှင့် residual risk ကို အတူရေးပါ။\n\nSecurity framework\nOWASP Top 10:2025၊ ASVS၊ Cheat Sheet၊ API Security၊ MASVS၊ WSTG၊ NIST SSDF၊ MITRE CWE၊ CVE/CVSS၊ CERT၊ CIS၊ SLSA၊ SPDX နှင့် CycloneDX ကို awareness/guidance/verification requirement အဖြစ် သီးခြားခွဲပါ။ Course project သည် formal certification မဟုတ်ပါ။\n\nSecure example\nconst parsed = schema.parse(input);\nreturn { ok: true, value: parsed };\n\nRoot cause နှင့် control\nInput validation၊ sanitization၊ output encoding နှင့် parameterized query သည် ပြဿနာတစ်ခုတည်း မဟုတ်ပါ။ Context-specific encoding၊ runtime schema validation၊ authorization at object/function level၊ secure defaults၊ least privilege၊ fail securely၊ rate limit၊ timeout၊ resource limit၊ safe error message၊ redacted structured log နှင့် audit evidence ထည့်ပါ။ Client-side validation၊ hidden button၊ CORS သို့မဟုတ် frontend route guard ကို security boundary မယူဆပါနှင့်။\n\nIdentity၊ crypto နှင့် secrets\nPassword အတွက် Argon2id/bcrypt/PBKDF2 နှင့် maintained library သုံးပါ။ MD5/SHA-1 ကို password storage အတွက် မသုံးပါနှင့်။ Base64 သည် encoding ဖြစ်ပြီး encryption မဟုတ်ပါ။ Custom crypto မရေးပါနှင့်။ AES-GCM၊ HMAC၊ TLS၊ key rotation၊ secure cookie HttpOnly/Secure/SameSite၊ token expiry/revocation နှင့် PKCE/WebAuthn boundary ကို official library ဖြင့် စစ်ပါ။\n\nTesting နှင့် operations\nNegative test၊ authorization matrix၊ tenant isolation၊ file upload၊ secret scan၊ SAST/DAST/SCA၊ dependency update၊ SBOM၊ container scan၊ regression၊ fuzz/property test၊ monitoring၊ alert၊ incident runbook နှင့် release gate ထည့်ပါ။ Vulnerability severity ကို CVSS တစ်ခုတည်းမဟုတ်ဘဲ business impact/exploitability နှင့် တွဲစဉ်းစားပါ။\n\nလေ့ကျင့်ခန်းနှင့် quiz\n1. Data-flow diagram၊ trust boundary၊ threat၊ CWE၊ control နှင့် verification test ရေးပါ။\n2. Unsafe pattern ကို minimal non-operational example အဖြစ် ခွဲခြားပြီး secure implementation ဖြင့် ပြင်ပါ။\n3. Security regression၊ dependency/SBOM၊ secret handling၊ rollback နှင့် responsible disclosure checklist ပြုလုပ်ပါ။\nActual exploit သို့မဟုတ် public target မစမ်းပါနှင့်။\n\nAcademy limitation\nဤစာမျက်နှာသည် frontend-only learning content ဖြစ်ပြီး arbitrary exploit code၊ public scanning၊ credential access၊ real secret၊ privileged tool execution သို့မဟုတ် live attack မလုပ်ပါ။ Security recommendation သည် certification/guarantee မဟုတ်ဘဲ local authorized verification လိုအပ်သည်။\n\nအနှစ်ချုပ်\nWhat Secure Coding Means ကို threat-informed၊ least-privilege၊ testable၊ observable နှင့် responsible secure software engineering workflow အဖြစ် တည်ဆောက်နိုင်ပါပြီ။",
+  "course_id": "ae4f7cb9-456d-42d1-94ec-2a4284381ff4",
+  "course_slug": "secure-coding",
+  "description": "security properties, trust boundaries, and secure defaults",
+  "duration_minutes": 55,
+  "exercises": [
+    {
+      "id": "a842de1f-de46-4395-8b1a-3536ef240090-exercise-1",
+      "title": "What Secure Coding Means secure coding exercise 1",
+      "title_mm": "What Secure Coding Means secure coding လေ့ကျင့်ခန်း 1",
+      "instructions": "Implement exercise 1 for What Secure Coding Means in an authorized local application with threat, control, negative test and remediation evidence.",
+      "instructions_mm": "Authorized local application ထဲတွင် What Secure Coding Means လေ့ကျင့်ခန်း 1 ကို threat၊ control၊ negative test နှင့် remediation evidence ပါအောင် ရေးပါ။",
+      "expected_result": "A secure defensive implementation with documented limitations; no public target, real secret or destructive action.",
+      "expected_result_mm": "လုံခြုံသော defensive implementation၊ limitation နှင့် test evidence ရရမည်။ Public target၊ real secret နှင့် destructive action မပါရပါ။"
+    },
+    {
+      "id": "a842de1f-de46-4395-8b1a-3536ef240090-exercise-2",
+      "title": "What Secure Coding Means secure coding exercise 2",
+      "title_mm": "What Secure Coding Means secure coding လေ့ကျင့်ခန်း 2",
+      "instructions": "Implement exercise 2 for What Secure Coding Means in an authorized local application with threat, control, negative test and remediation evidence.",
+      "instructions_mm": "Authorized local application ထဲတွင် What Secure Coding Means လေ့ကျင့်ခန်း 2 ကို threat၊ control၊ negative test နှင့် remediation evidence ပါအောင် ရေးပါ။",
+      "expected_result": "A secure defensive implementation with documented limitations; no public target, real secret or destructive action.",
+      "expected_result_mm": "လုံခြုံသော defensive implementation၊ limitation နှင့် test evidence ရရမည်။ Public target၊ real secret နှင့် destructive action မပါရပါ။"
+    },
+    {
+      "id": "a842de1f-de46-4395-8b1a-3536ef240090-exercise-3",
+      "title": "What Secure Coding Means secure coding exercise 3",
+      "title_mm": "What Secure Coding Means secure coding လေ့ကျင့်ခန်း 3",
+      "instructions": "Implement exercise 3 for What Secure Coding Means in an authorized local application with threat, control, negative test and remediation evidence.",
+      "instructions_mm": "Authorized local application ထဲတွင် What Secure Coding Means လေ့ကျင့်ခန်း 3 ကို threat၊ control၊ negative test နှင့် remediation evidence ပါအောင် ရေးပါ။",
+      "expected_result": "A secure defensive implementation with documented limitations; no public target, real secret or destructive action.",
+      "expected_result_mm": "လုံခြုံသော defensive implementation၊ limitation နှင့် test evidence ရရမည်။ Public target၊ real secret နှင့် destructive action မပါရပါ။"
+    }
+  ],
+  "id": "a842de1f-de46-4395-8b1a-3536ef240090",
+  "module_id": "f3433f55-58c3-4b04-8829-8b9b0444c019",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review the trust boundary, secure fix, verification evidence, and remaining scope before retrying.",
+    "id": "731f6c76-183c-4db3-9eb3-dd8097c54145",
+    "questions": [
+      {
+        "explanation": "Security is a set of verified properties across boundaries, not one tool.",
+        "id": "cf315eb1-bc46-4258-bf3b-e29c3777d0d7",
+        "options": [
+          "Protect data and behavior at explicit trust boundaries",
+          "Hide every error from developers",
+          "Trust all browser input"
+        ],
+        "position": 1,
+        "prompt": "Secure coding ၏ အဓိကရည်ရွယ်ချက်က ဘာလဲ?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "What Secure Coding Means အတွက် မှန်ကန်ပြီး defensive ဖြစ်သော security practice က ဘာလဲ?",
+        "options_mm": [
+          "Threat model၊ least privilege၊ maintained library၊ negative test နှင့် remediation evidence သုံးခြင်း",
+          "Client-side check တစ်ခုတည်းကို authorization အဖြစ် ယုံခြင်း",
+          "Public target ကို ခွင့်ပြုချက်မရှိဘဲ scan/exploit လုပ်ခြင်း"
+        ],
+        "explanation_mm": "Secure coding သည် root cause၊ control၊ test၊ monitoring နှင့် limitation ကို ပေါင်းစပ်ရသည်။"
+      },
+      {
+        "explanation": "Clients are untrusted; authorization must be enforced server-side for each object and action.",
+        "id": "22cf62d1-d0bd-40c1-85ae-e2a536a2a573",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: client-side validation replaces server-side authorization.",
+        "question_type": "true_false",
+        "prompt_mm": "What Secure Coding Means အတွက် မှန်ကန်ပြီး defensive ဖြစ်သော security practice က ဘာလဲ?",
+        "options_mm": [
+          "Threat model၊ least privilege၊ maintained library၊ negative test နှင့် remediation evidence သုံးခြင်း",
+          "Client-side check တစ်ခုတည်းကို authorization အဖြစ် ယုံခြင်း",
+          "Public target ကို ခွင့်ပြုချက်မရှိဘဲ scan/exploit လုပ်ခြင်း"
+        ],
+        "explanation_mm": "Unauthorized testing သည် course boundary အပြင်ဘက်ဖြစ်ပြီး client-only control သည် security boundary မဟုတ်ပါ။"
+      },
+      {
+        "explanation": "Training must not target public or production systems.",
+        "id": "077d5e6e-8087-4c14-9526-18e5a4eee6b4",
+        "options": [
+          "An authorized isolated synthetic lab",
+          "A public target",
+          "Production infrastructure"
+        ],
+        "position": 3,
+        "prompt": "Where should vulnerability exercises run?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "What Secure Coding Means အတွက် မှန်ကန်ပြီး defensive ဖြစ်သော security practice က ဘာလဲ?",
+        "options_mm": [
+          "Threat model၊ least privilege၊ maintained library၊ negative test နှင့် remediation evidence သုံးခြင်း",
+          "Client-side check တစ်ခုတည်းကို authorization အဖြစ် ယုံခြင်း",
+          "Public target ကို ခွင့်ပြုချက်မရှိဘဲ scan/exploit လုပ်ခြင်း"
+        ],
+        "explanation_mm": "Unauthorized testing သည် course boundary အပြင်ဘက်ဖြစ်ပြီး client-only control သည် security boundary မဟုတ်ပါ။"
+      },
+      {
+        "explanation": "Secure releases need reproducible, scoped, tested, and observable evidence.",
+        "id": "49406f0f-8da7-4bf9-92a8-48ce1ac084b6",
+        "options": [
+          "Threat model, context-specific controls, tests, dependency review, monitoring, and rollback evidence",
+          "Only a scanner screenshot",
+          "A credential committed to source"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional secure coding release?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "What Secure Coding Means အတွက် မှန်ကန်ပြီး defensive ဖြစ်သော security practice က ဘာလဲ?",
+        "options_mm": [
+          "Threat model၊ least privilege၊ maintained library၊ negative test နှင့် remediation evidence သုံးခြင်း",
+          "Client-side check တစ်ခုတည်းကို authorization အဖြစ် ယုံခြင်း",
+          "Public target ကို ခွင့်ပြုချက်မရှိဘဲ scan/exploit လုပ်ခြင်း"
+        ],
+        "explanation_mm": "Unauthorized testing သည် course boundary အပြင်ဘက်ဖြစ်ပြီး client-only control သည် security boundary မဟုတ်ပါ။"
+      }
+    ],
+    "title": "What Secure Coding Means knowledge check",
+    "title_mm": "What Secure Coding Means knowledge check — မြန်မာမေးခွန်း",
+    "explanation_mm": "Root cause၊ security boundary၊ least privilege၊ test evidence နှင့် responsible disclosure ကို အတူတကွ စဉ်းစားပါ။"
+  },
+  "slug": "01-what-secure-coding-means",
+  "syntax_reference_ids": [
+    "syntax-secure-coding-1",
+    "syntax-secure-coding-2",
+    "syntax-secure-coding-3",
+    "syntax-secure-coding-4",
+    "syntax-secure-coding-5"
+  ],
+  "title": "What Secure Coding Means",
+  "translation": {
+    "english_available": true,
+    "english_length": 4687,
+    "myanmar_available": true,
+    "myanmar_length": 2981,
+    "myanmar_complete": true,
+    "translation_method": "authored-burmese-defensive-secure-coding"
+  },
+  "title_mm": "What Secure Coding Means — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "defensive secure software development ကို What Secure Coding Means အဖြစ် defensive secure coding workflow ဖြင့် ရှင်းပြထားသည်။",
+  "security_version": "OWASP Top 10:2025; ASVS/API Security/MASVS/WSTG/NIST SSDF/CWE/CVSS versions must be verified per official source",
+  "security_metadata": {
+    "category": "defensive secure software development",
+    "cwe": "Map the concrete weakness; do not invent a finding",
+    "owasp": "Map applicable OWASP control/reference",
+    "execution": "authorized local/disposable only",
+    "certification": "not a formal certification"
+  },
+  "platform_notes_mm": "Language၊ framework၊ browser၊ container၊ cloud နှင့် CI/CD security control များသည် version/configuration အလိုက်ကွာနိုင်သဖြင့် official docs နှင့် local evidence ဖြင့် verify လုပ်ရမည်။",
+  "official_references": [
+    "https://top10.owasp.org/",
+    "https://owasp.org/www-project-application-security-verification-standard/",
+    "https://cheatsheetseries.owasp.org/",
+    "https://owasp.org/API-Security/",
+    "https://mas.owasp.org/MASVS/",
+    "https://owasp.org/www-project-web-security-testing-guide/",
+    "https://csrc.nist.gov/projects/ssdf",
+    "https://cwe.mitre.org/top25/",
+    "https://www.first.org/cvss/",
+    "https://wiki.sei.cmu.edu/confluence/display/seccode",
+    "https://slsa.dev/",
+    "https://spdx.dev/",
+    "https://cyclonedx.org/",
+    "https://www.cisecurity.org/cis-benchmarks"
+  ],
+  "prerequisites_mm": "Programming၊ web/API၊ authentication နှင့် command line အခြေခံများကို သိထားပါ။ Security labs ကို authorized disposable environment တွင်သာ လုပ်ပါ။"
+}

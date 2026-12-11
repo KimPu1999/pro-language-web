@@ -1,0 +1,133 @@
+{
+  "code_examples": [
+    {
+      "code": "use academy_demo\\nshow collections\\n// Design around known access patterns",
+      "description": "Safe MongoDB example using isolated practice data; the Academy does not execute it against production.",
+      "filename": "javascript",
+      "id": "08543b46-d6b2-4e08-9801-c02f99d51673",
+      "language": "javascript",
+      "lesson_id": "c659c06a-f29c-447c-b66a-febfffb35f42",
+      "position": 1,
+      "title": "Databases and NoSQL Fundamentals example"
+    }
+  ],
+  "content_en": "Introduction\nDatabases and NoSQL Fundamentals introduces access patterns, consistency, and relational versus document trade-offs through safe, reproducible MongoDB practice.\n\nLearning objectives\n- Explain access patterns, consistency, and relational versus document trade-offs and its place in a document database.\n- Choose fields, filters, indexes, and operations deliberately.\n- Keep all exercises inside isolated practice data.\n\nPrerequisites\nComplete Module 1 lesson 1 first.\n\nMongoDB architecture explanation\napplication/API -> driver -> database -> collection -> BSON document -> index/query plan\n\nDetailed theory\nNoSQL databases make different trade-offs around schema, joins, scaling, and access patterns. MongoDB supports rich documents and aggregation; application requirements still determine whether embedding, references, or another database is appropriate.\n\nmongosh and JSON/BSON examples\nuse academy_demo\\nshow collections\\n// Design around known access patterns\n\nExpected output\nVerify returned documents, counts, fields, order, and write results. Exact formatting varies by mongosh version; never assume a mutation succeeded without checking it.\n\nStep-by-step implementation\n1. Select the isolated database and sample collection.\n2. Inspect a small document set.\n3. Apply a precise, allowlisted operation.\n4. Verify the result and reset disposable data.\n\nData modeling explanation\nStart with access patterns, document size, cardinality, consistency, validation, and indexes. Choose embedding or references intentionally instead of copying relational tables blindly.\n\nCommon errors\n- Running an empty update or delete filter.\n- Treating flexible schema as unplanned schema.\n- Exposing unrestricted query operators through a public API.\n- Returning secrets or unnecessary fields in projections.\n\nTroubleshooting\nCheck database/collection names, BSON types, filter shape, field paths, indexes, permissions, result counts, and the smallest reproducible sample. Reset the virtual database when a practice state is unclear.\n\nBest practices\n- Validate input, allowlist fields/operators, use precise filters, and paginate.\n- Add indexes from measured access patterns and inspect explain plans.\n- Keep credentials server-side and use TLS, RBAC, backups, and audit logs in real deployments.\n\nSecurity considerations\nThe Academy playground is isolated and in-memory. It never executes untrusted queries against platform PostgreSQL, a production database, or a student's MongoDB account. Do not place credentials in frontend code.\n\nHands-on exercise\nChoose embedding or references for an order and its line items, then explain the read/write pattern.\n\nQuiz\nMongoDB data model ကို ဘာပေါ်မူတည်ပြီး design လုပ်သင့်သနည်း?\nOptions: Application access patterns and consistency requirements | Only document size | Random field names\nCorrect answer: Application access patterns and consistency requirements\nExplanation: Good document models begin with how data is used.\n\nMini project\nBuild a small virtual course catalog with sample documents, CRUD operations, an allowlisted search filter, projection, deterministic sorting, pagination, and a reset/cleanup note.\n\nSummary\nYou can now reason about access patterns, consistency, and relational versus document trade-offs with document modeling, precise queries, verification, and security boundaries.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nNoSQL database များသည် schema၊ joins၊ scaling နှင့် access pattern များတွင် trade-off မတူပါ။ MongoDB တွင် embedding/reference ကို requirement အလိုက်ရွေးပါ။\n\nSafety note\nExamples are predefined educational content. No production database or untrusted query execution is available.\n",
+  "content_file": "lessons/01-databases-and-nosql-fundamentals.json",
+  "content_mm": "မိတ်ဆက်\n\nDatabases and NoSQL Fundamentals ကို MongoDB fundamentals၊ NoSQL concepts နှင့် safe database development အဖြစ် MongoDB development workflow ထဲတွင် လေ့လာမည်။ MongoDB command၊ BSON type၊ field name၊ operator၊ collection၊ index၊ connection string၊ driver method နှင့် source code ကို မပြောင်းဘဲ Burmese explanation၊ data model၊ output၊ performance၊ security နှင့် cleanup boundary ကို ဖြည့်စွက်ထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- MongoDB fundamentals၊ NoSQL concepts နှင့် safe database development ၏ syntax၊ parameters၊ return values၊ data shape နှင့် limitations ကို ရှင်းပြနိုင်ရန်။\n- MongoDB Query Language၊ aggregation expression၊ mongosh method၊ database command နှင့် driver API ကို ခွဲခြားနိုင်ရန်။\n- Schema design၊ indexes၊ transactions၊ replication၊ sharding၊ backup နှင့် monitoring trade-off ကို အသုံးချနိုင်ရန်။\n- Input validation၊ tenant isolation၊ credential protection၊ query allowlist နှင့် safe recovery ကို သတ်မှတ်နိုင်ရန်။\n\nPrerequisites နှင့် version boundary\n\nSelected MongoDB Server၊ mongosh၊ driver၊ Atlas tier၊ deployment type နှင့် OS compatibility ကို official documentation ဖြင့် စစ်ပါ။ Atlas/Search/Vector Search feature များသည် self-managed deployment တိုင်းတွင် အတူတူမဟုတ်ပါ။ Async Python examples အသစ်များတွင် supported PyMongo Async API ကို ဦးစားပေးပြီး Motor ကို migration/legacy context အဖြစ်သာ ရှင်းပြပါ။\n\nDatabase architecture နှင့် data model\n\nMongoDB fundamentals၊ NoSQL concepts နှင့် safe database development ကို database၊ collection၊ document၊ BSON၊ ObjectId၊ access pattern၊ embedded/reference relationship၊ atomic single-document update၊ index၊ session၊ replica set၊ shard နှင့် backup boundary တို့နဲ့ ချိတ်ဆက်နားလည်ပါ။ MongoDB သည် schema design မလိုသော database မဟုတ်ပါ။ Unbounded arrays၊ document growth နှင့် BSON document size limit ကို အမြဲစစ်ပါ။\n\nSyntax/API reference\n\n```javascript\nuse academy\ndb.students.insertOne({ name: \"Aye\", score: NumberInt(90) })\ndb.students.find({ score: { $gte: 80 } })\n```\n\nRequired parameters၊ optional options၊ BSON type၊ return/result fields၊ matchedCount/modifiedCount/upsertedId၊ cursor behavior၊ error code၊ index use၊ driver version နှင့် deployment requirement ကို စစ်ပါ။ Code block သည် static educational content ဖြစ်ပြီး website က database command execute လုပ်ထားသည်ဟု မဆိုလိုပါ။\n\nSample data နှင့် expected output\n\nSample database/document များကို synthetic data ဖြင့် သတ်မှတ်ပါ။ Query output သည် sort order၊ ObjectId၊ date၊ index၊ data state နှင့် deployment အပေါ် မူတည်နိုင်သဖြင့် exact output အစား expected fields/count/invariant ကို verify လုပ်ပါ။ Financial values တွင် Decimal128 သို့မဟုတ် integer minor units သုံးပြီး ordinary floating point ကို default မလုပ်ပါနှင့်။\n\nStep-by-step verification\n\n၁။ Sample database နှင့် deterministic identifiers ပြင်ဆင်ပါ။ ၂။ Read-only find/count/explain လုပ်ပါ။ ၃။ Schema/index/permission/backup plan စစ်ပါ။ ၄။ Query/update/aggregate ကို isolated database တွင် run ပါ။ ၅။ matched/modified/deleted/upserted result၊ explain plan၊ logs နှင့် error code စစ်ပါ။ ၆။ Test database cleanup သို့မဟုတ် restore verification လုပ်ပါ။\n\nReal-world use case\n\nMongoDB fundamentals၊ NoSQL concepts နှင့် safe database development ကို student၊ catalog၊ inventory၊ order၊ blog၊ SaaS tenant၊ real-time dashboard၊ search၊ analytics သို့မဟုတ် API backend ထဲတွင် အသုံးချပါ။ Frontend မှာ MongoDB credentials မထည့်ပါနှင့်။ Server-side connection pool ကို reuse လုပ်ပြီး request တစ်ခုချင်း connection အသစ် မဖန်တီးပါနှင့်။\n\nSecurity နှင့် best practices\n\nAuthentication၊ SCRAM/X.509၊ RBAC၊ least privilege၊ private network၊ TLS၊ Key Vault/secret manager၊ input schema validation၊ MongoDB operator allowlist၊ tenant filter၊ safe logging၊ patching၊ encrypted backup နှင့် audit logging သုံးပါ။ Port 27017 ကို public မဖွင့်ပါနှင့်။ TLS/authentication ကို troubleshooting အတွက် မပိတ်ပါနှင့်။ Client object ကို query filter အဖြစ် တိုက်ရိုက်မပေးပါနှင့်။\n\nPerformance နှင့် common errors\n\nCOLLSCAN၊ missing compound index၊ wrong equality-sort-range order၊ large skip pagination၊ unbounded array၊ N+1 query၊ over-indexing၊ slow aggregation၊ scatter-gather၊ replication lag၊ transaction retry၊ duplicate key၊ ObjectId/string mismatch၊ null/missing field ရောထွေးခြင်း၊ stale connection နှင့် schema migration error များကို explain၊ profiler၊ logs၊ stats နှင့် benchmark dataset ဖြင့် စစ်ပါ။ Benchmark result မဖန်တီးပါနှင့်။\n\nလက်တွေ့လေ့ကျင့်ခန်းနှင့် homework\n\n1. Databases and NoSQL Fundamentals အတွက် sample database/document dataset တစ်ခုရေးပါ။\n2. Basic၊ intermediate နှင့် boundary-case query/example သုံးခုလုပ်ပါ။\n3. Intentional validation/index/error mistake တစ်ခုကို isolated database တွင် ပြန်ပြင်ပါ။\n4. Security၊ performance၊ backup၊ recovery နှင့် cleanup checklist ပြုလုပ်ပါ။\n5. Node/Python/Java/PHP example ဖြစ်ပါက connection lifecycle၊ environment variable နှင့် tests ကို မှတ်တမ်းတင်ပါ။\n\nQuiz နှင့် answer explanation\n\nMongoDB fundamentals၊ NoSQL concepts နှင့် safe database development အတွက် method syntax မှတ်မိရုံမက data model၊ atomicity၊ index plan၊ permission၊ backup၊ deployment compatibility နှင့် safe cleanup ကိုပါ စဉ်းစားပါ။ Simulated query output သည် actual execution result မဟုတ်ပါ။\n\nအနှစ်ချုပ်\n\nDatabases and NoSQL Fundamentals ပြီးဆုံးသောအခါ MongoDB query ရေးနိုင်ခြင်းသာမက schema၊ BSON၊ performance၊ security၊ consistency၊ availability၊ recovery နှင့် application integration ကိုပါ ရှင်းပြနိုင်ရမည်။\n\nOfficial references\n\nhttps://www.mongodb.com/docs/manual/\nhttps://www.mongodb.com/docs/mongodb-shell/\nhttps://www.mongodb.com/docs/drivers/\nhttps://www.mongodb.com/docs/drivers/node/current/\nhttps://www.mongodb.com/docs/languages/python/pymongo-driver/current/\nhttps://www.mongodb.com/docs/atlas/\nhttps://www.mongodb.com/docs/manual/security/\nhttps://www.mongodb.com/docs/manual/aggregation/",
+  "course_id": "b32920f2-bf00-4a7e-8582-9a470922ef7c",
+  "course_slug": "mongodb",
+  "description": "access patterns, consistency, and relational versus document trade-offs",
+  "duration_minutes": 45,
+  "exercises": [
+    {
+      "id": "c659c06a-f29c-447c-b66a-febfffb35f42-exercise-1",
+      "title": "Databases and NoSQL Fundamentals exercise 1",
+      "description": "Practice Databases and NoSQL Fundamentals in an isolated MongoDB lab.",
+      "title_mm": "Databases and NoSQL Fundamentals လေ့ကျင့်ခန်း 1",
+      "description_mm": "Databases and NoSQL Fundamentals ကို isolated MongoDB database သို့မဟုတ် deterministic sample data ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Sample documents၊ command/query၊ expected fields/count၊ index/permission၊ error path နှင့် cleanup evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct query/data model၊ output invariant၊ performance/security note၊ rollback သို့မဟုတ် restore plan ပါရမည်။",
+      "safety_notes_mm": "Production database၊ real credentials၊ public 27017၊ arbitrary client filter၊ destructive drop/restore၊ untrusted query/operator နှင့် sensitive change events မသုံးပါနှင့်။"
+    },
+    {
+      "id": "c659c06a-f29c-447c-b66a-febfffb35f42-exercise-2",
+      "title": "Databases and NoSQL Fundamentals exercise 2",
+      "description": "Practice Databases and NoSQL Fundamentals in an isolated MongoDB lab.",
+      "title_mm": "Databases and NoSQL Fundamentals လေ့ကျင့်ခန်း 2",
+      "description_mm": "Databases and NoSQL Fundamentals ကို isolated MongoDB database သို့မဟုတ် deterministic sample data ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Sample documents၊ command/query၊ expected fields/count၊ index/permission၊ error path နှင့် cleanup evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct query/data model၊ output invariant၊ performance/security note၊ rollback သို့မဟုတ် restore plan ပါရမည်။",
+      "safety_notes_mm": "Production database၊ real credentials၊ public 27017၊ arbitrary client filter၊ destructive drop/restore၊ untrusted query/operator နှင့် sensitive change events မသုံးပါနှင့်။"
+    },
+    {
+      "id": "c659c06a-f29c-447c-b66a-febfffb35f42-exercise-3",
+      "title": "Databases and NoSQL Fundamentals exercise 3",
+      "description": "Practice Databases and NoSQL Fundamentals in an isolated MongoDB lab.",
+      "title_mm": "Databases and NoSQL Fundamentals လေ့ကျင့်ခန်း 3",
+      "description_mm": "Databases and NoSQL Fundamentals ကို isolated MongoDB database သို့မဟုတ် deterministic sample data ဖြင့် လေ့ကျင့်ပါ။",
+      "instructions_mm": "Sample documents၊ command/query၊ expected fields/count၊ index/permission၊ error path နှင့် cleanup evidence မှတ်တမ်းတင်ပါ။",
+      "expected_result_mm": "Correct query/data model၊ output invariant၊ performance/security note၊ rollback သို့မဟုတ် restore plan ပါရမည်။",
+      "safety_notes_mm": "Production database၊ real credentials၊ public 27017၊ arbitrary client filter၊ destructive drop/restore၊ untrusted query/operator နှင့် sensitive change events မသုံးပါနှင့်။"
+    }
+  ],
+  "id": "c659c06a-f29c-447c-b66a-febfffb35f42",
+  "module_id": "34772498-f8db-43f0-bc87-c5872930b0e2",
+  "order_index": 2,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review document modeling, precise filters, verification, and secure server-side boundaries before retrying.",
+    "id": "8dcbc788-69ea-4637-b3a4-5c8a9a7c5abe",
+    "questions": [
+      {
+        "explanation": "Good document models begin with how data is used.",
+        "id": "7b7f58e9-cff8-46c4-9621-30b951fe2d71",
+        "options": [
+          "Application access patterns and consistency requirements",
+          "Only document size",
+          "Random field names"
+        ],
+        "position": 1,
+        "prompt": "MongoDB data model ကို ဘာပေါ်မူတည်ပြီး design လုပ်သင့်သနည်း?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "MongoDB data model ကို ဘာပေါ်မူတည်ပြီး design လုပ်သင့်သနည်း? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Application access patterns and consistency requirements — မြန်မာလိုရွေးချယ်မှု",
+          "Only document size — မြန်မာလိုရွေးချယ်မှု",
+          "Random field names — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Good document models begin with how data is used. Data modeling၊ indexes၊ security၊ consistency နှင့် recovery ကိုပါ စဉ်းစားပါ။"
+      },
+      {
+        "explanation": "The playground uses isolated in-memory simulation.",
+        "id": "622ab929-7f2f-45de-8f5d-392cd615e73c",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy playground executes student queries against platform PostgreSQL.",
+        "question_type": "true_false",
+        "prompt_mm": "True or false: the Academy playground executes student queries against platform PostgreSQL. — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "True — မြန်မာလိုရွေးချယ်မှု",
+          "False — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "The playground uses isolated in-memory simulation. Data modeling၊ indexes၊ security၊ consistency နှင့် recovery ကိုပါ စဉ်းစားပါ။"
+      },
+      {
+        "explanation": "Safe database work combines scoped operations and server-side controls.",
+        "id": "afa37e42-9812-4fc4-bc5e-6f590b81ee17",
+        "options": [
+          "Precise filters, validation, least privilege, and verified writes",
+          "Empty update filters",
+          "Direct browser database credentials"
+        ],
+        "position": 3,
+        "prompt": "Which practice protects MongoDB data integrity?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Which practice protects MongoDB data integrity? — မြန်မာလို မေးခွန်း",
+        "options_mm": [
+          "Precise filters, validation, least privilege, and verified writes — မြန်မာလိုရွေးချယ်မှု",
+          "Empty update filters — မြန်မာလိုရွေးချယ်မှု",
+          "Direct browser database credentials — မြန်မာလိုရွေးချယ်မှု"
+        ],
+        "explanation_mm": "Safe database work combines scoped operations and server-side controls. Data modeling၊ indexes၊ security၊ consistency နှင့် recovery ကိုပါ စဉ်းစားပါ။"
+      }
+    ],
+    "title": "Databases and NoSQL Fundamentals knowledge check",
+    "title_mm": "Databases and NoSQL Fundamentals knowledge check — မြန်မာလို",
+    "explanation_mm": "Query syntax၊ schema၊ indexes၊ security၊ consistency နှင့် recovery ကို ပြန်လည်စစ်ဆေးပါ။"
+  },
+  "slug": "01-databases-and-nosql-fundamentals",
+  "syntax_reference_ids": [],
+  "title": "Databases and NoSQL Fundamentals",
+  "translation": {
+    "english_available": true,
+    "english_length": 3699,
+    "myanmar_available": true,
+    "myanmar_length": 5728,
+    "myanmar_complete": true
+  },
+  "title_mm": "Databases and NoSQL Fundamentals — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "access patterns, consistency, and relational versus document trade-offs — MongoDB fundamentals၊ NoSQL concepts နှင့် safe database development ကို မြန်မာလို လေ့လာပါ။"
+}

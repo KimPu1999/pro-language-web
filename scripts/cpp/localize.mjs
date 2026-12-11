@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const root = path.join(repoRoot, "apps/platform/content/courses/cpp-programming"); const docsRoot = path.join(repoRoot, "docs/cpp-myanmar"); const reportsRoot = path.join(repoRoot, "reports/cpp-myanmar");
+const root = path.join(repoRoot, "frontend/content/courses/cpp-programming"); const docsRoot = path.join(repoRoot, "docs/cpp-myanmar"); const reportsRoot = path.join(repoRoot, "reports/cpp-myanmar");
 const read = file => JSON.parse(fs.readFileSync(file, "utf8")); const write = (file, value) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`); };
 const courseFile = path.join(root, "course.json"); const modulesFile = path.join(root, "modules.json"); const lessonExamplesFile = path.join(root, "examples/lesson-examples.json"); const courseExamplesFile = path.join(root, "examples/course-examples.json"); const syntaxIndexFile = path.join(root, "syntax/index.json");
 const course = read(courseFile); const modulesData = read(modulesFile); const lessonExamplesData = read(lessonExamplesFile); const courseExamples = read(courseExamplesFile); const syntaxIndex = read(syntaxIndexFile); const rootModules = modulesData.modules;

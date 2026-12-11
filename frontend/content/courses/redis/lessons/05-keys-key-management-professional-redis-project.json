@@ -1,0 +1,181 @@
+{
+  "code_examples": [
+    {
+      "code": "SET cache:course:42:title \"Redis\" EX 300\nTTL cache:course:42:title\nGET cache:course:42:title",
+      "description": "Safe Redis example with synthetic namespaced data; the Academy does not execute student commands.",
+      "filename": "commands.redis",
+      "id": "39432120-ce95-431a-8a10-95c0cbcee2f1",
+      "language": "redis",
+      "lesson_id": "3a507d8d-272b-45e0-8171-52b0f93f38d6",
+      "position": 1,
+      "title": "Keys & Key Management: Professional Redis project — redis example"
+    },
+    {
+      "code": "Verify key namespace, data type, value/stream reply, TTL, payload bound, ACL, memory, monitoring, and recovery evidence.",
+      "description": "Safe Redis example with synthetic namespaced data; the Academy does not execute student commands.",
+      "filename": "verification.txt",
+      "id": "ac7f5557-c0ab-4b79-9b1d-1a79d4f8cab6",
+      "language": "text",
+      "lesson_id": "3a507d8d-272b-45e0-8171-52b0f93f38d6",
+      "position": 2,
+      "title": "Keys & Key Management: Professional Redis project — text example"
+    }
+  ],
+  "content_en": "# Keys & Key Management: Professional Redis project\n\n## Introduction\nThis lesson develops a production-minded Redis project applying keys & key management through a safe, bounded Redis workflow.\n\n## Learning objectives\n- Explain the Redis data structure, command, cache, or operational boundary involved.\n- Choose a key namespace, type, TTL, memory limit, and failure behavior explicitly.\n- Verify replies, security, persistence, performance, and recovery evidence.\n\n## Prerequisites\nComplete Module 1 and earlier Redis lessons. Use the Academy simulator or a disposable local instance with synthetic data only.\n\n## Detailed theory\nA production-minded redis project applying is reliable only when key ownership, data type, command semantics, TTL, size limits, authoritative source, persistence, access control, and recovery behavior are explicit. Redis is often an optimization or coordination service; it does not automatically replace PostgreSQL durability or application authorization. Never send practice commands to platform infrastructure.\n\n## Redis example\n```redis\nSET cache:course:42:title \"Redis\" EX 300\nTTL cache:course:42:title\nGET cache:course:42:title\n```\n\n## Step-by-step workflow\n1. Define the key namespace, tenant/user boundary, data type, payload limit, and owner.\n2. Run a small deterministic sequence in an isolated simulator or disposable local environment.\n3. Verify value, type, membership, score, stream ID, affected count, and TTL.\n4. Model cache miss, invalidation, retry, reconnect, duplicate delivery, memory pressure, and failure behavior.\n5. Configure least-privilege ACLs, secret handling, TLS where appropriate, monitoring, backups, and rollback.\n6. Record latency, memory, hit/miss, throughput, error, and recovery evidence before production use.\n\n## Expected result\nThe example should return an inspectable Redis reply or architecture decision. Verify state and TTL rather than assuming the command succeeded.\n\n## Common mistakes\n- Running unbounded `KEYS *`, storing unbounded payloads, or using the wrong command for a data type.\n- Treating TTL, a hidden key, or a client check as authorization.\n- Using Redis as the only durable source without a reviewed persistence and recovery plan.\n- Exposing passwords, ACL credentials, or production endpoints in code or examples.\n\n## Security, performance, and operations\nUse namespaced keys, bounded values, explicit TTLs, least-privilege ACLs, secret managers, TLS where needed, slowlog/latency monitoring, memory policies, backups, replication or failover tests, and documented recovery and rollback triggers. Keep PostgreSQL or another authorized service authoritative when relational integrity matters.\n\n## Practical exercise\nDesign an isolated keys & key management experiment with a command sequence, expected replies, key/type/TTL contract, security control, memory or latency budget, failure behavior, and reset plan.\n\n## Mini project\nBuild a course-cache or event workflow with namespaced keys, hit/miss or consumer metrics, TTL/invalidation, bounded payloads, ACL notes, monitoring, and a recovery checklist.\n\n## Summary\nYou can now apply a production-minded Redis project applying keys & key management with explicit data, expiry, security, durability, and operational boundaries.\n",
+  "content_file": "lessons/05-keys-key-management-professional-redis-project.json",
+  "content_mm": "Keys & Key Management: Professional Redis project ကို Redis data structure၊ command syntax၊ return value၊ complexity နှင့် memory behavior အဖြစ် လေ့လာပါမည်။\n\nVersion နှင့် feature boundary\nRedis 8.2+ compatibility နှင့် current Redis 8.x official command docs ကို baseline အဖြစ်သုံးပါမည်။ Redis Open Source core၊ Redis Stack/data services၊ Redis Software/Enterprise နှင့် cloud-managed service ကို သီးခြားခွဲပါ။ JSON၊ Search၊ vector၊ time-series နှင့် probabilistic commands များ၏ availability သည် distribution၊ module/package နှင့် deployment အလိုက်ကွာနိုင်သဖြင့် command version/source ကို စစ်ပါ။ License၊ managed-service pricing နှင့် enterprise-only feature ကို open-source core ဟု မဖော်ပြပါနှင့်။\n\nData structure နှင့် command contract\nRedis key-value model တွင် String၊ Hash၊ List၊ Set၊ Sorted Set၊ Stream၊ Bitmap၊ HyperLogLog နှင့် Geospatial data type တို့ရှိသည်။ Command syntax၊ arguments၊ return value၊ error response၊ time complexity၊ memory impact နှင့် key naming ကို အတူရေးပါ။ SCAN သည် production keyspace အတွက် KEYS ထက်သင့်တော်သော်လည်း consistent snapshot မဟုတ်ပြီး duplicate ပြန်နိုင်သည်။ Blocking command သည် connection ကို စောင့်စေသောကြောင့် dedicated connection/pool လိုနိုင်သည်။\n\nCommand example\nSET app:status ready EX 60\nGET app:status\n\nAtomicity၊ cache နှင့် messaging\nMULTI/EXEC သည် command queue ကို atomic execution အဖြစ်လုပ်ပေးနိုင်သော်လည်း SQL transaction လို general rollback မပေးပါ။ WATCH သည် optimistic concurrency ဖြစ်သည်။ Pipelining သည် round-trip လျှော့ရန်ဖြစ်ပြီး transaction မဟုတ်ပါ။ Lua/Redis Functions သည် server-side atomic script boundary ဖြစ်သည်။ Pub/Sub သည် durable replay မပေးပါ။ Streams consumer group သည် pending/redelivery ရှိနိုင်သဖြင့် consumer ကို idempotent ပြုလုပ်ပါ။\n\nDurability၊ distribution နှင့် operations\nRDB၊ AOF၊ replication၊ Sentinel နှင့် Cluster သည် durability/availability/sharding ပြဿနာကို မတူညီစွာ ဖြေရှင်းသည်။ Replication acknowledgment သည် strong consistency သို့မဟုတ် failover data loss မရှိကြောင်း မအာမခံပါ။ Independent backup၊ restore drill၊ RPO/RTO၊ failover test၊ memory budget၊ hot-key၊ large-key၊ latency၊ slowlog နှင့် capacity plan ပါရမည်။ Cluster တွင် hash slot၊ hash tag၊ MOVED/ASK နှင့် cross-slot limitation ကို client-aware အဖြစ် ရှင်းပြပါ။\n\nSecurity\nProtected mode၊ network bind၊ TLS၊ ACL user၊ command/key/channel permission၊ secret rotation၊ least privilege၊ client timeout နှင့် audit log သုံးပါ။ Redis lock ကို financial/inventory correctness အတွက် တစ်ခုတည်းသော authority မထားပါနှင့်။ Lua/EVAL၊ CONFIG၊ DEBUG နှင့် destructive commands ကို admin boundary ဖြင့် ကန့်သတ်ပါ။\n\nလေ့ကျင့်ခန်းနှင့် quiz\n1. Key namespace၊ data type၊ command contract၊ complexity နှင့် TTL ပါသော data model ရေးပါ။\n2. Cache miss၊ stampede၊ invalidation၊ retry၊ duplicate message နှင့် idempotency case တစ်ခုစီ စမ်းသပ်ပုံရေးပါ။\n3. Persistence၊ backup၊ ACL/TLS၊ monitoring၊ failover၊ restore နှင့် rollback runbook ပြုလုပ်ပါ။\nExpected output သည် authored/static expectation ဖြစ်ပြီး local Redis server မ run ထားလျှင် actual output ဟု မဆိုပါနှင့်။\n\nAcademy limitation\nဤစာမျက်နှာသည် frontend-only learning content ဖြစ်ပြီး Redis server၊ network၊ Docker၊ cluster၊ cloud service သို့မဟုတ် arbitrary command execution ကို မလုပ်ပါ။ Real credentials၊ production keyspace နှင့် destructive commands မသုံးပါ။\n\nအနှစ်ချုပ်\nKeys & Key Management: Professional Redis project ကို Redis 8.x version-aware၊ secure၊ observable၊ failure-aware နှင့် production-ready workflow အဖြစ် တည်ဆောက်နိုင်ပါပြီ။",
+  "course_id": "6c2899af-5ae7-4b68-a140-94c391b0ac60",
+  "course_slug": "redis",
+  "description": "a production-minded Redis project applying keys & key management",
+  "duration_minutes": 55,
+  "exercises": [
+    {
+      "id": "3a507d8d-272b-45e0-8171-52b0f93f38d6-exercise-1",
+      "title": "Keys & Key Management: Professional Redis project Redis exercise 1",
+      "title_mm": "Keys & Key Management: Professional Redis project Redis လေ့ကျင့်ခန်း 1",
+      "instructions": "Implement exercise 1 for Keys & Key Management: Professional Redis project with command contract, expected return, complexity, safety and verification notes.",
+      "instructions_mm": "Keys & Key Management: Professional Redis project အတွက် command syntax၊ return value၊ time complexity၊ memory/security limitation နှင့် verification note ပါသော လေ့ကျင့်ခန်း 1 ကို ရေးပါ။",
+      "expected_result": "A reviewable static Redis design with documented expected CLI/application behavior; live server execution is verified separately.",
+      "expected_result_mm": "Review လုပ်နိုင်သော static Redis design၊ expected CLI/application behavior နှင့် version limitation ရရမည်။ Live Redis server result ကို သီးခြားမှတ်တမ်းတင်ရမည်။"
+    },
+    {
+      "id": "3a507d8d-272b-45e0-8171-52b0f93f38d6-exercise-2",
+      "title": "Keys & Key Management: Professional Redis project Redis exercise 2",
+      "title_mm": "Keys & Key Management: Professional Redis project Redis လေ့ကျင့်ခန်း 2",
+      "instructions": "Implement exercise 2 for Keys & Key Management: Professional Redis project with command contract, expected return, complexity, safety and verification notes.",
+      "instructions_mm": "Keys & Key Management: Professional Redis project အတွက် command syntax၊ return value၊ time complexity၊ memory/security limitation နှင့် verification note ပါသော လေ့ကျင့်ခန်း 2 ကို ရေးပါ။",
+      "expected_result": "A reviewable static Redis design with documented expected CLI/application behavior; live server execution is verified separately.",
+      "expected_result_mm": "Review လုပ်နိုင်သော static Redis design၊ expected CLI/application behavior နှင့် version limitation ရရမည်။ Live Redis server result ကို သီးခြားမှတ်တမ်းတင်ရမည်။"
+    },
+    {
+      "id": "3a507d8d-272b-45e0-8171-52b0f93f38d6-exercise-3",
+      "title": "Keys & Key Management: Professional Redis project Redis exercise 3",
+      "title_mm": "Keys & Key Management: Professional Redis project Redis လေ့ကျင့်ခန်း 3",
+      "instructions": "Implement exercise 3 for Keys & Key Management: Professional Redis project with command contract, expected return, complexity, safety and verification notes.",
+      "instructions_mm": "Keys & Key Management: Professional Redis project အတွက် command syntax၊ return value၊ time complexity၊ memory/security limitation နှင့် verification note ပါသော လေ့ကျင့်ခန်း 3 ကို ရေးပါ။",
+      "expected_result": "A reviewable static Redis design with documented expected CLI/application behavior; live server execution is verified separately.",
+      "expected_result_mm": "Review လုပ်နိုင်သော static Redis design၊ expected CLI/application behavior နှင့် version limitation ရရမည်။ Live Redis server result ကို သီးခြားမှတ်တမ်းတင်ရမည်။"
+    }
+  ],
+  "id": "3a507d8d-272b-45e0-8171-52b0f93f38d6",
+  "module_id": "bdcf3848-9bc1-4d60-a318-6f137a78eb5a",
+  "order_index": 4,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Redis types, keys, TTL, authority, security, persistence, performance, and recovery boundaries.",
+    "id": "b11667d4-91ca-4bab-aabf-682c8fbcd976",
+    "questions": [
+      {
+        "explanation": "Professional Redis work makes data and operational boundaries visible.",
+        "id": "98e38a61-b75d-44c4-a0ac-60c08081d238",
+        "options": [
+          "Key/type contract, TTL, authority, security, owner, and recovery plan",
+          "Only a copied command",
+          "A production password in a notebook"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before using Redis for keys & key management?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Keys & Key Management: Professional Redis project အတွက် မှန်ကန်သော Redis engineering practice က ဘာလဲ?",
+        "options_mm": [
+          "Version-aware command၊ complexity၊ idempotency၊ ACL/security နှင့် backup/test evidence သုံးခြင်း",
+          "Production keyspace တွင် KEYS ကို အမြဲသုံးပြီး backup မလုပ်ခြင်း",
+          "Redis lock/replication တစ်ခုတည်းကို strong correctness အဖြစ် ယုံခြင်း"
+        ],
+        "explanation_mm": "Command behavior၊ version၊ failure၊ security နှင့် operations evidence ကို ပေါင်းစပ်စစ်ဆေးရမည်။"
+      },
+      {
+        "explanation": "Expiration and naming control lifetime and organization; server-side authentication and authorization protect access.",
+        "id": "03f7af2b-a6cb-47f7-b9b4-ba8dc098ea29",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a TTL or cache key is an authorization boundary.",
+        "question_type": "true_false",
+        "prompt_mm": "Keys & Key Management: Professional Redis project အတွက် မှန်ကန်သော Redis engineering practice က ဘာလဲ?",
+        "options_mm": [
+          "Version-aware command၊ complexity၊ idempotency၊ ACL/security နှင့် backup/test evidence သုံးခြင်း",
+          "Production keyspace တွင် KEYS ကို အမြဲသုံးပြီး backup မလုပ်ခြင်း",
+          "Redis lock/replication တစ်ခုတည်းကို strong correctness အဖြစ် ယုံခြင်း"
+        ],
+        "explanation_mm": "Redis feature တစ်ခုတည်းသည် durable replay၊ strong consistency၊ backup သို့မဟုတ် business correctness ကို အစားမထိုးနိုင်ပါ။"
+      },
+      {
+        "explanation": "Redis operations need limits, observability, security, and recovery evidence.",
+        "id": "73965963-8c13-45af-90ce-b78df779917b",
+        "options": [
+          "Bounded keys and values, explicit TTLs, metrics, backups, and tested recovery",
+          "Unbounded KEYS scans and unlimited payloads",
+          "Sharing ACL credentials in source control"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves Redis reliability?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Keys & Key Management: Professional Redis project အတွက် မှန်ကန်သော Redis engineering practice က ဘာလဲ?",
+        "options_mm": [
+          "Version-aware command၊ complexity၊ idempotency၊ ACL/security နှင့် backup/test evidence သုံးခြင်း",
+          "Production keyspace တွင် KEYS ကို အမြဲသုံးပြီး backup မလုပ်ခြင်း",
+          "Redis lock/replication တစ်ခုတည်းကို strong correctness အဖြစ် ယုံခြင်း"
+        ],
+        "explanation_mm": "Redis feature တစ်ခုတည်းသည် durable replay၊ strong consistency၊ backup သို့မဟုတ် business correctness ကို အစားမထိုးနိုင်ပါ။"
+      },
+      {
+        "explanation": "Redis can accelerate access, but durability and integrity need an authoritative service.",
+        "id": "f138e039-a94e-44de-ba1b-f4f0e33a8fad",
+        "options": [
+          "An authorized PostgreSQL or other system-of-record service",
+          "An expiring cache key only",
+          "A client-provided value"
+        ],
+        "position": 4,
+        "prompt": "Where should durable authoritative data live when relational integrity matters?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Keys & Key Management: Professional Redis project အတွက် မှန်ကန်သော Redis engineering practice က ဘာလဲ?",
+        "options_mm": [
+          "Version-aware command၊ complexity၊ idempotency၊ ACL/security နှင့် backup/test evidence သုံးခြင်း",
+          "Production keyspace တွင် KEYS ကို အမြဲသုံးပြီး backup မလုပ်ခြင်း",
+          "Redis lock/replication တစ်ခုတည်းကို strong correctness အဖြစ် ယုံခြင်း"
+        ],
+        "explanation_mm": "Redis feature တစ်ခုတည်းသည် durable replay၊ strong consistency၊ backup သို့မဟုတ် business correctness ကို အစားမထိုးနိုင်ပါ။"
+      }
+    ],
+    "title": "Keys & Key Management: Professional Redis project knowledge check",
+    "title_mm": "Keys & Key Management: Professional Redis project knowledge check — မြန်မာမေးခွန်း",
+    "explanation_mm": "Redis command contract၊ atomicity၊ durability၊ security၊ failure mode နှင့် evidence-based performance ကို အတူတကွ စဉ်းစားပါ။"
+  },
+  "slug": "05-keys-key-management-professional-redis-project",
+  "syntax_reference_ids": [
+    "syntax-redis-1",
+    "syntax-redis-2",
+    "syntax-redis-3",
+    "syntax-redis-4",
+    "syntax-redis-5"
+  ],
+  "title": "Keys & Key Management: Professional Redis project",
+  "translation": {
+    "english_available": true,
+    "english_length": 3271,
+    "myanmar_available": true,
+    "myanmar_length": 3439,
+    "myanmar_complete": true,
+    "translation_method": "authored-burmese-redis-explanation"
+  },
+  "title_mm": "Keys & Key Management: Professional Redis project — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "Redis data structure၊ command syntax၊ return value၊ complexity နှင့် memory behavior ကို Keys & Key Management: Professional Redis project အဖြစ် Redis 8.x version-aware workflow ဖြင့် ရှင်းပြထားသည်။",
+  "redis_version": "Redis 8.2+ compatibility; current Redis 8.x docs; feature/distribution availability must be verified",
+  "platform_notes_mm": "Redis Open Source core၊ Redis Stack၊ Redis Software/Enterprise၊ managed cloud service နှင့် client library version ကွာခြားမှုများကို သီးခြား verify လုပ်ရမည်။",
+  "official_references": [
+    "https://redis.io/docs/latest/",
+    "https://redis.io/docs/latest/commands/",
+    "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+    "https://redis.io/downloads/",
+    "https://redis.io/docs/latest/develop/data-types/",
+    "https://redis.io/resources/clients/",
+    "https://redis.io/docs/latest/operate/oss_and_stack/management/security/",
+    "https://redis.io/docs/latest/operate/oss_and_stack/management/scaling/",
+    "https://redis.io/docs/latest/develop/data-types/streams/"
+  ],
+  "prerequisites_mm": "Command line၊ basic programming၊ HTTP နှင့် key-value data model အခြေခံများကို သိထားပါ။"
+}

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const root = path.resolve("apps/platform/content/courses/c-programming");
+const root = path.resolve("frontend/content/courses/c-programming");
 const myanmar = /[\u1000-\u109f]/;
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 const errors = [];

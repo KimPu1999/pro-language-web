@@ -1,0 +1,181 @@
+{
+  "code_examples": [
+    {
+      "code": "export function CourseCard({ title }: { title: string }) {\n  return <article aria-label={title}>{title}</article>;\n}",
+      "description": "Safe React example for local study; the Academy does not evaluate arbitrary JSX/TSX.",
+      "filename": "tsx",
+      "id": "f52a4a60-14f7-4094-8c9d-91a3e70edc62",
+      "language": "tsx",
+      "lesson_id": "e427fd50-cfb9-4050-aae3-30654415ca9e",
+      "position": 1,
+      "title": "JSX and Component Syntax example"
+    },
+    {
+      "code": "Verify component state, accessibility, API authorization, privacy, performance, and rollback evidence.",
+      "description": "Safe React verification checklist.",
+      "filename": "verification.txt",
+      "id": "d8418f6a-b8b0-4783-a267-a1773f5bab8a",
+      "language": "text",
+      "lesson_id": "e427fd50-cfb9-4050-aae3-30654415ca9e",
+      "position": 2,
+      "title": "JSX and Component Syntax verification"
+    }
+  ],
+  "content_en": "Introduction\nJSX and Component Syntax introduces JSX expressions, fragments, attributes, and readable component boundaries through a safe React UI workflow.\n\nLearning objectives\n- Explain JSX expressions, fragments, attributes, and readable component boundaries and its role in a React application.\n- Use typed components, explicit state, accessible UI, and predictable data flow.\n- Separate browser interaction from server-side authorization and private data.\n\nPrerequisites\nComplete Module 1 lesson 2 first.\n\nReact architecture diagram\nroute -> component tree -> props/state -> event -> render -> API boundary -> server authorization\n\nDetailed theory\nJSX is syntax that describes elements and expressions for a renderer. Keep components focused, use semantic HTML, type props, and avoid injecting untrusted HTML. JSX is compiled; it is not a template that grants security privileges.\n\nJSX/TSX example (tsx)\nexport function CourseCard({ title }: { title: string }) {\n  return <article aria-label={title}>{title}</article>;\n}\n\nComponent structure\nAppShell -> DashboardPage -> CourseList -> CourseCard -> ResumeButton\n\nExpected UI output\nVerify semantic markup, keyboard interaction, loading/error/empty states, and responsive layout. Exact API data depends on the authenticated response and must be runtime-validated.\n\nStep-by-step implementation\n1. Define the component and prop contract.\n2. Keep state at the smallest owner that needs it.\n3. Render explicit loading, error, empty, and success states.\n4. Validate API data and keep protected decisions server-side.\n5. Run lint, typecheck, tests, and a production build.\n\nInteractive visualizer\nUse the React visualizer to step through component tree, props, state, effects, and rendering. It is a conceptual simulation and does not evaluate arbitrary student code.\n\nCommon errors\n- Mutating props or arrays instead of creating new state.\n- Using array index as a key for reordered data.\n- Missing effect dependencies or creating unnecessary effects.\n- Treating a hidden button or route guard as authorization.\n\nTroubleshooting\nCheck component props, state transitions, browser console, network response shape, effect dependencies, key stability, TypeScript errors, and the smallest reproducible component. Keep secrets out of public environment variables.\n\nBest practices\n- Prefer semantic HTML, typed props, small components, explicit states, stable keys, focused hooks, accessible labels, and measured memoization.\n- Use a server-authorized API, validate untrusted JSON, handle errors deliberately, and test user-visible behavior.\n\nSecurity considerations\nThe Academy playground uses predefined examples and simulated previews. It does not evaluate arbitrary JSX/TSX in the privileged platform context, expose cookies or internal APIs, or provide secrets. Frontend guards never replace server-side authorization.\n\nHands-on exercise\nBuild an accessible CourseCard with a typed title, progress label, and keyboard-operable resume action.\n\nQuiz\nJSX props ကို ဘာအတွက်သုံးသနည်း?\nOptions: Pass data and configuration into a component | Store database credentials | Authorize a server request\nCorrect answer: Pass data and configuration into a component\nExplanation: Props are inputs to a component; authorization remains server-side.\n\nMini project\nBuild an accessible typed course dashboard with a component tree, search control, local state, explicit data states, secure API boundary, and tests. Keep protected actions authorized by the server.\n\nSummary\nYou can now reason about JSX expressions, fragments, attributes, and readable component boundaries using component, state, rendering, accessibility, and security boundaries.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nJSX သည် renderer အတွက် element နှင့် expression များကို ဖော်ပြသော syntax ဖြစ်သည်။ Semantic HTML၊ typed props နှင့် safe text rendering သုံးပါ။\n",
+  "content_file": "lessons/01-jsx-and-component-syntax.json",
+  "content_mm": "JSX and Component Syntax ကို React component၊ JSX/TSX၊ props၊ state နှင့် rendering behavior အဖြစ် လေ့လာပါမည်။\n\nReact version နှင့် toolchain\nReact 19.3 ကို current stable authoring baseline အဖြစ် သတ်မှတ်ထားပြီး standalone project များတွင် Vite ကို အဓိကအသုံးပြုပါမည်။ Create React App သည် recommended setup မဟုတ်တော့ပါ။ React DOM၊ React Router၊ TanStack Query၊ TypeScript၊ testing library နှင့် CSS/tooling version များကို project lockfile နှင့် official documentation ဖြင့် verify လုပ်ရမည်။ React Server Components၊ Server Functions နှင့် framework-specific APIs များသည် ordinary Vite client-only feature မဟုတ်ပါ။\n\nအခြေခံအယူအဆ\nReact သည် component tree ကို declarative UI အဖြစ်ဖော်ပြသည်။ Props သည် parent မှ child သို့ read-only input၊ local state သည် component interaction state၊ URL state သည် route/query state၊ server state သည် remote cache နှင့် persistent state သည် browser storage ဖြစ်သည်။ JSX/TSX၊ JavaScript/TypeScript identifier၊ HTML attribute၊ package name၊ function name နှင့် command များကို valid syntax အဖြစ် မဘာသာပြန်ပါနှင့်။\n\nCode example\nexport function Card({ title }: { title: string }) {\n  return <article><h2>{title}</h2></article>;\n}\n\nHooks နှင့် rendering\nHooks များကို component သို့မဟုတ် custom Hook ၏ top level တွင်သာခေါ်ပါ။ useEffect သည် external system synchronization လိုမှ အသုံးပြုပါ၊ derived calculation သို့မဟုတ် click handler အစား မသုံးပါနှင့်။ Dependency array၊ cleanup၊ stale closure၊ Strict Mode၊ batching၊ state preservation၊ reconciliation နှင့် component identity ကို အတူစဉ်းစားပါ။ useMemo/useCallback/React.memo သည် measured render problem ရှိမှ အသုံးပြုပါ။\n\nData၊ security နှင့် accessibility\nAPI data တွင် loading၊ success၊ empty၊ offline၊ timeout နှင့် error state ထည့်ပါ။ Frontend protected route သည် backend authorization မဟုတ်ပါ။ Token/secret ကို public client bundle သို့မဟုတ် public environment variable ထဲ မထားပါနှင့်။ Input validation၊ output encoding၊ safe DOM APIs၊ HTTPS၊ CSRF/CORS understanding၊ CSP၊ dependency audit နှင့် server-side permission သုံးပါ။ Semantic HTML၊ keyboard navigation၊ focus management၊ labels၊ error messages၊ contrast နှင့် screen-reader behavior ကို စစ်ပါ။\n\nPerformance နှင့် testing\nStable keys၊ list virtualization၊ code splitting၊ lazy loading၊ Suspense၊ bundle analysis၊ React Profiler နှင့် Core Web Vitals ကို evidence ဖြင့် စစ်ပါ။ Benchmark/latency ကို run မထားလျှင် fabricated number မရေးပါနှင့်။ Unit၊ component၊ integration နှင့် E2E tests တွင် user-visible behavior၊ network mock၊ error path နှင့် accessibility case ထည့်ပါ။\n\nလေ့ကျင့်ခန်းနှင့် quiz\n1. Typed component တစ်ခုရေးပြီး props၊ state၊ accessible event နှင့် explicit loading/error/empty UI ထည့်ပါ။\n2. Server state၊ client state၊ URL state နှင့် persistent state ကို ခွဲခြားပြီး architecture note ရေးပါ။\n3. Security၊ keyboard accessibility၊ performance measurement နှင့် test evidence ပါသော review checklist ပြုလုပ်ပါ။\nQuiz ဖြေရာတွင် stable React API၊ experimental/version-specific API နှင့် framework-only server feature ကို မရောထွေးပါနှင့်။\n\nAcademy limitation\nဤစာမျက်နှာသည် frontend-only learning content ဖြစ်ပြီး arbitrary JSX/TSX ကို privileged context တွင် မ run ပါ၊ real credentials/API keys မသုံးပါ၊ internal API/cookie မဖော်ထုတ်ပါ။ Example output သည် authored/static expectation ဖြစ်ပြီး actual browser/network result ဆိုသည်မဟုတ်ပါ။\n\nအနှစ်ချုပ်\nJSX and Component Syntax ကို React 19.3၊ typed component architecture၊ accessible UI၊ secure API boundary၊ tested behavior နှင့် production-aware frontend workflow အဖြစ် တည်ဆောက်နိုင်ပါပြီ။",
+  "course_id": "55eb6c6b-c09b-4179-8fd1-8bdfeebebb63",
+  "course_slug": "react",
+  "description": "JSX expressions, fragments, attributes, and readable component boundaries",
+  "duration_minutes": 50,
+  "exercises": [
+    {
+      "id": "e427fd50-cfb9-4050-aae3-30654415ca9e-exercise-1",
+      "title": "JSX and Component Syntax React exercise 1",
+      "title_mm": "JSX and Component Syntax React လေ့ကျင့်ခန်း 1",
+      "instructions": "Implement exercise 1 for JSX and Component Syntax with typed UI, explicit states, tests, and documented browser assumptions.",
+      "instructions_mm": "JSX and Component Syntax အတွက် typed UI၊ loading/error/empty state၊ accessibility၊ security နှင့် browser assumptions ပါသော လေ့ကျင့်ခန်း 1 ကို ရေးပါ။",
+      "expected_result": "A reviewable React implementation with documented expected browser behavior; network/runtime results are verified separately.",
+      "expected_result_mm": "Review လုပ်နိုင်သော React implementation၊ expected browser behavior နှင့် verification limitation ရရမည်။ Network/runtime result ကို သီးခြားမှတ်တမ်းတင်ရမည်။"
+    },
+    {
+      "id": "e427fd50-cfb9-4050-aae3-30654415ca9e-exercise-2",
+      "title": "JSX and Component Syntax React exercise 2",
+      "title_mm": "JSX and Component Syntax React လေ့ကျင့်ခန်း 2",
+      "instructions": "Implement exercise 2 for JSX and Component Syntax with typed UI, explicit states, tests, and documented browser assumptions.",
+      "instructions_mm": "JSX and Component Syntax အတွက် typed UI၊ loading/error/empty state၊ accessibility၊ security နှင့် browser assumptions ပါသော လေ့ကျင့်ခန်း 2 ကို ရေးပါ။",
+      "expected_result": "A reviewable React implementation with documented expected browser behavior; network/runtime results are verified separately.",
+      "expected_result_mm": "Review လုပ်နိုင်သော React implementation၊ expected browser behavior နှင့် verification limitation ရရမည်။ Network/runtime result ကို သီးခြားမှတ်တမ်းတင်ရမည်။"
+    },
+    {
+      "id": "e427fd50-cfb9-4050-aae3-30654415ca9e-exercise-3",
+      "title": "JSX and Component Syntax React exercise 3",
+      "title_mm": "JSX and Component Syntax React လေ့ကျင့်ခန်း 3",
+      "instructions": "Implement exercise 3 for JSX and Component Syntax with typed UI, explicit states, tests, and documented browser assumptions.",
+      "instructions_mm": "JSX and Component Syntax အတွက် typed UI၊ loading/error/empty state၊ accessibility၊ security နှင့် browser assumptions ပါသော လေ့ကျင့်ခန်း 3 ကို ရေးပါ။",
+      "expected_result": "A reviewable React implementation with documented expected browser behavior; network/runtime results are verified separately.",
+      "expected_result_mm": "Review လုပ်နိုင်သော React implementation၊ expected browser behavior နှင့် verification limitation ရရမည်။ Network/runtime result ကို သီးခြားမှတ်တမ်းတင်ရမည်။"
+    }
+  ],
+  "id": "e427fd50-cfb9-4050-aae3-30654415ca9e",
+  "module_id": "68cbdcfe-0fa4-47b5-8387-298690d2a90b",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review component contracts, state ownership, rendering, accessibility, and server boundaries before retrying.",
+    "id": "3db895d4-a7bd-425a-84bc-626fb64593c8",
+    "questions": [
+      {
+        "explanation": "Props are inputs to a component; authorization remains server-side.",
+        "id": "bc77174a-3710-494d-ab12-641dad2eca5d",
+        "options": [
+          "Pass data and configuration into a component",
+          "Store database credentials",
+          "Authorize a server request"
+        ],
+        "position": 1,
+        "prompt": "JSX props ကို ဘာအတွက်သုံးသနည်း?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "JSX and Component Syntax အတွက် မှန်ကန်သော React engineering practice က ဘာလဲ?",
+        "options_mm": [
+          "Typed component၊ explicit UI states၊ accessible markup နှင့် server authorization boundary သုံးခြင်း",
+          "Secret ကို client bundle ထဲထည့်ပြီး screenshot တစ်ခုတည်းကို ယုံခြင်း",
+          "useEffect ကို calculation အားလုံးအတွက် မစဉ်းစားဘဲ သုံးခြင်း"
+        ],
+        "explanation_mm": "Component contract၊ user-visible states၊ accessibility နှင့် security boundary ကို ပေါင်းစပ်စစ်ဆေးရမည်။"
+      },
+      {
+        "explanation": "The playground uses predefined examples and simulated previews.",
+        "id": "8fe9930c-1ed4-4ce5-8e92-ae97ffaa6990",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: the Academy evaluates arbitrary student JSX/TSX in the production application context.",
+        "question_type": "true_false",
+        "prompt_mm": "JSX and Component Syntax အတွက် မှန်ကန်သော React engineering practice က ဘာလဲ?",
+        "options_mm": [
+          "Typed component၊ explicit UI states၊ accessible markup နှင့် server authorization boundary သုံးခြင်း",
+          "Secret ကို client bundle ထဲထည့်ပြီး screenshot တစ်ခုတည်းကို ယုံခြင်း",
+          "useEffect ကို calculation အားလုံးအတွက် မစဉ်းစားဘဲ သုံးခြင်း"
+        ],
+        "explanation_mm": "Frontend/static preview သည် authorization၊ security သို့မဟုတ် production evidence ကို အစားမထိုးနိုင်ပါ။"
+      },
+      {
+        "explanation": "Frontend UX controls do not replace server authorization.",
+        "id": "eba457ba-d4e3-4691-b23c-f49c9bba97bb",
+        "options": [
+          "Server-side authorization and user-scoped API data",
+          "A hidden button",
+          "A public environment variable"
+        ],
+        "position": 3,
+        "prompt": "Which boundary protects a private course action?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "JSX and Component Syntax အတွက် မှန်ကန်သော React engineering practice က ဘာလဲ?",
+        "options_mm": [
+          "Typed component၊ explicit UI states၊ accessible markup နှင့် server authorization boundary သုံးခြင်း",
+          "Secret ကို client bundle ထဲထည့်ပြီး screenshot တစ်ခုတည်းကို ယုံခြင်း",
+          "useEffect ကို calculation အားလုံးအတွက် မစဉ်းစားဘဲ သုံးခြင်း"
+        ],
+        "explanation_mm": "Frontend/static preview သည် authorization၊ security သို့မဟုတ် production evidence ကို အစားမထိုးနိုင်ပါ။"
+      },
+      {
+        "explanation": "React releases need reproducible, secure, accessible, and observable evidence.",
+        "id": "8819d67a-dba9-4da9-8c0d-cc67dfc8d557",
+        "options": [
+          "Tests, accessibility checks, secure configuration, monitoring, and rollback evidence",
+          "Only a screenshot",
+          "A credential committed to source"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional React release?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "JSX and Component Syntax အတွက် မှန်ကန်သော React engineering practice က ဘာလဲ?",
+        "options_mm": [
+          "Typed component၊ explicit UI states၊ accessible markup နှင့် server authorization boundary သုံးခြင်း",
+          "Secret ကို client bundle ထဲထည့်ပြီး screenshot တစ်ခုတည်းကို ယုံခြင်း",
+          "useEffect ကို calculation အားလုံးအတွက် မစဉ်းစားဘဲ သုံးခြင်း"
+        ],
+        "explanation_mm": "Frontend/static preview သည် authorization၊ security သို့မဟုတ် production evidence ကို အစားမထိုးနိုင်ပါ။"
+      }
+    ],
+    "title": "JSX and Component Syntax knowledge check",
+    "title_mm": "JSX and Component Syntax knowledge check — မြန်မာမေးခွန်း",
+    "explanation_mm": "React API boundary၊ state ownership၊ accessibility၊ security၊ performance နှင့် testing evidence ကို အတူတကွ စဉ်းစားပါ။"
+  },
+  "slug": "01-jsx-and-component-syntax",
+  "syntax_reference_ids": [
+    "syntax-react-1",
+    "syntax-react-2",
+    "syntax-react-3",
+    "syntax-react-4",
+    "syntax-react-5"
+  ],
+  "title": "JSX and Component Syntax",
+  "translation": {
+    "english_available": true,
+    "english_length": 3891,
+    "myanmar_available": true,
+    "myanmar_length": 3493,
+    "myanmar_complete": true,
+    "translation_method": "authored-burmese-react-explanation"
+  },
+  "title_mm": "JSX and Component Syntax — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "React component၊ JSX/TSX၊ props၊ state နှင့် rendering behavior ကို JSX and Component Syntax အဖြစ် React 19.3/Vite frontend workflow ဖြင့် ရှင်းပြထားသည်။",
+  "react_version": "React 19.3 primary; React DOM/Vite/TypeScript versions declared per project",
+  "platform_notes_mm": "Browser၊ React DOM၊ Vite နှင့် framework-specific runtime ကို ခွဲခြားစစ်ဆေးပါ။ Server Components/Server Functions သည် compatible framework/tooling လိုနိုင်သည်။",
+  "official_references": [
+    "https://react.dev/",
+    "https://react.dev/reference/react",
+    "https://react.dev/reference/react-dom",
+    "https://vite.dev/guide/",
+    "https://reactrouter.com/home",
+    "https://testing-library.com/docs/react-testing-library/",
+    "https://jestjs.io/docs/getting-started",
+    "https://tanstack.com/query/latest/docs/framework/react/overview",
+    "https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html"
+  ],
+  "prerequisites_mm": "JavaScript၊ HTML/CSS နှင့် browser DevTools အခြေခံများကို သိထားပါ။ ယခင် module ၏ component/state concept များကို ပြန်လည်လေ့လာပါ။"
+}

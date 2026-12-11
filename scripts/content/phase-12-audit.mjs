@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const contentRoot = path.resolve(here, "../../apps/platform/content/courses");
+const contentRoot = path.resolve(here, "../../frontend/content/courses");
 const manifest = JSON.parse(fs.readFileSync(path.join(here, "phase-12-manifest.json"), "utf8"));
 const index = JSON.parse(fs.readFileSync(path.join(contentRoot, "index.json"), "utf8"));
 const errors = [], warnings = [], courses = [], modules = [], lessons = [], examples = [], exercises = [], quizzes = [], questions = [], syntaxReferenceIds = new Set(), projects = [];

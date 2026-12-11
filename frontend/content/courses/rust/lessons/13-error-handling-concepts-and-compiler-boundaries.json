@@ -1,0 +1,99 @@
+{
+  "code_examples": [
+    {
+      "code": "#[derive(Debug)]\nstruct ResultRow { value: String }\n\nfn main() {\n    println!(\"{:?}\", ResultRow { value: String::from(\"safe demo\") });\n}",
+      "description": "Safe Rust example with local placeholders; the Academy does not compile arbitrary student code.",
+      "filename": "main.rs",
+      "id": "381a04a9-e97a-47e1-87d5-178fb830ba2c",
+      "language": "rust",
+      "lesson_id": "0a21f3c9-8376-493c-9e98-13d3f13125b1",
+      "position": 1,
+      "title": "Error Handling: Concepts and compiler boundaries — rust example"
+    },
+    {
+      "code": "Verify ownership, Result/Option handling, tests, dependency lockfile, input validation, resource limits, secrets, and rollback evidence.",
+      "description": "Safe Rust example with local placeholders; the Academy does not compile arbitrary student code.",
+      "filename": "verification.txt",
+      "id": "b5d45bb2-214d-46f8-9f53-0cbb89823aff",
+      "language": "text",
+      "lesson_id": "0a21f3c9-8376-493c-9e98-13d3f13125b1",
+      "position": 2,
+      "title": "Error Handling: Concepts and compiler boundaries — text example"
+    }
+  ],
+  "content_en": "# Error Handling: Concepts and compiler boundaries\n\n## Introduction\nThis lesson develops the type, ownership, memory, and systems concepts behind error handling through a safe, reproducible Cargo workflow.\n\n## Learning objectives\n- Explain the type, ownership, compiler, concurrency, or systems boundary involved.\n- Build a small typed Rust example with explicit `Result`/`Option` and cleanup behavior.\n- Verify compiler diagnostics, tests, security, performance, and deployment evidence.\n\n## Prerequisites\nComplete Module 1 and earlier Rust lessons. Use a disposable Cargo project, a pinned toolchain, and approved local or isolated execution.\n\n## Detailed theory\nThe type, ownership, memory, and systems concepts behind is reliable only when ownership, borrowing, lifetimes, error boundaries, resource cleanup, dependency versions, input validation, and operational ownership are explicit. Rust memory safety does not automatically provide authentication, authorization, business correctness, or safe dependency choices. Keep secrets and untrusted execution outside production services.\n\n## Rust example\n```rust\n#[derive(Debug)]\nstruct Lesson { title: String }\n\nfn main() {\n    let lesson = Lesson { title: String::from(\"Rust systems\") };\n    println!(\"{lesson:?}\");\n}\n```\n\n## Step-by-step workflow\n1. Define types, ownership, input/output contracts, failure cases, and resource lifetime.\n2. Implement the smallest safe version with `Result`, `Option`, and explicit validation.\n3. Run `cargo fmt`, `cargo check`, `cargo clippy`, and focused tests; read the first diagnostic.\n4. Test concurrency, cancellation, timeouts, malformed input, permissions, and cleanup where relevant.\n5. Review dependencies, lockfile, unsafe/FFI boundaries, memory/latency budget, and observability.\n6. Check reproducible builds, secrets, deployment, monitoring, staged rollout, and rollback before release.\n\n## Expected result\nThe example should compile in an approved local or isolated environment and produce an inspectable typed result. Verify errors, ownership, resource cleanup, and assumptions rather than copying output blindly.\n\n## Common compiler and systems mistakes\n- Moving a value unexpectedly, overlapping mutable and immutable borrows, or hiding a lifetime problem.\n- Ignoring `Result`/`Option`, panicking on untrusted input, or using unbounded memory/work.\n- Treating memory safety as authorization or exposing secrets through logs and configuration.\n- Using `unsafe`, FFI, dependencies, or async tasks without a reviewed boundary and cleanup plan.\n\n## Safety, performance, and operations\nUse safe Rust by default, reviewed minimal unsafe blocks, pinned dependencies, `cargo audit`, tests, timeouts, cancellation, least privilege, TLS, redacted logs, metrics, resource limits, backups, and rollback triggers. Measure before optimizing.\n\n## Practical exercise\nDesign an isolated error handling experiment with a type/error contract, expected result, compiler checks, security control, resource budget, test matrix, and rollback plan.\n\n## Mini project\nBuild a small Cargo service or CLI with typed input, explicit errors, tests, structured logs, dependency checks, and a production deployment checklist.\n\n## Summary\nYou can now apply the type, ownership, memory, and systems concepts behind error handling with explicit compiler, memory, safety, security, and operational boundaries.\n",
+  "content_file": "lessons/13-error-handling-concepts-and-compiler-boundaries.json",
+  "content_mm": "Error Handling: Concepts and compiler boundaries\n\nဤသင်ခန်းစာတွင် Error Handling အတွက် the type, ownership, memory, and systems concepts behind ကို Rust/Cargo workflow ဖြင့် လေ့လာမည်။ Type၊ ownership၊ borrowing၊ error handling၊ test၊ dependency၊ security၊ resource limit နှင့် deployment ကို ရှင်းလင်းစွာ သတ်မှတ်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်း\nDisposable Cargo project ဖြင့် feature တစ်ခုတည်ဆောက်ပြီး expected result၊ compiler checks၊ security control၊ test matrix၊ resource budget နှင့် rollback plan ထည့်ပါ။",
+  "course_id": "dc7a23fe-70ea-46b3-aa05-f0f05b688c25",
+  "course_slug": "rust",
+  "description": "the type, ownership, memory, and systems concepts behind error handling",
+  "duration_minutes": 55,
+  "exercises": [],
+  "id": "0a21f3c9-8376-493c-9e98-13d3f13125b1",
+  "module_id": "4df642a8-c721-47f6-b956-d3270a86343a",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review Rust types, ownership, errors, compiler checks, security, concurrency, and deployment boundaries.",
+    "id": "c0fba0d1-3959-4922-83da-70324e8ed07b",
+    "questions": [
+      {
+        "explanation": "Professional Rust work makes compiler, runtime, and operational boundaries visible.",
+        "id": "2a4af26c-6ba1-4ed0-a450-d621fcd65b70",
+        "options": [
+          "Type/error contract, ownership, security, tests, owner, and rollback",
+          "Only a successful compile",
+          "A secret in source code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping error handling?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Memory safety and access authorization are different boundaries.",
+        "id": "6053499d-7bae-459f-9d57-1435238b1f0d",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: Rust's borrow checker replaces authentication and authorization.",
+        "question_type": "true_false"
+      },
+      {
+        "explanation": "Reproducible systems need explicit toolchain, dependency, and test evidence.",
+        "id": "96c91d82-4529-4110-9d78-60624739cb71",
+        "options": [
+          "Pinned toolchain/dependencies, lockfile, fmt, clippy, tests, and versioned builds",
+          "Ignoring compiler warnings and committing credentials",
+          "Changing production dependencies without review"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves Rust reproducibility?",
+        "question_type": "multiple_choice"
+      },
+      {
+        "explanation": "Rust safety helps, but service boundaries still need application and operational controls.",
+        "id": "70b01184-8807-481f-afbc-5a342206af39",
+        "options": [
+          "Input validation, timeouts, authorization, safe errors, metrics, and cleanup",
+          "Unbounded work and secrets in logs",
+          "Unsafe code everywhere"
+        ],
+        "position": 4,
+        "prompt": "What belongs at a Rust service boundary?",
+        "question_type": "multiple_choice"
+      }
+    ],
+    "title": "Error Handling: Concepts and compiler boundaries knowledge check"
+  },
+  "slug": "13-error-handling-concepts-and-compiler-boundaries",
+  "syntax_reference_ids": [],
+  "title": "Error Handling: Concepts and compiler boundaries",
+  "translation": {
+    "english_available": true,
+    "english_length": 3378,
+    "myanmar_available": true,
+    "myanmar_length": 501
+  }
+}

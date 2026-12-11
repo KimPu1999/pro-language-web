@@ -1,0 +1,188 @@
+{
+  "code_examples": [
+    {
+      "code": "sqlite3 academy.db\n.schema\n.tables\n.quit",
+      "description": "Safe SQLite example for local study; the Academy does not execute student SQL against production PostgreSQL.",
+      "filename": "bash",
+      "id": "49caf80f-2094-4317-830e-441ecb8dda5e",
+      "language": "bash",
+      "lesson_id": "7f49d4f7-44dc-4246-beb8-cae37dcc8e23",
+      "position": 1,
+      "title": "SQLite Installation and CLI query example"
+    },
+    {
+      "code": "Verify SQLite version, pragmas, schema/foreign keys, parameters, results, affected rows, lock behavior, integrity, backup/restore, and permissions.",
+      "description": "Safe SQLite verification checklist.",
+      "filename": "verification.txt",
+      "id": "d5b2e720-b85b-4f42-b8a5-117d9eed716a",
+      "language": "text",
+      "lesson_id": "7f49d4f7-44dc-4246-beb8-cae37dcc8e23",
+      "position": 2,
+      "title": "SQLite Installation and CLI verification"
+    }
+  ],
+  "content_en": "Introduction\nSQLite Installation and CLI introduces sqlite3, database files, in-memory mode, and safe local practice through safe, dialect-labelled SQLite practice.\n\nLearning objectives\n- Explain sqlite3, database files, in-memory mode, and safe local practice and its embedded database boundary.\n- Write queries and schema changes with parameters, constraints, and verification.\n- Keep experiments isolated from platform PostgreSQL and private database files.\n\nPrerequisites\nComplete Module 1 lesson 2 first.\n\nSQLite architecture diagram\napplication -> sqlite connection -> database file/:memory: -> tables/indexes -> journal/WAL -> result\n\nDetailed theory\nThe sqlite3 CLI opens a database file or `:memory:` database. Use disposable paths for practice, inspect schema before changing data, set a bounded workflow, and never open platform PostgreSQL or private files from a learning tool. SQLite syntax differs from other dialects in types, ALTER TABLE support, and operational commands.\n\nSQLite example (bash; SQLite syntax)\nsqlite3 academy.db\n.schema\n.tables\n.quit\n\nExpected query output\nExact rows, affinity conversions, pragma values, and error wording vary by SQLite version and client. Verify schema, values, affected rows, transaction state, and integrity.\n\nStep-by-step implementation\n1. Use an isolated :memory: database or disposable local file.\n2. Inspect schema and enable required connection settings such as foreign_keys.\n3. Use parameters, explicit columns, constraints, bounded result sets, and precise predicates.\n4. Test empty, invalid, rollback, lock, and restore cases.\n5. Reset disposable state and document backup/cleanup before changing files.\n\nInteractive visualizer\nUse the SQLite playground, schema designer, query visualizer, index lab, transaction lab, ERD designer, and guided labs. They are deterministic simulations and never execute student SQL against platform PostgreSQL.\n\nCommon SQLite errors\n- Foreign keys silently not enforced because the connection pragma was not enabled.\n- Type affinity conversion differs from a server database expectation.\n- `database is locked` during concurrent writes.\n- Unsupported ALTER TABLE or dialect-specific syntax.\n- UPDATE/DELETE without a precise predicate.\n\nTroubleshooting\nCheck SQLite version, connection pragmas, file permissions, journal mode, busy timeout, schema, parameters, indexes, transaction state, and `PRAGMA integrity_check`. Reset the simulator when its state is unclear.\n\nBest practices\n- Use parameterized queries, constraints, foreign keys, strict tables where appropriate, least file permissions, WAL with a tested backup plan, migrations, bounded queries, and integrity checks.\n- Keep secrets server-side and do not replace the platform PostgreSQL source of truth with a course practice database.\n\nSecurity considerations\nThe Academy uses isolated sample data and deterministic SQLite simulations. It does not run arbitrary student SQL against platform PostgreSQL, open private files, expose credentials, or provide unrestricted server-side query execution.\n\nHands-on exercise\nCreate an in-memory practice database, inspect tables and schema, then reset it.\n\nQuiz\nSQLite practice အတွက် ဘယ် database ကိုသုံးသင့်သနည်း?\nOptions: A disposable file or :memory: database | Platform PostgreSQL | A copied production file\nCorrect answer: A disposable file or :memory: database\nExplanation: Isolated practice protects platform and private data.\n\nMini project\nBuild an isolated SQLite course catalog with STRICT or documented affinity choices, keys, foreign keys, a JOIN report, a transaction, integrity check, backup note, and reset plan.\n\nSummary\nYou can now reason about sqlite3, database files, in-memory mode, and safe local practice with file, schema, query, transaction, security, and recovery boundaries in view.\n\nNext lesson\nContinue to the next Module 1 lesson.\n\nMyanmar explanation\nsqlite3 CLI သည် database file သို့မဟုတ် `:memory:` database ကိုဖွင့်သည်။ Practice တွင် disposable path သုံးပြီး platform data ကိုမထိပါနှင့်။\n",
+  "content_file": "lessons/01-sqlite-installation-and-cli.json",
+  "content_mm": "SQLite Installation and CLI ကို SQLite embedded database engineering အဖြစ် လေ့လာပါမည်။\n\nSQLite version နှင့် runtime boundary\nSQLite 3.55.0 ကို current documentation snapshot အဖြစ် မှတ်သားထားသော်လည်း learner environment တစ်ခုချင်းစီတွင် SELECT sqlite_version(), SELECT sqlite_source_id() နှင့် PRAGMA compile_options ဖြင့် version/compile feature ကို စစ်ရမည်။ Python sqlite3၊ Android၊ iOS၊ Node.js၊ Flutter နှင့် Expo SQLite သည် တူညီသော SQLite build မဖြစ်နိုင်ပါ။ JSON/JSONB၊ FTS5၊ R-Tree၊ math functions၊ RIGHT/FULL JOIN၊ RETURNING၊ generated columns နှင့် STRICT tables ကို version/compile option အလိုက် သီးခြားရေးပါ။\n\nEmbedded database architecture\nSQLite သည် server process မလိုသော library/file database ဖြစ်သည်။ Application → SQLite connection → parser/VDBE → pager/page cache → B-tree/file system ဟု ခွဲခြားပါ။ Database file၊ rollback journal၊ WAL နှင့် shared-memory file ၏ lifecycle ကို ရှင်းပြပါ။ SQLite သည် PostgreSQL/Redis ကဲ့သို့ built-in client/server replication၊ clustering သို့မဟုတ် unrestricted simultaneous writers မပေးပါ။\n\nSQL/PRAGMA example\nCREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT NOT NULL);\nSELECT id, name FROM students ORDER BY id;\n\nType၊ integrity နှင့် transaction\nSQLite storage classes သည် NULL၊ INTEGER၊ REAL၊ TEXT၊ BLOB ဖြစ်ပြီး declared type၊ affinity နှင့် STRICT table သည် မတူပါ။ Date/time တွင် native storage class မရှိသဖြင့် ISO text၊ Unix integer သို့မဟုတ် Julian real ကို consistent သုံးပါ။ PRAGMA foreign_keys = ON ကို connection တိုင်း verify လုပ်ပါ။ WAL သည် reader/writer concurrency ကောင်းစေသော်လည်း writer တစ်ခုတည်း limitation မပျောက်ပါ။ SQLITE_BUSY/LOCKED ကို timeout/retry နှင့် transaction size ဖြင့် စီမံပါ။\n\nSecurity၊ recovery နှင့် performance\nParameterized query၊ file permission၊ secure database path၊ encryption at rest/SQLCipher boundary၊ migration version၊ integrity_check၊ backup/restore၊ VACUUM၊ checkpoint၊ index၊ EXPLAIN QUERY PLAN နှင့် deterministic benchmark သုံးပါ။ INSERT OR REPLACE သည် conflicting row ကို delete/reinsert လုပ်နိုင်သဖြင့် UPSERT နှင့် မတူပါ။ Monetary value ကို integer minor units သို့မဟုတ် exact decimal strategy ဖြင့် သိမ်းပါ။\n\nလေ့ကျင့်ခန်းနှင့် quiz\n1. Schema၊ foreign key၊ deterministic seed၊ CRUD query နှင့် expected result table ရေးပါ။\n2. WAL၊ busy timeout၊ transaction rollback၊ migration၊ JSON/FTS5 feature check နှင့် backup restore စမ်းသပ်ပုံရေးပါ။\n3. Python/Node/mobile integration အတွက် parameter binding၊ lifecycle၊ offline queue၊ conflict resolution နှင့် idempotency plan ပြုလုပ်ပါ။\nActual output မရှိလျှင် sample result ကို verified runtime output ဟု မဆိုပါနှင့်။\n\nAcademy limitation\nဤစာမျက်နှာသည် frontend-only learning content ဖြစ်ပြီး real SQLite file/database၊ arbitrary SQL execution၊ native mobile dependency၊ production file၊ backup restore သို့မဟုတ် migration ကို မလုပ်ပါ။\n\nအနှစ်ချုပ်\nSQLite Installation and CLI ကို SQLite version-aware၊ embedded architecture၊ safe transaction၊ portable schema နှင့် offline-first production workflow အဖြစ် တည်ဆောက်နိုင်ပါပြီ။",
+  "course_id": "b9dcfc91-d3a8-4614-86cf-1b1bca26b0ea",
+  "course_slug": "sqlite",
+  "description": "sqlite3, database files, in-memory mode, and safe local practice",
+  "duration_minutes": 55,
+  "exercises": [
+    {
+      "id": "7f49d4f7-44dc-4246-beb8-cae37dcc8e23-exercise-1",
+      "title": "SQLite Installation and CLI SQLite exercise 1",
+      "title_mm": "SQLite Installation and CLI SQLite လေ့ကျင့်ခန်း 1",
+      "instructions": "Implement exercise 1 for SQLite Installation and CLI with SQLite schema, query, PRAGMA/version note and safe cleanup.",
+      "instructions_mm": "SQLite Installation and CLI အတွက် SQLite schema၊ query၊ PRAGMA/version note နှင့် safe cleanup ပါသော လေ့ကျင့်ခန်း 1 ကို ရေးပါ။",
+      "expected_result": "A reviewable static SQLite solution with deterministic ordering and documented runtime limitations.",
+      "expected_result_mm": "Deterministic ordering၊ runtime limitation နှင့် reviewable static SQLite solution ရရမည်။"
+    },
+    {
+      "id": "7f49d4f7-44dc-4246-beb8-cae37dcc8e23-exercise-2",
+      "title": "SQLite Installation and CLI SQLite exercise 2",
+      "title_mm": "SQLite Installation and CLI SQLite လေ့ကျင့်ခန်း 2",
+      "instructions": "Implement exercise 2 for SQLite Installation and CLI with SQLite schema, query, PRAGMA/version note and safe cleanup.",
+      "instructions_mm": "SQLite Installation and CLI အတွက် SQLite schema၊ query၊ PRAGMA/version note နှင့် safe cleanup ပါသော လေ့ကျင့်ခန်း 2 ကို ရေးပါ။",
+      "expected_result": "A reviewable static SQLite solution with deterministic ordering and documented runtime limitations.",
+      "expected_result_mm": "Deterministic ordering၊ runtime limitation နှင့် reviewable static SQLite solution ရရမည်။"
+    },
+    {
+      "id": "7f49d4f7-44dc-4246-beb8-cae37dcc8e23-exercise-3",
+      "title": "SQLite Installation and CLI SQLite exercise 3",
+      "title_mm": "SQLite Installation and CLI SQLite လေ့ကျင့်ခန်း 3",
+      "instructions": "Implement exercise 3 for SQLite Installation and CLI with SQLite schema, query, PRAGMA/version note and safe cleanup.",
+      "instructions_mm": "SQLite Installation and CLI အတွက် SQLite schema၊ query၊ PRAGMA/version note နှင့် safe cleanup ပါသော လေ့ကျင့်ခန်း 3 ကို ရေးပါ။",
+      "expected_result": "A reviewable static SQLite solution with deterministic ordering and documented runtime limitations.",
+      "expected_result_mm": "Deterministic ordering၊ runtime limitation နှင့် reviewable static SQLite solution ရရမည်။"
+    }
+  ],
+  "id": "7f49d4f7-44dc-4246-beb8-cae37dcc8e23",
+  "module_id": "3b69d94d-0733-4bf8-bc90-b6ba40f45fc4",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review SQLite file boundaries, affinity, schema, joins, transactions, WAL, security, and cleanup before retrying.",
+    "id": "cc205425-af97-40b3-a25b-cf5a001dbfa1",
+    "questions": [
+      {
+        "explanation": "Isolated practice protects platform and private data.",
+        "id": "6369bbe0-8b00-41a5-807e-e265b7bf37fd",
+        "options": [
+          "A disposable file or :memory: database",
+          "Platform PostgreSQL",
+          "A copied production file"
+        ],
+        "position": 1,
+        "prompt": "SQLite practice အတွက် ဘယ် database ကိုသုံးသင့်သနည်း?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "SQLite Installation and CLI အတွက် မှန်ကန်ပြီး safe ဖြစ်သော SQLite practice က ဘာလဲ?",
+        "options_mm": [
+          "Version/compile options စစ်ပြီး foreign keys၊ parameter binding၊ transaction နှင့် backup test သုံးခြင်း",
+          "SQLite runtime အားလုံးတွင် extension/feature အားလုံးရှိသည်ဟု ယူဆခြင်း",
+          "INSERT OR REPLACE ကို ordinary UPDATE နှင့် တူသည်ဟု ယူဆခြင်း"
+        ],
+        "explanation_mm": "SQLite portability သည် runtime၊ compile option၊ connection setting နှင့် application safety ပေါ်မူတည်သည်။"
+      },
+      {
+        "explanation": "Practice must use isolated SQLite memory or disposable files.",
+        "id": "eb4e5f31-18cc-45ea-84ec-b544f76e1d7b",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: SQLite practice should use the platform PostgreSQL database.",
+        "question_type": "true_false",
+        "prompt_mm": "SQLite Installation and CLI အတွက် မှန်ကန်ပြီး safe ဖြစ်သော SQLite practice က ဘာလဲ?",
+        "options_mm": [
+          "Version/compile options စစ်ပြီး foreign keys၊ parameter binding၊ transaction နှင့် backup test သုံးခြင်း",
+          "SQLite runtime အားလုံးတွင် extension/feature အားလုံးရှိသည်ဟု ယူဆခြင်း",
+          "INSERT OR REPLACE ကို ordinary UPDATE နှင့် တူသည်ဟု ယူဆခြင်း"
+        ],
+        "explanation_mm": "SQLite feature၊ conflict behavior နှင့် platform runtime ကို သီးခြား verify လုပ်ရမည်။"
+      },
+      {
+        "explanation": "Safe database work combines query and operational controls.",
+        "id": "e17757e8-2f2f-4604-b58b-efaec9caa5aa",
+        "options": [
+          "Parameters, constraints, scoped access, and isolated execution",
+          "A filename alone",
+          "A public database URL"
+        ],
+        "position": 3,
+        "prompt": "What protects a SQLite query boundary?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "SQLite Installation and CLI အတွက် မှန်ကန်ပြီး safe ဖြစ်သော SQLite practice က ဘာလဲ?",
+        "options_mm": [
+          "Version/compile options စစ်ပြီး foreign keys၊ parameter binding၊ transaction နှင့် backup test သုံးခြင်း",
+          "SQLite runtime အားလုံးတွင် extension/feature အားလုံးရှိသည်ဟု ယူဆခြင်း",
+          "INSERT OR REPLACE ကို ordinary UPDATE နှင့် တူသည်ဟု ယူဆခြင်း"
+        ],
+        "explanation_mm": "SQLite feature၊ conflict behavior နှင့် platform runtime ကို သီးခြား verify လုပ်ရမည်။"
+      },
+      {
+        "explanation": "SQLite systems need reproducible, secure, correct, and recoverable evidence.",
+        "id": "8a56f8d0-f492-402b-90bb-eee382d4fe40",
+        "options": [
+          "Schema/pragma checks, tests, integrity, backup/restore, secure files, and recovery evidence",
+          "Only a copied query",
+          "A database file committed with secrets"
+        ],
+        "position": 4,
+        "prompt": "Which evidence supports a professional SQLite workflow?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "SQLite Installation and CLI အတွက် မှန်ကန်ပြီး safe ဖြစ်သော SQLite practice က ဘာလဲ?",
+        "options_mm": [
+          "Version/compile options စစ်ပြီး foreign keys၊ parameter binding၊ transaction နှင့် backup test သုံးခြင်း",
+          "SQLite runtime အားလုံးတွင် extension/feature အားလုံးရှိသည်ဟု ယူဆခြင်း",
+          "INSERT OR REPLACE ကို ordinary UPDATE နှင့် တူသည်ဟု ယူဆခြင်း"
+        ],
+        "explanation_mm": "SQLite feature၊ conflict behavior နှင့် platform runtime ကို သီးခြား verify လုပ်ရမည်။"
+      }
+    ],
+    "title": "SQLite Installation and CLI knowledge check",
+    "title_mm": "SQLite Installation and CLI knowledge check — မြန်မာမေးခွန်း",
+    "explanation_mm": "SQLite storage/type affinity၊ foreign keys၊ transactions၊ WAL၊ version/compile options နှင့် security ကို အတူတကွ စဉ်းစားပါ။"
+  },
+  "slug": "01-sqlite-installation-and-cli",
+  "syntax_reference_ids": [
+    "syntax-sqlite-1",
+    "syntax-sqlite-2",
+    "syntax-sqlite-3",
+    "syntax-sqlite-4",
+    "syntax-sqlite-5"
+  ],
+  "title": "SQLite Installation and CLI",
+  "translation": {
+    "english_available": true,
+    "english_length": 4019,
+    "myanmar_available": true,
+    "myanmar_length": 2981,
+    "myanmar_complete": true,
+    "translation_method": "authored-burmese-sqlite-explanation"
+  },
+  "title_mm": "SQLite Installation and CLI — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "SQLite embedded database engineering ကို SQLite Installation and CLI အဖြစ် SQLite 3.x version-aware workflow ဖြင့် ရှင်းပြထားသည်။",
+  "sqlite_version": "SQLite 3.55.0 documentation snapshot; runtime version and compile options must be inspected per environment",
+  "platform_notes_mm": "SQLite CLI၊ Python၊ Node.js၊ Android၊ iOS၊ Flutter နှင့် Expo runtime များ၏ SQLite build/extension ကွာခြားမှုကို သီးခြား verify လုပ်ရမည်။",
+  "feature_compatibility_mm": "JSON/JSONB၊ FTS5၊ R-Tree၊ math functions၊ RIGHT/FULL JOIN၊ RETURNING၊ generated columns၊ STRICT နှင့် WAL ကို version/compile option အလိုက် label လုပ်ရမည်။",
+  "sample_schema_mm": "Related lessons တွင် consistent synthetic students/orders/products/events schema နှင့် deterministic seed rows သုံးပါ။",
+  "official_references": [
+    "https://www.sqlite.org/docs.html",
+    "https://www.sqlite.org/lang.html",
+    "https://www.sqlite.org/changes.html",
+    "https://www.sqlite.org/version3.html",
+    "https://www.sqlite.org/cli.html",
+    "https://www.sqlite.org/pragma.html",
+    "https://www.sqlite.org/wal.html",
+    "https://www.sqlite.org/fts5.html",
+    "https://www.sqlite.org/json1.html",
+    "https://www.sqlite.org/stricttables.html",
+    "https://www.sqlite.org/lang_returning.html",
+    "https://docs.python.org/3/library/sqlite3.html",
+    "https://developer.android.com/training/data-storage/room",
+    "https://docs.expo.dev/versions/latest/sdk/sqlite/"
+  ],
+  "prerequisites_mm": "SQL၊ command line၊ file system နှင့် programming အခြေခံများကို သိထားပါ။"
+}

@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { metadataForFamily } from "./reference-metadata.mjs";
 
-const root = fileURLToPath(new URL("../../apps/platform/content/courses/", import.meta.url));
+const root = fileURLToPath(new URL("../../frontend/content/courses/", import.meta.url));
 const catalog = JSON.parse(fs.readFileSync(path.join(root, "index.json"), "utf8"));
 const familyBySlug = { html: "html", css: "css", bootstrap: "css", "tailwind-css": "css", javascript: "javascript", typescript: "typescript", python: "python", java: "java", "advanced-java": "java", c: "c", "c-programming": "c", "cpp-programming": "cpp", csharp: "csharp", go: "go", rust: "rust", dart: "dart", kotlin: "kotlin", php: "php", sql: "sql", mysql: "sql", postgresql: "sql", sqlite: "sql", mongodb: "mongodb", redis: "redis", linux: "shell", git: "git", github: "git", docker: "devops", "ci-cd": "devops", aws: "cloud", "microsoft-azure": "cloud", algorithms: "algorithms", "data-analysis": "data", "machine-learning": "data", "python-for-ai": "data", "data-structures": "algorithms", "operating-systems": "systems", react: "framework", "react-native": "framework", "next-js": "framework", "spring-boot": "framework", flutter: "framework", django: "framework", fastapi: "framework", "express-js": "framework", jquery: "javascript", "cybersecurity-fundamentals": "security", "owasp-top-10": "security", "secure-coding": "security", "web-security": "security" };
 const words = value => String(value ?? "").toLowerCase().split(/[^a-z0-9+#.-]+/).filter(word => word.length > 1);

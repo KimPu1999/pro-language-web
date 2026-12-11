@@ -1,0 +1,181 @@
+{
+  "code_examples": [
+    {
+      "code": "type Props = { label: string };\n\nexport function Action({ label }: Props) {\n  return <button type=\"button\" aria-label={label}>{label}</button>;\n}",
+      "description": "Safe React example with local placeholders; the Academy does not evaluate arbitrary JSX/TSX.",
+      "filename": "App.tsx",
+      "id": "11885039-1834-4e51-8066-0dfc50fe77f6",
+      "language": "tsx",
+      "lesson_id": "a6567a12-e25e-4532-983f-f89e79330055",
+      "position": 1,
+      "title": "Context API & useContext: Concepts and boundaries — tsx example"
+    },
+    {
+      "code": "Verify component state, accessibility, API authorization, privacy, performance, and rollback evidence.",
+      "description": "Safe React example with local placeholders; the Academy does not evaluate arbitrary JSX/TSX.",
+      "filename": "verification.txt",
+      "id": "c1e40e56-2a31-484c-927a-f1b08ccd9f5c",
+      "language": "text",
+      "lesson_id": "a6567a12-e25e-4532-983f-f89e79330055",
+      "position": 2,
+      "title": "Context API & useContext: Concepts and boundaries — text example"
+    }
+  ],
+  "content_en": "# Context API & useContext: Concepts and boundaries\n\n## Introduction\nThis lesson develops the component, browser, data, and server concepts behind context api & usecontext in a production-minded React workflow.\n\n## Learning objectives\n- Explain the component, browser, state, data, or server boundary involved.\n- Build a typed, accessible, responsive example with explicit assumptions.\n- Verify behavior, privacy, performance, and release evidence.\n\n## Prerequisites\nComplete Module 1 and earlier React lessons. Use a disposable Vite project, pinned dependencies, and approved test data.\n\n## Detailed theory\nThe component, browser, data, and server concepts behind is reliable only when component contracts, state transitions, API schemas, accessibility, browser behavior, privacy, and deployment ownership are explicit. A frontend route guard or hidden button does not provide authorization. Keep secrets outside browser bundles and validate untrusted responses.\n\n## React example\n```tsx\nconst response = await fetch(`${API_URL}/courses/${slug}`, {\n  credentials: 'include',\n});\nif (!response.ok) throw new Error('Request failed');\n```\n\n## Step-by-step workflow\n1. Define typed props, component state, route parameters, and the backend contract.\n2. Build semantic, keyboard-friendly UI with stable keys and explicit loading/error/empty states.\n3. Validate API responses and enforce authentication and object authorization on the server.\n4. Test responsive layout, keyboard navigation, screen readers, network failures, and browser differences.\n5. Measure rendering, bundle size, network, and interaction performance before optimizing.\n6. Check dependency, build, secret, deployment, monitoring, and rollback evidence before release.\n\n## Expected result\nThe example should produce an inspectable component, state, route, API, test, or build result. Verify labels, types, response handling, security boundaries, and assumptions locally.\n\n## Common mistakes\n- Mutating props or state, unstable list keys, unnecessary effects, or missing dependency handling.\n- Assuming a browser preview proves every environment or accessibility behavior.\n- Exposing API keys, private data, or authorization decisions in client code.\n- Shipping without loading, error, empty, keyboard, mobile, and rollback states.\n\n## Testing, security, and deployment\nUse typechecking, linting, component and end-to-end tests, semantic HTML, CSP and dependency review, HTTPS, redacted logs, server authorization, performance budgets, CI build checks, monitoring, staged rollout, and documented rollback triggers.\n\n## Practical exercise\nDesign an isolated context api & usecontext feature with a component contract, accessibility checklist, API authorization boundary, test matrix, privacy control, performance budget, and rollback plan.\n\n## Mini project\nBuild an accessible React feature with typed components, routing, authenticated API loading, explicit data states, tests, performance evidence, and a production deployment checklist.\n\n## Summary\nYou can now apply the component, browser, data, and server concepts behind context api & usecontext with explicit component, browser, backend, security, and release boundaries.\n",
+  "content_file": "lessons/16-context-api-usecontext-concepts-and-boundaries.json",
+  "content_mm": "Context API & useContext: Concepts and boundaries ကို React component၊ JSX/TSX၊ props၊ state နှင့် rendering behavior အဖြစ် လေ့လာပါမည်။\n\nReact version နှင့် toolchain\nReact 19.3 ကို current stable authoring baseline အဖြစ် သတ်မှတ်ထားပြီး standalone project များတွင် Vite ကို အဓိကအသုံးပြုပါမည်။ Create React App သည် recommended setup မဟုတ်တော့ပါ။ React DOM၊ React Router၊ TanStack Query၊ TypeScript၊ testing library နှင့် CSS/tooling version များကို project lockfile နှင့် official documentation ဖြင့် verify လုပ်ရမည်။ React Server Components၊ Server Functions နှင့် framework-specific APIs များသည် ordinary Vite client-only feature မဟုတ်ပါ။\n\nအခြေခံအယူအဆ\nReact သည် component tree ကို declarative UI အဖြစ်ဖော်ပြသည်။ Props သည် parent မှ child သို့ read-only input၊ local state သည် component interaction state၊ URL state သည် route/query state၊ server state သည် remote cache နှင့် persistent state သည် browser storage ဖြစ်သည်။ JSX/TSX၊ JavaScript/TypeScript identifier၊ HTML attribute၊ package name၊ function name နှင့် command များကို valid syntax အဖြစ် မဘာသာပြန်ပါနှင့်။\n\nCode example\nconst response = await fetch('/api/items');\nif (!response.ok) throw new Error('Request failed');\n\nHooks နှင့် rendering\nHooks များကို component သို့မဟုတ် custom Hook ၏ top level တွင်သာခေါ်ပါ။ useEffect သည် external system synchronization လိုမှ အသုံးပြုပါ၊ derived calculation သို့မဟုတ် click handler အစား မသုံးပါနှင့်။ Dependency array၊ cleanup၊ stale closure၊ Strict Mode၊ batching၊ state preservation၊ reconciliation နှင့် component identity ကို အတူစဉ်းစားပါ။ useMemo/useCallback/React.memo သည် measured render problem ရှိမှ အသုံးပြုပါ။\n\nData၊ security နှင့် accessibility\nAPI data တွင် loading၊ success၊ empty၊ offline၊ timeout နှင့် error state ထည့်ပါ။ Frontend protected route သည် backend authorization မဟုတ်ပါ။ Token/secret ကို public client bundle သို့မဟုတ် public environment variable ထဲ မထားပါနှင့်။ Input validation၊ output encoding၊ safe DOM APIs၊ HTTPS၊ CSRF/CORS understanding၊ CSP၊ dependency audit နှင့် server-side permission သုံးပါ။ Semantic HTML၊ keyboard navigation၊ focus management၊ labels၊ error messages၊ contrast နှင့် screen-reader behavior ကို စစ်ပါ။\n\nPerformance နှင့် testing\nStable keys၊ list virtualization၊ code splitting၊ lazy loading၊ Suspense၊ bundle analysis၊ React Profiler နှင့် Core Web Vitals ကို evidence ဖြင့် စစ်ပါ။ Benchmark/latency ကို run မထားလျှင် fabricated number မရေးပါနှင့်။ Unit၊ component၊ integration နှင့် E2E tests တွင် user-visible behavior၊ network mock၊ error path နှင့် accessibility case ထည့်ပါ။\n\nလေ့ကျင့်ခန်းနှင့် quiz\n1. Typed component တစ်ခုရေးပြီး props၊ state၊ accessible event နှင့် explicit loading/error/empty UI ထည့်ပါ။\n2. Server state၊ client state၊ URL state နှင့် persistent state ကို ခွဲခြားပြီး architecture note ရေးပါ။\n3. Security၊ keyboard accessibility၊ performance measurement နှင့် test evidence ပါသော review checklist ပြုလုပ်ပါ။\nQuiz ဖြေရာတွင် stable React API၊ experimental/version-specific API နှင့် framework-only server feature ကို မရောထွေးပါနှင့်။\n\nAcademy limitation\nဤစာမျက်နှာသည် frontend-only learning content ဖြစ်ပြီး arbitrary JSX/TSX ကို privileged context တွင် မ run ပါ၊ real credentials/API keys မသုံးပါ၊ internal API/cookie မဖော်ထုတ်ပါ။ Example output သည် authored/static expectation ဖြစ်ပြီး actual browser/network result ဆိုသည်မဟုတ်ပါ။\n\nအနှစ်ချုပ်\nContext API & useContext: Concepts and boundaries ကို React 19.3၊ typed component architecture၊ accessible UI၊ secure API boundary၊ tested behavior နှင့် production-aware frontend workflow အဖြစ် တည်ဆောက်နိုင်ပါပြီ။",
+  "course_id": "55eb6c6b-c09b-4179-8fd1-8bdfeebebb63",
+  "course_slug": "react",
+  "description": "the component, browser, data, and server concepts behind context api & usecontext",
+  "duration_minutes": 50,
+  "exercises": [
+    {
+      "id": "a6567a12-e25e-4532-983f-f89e79330055-exercise-1",
+      "title": "Context API & useContext: Concepts and boundaries React exercise 1",
+      "title_mm": "Context API & useContext: Concepts and boundaries React လေ့ကျင့်ခန်း 1",
+      "instructions": "Implement exercise 1 for Context API & useContext: Concepts and boundaries with typed UI, explicit states, tests, and documented browser assumptions.",
+      "instructions_mm": "Context API & useContext: Concepts and boundaries အတွက် typed UI၊ loading/error/empty state၊ accessibility၊ security နှင့် browser assumptions ပါသော လေ့ကျင့်ခန်း 1 ကို ရေးပါ။",
+      "expected_result": "A reviewable React implementation with documented expected browser behavior; network/runtime results are verified separately.",
+      "expected_result_mm": "Review လုပ်နိုင်သော React implementation၊ expected browser behavior နှင့် verification limitation ရရမည်။ Network/runtime result ကို သီးခြားမှတ်တမ်းတင်ရမည်။"
+    },
+    {
+      "id": "a6567a12-e25e-4532-983f-f89e79330055-exercise-2",
+      "title": "Context API & useContext: Concepts and boundaries React exercise 2",
+      "title_mm": "Context API & useContext: Concepts and boundaries React လေ့ကျင့်ခန်း 2",
+      "instructions": "Implement exercise 2 for Context API & useContext: Concepts and boundaries with typed UI, explicit states, tests, and documented browser assumptions.",
+      "instructions_mm": "Context API & useContext: Concepts and boundaries အတွက် typed UI၊ loading/error/empty state၊ accessibility၊ security နှင့် browser assumptions ပါသော လေ့ကျင့်ခန်း 2 ကို ရေးပါ။",
+      "expected_result": "A reviewable React implementation with documented expected browser behavior; network/runtime results are verified separately.",
+      "expected_result_mm": "Review လုပ်နိုင်သော React implementation၊ expected browser behavior နှင့် verification limitation ရရမည်။ Network/runtime result ကို သီးခြားမှတ်တမ်းတင်ရမည်။"
+    },
+    {
+      "id": "a6567a12-e25e-4532-983f-f89e79330055-exercise-3",
+      "title": "Context API & useContext: Concepts and boundaries React exercise 3",
+      "title_mm": "Context API & useContext: Concepts and boundaries React လေ့ကျင့်ခန်း 3",
+      "instructions": "Implement exercise 3 for Context API & useContext: Concepts and boundaries with typed UI, explicit states, tests, and documented browser assumptions.",
+      "instructions_mm": "Context API & useContext: Concepts and boundaries အတွက် typed UI၊ loading/error/empty state၊ accessibility၊ security နှင့် browser assumptions ပါသော လေ့ကျင့်ခန်း 3 ကို ရေးပါ။",
+      "expected_result": "A reviewable React implementation with documented expected browser behavior; network/runtime results are verified separately.",
+      "expected_result_mm": "Review လုပ်နိုင်သော React implementation၊ expected browser behavior နှင့် verification limitation ရရမည်။ Network/runtime result ကို သီးခြားမှတ်တမ်းတင်ရမည်။"
+    }
+  ],
+  "id": "a6567a12-e25e-4532-983f-f89e79330055",
+  "module_id": "e3fcde69-d178-4a72-bd48-906d5d3ba17b",
+  "order_index": 1,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Review component contracts, state, accessibility, authorization, testing, performance, and deployment safety.",
+    "id": "bbbb8c82-f6fd-486f-9f86-32e658e5bece",
+    "questions": [
+      {
+        "explanation": "Professional frontend work makes UI, backend, security, and release boundaries visible.",
+        "id": "e773348b-a9ce-40d5-8f11-42a7b21c5955",
+        "options": [
+          "Component contract, data state, accessibility, authorization, owner, and rollback",
+          "Only a screenshot",
+          "A private key in browser code"
+        ],
+        "position": 1,
+        "prompt": "What should be explicit before shipping context api & usecontext?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Context API & useContext: Concepts and boundaries အတွက် မှန်ကန်သော React engineering practice က ဘာလဲ?",
+        "options_mm": [
+          "Typed component၊ explicit UI states၊ accessible markup နှင့် server authorization boundary သုံးခြင်း",
+          "Secret ကို client bundle ထဲထည့်ပြီး screenshot တစ်ခုတည်းကို ယုံခြင်း",
+          "useEffect ကို calculation အားလုံးအတွက် မစဉ်းစားဘဲ သုံးခြင်း"
+        ],
+        "explanation_mm": "Component contract၊ user-visible states၊ accessibility နှင့် security boundary ကို ပေါင်းစပ်စစ်ဆေးရမည်။"
+      },
+      {
+        "explanation": "Authorization must be enforced by the server for the authenticated user and resource.",
+        "id": "2675c529-c777-4658-881d-ccfb6a0eea8b",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: a hidden button or client route guard proves that a protected action is authorized.",
+        "question_type": "true_false",
+        "prompt_mm": "Context API & useContext: Concepts and boundaries အတွက် မှန်ကန်သော React engineering practice က ဘာလဲ?",
+        "options_mm": [
+          "Typed component၊ explicit UI states၊ accessible markup နှင့် server authorization boundary သုံးခြင်း",
+          "Secret ကို client bundle ထဲထည့်ပြီး screenshot တစ်ခုတည်းကို ယုံခြင်း",
+          "useEffect ကို calculation အားလုံးအတွက် မစဉ်းစားဘဲ သုံးခြင်း"
+        ],
+        "explanation_mm": "Frontend/static preview သည် authorization၊ security သို့မဟုတ် production evidence ကို အစားမထိုးနိုင်ပါ။"
+      },
+      {
+        "explanation": "Reproducible releases need explicit dependencies, configuration, and evidence.",
+        "id": "fbc20b93-ddcc-48fd-a628-0b261daa6d39",
+        "options": [
+          "Pinned dependencies, typecheck, tests, lockfile, and versioned builds",
+          "Manual unrecorded edits in production",
+          "Committing API secrets"
+        ],
+        "position": 3,
+        "prompt": "Which practice improves frontend release reproducibility?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Context API & useContext: Concepts and boundaries အတွက် မှန်ကန်သော React engineering practice က ဘာလဲ?",
+        "options_mm": [
+          "Typed component၊ explicit UI states၊ accessible markup နှင့် server authorization boundary သုံးခြင်း",
+          "Secret ကို client bundle ထဲထည့်ပြီး screenshot တစ်ခုတည်းကို ယုံခြင်း",
+          "useEffect ကို calculation အားလုံးအတွက် မစဉ်းစားဘဲ သုံးခြင်း"
+        ],
+        "explanation_mm": "Frontend/static preview သည် authorization၊ security သို့မဟုတ် production evidence ကို အစားမထိုးနိုင်ပါ။"
+      },
+      {
+        "explanation": "The browser handles UX while the server protects data and actions.",
+        "id": "765da904-d167-4a87-8129-34ffec4c624c",
+        "options": [
+          "Response validation, loading/error states, server authorization, and safe logging",
+          "Trust every JSON field and log tokens",
+          "Use a public client key as authorization"
+        ],
+        "position": 4,
+        "prompt": "What should a React API boundary include?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Context API & useContext: Concepts and boundaries အတွက် မှန်ကန်သော React engineering practice က ဘာလဲ?",
+        "options_mm": [
+          "Typed component၊ explicit UI states၊ accessible markup နှင့် server authorization boundary သုံးခြင်း",
+          "Secret ကို client bundle ထဲထည့်ပြီး screenshot တစ်ခုတည်းကို ယုံခြင်း",
+          "useEffect ကို calculation အားလုံးအတွက် မစဉ်းစားဘဲ သုံးခြင်း"
+        ],
+        "explanation_mm": "Frontend/static preview သည် authorization၊ security သို့မဟုတ် production evidence ကို အစားမထိုးနိုင်ပါ။"
+      }
+    ],
+    "title": "Context API & useContext: Concepts and boundaries knowledge check",
+    "title_mm": "Context API & useContext: Concepts and boundaries knowledge check — မြန်မာမေးခွန်း",
+    "explanation_mm": "React API boundary၊ state ownership၊ accessibility၊ security၊ performance နှင့် testing evidence ကို အတူတကွ စဉ်းစားပါ။"
+  },
+  "slug": "16-context-api-usecontext-concepts-and-boundaries",
+  "syntax_reference_ids": [
+    "syntax-react-1",
+    "syntax-react-2",
+    "syntax-react-3",
+    "syntax-react-4",
+    "syntax-react-5"
+  ],
+  "title": "Context API & useContext: Concepts and boundaries",
+  "translation": {
+    "english_available": true,
+    "english_length": 3192,
+    "myanmar_available": true,
+    "myanmar_length": 3539,
+    "myanmar_complete": true,
+    "translation_method": "authored-burmese-react-explanation"
+  },
+  "title_mm": "Context API & useContext: Concepts and boundaries — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "React component၊ JSX/TSX၊ props၊ state နှင့် rendering behavior ကို Context API & useContext: Concepts and boundaries အဖြစ် React 19.3/Vite frontend workflow ဖြင့် ရှင်းပြထားသည်။",
+  "react_version": "React 19.3 primary; React DOM/Vite/TypeScript versions declared per project",
+  "platform_notes_mm": "Browser၊ React DOM၊ Vite နှင့် framework-specific runtime ကို ခွဲခြားစစ်ဆေးပါ။ Server Components/Server Functions သည် compatible framework/tooling လိုနိုင်သည်။",
+  "official_references": [
+    "https://react.dev/",
+    "https://react.dev/reference/react",
+    "https://react.dev/reference/react-dom",
+    "https://vite.dev/guide/",
+    "https://reactrouter.com/home",
+    "https://testing-library.com/docs/react-testing-library/",
+    "https://jestjs.io/docs/getting-started",
+    "https://tanstack.com/query/latest/docs/framework/react/overview",
+    "https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html"
+  ],
+  "prerequisites_mm": "JavaScript၊ HTML/CSS နှင့် browser DevTools အခြေခံများကို သိထားပါ။ ယခင် module ၏ component/state concept များကို ပြန်လည်လေ့လာပါ။"
+}

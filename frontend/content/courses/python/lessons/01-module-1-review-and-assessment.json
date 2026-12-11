@@ -1,0 +1,160 @@
+{
+  "code_examples": [
+    {
+      "code": "scores = [80, 92, 75]\naverage = sum(scores) / len(scores)\nprint(round(average, 2))",
+      "description": "Read-only example. Copy it to a local Python 3 environment to execute it safely.",
+      "filename": "main.py",
+      "id": "5297b6bc-225a-4410-8b44-345083cd86c8",
+      "language": "python",
+      "lesson_id": "6a4e82a0-4366-4a05-b4dd-9aea979f5898",
+      "position": 1,
+      "title": "Module 1 Review and Assessment example"
+    },
+    {
+      "code": "Verify inputs, output, error paths, tests, logs, resource limits, and cleanup.",
+      "description": "Safe Python verification checklist with synthetic data.",
+      "filename": "verification.txt",
+      "id": "05fd9c20-1447-4cf9-b0c0-dc1e18e7bee6",
+      "language": "text",
+      "lesson_id": "6a4e82a0-4366-4a05-b4dd-9aea979f5898",
+      "position": 2,
+      "title": "Module 1 Review and Assessment verification"
+    }
+  ],
+  "content_en": "Introduction\nModule 1 Review and Assessment introduces a small safe Python program through a deterministic Modern Python 3 example.\n\nLearning objectives\n- Explain a small safe Python program in your own words.\n- Write readable Python and predict its behavior.\n- Validate inputs and identify the correct failure boundary.\n\nPrerequisites\nNo Python experience is required.\n\nDetailed theory\nThis review combines names, a list, built-in functions, an expression, and deterministic output. Use clear inputs and validate data at boundaries before trusting it. Python's standard library provides strong building blocks, but production code still needs explicit validation, tests, dependency control, and secure handling of files, network data, and credentials.\n\nPython syntax\nvalues = [...]\nresult = function(values)\nprint(result)\n\nCode example\n```python\nscores = [80, 92, 75]\naverage = sum(scores) / len(scores)\nprint(round(average, 2))\n```\n\nExpected output\nRun the example locally with Python 3. The example is deterministic where it prints output; filesystem, network, and browser examples require the matching local environment and should be reviewed before execution.\n\nLine-by-line explanation\nThe imports provide only the APIs used by the example. The declarations establish input or state, the central expression performs one focused operation, and the final statement exposes a result. Read the traceback from the exception type to the source line when behavior differs.\n\nCommon mistakes\n- Mixing tabs and spaces or using a variable before assigning it.\n- Mutating shared data unexpectedly or assuming input has the correct type.\n- Catching every exception and hiding the real failure.\n- Opening files, building SQL, or calling APIs without safe boundaries.\n\nBest practices\nUse four-space indentation, type hints where helpful, context managers for resources, parameterized SQL, explicit exception handling, environment-based configuration, tests, and small functions. Never put private credentials in source code.\n\nPractice exercises\n- Easy: reproduce the example and change one input.\n- Medium: validate a bad input and return a useful error.\n- Challenge: refactor the behavior into a tested function with a type hint.\nHints: identify inputs, transformations, outputs, and failure cases first.\nGuided solution: implement the smallest valid function, test the normal path, test an invalid path, then connect it to files or services.\n\nSummary\nYou can now explain a small safe Python program, write modern Python, predict output, and choose safer boundaries for real programs.\n\nNext lesson\nContinue with the next lesson.\n\nMyanmar explanation\nModule 1 တွင် Python syntax၊ runtime၊ files နှင့် readable code အခြေခံများကို ပြန်လည်သုံးသပ်ပါ။\n",
+  "content_file": "lessons/01-module-1-review-and-assessment.json",
+  "content_mm": "Module 1 Review and Assessment ကို Python 3.14 language fundamentals and programming အဖြစ် လေ့လာပါမည်။\n\nVersion နှင့် ရည်ရွယ်ချက်\nPython 3.14 primary baseline ဖြစ်ပြီး supported Python 3.x versions ကို compatibility context အဖြစ် စစ်ပါ။ Python keyword၊ built-in name၊ package name၊ file path နှင့် source code ကို မဘာသာပြန်ပါနှင့်။ ဒီ lesson ပြီးလျှင် type၊ exception၊ test၊ security နှင့် performance ကို ရှင်းပြနိုင်ရမည်။\n\nသီအိုရီ\nSource code → interpreter/bytecode → runtime object model → standard library/external dependency → output ဟု ခွဲခြားပါ။ Virtual environment၊ dependency lock၊ input validation၊ resource cleanup နှင့် deterministic tests ကို သုံးပါ။\n\nSyntax/code example\ndef greet(name: str) -> str:\n    return f\"Hello, {name}\"\n\nprint(greet(\"Ada\"))\nParameters၊ return value၊ exceptions၊ required package/import နှင့် Python version ကို official docs ဖြင့် စစ်ပါ။ Runnable example၊ illustrative snippet နှင့် external-service example ကို သီးခြား label လုပ်ပါ။\n\nExpected output နှင့် verification\nStandalone example ကို isolated local environment ရှိမှသာ execute လုပ်ပြီး output ကို မှတ်တမ်းတင်ပါ။ Network၊ database၊ file write သို့မဟုတ် subprocess example ကို safe fixture နှင့် temp directory သုံးပါ။ Academy page သည် Python runtime သို့မဟုတ် code execution service မလိုဘဲ load ရမည်။\n\nSecurity\nSecrets ကို environment variables သို့မဟုတ် secret manager မှသာ ဖတ်ပါ။ User input ကို validate လုပ်ပြီး pickle၊ eval၊ exec၊ unsafe YAML၊ shell concatenation နှင့် path traversal ကို ရှောင်ပါ။ Password ကို plain text မသိမ်းပါနှင့်။ FastAPI တွင် authz၊ request limits၊ CORS၊ TLS၊ rate limiting နှင့် safe error response သုံးပါ။\n\nPerformance\nAlgorithm complexity၊ memory၊ iterator/generator၊ async I/O၊ thread/process trade-off၊ connection pool နှင့် measured benchmark ကို ခွဲခြားပြောပါ။ Async သည် CPU-heavy work ကို အလိုအလျောက် non-blocking မလုပ်ပါ။ Fabricated benchmark မရေးပါနှင့်။\n\nလေ့ကျင့်ခန်းနှင့် homework\n1. Valid၊ invalid၊ empty နှင့် exception input အတွက် tests ရေးပါ။\n2. Type annotation၊ error handling၊ logging နှင့် cleanup ထည့်ပါ။\n3. External dependency လိုအပ်မှု၊ expected output၊ security limitation နှင့် deployment note ရေးပါ။\nHomework အနေဖြင့် project structure၊ virtual environment၊ dependency command၊ test case နှင့် Burmese summary တင်ပြပါ။\nCommon errors များမှာ mutable default၊ missing await၊ swallowed exception၊ path encoding၊ leaked file/socket၊ unsafe deserialization၊ hard-coded secret နှင့် unbounded concurrency ဖြစ်သည်။\n\nအနှစ်ချုပ်\nModule 1 Review and Assessment ကို Python 3.14 application အဖြစ် typed၊ testable၊ secure၊ maintainable နှင့် production-aware နည်းလမ်းဖြင့် တည်ဆောက်နိုင်ပါပြီ။",
+  "course_id": "53caa9ca-7dbb-41b0-baeb-0741012cd77a",
+  "course_slug": "python",
+  "description": "This review combines names, a list, built-in functions, an expression, and deterministic output. Use clear inputs and validate data at boundaries before trusting it.",
+  "duration_minutes": 30,
+  "exercises": [
+    {
+      "id": "6a4e82a0-4366-4a05-b4dd-9aea979f5898-exercise-1",
+      "title": "Module 1 Review and Assessment Python exercise 1",
+      "title_mm": "Module 1 Review and Assessment Python လေ့ကျင့်ခန်း 1",
+      "instructions": "Implement and test exercise 1 for Module 1 Review and Assessment in an isolated virtual environment.",
+      "instructions_mm": "Isolated virtual environment ထဲတွင် Module 1 Review and Assessment လေ့ကျင့်ခန်း 1 ကို implement လုပ်ပြီး type၊ error handling၊ security နှင့် tests ရေးပါ။",
+      "expected_result": "Typed, testable behavior with no real credential or unsafe external side effect.",
+      "expected_result_mm": "Typed၊ testable behavior ဖြစ်ပြီး real credential သို့မဟုတ် unsafe external side effect မပါရပါ။"
+    },
+    {
+      "id": "6a4e82a0-4366-4a05-b4dd-9aea979f5898-exercise-2",
+      "title": "Module 1 Review and Assessment Python exercise 2",
+      "title_mm": "Module 1 Review and Assessment Python လေ့ကျင့်ခန်း 2",
+      "instructions": "Implement and test exercise 2 for Module 1 Review and Assessment in an isolated virtual environment.",
+      "instructions_mm": "Isolated virtual environment ထဲတွင် Module 1 Review and Assessment လေ့ကျင့်ခန်း 2 ကို implement လုပ်ပြီး type၊ error handling၊ security နှင့် tests ရေးပါ။",
+      "expected_result": "Typed, testable behavior with no real credential or unsafe external side effect.",
+      "expected_result_mm": "Typed၊ testable behavior ဖြစ်ပြီး real credential သို့မဟုတ် unsafe external side effect မပါရပါ။"
+    },
+    {
+      "id": "6a4e82a0-4366-4a05-b4dd-9aea979f5898-exercise-3",
+      "title": "Module 1 Review and Assessment Python exercise 3",
+      "title_mm": "Module 1 Review and Assessment Python လေ့ကျင့်ခန်း 3",
+      "instructions": "Implement and test exercise 3 for Module 1 Review and Assessment in an isolated virtual environment.",
+      "instructions_mm": "Isolated virtual environment ထဲတွင် Module 1 Review and Assessment လေ့ကျင့်ခန်း 3 ကို implement လုပ်ပြီး type၊ error handling၊ security နှင့် tests ရေးပါ။",
+      "expected_result": "Typed, testable behavior with no real credential or unsafe external side effect.",
+      "expected_result_mm": "Typed၊ testable behavior ဖြစ်ပြီး real credential သို့မဟုတ် unsafe external side effect မပါရပါ။"
+    }
+  ],
+  "id": "6a4e82a0-4366-4a05-b4dd-9aea979f5898",
+  "module_id": "20fb7c5f-1a1a-46e7-b60f-8e440dcddd12",
+  "order_index": 7,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Connect Python behavior to types, exceptions, resource lifecycle, security and tests.",
+    "id": "629e8790-31b1-43e9-8764-2e4bbb0e3713",
+    "questions": [
+      {
+        "explanation": "Clear boundaries and validation make Python programs easier to test and maintain.",
+        "id": "f110b2c1-fb01-4eda-8c84-b368a3ad1207",
+        "options": [
+          "Use explicit validation and readable Python",
+          "Catch every error silently",
+          "Put secrets in source code"
+        ],
+        "position": 1,
+        "prompt": "Which practice best supports a small safe Python program?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Module 1 Review and Assessment အတွက် မှန်ကန်ပြီး safe ဖြစ်သော Python practice က ဘာလဲ?",
+        "options_mm": [
+          "Type hints၊ validation၊ context manager နှင့် tests သုံးခြင်း",
+          "Secret ကို source code ထဲ hard-code လုပ်ခြင်း",
+          "User input ကို validate မလုပ်ဘဲ eval လုပ်ခြင်း"
+        ],
+        "explanation_mm": "Python code တွင် type၊ input၊ exception နှင့် resource cleanup ကို စစ်ရမည်။"
+      },
+      {
+        "explanation": "Indentation defines blocks in Python.",
+        "id": "63c940ae-2302-43bf-91d3-27b2c6e5a3c5",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: indentation is part of Python syntax.",
+        "question_type": "true_false",
+        "prompt_mm": "Module 1 Review and Assessment အတွက် မှန်ကန်ပြီး safe ဖြစ်သော Python practice က ဘာလဲ?",
+        "options_mm": [
+          "Type hints၊ validation၊ context manager နှင့် tests သုံးခြင်း",
+          "Secret ကို source code ထဲ hard-code လုပ်ခြင်း",
+          "User input ကို validate မလုပ်ဘဲ eval လုပ်ခြင်း"
+        ],
+        "explanation_mm": "Untrusted input နှင့် secret ကို safe boundary ဖြင့် handle လုပ်ရမည်။"
+      },
+      {
+        "explanation": "Parameterized queries keep values separate from SQL instructions.",
+        "id": "93c7973c-0e07-4dbe-91ac-c716568a381d",
+        "options": [
+          "Use parameterized queries",
+          "Build SQL with string concatenation",
+          "Trust every input"
+        ],
+        "position": 3,
+        "prompt": "Which pattern is recommended for database values?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "Module 1 Review and Assessment အတွက် မှန်ကန်ပြီး safe ဖြစ်သော Python practice က ဘာလဲ?",
+        "options_mm": [
+          "Type hints၊ validation၊ context manager နှင့် tests သုံးခြင်း",
+          "Secret ကို source code ထဲ hard-code လုပ်ခြင်း",
+          "User input ကို validate မလုပ်ဘဲ eval လုပ်ခြင်း"
+        ],
+        "explanation_mm": "Untrusted input နှင့် secret ကို safe boundary ဖြင့် handle လုပ်ရမည်။"
+      }
+    ],
+    "title": "Module 1 Review and Assessment knowledge check",
+    "explanation_mm": "Python behavior ကို types၊ exceptions၊ resource lifecycle၊ security နှင့် tests နှင့် ချိတ်ဆက်ပါ။"
+  },
+  "slug": "01-module-1-review-and-assessment",
+  "syntax_reference_ids": [
+    "syntax-python-1",
+    "syntax-python-2",
+    "syntax-python-3",
+    "syntax-python-4",
+    "syntax-python-5"
+  ],
+  "title": "Module 1 Review and Assessment",
+  "translation": {
+    "english_available": true,
+    "english_length": 2737,
+    "myanmar_available": true,
+    "myanmar_length": 2630,
+    "myanmar_complete": true,
+    "translation_method": "authored-burmese-python-technical-explanation"
+  },
+  "title_mm": "Module 1 Review and Assessment — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "Python 3.14 language fundamentals and programming နှင့် ဆက်စပ်သော Module 1 Review and Assessment ကို Python 3.14 အဖြစ် လက်တွေ့ရှင်းပြထားသည်။",
+  "python_version": "Python 3.14 primary; supported Python 3.x compatibility declared per example",
+  "prerequisites_mm": "Python၊ programming၊ command line နှင့် အရင် module ၏ အခြေခံများကို လေ့လာထားပါ။",
+  "official_references": [
+    "https://docs.python.org/3/",
+    "https://docs.python.org/3/tutorial/",
+    "https://docs.python.org/3/library/",
+    "https://docs.python.org/3/library/typing.html",
+    "https://docs.python.org/3/library/asyncio.html",
+    "https://docs.python.org/3/library/secrets.html",
+    "https://fastapi.tiangolo.com/",
+    "https://docs.pytest.org/",
+    "https://docs.docker.com/"
+  ]
+}

@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const root = path.join(repoRoot, "apps/platform/content/courses/data-analysis");
+const root = path.join(repoRoot, "frontend/content/courses/data-analysis");
 const read = file => JSON.parse(fs.readFileSync(file, "utf8"));
 const modules = read(path.join(root, "modules.json")).modules; const course = read(path.join(root, "course.json")); const examples = read(path.join(root, "examples/lesson-examples.json")).lessons; const courseExamples = read(path.join(root, "examples/course-examples.json")); const syntax = read(path.join(root, "syntax/index.json")).items;
 const errors = []; const warnings = []; const lessons = []; const hasMyanmar = value => /[က-႟]/.test(value ?? "");

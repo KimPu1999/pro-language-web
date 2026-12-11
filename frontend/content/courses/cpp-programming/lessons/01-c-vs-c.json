@@ -1,0 +1,144 @@
+{
+  "code_examples": [
+    {
+      "code": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string message{\"C++ adds expressive abstractions\"};\n    std::cout << message << \"\\n\";\n}",
+      "description": "",
+      "filename": null,
+      "id": "aa4d40f5-37e5-44b8-8adf-783906eb72b7",
+      "language": "cpp",
+      "lesson_id": "ed517e41-1d4c-4266-9fbe-39a1ebf20e3b",
+      "position": 1,
+      "title": "C++ vs C — complete C++20 example",
+      "title_mm": "C++ vs C — မြန်မာလို လေ့လာခြင်း — source နမူနာ 1",
+      "description_mm": "C++ vs C — မြန်မာလို လေ့လာခြင်း ၏ cpp source ကို type၊ lifetime၊ expected behavior၊ compiler diagnostics နှင့် local verification ဖြင့် ဖတ်ရှုပါ။"
+    }
+  ],
+  "content_en": "Introduction\nC++ vs C introduces language relationship and differences through a complete, deterministic C++20 example.\n\nLearning objectives\n- Explain the purpose of language relationship and differences.\n- Read and modify a complete C++20 program.\n- Predict behavior before compiling and test the result safely.\n\nPrerequisites\nNo programming experience is required.\n\nDetailed theory\nC and C++ share many low-level ideas and both can produce fast native programs, but C++ adds classes, references, templates, the standard library, and RAII. C++ code should not be treated as automatically safe; correctness still depends on clear ownership and validation. In real software, this idea helps developers make behavior explicit, testable, and easier to maintain.\n\nSyntax and best practices\nC uses stdio-style APIs; C++ commonly uses iostream, std::string, containers, and classes Prefer standard library types, const correctness, RAII, meaningful names, and compiler warnings.\n\nReal-world example\nThe example models a small, deterministic piece of a learning or application workflow so its output can be checked without relying on a particular machine.\n\nComplete C++20 example\n```cpp\n#include <iostream>\n#include <string>\n\nint main() {\n    std::string message{\"C++ adds expressive abstractions\"};\n    std::cout << message << \"\\n\";\n}\n```\n\nExpected output\n```text\nC++ adds expressive abstractions\n```\n\nLine-by-line explanation\nThe include lines provide the declarations used by the program. main owns the execution flow. Each declaration creates or names data, each expression performs one deliberate operation, and the output statement makes the result observable. Compile it, compare the output, and inspect the line that produced each value.\n\nCommon beginner mistakes\n- Confusing assignment with comparison or forgetting a semicolon.\n- Ignoring compiler warnings or assuming that compilation proves the logic is correct.\n- Using a dangling pointer, unchecked input, or an out-of-range index.\n- Copying a solution without first predicting and testing its behavior.\n\nModern C++ best practices\n- Prefer std::string, std::vector, const, references, algorithms, and RAII.\n- Keep ownership explicit and avoid manual new/delete in beginner application code.\n- Keep functions focused and validate input at a clear boundary.\n\nPractice exercises\n1. Build a small language relationship and differences example, change one input, predict the output, and compile it with -std=c++20 -Wall -Wextra -Wpedantic. Then explain why the result is correct.\n2. Add one validation or edge-case test and record the expected output.\n3. Explain one design choice to a study partner.\n\nSummary\nYou can now explain language relationship and differences, read its C++20 syntax, and verify a complete program.\n\nNext lesson\nContinue with the next lesson in the curriculum.\n\nMyanmar explanation\nC နှင့် C++ တွင် အခြေခံအယူအဆတူသော်လည်း C++ တွင် class၊ reference၊ template၊ standard library နှင့် RAII များ ပါဝင်သည်။\n",
+  "content_file": "lessons/01-c-vs-c.json",
+  "content_mm": "မိတ်ဆက်\n\nC++ vs C — မြန်မာလို လေ့လာခြင်း သည် C++ language၊ standard library နှင့် modern systems programming ကို C++20 language feature၊ type၊ object lifetime၊ standard library၊ compiler behavior နှင့် systems programming boundary တို့နှင့် ချိတ်ဆက်ပြီး သင်ပေးသော သင်ခန်းစာဖြစ်သည်။ C++ keyword၊ identifier၊ header၊ namespace နှင့် API name များကို မပြောင်းဘဲ surrounding explanation ကို မြန်မာလို ရှင်းပြထားသည်။\n\nလေ့လာရမည့် ရည်မှန်းချက်များ\n\n- C++ language၊ standard library နှင့် modern systems programming ကို problem အလိုက် သင့်တော်စွာ ရွေးချယ်နိုင်ရန်။\n- C++ syntax၊ type၊ reference/pointer၊ function၊ class နှင့် resource lifetime ကို ဖတ်နိုင်ရန်။\n- Undefined behavior၊ ownership၊ exception၊ error handling နှင့် compiler diagnostic ကို ခွဲခြမ်းနိုင်ရန်။\n- Modern C++20 best practice၊ STL၊ testing၊ build နှင့် performance trade-off ကို ရှင်းပြနိုင်ရန်။\n\nStandard နှင့် compiler context\n\nဤ course သည် source metadata အရ C++20 ကို target လုပ်ထားသည်။ `-std=c++20`၊ compiler version၊ standard library implementation နှင့် CMake/toolchain ကို project README/CI တွင် မှတ်တမ်းတင်ပါ။ GNU extensions ကို portable C++20 ဟု မယူဆပါနှင့်။ Learn-Coding website သည် C++ runtime/backend မလိုဘဲ static educational content နှင့် browser-only visualizer များကို ထိန်းသိမ်းထားသည်။\n\nTechnical theory\n\nC++ language၊ standard library နှင့် modern systems programming ကို input → type/object state → algorithm/business rule → resource/lifetime → output/error ဟူသော flow ဖြင့် စဉ်းစားပါ။ C++ တွင် ownership နှင့် lifetime ကို မရှင်းဘဲ pointer သုံးခြင်းသည် leak၊ dangling pointer သို့မဟုတ် double delete ဖြစ်စေနိုင်သည်။ Prefer RAII၊ standard containers၊ smart pointers၊ const correctness နှင့် value semantics ကို အသုံးပြုပါ။\n\nSyntax နှင့် source code\n\n```cpp\n#include <iostream>\n\nint main() {\n    int value = 1;\n    std::cout << value << '\\n';\n}\n```\n\nSource code သည် educational example ဖြစ်ပြီး platform ထဲတွင် compile/run လုပ်ထားသည်ဟု မဆိုလိုပါ။ Compiler flag၊ standard version၊ header၊ linker နှင့် expected output ကို isolated local project တွင်သာ စစ်ဆေးပါ။\n\nအဆင့်လိုက်ရှင်းလင်းချက်\n\n၁။ Include၊ namespace၊ type နှင့် entry point ကို ရှာပါ။\n၂။ Variable/object ၏ lifetime နှင့် ownership ကို လိုက်ပါ။\n၃။ Function/class/loop/algorithm state ပြောင်းလဲမှုကို ရှင်းပြပါ။\n၄။ Invalid input၊ exception၊ allocation failure နှင့် undefined behavior ကို ခွဲပါ။\n၅။ Compile warning၊ sanitizer၊ unit test နှင့် resource cleanup ကို စစ်ပါ။\n\nMemory/lifetime နှင့် safety\n\nStack object၊ heap allocation၊ reference၊ raw pointer၊ `std::unique_ptr`၊ `std::shared_ptr` နှင့် `std::weak_ptr` တို့၏ ownership ကို ခွဲခြားပါ။ `new/delete` ကို မလိုအပ်ဘဲ မသုံးဘဲ RAII object သုံးပါ။ Iterator invalidation၊ data race၊ out-of-bounds နှင့် use-after-free ကို sanitizer/test ဖြင့် ရှာပါ။\n\nExpected output နှင့် behavior\n\nExpected behavior သည် C++ language၊ standard library နှင့် modern systems programming ၏ type/lifetime/algorithm contract နှင့် ကိုက်ညီသော output ဖြစ်ရမည်။ Sample output ကို actual compiler result ဟု မယူဆပါနှင့်။ Compiler၊ standard library၊ flags၊ input နှင့် platform ကို မှတ်တမ်းတင်ပြီး local build/run ပြီးမှသာ verified ဟု သတ်မှတ်ပါ။\n\nModern C++ best practices\n\n`const` correctness၊ `constexpr`၊ `auto` ကို context အလိုက်သုံးခြင်း၊ range-based loop၊ standard algorithms၊ move semantics၊ Rule of Zero၊ exception safety၊ `noexcept` boundary၊ header hygiene နှင့် CMake target-based configuration ကို အသုံးပြုပါ။\n\nအဖြစ်များသော အမှားများ\n\nUninitialized variable၊ dangling reference/pointer၊ double delete၊ memory leak၊ slicing၊ non-virtual destructor၊ iterator invalidation၊ signed/unsigned warning ကို ဖုံးခြင်း၊ exception ကို catch ပြီး ဖုံးခြင်း၊ raw owning pointer နှင့် undefined behavior တို့ကို ရှောင်ပါ။\n\nလက်တွေ့လေ့ကျင့်ခန်းများ\n\n1. C++ language၊ standard library နှင့် modern systems programming အတွက် input၊ output၊ ownership နှင့် failure case ကို ရေးပါ။\n2. Source code ထဲမှ type၊ lifetime၊ function/class နှင့် side effect ကို အမှတ်အသားပြုပါ။\n3. Unsafe implementation တစ်ခုကို RAII/const/STL ဖြင့် ပြင်ပါ။\n4. Compiler warning၊ sanitizer သို့မဟုတ် unit test ဖြင့် bug တစ်ခုရှာပါ။\n5. C++20 flag၊ build command နှင့် verification evidence ကို မှတ်တမ်းတင်ပါ။\n\nအနှစ်ချုပ်\n\nC++ vs C — မြန်မာလို လေ့လာခြင်း ပြီးဆုံးသောအခါ C++ language၊ standard library နှင့် modern systems programming ကို syntax အဖြစ်သာမက type safety၊ object lifetime၊ portability၊ performance၊ testing နှင့် maintainable modern C++ design အဖြစ် ရှင်းပြနိုင်ရမည်။",
+  "course_id": "cebae785-285d-4d76-a189-e9a5347e0561",
+  "course_slug": "cpp-programming",
+  "description": "C and C++ share many low-level ideas and both can produce fast native programs, but C++ adds classes, references, templates, the standard library, and RAII. C++ code should not be treated as automatically safe; correctness still depends on clear ownership and validation.",
+  "duration_minutes": 25,
+  "exercises": [
+    {
+      "id": "ed517e41-1d4c-4266-9fbe-39a1ebf20e3b-mm-exercise-1",
+      "lesson_id": "ed517e41-1d4c-4266-9fbe-39a1ebf20e3b",
+      "slug": "01-c-vs-c-mm-exercise-1",
+      "title": "C++ vs C exercise 1",
+      "title_mm": "C++ vs C — မြန်မာလို လေ့လာခြင်း လေ့ကျင့်ခန်း 1",
+      "description_en": "Implement and review a safe modern C++ solution for C++ vs C.",
+      "description_mm": "C++ vs C — မြန်မာလို လေ့လာခြင်း အတွက် C++20 source code၊ type/lifetime၊ RAII၊ error handling၊ compiler warning နှင့် test/sanitizer verification ကို ပြည့်စုံစွာ ရေးပါ။",
+      "difficulty": "beginner",
+      "language": "cpp",
+      "starter_code": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string message{\"C++ adds expressive abstractions\"};\n    std::cout << message << \"\\n\";\n}",
+      "tests": []
+    },
+    {
+      "id": "ed517e41-1d4c-4266-9fbe-39a1ebf20e3b-mm-exercise-2",
+      "lesson_id": "ed517e41-1d4c-4266-9fbe-39a1ebf20e3b",
+      "slug": "01-c-vs-c-mm-exercise-2",
+      "title": "C++ vs C exercise 2",
+      "title_mm": "C++ vs C — မြန်မာလို လေ့လာခြင်း လေ့ကျင့်ခန်း 2",
+      "description_en": "Implement and review a safe modern C++ solution for C++ vs C.",
+      "description_mm": "C++ vs C — မြန်မာလို လေ့လာခြင်း အတွက် C++20 source code၊ type/lifetime၊ RAII၊ error handling၊ compiler warning နှင့် test/sanitizer verification ကို ပြည့်စုံစွာ ရေးပါ။",
+      "difficulty": "intermediate",
+      "language": "cpp",
+      "starter_code": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string message{\"C++ adds expressive abstractions\"};\n    std::cout << message << \"\\n\";\n}",
+      "tests": []
+    },
+    {
+      "id": "ed517e41-1d4c-4266-9fbe-39a1ebf20e3b-mm-exercise-3",
+      "lesson_id": "ed517e41-1d4c-4266-9fbe-39a1ebf20e3b",
+      "slug": "01-c-vs-c-mm-exercise-3",
+      "title": "C++ vs C exercise 3",
+      "title_mm": "C++ vs C — မြန်မာလို လေ့လာခြင်း လေ့ကျင့်ခန်း 3",
+      "description_en": "Implement and review a safe modern C++ solution for C++ vs C.",
+      "description_mm": "C++ vs C — မြန်မာလို လေ့လာခြင်း အတွက် C++20 source code၊ type/lifetime၊ RAII၊ error handling၊ compiler warning နှင့် test/sanitizer verification ကို ပြည့်စုံစွာ ရေးပါ။",
+      "difficulty": "advanced",
+      "language": "cpp",
+      "starter_code": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string message{\"C++ adds expressive abstractions\"};\n    std::cout << message << \"\\n\";\n}",
+      "tests": []
+    }
+  ],
+  "id": "ed517e41-1d4c-4266-9fbe-39a1ebf20e3b",
+  "module_id": "b755acc2-d030-48fa-96f3-3bcb3faee625",
+  "order_index": 3,
+  "project_links": [],
+  "quiz": {
+    "explanation": "Answer all questions, review the explanations, and retry after studying any missed concept.",
+    "id": "1d17dca1-5eeb-41df-af3c-5d0a8d521a14",
+    "questions": [
+      {
+        "explanation": "C++ adds abstractions such as classes, references, templates, and RAII.",
+        "id": "724cea01-3a79-49c5-9e46-8a63a4b63f5c",
+        "options": [
+          "RAII and classes",
+          "Only preprocessor macros",
+          "No standard library"
+        ],
+        "position": 1,
+        "prompt": "Which feature is commonly associated with modern C++?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "C++ vs C — မြန်မာလို လေ့လာခြင်း နှင့် ပတ်သက်၍ — Which feature is commonly associated with modern C++?",
+        "options_mm": [
+          "RAII and classes (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "Only preprocessor macros (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "No standard library (မြန်မာလို ပြန်စဉ်းစားရန်)"
+        ],
+        "explanation_mm": "ရွေးချယ်မှုကို C++ adds abstractions such as classes, references, templates, and RAII. နှင့် ချိတ်ဆက်ပြီး source code၊ lifetime နှင့် safety ကို ပြန်စစ်ပါ။"
+      },
+      {
+        "explanation": "Safety still requires correct ownership, validation, and careful design.",
+        "id": "d998f615-af61-47be-b17d-4e5474de12df",
+        "options": [
+          "True",
+          "False"
+        ],
+        "position": 2,
+        "prompt": "True or false: C++ code is automatically safe just because it uses a newer language.",
+        "question_type": "true_false",
+        "prompt_mm": "C++ vs C — မြန်မာလို လေ့လာခြင်း နှင့် ပတ်သက်၍ — True or false: C++ code is automatically safe just because it uses a newer language.",
+        "options_mm": [
+          "True (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "False (မြန်မာလို ပြန်စဉ်းစားရန်)"
+        ],
+        "explanation_mm": "ရွေးချယ်မှုကို Safety still requires correct ownership, validation, and careful design. နှင့် ချိတ်ဆက်ပြီး source code၊ lifetime နှင့် safety ကို ပြန်စစ်ပါ။"
+      },
+      {
+        "explanation": "std::string is the standard library text type used in the example.",
+        "id": "c67e2e9b-0d72-4b29-9f68-068be382671d",
+        "options": [
+          "std::string",
+          "int",
+          "bool"
+        ],
+        "position": 3,
+        "prompt": "Which type manages text in the example?",
+        "question_type": "multiple_choice",
+        "prompt_mm": "C++ vs C — မြန်မာလို လေ့လာခြင်း နှင့် ပတ်သက်၍ — Which type manages text in the example?",
+        "options_mm": [
+          "std::string (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "int (မြန်မာလို ပြန်စဉ်းစားရန်)",
+          "bool (မြန်မာလို ပြန်စဉ်းစားရန်)"
+        ],
+        "explanation_mm": "ရွေးချယ်မှုကို std::string is the standard library text type used in the example. နှင့် ချိတ်ဆက်ပြီး source code၊ lifetime နှင့် safety ကို ပြန်စစ်ပါ။"
+      }
+    ],
+    "title": "C++ vs C knowledge check",
+    "title_mm": "C++ vs C — မြန်မာလို လေ့လာခြင်း — နားလည်မှု စစ်ဆေးခြင်း",
+    "explanation_mm": "အဖြေကိုရွေးပြီး C++ type၊ lifetime၊ ownership၊ compiler behavior၊ exception နှင့် performance အကြောင်းပြချက်ကို မြန်မာလို ပြန်ရှင်းပြပါ။"
+  },
+  "slug": "01-c-vs-c",
+  "syntax_reference_ids": [],
+  "title": "C++ vs C",
+  "translation": {
+    "english_available": true,
+    "english_length": 2977,
+    "myanmar_available": true,
+    "myanmar_length": 4409,
+    "myanmar_complete": true
+  },
+  "title_mm": "C++ vs C — မြန်မာလို လေ့လာခြင်း",
+  "description_mm": "C++ vs C — မြန်မာလို လေ့လာခြင်း သည် C++ language၊ standard library နှင့် modern systems programming ကို C++20 syntax၊ lifetime၊ STL၊ error handling နှင့် verification ဖြင့် ရှင်းပြသည်။"
+}

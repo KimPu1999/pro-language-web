@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = fileURLToPath(new URL("../../apps/platform/content/courses/", import.meta.url));
+const root = fileURLToPath(new URL("../../frontend/content/courses/", import.meta.url));
 const reportDir = fileURLToPath(new URL("../../reports/syntax/", import.meta.url));
 const catalog = JSON.parse(fs.readFileSync(path.join(root, "index.json"), "utf8"));
 const requiredFields = ["title", "description", "syntax_format", "when_to_use", "important_notes", "common_mistakes", "best_practices", "practice_exercises"];
