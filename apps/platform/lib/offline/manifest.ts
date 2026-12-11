@@ -1,3 +1,0 @@
-import type { OfflineCourseManifest } from "./types";
-export async function getPublishedOfflineManifests(): Promise<OfflineCourseManifest[]> { if (typeof window === "undefined") return []; try { const response = await fetch("/offline/manifest.json", { cache: "no-store" }); if (!response.ok) return []; const value = await response.json(); return Array.isArray(value.courses) ? value.courses as OfflineCourseManifest[] : []; } catch { return []; } }
-export async function getPublishedOfflineManifest(courseSlug: string) { return (await getPublishedOfflineManifests()).find((item) => item.courseSlug === courseSlug) ?? null; }

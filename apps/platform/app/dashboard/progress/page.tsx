@@ -1,2 +1,0 @@
-import { ProgressSummary } from "@/components/offline/progress-summary";
-export default function Page() { return <main className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-10"><p className="text-xs uppercase tracking-[.16em] text-primary">Learning dashboard</p><h1 className="mt-3 text-4xl font-semibold">Your progress</h1><p className="mt-3 text-muted">Progress is stored locally on this browser and remains separate from downloaded course files.</p><ProgressSummary /></main>; }

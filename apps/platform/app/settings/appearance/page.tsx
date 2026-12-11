@@ -1,3 +1,0 @@
-import { LanguageSwitcher } from "@/components/language-switcher";
-import { ThemeSwitcher } from "@/components/theme-provider";
-export default function AppearanceSettingsPage() { return <main className="mx-auto max-w-3xl px-6 py-10 sm:py-14"><h1 className="text-4xl font-semibold">Appearance</h1><div className="mt-8 rounded-2xl border border-line bg-surface p-5"><div className="flex items-center justify-between border-b border-line py-4"><span>Theme</span><ThemeSwitcher /></div><div className="flex items-center justify-between py-4"><span>Language</span><LanguageSwitcher /></div></div></main>; }

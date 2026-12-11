@@ -11,7 +11,7 @@ CodeMaster Academy is a frontend-only programming learning platform. Published c
 - PWA/offline packages generated from the published static content.
 - No required FastAPI, PostgreSQL, Redis, Docker service, API proxy, or online authentication.
 
-The obsolete `backend/` source has been removed. The older `frontend/` and `frontend/` trees remain as historical migration material only; they are not started by the public platform and are not part of the Vercel deployment. The active application has no API, database, Redis, Docker, or online-authentication dependency.
+The obsolete backend and legacy platform/admin application trees have been removed. `frontend/` is the only application and the only deployment target. The active application has no required database, Redis, Docker, or online-authentication dependency.
 
 ## Requirements and quick start
 
@@ -52,7 +52,7 @@ The learner workspace is intentionally local and is not a secure online account.
 
 ## Deployment
 
-The intended deployment is the `frontend` Next.js app on Vercel. Set only:
+The intended deployment is the `frontend` Next.js app on Netlify. The repository includes `netlify.toml` with `frontend` as the base directory and `.next` as the publish directory. Set only:
 
 ```env
 NEXT_PUBLIC_APP_NAME=CodeMaster Academy
