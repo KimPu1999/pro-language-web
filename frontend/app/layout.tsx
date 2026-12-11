@@ -10,6 +10,11 @@ const fallbackMetadata: Metadata = {
   title: { default: "Learn-Coding | Master Coding. Build Your Future.", template: "%s | Learn-Coding" },
   description: "Free programming courses, coding challenges, learning paths, and practical projects for curious builders.",
   openGraph: { title: "Learn-Coding", siteName: "Learn-Coding", description: "Master coding with free courses, challenges, and real-world projects.", type: "website" },
+  icons: {
+    icon: [{ url: "/branding/tkp.png", type: "image/png", sizes: "288x288" }],
+    shortcut: ["/branding/tkp.png"],
+    apple: [{ url: "/branding/tkp.png", type: "image/png", sizes: "288x288" }],
+  },
 };
 
 export const viewport: Viewport = {
