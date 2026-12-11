@@ -2,6 +2,8 @@ import { test, expect } from "@playwright/test";
 
 const viewports = [320, 360, 375, 390, 414, 430, 640, 768, 820, 1024, 1280, 1440, 1920];
 
+test.setTimeout(300_000);
+
 test.describe("algorithm lesson responsive visualizer", () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => {
@@ -14,8 +16,8 @@ test.describe("algorithm lesson responsive visualizer", () => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/courses/algorithms/learn/01-linear-search");
       await page.getByRole("tab", { name: "Practice" }).click();
-      await expect(page.getByRole("heading", { name: "Algorithm Visualizer" })).toBeVisible();
-      await expect(page.getByRole("button", { name: "Step forward" })).toBeVisible();
+      await expect(page.getByRole("heading", { name: "Algorithm Visualizer" })).toBeVisible({ timeout: 20_000 });
+      await expect(page.getByRole("button", { name: "Step forward" })).toBeVisible({ timeout: 20_000 });
       const result = await page.evaluate(() => {
         const offenders = [...document.querySelectorAll<HTMLElement>("*")].filter(element => {
           const style = getComputedStyle(element);

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { PwaRegister } from "@/components/pwa-register";
 import { SiteFrame } from "@/components/site-frame";
@@ -10,6 +10,11 @@ const fallbackMetadata: Metadata = {
   title: { default: "Learn-Coding | Master Coding. Build Your Future.", template: "%s | Learn-Coding" },
   description: "Free programming courses, coding challenges, learning paths, and practical projects for curious builders.",
   openGraph: { title: "Learn-Coding", siteName: "Learn-Coding", description: "Master coding with free courses, challenges, and real-world projects.", type: "website" },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
 };
 
 export async function generateMetadata(): Promise<Metadata> {

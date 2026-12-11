@@ -70,7 +70,7 @@ const practiceSectionNames = ["Practice exercises", "Exercises", "လက်တ�
 const syntaxSectionNames = ["Detailed theory and syntax", "Syntax example", "Syntax and theory", "HTML syntax", "CSS syntax", "Syntax နှင့် အသုံးပြုပုံ"];
 
 function LessonTabs({ tabs, active, onChange }: { tabs: TabDefinition[]; active: LessonTab; onChange: (tab: LessonTab) => void }) {
-  return <div className="relative z-10 w-full max-w-full border-b border-line bg-background/95 py-1.5 backdrop-blur" role="tablist" aria-label="Lesson sections">
+  return <div className="relative z-10 min-w-0 w-full max-w-full border-b border-line bg-background/95 py-1.5 backdrop-blur" role="tablist" aria-label="Lesson sections">
     <div className="w-full min-w-0 overflow-x-auto" data-testid="lesson-tabs"><div className="flex min-w-max gap-1">
       {tabs.map(tab => {
         const Icon = tab.icon;
@@ -242,7 +242,7 @@ export function LessonReader({ lesson, syntaxReferences: initialSyntaxReferences
 
       <LessonTabs tabs={tabs} active={activeTab} onChange={setActiveTab} />
 
-      <article className="lesson-reader-content" aria-label={t("lessonContent")}>
+      <article className="lesson-reader-content min-w-0 w-full max-w-full" aria-label={t("lessonContent")}>
         {locale === "my" && incompleteBurmese && <div className="mb-5 rounded-lg border border-warning/30 bg-warning-surface px-4 py-3 text-sm leading-6 text-warning" role="status"><p>{t("myanmarIncomplete")}</p><button type="button" className="mt-2 font-semibold text-warning underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus" onClick={() => setShowEnglishFallback(true)}>{t("readEnglish")}</button></div>}
         {activeTab === "learn" && <section id="lesson-panel-learn" role="tabpanel" aria-labelledby="lesson-tab-learn"><OnThisPage content={lessonContent} /><LessonContent content={lessonContent} excludeSections={[...(locale === "en" ? ["Myanmar explanation"] : []), ...practiceSectionNames, "Next lesson"]} /></section>}
         {activeTab === "syntax" && <section id="lesson-panel-syntax" role="tabpanel" aria-labelledby="lesson-tab-syntax"><LessonContent content={lessonContent} includeSections={syntaxSectionNames} /><div className="mt-10"><SyntaxPanel items={syntaxReferences} loading={false} /></div></section>}

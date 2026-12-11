@@ -267,9 +267,9 @@ export function CodeBlock({ language, code, output, label: explicitLabel, filena
   const label = explicitLabel ?? (output ? "Expected output" : language.toLowerCase() === "c" ? "C" : language.toUpperCase());
   const lines = code.split("\n");
   return (
-    <div className="mt-4 overflow-hidden rounded-2xl border border-line bg-code">
-      <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-2.5 text-xs">
-        <span className="flex min-w-0 items-center gap-2 font-mono text-muted"><span className="truncate">{filename ?? label}</span>{filename && <span className="shrink-0 rounded bg-surface-secondary px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-accent">{label}</span>}</span>
+    <div data-code-block className="mt-4 min-w-0 w-full max-w-full overflow-hidden rounded-2xl border border-line bg-code">
+      <div className="flex min-w-0 items-center justify-between gap-3 border-b border-line px-4 py-2.5 text-xs">
+        <span className="flex min-w-0 flex-1 items-center gap-2 font-mono text-muted"><span className="min-w-0 truncate">{filename ?? label}</span>{filename && <span className="shrink-0 rounded bg-surface-secondary px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-accent">{label}</span>}</span>
         <button
           type="button"
           onClick={() => { copyText(code).then(() => setCopied(true)).catch(() => setCopied(false)); }}
@@ -279,8 +279,8 @@ export function CodeBlock({ language, code, output, label: explicitLabel, filena
           {copied ? "Copied" : "Copy code"}
         </button>
       </div>
-      <pre className={`overflow-x-auto p-5 text-sm leading-7 ${output ? "text-success" : "text-text"}`}>
-        <code className="font-mono">{showLineNumbers ? lines.map((line, index) => <span className="block" key={`${index}-${line.slice(0, 8)}`}><span className="mr-5 inline-block w-5 select-none text-right text-xs text-muted/60" aria-hidden="true">{index + 1}</span>{output ? line : highlightCode(line, language)}{index < lines.length - 1 ? "\n" : ""}</span>) : output ? code : highlightCode(code, language)}</code>
+      <pre className={`min-w-0 w-full max-w-full overflow-x-auto overscroll-x-contain p-5 text-sm leading-7 [touch-action:pan-x] ${output ? "text-success" : "text-text"}`}>
+        <code className="block w-max min-w-full font-mono">{showLineNumbers ? lines.map((line, index) => <span className="block" key={`${index}-${line.slice(0, 8)}`}><span className="mr-5 inline-block w-5 select-none text-right text-xs text-muted/60" aria-hidden="true">{index + 1}</span>{output ? line : highlightCode(line, language)}{index < lines.length - 1 ? "\n" : ""}</span>) : output ? code : highlightCode(code, language)}</code>
       </pre>
     </div>
   );
@@ -338,7 +338,7 @@ export function LessonContent({ content, className = "", excludeSections = [], i
     return <p className="mt-4 whitespace-pre-line leading-8" key={index}><InlineText text={block.text} /></p>;
   };
   return (
-    <div className={`lesson-content max-w-none break-words font-sans text-paragraph ${className}`}>
+    <div className={`lesson-content min-w-0 w-full max-w-full break-words font-sans text-paragraph ${className}`}>
       {hideSolutions ? (() => {
         const groups: { solution: boolean; blocks: ContentBlock[] }[] = [];
         let current: { solution: boolean; blocks: ContentBlock[] } = { solution: false, blocks: [] };
